@@ -10,7 +10,7 @@ use gpui_kit::*;
 
 impl AppView {
     /// Window title bar with sidebar, language and settings toggles.
-    pub(super) fn title_bar(&self, bind: &Binder) -> AppTitleBar {
+    pub(super) fn title_bar(&self, bind: &Binder, cx: &App) -> AppTitleBar {
         AppTitleBar::new(
             self.state.current_network().cloned(),
             self.chrome.current_language,
@@ -21,6 +21,7 @@ impl AppView {
             bind.act(Self::toggle_settings),
         )
         .appearance_toggle(self.state.theme_settings.appearance, bind.act(Self::cycle_appearance))
+        .dev_api_badge(self.dev_api_badge(cx)) // WS1
     }
 
     /// Language menu, while open.

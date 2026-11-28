@@ -1,6 +1,7 @@
 //! Modal footer: the format toolbar and post options, and the primary post (or
 //! "post all") button.
 
+use crate::ui::dev_ids;
 use super::super::consts::MODAL_SUBMIT_POST_BTN_ID;
 use super::super::format::format_buttons;
 use super::super::free_compose::free_button;
@@ -20,7 +21,7 @@ use gpui_kit::*;
 use rust_i18n::t;
 
 /// Id of the button unfolding the tint and symbol rows.
-const STYLE_BTN_ID: &str = "composer-style-toggle";
+const STYLE_BTN_ID: &str = dev_ids::COMPOSER_STYLE_TOGGLE;
 
 /// The "Style" button, lit while the tint and symbol rows show.
 fn style_button(open: bool, on_toggle: super::ModalActionCallback) -> Button {

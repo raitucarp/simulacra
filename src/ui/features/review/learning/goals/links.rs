@@ -1,6 +1,7 @@
 //! A goal's linked material: chips for every link (removable), a concept field, the vault's
 //! documents, "Link a post" (the picker) and review items to link.
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, surface};
 use super::super::super::text::tr;
@@ -18,7 +19,7 @@ use std::rc::Rc;
 const LINK_ID_PREFIX: &str = "learning-goal-link-";
 const DOCUMENT_ID_PREFIX: &str = "learning-goal-document-";
 const ITEM_ID_PREFIX: &str = "learning-goal-item-";
-const PICK_POST_ID: &str = "learning-goal-pick-post";
+const PICK_POST_ID: &str = dev_ids::LEARNING_GOAL_PICK_POST;
 /// Characters of a linked post or item shown on its chip.
 const CHIP_CHARS: usize = 40;
 const ELLIPSIS: &str = "…";

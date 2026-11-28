@@ -2,6 +2,7 @@
 //! recalls what is placed there, reveals it (with its cue and picture) and grades it. A
 //! graded item is an FSRS review in mode `palace` (the review keys work here too).
 
+use crate::ui::dev_ids;
 use super::super::super::events::ReviewEvent;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{caption, control_row, progress_bar, surface};
@@ -24,8 +25,8 @@ use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
-const END_ID: &str = "learning-walk-end";
-const REVEAL_ID: &str = "learning-walk-reveal";
+const END_ID: &str = dev_ids::LEARNING_WALK_END;
+const REVEAL_ID: &str = dev_ids::LEARNING_WALK_REVEAL;
 const SCOPE_ID_PREFIX: &str = "learning-walk-scope-";
 
 impl ReviewPanel {

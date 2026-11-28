@@ -25,13 +25,18 @@ pub enum SettingsCommand {
     /// sb F2: seals the whole vault with a passphrase; restores a sealed snapshot.
     EncryptedSnapshot,
     RestoreSnapshot,
+    /// WS1: copies the developer API token, makes a new one, opens the API explorer.
+    CopyDevApiToken,
+    RegenerateDevApiToken,
+    OpenDevApiExplorer,
 }
 
 impl SettingsCommand {
     /// Every command.
-    pub const ALL: [SettingsCommand; 12] = [
+    pub const ALL: [SettingsCommand; 15] = [
         Self::ReplayWelcome, Self::ReindexEmbeddings, Self::CancelReindex, Self::OpenDatabaseFolder, Self::OpenMediaFolder,
         Self::Backup, Self::Export, Self::ClearCaches, Self::OpenKeymap, Self::ResetAll, Self::EncryptedSnapshot, Self::RestoreSnapshot,
+        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer,
     ];
 
     /// Stable command id.
@@ -49,6 +54,9 @@ impl SettingsCommand {
             Self::ResetAll => "settings.reset_all",
             Self::EncryptedSnapshot => "data.snapshot",
             Self::RestoreSnapshot => "data.restore",
+            Self::CopyDevApiToken => "devapi.copy_token",
+            Self::RegenerateDevApiToken => "devapi.regenerate_token",
+            Self::OpenDevApiExplorer => "devapi.open_explorer",
         }
     }
 

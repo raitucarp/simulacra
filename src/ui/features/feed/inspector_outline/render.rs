@@ -1,6 +1,7 @@
 //! The outline pane: a toolbar (collapse all, expand all, the keyboard hint) over the
 //! focusable, scrollable list of bullets of the whole thread.
 
+use crate::ui::dev_ids;
 use super::keys::with_outline_keys;
 use super::memory::OutlineCommand;
 use super::mode::{InspectorCallback, InspectorCommand, InspectorView};
@@ -17,7 +18,7 @@ use rust_i18n::t;
 use std::cmp::Reverse;
 use std::rc::Rc;
 
-const LIST_ID: &str = "inspector-outline";
+const LIST_ID: &str = dev_ids::INSPECTOR_OUTLINE;
 const COLLAPSE_ALL_ID: &str = "outline-collapse-all";
 const EXPAND_ALL_ID: &str = "outline-expand-all";
 

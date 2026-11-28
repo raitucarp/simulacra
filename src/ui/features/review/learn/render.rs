@@ -1,6 +1,7 @@
 //! The learn sheet's frame: a scrim, the elevated sheet with its header (what is being
 //! learnt), the body and the footer.
 
+use crate::ui::dev_ids;
 use super::request::LearnSource;
 use super::LearnSheet;
 use crate::ui::atoms::ElevationExt;
@@ -11,9 +12,9 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 
 const BACKDROP_ID: &str = "learn-backdrop";
-const SHEET_ID: &str = "learn-sheet";
+const SHEET_ID: &str = dev_ids::LEARN_SHEET;
 const BODY_ID: &str = "learn-body";
-const CLOSE_ID: &str = "learn-close";
+const CLOSE_ID: &str = dev_ids::LEARN_CLOSE;
 const ESCAPE_KEY: &str = "escape";
 
 impl Render for LearnSheet {

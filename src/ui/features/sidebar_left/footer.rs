@@ -1,6 +1,7 @@
 //! The footer: preferences (Settings, Appearance, Keyboard shortcuts) beside the identity card.
 //! The rail stacks the same buttons and the avatar, then the expand button.
 
+use crate::ui::dev_ids;
 use super::header::render_collapse_toggle;
 use super::icon_button::render_icon_button;
 use super::user_card::render_interactive_user_card;
@@ -17,11 +18,11 @@ use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
-const SETTINGS_ROW_ID: &str = "sidebar-footer-settings";
-const APPEARANCE_ID: &str = "sidebar-footer-appearance";
-const SHORTCUTS_ID: &str = "sidebar-footer-shortcuts";
+const SETTINGS_ROW_ID: &str = dev_ids::SIDEBAR_SETTINGS;
+const APPEARANCE_ID: &str = dev_ids::SIDEBAR_APPEARANCE;
+const SHORTCUTS_ID: &str = dev_ids::SIDEBAR_SHORTCUTS;
 const SETTINGS_ID: &str = "sidebar-footer-settings-icon";
-const RAIL_AVATAR_ID: &str = "sidebar-rail-avatar";
+const RAIL_AVATAR_ID: &str = dev_ids::SIDEBAR_RAIL_AVATAR;
 
 pub(super) fn render_footer(state: &AppState, is_rail: bool, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Div {
     let footer = div().flex().flex_col().gap(theme.spacing_2xs).pt(theme.spacing_xs).border_t(theme.border_width_hairline).border_color(theme.border_subtle);

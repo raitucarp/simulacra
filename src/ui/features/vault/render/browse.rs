@@ -1,5 +1,7 @@
 //! The browse screen: header, toolbar, active filters, then the shelf or the table.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::common::META_SEPARATOR;
 use crate::i18n::t_count;
 use crate::ui::features::vault::panel::VaultPanel;
@@ -13,10 +15,10 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
 
-const BROWSE_SCROLL_ID: &str = "vault-browse";
-const ADD_BUTTON_ID: &str = "vault-add";
-const IMPORT_BUTTON_ID: &str = "vault-import";
-const INDEX_BUTTON_ID: &str = "vault-subject-index";
+const BROWSE_SCROLL_ID: &str = dev_ids::VAULT_BROWSE;
+const ADD_BUTTON_ID: &str = dev_ids::VAULT_ADD;
+const IMPORT_BUTTON_ID: &str = dev_ids::VAULT_IMPORT;
+const INDEX_BUTTON_ID: &str = dev_ids::VAULT_SUBJECT_INDEX;
 
 impl VaultPanel {
     pub(super) fn render_browse(&self, compact: bool, cx: &mut Context<Self>) -> impl IntoElement {
@@ -32,7 +34,7 @@ impl VaultPanel {
             }
         };
         div()
-            .id(BROWSE_SCROLL_ID)
+            .dev_id(BROWSE_SCROLL_ID)
             .size_full()
             .overflow_y_scrollbar()
             .p(theme.panel_padding)

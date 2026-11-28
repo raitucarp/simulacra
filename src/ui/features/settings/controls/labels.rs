@@ -56,6 +56,7 @@ pub(super) fn number_readout(spec: NumberSpec, value: i64, prefs: &Preferences) 
     let count = group_thousands(value, general.number_format.thousands_separator(general.language));
     match spec.unit {
         NumberUnit::Hour => format!("{value:02}{HOUR_SUFFIX}"),
+        NumberUnit::Port => value.to_string(),
         unit => {
             let key = format!("{UNIT_PREFIX}.{}", unit.key());
             t!(key.as_str(), count = count).to_string()

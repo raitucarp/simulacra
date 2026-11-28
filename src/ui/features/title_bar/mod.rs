@@ -2,6 +2,7 @@
 //! Features 100% Lucide SVG icons and decoupled drag/interactive zones.
 
 mod appearance_toggle;
+mod dev_badge; // WS1
 mod render;
 mod sections;
 mod window_controls;
@@ -27,6 +28,8 @@ pub struct AppTitleBar {
     on_toggle_settings: TitleBarAction,
     /// Current appearance mode and the toggle cycling it.
     appearance: Option<(AppearanceMode, TitleBarAction)>,
+    /// `DEV API · :47613` while the developer API runs (WS1).
+    dev_badge: Option<String>,
 }
 
 impl AppTitleBar {
@@ -49,12 +52,19 @@ impl AppTitleBar {
             on_toggle_lang: Box::new(on_toggle_lang),
             on_toggle_settings: Box::new(on_toggle_settings),
             appearance: None,
+            dev_badge: None,
         }
     }
 
     /// Adds the Dark / Light / System toggle showing `mode`.
     pub fn appearance_toggle(mut self, mode: AppearanceMode, on_cycle: impl Fn(&mut Window, &mut App) + 'static) -> Self {
         self.appearance = Some((mode, Box::new(on_cycle)));
+        self
+    }
+
+    /// Shows the developer API badge with `text` (nothing for `None`).
+    pub fn dev_api_badge(mut self, text: Option<String>) -> Self {
+        self.dev_badge = text;
         self
     }
 }

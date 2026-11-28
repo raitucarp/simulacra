@@ -34,6 +34,7 @@ impl AppView {
             SettingsCommand::Export => self.on_data_event(DataEvent::OpenExport, window, cx),
             SettingsCommand::EncryptedSnapshot => self.on_data_event(DataEvent::OpenSnapshot, window, cx),
             SettingsCommand::RestoreSnapshot => self.on_data_event(DataEvent::OpenRestore, window, cx),
+            SettingsCommand::CopyDevApiToken | SettingsCommand::RegenerateDevApiToken | SettingsCommand::OpenDevApiExplorer => self.run_dev_api_command(command, window, cx), // WS1
         }
         cx.notify();
     }

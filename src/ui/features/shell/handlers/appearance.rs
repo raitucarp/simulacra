@@ -39,7 +39,7 @@ impl AppView {
     }
 
     /// Applies `settings` (when they changed) and shows them in the Appearance pane too.
-    fn apply_theme_everywhere(&mut self, settings: ThemeSettings, window: &mut Window, cx: &mut Context<Self>) {
+    pub(crate) fn apply_theme_everywhere(&mut self, settings: ThemeSettings, window: &mut Window, cx: &mut Context<Self>) {
         if settings == self.state.theme_settings {
             return;
         }

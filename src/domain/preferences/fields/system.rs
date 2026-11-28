@@ -1,8 +1,9 @@
 //! Fields of the Privacy & Data, Notifications and Advanced categories.
 
 use super::macros::category_fields;
-use super::value::{choice, choice_value, choices, toggle, FieldKind, SettingValue};
-use crate::domain::preferences::{AdvancedPrefs, LogLevel, NotificationPrefs, PrivacyPrefs};
+use super::value::{choice, choice_value, choices, number, toggle, FieldKind, NumberUnit, SettingValue};
+use crate::domain::preferences::categories::MIN_DEV_API_PORT;
+use crate::domain::preferences::{AdvancedPrefs, Bounds, LogLevel, NotificationPrefs, PrivacyPrefs};
 
 category_fields! {
     /// A Privacy & Data preference.
@@ -69,15 +70,22 @@ impl NotificationField {
 }
 
 category_fields! {
-    /// An Advanced preference.
-    AdvancedField { LogLevel => "log_level", DeveloperOptions => "developer_options" }
+    /// An Advanced preference (developer mode keeps its stored name, `developer_options`).
+    AdvancedField {
+        LogLevel => "log_level", DeveloperOptions => "developer_options", DevApi => "dev_api",
+        DevApiHttpPort => "dev_api_http_port", DevApiTcpPort => "dev_api_tcp_port",
+    }
 }
+
+/// The developer API's ports (WS1).
+const DEV_API_PORT: Bounds = Bounds::new(MIN_DEV_API_PORT as i64, u16::MAX as i64, 1);
 
 impl AdvancedField {
     pub fn kind(self) -> FieldKind {
         match self {
             Self::LogLevel => choices::<LogLevel>(),
-            Self::DeveloperOptions => FieldKind::Toggle,
+            Self::DeveloperOptions | Self::DevApi => FieldKind::Toggle,
+            Self::DevApiHttpPort | Self::DevApiTcpPort => number(DEV_API_PORT, NumberUnit::Port),
         }
     }
 
@@ -85,13 +93,23 @@ impl AdvancedField {
         match self {
             Self::LogLevel => choice_value(prefs.log_level),
             Self::DeveloperOptions => SettingValue::Toggle(prefs.developer_options),
+            Self::DevApi => SettingValue::Toggle(prefs.dev_api),
+            Self::DevApiHttpPort => SettingValue::Number(i64::from(prefs.dev_api_http_port)),
+            Self::DevApiTcpPort => SettingValue::Number(i64::from(prefs.dev_api_tcp_port)),
         }
     }
 
     pub fn set(self, prefs: AdvancedPrefs, value: &SettingValue) -> AdvancedPrefs {
+        let port = |current: u16| match value {
+            SettingValue::Number(n) => u16::try_from(*n).unwrap_or(current),
+            _ => current,
+        };
         match self {
             Self::LogLevel => AdvancedPrefs { log_level: choice(value, prefs.log_level), ..prefs },
             Self::DeveloperOptions => AdvancedPrefs { developer_options: toggle(value, prefs.developer_options), ..prefs },
+            Self::DevApi => AdvancedPrefs { dev_api: toggle(value, prefs.dev_api), ..prefs },
+            Self::DevApiHttpPort => AdvancedPrefs { dev_api_http_port: port(prefs.dev_api_http_port), ..prefs },
+            Self::DevApiTcpPort => AdvancedPrefs { dev_api_tcp_port: port(prefs.dev_api_tcp_port), ..prefs },
         }
     }
 }

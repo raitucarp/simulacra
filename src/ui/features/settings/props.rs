@@ -26,6 +26,14 @@ pub struct SchedulerStatus {
     pub last_error: Option<(String, String)>,
 }
 
+/// The developer API's state for its Settings row (WS1).
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct DevApiView {
+    pub running: bool,
+    /// Its addresses, why it did not start, or that this build has none.
+    pub line: String,
+}
+
 /// Read-only data of the window.
 #[derive(Debug, Clone, PartialEq)]
 pub struct SettingsData {
@@ -37,6 +45,7 @@ pub struct SettingsData {
     pub database_path: String,
     pub media_path: String,
     pub scheduler: SchedulerStatus,
+    pub dev_api: DevApiView,
     /// The search box text.
     pub query: String,
     /// The AI provider draft differs from the saved settings.

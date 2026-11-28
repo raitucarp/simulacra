@@ -7,13 +7,50 @@ publish = false
 default-run = "simulacra"
 
 [features]
-# Builds the code generators (the emoji table, R3: `cargo run --features codegen --bin emoji-table`);
-# never needed to build or test the app.
-codegen = []
+# Builds the code generators (the emoji table, R3: `cargo run --features codegen --bin emoji-table`;
+# the illustration pack tooling, WS5: `illustration-refs`, `-catalog`, `-sheets`, `-gemini`,
+# `-kit`, `-process` and `-simpack`, see tools/illustrations/README.md) and the library module they share
+# (`simulacra::illustration_tools`); never needed to build or test the app.
+codegen = ["dep:resvg", "dep:libwebp-sys"]
 
 [[bin]]
 name = "emoji-table"
 path = "src/bin/emoji_table.rs"
+required-features = ["codegen"]
+
+[[bin]]
+name = "illustration-refs"
+path = "src/bin/illustration_refs.rs"
+required-features = ["codegen"]
+
+[[bin]]
+name = "illustration-catalog"
+path = "src/bin/illustration_catalog.rs"
+required-features = ["codegen"]
+
+[[bin]]
+name = "illustration-sheets"
+path = "src/bin/illustration_sheets.rs"
+required-features = ["codegen"]
+
+[[bin]]
+name = "illustration-process"
+path = "src/bin/illustration_process.rs"
+required-features = ["codegen"]
+
+[[bin]]
+name = "illustration-simpack"
+path = "src/bin/illustration_simpack.rs"
+required-features = ["codegen"]
+
+[[bin]]
+name = "illustration-kit"
+path = "src/bin/illustration_kit.rs"
+required-features = ["codegen"]
+
+[[bin]]
+name = "illustration-gemini"
+path = "src/bin/illustration_gemini.rs"
 required-features = ["codegen"]
 
 [dependencies]
@@ -48,7 +85,12 @@ encoding_rs = "0.8"
 # already in the graph through reqwest and gpui, with the same features).
 url = "2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
-
+resvg = { version = "0.49.0", optional = true } # codegen only: illustration-refs and QA contact-sheet labels (the same resvg the tests use)
+# codegen only: pack files as lossy WebP with alpha (libwebp, statically linked; the `image`
+# crate only encodes lossless WebP, about five times larger for the embedded Flat pack). Used
+# directly rather than through the `webp` crate, whose dependency turns on the default
+# `parallel` feature, i.e. `cc/parallel`, and so rebuilds every C-backed crate for codegen builds.
+libwebp-sys = { version = "0.14", optional = true, default-features = false, features = ["std"] }
 # Encrypted snapshots (sb F2): Argon2id key derivation and XChaCha20-Poly1305 sealing from
 # RustCrypto (released versions, pinned), and zeroize (already in the graph) for the
 # passphrase and derived key; rusqlite's online backup restores a verified snapshot.

@@ -74,7 +74,8 @@ pub fn derive_subject(key: &str, group: &str, subjects: &Subjects, locale: &Hash
         let cell = format!("{label}{tail}");
         return (format!("{lead}: {cell}"), Some(sentence), cell);
     }
-    let cell = format!("a visual metaphor for '{label}'{tail}");
+    // Unquoted and marked wordless: a quoted name came back drawn as a caption under the icon.
+    let cell = format!("a wordless visual metaphor for the idea of {}{tail}", label.to_lowercase());
     (format!("{lead}; this card is {cell}"), Some(sentence), cell)
 }
 

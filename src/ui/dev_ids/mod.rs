@@ -20,6 +20,8 @@ pub const TITLE_BAR_TOGGLE_RIGHT: &str = "toggle-right-sidebar-btn";
 pub const TITLE_BAR_LANGUAGE: &str = "lang-menu-btn";
 pub const TITLE_BAR_SETTINGS: &str = "settings-btn";
 pub const TITLE_BAR_APPEARANCE: &str = "appearance-mode-toggle-btn";
+/// The ☰ app menu trigger (M1).
+pub const TITLE_BAR_APP_MENU: &str = "title-bar-app-menu";
 pub const LEFT_SIDEBAR: &str = "left-sidebar";
 pub const CENTER: &str = "center-column";
 pub const RIGHT_SIDEBAR: &str = "right-sidebar";
@@ -32,6 +34,8 @@ pub const SIDEBAR_APPEARANCE: &str = "sidebar-footer-appearance";
 pub const SIDEBAR_SHORTCUTS: &str = "sidebar-footer-shortcuts";
 pub const SIDEBAR_RAIL_AVATAR: &str = "sidebar-rail-avatar";
 pub const SIDEBAR_NETWORK_SWITCHER: &str = "sidebar-network-switcher";
+/// The open network menu (it hangs under the switcher).
+pub const NETWORK_MENU: &str = "ws-network-menu";
 pub const SIDEBAR_COLLAPSE: &str = "sidebar-collapse-toggle";
 pub const SIDEBAR_NEW: &str = "sidebar-new-button";
 pub const SIDEBAR_SEARCH: &str = "sidebar-open-palette";
@@ -96,7 +100,7 @@ pub const SEARCH: &str = "search-page";
 /// Every catalogued id.
 pub const ALL: &[&str] = &[
     SHELL, TITLE_BAR, TITLE_BAR_DEV_API_BADGE, TITLE_BAR_TOGGLE_LEFT, TITLE_BAR_TOGGLE_RIGHT, TITLE_BAR_LANGUAGE, TITLE_BAR_SETTINGS,
-    TITLE_BAR_APPEARANCE, LEFT_SIDEBAR, CENTER, RIGHT_SIDEBAR, RIGHT_DRAWER, NAV, SIDEBAR_SETTINGS, SIDEBAR_APPEARANCE, SIDEBAR_SHORTCUTS,
+    TITLE_BAR_APPEARANCE, TITLE_BAR_APP_MENU, NETWORK_MENU, LEFT_SIDEBAR, CENTER, RIGHT_SIDEBAR, RIGHT_DRAWER, NAV, SIDEBAR_SETTINGS, SIDEBAR_APPEARANCE, SIDEBAR_SHORTCUTS,
     SIDEBAR_RAIL_AVATAR, SIDEBAR_NETWORK_SWITCHER, SIDEBAR_COLLAPSE, SIDEBAR_NEW, SIDEBAR_SEARCH, SIDEBAR_SECTIONS, SIDEBAR_USER_CARD,
     RIGHT_SIDEBAR_SCROLL, RIGHT_SIDEBAR_CADENCE, RIGHT_SIDEBAR_MINI_GRAPH, RIGHT_SIDEBAR_UPLOAD_DOC, POST_CARD, POST_QUOTE_CARD, POST_LIKE,
     POST_REPLY, POST_REPOST, POST_QUOTE, POST_REFS, POST_SHARE, POST_OVERFLOW, FEED_END_CARD, INSPECTOR_OUTLINE, PALETTE_BACKDROP, PALETTE,

@@ -1,6 +1,7 @@
 //! Dedicated frameless window title bar organism.
 //! Features 100% Lucide SVG icons and decoupled drag/interactive zones.
 
+mod app_menu; // M1
 mod appearance_toggle;
 mod dev_badge; // WS1
 mod render;
@@ -13,6 +14,7 @@ use crate::theme::{AppearanceMode, ThemeTokens};
 use gpui_kit::{App, IntoElement, Window};
 
 pub use appearance_toggle::{mode_label, mode_label_key};
+pub use app_menu::app_menu_spec;
 
 pub type TitleBarAction = Box<dyn Fn(&mut Window, &mut App) + 'static>;
 
@@ -24,10 +26,12 @@ pub struct AppTitleBar {
     theme: ThemeTokens,
     on_toggle_left_sidebar: TitleBarAction,
     on_toggle_right_sidebar: TitleBarAction,
-    on_toggle_lang: TitleBarAction,
+    on_select_lang: crate::ui::features::popovers::language::SelectLangCallback,
     on_toggle_settings: TitleBarAction,
     /// Current appearance mode and the toggle cycling it.
     appearance: Option<(AppearanceMode, TitleBarAction)>,
+    /// The shell focus the app menu's commands run from (M1); `None` hides the menu.
+    app_menu: Option<gpui_kit::FocusHandle>,
     /// `DEV API · :47613` while the developer API runs (WS1).
     dev_badge: Option<String>,
 }
@@ -40,7 +44,7 @@ impl AppTitleBar {
         theme: ThemeTokens,
         on_toggle_left_sidebar: impl Fn(&mut Window, &mut App) + 'static,
         on_toggle_right_sidebar: impl Fn(&mut Window, &mut App) + 'static,
-        on_toggle_lang: impl Fn(&mut Window, &mut App) + 'static,
+        on_select_lang: impl Fn(Language, &mut Window, &mut App) + 'static,
         on_toggle_settings: impl Fn(&mut Window, &mut App) + 'static,
     ) -> Self {
         Self {
@@ -49,9 +53,10 @@ impl AppTitleBar {
             theme,
             on_toggle_left_sidebar: Box::new(on_toggle_left_sidebar),
             on_toggle_right_sidebar: Box::new(on_toggle_right_sidebar),
-            on_toggle_lang: Box::new(on_toggle_lang),
+            on_select_lang: std::rc::Rc::new(on_select_lang),
             on_toggle_settings: Box::new(on_toggle_settings),
             appearance: None,
+            app_menu: None,
             dev_badge: None,
         }
     }
@@ -59,6 +64,12 @@ impl AppTitleBar {
     /// Adds the Dark / Light / System toggle showing `mode`.
     pub fn appearance_toggle(mut self, mode: AppearanceMode, on_cycle: impl Fn(&mut Window, &mut App) + 'static) -> Self {
         self.appearance = Some((mode, Box::new(on_cycle)));
+        self
+    }
+
+    /// Adds the ☰ app menu, its commands run from `shell_focus`.
+    pub fn app_menu(mut self, shell_focus: gpui_kit::FocusHandle) -> Self {
+        self.app_menu = Some(shell_focus);
         self
     }
 

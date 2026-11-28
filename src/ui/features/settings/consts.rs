@@ -5,16 +5,16 @@ pub(super) const PROVIDERS_PER_ROW: usize = 3;
 /// Choices with at most this many options are chips; longer lists open a menu.
 pub(super) const MAX_INLINE_CHOICES: usize = 3;
 
-pub(super) const BACKDROP_ID: &str = "settings-modal-backdrop";
-pub(super) const DIALOG_ID: &str = "settings-modal-dialog";
+pub(super) const BACKDROP_ID: &str = crate::ui::dev_ids::SETTINGS_BACKDROP;
+pub(super) const DIALOG_ID: &str = crate::ui::dev_ids::SETTINGS;
 /// Layout id of the rail | content split (sizes persist).
 pub(super) const SPLIT_ID: &str = "settings-modal-split";
-pub(super) const RAIL_ID: &str = "settings-rail";
-pub(super) const BODY_ID: &str = "settings-body";
+pub(super) const RAIL_ID: &str = crate::ui::dev_ids::SETTINGS_RAIL;
+pub(super) const BODY_ID: &str = crate::ui::dev_ids::SETTINGS_PANE;
 pub(super) const CLOSE_BUTTON_ID: &str = "btn-close-settings-x";
 pub(super) const CANCEL_BUTTON_ID: &str = "btn-cancel-settings";
 pub(super) const SAVE_BUTTON_ID: &str = "btn-save-settings";
-pub(super) const TAB_BUTTON_ID_PREFIX: &str = "settings-tab-btn-";
+pub(super) const TAB_BUTTON_ID_PREFIX: &str = crate::ui::dev_ids::SETTINGS_TAB;
 pub(super) const PROVIDER_BUTTON_ID_PREFIX: &str = "provider-btn-";
 pub(super) const PRESET_CHIP_ID_PREFIX: &str = "preset-";
 /// Prefix of every row control id (`settings-row-<row id>-<part>`).

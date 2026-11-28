@@ -47,6 +47,7 @@ impl AppView {
             database_path: state.db.as_ref().map(|db| db.path()).unwrap_or_default(),
             media_path: state.media_dir().display().to_string(),
             scheduler: self.scheduler_status(),
+            dev_api: self.dev_api_view(cx), // WS1
             query: self.settings_ui.query(cx),
             ai_dirty,
             confirm_reset: self.settings_ui.confirm_reset,

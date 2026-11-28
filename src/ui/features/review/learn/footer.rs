@@ -1,6 +1,7 @@
 //! The learn sheet's footer: the AI suggestion and its status, "Add another passage" (for a
 //! document) and "Save".
 
+use crate::ui::dev_ids;
 use super::request::LearnSource;
 use super::{AiStatus, LearnSheet};
 use crate::ui::features::review::text::tr;
@@ -9,9 +10,9 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Disableable, Icon, Sizable};
 use gpui_kit::*;
 
-const AI_ID: &str = "learn-ai";
-const ADD_ID: &str = "learn-add";
-const SAVE_ID: &str = "learn-save";
+const AI_ID: &str = dev_ids::LEARN_AI;
+const ADD_ID: &str = dev_ids::LEARN_ADD;
+const SAVE_ID: &str = dev_ids::LEARN_SAVE;
 
 impl LearnSheet {
     pub(super) fn render_footer(&self, source: &LearnSource, cx: &mut Context<Self>) -> impl IntoElement {

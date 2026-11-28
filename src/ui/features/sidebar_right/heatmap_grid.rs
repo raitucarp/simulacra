@@ -1,6 +1,7 @@
 //! The cadence grid itself: square day cells sized from the measured width (see
 //! `heatmap_geometry`), weekday labels on their rows and non-overlapping month labels.
 
+use crate::ui::dev_ids;
 use super::heatmap::ClickDayCallback;
 use super::heatmap_chrome::level_color;
 use super::heatmap_geometry::{GridGeometry, PlacedLabel};
@@ -15,7 +16,7 @@ use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
-const GRID_ID: &str = "cadence-grid";
+const GRID_ID: &str = dev_ids::RIGHT_SIDEBAR_CADENCE;
 const CELL_ID_PREFIX: &str = "cal-cell";
 /// Weekday rows (Sunday = 0) that carry a label, with their translation keys.
 const LABELED_ROWS: [(usize, &str); 3] =

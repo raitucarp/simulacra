@@ -1,6 +1,7 @@
 //! The reader: the text in a comfortable measure and leading, headings with breathing room,
 //! quotations as callouts, and progress saved as the reader scrolls.
 
+use crate::ui::dev_ids;
 use super::common::{entrance, meta_line, progress_bar};
 use crate::domain::document::record::{ReadingStatus, PROGRESS_COMPLETE};
 use crate::domain::document::text::{blocks, BlockKind, TextBlock};
@@ -13,8 +14,8 @@ use gpui_kit::*;
 use rust_i18n::t;
 
 const READER_SCROLL_ID: &str = "vault-reader";
-const READER_BACK_ID: &str = "vault-reader-back";
-const READER_DONE_ID: &str = "vault-reader-done";
+const READER_BACK_ID: &str = dev_ids::VAULT_READER_BACK;
+const READER_DONE_ID: &str = dev_ids::VAULT_READER_DONE;
 /// Children of the scrolled column before the first text block (the title block).
 const LEADING_CHILDREN: usize = 1;
 

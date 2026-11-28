@@ -15,6 +15,7 @@
 //! - `render`: the splash visuals (brand mark, Mnemo, progress line, version).
 
 mod boot;
+pub mod launch;
 mod render;
 mod reveal;
 mod stage;
@@ -61,6 +62,9 @@ impl SplashView {
         let theme = settings.tokens();
         let _ = crate::ui::illustration::set_active_palette(&settings.effective_palette().colors);
         crate::theme::sync_kit_theme(&theme, cx);
+        if launch::LaunchMode::current().is_background() {
+            window::show_window(window, None, cx); // parked off-screen, never activated
+        }
         cx.on_next_frame(window, Self::advance);
         Self { theme, boot: Boot::Opened(database), phase: SplashPhase::Showing, shown_at: Instant::now() }
     }

@@ -1,5 +1,6 @@
 //! Title block of an entry (kind, title, byline, imprint) and its actions.
 
+use crate::ui::dev_ids;
 use super::super::common::{badge, meta_line, progress_bar};
 use crate::domain::document::record::{CreatorRole, ReadingStatus};
 use crate::domain::GroundingDocument;
@@ -14,14 +15,14 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
 
-const READ_BUTTON_ID: &str = "vault-entry-read";
-const EDIT_BUTTON_ID: &str = "vault-entry-edit";
-const MARK_BUTTON_ID: &str = "vault-entry-mark";
-const DELETE_BUTTON_ID: &str = "vault-entry-delete";
-const PASSAGES_BUTTON_ID: &str = "vault-entry-learn-passages";
-const CONNECTIONS_BUTTON_ID: &str = "vault-entry-learn-connections";
-const HISTORY_BUTTON_ID: &str = "vault-entry-history";
-const QUOTE_BUTTON_ID: &str = "vault-entry-quote";
+const READ_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_READ;
+const EDIT_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_EDIT;
+const MARK_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_MARK;
+const DELETE_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_DELETE;
+const PASSAGES_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_LEARN_PASSAGES;
+const CONNECTIONS_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_LEARN_CONNECTIONS;
+const HISTORY_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_HISTORY;
+const QUOTE_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_QUOTE;
 
 /// "Baruch Spinoza · translated by R. H. M. Elwes".
 fn byline(doc: &GroundingDocument) -> Vec<String> {

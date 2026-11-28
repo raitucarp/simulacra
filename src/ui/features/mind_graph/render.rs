@@ -1,5 +1,7 @@
 //! Layout of the Mind Graph view: header, legend, interactive canvas and details bar.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::details::render_details;
 use super::header::render_header;
 use super::legend::render_legend;
@@ -14,8 +16,8 @@ use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
-const ROOT_ID: &str = "mind-graph-view";
-const CANVAS_ID: &str = "mind-graph-canvas";
+const ROOT_ID: &str = dev_ids::MIND_GRAPH;
+const CANVAS_ID: &str = dev_ids::MIND_GRAPH_CANVAS;
 /// Layout id of the canvas | details split (sizes persist).
 const SPLIT_ID: &str = "mind-graph-split";
 
@@ -101,7 +103,7 @@ impl Render for MindGraphPanel {
         let model = &self.scene.model;
         let header = render_header(model.node_count(), model.edge_count(), &self.theme);
         div()
-            .id(ROOT_ID)
+            .dev_id(ROOT_ID)
             .size_full()
             .flex()
             .flex_col()

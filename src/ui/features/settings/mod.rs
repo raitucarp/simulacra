@@ -32,7 +32,7 @@ pub use credentials::{CredentialEditorView, CredentialRowView, CredentialsPanePr
 pub use modal::SettingsModal;
 pub use panes::{action_set, set_label, AppearanceEvent, AppearancePanel, LicenceView, SetDownload, SymbolSetAction, SymbolSetCallback, SymbolSetsProps};
 pub use panes::{checked_label, RuntimeAction, RuntimeCallback, RuntimesProps}; // P1
-pub use props::{AiPaneProps, PersonaOption, SchedulerStatus, SettingsData, SettingsInputs};
+pub use props::{AiPaneProps, DevApiView, PersonaOption, SchedulerStatus, SettingsData, SettingsInputs};
 pub use tabs::SettingsTab;
 
 #[cfg(test)]

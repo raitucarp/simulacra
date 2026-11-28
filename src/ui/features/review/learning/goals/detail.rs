@@ -1,6 +1,7 @@
 //! A goal's detail: its forecast and progress, the measured numbers as tiles, its tasks
 //! (tick, add) and its linked material, with "Mark reached", "Gap radar" and "Delete".
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, count_tile, surface};
 use super::super::super::text::{percent, tr};
@@ -16,10 +17,10 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
-const BACK_ID: &str = "learning-goal-back";
-const REACHED_ID: &str = "learning-goal-reached";
-const RADAR_ID: &str = "learning-goal-radar";
-const DELETE_ID: &str = "learning-goal-delete";
+const BACK_ID: &str = dev_ids::LEARNING_GOAL_BACK;
+const REACHED_ID: &str = dev_ids::LEARNING_GOAL_REACHED;
+const RADAR_ID: &str = dev_ids::LEARNING_GOAL_RADAR;
+const DELETE_ID: &str = dev_ids::LEARNING_GOAL_DELETE;
 const TASK_ID_PREFIX: &str = "learning-goal-task-";
 const NONE: &str = "–";
 /// Columns of the measured-progress tiles.

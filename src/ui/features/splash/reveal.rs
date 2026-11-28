@@ -34,6 +34,11 @@ impl AppRoot {
         let app = cx.new(|cx| AppView::with_state(state, window, cx));
         let theme = app.read(cx).theme.clone();
         crate::theme::sync_kit_theme(&theme, cx);
+        #[cfg(feature = "dev-api")]
+        {
+            let (prefs, database) = (app.read(cx).state.preferences().clone(), app.read(cx).state.db.as_ref().map(|vault| vault.path()));
+            crate::devapi::host::attach(window.window_handle(), app.downgrade(), &prefs, database, cx);
+        }
         cx.on_next_frame(window, |this, window, cx| this.reveal(window, cx));
         Self { app, cover: Cover::Up }
     }

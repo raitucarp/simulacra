@@ -34,6 +34,8 @@ pub enum NumberUnit {
     Dimensions,
     /// An hour of the day, shown as `22:00`.
     Hour,
+    /// A network port, shown as the bare number (WS1).
+    Port,
 }
 
 impl NumberUnit {
@@ -55,6 +57,7 @@ impl NumberUnit {
             Self::Megabytes => "megabytes",
             Self::Dimensions => "dimensions",
             Self::Hour => "hour",
+            Self::Port => "port",
         }
     }
 }

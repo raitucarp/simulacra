@@ -2,6 +2,7 @@
 //! each answer as the learner's bubble with its assessment, then the answer box, the request
 //! status or the summary.
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{caption, control_row, surface};
 use super::super::super::text::tr;
@@ -20,7 +21,7 @@ use crate::i18n::t_count;
 use rust_i18n::t;
 
 const BACK_ID: &str = "learning-tutor-back";
-const SEND_ID: &str = "learning-tutor-send";
+const SEND_ID: &str = dev_ids::LEARNING_TUTOR_SEND;
 const FINISH_ID: &str = "learning-tutor-finish";
 const RETRY_ID: &str = "learning-tutor-retry";
 const CANCEL_ID: &str = "learning-tutor-cancel";

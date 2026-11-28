@@ -28,6 +28,9 @@ const fn icon(command: SettingsCommand) -> LucideIcon {
         SettingsCommand::ClearCaches => LucideIcon::Trash,
         SettingsCommand::OpenKeymap => LucideIcon::Keyboard,
         SettingsCommand::ResetAll => LucideIcon::Undo2,
+        SettingsCommand::CopyDevApiToken => LucideIcon::Copy, // WS1
+        SettingsCommand::RegenerateDevApiToken => LucideIcon::KeyRound,
+        SettingsCommand::OpenDevApiExplorer => LucideIcon::ExternalLink,
     }
 }
 

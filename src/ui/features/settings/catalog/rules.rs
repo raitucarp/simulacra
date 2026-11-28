@@ -2,7 +2,7 @@
 //! depend on is off (telemetry is a locked badge, never an input).
 
 use super::rows::SettingRow;
-use crate::domain::preferences::{AgentField, EmbeddingField, EmbeddingProvider, LearningField, NotificationField, Preferences, SettingField};
+use crate::domain::preferences::{AdvancedField, AgentField, EmbeddingField, EmbeddingProvider, LearningField, NotificationField, Preferences, SettingField};
 
 /// Whether `row` accepts input under `prefs`.
 pub fn is_enabled(row: SettingRow, prefs: &Preferences) -> bool {
@@ -16,6 +16,11 @@ pub fn is_enabled(row: SettingRow, prefs: &Preferences) -> bool {
         }
         SettingField::Notifications(NotificationField::Toasts) => true,
         SettingField::Notifications(_) => prefs.notifications.toasts,
+        // WS1: the developer API rows follow Developer mode (the ports also the API switch).
+        SettingField::Advanced(AdvancedField::DevApi) => prefs.advanced.developer_options && crate::devapi::AVAILABLE,
+        SettingField::Advanced(AdvancedField::DevApiHttpPort | AdvancedField::DevApiTcpPort) => {
+            prefs.advanced.developer_options && prefs.advanced.dev_api && crate::devapi::AVAILABLE
+        }
         _ => true,
     }
 }

@@ -1,6 +1,8 @@
 //! The Search page: title, field, filter chips, the meaning note, then the results (or the
 //! prompt, or why nothing was found). Arrow keys and Enter are caught before the field.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::chips::{active_chips, QUICK_FILTERS};
 use super::rows::result_row;
 use super::saved_row::saved_row;
@@ -14,7 +16,7 @@ use gpui_kit::*;
 use crate::ui::features::data::tr;
 use rust_i18n::t;
 
-const ROOT_ID: &str = "search-page";
+const ROOT_ID: &str = dev_ids::SEARCH;
 const ACTIVE_ID: &str = "search-filter";
 const QUICK_ID: &str = "search-quick";
 const VERSIONS_ID: &str = "search-versions";
@@ -78,7 +80,7 @@ pub fn render_search_page(view: SearchView<'_>, theme: &ThemeTokens) -> AnyEleme
     let column = div().w_full().max_w(theme.search_page_max_width).flex().flex_col().gap(theme.section_gap).child(header(&view, theme)).child(field(&view, theme)).child(chips(&view, theme)).children(saved_row(&view, theme)).children(note).child(results(&view, theme));
     let on_event = view.on_event.clone();
     div()
-        .id(ROOT_ID)
+        .dev_id(ROOT_ID)
         .size_full()
         .overflow_y_scroll()
         .bg(theme.bg_app)

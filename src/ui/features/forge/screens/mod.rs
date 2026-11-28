@@ -8,10 +8,12 @@ mod resume;
 mod start;
 mod steps;
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::view::{ForgeHandle, ForgeScreen, ForgeView, FORGE_KEY_CONTEXT};
 use gpui_kit::*;
 
-const ROOT_ID: &str = "agent-forge-root";
+const ROOT_ID: &str = dev_ids::FORGE;
 
 impl Render for ForgeView {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
@@ -24,7 +26,7 @@ impl Render for ForgeView {
         };
         let theme = &self.theme;
         div()
-            .id(ROOT_ID)
+            .dev_id(ROOT_ID)
             .key_context(FORGE_KEY_CONTEXT)
             .track_focus(&self.focus)
             .on_action(cx.listener(Self::on_undo))

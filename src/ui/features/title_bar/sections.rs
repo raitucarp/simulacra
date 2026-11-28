@@ -1,5 +1,6 @@
 //! Left brand breadcrumb and right action-button cluster of the title bar.
 
+use crate::ui::dev_ids;
 use super::appearance_toggle::render_appearance_toggle;
 use super::window_controls::render_window_controls;
 use super::TitleBarAction;
@@ -15,10 +16,10 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, Div, ParentElement, Styled};
 use rust_i18n::t;
 
-const TOGGLE_LEFT_SIDEBAR_ID: &str = "toggle-left-sidebar-btn";
-const TOGGLE_RIGHT_SIDEBAR_ID: &str = "toggle-right-sidebar-btn";
-const LANG_MENU_ID: &str = "lang-menu-btn";
-const SETTINGS_ID: &str = "settings-btn";
+const TOGGLE_LEFT_SIDEBAR_ID: &str = dev_ids::TITLE_BAR_TOGGLE_LEFT;
+const TOGGLE_RIGHT_SIDEBAR_ID: &str = dev_ids::TITLE_BAR_TOGGLE_RIGHT;
+const LANG_MENU_ID: &str = dev_ids::TITLE_BAR_LANGUAGE;
+const SETTINGS_ID: &str = dev_ids::TITLE_BAR_SETTINGS;
 
 /// Callbacks owned by the right-hand action cluster.
 pub(super) struct ActionCallbacks {

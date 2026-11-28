@@ -1,6 +1,7 @@
 //! The browse toolbar: search, the facet drawer button (compact), sort and the
 //! shelf / table switch.
 
+use crate::ui::dev_ids;
 use crate::domain::document::query::SortKey;
 use crate::ui::components::{segment_pill, segmented_track, Segment};
 use crate::ui::features::vault::panel::VaultPanel;
@@ -15,8 +16,8 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
 
-const SORT_BUTTON_ID: &str = "vault-sort";
-const FILTERS_BUTTON_ID: &str = "vault-filters";
+const SORT_BUTTON_ID: &str = dev_ids::VAULT_SORT;
+const FILTERS_BUTTON_ID: &str = dev_ids::VAULT_FILTERS;
 const SHELF_SEGMENT_ID: &str = "vault-layout-shelf";
 const TABLE_SEGMENT_ID: &str = "vault-layout-table";
 

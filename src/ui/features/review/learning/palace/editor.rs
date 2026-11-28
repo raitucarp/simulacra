@@ -2,6 +2,7 @@
 //! room's scene with its numbered loci, both as tall as the taller, and the selected locus's
 //! panel across the full width below them.
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, surface};
 use super::super::super::text::tr;
@@ -19,7 +20,7 @@ use gpui_kit::*;
 use std::rc::Rc;
 
 const BACK_ID: &str = "learning-palace-back";
-const WALK_ID: &str = "learning-palace-walk";
+const WALK_ID: &str = dev_ids::LEARNING_PALACE_WALK;
 const ROOM_ID_PREFIX: &str = "learning-room-";
 const UP_ID_PREFIX: &str = "learning-room-up-";
 const DOWN_ID_PREFIX: &str = "learning-room-down-";

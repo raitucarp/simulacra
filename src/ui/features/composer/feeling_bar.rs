@@ -3,6 +3,7 @@
 //! grid (the R5 picker's emoji, the smileys first). While it is open the composer posts one
 //! feeling.
 
+use crate::ui::dev_ids;
 use super::modal::ModalActionCallback;
 use crate::domain::emoji::{EmojiGroup, PickerMemory};
 use crate::domain::post::{FeelingProblem, Intensity, MAX_FEELING_EMOJIS, MAX_FEELING_NOTE_CHARS};
@@ -22,7 +23,7 @@ pub type EmojiCallback = Rc<dyn Fn(String, &mut Window, &mut App) + 'static>;
 /// Picks an intensity.
 pub type IntensityCallback = Rc<dyn Fn(Intensity, &mut Window, &mut App) + 'static>;
 
-const BUTTON_ID: &str = "composer-feeling";
+const BUTTON_ID: &str = dev_ids::COMPOSER_FEELING;
 const CELL_ID: &str = "composer-feeling-emoji";
 const PICKED_ID: &str = "composer-feeling-picked";
 const STEP_ID: &str = "composer-feeling-step";

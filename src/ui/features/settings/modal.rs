@@ -1,6 +1,7 @@
 //! The settings window element: the searchable category rail beside the active category
 //! (or the search results), framed to fit inside the app window.
 
+use crate::ui::components::DevId;
 use super::callbacks::SettingsActions;
 use super::catalog::{search, search_entries, SearchHit};
 use super::consts::BODY_ID;
@@ -35,7 +36,7 @@ impl SettingsModal {
         actions: SettingsActions,
         appearance: Entity<AppearancePanel>,
     ) -> Self {
-        let panes = EmbeddedPanes { ai: None, credentials: None, appearance: Some(appearance), scheduler: data.scheduler.clone(), symbols: None, licences: None, runtimes: None };
+        let panes = EmbeddedPanes { ai: None, credentials: None, appearance: Some(appearance), scheduler: data.scheduler.clone(), dev_api: data.dev_api.clone(), symbols: None, licences: None, runtimes: None };
         Self { theme, active_tab, data, inputs, actions, panes }
     }
 
@@ -94,7 +95,7 @@ impl RenderOnce for SettingsModal {
             .child(render_header(theme, subject, actions.on_close.clone()))
             .child(
                 div()
-                    .id(SharedString::from(format!("{BODY_ID}-{}", if searching { "search" } else { active_tab.id() })))
+                    .dev_id(SharedString::from(format!("{BODY_ID}-{}", if searching { "search" } else { active_tab.id() })))
                     .flex_1()
                     .min_h_0()
                     .min_w_0()

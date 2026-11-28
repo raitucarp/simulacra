@@ -10,11 +10,24 @@ default-run = "simulacra"
 # Builds the code generators (the emoji table, R3: `cargo run --features codegen --bin emoji-table`);
 # never needed to build or test the app.
 codegen = []
+# The developer-mode API (`src/devapi`, `docs/content/docs/reference/dev-api.*`): window and
+# element snapshots, the UI tree and input over REST, GraphQL and JSON-RPC (HTTP, WebSocket and
+# raw TCP). Compiled in by default, it stays off at run time until Settings › Advanced ›
+# Developer mode (or SIMULACRA_DEV_API=1) turns it on; `--no-default-features` leaves it out.
+# `gpui-kit/test-support` brings `Window::render_to_image` and the element registry.
+dev-api = ["gpui-kit/test-support", "dep:axum", "dep:async-graphql", "dep:async-graphql-axum", "dep:futures-util"]
+default = ["dev-api"]
 
 [[bin]]
 name = "emoji-table"
 path = "src/bin/emoji_table.rs"
 required-features = ["codegen"]
+
+# The developer API's command-line client (WS1): `cargo run --features codegen --bin devapi-client -- smoke`.
+[[bin]]
+name = "devapi-client"
+path = "src/bin/devapi_client/main.rs"
+required-features = ["codegen", "dev-api"]
 
 [dependencies]
 gpui-kit = "0.10.0"
@@ -60,11 +73,21 @@ zeroize = "1.8"
 # Video poster frames (L6, docs/decisions/L6-video-poster-frames.md): the freedesktop thumbnail
 # cache is named by an MD5 of the file URI (md-5 is already in the graph through lopdf).
 md-5 = "0.11"
+# The developer API's transports (feature `dev-api`): axum serves REST, JSON-RPC, WebSocket and
+# Server-Sent Events on the hyper/tower stack reqwest already brings; async-graphql runs the
+# GraphQL schema generated from the method catalogue (graphql-transport-ws through its axum glue).
+axum ={ version = "0.8.9", default-features = false, features = ["http1", "json", "ws", "tokio", "query"], optional = true }
+async-graphql = { version = "7.2.1", default-features = false, features = ["dynamic-schema"], optional = true }
+async-graphql-axum = { version = "7.2.1", optional = true }
+futures-util = { version = "0.3", default-features = false, features = ["std"], optional = true }
 
 # The Windows Shell's thumbnail of a video (L6) and the job object a code run is held in (P2):
 # the toolkit's own `windows` version, so no new crate is built.
 [target.'cfg(target_os = "windows")'.dependencies]
-windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_Com", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_Shell"] }
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_Security", "Win32_System_Com", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Security_Authorization"] }
+# The background launch mode (SIMULACRA_WINDOW=background) parks its windows off-screen through
+# their native handle (already in the graph through gpui).
+raw-window-handle = "0.6"
 
 # Ending a code run's process group on Unix (P2): already in the graph (MIT OR Apache-2.0).
 [target.'cfg(unix)'.dependencies]
@@ -72,6 +95,8 @@ libc = "0.2"
 
 [dev-dependencies]
 resvg = "0.49.0"
+# The developer API's router is driven with `ServiceExt::oneshot` in tests (in the graph via reqwest).
+tower = { version = "0.5", features = ["util"] }
 
 # Clippy policy, following the gpui codebase (Zed): the style group stays advisory and builder-heavy
 # UI types are allowed to be complex, while real mistakes are denied. CI runs clippy with -D warnings.

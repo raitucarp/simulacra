@@ -13,6 +13,9 @@ pub mod domain;
 pub mod error;
 pub mod i18n;
 pub mod icons;
+// WS5: the illustration pack tooling behind the `illustration-*` bins (codegen builds only).
+#[cfg(feature = "codegen")]
+pub mod illustration_tools;
 pub mod import;
 pub mod media;
 pub mod packs; // WS5: illustration packs (archives, store, downloads)

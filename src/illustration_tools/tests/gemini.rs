@@ -35,11 +35,19 @@ fn the_body_holds_the_anchor_the_reference_and_the_prompt_in_order() {
 fn costs_are_estimated_from_the_prices() {
     assert_eq!((image_price("1K"), image_price("2K"), image_price("4K"), image_price("8K")), (Some(0.0336), Some(0.0504), Some(0.113), None));
     assert_eq!(prompt_tokens(&"x".repeat(401)), 101);
-    let expected = 0.0504 + (2 * 1120 + 100) as f64 * 1.5e-6;
+    let expected = 0.0504 + (2 * 1120 + 100) as f64 * 1.5e-6 + 1200.0 * 7.5e-6;
     assert!((estimate(&"x".repeat(400), "2K") - expected).abs() < 1e-12);
-    let usage = json!({"promptTokenCount": 3000, "candidatesTokenCount": 1680});
+    let usage = json!({"promptTokenCount": 3000, "candidatesTokenCount": 1680, "candidatesTokensDetails": [{"modality": "IMAGE", "tokenCount": 1680}]});
     assert!((actual(&usage, "", "2K", true) - (0.0504 + 0.0045)).abs() < 1e-12);
     assert!((actual(&usage, "", "2K", false) - 0.0045).abs() < 1e-12, "no image: only the input is billed");
+}
+
+#[test]
+fn thinking_tokens_are_billed_as_text_output() {
+    // The pilot's real usage: 1,161 of the 2,841 output tokens were not image.
+    let usage = json!({"promptTokenCount": 4255, "candidatesTokenCount": 2841, "candidatesTokensDetails": [{"modality": "IMAGE", "tokenCount": 1680}]});
+    let expected = 4255.0 * 1.5e-6 + 1161.0 * 7.5e-6 + 0.0504;
+    assert!((actual(&usage, "", "2K", true) - expected).abs() < 1e-12);
 }
 
 #[test]

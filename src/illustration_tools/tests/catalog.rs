@@ -62,7 +62,9 @@ fn subjects_and_prompts() {
     let entries = data.by_key();
     assert_eq!(entries["empty/a"].subject, "a quiet desk");
     assert_eq!(entries["empty/a"].constraints[0], "one lamp");
-    assert!(entries["mbti/intj"].subject.contains("'Architect'"), "the code is dropped: {}", entries["mbti/intj"].subject);
+    let card = &entries["mbti/intj"].subject;
+    assert!(card.contains("the idea of architect") && !card.contains("INTJ"), "the code is dropped: {card}");
+    assert!(!card.contains('\'') && card.contains("wordless"), "no quoted name to copy as a caption: {card}");
     for pack in PACK_IDS {
         let prompt = &entries["empty/a"].prompts[pack];
         assert!(prompt.contains("a quiet desk") && prompt.contains("240x160") && !prompt.contains("{subject}"), "{prompt}");

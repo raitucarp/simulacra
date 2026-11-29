@@ -53,6 +53,10 @@ impl AppView {
         if current.appearance.illustration_pack != previous.appearance.illustration_pack {
             self.sync_illustration_pack(cx); // WS5: drawn from the new pack at once
         }
+        cx.set_reduce_motion(current.appearance.reduced_motion); // WS4
+        if !current.journey.enabled && self.state.active_tab == crate::state::NavigationTab::Journey {
+            self.select_nav(crate::state::NavigationTab::Timeline, window, cx); // WS4: switched off
+        }
         if current.agents.autonomous_posting != previous.agents.autonomous_posting {
             self.on_scheduler_switched(current.agents.autonomous_posting, window, cx);
         }
@@ -60,7 +64,7 @@ impl AppView {
         if current.advanced != previous.advanced {
             crate::devapi::host::sync(&current, cx);
         }
-        self.settings_ui.confirm_reset = false;
+        self.settings_ui.confirming = None;
         cx.notify();
     }
 
@@ -83,7 +87,7 @@ impl AppView {
             window.focus(&self.settings_ui.rail_focus, cx);
         }
         self.chrome.active_settings_tab = tab;
-        self.settings_ui.confirm_reset = false;
+        self.settings_ui.confirming = None;
         self.settings_ui.clear_search(window, cx);
         cx.notify();
     }

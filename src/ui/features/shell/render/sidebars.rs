@@ -31,15 +31,14 @@ impl AppView {
     /// Mind & Cadence / Vault & Telemetry panel.
     pub(in crate::ui::features::shell) fn right_sidebar(&self, bind: &Binder) -> impl IntoElement {
         let topic_entity = bind.entity().clone();
-        let heatmap = self.state.current_activity_heatmap();
+        let heatmap = self.cadence_heatmap();
         render_unified_right_sidebar(UnifiedRightSidebarParams {
             active_tab: self.chrome.right_sidebar_tab,
             on_select_tab: bind.boxed(Self::select_right_sidebar_tab),
             state: &self.state,
             posts: self.state.posts(),
-            heatmap: &heatmap,
-            selected_day: self.state.feed_day_filter,
-            on_click_day: Rc::new(bind.with(Self::toggle_calendar_day)),
+            cadence: self.cadence_params(&heatmap, bind),
+            journey: self.journey_widget(bind), // WS4
             graph: self.graph.cache.current(),
             on_open_graph: Rc::new(bind.act(Self::open_mind_graph)),
             search_input: &self.feed.search_input,

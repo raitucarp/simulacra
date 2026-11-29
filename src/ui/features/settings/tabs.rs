@@ -21,6 +21,8 @@ pub enum SettingsTab {
     Images,
     Agents,
     Learning,
+    /// Levels, quests and the Pomodoro (WS4).
+    Journey,
     Import,
     PrivacyData,
     Notifications,
@@ -34,9 +36,9 @@ pub enum SettingsTab {
 
 impl SettingsTab {
     /// Every category, in rail order.
-    pub const ALL: [SettingsTab; 16] = [
+    pub const ALL: [SettingsTab; 17] = [
         Self::General, Self::Appearance, Self::ReadingWriting, Self::AiIntelligence, Self::Embeddings,
-        Self::Images, Self::Agents, Self::Learning, Self::Import, Self::PrivacyData, Self::Notifications,
+        Self::Images, Self::Agents, Self::Learning, Self::Journey, Self::Import, Self::PrivacyData, Self::Notifications,
         Self::Shortcuts, Self::Code, Self::Symbols, Self::Licences, Self::Advanced,
     ];
 
@@ -51,6 +53,7 @@ impl SettingsTab {
             Self::Images => "images",
             Self::Agents => "agents",
             Self::Learning => "learning",
+            Self::Journey => "journey",
             Self::Import => "import",
             Self::PrivacyData => "privacy_data",
             Self::Notifications => "notifications",
@@ -77,6 +80,7 @@ impl SettingsTab {
             Self::Images => LucideIcon::Image,
             Self::Agents => LucideIcon::Users,
             Self::Learning => LucideIcon::BookOpen,
+            Self::Journey => LucideIcon::Compass,
             Self::Import => LucideIcon::Archive,
             Self::PrivacyData => LucideIcon::Lock,
             Self::Notifications => LucideIcon::Volume2,

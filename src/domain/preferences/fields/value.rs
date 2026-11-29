@@ -36,6 +36,10 @@ pub enum NumberUnit {
     Hour,
     /// A network port, shown as the bare number (WS1).
     Port,
+    /// Journey (WS4): minutes of a period, quests a day, work periods of a set.
+    Minutes,
+    QuestsPerDay,
+    Rounds,
 }
 
 impl NumberUnit {
@@ -58,6 +62,9 @@ impl NumberUnit {
             Self::Dimensions => "dimensions",
             Self::Hour => "hour",
             Self::Port => "port",
+            Self::Minutes => "minutes",
+            Self::QuestsPerDay => "quests_per_day",
+            Self::Rounds => "rounds",
         }
     }
 }

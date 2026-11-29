@@ -52,6 +52,17 @@ pub fn play(path: &Path, wav: bool) -> Result<Playback, String> {
     crate::media::files::open_file(path).map(|()| Playback::External)
 }
 
+/// Plays the WAV file at `path` inside the app (WS4's chime); whether it could.
+pub(super) fn play_in_app(path: &Path) -> bool {
+    #[cfg(target_os = "windows")]
+    return sound::play(path);
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = path;
+        false
+    }
+}
+
 /// Stops a note playing in the app.
 pub fn stop() {
     #[cfg(target_os = "windows")]

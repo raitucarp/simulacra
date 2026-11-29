@@ -5,6 +5,7 @@
 //! version number; [`MIGRATIONS`] lists them in order, so new ones are added as new rows.
 
 use super::embeddings_schema::EMBEDDING_MODEL_VERSION;
+use super::journey_schema::JOURNEY_VERSION;
 use super::review_migration::REVIEW_ITEMS_VERSION;
 use super::posts_fts::POSTS_FTS_VERSION;
 use super::reactions::REACTIONS_VERSION;
@@ -25,7 +26,7 @@ pub(super) const CATALOGUE_VERSION: i64 = 2;
 type MigrationStep = fn(&Database) -> Result<()>;
 
 /// Every versioned migration, in ascending version order.
-const MIGRATIONS: [(i64, MigrationStep); 9] = [
+const MIGRATIONS: [(i64, MigrationStep); 10] = [
     (AUTHOR_ID_VERSION, Database::migrate_author_ids),
     (CATALOGUE_VERSION, Database::migrate_catalogue_records),
     (EMBEDDING_MODEL_VERSION, Database::migrate_embedding_model),
@@ -35,6 +36,7 @@ const MIGRATIONS: [(i64, MigrationStep); 9] = [
     (REACTIONS_VERSION, Database::migrate_reactions_table),
     (REVISION_HEADS_VERSION, Database::migrate_revision_heads),
     (REVISIONS_FTS_VERSION, Database::migrate_revisions_index), // Q6
+    (JOURNEY_VERSION, Database::migrate_journey_tables), // WS4
 ];
 
 /// The version a fully migrated vault is at.

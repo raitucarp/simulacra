@@ -4,7 +4,7 @@ use super::commands::SettingsCommand as Cmd;
 use super::rows::{DataFolder, EmbeddedPane as Pane, SettingRow, SettingRow::*, ThemeScale};
 use crate::domain::preferences::{
     AdvancedField as Adv, AgentField as Agt, CodeField, AiField as Ai, AppearanceField as App, EmbeddingField as Emb,
-    GeneralField as Gen, ImageField as Img, ImportField as Imp, LearningField as Lrn, NotificationField as Ntf,
+    GeneralField as Gen, ImageField as Img, ImportField as Imp, JourneyField as Jny, LearningField as Lrn, NotificationField as Ntf,
     PrivacyField, SettingField as F, WritingField as Wrt,
 };
 use crate::ui::features::settings::tabs::SettingsTab;
@@ -79,6 +79,12 @@ const LEARNING: &[SettingsGroup] = &[
     group("weekly", &[Field(F::Learning(Lrn::WeeklyReminder)), Field(F::Learning(Lrn::WeeklyDay)), Field(F::Learning(Lrn::WeeklyHour))]), // sb E2
     group("languages", &[Field(F::Learning(Lrn::StudyLanguage))]), // N20
 ];
+const JOURNEY: &[SettingsGroup] = &[ // WS4
+    group("journey", &[Field(F::Journey(Jny::Enabled)), Field(F::Journey(Jny::XpToasts)), Field(F::Journey(Jny::Celebrations)), Field(F::Journey(Jny::Class)), Field(F::Journey(Jny::DailyQuests))]),
+    group("pomodoro", &[Field(F::Journey(Jny::WorkMinutes)), Field(F::Journey(Jny::ShortBreak)), Field(F::Journey(Jny::LongBreak)), Field(F::Journey(Jny::Rounds)), Field(F::Journey(Jny::AutoStart)), Field(F::Journey(Jny::Sound)), Field(F::Journey(Jny::PeriodNotices))]),
+    group("cadence", &[Field(F::Journey(Jny::CadenceView)), Field(F::Journey(Jny::CountReviews)), Field(F::Journey(Jny::CountFocus))]),
+    group("danger", &[Action(Cmd::ResetJourney)]),
+];
 const IMPORT: &[SettingsGroup] = &[
     group("splitting", &[Field(F::Import(Imp::Segmentation)), Field(F::Import(Imp::Identity))]),
     group("files", &[Field(F::Import(Imp::MaxFileMb)), Field(F::Import(Imp::KeepOriginal))]),
@@ -113,6 +119,7 @@ pub fn groups(tab: SettingsTab) -> &'static [SettingsGroup] {
         SettingsTab::Images => IMAGES,
         SettingsTab::Agents => AGENTS,
         SettingsTab::Learning => LEARNING,
+        SettingsTab::Journey => JOURNEY,
         SettingsTab::Import => IMPORT,
         SettingsTab::PrivacyData => PRIVACY,
         SettingsTab::Notifications => NOTIFICATIONS,

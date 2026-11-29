@@ -9,13 +9,11 @@ use crate::ui::dev_ids;
 use std::rc::Rc;
 
 use super::dot_graph::OpenGraphCallback;
-use super::heatmap::ClickDayCallback;
+use super::heatmap::HeatmapParams;
 use super::trending::trending_elements;
-use crate::domain::activity::ActivityHeatmap;
 use crate::domain::Post;
 use crate::state::graph::GraphScene;
 use crate::state::AppState;
-use jiff::civil::Date;
 use crate::theme::ThemeTokens;
 use gpui_kit::component::input::InputState;
 use gpui_kit::prelude::FluentBuilder;
@@ -39,10 +37,10 @@ pub struct UnifiedRightSidebarParams<'a> {
     pub on_select_tab: Box<dyn Fn(RightSidebarTab, &mut Window, &mut App) + 'static>,
     pub state: &'a AppState,
     pub posts: &'a [Post],
-    pub heatmap: &'a ActivityHeatmap,
-    /// Day the feed is filtered to, highlighted in the heatmap.
-    pub selected_day: Option<Date>,
-    pub on_click_day: ClickDayCallback,
+    /// The cadence card: its days, the day the feed is filtered to, its view.
+    pub cadence: HeatmapParams<'a>,
+    /// WS4: the Journey card, while the Journey is on.
+    pub journey: Option<crate::ui::features::journey::widget::JourneyWidget>,
     /// Cached graph scene shared with the full Mind Graph view.
     pub graph: Rc<GraphScene>,
     pub on_open_graph: OpenGraphCallback,
@@ -60,9 +58,8 @@ pub fn render_unified_right_sidebar(params: UnifiedRightSidebarParams<'_>) -> im
     let mind = MindPaneParams {
         state: params.state,
         posts: params.posts,
-        heatmap: params.heatmap,
-        selected_day: params.selected_day,
-        on_click_day: params.on_click_day,
+        cadence: params.cadence,
+        journey: params.journey,
         graph: params.graph,
         on_open_graph: params.on_open_graph,
     };

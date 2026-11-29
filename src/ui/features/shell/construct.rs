@@ -16,6 +16,7 @@ use super::vault_host::VaultHost;
 use super::review_host::ReviewHost;
 use super::insights_host::InsightsHost;
 use super::journal_host::JournalHost;
+use super::journey_host::JourneyHost;
 use super::arena_host::ArenaHost;
 use super::thinking_host::ThinkingHost;
 use super::data_host::DataHost;
@@ -49,7 +50,7 @@ impl AppView {
         let ((graph, graph_subscription), (vault, vault_subscription)) = (GraphState::new(&state, window, cx), VaultHost::new(&state, window, cx));
         let appearance = cx.new(|cx| AppearancePanel::new(state.theme_settings.clone(), window, cx));
         let (settings_ui, settings_subscriptions) = SettingsUi::new(state.preferences(), window, cx);
-        let (import, import_subscriptions) = ImportUi::new(window, cx);
+        let ((import, import_subscriptions), (journey, journey_subscriptions)) = (ImportUi::new(window, cx), JourneyHost::new(&state, window, cx)); // WS4
         let ((review, review_subscriptions), (insights, insights_subscription), (journal, journal_subscription), (thinking, thinking_subscription), (arena, arena_subscriptions)) = (ReviewHost::new(&state, window, cx), InsightsHost::new(&state, window, cx), JournalHost::new(&state, window, cx), ThinkingHost::new(&state, window, cx), ArenaHost::new(&state, window, cx));
         let mut subscriptions = vec![
             feed.subscribe_search(cx), feed.subscribe_answer(window, cx), // N4
@@ -59,7 +60,7 @@ impl AppView {
             Self::observe_own_changes(cx), Self::observe_window_width(window, cx), Self::refocus_on_focus_loss(window, cx),
             cx.observe_window_appearance(window, |this, window, cx| this.follow_system_appearance(window, cx)),
         ];
-        subscriptions.extend(settings_subscriptions.into_iter().chain(import_subscriptions).chain(review_subscriptions).chain(arena_subscriptions));
+        subscriptions.extend(settings_subscriptions.into_iter().chain(journey_subscriptions).chain(import_subscriptions).chain(review_subscriptions).chain(arena_subscriptions));
         let llm_inputs = LlmInputs::new(&state, window, cx);
         let (lab, onboarding, data, reactions, symbols) = (LabState::new(&state), state.should_offer_onboarding(), DataHost::new(&state, window, cx), super::reactions_host::ReactionsHost::new(&state, window, cx), super::symbols_host::SymbolsHost::new(&state, &composer_modal, cx)); // sb F2: data; epic R: reactions; epic S: symbols
         let scheduler = SchedulerState::new(state.scheduler_enabled(), state.preferences().agents.max_concurrent as usize);
@@ -69,7 +70,7 @@ impl AppView {
             state,
             chrome: ChromeState { is_onboarding_open: onboarding, ..ChromeState::new(initial_lang) },
             feed, composer_modal, appearance, llm_inputs, settings_ui,
-            lab, scheduler, graph, vault, import, review, insights, journal, thinking, arena, data, semantic: SemanticState::new(cx), recommend: Default::default(), media: MediaHost::new(cx), spend: super::spend_host::SpendHost::new(window.window_handle()),
+            lab, scheduler, graph, vault, import, review, insights, journal, journey, thinking, arena, data, semantic: SemanticState::new(cx), recommend: Default::default(), media: MediaHost::new(cx), spend: super::spend_host::SpendHost::new(window.window_handle()),
             reactions, symbols, packs: Default::default(), tasks: Default::default(), search: None, forge: None, sidebar, palette,
             panels: ShellPanels::new(cx),
             _subscriptions: subscriptions,

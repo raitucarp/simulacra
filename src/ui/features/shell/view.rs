@@ -19,6 +19,7 @@ use super::vault_host::VaultHost;
 use super::review_host::ReviewHost;
 use super::insights_host::InsightsHost;
 use super::journal_host::JournalHost;
+use super::journey_host::JourneyHost;
 use super::arena_host::ArenaHost;
 use super::thinking_host::ThinkingHost;
 use super::data_host::DataHost;
@@ -63,6 +64,8 @@ pub struct AppView {
     pub insights: InsightsHost,
     /// The private Journal page and its records (sb E3).
     pub journal: JournalHost,
+    /// WS4: levels, quests, badges, the Pomodoro clock and the celebrations.
+    pub journey: JourneyHost,
     /// Debates, thought experiments and agent beliefs (sb F1).
     pub arena: ArenaHost,
     /// The Agent Forge while it is open (it replaces the center and right columns).

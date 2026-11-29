@@ -17,6 +17,7 @@ pub(super) fn jump_list(open: CommandId) -> &'static [CommandId] {
         C::GoReview => &[C::OpenQuestions, C::NewConnectionMap],
         C::GoInsights => &[C::InsightsOverview, C::InsightsNetwork, C::InsightsActivity, C::InsightsCalibration, C::InsightsTensions, C::InsightsTimeline],
         C::GoJournal => &[C::NewJournalEntry, C::LogMood, C::StartFocus, C::NewTimeCapsule],
+        C::GoJourney => &[C::JourneyQuests, C::JourneyCabinet, C::JourneyForest, C::PomodoroToggle], // WS4
         C::GoArena => &[C::NewDebate, C::NewThoughtExperiment],
         C::GoTasks => &[C::MigrationReview],
         C::GoSearch => &[C::SemanticSearch],

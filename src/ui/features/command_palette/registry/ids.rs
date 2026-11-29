@@ -130,4 +130,12 @@ command_ids! {
     /// Visual guides: the guide of the screen in front, and every guide again.
     ScreenGuide => "screen_guide",
     ShowGuides => "show_guides",
+    /// WS4: the Journey screen and its tabs, and the Pomodoro.
+    GoJourney => "go_journey",
+    JourneyQuests => "journey_quests",
+    JourneyCabinet => "journey_cabinet",
+    JourneyForest => "journey_forest",
+    PomodoroToggle => "pomodoro_toggle",
+    PomodoroSkip => "pomodoro_skip",
+    PomodoroVoid => "pomodoro_void",
 }

@@ -4,6 +4,8 @@ use super::super::binder::Binder;
 use super::super::view::AppView;
 use crate::ui::components::DevId;
 use crate::ui::features::composer::ComposerModalPanel;
+use crate::ui::features::journey::celebration::CelebrationLayer;
+use crate::ui::features::journey::PomodoroClock;
 use crate::ui::features::popovers::workspace::MENU_ANCHOR_ID;
 use crate::ui::features::title_bar::AppTitleBar;
 use gpui_kit::*;
@@ -21,8 +23,21 @@ impl AppView {
             bind.act(Self::toggle_settings),
         )
         .appearance_toggle(self.state.theme_settings.appearance, bind.act(Self::cycle_appearance))
-        .app_menu(self.palette.shell_focus.clone()) // M1
+        .app_menu(self.palette.shell_focus.clone(), self.journey_enabled()) // M1
         .dev_api_badge(self.dev_api_badge(cx)) // WS1
+        .mini_timer(self.mini_timer(cx)) // WS4
+    }
+
+    /// The Pomodoro's small timer, while a period is under way or a break waits (WS4).
+    fn mini_timer(&self, cx: &App) -> Option<Entity<PomodoroClock>> {
+        let clock = &self.journey.clock;
+        (self.journey_enabled() && clock.read(cx).is_shown()).then(|| clock.clone())
+    }
+
+    /// The card of a level or an award, while there is one (WS4).
+    pub(super) fn celebration_layer(&self, cx: &App) -> Option<Entity<CelebrationLayer>> {
+        let layer = &self.journey.celebrations;
+        layer.read(cx).is_showing().then(|| layer.clone())
     }
 
     /// The network menu while it is open: under the switcher (right of the icon rail when

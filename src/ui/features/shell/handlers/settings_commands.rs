@@ -34,6 +34,7 @@ impl AppView {
             SettingsCommand::Export => self.on_data_event(DataEvent::OpenExport, window, cx),
             SettingsCommand::EncryptedSnapshot => self.on_data_event(DataEvent::OpenSnapshot, window, cx),
             SettingsCommand::RestoreSnapshot => self.on_data_event(DataEvent::OpenRestore, window, cx),
+            SettingsCommand::ResetJourney => self.reset_journey_asking(window, cx), // WS4
             SettingsCommand::CopyDevApiToken | SettingsCommand::RegenerateDevApiToken | SettingsCommand::OpenDevApiExplorer => self.run_dev_api_command(command, window, cx), // WS1
         }
         cx.notify();
@@ -77,8 +78,7 @@ impl AppView {
 
     /// First click asks for confirmation; the second restores every preference.
     fn reset_all_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if !self.settings_ui.confirm_reset {
-            self.settings_ui.confirm_reset = true;
+        if self.settings_ui.confirming.replace(SettingsCommand::ResetAll) != Some(SettingsCommand::ResetAll) {
             return;
         }
         self.apply_preferences(Preferences::default(), window, cx);

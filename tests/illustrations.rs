@@ -24,8 +24,11 @@ const WIDE_LIMIT_BYTES: usize = 6 * 1024;
 const WIDE_KINDS: [&str; 4] = ["classes", "steps", "palettes", "vault"];
 const FORBIDDEN_TAGS: [&str; 4] = ["<style", "<image", "<text", "<script"];
 
-/// Expected `viewBox` per top-level folder; anything else is a trait option card.
-const CANVASES: [(&str, &str); 11] = [
+/// Expected `viewBox` per folder (the first that matches); anything else is a trait option card.
+const CANVASES: [(&str, &str); 14] = [
+    ("journey/scenes", "0 0 320 120"), // WS4: quest scenes, Pomodoro scenes, every other piece
+    ("journey/pomodoro", "0 0 240 160"),
+    ("journey", "0 0 128 128"),
     ("symbols", "0 0 64 64"),
     ("garden", "0 0 64 64"), // N3: garden stages
     ("steps", "0 0 320 120"),
@@ -190,12 +193,23 @@ fn illustrations_respect_canvas_and_size_budget() {
         if svg.len() >= limit {
             failures.push(format!("{rel}: {} bytes (limit {limit})", svg.len()));
         }
-        let canvas = CANVASES.iter().find(|(dir, _)| *dir == kind || dir.is_empty()).map(|(_, vb)| *vb).unwrap();
+        let canvas = CANVASES.iter().find(|(dir, _)| dir.is_empty() || rel.strip_prefix(dir).is_some_and(|rest| rest.starts_with('/'))).map(|(_, vb)| *vb).unwrap();
         if !svg.contains(&format!("viewBox=\"{canvas}\"")) {
             failures.push(format!("{rel}: expected viewBox \"{canvas}\""));
         }
     }
     assert!(failures.is_empty(), "budget violations:\n{}", failures.join("\n"));
+}
+
+#[test]
+fn every_piece_of_journey_art_exists_and_no_more() {
+    use simulacra::ui::illustration::JourneyArt;
+    let art = JourneyArt::all();
+    let missing: Vec<String> = art.iter().map(|a| a.path()).filter(|path| !Path::new(ASSETS_DIR).join(path).is_file()).collect();
+    assert!(missing.is_empty(), "missing Journey art: {missing:?}");
+    let files = all_svgs().into_iter().filter(|(rel, _)| rel.starts_with("journey/")).count();
+    assert_eq!(files, art.len(), "no Journey art without a key");
+    assert!(Path::new(ASSETS_DIR).join(simulacra::ui::illustration::SpotKey::Atlas.path()).is_file());
 }
 
 #[test]

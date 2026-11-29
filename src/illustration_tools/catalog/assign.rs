@@ -5,6 +5,9 @@ use super::Entry;
 use crate::illustration_tools::keys::is_layered;
 use std::collections::HashSet;
 
+/// Journey art comes in families of different canvases.
+const JOURNEY_ROOT: &str = "journey/";
+
 /// Cells of a sheet batch.
 pub fn sheet_size(batch: &str) -> Option<usize> {
     match batch {
@@ -14,9 +17,10 @@ pub fn sheet_size(batch: &str) -> Option<usize> {
     }
 }
 
-/// What a sheet groups by: the layer (`portrait/face`) of a layered key, else its group.
+/// What a sheet groups by: the layer (`portrait/face`) of a layered key, the family of a
+/// Journey key (`journey/badges`, WS4), else its group.
 pub fn sheet_scope(key: &str) -> &str {
-    if is_layered(key) {
+    if is_layered(key) || key.starts_with(JOURNEY_ROOT) {
         key.rsplit_once('/').map_or(key, |(scope, _)| scope)
     } else {
         key.split('/').next().unwrap_or(key)
@@ -30,7 +34,7 @@ fn sheet_prefix(scope: &str, group: &str, traits: &HashSet<String>) -> String {
     } else if traits.contains(group) {
         format!("trait-{group}")
     } else {
-        group.to_string()
+        scope.replace('/', "-")
     }
 }
 

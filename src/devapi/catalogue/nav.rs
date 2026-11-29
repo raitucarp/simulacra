@@ -13,7 +13,7 @@ pub(super) const METHODS: &[MethodSpec] = &[
     query("nav.current", "Where the main window is: tab, open overlays and the open post.", Side::Main, &[WINDOW], ROUTE, rest(Verb::Get, ROUTE_PATH)),
     mutation(
         "nav.go",
-        "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings).",
+        "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search (appearance opens Settings).",
         Side::Main,
         &[WINDOW, req("tab", Ty::Str, "Tab id.")],
         ROUTE,

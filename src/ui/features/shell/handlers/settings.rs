@@ -79,7 +79,7 @@ impl AppView {
     pub(crate) fn close_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.revert_settings_draft(window, cx);
         self.cancel_credential(window, cx);
-        self.settings_ui.confirm_reset = false;
+        self.settings_ui.confirming = None;
         self.chrome.is_settings_open = false;
         cx.notify();
     }

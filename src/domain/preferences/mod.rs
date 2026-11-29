@@ -43,6 +43,8 @@ pub struct Preferences {
     pub images: ImagePrefs,
     pub agents: AgentPrefs,
     pub learning: LearningPrefs,
+    /// Levels, quests, the Pomodoro and the cadence view (WS4).
+    pub journey: JourneyPrefs,
     pub import: ImportPrefs,
     pub privacy: PrivacyPrefs,
     pub notifications: NotificationPrefs,
@@ -63,6 +65,7 @@ impl Preferences {
             images: self.images.validated(),
             agents: self.agents.validated(),
             learning: self.learning.validated(),
+            journey: self.journey.validated(),
             import: self.import.validated(),
             privacy: self.privacy.validated(),
             notifications: self.notifications.validated(),

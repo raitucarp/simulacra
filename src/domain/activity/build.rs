@@ -1,6 +1,6 @@
-//! Bucketing posts into the heatmap grid.
+//! Bucketing activity into the heatmap grid.
 
-use super::{levels, weekday_row, ActivityHeatmap, DAYS_PER_WEEK, HEATMAP_CELLS, HEATMAP_WEEKS};
+use super::{weekday_row, ActivityHeatmap, ActivityScale, DAYS_PER_WEEK, HEATMAP_CELLS, HEATMAP_WEEKS};
 use crate::domain::{NetworkId, Post};
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
@@ -24,21 +24,22 @@ impl ActivityHeatmap {
         today: Date,
         tz: &TimeZone,
     ) -> Self {
-        let start = grid_start(today);
-        let mut heatmap = Self {
-            start,
-            today,
-            counts: vec![0; HEATMAP_CELLS],
-            levels: Vec::new(),
-            total: 0,
-        };
-        for post in posts.into_iter().filter(|p| &p.network_id == network) {
-            if let Some(idx) = heatmap.index_of(local_date(post, tz)) {
+        let days = posts.into_iter().filter(|p| &p.network_id == network).map(|post| local_date(post, tz));
+        Self::of_days(days, today)
+    }
+
+    /// Buckets one activity per day of `days` into the year ending `today` (a day given twice
+    /// counts twice; days outside the year are left out).
+    pub fn of_days(days: impl IntoIterator<Item = Date>, today: Date) -> Self {
+        let mut heatmap = Self { start: grid_start(today), today, counts: vec![0; HEATMAP_CELLS], levels: Vec::new(), total: 0 };
+        for day in days {
+            if let Some(idx) = heatmap.index_of(day) {
                 heatmap.counts[idx] += 1;
                 heatmap.total += 1;
             }
         }
-        heatmap.levels = levels::quantile_levels(&heatmap.counts);
+        let scale = ActivityScale::of(heatmap.counts.iter().copied());
+        heatmap.levels = heatmap.counts.iter().map(|count| scale.level(*count)).collect();
         heatmap
     }
 }

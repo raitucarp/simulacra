@@ -3,7 +3,7 @@
 use super::section::{render_count_badge, render_section_header, render_section_title};
 use crate::domain::activity::{ActivityHeatmap, MAX_ACTIVITY_LEVEL};
 use crate::theme::ThemeTokens;
-use crate::ui::features::day_filter::day_summary;
+use super::cadence::DaySummary;
 use crate::ui::icons::LucideIcon;
 use jiff::civil::Date;
 use gpui_kit::*;
@@ -23,7 +23,10 @@ pub(super) fn level_color(level: u8, theme: &ThemeTokens) -> Rgba {
     Rgba { a: theme.accent_success.a * opacity, ..theme.accent_success }
 }
 
-pub(super) fn render_heatmap_header(total: usize, theme: &ThemeTokens) -> Div {
+/// The title, the total and (WS4) the view menu.
+pub(super) fn render_heatmap_header(total: usize, posts_only: bool, picker: Option<AnyElement>, theme: &ThemeTokens) -> Div {
+    let count = if posts_only { t_count("cadence.badge", total) } else { t!("cadence.badge_activity", count = total).to_string() };
+    let badge = render_count_badge(count, theme.accent_success, theme).rounded(theme.radius_full);
     render_section_header(
         render_section_title(
             LucideIcon::Calendar,
@@ -31,14 +34,13 @@ pub(super) fn render_heatmap_header(total: usize, theme: &ThemeTokens) -> Div {
             t!("sidebar.thought_cadence_title").to_string(),
             theme,
         ),
-        render_count_badge(t_count("cadence.badge", total), theme.accent_success, theme)
-            .rounded(theme.radius_full),
+        div().flex().items_center().gap(theme.spacing_xs).child(badge).children(picker),
     )
 }
 
-pub(super) fn render_subtitle(heatmap: &ActivityHeatmap, selected: Option<Date>, theme: &ThemeTokens) -> Div {
+pub(super) fn render_subtitle(heatmap: &ActivityHeatmap, selected: Option<Date>, summary: DaySummary, theme: &ThemeTokens) -> Div {
     let subtitle = match selected {
-        Some(day) => day_summary(day, heatmap.count_on(day)),
+        Some(day) => summary(day, heatmap.count_on(day)),
         None => t!("cadence.hint").to_string(),
     };
     div().text_size(theme.font_size_label).text_color(theme.text_muted).child(subtitle)

@@ -8,6 +8,7 @@ mod value;
 mod code; // P4
 mod content;
 mod general;
+mod journey; // WS4
 mod models;
 mod simulation;
 mod system;
@@ -15,6 +16,7 @@ mod system;
 pub use code::CodeField;
 pub use content::{ImportField, WritingField};
 pub use general::{AppearanceField, GeneralField};
+pub use journey::JourneyField;
 pub use models::{AiField, EmbeddingField, ImageField};
 pub use simulation::{AgentField, LearningField};
 pub use system::{AdvancedField, NotificationField, PrivacyField};
@@ -32,6 +34,7 @@ setting_fields! {
     Images(ImageField) in images => "images",
     Agents(AgentField) in agents => "agents",
     Learning(LearningField) in learning => "learning",
+    Journey(JourneyField) in journey => "journey", // WS4
     Import(ImportField) in import => "import",
     Privacy(PrivacyField) in privacy => "privacy",
     Notifications(NotificationField) in notifications => "notifications",

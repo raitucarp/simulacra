@@ -2,13 +2,14 @@
 //! weekday-aligned year grid (week columns ending at today, Sunday-first rows).
 
 mod build;
-mod levels;
 mod months;
+mod scale; // WS4: shared by every heatmap
 #[cfg(test)]
 mod tests;
 
 pub use build::local_date;
 pub use months::MonthLabel;
+pub use scale::ActivityScale;
 
 use jiff::civil::Date;
 

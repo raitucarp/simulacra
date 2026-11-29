@@ -53,12 +53,32 @@ fn the_view_menus_section_every_view_and_tick_the_active_one() {
 
 #[test]
 fn the_app_menu_reaches_every_palette_command() {
-    let spec = crate::ui::features::title_bar::app_menu_spec();
+    let spec = crate::ui::features::title_bar::app_menu_spec(true);
     assert_tidy("App", &spec);
     for listed in crate::ui::features::command_palette::COMMANDS.iter().filter(|spec| spec.is_listed()) {
         assert!(spec.reaches(&command(listed.id)), "{:?} is missing from the app menu", listed.id);
     }
     assert!(spec.items().iter().all(|(_, item)| item.action.is_some()), "every entry shows its shortcut");
+}
+
+#[test]
+fn the_app_menu_hides_the_journey_while_it_is_off() {
+    let spec = crate::ui::features::title_bar::app_menu_spec(false);
+    assert_tidy("App", &spec);
+    assert!(CommandId::ALL.iter().filter(|id| id.is_journey()).all(|id| !spec.reaches(&command(*id))));
+    assert!(spec.reaches(&command(CommandId::GoJournal)));
+}
+
+#[test]
+fn the_cadence_menu_lists_every_view_and_ticks_the_shown_one() {
+    use crate::domain::preferences::{CadenceView, Choice};
+    let on_pick: crate::ui::features::sidebar_right::cadence::PickCadenceView = Rc::new(|_, _, _| {});
+    for view in CadenceView::ALL {
+        let spec = crate::ui::features::sidebar_right::cadence::view_menu_spec(*view, &on_pick);
+        assert_tidy("Cadence", &spec);
+        assert_eq!(spec.items().len(), CadenceView::ALL.len());
+        assert_eq!(spec.item(&format!("cadence.{}", view.key())).and_then(|item| item.checked), Some(true));
+    }
 }
 
 #[test]

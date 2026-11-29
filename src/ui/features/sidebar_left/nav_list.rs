@@ -26,7 +26,7 @@ struct Place {
     command: CommandId,
 }
 
-const PLACES: [Place; 10] = [
+const PLACES: [Place; 11] = [
     Place { tab: NavigationTab::Timeline, key: "timeline", label_key: "nav.home", icon: LucideIcon::Activity, command: CommandId::GoTimeline },
     Place { tab: NavigationTab::Knowledge, key: "knowledge", label_key: "nav.knowledge", icon: LucideIcon::BookOpen, command: CommandId::GoKnowledge },
     Place { tab: NavigationTab::AgentLab, key: "agents", label_key: "nav.agent_lab", icon: LucideIcon::Users, command: CommandId::GoAgents },
@@ -34,6 +34,7 @@ const PLACES: [Place; 10] = [
     Place { tab: NavigationTab::Review, key: "review", label_key: "nav.review", icon: LucideIcon::GraduationCap, command: CommandId::GoReview },
     Place { tab: NavigationTab::Insights, key: "insights", label_key: "nav.insights", icon: LucideIcon::ChartColumn, command: CommandId::GoInsights },
     Place { tab: NavigationTab::Journal, key: "journal", label_key: "nav.journal", icon: LucideIcon::NotebookPen, command: CommandId::GoJournal },
+    Place { tab: NavigationTab::Journey, key: "journey", label_key: "nav.journey", icon: LucideIcon::Compass, command: CommandId::GoJourney }, // WS4
     Place { tab: NavigationTab::Arena, key: "arena", label_key: "nav.arena", icon: LucideIcon::Swords, command: CommandId::GoArena },
     Place { tab: NavigationTab::Tasks, key: "tasks", label_key: "nav.tasks", icon: LucideIcon::ListChecks, command: CommandId::GoTasks }, // D9
     Place { tab: NavigationTab::Search, key: "search", label_key: "nav.search", icon: LucideIcon::Search, command: CommandId::GoSearch }, // Q4
@@ -56,7 +57,8 @@ fn count_of(tab: NavigationTab, state: &AppState, review_due: Option<usize>) -> 
 
 /// `review_due`: cards waiting on the Review page (sb C1).
 pub(super) fn render_nav_list(state: &AppState, review_due: Option<usize>, is_rail: bool, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Div {
-    let buttons = PLACES.iter().map(|place| {
+    let journey = state.preferences().journey.enabled; // WS4: hidden while off
+    let buttons = PLACES.iter().filter(|place| journey || place.tab != NavigationTab::Journey).map(|place| {
         let spec = NavButtonSpec {
             id: dev_ids::item(dev_ids::NAV, place.key),
             label: t!(place.label_key).to_string(),

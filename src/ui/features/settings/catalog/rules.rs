@@ -2,7 +2,7 @@
 //! depend on is off (telemetry is a locked badge, never an input).
 
 use super::rows::SettingRow;
-use crate::domain::preferences::{AdvancedField, AgentField, EmbeddingField, EmbeddingProvider, LearningField, NotificationField, Preferences, SettingField};
+use crate::domain::preferences::{AdvancedField, AgentField, EmbeddingField, EmbeddingProvider, JourneyField, LearningField, NotificationField, Preferences, SettingField};
 
 /// Whether `row` accepts input under `prefs`.
 pub fn is_enabled(row: SettingRow, prefs: &Preferences) -> bool {
@@ -14,6 +14,8 @@ pub fn is_enabled(row: SettingRow, prefs: &Preferences) -> bool {
         SettingField::Embeddings(EmbeddingField::Endpoint) => {
             matches!(prefs.embeddings.provider, EmbeddingProvider::LocalServer | EmbeddingProvider::Custom)
         }
+        SettingField::Journey(JourneyField::Enabled) => true,
+        SettingField::Journey(_) => prefs.journey.enabled, // WS4: the master switch
         SettingField::Notifications(NotificationField::Toasts) => true,
         SettingField::Notifications(_) => prefs.notifications.toasts,
         // WS1: the developer API rows follow Developer mode (the ports also the API switch).

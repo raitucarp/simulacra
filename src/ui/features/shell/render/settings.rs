@@ -51,7 +51,7 @@ impl AppView {
             dev_api: self.dev_api_view(cx), // WS1
             query: self.settings_ui.query(cx),
             ai_dirty,
-            confirm_reset: self.settings_ui.confirm_reset,
+            confirming: self.settings_ui.confirming,
             indexing: self.semantic.queue.progress().is_some(),
         }
     }

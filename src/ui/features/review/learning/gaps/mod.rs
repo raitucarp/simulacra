@@ -3,7 +3,7 @@
 
 pub mod geometry;
 mod list;
-mod paint;
+pub mod paint;
 
 use super::super::panel::ReviewPanel;
 use super::super::render::common::{block_title, caption, control_row, surface};

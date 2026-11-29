@@ -4,6 +4,8 @@
 
 pub mod cli;
 mod compose;
+pub mod dense;
+mod dense_cli;
 mod layout;
 mod prompt;
 mod write;

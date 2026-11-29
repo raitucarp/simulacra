@@ -18,6 +18,8 @@ mod thinking;
 #[cfg(test)]
 mod tests;
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::panel::InsightsPanel;
 use super::view::InsightsView;
 use crate::domain::insights::InsightsReport;
@@ -26,8 +28,8 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use std::rc::Rc;
 
-const ROOT_ID: &str = "insights-root";
-const SCROLL_ID: &str = "insights-scroll";
+const ROOT_ID: &str = dev_ids::INSIGHTS;
+const SCROLL_ID: &str = dev_ids::INSIGHTS_SCROLL;
 const WIDTH_ID: &str = "insights-width";
 
 /// How much room the page has.
@@ -72,9 +74,9 @@ impl Render for InsightsPanel {
             .child(self.render_header(room, cx))
             .when(!self.state.view.is_thinking(), |column| column.child(self.render_filters(room, cx)))
             .child(self.render_body(room, cx));
-        div().id(ROOT_ID).size_full().bg(theme.bg_app).font_family(theme.font_family_ui.clone()).child(
+        div().dev_id(ROOT_ID).size_full().bg(theme.bg_app).font_family(theme.font_family_ui.clone()).child(
             div()
-                .id(SCROLL_ID)
+                .dev_id(SCROLL_ID)
                 .size_full()
                 .overflow_y_scroll()
                 .flex()

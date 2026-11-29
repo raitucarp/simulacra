@@ -1,6 +1,7 @@
 //! The title bar's appearance toggle: a sun, moon or sun-and-moon icon cycling Dark, Light
 //! and System.
 
+use crate::ui::dev_ids;
 use super::TitleBarAction;
 use crate::theme::AppearanceMode;
 use crate::ui::icons::LucideIcon;
@@ -8,7 +9,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::Icon;
 use rust_i18n::t;
 
-const APPEARANCE_TOGGLE_ID: &str = "appearance-mode-toggle-btn";
+const APPEARANCE_TOGGLE_ID: &str = dev_ids::TITLE_BAR_APPEARANCE;
 
 /// Icon of a mode: moon for Dark, sun for Light, sun-and-moon for System.
 pub(super) const fn mode_icon(mode: AppearanceMode) -> LucideIcon {

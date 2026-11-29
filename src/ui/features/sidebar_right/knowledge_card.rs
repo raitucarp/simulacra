@@ -1,5 +1,6 @@
 //! Grounding knowledge card molecule: document count and the "add document" file import.
 
+use crate::ui::dev_ids;
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::base::StyledExt;
@@ -10,7 +11,7 @@ use crate::i18n::t_count;
 use rust_i18n::t;
 
 /// Element id of the card's import button.
-const UPLOAD_DOC_BUTTON_ID: &str = "sidebar-upload-doc-btn";
+const UPLOAD_DOC_BUTTON_ID: &str = dev_ids::RIGHT_SIDEBAR_UPLOAD_DOC;
 
 /// Imports a text file into the active network's vault.
 pub type ImportDocumentCallback = Box<dyn Fn(&mut Window, &mut App) + 'static>;

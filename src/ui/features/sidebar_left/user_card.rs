@@ -1,6 +1,8 @@
 //! The compact identity card: avatar, name and handle (opens the Persona Lab) and an icon
 //! button that cycles the active persona.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use crate::domain::{Profile, ProfileRole};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::{render_avatar, render_profile_avatar};
@@ -12,7 +14,7 @@ use rust_i18n::t;
 
 /// Avatar initial shown when no profile is active.
 const UNKNOWN_INITIAL: &str = "?";
-const CARD_ID: &str = "sidebar-user-card-container";
+const CARD_ID: &str = dev_ids::SIDEBAR_USER_CARD;
 const OPEN_PERSONA_LAB_ID: &str = "sidebar-user-card-open-persona-lab";
 const SWITCH_BUTTON_ID: &str = "sidebar-user-card-switch-btn";
 
@@ -24,7 +26,7 @@ pub fn render_interactive_user_card(
     on_switch_persona: impl Fn(&ClickEvent, &mut Window, &mut App) + 'static,
 ) -> impl IntoElement {
     div()
-        .id(CARD_ID)
+        .dev_id(CARD_ID)
         .w_full()
         .flex()
         .items_center()

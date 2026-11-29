@@ -10,11 +10,10 @@ use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
-/// Element id prefix of each nav button (suffixed with its label).
-const NAV_BUTTON_ID_PREFIX: &str = "nav-btn-";
-
 /// What one nav row shows.
 pub struct NavButtonSpec {
+    /// Stable element id (`nav:<tab>`, from `crate::ui::dev_ids`).
+    pub id: ElementId,
     pub label: String,
     pub icon: LucideIcon,
     pub is_active: bool,
@@ -27,7 +26,7 @@ pub fn render_nav_button(spec: NavButtonSpec, is_rail: bool, theme: &ThemeTokens
     let hover_bg = theme.hover_bg;
     let on_key = on_click.clone();
     let button = div()
-        .id(SharedString::from(format!("{NAV_BUTTON_ID_PREFIX}{}", spec.label)))
+        .id(spec.id.clone())
         .relative()
         .flex()
         .flex_none()

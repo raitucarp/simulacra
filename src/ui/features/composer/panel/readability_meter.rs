@@ -3,6 +3,7 @@
 //! the formula with its value (and the grade level for English) and its source; and a dismiss
 //! button. Muted on purpose, and it never pushes the composer down when it appears (Q12).
 
+use crate::ui::dev_ids;
 use super::super::modal::ModalActionCallback;
 use crate::domain::readability::Readability;
 use crate::theme::ThemeTokens;
@@ -15,7 +16,7 @@ use gpui_kit::*;
 use rust_i18n::t;
 
 const ROW_ID: &str = "readability-meter";
-const DISMISS_ID: &str = "readability-meter-dismiss";
+const DISMISS_ID: &str = dev_ids::COMPOSER_READABILITY_DISMISS;
 /// Top of the ease scale.
 const EASE_MAX: f64 = 100.0;
 

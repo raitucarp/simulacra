@@ -48,6 +48,8 @@ pub enum EmbeddedPane {
     Licences,
     /// The runtimes code blocks run in, and Refresh (P1).
     Runtimes,
+    /// Whether the developer API runs, and where (WS1).
+    DevApiStatus,
     /// The illustration pack picker, install from file and downloadable packs (WS5).
     IllustrationPacks,
 }
@@ -97,6 +99,7 @@ const fn pane_key(pane: EmbeddedPane) -> &'static str {
         EmbeddedPane::SymbolSets => "symbol_sets",
         EmbeddedPane::Licences => "licences",
         EmbeddedPane::Runtimes => "runtimes",
+        EmbeddedPane::DevApiStatus => "dev_api_status",
         EmbeddedPane::IllustrationPacks => "illustration_packs",
     }
 }

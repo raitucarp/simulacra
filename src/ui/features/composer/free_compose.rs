@@ -3,6 +3,7 @@
 //! the split: every post in thread order, indented under the post it replies to, with its
 //! length against the per-post limit.
 
+use crate::ui::dev_ids;
 use crate::domain::compose::ComposeLine;
 use crate::domain::MAX_POST_CHARS;
 use crate::theme::ThemeTokens;
@@ -14,7 +15,7 @@ use gpui_kit::{div, App, Div, ParentElement, SharedString, Styled, Window};
 use rust_i18n::t;
 use std::rc::Rc;
 
-const TOGGLE_ID: &str = "composer-free-compose";
+const TOGGLE_ID: &str = dev_ids::COMPOSER_FREE_COMPOSE;
 const SPLIT_ID: &str = "composer-free-split";
 const FACE_ID: &str = "composer-free-face";
 

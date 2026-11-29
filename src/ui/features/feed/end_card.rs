@@ -2,6 +2,8 @@
 //! here and asks what the reader learned; the answer goes out as a one-line post (Enter or
 //! "Post"), and the card then shows it for the rest of the day.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use crate::domain::PostId;
 use crate::i18n::t_count;
 use crate::theme::ThemeTokens;
@@ -13,7 +15,7 @@ use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
-const END_CARD_ID: &str = "feed-end-card";
+const END_CARD_ID: &str = dev_ids::FEED_END_CARD;
 const POST_ID: &str = "feed-end-post";
 const ANSWER_ID: &str = "feed-end-answer";
 
@@ -47,7 +49,7 @@ pub(super) fn render_end_card(budget: u32, end: Option<&EndCard>, theme: &ThemeT
     let read = div().text_size(theme.font_size_sm).text_color(theme.text_muted).child(t_count("feed.end.read", budget as usize));
     let question = div().text_size(theme.font_size_md).text_color(theme.text_secondary).child(t!("feed.end.question").to_string());
     div()
-        .id(END_CARD_ID)
+        .dev_id(END_CARD_ID)
         .w_full()
         .px(theme.panel_padding)
         .py(theme.section_gap)

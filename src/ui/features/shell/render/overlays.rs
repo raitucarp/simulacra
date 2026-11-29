@@ -2,6 +2,7 @@
 
 use super::super::binder::Binder;
 use super::super::view::AppView;
+use crate::ui::components::DevId;
 use crate::ui::features::composer::ComposerModalPanel;
 use crate::ui::features::popovers::workspace::MENU_ANCHOR_ID;
 use crate::ui::features::title_bar::AppTitleBar;
@@ -9,7 +10,7 @@ use gpui_kit::*;
 
 impl AppView {
     /// Window title bar with sidebar, language and settings controls.
-    pub(super) fn title_bar(&self, bind: &Binder) -> AppTitleBar {
+    pub(super) fn title_bar(&self, bind: &Binder, cx: &App) -> AppTitleBar {
         AppTitleBar::new(
             self.state.current_network().cloned(),
             self.chrome.current_language,
@@ -21,6 +22,7 @@ impl AppView {
         )
         .appearance_toggle(self.state.theme_settings.appearance, bind.act(Self::cycle_appearance))
         .app_menu(self.palette.shell_focus.clone()) // M1
+        .dev_api_badge(self.dev_api_badge(cx)) // WS1
     }
 
     /// The network menu while it is open: under the switcher (right of the icon rail when
@@ -30,7 +32,7 @@ impl AppView {
         let theme = &self.theme;
         let left = if self.is_left_rail() { theme.left_sidebar_collapsed_width } else { theme.spacing_md };
         let dismiss = bind.act(Self::dismiss_workspace);
-        let anchor = div().id(MENU_ANCHOR_ID).absolute().top(theme.workspace_trigger_height).left(left).on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).child(menu);
+        let anchor = div().dev_id(MENU_ANCHOR_ID).absolute().top(theme.workspace_trigger_height).left(left).on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).child(menu);
         Some(div().absolute().inset_0().occlude().on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(window, cx)).child(anchor))
     }
 

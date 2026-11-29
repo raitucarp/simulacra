@@ -2,6 +2,7 @@
 //! concepts), what comes due (with today's review), the weakest concepts, and the next
 //! actions to tick and add to a goal.
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{caption, control_row, surface};
 use super::super::super::text::{percent, tr};
@@ -18,7 +19,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
 
-const START_ID: &str = "learning-weekly-start";
+const START_ID: &str = dev_ids::LEARNING_WEEKLY_START;
 const RADAR_ID: &str = "learning-weekly-radar";
 const ADD_ID: &str = "learning-weekly-add";
 const ACTION_ID_PREFIX: &str = "learning-weekly-action-";

@@ -2,6 +2,7 @@
 //! format, the debaters and their sides, rounds, moderator and judge, and Start, with the
 //! first thing still missing said plainly.
 
+use crate::ui::dev_ids;
 use super::super::kit::{area_field, block_title, caption, control_row, ghost_button, labelled, primary_button, section_label, surface};
 use super::super::panel::ArenaPanel;
 use super::super::text::{format_hint, format_label, setup_problem_text, tr};
@@ -12,7 +13,7 @@ use gpui_kit::base::Disableable;
 use gpui_kit::*;
 
 const THREAD_ID: &str = "arena-motion-from-thread";
-const START_ID: &str = "arena-start-debate";
+const START_ID: &str = dev_ids::ARENA_START_DEBATE;
 const FORMAT_PREFIX: &str = "arena-format-";
 const ROUNDS_LESS_ID: &str = "arena-rounds-less";
 const ROUNDS_MORE_ID: &str = "arena-rounds-more";

@@ -1,0 +1,117 @@
+//! Stable element ids for the developer API (WS1, U1.9): the surfaces automation, captures and
+//! UI tests target by name (`ui.find {id}`, `snapshot.element {target}`). Each is applied with
+//! [`crate::ui::components::DevId::dev_id`] (or is a kit control, which registers itself); a
+//! test checks that every id here is used under `src/ui`. Ids ending in `-` or naming a prefix
+//! are completed with an item (`post-item-post_3`, `nav:review`, `settings-tab-btn-advanced`).
+//!
+//! Never rename an id: shot lists and golden dumps name them. Add a new one instead.
+
+use gpui_kit::ElementId;
+
+mod buttons;
+pub use buttons::*;
+
+// Shell regions.
+pub const SHELL: &str = "shell";
+pub const TITLE_BAR: &str = "title-bar";
+pub const TITLE_BAR_DEV_API_BADGE: &str = "title-bar-dev-api-badge";
+pub const TITLE_BAR_TOGGLE_LEFT: &str = "toggle-left-sidebar-btn";
+pub const TITLE_BAR_TOGGLE_RIGHT: &str = "toggle-right-sidebar-btn";
+pub const TITLE_BAR_LANGUAGE: &str = "lang-menu-btn";
+pub const TITLE_BAR_SETTINGS: &str = "settings-btn";
+pub const TITLE_BAR_APPEARANCE: &str = "appearance-mode-toggle-btn";
+/// The ☰ app menu trigger (M1).
+pub const TITLE_BAR_APP_MENU: &str = "title-bar-app-menu";
+pub const LEFT_SIDEBAR: &str = "left-sidebar";
+pub const CENTER: &str = "center-column";
+pub const RIGHT_SIDEBAR: &str = "right-sidebar";
+pub const RIGHT_DRAWER: &str = "right-drawer";
+
+// Left sidebar: `nav:<tab>` for each place (the tab ids of `nav.go`).
+pub const NAV: &str = "nav";
+pub const SIDEBAR_SETTINGS: &str = "sidebar-footer-settings";
+pub const SIDEBAR_APPEARANCE: &str = "sidebar-footer-appearance";
+pub const SIDEBAR_SHORTCUTS: &str = "sidebar-footer-shortcuts";
+pub const SIDEBAR_RAIL_AVATAR: &str = "sidebar-rail-avatar";
+pub const SIDEBAR_NETWORK_SWITCHER: &str = "sidebar-network-switcher";
+/// The open network menu (it hangs under the switcher).
+pub const NETWORK_MENU: &str = "ws-network-menu";
+pub const SIDEBAR_COLLAPSE: &str = "sidebar-collapse-toggle";
+pub const SIDEBAR_NEW: &str = "sidebar-new-button";
+pub const SIDEBAR_SEARCH: &str = "sidebar-open-palette";
+pub const SIDEBAR_SECTIONS: &str = "sidebar-sections-scroll";
+pub const SIDEBAR_USER_CARD: &str = "sidebar-user-card-container";
+
+// Right sidebar.
+pub const RIGHT_SIDEBAR_SCROLL: &str = "unified-right-sidebar-scroll-container";
+pub const RIGHT_SIDEBAR_CADENCE: &str = "cadence-grid";
+pub const RIGHT_SIDEBAR_MINI_GRAPH: &str = "sidebar-mini-graph";
+pub const RIGHT_SIDEBAR_UPLOAD_DOC: &str = "sidebar-upload-doc-btn";
+
+// Post cards and their parts, each followed by the post id.
+pub const POST_CARD: &str = "post-item-";
+pub const POST_QUOTE_CARD: &str = "quote-card-";
+pub const POST_LIKE: &str = "like-btn-";
+pub const POST_REPLY: &str = "reply-btn-";
+pub const POST_REPOST: &str = "repost-btn-";
+pub const POST_QUOTE: &str = "quote-btn-";
+pub const POST_REFS: &str = "refs-btn-";
+pub const POST_SHARE: &str = "share-btn-";
+pub const POST_OVERFLOW: &str = "post-overflow-btn-";
+pub const FEED_END_CARD: &str = "feed-end-card";
+pub const INSPECTOR_OUTLINE: &str = "inspector-outline";
+
+// Overlays: the palette, the composer, Settings (`settings-body-<tab>`, `settings-tab-btn-<tab>`)
+// and the welcome dialog.
+pub const PALETTE_BACKDROP: &str = "command-palette-backdrop";
+pub const PALETTE: &str = "command-palette-card";
+pub const PALETTE_RESULTS: &str = "command-palette-results";
+pub const COMPOSER_BACKDROP: &str = "composer-modal-backdrop";
+pub const COMPOSER: &str = "composer-modal-dialog";
+pub const COMPOSER_THREAD: &str = "modal-thread-scroll";
+pub const COMPOSER_CANCEL: &str = "modal-cancel-btn";
+pub const SETTINGS_BACKDROP: &str = "settings-modal-backdrop";
+pub const SETTINGS: &str = "settings-modal-dialog";
+pub const SETTINGS_RAIL: &str = "settings-rail";
+pub const SETTINGS_PANE: &str = "settings-body";
+pub const SETTINGS_TAB: &str = "settings-tab-btn-";
+pub const ONBOARDING: &str = "onboarding-dialog";
+pub const ONBOARDING_START: &str = "onboarding-start";
+pub const ONBOARDING_SKIP: &str = "onboarding-skip";
+
+// Places.
+pub const VAULT_BROWSE: &str = "vault-browse";
+pub const VAULT_ADD: &str = "vault-add";
+pub const VAULT_IMPORT: &str = "vault-import";
+pub const VAULT_SUBJECT_INDEX: &str = "vault-subject-index";
+pub const VAULT_EDITOR: &str = "vault-editor";
+pub const VAULT_ENTRY: &str = "vault-entry";
+pub const JOURNAL_AFFECT_GRID: &str = "journal-affect-grid";
+pub const LEARN_SHEET: &str = "learn-sheet";
+pub const ARENA_START_DEBATE: &str = "arena-start-debate";
+pub const FORGE: &str = "agent-forge-root";
+pub const MIND_GRAPH: &str = "mind-graph-view";
+pub const MIND_GRAPH_CANVAS: &str = "mind-graph-canvas";
+pub const INSIGHTS: &str = "insights-root";
+pub const INSIGHTS_SCROLL: &str = "insights-scroll";
+pub const TASKS: &str = "tasks-root";
+pub const SEARCH: &str = "search-page";
+
+/// Every catalogued id.
+pub const ALL: &[&str] = &[
+    SHELL, TITLE_BAR, TITLE_BAR_DEV_API_BADGE, TITLE_BAR_TOGGLE_LEFT, TITLE_BAR_TOGGLE_RIGHT, TITLE_BAR_LANGUAGE, TITLE_BAR_SETTINGS,
+    TITLE_BAR_APPEARANCE, TITLE_BAR_APP_MENU, NETWORK_MENU, LEFT_SIDEBAR, CENTER, RIGHT_SIDEBAR, RIGHT_DRAWER, NAV, SIDEBAR_SETTINGS, SIDEBAR_APPEARANCE, SIDEBAR_SHORTCUTS,
+    SIDEBAR_RAIL_AVATAR, SIDEBAR_NETWORK_SWITCHER, SIDEBAR_COLLAPSE, SIDEBAR_NEW, SIDEBAR_SEARCH, SIDEBAR_SECTIONS, SIDEBAR_USER_CARD,
+    RIGHT_SIDEBAR_SCROLL, RIGHT_SIDEBAR_CADENCE, RIGHT_SIDEBAR_MINI_GRAPH, RIGHT_SIDEBAR_UPLOAD_DOC, POST_CARD, POST_QUOTE_CARD, POST_LIKE,
+    POST_REPLY, POST_REPOST, POST_QUOTE, POST_REFS, POST_SHARE, POST_OVERFLOW, FEED_END_CARD, INSPECTOR_OUTLINE, PALETTE_BACKDROP, PALETTE,
+    PALETTE_RESULTS, COMPOSER_BACKDROP, COMPOSER, COMPOSER_THREAD, COMPOSER_CANCEL, SETTINGS_BACKDROP, SETTINGS, SETTINGS_RAIL, SETTINGS_PANE,
+    SETTINGS_TAB, ONBOARDING, ONBOARDING_START, ONBOARDING_SKIP, VAULT_BROWSE, VAULT_ADD, VAULT_IMPORT, VAULT_SUBJECT_INDEX, VAULT_EDITOR,
+    VAULT_ENTRY, JOURNAL_AFFECT_GRID, LEARN_SHEET, ARENA_START_DEBATE, FORGE, MIND_GRAPH, MIND_GRAPH_CANVAS, INSIGHTS, INSIGHTS_SCROLL, TASKS,
+    SEARCH,
+    COMPOSER_FEELING, COMPOSER_FREE_COMPOSE, COMPOSER_STYLE_TOGGLE, COMPOSER_READABILITY_DISMISS, COMPOSER_SCHEDULE_CLEAR, VAULT_EDITOR_CANCEL, VAULT_EDITOR_SAVE, VAULT_EMPTY_ADD, VAULT_EMPTY_IMPORT, VAULT_EMPTY_CLEAR, VAULT_ENTRY_BACK, VAULT_ENTRY_READ, VAULT_ENTRY_EDIT, VAULT_ENTRY_MARK, VAULT_ENTRY_DELETE, VAULT_ENTRY_LEARN_PASSAGES, VAULT_ENTRY_LEARN_CONNECTIONS, VAULT_ENTRY_HISTORY, VAULT_ENTRY_QUOTE, VAULT_READER_BACK, VAULT_READER_DONE, VAULT_SORT, VAULT_FILTERS, LEARN_AI, LEARN_ADD, LEARN_SAVE, LEARN_CLOSE, LEARNING_GOAL_BACK, LEARNING_GOAL_REACHED, LEARNING_GOAL_RADAR, LEARNING_GOAL_DELETE, LEARNING_GOAL_CREATE, LEARNING_GOAL_CANCEL, LEARNING_GOAL_PICK_POST, LEARNING_GOALS_NEW, LEARNING_GOALS_WEEKLY, LEARNING_WEEKLY_START, LEARNING_PALACE_WALK, LEARNING_LOCUS_CLEAR, LEARNING_LOCUS_IDEAS, LEARNING_LOCUS_NO_IMAGE, LEARNING_LOCUS_POST, LEARNING_WALK_END, LEARNING_WALK_REVEAL, LEARNING_TUTOR_SEND,
+];
+
+/// `<prefix>:<item>`, the id of one item's surface (`nav:review`).
+pub fn item(prefix: &str, item: &str) -> ElementId {
+    ElementId::Name(format!("{prefix}:{item}").into())
+}

@@ -4,6 +4,8 @@
 mod panes;
 mod tabs;
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use std::rc::Rc;
 
 use super::dot_graph::OpenGraphCallback;
@@ -20,7 +22,7 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use panes::{render_mind_cadence_pane, render_vault_telemetry_pane, MindPaneParams};
 
-const UNIFIED_SIDEBAR_ID: &str = "unified-right-sidebar-scroll-container";
+const UNIFIED_SIDEBAR_ID: &str = dev_ids::RIGHT_SIDEBAR_SCROLL;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum RightSidebarTab {
@@ -66,7 +68,7 @@ pub fn render_unified_right_sidebar(params: UnifiedRightSidebarParams<'_>) -> im
     };
 
     div()
-        .id(UNIFIED_SIDEBAR_ID)
+        .dev_id(UNIFIED_SIDEBAR_ID)
         .w_full()
         .h_full()
         .overflow_hidden()

@@ -4,6 +4,8 @@
 mod controls;
 mod sections;
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::common::{card, section_heading};
 use crate::domain::document::record::DocumentKind;
 use crate::ui::features::vault::editor::fields::TextField;
@@ -19,9 +21,9 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
-const EDITOR_SCROLL_ID: &str = "vault-editor";
-const CANCEL_ID: &str = "vault-editor-cancel";
-const SAVE_ID: &str = "vault-editor-save";
+const EDITOR_SCROLL_ID: &str = dev_ids::VAULT_EDITOR;
+const CANCEL_ID: &str = dev_ids::VAULT_EDITOR_CANCEL;
+const SAVE_ID: &str = dev_ids::VAULT_EDITOR_SAVE;
 const KIND_CHIPS_ID: &str = "vault-kind";
 
 impl VaultPanel {
@@ -39,7 +41,7 @@ impl VaultPanel {
             .children(self.render_sections(compact, cx))
             .child(self.render_editor_footer(cx));
         div()
-            .id(EDITOR_SCROLL_ID)
+            .dev_id(EDITOR_SCROLL_ID)
             .size_full()
             .overflow_y_scrollbar()
             .p(theme.panel_padding)

@@ -4,6 +4,7 @@
 //! In a compact window the rail shows icons only (with tooltips) and the search box moves to
 //! the content column.
 
+use crate::ui::components::DevId;
 use super::super::callbacks::TabAction;
 use super::super::catalog::{hits_in, SearchHit};
 use super::super::consts::{KEY_DOWN, KEY_UP, RAIL_ID, TAB_BUTTON_ID_PREFIX};
@@ -51,7 +52,7 @@ pub(in crate::ui::features::settings) fn render_rail(theme: &ThemeTokens, view: 
             let count = searching.then(|| hits_in(view.hits, tab));
             let dirty = tab == SettingsTab::AiIntelligence && view.data.ai_dirty;
             let look = TabLook { active: !searching && tab == view.active, count, dirty, compact: view.compact };
-            tab_button(theme, tab, look, view.on_select.clone())
+            crate::ui::components::observed(tab_button(theme, tab, look, view.on_select.clone()))
         })
         .collect();
     let search = (!view.compact).then(|| search_box(theme, view.inputs));
@@ -70,10 +71,10 @@ pub(in crate::ui::features::settings) fn render_rail(theme: &ThemeTokens, view: 
 }
 
 /// The scrolling, keyboard-navigable list of category buttons.
-fn category_list(theme: &ThemeTokens, view: &RailView, buttons: Vec<Stateful<Div>>) -> impl IntoElement {
+fn category_list(theme: &ThemeTokens, view: &RailView, buttons: Vec<gpui_kit::base::ObservedElement<Stateful<Div>>>) -> impl IntoElement {
     let (active, on_key) = (view.active, view.on_select.clone());
     div()
-        .id(RAIL_ID)
+        .dev_id(RAIL_ID)
         .track_focus(&view.inputs.rail_focus)
         .on_key_down(move |event: &KeyDownEvent, window, cx| {
             let offset = match event.keystroke.key.as_str() {

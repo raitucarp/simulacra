@@ -8,6 +8,8 @@ mod filing;
 mod metadata;
 mod title;
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::common::entrance;
 use super::cover_view::cover;
 use crate::domain::GroundingDocument;
@@ -19,8 +21,8 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
-const ENTRY_SCROLL_ID: &str = "vault-entry";
-const BACK_BUTTON_ID: &str = "vault-back";
+const ENTRY_SCROLL_ID: &str = dev_ids::VAULT_ENTRY;
+const BACK_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_BACK;
 
 impl VaultPanel {
     pub(super) fn render_entry(&self, id: &str, compact: bool, cx: &mut Context<Self>) -> AnyElement {
@@ -46,7 +48,7 @@ impl VaultPanel {
             div().flex().items_start().gap(theme.section_gap).child(main).child(side)
         };
         let page = div()
-            .id(ENTRY_SCROLL_ID)
+            .dev_id(ENTRY_SCROLL_ID)
             .size_full()
             .overflow_y_scrollbar()
             .p(theme.panel_padding)

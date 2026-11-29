@@ -3,6 +3,8 @@
 //! of the circumplex labelled around it, and the chosen point. A click anywhere sets the point;
 //! an invisible layer records the grid's bounds so the click can be read against them.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::super::panel::JournalPanel;
 use super::super::text::region_label;
 use crate::domain::journal::mood::{Affect, AffectRegion};
@@ -13,7 +15,7 @@ use gpui_kit::*;
 use std::cell::Cell;
 use std::rc::Rc;
 
-const GRID_ID: &str = "journal-affect-grid";
+const GRID_ID: &str = dev_ids::JOURNAL_AFFECT_GRID;
 /// Half the grid, as a share.
 const HALF: f32 = 0.5;
 
@@ -54,7 +56,7 @@ impl JournalPanel {
         ];
         let tags = AffectRegion::AROUND.into_iter().chain([AffectRegion::Neutral]).map(|region| region_tag(region, chosen == Some(region), theme));
         div()
-            .id(GRID_ID)
+            .dev_id(GRID_ID)
             .relative()
             .flex_none()
             .size(theme.journal_grid_size)

@@ -1,5 +1,6 @@
 //! Comprehensive Threads-style post item composition.
 
+use crate::ui::components::DevId;
 use super::actions::render_action_bar;
 use super::checklist::render_post_content;
 use super::consts::POST_ITEM_ID_PREFIX;
@@ -38,7 +39,7 @@ pub fn render_post_item<L: PostLookup>(
     let menu_handlers = handlers.clone();
 
     let card = div()
-        .id(format!("{POST_ITEM_ID_PREFIX}{}", post.id))
+        .dev_id(format!("{POST_ITEM_ID_PREFIX}{}", post.id))
         .w_full()
         .px(theme.panel_padding)
         .bg(surface.background)

@@ -1,5 +1,6 @@
 //! The new-goal form: what to learn, why it matters, and a horizon for the target date.
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, surface};
 use super::super::super::text::tr;
@@ -18,8 +19,8 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
-const CREATE_ID: &str = "learning-goal-create";
-const CANCEL_ID: &str = "learning-goal-cancel";
+const CREATE_ID: &str = dev_ids::LEARNING_GOAL_CREATE;
+const CANCEL_ID: &str = dev_ids::LEARNING_GOAL_CANCEL;
 const HORIZON_ID_PREFIX: &str = "learning-goal-horizon-";
 
 impl ReviewPanel {

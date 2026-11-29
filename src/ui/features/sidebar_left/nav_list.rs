@@ -6,6 +6,8 @@ use super::SidebarCallbacks;
 use crate::state::{AppState, NavigationTab};
 use crate::theme::ThemeTokens;
 use crate::ui::features::command_palette::CommandId;
+use crate::ui::components::observed;
+use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::render_menu;
 use gpui_kit::component::menu::ContextMenuExt;
@@ -17,22 +19,24 @@ use std::rc::Rc;
 /// One place: its tab, label key, icon and the command that opens it (for the shortcut).
 struct Place {
     tab: NavigationTab,
+    /// Its developer API id suffix (`nav:<key>`, the tab ids of `nav.go`).
+    key: &'static str,
     label_key: &'static str,
     icon: LucideIcon,
     command: CommandId,
 }
 
 const PLACES: [Place; 10] = [
-    Place { tab: NavigationTab::Timeline, label_key: "nav.home", icon: LucideIcon::Activity, command: CommandId::GoTimeline },
-    Place { tab: NavigationTab::Knowledge, label_key: "nav.knowledge", icon: LucideIcon::BookOpen, command: CommandId::GoKnowledge },
-    Place { tab: NavigationTab::AgentLab, label_key: "nav.agent_lab", icon: LucideIcon::Users, command: CommandId::GoAgents },
-    Place { tab: NavigationTab::MindGraph, label_key: "nav.mind_graph", icon: LucideIcon::Share2, command: CommandId::GoMindGraph },
-    Place { tab: NavigationTab::Review, label_key: "nav.review", icon: LucideIcon::GraduationCap, command: CommandId::GoReview },
-    Place { tab: NavigationTab::Insights, label_key: "nav.insights", icon: LucideIcon::ChartColumn, command: CommandId::GoInsights },
-    Place { tab: NavigationTab::Journal, label_key: "nav.journal", icon: LucideIcon::NotebookPen, command: CommandId::GoJournal },
-    Place { tab: NavigationTab::Arena, label_key: "nav.arena", icon: LucideIcon::Swords, command: CommandId::GoArena },
-    Place { tab: NavigationTab::Tasks, label_key: "nav.tasks", icon: LucideIcon::ListChecks, command: CommandId::GoTasks }, // D9
-    Place { tab: NavigationTab::Search, label_key: "nav.search", icon: LucideIcon::Search, command: CommandId::GoSearch }, // Q4
+    Place { tab: NavigationTab::Timeline, key: "timeline", label_key: "nav.home", icon: LucideIcon::Activity, command: CommandId::GoTimeline },
+    Place { tab: NavigationTab::Knowledge, key: "knowledge", label_key: "nav.knowledge", icon: LucideIcon::BookOpen, command: CommandId::GoKnowledge },
+    Place { tab: NavigationTab::AgentLab, key: "agents", label_key: "nav.agent_lab", icon: LucideIcon::Users, command: CommandId::GoAgents },
+    Place { tab: NavigationTab::MindGraph, key: "mind_graph", label_key: "nav.mind_graph", icon: LucideIcon::Share2, command: CommandId::GoMindGraph },
+    Place { tab: NavigationTab::Review, key: "review", label_key: "nav.review", icon: LucideIcon::GraduationCap, command: CommandId::GoReview },
+    Place { tab: NavigationTab::Insights, key: "insights", label_key: "nav.insights", icon: LucideIcon::ChartColumn, command: CommandId::GoInsights },
+    Place { tab: NavigationTab::Journal, key: "journal", label_key: "nav.journal", icon: LucideIcon::NotebookPen, command: CommandId::GoJournal },
+    Place { tab: NavigationTab::Arena, key: "arena", label_key: "nav.arena", icon: LucideIcon::Swords, command: CommandId::GoArena },
+    Place { tab: NavigationTab::Tasks, key: "tasks", label_key: "nav.tasks", icon: LucideIcon::ListChecks, command: CommandId::GoTasks }, // D9
+    Place { tab: NavigationTab::Search, key: "search", label_key: "nav.search", icon: LucideIcon::Search, command: CommandId::GoSearch }, // Q4
 ];
 
 /// Whether `place` is the active screen (the Persona Lab counts as Personas & Agents).
@@ -54,6 +58,7 @@ fn count_of(tab: NavigationTab, state: &AppState, review_due: Option<usize>) -> 
 pub(super) fn render_nav_list(state: &AppState, review_due: Option<usize>, is_rail: bool, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Div {
     let buttons = PLACES.iter().map(|place| {
         let spec = NavButtonSpec {
+            id: dev_ids::item(dev_ids::NAV, place.key),
             label: t!(place.label_key).to_string(),
             icon: place.icon,
             is_active: is_active(place, state.active_tab),
@@ -62,7 +67,7 @@ pub(super) fn render_nav_list(state: &AppState, review_due: Option<usize>, is_ra
         };
         let (nav, tab) = (callbacks.on_select_nav.clone(), place.tab);
         let menu = super::nav_menu::nav_menu_spec(place.command, callbacks); // M1: open it, and its jump list
-        render_nav_button(spec, is_rail, theme, Rc::new(move |window, cx| nav(tab, window, cx))).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
+        observed(render_nav_button(spec, is_rail, theme, Rc::new(move |window, cx| nav(tab, window, cx)))).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
     });
     div().flex().flex_col().gap(theme.spacing_2xs).when(is_rail, |list| list.items_center()).children(buttons)
 }

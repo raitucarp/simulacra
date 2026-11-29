@@ -3,6 +3,7 @@
 
 mod app_menu; // M1
 mod appearance_toggle;
+mod dev_badge; // WS1
 mod render;
 mod sections;
 mod window_controls;
@@ -31,6 +32,8 @@ pub struct AppTitleBar {
     appearance: Option<(AppearanceMode, TitleBarAction)>,
     /// The shell focus the app menu's commands run from (M1); `None` hides the menu.
     app_menu: Option<gpui_kit::FocusHandle>,
+    /// `DEV API · :47613` while the developer API runs (WS1).
+    dev_badge: Option<String>,
 }
 
 impl AppTitleBar {
@@ -54,6 +57,7 @@ impl AppTitleBar {
             on_toggle_settings: Box::new(on_toggle_settings),
             appearance: None,
             app_menu: None,
+            dev_badge: None,
         }
     }
 
@@ -66,6 +70,12 @@ impl AppTitleBar {
     /// Adds the ☰ app menu, its commands run from `shell_focus`.
     pub fn app_menu(mut self, shell_focus: gpui_kit::FocusHandle) -> Self {
         self.app_menu = Some(shell_focus);
+        self
+    }
+
+    /// Shows the developer API badge with `text` (nothing for `None`).
+    pub fn dev_api_badge(mut self, text: Option<String>) -> Self {
+        self.dev_badge = text;
         self
     }
 }

@@ -7,7 +7,6 @@ use crate::domain::arena::lab::Experiment;
 use crate::domain::beliefs::book::BeliefChange;
 use crate::domain::beliefs::model::{Belief, Revision};
 use crate::domain::journal::{FocusSession, JournalEntry, MoodCheckin, TimeCapsule};
-use crate::domain::journey::pomodoro::PomodoroCycle;
 use crate::domain::learning::{Goal, Palace, TutorSession};
 use crate::domain::thinking::credence::Credence;
 use crate::error::Result;
@@ -45,7 +44,7 @@ pub(super) fn add(vault: &Vault, now: Timestamp) -> Result<()> {
     let practice = Sheet::read(PRACTICE, now)?;
     practice.rows::<Goal>("goals")?.iter().try_for_each(|goal| vault.save_goal(goal))?;
     practice.rows::<Palace>("palaces")?.iter().try_for_each(|palace| vault.save_palace(palace))?;
-    practice.rows::<PomodoroCycle>("cycles")?.into_iter().try_for_each(|cycle| vault.save_pomodoro_cycle(cycle))?;
+    practice.rows("cycles")?.into_iter().try_for_each(|cycle| vault.save_pomodoro_cycle(cycle))?;
     practice.rows::<Credence>("credences")?.into_iter().try_for_each(|credence| vault.save_credence(credence))
 }
 

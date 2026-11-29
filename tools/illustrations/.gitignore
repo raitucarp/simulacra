@@ -1,0 +1,12 @@
+# Generated or downloaded: rebuild with the commands in README.md (catalog.json comes from
+# `illustration-catalog`, which reads subjects.json, styles/ and the Classic SVGs).
+# (anchors/ holds the chosen style anchors, anchors/<pack>-N.jpg, and IS tracked.)
+refs/
+refs-magenta/
+sheets/
+inbox/
+out/
+kit/
+!anchors/
+catalog.json
+catalog.yaml

@@ -13,7 +13,8 @@ pub const WINDOW_SIZE_ENV: &str = "SIMULACRA_WINDOW_SIZE";
 /// Client size when none (or an unreadable one) is given.
 pub const DEFAULT_SIZE: (f32, f32) = (1440.0, 900.0);
 /// Where a parked window waits: this far right of the primary monitor's left edge and below its
-/// bottom edge (logical pixels).
+/// bottom edge (logical pixels). Only Windows parks windows.
+#[cfg(target_os = "windows")]
 const PARK_OFFSET: (f32, f32) = (40.0, 120.0);
 
 /// How the windows open.

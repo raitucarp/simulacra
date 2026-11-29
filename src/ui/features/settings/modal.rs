@@ -36,7 +36,7 @@ impl SettingsModal {
         actions: SettingsActions,
         appearance: Entity<AppearancePanel>,
     ) -> Self {
-        let panes = EmbeddedPanes { ai: None, credentials: None, appearance: Some(appearance), scheduler: data.scheduler.clone(), dev_api: data.dev_api.clone(), symbols: None, licences: None, runtimes: None };
+        let panes = EmbeddedPanes { ai: None, credentials: None, appearance: Some(appearance), scheduler: data.scheduler.clone(), dev_api: data.dev_api.clone(), symbols: None, licences: None, runtimes: None, packs: None };
         Self { theme, active_tab, data, inputs, actions, panes }
     }
 
@@ -61,6 +61,12 @@ impl SettingsModal {
     /// Supplies Settings › Symbols and the Licences screen (S13).
     pub fn symbols(mut self, sets: super::panes::SymbolSetsProps, licences: Vec<super::panes::LicenceView>) -> Self {
         (self.panes.symbols, self.panes.licences) = (Some(sets), Some(licences));
+        self
+    }
+
+    /// Supplies Settings › Appearance › Illustrations (WS5).
+    pub fn packs(mut self, packs: super::panes::IllustrationPacksProps) -> Self {
+        self.panes.packs = Some(packs);
         self
     }
 

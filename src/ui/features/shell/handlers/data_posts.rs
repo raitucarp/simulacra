@@ -10,7 +10,6 @@ use crate::domain::{data::history::PostRecord, PostId};
 use crate::state::PostEdit;
 use crate::ui::features::composer::{publish_error_message, version_label};
 use crate::ui::features::data::{tr, DataEvent, SavedTarget};
-use jiff::Timestamp;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::*;
 
@@ -51,7 +50,7 @@ impl AppView {
     /// tint (sb C3), symbols (S5) and attachments, which are part of the version (V10, V11).
     pub(crate) fn save_post_edit(&mut self, id: PostId, edit: PostEdit, look: PostRecord, window: &mut Window, cx: &mut Context<Self>) {
         let edit = PostEdit { look: Some(look), ..edit }; // V10, V11: the look and attachments are part of the version
-        let saved = self.state.edit_post_version(&id, &edit, Timestamp::now());
+        let saved = self.state.edit_post_version(&id, &edit, crate::time::now());
         match saved {
             Ok(revision) => {
                 if revision.is_some() {
@@ -89,7 +88,7 @@ impl AppView {
 
     fn toggle_bookmark(&mut self, id: &PostId, window: &mut Window, cx: &mut Context<Self>) {
         let was = self.data.shelf.is_bookmarked(id);
-        self.data.shelf.bookmarks = toggled_bookmark(&self.data.shelf.bookmarks, id, Timestamp::now());
+        self.data.shelf.bookmarks = toggled_bookmark(&self.data.shelf.bookmarks, id, crate::time::now());
         if let Some(vault) = self.state.db.as_ref() {
             let saved = self.data.shelf.bookmarks.iter().find(|b| &b.post == id).cloned();
             let _ = match saved {
@@ -107,7 +106,7 @@ impl AppView {
         if self.data.shelf.entries.iter().any(|e| &e.collection == collection && e.item == item) {
             return;
         }
-        let entry = CollectionEntry { collection: collection.clone(), item, position: next_position(&self.data.shelf.entries, collection), note: String::new(), added_at: Timestamp::now() };
+        let entry = CollectionEntry { collection: collection.clone(), item, position: next_position(&self.data.shelf.entries, collection), note: String::new(), added_at: crate::time::now() };
         if let Some(vault) = self.state.db.as_ref() {
             let _ = vault.save_collection_entries(vec![entry.clone()]);
         }

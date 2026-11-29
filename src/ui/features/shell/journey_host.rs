@@ -14,7 +14,6 @@ use crate::ui::features::journey::celebration::CelebrationLayer;
 use crate::ui::features::journey::{JourneyData, JourneyPanel, PomodoroClock};
 use gpui_kit::*;
 use jiff::civil::Date;
-use jiff::Timestamp;
 
 /// What the sources were last read at: posts, documents, review answers, journal, beliefs,
 /// resolved predictions, Arena records, learning goals, cycles, day, class and quest count.
@@ -68,7 +67,7 @@ impl AppView {
     /// The day and what the user chose.
     pub(super) fn journey_today(&self) -> Today {
         let prefs = &self.state.preferences().journey;
-        Today { day: super::journal_host::journal_today(), now: Timestamp::now(), class: prefs.class, daily_quests: prefs.daily_quests as usize }
+        Today { day: super::journal_host::journal_today(), now: crate::time::now(), class: prefs.class, daily_quests: prefs.daily_quests as usize }
     }
 
     /// Render hook: the theme, what is new in the sources, and fresh data for the screen.

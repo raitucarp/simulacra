@@ -73,7 +73,7 @@ impl AppView {
         }
         let (thread, anchor) = thread_from_submission(submission.clone(), self.state.preferences().writing.symbol_shorthand);
         let published = match submission.publish_at {
-            Some(at) => self.state.schedule_thread(&thread, &anchor, at, Timestamp::now()).map(|_| None),
+            Some(at) => self.state.schedule_thread(&thread, &anchor, at, crate::time::now()).map(|_| None),
             None => self.state.submit_thread(&thread, &anchor).map(|ids| ids.last().cloned()),
         };
         self.after_publish(published, submission, window, cx);

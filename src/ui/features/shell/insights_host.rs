@@ -11,7 +11,6 @@ use crate::domain::insights::{InsightsInput, InsightsReport};
 use crate::state::{AppState, NavigationTab};
 use crate::storage::SettingKey;
 use crate::ui::features::insights::{InsightsPanel, PageState};
-use jiff::Timestamp;
 use gpui_kit::*;
 use std::collections::VecDeque;
 use std::rc::Rc;
@@ -78,7 +77,7 @@ impl AppView {
             profiles: state.user_profiles.clone(),
             subjects: state.library.subjects.iter().map(|s| (s.id.clone(), s.label.clone())).collect(),
             vectors,
-            now: Timestamp::now(),
+            now: crate::time::now(),
             offset: Some(crate::time::local_now().offset()),
         }
     }

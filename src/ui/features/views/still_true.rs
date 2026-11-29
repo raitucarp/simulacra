@@ -9,7 +9,7 @@ use rust_i18n::t;
 
 
 pub(super) fn render_still_true(input: &ViewInput<'_>) -> AnyElement {
-    let due = due_claims(input.posts.iter().copied(), jiff::Timestamp::now());
+    let due = due_claims(input.posts.iter().copied(), crate::time::now());
     if due.is_empty() {
         return empty_note("views.still_true.empty", input.theme);
     }

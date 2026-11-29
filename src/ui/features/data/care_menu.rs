@@ -30,7 +30,7 @@ pub(super) fn correction_item(controls: &DataControls) -> Option<MenuItem> {
     let (post, on_event) = (&controls.post_id, &controls.on_event);
     Some(match controls.facts.correction {
         Some(kind) => item(ids::WITHDRAW_CORRECTION, MenuText::key(format!("posts.correction.withdraw_{}", kind.key())), LucideIcon::RotateCcw, DataEvent::Correction(CorrectionEvent::Withdraw(post.clone())), on_event),
-        None => item(ids::MARK_CORRECTED, MenuText::key("posts.correction.corrected_menu"), LucideIcon::Pencil, DataEvent::Correction(CorrectionEvent::Open(post.clone(), CorrectionKind::Corrected)), on_event),
+        None => item(ids::MARK_CORRECTED, MenuText::key("posts.correction.corrected_menu"), LucideIcon::FileDiff, DataEvent::Correction(CorrectionEvent::Open(post.clone(), CorrectionKind::Corrected)), on_event),
     })
 }
 

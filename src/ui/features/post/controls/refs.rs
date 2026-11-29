@@ -7,13 +7,14 @@ use super::handlers::OpenPostAction;
 use crate::domain::post::embed_targets;
 use crate::domain::post::refs::RefKind;
 use crate::domain::{Post, PostId};
+use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use crate::ui::menus::{render_menu, MenuItem, MenuSection, MenuSpec, MenuText};
 use gpui_kit::component::menu::DropdownMenu;
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::prelude::FluentBuilder;
-use gpui_kit::IntoElement;
+use gpui_kit::{IntoElement, Styled};
 use crate::i18n::{plural_key, t_count};
 use rust_i18n::t;
 use std::collections::HashSet;
@@ -56,12 +57,14 @@ pub(crate) fn render_refs_button(
     post: &Post,
     refs: Vec<PostReference>,
     on_open: OpenPostAction,
+    theme: &ThemeTokens,
 ) -> impl IntoElement {
     let count = refs.len();
     let (replies, self_id) = (post.replies_count, post.id.clone());
     Button::new(format!("{REFS_BTN_ID_PREFIX}{}", post.id))
         .ghost()
         .xsmall()
+        .text_color(theme.text_muted) // like the other actions of the row
         .icon(Icon::new(LucideIcon::GitBranch))
         .when(count > 0, |this| this.label(count.to_string()))
         .tooltip(t!("post.refs_tooltip").to_string())

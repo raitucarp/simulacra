@@ -13,7 +13,7 @@ impl AppView {
     /// Plants, tends or returns the post `id` (`None`: back to the stream).
     pub(in crate::ui::features::shell) fn set_garden(&mut self, id: &PostId, maturity: Option<Maturity>, window: &mut Window, cx: &mut Context<Self>) {
         let was_planted = self.state.get_post(id).is_some_and(|post| post.extras.garden.is_some());
-        match self.state.set_garden(id, maturity, jiff::Timestamp::now()) {
+        match self.state.set_garden(id, maturity, crate::time::now()) {
             Ok(false) => {}
             Ok(true) => {
                 let text = match (was_planted, maturity) {

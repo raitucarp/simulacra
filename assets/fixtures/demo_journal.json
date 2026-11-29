@@ -1,0 +1,34 @@
+{
+ "entries": [
+  {"id": "demo_entry_morning", "day": "@-1d", "created_at": "@-1d 07:30", "updated_at": "@-1d 07:30", "body": "## Today's intention\nRead Part I slowly, one proposition at a time.\n\n## Three priorities\n- Definitions 1 to 8\n- Questions for the reading group\n- A walk before lunch\n\n## I'm grateful for\nA quiet morning and the first frost.\n", "prompt": null, "template": "morning"},
+  {"id": "demo_entry_evening", "day": "@-1d", "created_at": "@-1d 21:40", "updated_at": "@-1d 21:40", "body": "## What went well\nThe group took the mirror question seriously.\n\n## What I learnt\nSpinoza's 'in itself' is a claim about explanation, not about size.\n\n## What surprised me\nSokrates agreed too quickly; I should ask why.\n\n## Tomorrow: if … then I will …\nIf I reach for my phone, then I will read one proposition instead.\n", "prompt": null, "template": "evening"}
+ ],
+ "checkins": [
+  {"id": "demo_checkin_00", "at": "@-14d 08:10 local", "day": "@-14d", "affect": {"valence": 0.55, "arousal": 0.3}, "energy": 4, "sleep_hours": 7.5, "tags": ["reading"], "note": "Slept well", "wants_support": false},
+  {"id": "demo_checkin_01", "at": "@-13d 20:05 local", "day": "@-13d", "affect": {"valence": -0.3, "arousal": -0.4}, "energy": 2, "sleep_hours": 6.0, "tags": ["work"], "note": "", "wants_support": false},
+  {"id": "demo_checkin_02", "at": "@-12d 09:00 local", "day": "@-12d", "affect": {"valence": 0.1, "arousal": 0.15}, "energy": 3, "sleep_hours": 7.0, "tags": [], "note": "", "wants_support": false},
+  {"id": "demo_checkin_03", "at": "@-11d 13:30 local", "day": "@-11d", "affect": {"valence": -0.45, "arousal": 0.5}, "energy": 2, "sleep_hours": 5.5, "tags": ["deadline"], "note": "Too many tabs open", "wants_support": false},
+  {"id": "demo_checkin_04", "at": "@-10d 08:45 local", "day": "@-10d", "affect": {"valence": 0.2, "arousal": -0.2}, "energy": 3, "sleep_hours": 7.0, "tags": ["walk"], "note": "", "wants_support": false},
+  {"id": "demo_checkin_05", "at": "@-9d 21:15 local", "day": "@-9d", "affect": {"valence": 0.65, "arousal": 0.35}, "energy": 4, "sleep_hours": 8.0, "tags": ["reading", "friends"], "note": "Good talk after the seminar", "wants_support": false},
+  {"id": "demo_checkin_06", "at": "@-8d 07:50 local", "day": "@-8d", "affect": {"valence": -0.2, "arousal": -0.55}, "energy": 2, "sleep_hours": 5.0, "tags": ["poor sleep"], "note": "", "wants_support": false},
+  {"id": "demo_checkin_07", "at": "@-7d 12:20 local", "day": "@-7d", "affect": {"valence": 0.3, "arousal": 0.1}, "energy": 3, "sleep_hours": 7.0, "tags": [], "note": "", "wants_support": false},
+  {"id": "demo_checkin_08", "at": "@-6d 09:05 local", "day": "@-6d", "affect": {"valence": 0.7, "arousal": 0.45}, "energy": 5, "sleep_hours": 8.0, "tags": ["writing"], "note": "Wrote first, then email", "wants_support": false},
+  {"id": "demo_checkin_09", "at": "@-5d 10:40 local", "day": "@-5d", "affect": {"valence": 0.45, "arousal": 0.25}, "energy": 4, "sleep_hours": 7.5, "tags": ["focus"], "note": "", "wants_support": false},
+  {"id": "demo_checkin_10", "at": "@-4d 18:30 local", "day": "@-4d", "affect": {"valence": -0.1, "arousal": -0.3}, "energy": 2, "sleep_hours": 6.5, "tags": ["errands"], "note": "", "wants_support": false},
+  {"id": "demo_checkin_11", "at": "@-3d 08:15 local", "day": "@-3d", "affect": {"valence": 0.6, "arousal": 0.4}, "energy": 4, "sleep_hours": 7.5, "tags": ["writing", "walk"], "note": "", "wants_support": false},
+  {"id": "demo_checkin_12", "at": "@-3d 21:00 local", "day": "@-3d", "affect": {"valence": 0.35, "arousal": -0.45}, "energy": 3, "sleep_hours": null, "tags": ["reading"], "note": "Calm evening", "wants_support": false},
+  {"id": "demo_checkin_13", "at": "@-2d 13:10 local", "day": "@-2d", "affect": {"valence": 0.05, "arousal": 0.2}, "energy": 3, "sleep_hours": 6.5, "tags": [], "note": "", "wants_support": false},
+  {"id": "demo_checkin_14", "at": "@-1d 08:00 local", "day": "@-1d", "affect": {"valence": 0.55, "arousal": 0.3}, "energy": 4, "sleep_hours": 7.0, "tags": ["reading"], "note": "", "wants_support": false},
+  {"id": "demo_checkin_15", "at": "@-1d 22:10 local", "day": "@-1d", "affect": {"valence": 0.4, "arousal": -0.5}, "energy": 3, "sleep_hours": null, "tags": [], "note": "Tired but content", "wants_support": false}
+ ],
+ "focus": [
+  {"id": "demo_focus_review", "day": "@-1d", "started_at": "@-1d 09:00", "ended_at": "@-1d 09:22", "intention": "Clear today's review", "planned_minutes": 25, "focused_minutes": 22, "link": {"kind": "review"}, "distractions": 0, "outcome": "done", "reflection": "Every item, one slip"},
+  {"id": "demo_focus_ethics", "day": "@-3d", "started_at": "@-3d 14:00", "ended_at": "@-3d 14:46", "intention": "Read Ethics I, propositions 1 to 8", "planned_minutes": 50, "focused_minutes": 46, "link": {"kind": "document", "id": "doc_ethics"}, "distractions": 1, "outcome": "partly", "reflection": "Stopped at P6"},
+  {"id": "demo_focus_draft", "day": "@-5d", "started_at": "@-5d 10:00", "ended_at": "@-5d 10:18", "intention": "Draft the semiotics post", "planned_minutes": 25, "focused_minutes": 18, "link": null, "distractions": 3, "outcome": "not_done", "reflection": "Kept checking messages"}
+ ],
+ "capsules": [
+  {"id": "demo_capsule_ready", "written_at": "@-1d 21:50", "written_on": "@-1d", "opens_on": "@+0d", "body": "Tomorrow-you: did the reading group like the mirror question? Look at this sky before you answer.", "attachments": [{"path": "media/attachments/demo-capsule-sky.png", "size": {"width": 480, "height": 320}}], "opened_at": null, "reply": null, "announced": true},
+  {"id": "demo_capsule_year", "written_at": "@-20d 22:05", "written_on": "@-20d", "opens_on": "@+345d", "body": "A year from now: are you still reading one proposition a morning? Which book replaced the Ethics?", "attachments": [], "opened_at": null, "reply": null, "announced": true},
+  {"id": "demo_capsule_opened", "written_at": "@-45d 20:30", "written_on": "@-45d", "opens_on": "@-15d", "body": "Will you have finished the Tractatus by now, or only the ladder?", "attachments": [], "opened_at": "@-15d 09:10", "reply": "Finished it, slower than I feared. The ladder was the point.", "announced": true}
+ ]
+}

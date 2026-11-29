@@ -1,0 +1,9 @@
+{"elements": [
+{"bounds":[12.0,46.0,260.0,211.0],"path":"ws-network-menu/popup-menu","role":"menu"},
+{"bounds":[16.0,50.0,252.0,23.0],"label":"Switch network","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[16.0,75.0,252.0,46.0],"checked":true,"path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[16.0,123.0,252.0,46.0],"path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[16.0,171.0,252.0,46.0],"path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[12.0,221.0,260.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[16.0,227.0,252.0,26.0],"label":"Create network","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false}
+], "version": 1}

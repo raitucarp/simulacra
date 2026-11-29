@@ -474,7 +474,7 @@
     "/fixtures/{name}": {
       "put": {
         "operationId": "putfixturesLoad",
-        "summary": "Loads a named demo data set through the store (not implemented yet).",
+        "summary": "Replaces the whole vault with a demo data set and shows it: demo, busy or empty. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH (what the vault held before is kept beside it).",
         "x-rpc-methods": [
           "fixtures.load"
         ],
@@ -506,8 +506,13 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "description": "Loads a named demo data set through the store (not implemented yet).",
-                "properties": {},
+                "description": "Replaces the whole vault with a demo data set and shows it: demo, busy or empty. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH (what the vault held before is kept beside it).",
+                "properties": {
+                  "now": {
+                    "type": "string",
+                    "description": "RFC 3339 moment the data is dated from; the app's clock stops there (by default the dates count from now and the clock runs)."
+                  }
+                },
                 "title": "fixtures.load"
               }
             }

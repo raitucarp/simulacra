@@ -16,6 +16,7 @@ mod item;
 mod query;
 mod render;
 mod rows;
+mod size;
 pub mod post_ids;
 pub mod rules;
 mod spec;

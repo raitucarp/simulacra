@@ -31,6 +31,12 @@ name = "devapi-client"
 path = "src/bin/devapi_client/main.rs"
 required-features = ["codegen", "dev-api"]
 
+# The documentation screenshots (WS2): `cargo run --features codegen --bin docs-capture` (docs/capture/README.md).
+[[bin]]
+name = "docs-capture"
+path = "src/bin/docs_capture.rs"
+required-features = ["codegen", "dev-api"]
+
 [[bin]]
 name = "illustration-refs"
 path = "src/bin/illustration_refs.rs"

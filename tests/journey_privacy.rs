@@ -15,6 +15,9 @@ const CLOSED: &[&str] = &[
     "src/ui/features/shell/handlers/insights.rs", "src/ui/features/shell/handlers/semantic_index.rs", "src/ui/features/shell/handlers/data_export.rs",
     "src/devapi",
 ];
+/// The one reader in a closed tree: the test that the demo set holds its (made-up) cycles. The
+/// fixtures themselves only write them, into a database of their own.
+const READS_DEMO_DATA: (&str, &str) = ("src/devapi/fixtures/tests.rs", "load_journey");
 
 fn rust_files(path: &Path, out: &mut Vec<PathBuf>) {
     if path.is_file() {
@@ -37,7 +40,8 @@ fn nothing_public_reads_the_journey() {
     let mut found = Vec::new();
     for file in files {
         let source = fs::read_to_string(&file).expect("a source file");
-        found.extend(FORBIDDEN.iter().filter(|word| source.contains(*word)).map(|word| format!("{}: {word}", file.display())));
+        let demo = file == Path::new(READS_DEMO_DATA.0);
+        found.extend(FORBIDDEN.iter().filter(|word| source.contains(**word) && !(demo && **word == READS_DEMO_DATA.1)).map(|word| format!("{}: {word}", file.display())));
     }
     assert!(found.is_empty(), "the Journey leaks into:\n{}", found.join("\n"));
 }

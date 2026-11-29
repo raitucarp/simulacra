@@ -40,20 +40,28 @@
   "width": 825
  },
  "appearance-icon-sets": {
-  "height": 681,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
+ },
+ "appearance-illustrations": {
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "appearance-licences": {
-  "height": 173,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "appearance-mode": {
   "height": 200,
   "width": 842
  },
  "appearance-pane": {
-  "height": 900,
-  "width": 1440
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "appearance-reading-comfort": {
   "height": 164,
@@ -108,8 +116,9 @@
   "width": 1176
  },
  "arena-saved": {
-  "height": 183,
-  "width": 724
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "arena-spend-confirm": {
   "height": 198,
@@ -189,19 +198,27 @@
  },
  "composer-modal-new": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "composer-modal-quote": {
-  "height": 399,
-  "width": 580
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "composer-modal-reply": {
-  "height": 348,
-  "width": 580
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "composer-modal-thread": {
   "height": 535,
   "width": 580
+ },
+ "composer-more-menu": {
+  "height": 150,
+  "light": true,
+  "width": 172
  },
  "composer-preview": {
   "height": 348,
@@ -212,8 +229,9 @@
   "width": 580
  },
  "composer-scheduled-sheet": {
-  "height": 298,
-  "width": 621
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "composer-split-into-thread": {
   "height": 333,
@@ -453,6 +471,7 @@
  },
  "graph-overview": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "graph-selected": {
@@ -549,6 +568,7 @@
  },
  "insights-overview": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "insights-radar": {
@@ -604,8 +624,9 @@
   "width": 968
  },
  "journal-capsules": {
-  "height": 374,
-  "width": 968
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "journal-checkin": {
   "height": 373,
@@ -617,11 +638,13 @@
  },
  "journal-entries": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "journal-focus-log": {
-  "height": 671,
-  "width": 968
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "journal-focus-mode": {
   "height": 900,
@@ -645,6 +668,7 @@
  },
  "journal-mood": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "journal-support": {
@@ -653,6 +677,32 @@
  },
  "journal-today": {
   "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "journey-cabinet": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "journey-character": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "journey-forest": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "journey-pomodoro": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "journey-quests": {
+  "height": 900,
+  "light": true,
   "width": 1440
  },
  "lab-beliefs-tab": {
@@ -673,6 +723,7 @@
  },
  "lab-overview": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "lab-persona-card": {
@@ -696,8 +747,9 @@
   "width": 664
  },
  "lifecycle-auto-delete-submenu": {
-  "height": 144,
-  "width": 330
+  "height": 633,
+  "light": true,
+  "width": 441
  },
  "lifecycle-countdown-chip": {
   "height": 40,
@@ -715,6 +767,36 @@
   "height": 900,
   "width": 1440
  },
+ "menu-post-archive-automatically": {
+  "height": 572,
+  "light": true,
+  "width": 441
+ },
+ "menu-post-challenge": {
+  "height": 402,
+  "light": true,
+  "width": 548
+ },
+ "menu-post-explore": {
+  "height": 334,
+  "light": true,
+  "width": 587
+ },
+ "menu-post-organize": {
+  "height": 521,
+  "light": true,
+  "width": 441
+ },
+ "menu-post-share": {
+  "height": 362,
+  "light": true,
+  "width": 371
+ },
+ "menu-post-understand": {
+  "height": 334,
+  "light": true,
+  "width": 339
+ },
  "network-create-dialog": {
   "height": 186,
   "width": 452
@@ -728,20 +810,23 @@
   "width": 452
  },
  "network-popover": {
-  "height": 255,
-  "width": 260
+  "height": 235,
+  "light": true,
+  "width": 284
  },
  "network-switcher": {
   "height": 40,
   "width": 241
  },
  "palette-blank": {
-  "height": 510,
-  "width": 652
+  "height": 506,
+  "light": true,
+  "width": 640
  },
  "palette-commands-mode": {
-  "height": 510,
-  "width": 652
+  "height": 506,
+  "light": true,
+  "width": 640
  },
  "palette-empty": {
   "height": 281,
@@ -756,8 +841,9 @@
   "width": 650
  },
  "palette-search": {
-  "height": 366,
-  "width": 650
+  "height": 360,
+  "light": true,
+  "width": 640
  },
  "palette-semantic-mode": {
   "height": 140,
@@ -952,8 +1038,9 @@
   "width": 928
  },
  "review-post-learn-menu": {
-  "height": 303,
-  "width": 389
+  "height": 437,
+  "light": true,
+  "width": 431
  },
  "review-quiz-choice": {
   "height": 608,
@@ -976,8 +1063,9 @@
   "width": 704
  },
  "review-session-prompt": {
-  "height": 318,
-  "width": 704
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "review-session-revealed": {
   "height": 425,
@@ -993,6 +1081,7 @@
  },
  "review-today": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "search-chips": {
@@ -1021,6 +1110,7 @@
  },
  "search-page": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "search-related-thoughts": {
@@ -1029,6 +1119,7 @@
  },
  "search-results": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "search-similar-sheet": {
@@ -1040,28 +1131,32 @@
   "width": 653
  },
  "settings-advanced": {
-  "height": 374,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-agents": {
-  "height": 761,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-agents-scheduler-status": {
   "height": 104,
   "width": 825
  },
  "settings-ai-provider": {
-  "height": 481,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-ai-requests-budget": {
   "height": 393,
   "width": 842
  },
  "settings-code": {
-  "height": 762,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-compact": {
   "height": 900,
@@ -1084,44 +1179,57 @@
   "width": 842
  },
  "settings-embeddings": {
-  "height": 802,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-footer-unsaved": {
   "height": 53,
   "width": 857
  },
  "settings-general": {
-  "height": 659,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-images": {
-  "height": 431,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-import": {
-  "height": 431,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
+ },
+ "settings-journey": {
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-learning": {
-  "height": 820,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-notifications": {
-  "height": 436,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-privacy-data": {
-  "height": 859,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-rail": {
   "height": 760,
   "width": 222
  },
  "settings-reading-writing": {
-  "height": 1082,
-  "width": 857
+  "height": 760,
+  "light": true,
+  "width": 1080
  },
  "settings-row-modified": {
   "height": 58,
@@ -1131,9 +1239,19 @@
   "height": 900,
   "width": 1440
  },
+ "settings-shortcuts": {
+  "height": 760,
+  "light": true,
+  "width": 1080
+ },
  "settings-window": {
   "height": 900,
   "width": 1440
+ },
+ "shell-app-menu": {
+  "height": 234,
+  "light": true,
+  "width": 152
  },
  "shell-appearance-tooltip": {
   "height": 83,
@@ -1148,15 +1266,18 @@
   "width": 319
  },
  "shell-language-popover": {
-  "height": 418,
-  "width": 220
+  "height": 335,
+  "light": true,
+  "width": 164
  },
  "shell-layout-compact": {
-  "height": 700,
-  "width": 820
+  "height": 800,
+  "light": true,
+  "width": 760
  },
  "shell-layout-medium": {
   "height": 800,
+  "light": true,
   "width": 1100
  },
  "shell-mini-graph": {
@@ -1164,12 +1285,14 @@
   "width": 319
  },
  "shell-new-menu": {
-  "height": 221,
-  "width": 238
+  "height": 350,
+  "light": true,
+  "width": 252
  },
  "shell-persona-lab-active": {
-  "height": 862,
-  "width": 1199
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "shell-rail-tooltip": {
   "height": 292,
@@ -1184,8 +1307,9 @@
   "width": 319
  },
  "shell-shortcut-sheet": {
-  "height": 639,
-  "width": 1004
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "shell-sidebar-expanded": {
   "height": 862,
@@ -1245,10 +1369,17 @@
  },
  "shell-window-arabic": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "shell-window-overview": {
   "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "start-guide-card": {
+  "height": 900,
+  "light": true,
   "width": 1440
  },
  "start-settings-welcome-tour": {
@@ -1273,6 +1404,7 @@
  },
  "start-welcome": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "tasks-filters": {
@@ -1281,6 +1413,7 @@
  },
  "tasks-page": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "thinking-actions-menu": {
@@ -1341,11 +1474,23 @@
  },
  "thread-inspector": {
   "height": 862,
-  "width": 679
+  "light": true,
+  "width": 680
  },
  "thread-references-menu": {
-  "height": 178,
-  "width": 231
+  "height": 180,
+  "light": true,
+  "width": 236
+ },
+ "timeline-busy": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "timeline-empty": {
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "tools-actions-choices": {
   "height": 134,
@@ -1360,24 +1505,27 @@
   "width": 761
  },
  "tools-actions-submenu": {
-  "height": 676,
-  "width": 404
+  "height": 334,
+  "light": true,
+  "width": 335
  },
  "tools-ask-room-answers": {
   "height": 466,
   "width": 679
  },
  "tools-audience-submenu": {
-  "height": 152,
-  "width": 364
+  "height": 482,
+  "light": true,
+  "width": 371
  },
  "tools-branch-sheet": {
   "height": 299,
   "width": 622
  },
  "tools-collection-submenu": {
-  "height": 121,
-  "width": 468
+  "height": 521,
+  "light": true,
+  "width": 441
  },
  "tools-correction-banner": {
   "height": 315,
@@ -1444,11 +1592,13 @@
   "width": 622
  },
  "tools-post-menu": {
-  "height": 368,
-  "width": 143
+  "height": 334,
+  "light": true,
+  "width": 195
  },
  "tools-saved-view": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "tools-series-sheet": {
@@ -1485,6 +1635,7 @@
  },
  "vault-editor": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "vault-editor-problems": {
@@ -1496,11 +1647,13 @@
   "width": 760
  },
  "vault-empty": {
-  "height": 384,
-  "width": 1199
+  "height": 900,
+  "light": true,
+  "width": 1440
  },
  "vault-entry": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "vault-entry-citations": {
@@ -1533,6 +1686,7 @@
  },
  "vault-overview": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "vault-post-sources": {
@@ -1541,6 +1695,7 @@
  },
  "vault-reader": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "vault-shelf-card": {
@@ -1548,8 +1703,9 @@
   "width": 148
  },
  "vault-sort-menu": {
-  "height": 182,
-  "width": 159
+  "height": 284,
+  "light": true,
+  "width": 161
  },
  "vault-sources-sidebar": {
   "height": 86,
@@ -1557,6 +1713,7 @@
  },
  "vault-subject-index": {
   "height": 900,
+  "light": true,
   "width": 1440
  },
  "vault-subject-tree": {
@@ -1656,7 +1813,8 @@
   "width": 696
  },
  "view-switcher-thread": {
-  "height": 42,
-  "width": 679
+  "height": 569,
+  "light": true,
+  "width": 244
  }
 }

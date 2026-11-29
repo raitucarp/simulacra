@@ -1,0 +1,13 @@
+{"elements": [
+{"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
+{"bounds":[1000.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[1062.0,786.0,181.0,32.0],"label":"Save & Apply Settings","path":"gpui_base::button::Button/btn-save-settings","role":"button"},
+{"bounds":[1118.0,559.0,125.0,24.0],"label":"Add credential","path":"gpui_base::button::Button/settings-credential-add","role":"button"},
+{"bounds":[1186.0,656.0,20.0,20.0],"description":"Edit","path":"gpui_base::button::Button/settings-credential-edit-cred_localstub","role":"button"},
+{"bounds":[1210.0,656.0,20.0,20.0],"description":"Remove","path":"gpui_base::button::Button/settings-credential-remove-cred_localstub","role":"button"},
+{"bounds":[428.0,332.0,786.0,20.0],"label":"Paste the API key","path":"input/input-state#2","placeholder":"Paste the API key","role":"password_input"},
+{"bounds":[1220.0,336.0,12.0,12.0],"label":"Show password","path":"gpui_base::button::Button/toggle-mask","role":"button"},
+{"bounds":[428.0,478.0,804.0,20.0],"label":"Model Identifier (e.g. gemini-4-hydrogen)","path":"input/input-state#3","placeholder":"Model Identifier (e.g. gemini-4-hydrogen)","role":"text_input","value":"stub-thinker"},
+{"bounds":[428.0,405.0,804.0,20.0],"label":"http://localhost:8000/v1/chat/completions","path":"input/input-state#4","placeholder":"http://localhost:8000/v1/chat/completions","role":"text_input","value":"http://127.0.0.1:8765/v1/chat/completions"}
+], "version": 1}

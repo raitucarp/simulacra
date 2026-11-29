@@ -5,12 +5,16 @@ mod app;
 mod appearance;
 mod collect;
 mod data;
+mod fixtures;
 mod input;
 mod nav;
 mod snapshot;
 mod tree;
 mod wait;
 mod window;
+
+#[cfg(any(test, feature = "codegen"))]
+pub(crate) use nav::TABS;
 
 use crate::devapi::dispatch::Outcome;
 use crate::devapi::error::{DevError, DevResult};
@@ -50,7 +54,8 @@ fn call(name: &str, params: &Params, cx: &mut App) -> DevResult<Value> {
         "nav" | "settings" if matches!(name, "settings.get" | "settings.set") => data::call(name, params, cx),
         "nav" | "settings" | "post" | "composer" | "palette" => nav::call(name, params, cx),
         "commands" if name == "commands.run" => nav::call(name, params, cx),
-        "commands" | "actions" | "state" | "posts" | "networks" | "fixtures" => data::call(name, params, cx),
+        "commands" | "actions" | "state" | "posts" | "networks" => data::call(name, params, cx),
+        "fixtures" => fixtures::load(params, cx),
         _ => Err(DevError::internal(format!("{name} has no UI-thread handler"))),
     }
 }

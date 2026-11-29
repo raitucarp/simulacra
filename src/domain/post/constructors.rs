@@ -3,7 +3,6 @@
 use super::{visible_text_len, Post, MAX_POST_CHARS};
 use crate::domain::ids::{NetworkId, PostId, ProfileId};
 use crate::error::{AppError, Result};
-use jiff::Timestamp;
 
 impl Post {
     /// Backwards-compatible constructor for standard thought posts.
@@ -72,7 +71,7 @@ impl Post {
             network_id: network_id.into(),
             author_id: author.into(),
             content: trimmed.to_string(),
-            created_at: Timestamp::now(),
+            created_at: crate::time::now(),
             likes: 0, is_liked: false, replies_count: 0,
             mentions,
             linked_posts,

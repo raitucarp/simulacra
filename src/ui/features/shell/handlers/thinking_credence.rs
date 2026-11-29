@@ -7,7 +7,6 @@ use super::super::view::AppView;
 use crate::domain::thinking::credence::{clamp_percent, Credence, Outcome};
 use crate::domain::PostId;
 use crate::ui::features::thinking::credence::{CredenceChip, CredenceEvent, CredencePane, CredenceSource};
-use jiff::Timestamp;
 use gpui_kit::*;
 use std::rc::Rc;
 
@@ -32,7 +31,7 @@ impl AppView {
             CredenceEvent::SetDue(id, preset) => self.change_credence(&id, |c| Some(c.with_due(preset.map(|p| p.date_from(today))))),
             CredenceEvent::Resolve(id, outcome) => {
                 let note = self.thinking.note.read(cx).value().trim().to_string();
-                self.change_credence(&id, |c| Some(c.resolved(outcome, &note, Timestamp::now())));
+                self.change_credence(&id, |c| Some(c.resolved(outcome, &note, crate::time::now())));
                 self.thinking.note.update(cx, |input, cx| input.set_value("", window, cx));
             }
             CredenceEvent::Reopen(id) => self.change_credence(&id, |c| Some(c.reopened())),
@@ -46,14 +45,14 @@ impl AppView {
 
     /// Resolves an open prediction from the Calibration view's list (no note).
     pub(super) fn resolve_prediction(&mut self, id: PostId, outcome: Outcome, cx: &mut Context<Self>) {
-        self.change_credence(&id, |c| Some(c.resolved(outcome, "", Timestamp::now())));
+        self.change_credence(&id, |c| Some(c.resolved(outcome, "", crate::time::now())));
         cx.notify();
     }
 
     /// Applies `change` to the post's credence (a new one at even odds when there is none);
     /// `None` removes it. The result is saved at once.
     fn change_credence(&mut self, id: &PostId, change: impl FnOnce(Credence) -> Option<Credence>) {
-        let current = self.thinking.credences.get(id).cloned().unwrap_or_else(|| Credence::new(id.clone(), EVEN_ODDS, Timestamp::now()));
+        let current = self.thinking.credences.get(id).cloned().unwrap_or_else(|| Credence::new(id.clone(), EVEN_ODDS, crate::time::now()));
         let vault = self.state.db.as_ref();
         match change(current) {
             Some(next) => {

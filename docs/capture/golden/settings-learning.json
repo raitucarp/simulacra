@@ -1,0 +1,18 @@
+{"elements": [
+{"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
+{"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[1099.0,220.0,20.0,20.0],"description":"Decrease","path":"gpui_base::button::Button/settings-row-learning.daily_review_limit-down","role":"button"},
+{"bounds":[1207.0,220.0,20.0,20.0],"description":"Increase","path":"gpui_base::button::Button/settings-row-learning.daily_review_limit-up","role":"button"},
+{"bounds":[1099.0,334.0,20.0,20.0],"description":"Decrease","path":"gpui_base::button::Button/settings-row-learning.desired_retention-down","role":"button"},
+{"bounds":[1207.0,334.0,20.0,20.0],"description":"Increase","path":"gpui_base::button::Button/settings-row-learning.desired_retention-up","role":"button"},
+{"bounds":[1099.0,277.0,20.0,20.0],"description":"Decrease","path":"gpui_base::button::Button/settings-row-learning.new_cards_per_day-down","role":"button"},
+{"bounds":[1207.0,277.0,20.0,20.0],"description":"Increase","path":"gpui_base::button::Button/settings-row-learning.new_cards_per_day-up","role":"button"},
+{"bounds":[1099.0,500.0,20.0,20.0],"description":"Decrease","disabled":true,"path":"gpui_base::button::Button/settings-row-learning.reminder_hour-down","role":"button"},
+{"bounds":[1207.0,500.0,20.0,20.0],"description":"Increase","disabled":true,"path":"gpui_base::button::Button/settings-row-learning.reminder_hour-up","role":"button"},
+{"bounds":[1099.0,723.0,20.0,20.0],"description":"Decrease","disabled":true,"path":"gpui_base::button::Button/settings-row-learning.weekly_review_hour-down","role":"button"},
+{"bounds":[1207.0,723.0,20.0,20.0],"description":"Increase","disabled":true,"path":"gpui_base::button::Button/settings-row-learning.weekly_review_hour-up","role":"button"},
+{"bounds":[1148.0,664.0,82.0,24.0],"disabled":true,"label":"Sunday","path":"gpui_base::button::Button/settings-row-learning.weekly_review_day-menu","role":"button"},
+{"bounds":[1194.0,443.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-learning.review_reminder-switch","role":"switch"},
+{"bounds":[1194.0,609.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-learning.weekly_review_reminder-switch","role":"switch"}
+], "version": 1}

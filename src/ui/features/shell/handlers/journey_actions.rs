@@ -10,7 +10,6 @@ use crate::ui::features::settings::{SettingsCommand, SettingsTab};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::WindowExt;
 use gpui_kit::*;
-use jiff::Timestamp;
 use rust_i18n::t;
 
 impl AppView {
@@ -46,7 +45,7 @@ impl AppView {
                 self.edit_preference(SettingField::Journey(JourneyField::Class), SettingValue::Choice(key), window, cx);
             }
             JourneyAction::TakeRoad { line, node, choice } => {
-                let step = self.journey.journey.take_road(line, &node, &choice, Timestamp::now());
+                let step = self.journey.journey.take_road(line, &node, &choice, crate::time::now());
                 if let Some(db) = self.state.db.as_ref() {
                     let _ = db.save_journey_quests(step.records);
                 }
@@ -63,7 +62,7 @@ impl AppView {
             return;
         }
         self.settings_ui.confirming = None;
-        self.journey.journey.reset(Timestamp::now());
+        self.journey.journey.reset(crate::time::now());
         if let Some(db) = self.state.db.as_ref() {
             let _ = db.reset_journey(self.journey.journey.profile.clone());
         }

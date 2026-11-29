@@ -10,6 +10,9 @@ rust_i18n::i18n!("locales", fallback = "en", backend = crate::i18n::VisualArabic
 
 pub mod agent;
 pub mod devapi; // WS1: the developer-mode API (feature `dev-api`)
+// WS2: the documentation screenshots (`docs-capture`; the shot lists are checked by tests).
+#[cfg(all(feature = "dev-api", any(test, feature = "codegen")))]
+pub mod docs_capture;
 pub mod domain;
 pub mod error;
 pub mod i18n;

@@ -4,7 +4,7 @@
 
 use super::SidebarCallbacks;
 use crate::ui::features::command_palette::{spec, CommandId};
-use crate::ui::menus::{command_item, MenuItem, MenuSection, MenuSpec};
+use crate::ui::menus::{command_item, named_command_item, MenuItem, MenuSection, MenuSpec};
 
 use CommandId as C;
 
@@ -33,6 +33,6 @@ fn through(item: MenuItem, id: CommandId, callbacks: &SidebarCallbacks) -> MenuI
 
 /// The menu of the place `open` opens.
 pub(super) fn nav_menu_spec(open: CommandId, callbacks: &SidebarCallbacks) -> MenuSpec {
-    let jumps = jump_list(open).iter().copied().filter(|id| spec(*id).is_listed()).map(|id| through(command_item(id), id, callbacks));
+    let jumps = jump_list(open).iter().copied().filter(|id| spec(*id).is_listed()).map(|id| through(named_command_item(id), id, callbacks));
     MenuSpec::new().section(MenuSection::new().entry(through(command_item(open), open, callbacks))).section(MenuSection::new().entries(jumps))
 }

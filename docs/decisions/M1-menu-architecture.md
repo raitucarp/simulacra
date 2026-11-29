@@ -171,12 +171,14 @@ App menu (☰, title bar; every entry a registry command with its shortcut)
                    Post ▸      the commands on the open thought (actions, find similar, learn,
                                bookmark, pin, debate, thought experiment)
                    View ▸      sidebars ─ outline · argument map ─ appearance
-                   Go ▸        [Places] the ten screens [Lists] inbox · saved · scheduled · open questions
-                               [Switch] network · persona
+                   Go ▸        [Places] eight screens by name [Practice] Review · Journal · Journey
+                               [Lists] inbox · saved · scheduled · open questions [Switch] network · persona
                    Tools ▸     [Search] search · by meaning · command palette [Thinking] … [Practice] …
-                   Insights ▸  [The network] … [Your thinking] …
+                               [Journey] quests · cabinet · forest · Pomodoro   (while Journey is on)
+                   Insights ▸  [The network] … [Your thinking] …   (each view by name)
                    ─────
-                   Help ▸      Keyboard shortcuts · Replay welcome · Settings
+                   Help ▸      [Guides] how this screen works · replay welcome · show guides
+                               ───── Keyboard shortcuts · Settings
 ```
 
 The app menu uses the shared model in a title-bar dropdown on every platform rather than
@@ -282,3 +284,13 @@ this table in the documentation workstream.
   sentence case.
 - **Vault sort**: an Order section shows and sets the direction; choosing the current key
   again still reverses it, as before.
+
+## Limits of the kit's menus (gpui-kit 0.10)
+
+Seen in the menu check, and left as they are until the kit offers a way:
+
+- A submenu is placed by the window's edge only, so a third level can cover the first.
+- When a submenu opens to the left, Left enters it and Right does nothing (Down, Enter and
+  Escape work as usual).
+- Rows drawn as elements (red items, rows with a detail line) carry no accessible name.
+- A right click on a text field on Windows opens the system's own text menu.

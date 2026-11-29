@@ -13,7 +13,6 @@ use crate::ui::features::mind_graph::viewport::Frame;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::Icon;
-use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
 const SCROLL_ID: &str = "journey-map-scroll";
@@ -73,7 +72,7 @@ impl JourneyPanel {
         let disc = node_disc(icon, colour, shown, theme);
         let title = quest_title(node);
         let label_height = theme.font_size_2xs * theme.line_height_body;
-        let label = div().h(label_height).w(theme.journey_map_label_width).line_height(label_height).text_size(theme.font_size_2xs).text_center().truncate().text_color(if hidden { theme.text_muted } else { theme.text_primary }).child(title.clone());
+        let label = div().h(label_height).w(theme.journey_map_label_width).line_height(label_height).text_size(theme.font_size_2xs).text_center().truncate().text_color(if hidden { theme.text_secondary } else { theme.text_primary }).child(title.clone());
         let (x, y) = centre(node, first_row);
         let (left, top) = (theme.journey_map_column * x - theme.journey_map_column / HALF, theme.journey_map_row * y - theme.journey_map_row / HALF);
         let button = div()
@@ -89,7 +88,6 @@ impl JourneyPanel {
             .justify_center()
             .gap(theme.spacing_3xs)
             .cursor_pointer()
-            .when(hidden, |button| button.opacity(theme.vault_muted_opacity))
             .tooltip(move |window, cx| Tooltip::new(title.clone()).build(window, cx))
             .on_click(cx.listener(move |panel, _, _, cx| panel.show_node(node.id, cx)))
             // As tall as the label, so the disc sits in the middle of its cell, on the roads.
@@ -117,7 +115,7 @@ fn node_disc(icon: LucideIcon, colour: Rgba, shown: bool, theme: &ThemeTokens) -
 /// The icon and colour of a node's state (never the colour alone).
 fn node_look(state: NodeState, theme: &ThemeTokens) -> (LucideIcon, Rgba) {
     match state {
-        NodeState::Ahead => (LucideIcon::Lock, theme.border_strong),
+        NodeState::Ahead => (LucideIcon::Lock, theme.text_muted),
         NodeState::Active => (LucideIcon::Compass, theme.accent_brand),
         NodeState::Choosing => (LucideIcon::Split, theme.accent_dialectic),
         NodeState::Done => (LucideIcon::Check, theme.accent_success),

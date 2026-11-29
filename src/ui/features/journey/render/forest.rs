@@ -7,6 +7,7 @@ use super::super::panel::JourneyPanel;
 use super::super::text::{link_label, tr};
 use crate::domain::journey::forest::{groves, Grove, Tree};
 use crate::domain::journey::pomodoro::PomodoroLink;
+use crate::theme::Gradient;
 use crate::ui::components::DevId;
 use crate::ui::dev_ids;
 use crate::ui::features::day_filter::{format_day, month_label};
@@ -41,7 +42,7 @@ impl JourneyPanel {
         let count = t!("journey.forest.total", count = trees.len()).to_string();
         surface(theme)
             .child(div().w_full().flex().justify_between().child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(title)).child(caption(count, theme)))
-            .child(div().w_full().flex().flex_wrap().items_end().gap(theme.spacing_2xs).children(trees))
+            .child(div().w_full().flex().flex_wrap().items_end().justify_center().gap(theme.spacing_2xs).p(theme.spacing_sm).rounded(theme.radius_md).bg(theme.gradient(Gradient::Backdrop)).children(trees))
     }
 
     /// The trees planted on `day`.

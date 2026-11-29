@@ -12,7 +12,7 @@ default-run = "simulacra"
 # `-kit`, `-process` and `-simpack`, see tools/illustrations/README.md) and the library module they share
 # (`simulacra::illustration_tools`); never needed to build or test the app.
 codegen = ["dep:resvg", "dep:libwebp-sys"]
-# The developer-mode API (`src/devapi`, exported references in `docs/public/dev-api/`): window
+# The developer-mode API (`src/devapi`, exported references in `docs/developer/dev-api/`): window
 # and element snapshots, the UI tree and input over REST, GraphQL and JSON-RPC (HTTP, WebSocket
 # and raw TCP). Compiled in by default, it stays off at run time until Settings › Advanced ›
 # Developer mode (or SIMULACRA_DEV_API=1) turns it on; `--no-default-features` leaves it out.

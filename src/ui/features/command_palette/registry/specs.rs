@@ -65,10 +65,10 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoReview, I::GraduationCap),
     screen(C::GoInsights, I::ChartColumn),
     screen(C::GoJournal, I::NotebookPen),
+    screen(C::GoJourney, I::Compass), // WS4
     screen(C::GoArena, I::Swords),
     screen(C::GoTasks, I::ListChecks), // D9
     screen(C::GoSearch, I::Search), // Q4
-    screen(C::GoJourney, I::Compass), // WS4
     action(C::NewThread, I::MessageSquarePlus, Ready),
     action(C::NewNote, I::StickyNote, Ready),
     action(C::ImportFile, I::FileUp, Ready),

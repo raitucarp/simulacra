@@ -70,16 +70,7 @@ impl JourneyPanel {
         let (icon, colour) = node_look(state, theme);
         let shown = self.shown_node().is_some_and(|shown| shown.id == node.id);
         let hidden = state == NodeState::Ahead;
-        let disc = div()
-            .size(theme.journey_map_node)
-            .rounded(theme.radius_full)
-            .flex()
-            .items_center()
-            .justify_center()
-            .bg(theme.bg_elevated)
-            .border(theme.journey_map_edge)
-            .border_color(if shown { theme.text_primary } else { colour })
-            .child(Icon::new(icon).size(theme.icon_size_md).text_color(colour));
+        let disc = node_disc(icon, colour, shown, theme);
         let title = quest_title(node);
         let label_height = theme.font_size_2xs * theme.line_height_body;
         let label = div().h(label_height).w(theme.journey_map_label_width).line_height(label_height).text_size(theme.font_size_2xs).text_center().truncate().text_color(if hidden { theme.text_muted } else { theme.text_primary }).child(title.clone());
@@ -107,6 +98,20 @@ impl JourneyPanel {
             .child(label);
         observed(button).into_any_element()
     }
+}
+
+/// The round button of a node, ringed while it is the one shown.
+fn node_disc(icon: LucideIcon, colour: Rgba, shown: bool, theme: &ThemeTokens) -> impl IntoElement {
+    div()
+        .size(theme.journey_map_node)
+        .rounded(theme.radius_full)
+        .flex()
+        .items_center()
+        .justify_center()
+        .bg(theme.bg_elevated)
+        .border(theme.journey_map_edge)
+        .border_color(if shown { theme.text_primary } else { colour })
+        .child(Icon::new(icon).size(theme.icon_size_md).text_color(colour))
 }
 
 /// The icon and colour of a node's state (never the colour alone).

@@ -90,6 +90,20 @@ fn title_matches_carry_highlight_positions() {
 }
 
 #[test]
+fn a_screen_comes_first_once_its_name_is_typed() {
+    let mut all = items();
+    all.push(item(PaletteTarget::Command(CommandId::JourneyQuests), PaletteGroup::Commands, "Journey: quests", "story"));
+    all.push(item(PaletteTarget::Command(CommandId::GoJourney), PaletteGroup::Screens, "Go to Journey", "levels"));
+    let first = |text: &str| {
+        let groups = rank(&all, &parse_query(text), &PaletteHistory::default());
+        all[groups[0].items[0].index].title.clone()
+    };
+    assert_eq!(first("journ"), "Go to Journey");
+    assert_eq!(first("quests"), "Journey: quests");
+    assert_eq!(first("jo"), "Journey: quests", "two letters name nothing yet");
+}
+
+#[test]
 fn past_uses_lift_a_result() {
     let all = items();
     let query = parse_query("t");

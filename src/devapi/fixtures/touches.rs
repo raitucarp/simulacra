@@ -1,0 +1,46 @@
+//! What happened to posts after they were written, through the store's own methods.
+
+use super::failed;
+use crate::domain::post::garden::Maturity;
+use crate::domain::PostId;
+use crate::error::Result;
+use crate::state::store::PostEdit;
+use crate::state::AppState;
+use jiff::Timestamp;
+use serde::Deserialize;
+
+#[derive(Deserialize)]
+#[serde(tag = "do", rename_all = "snake_case")]
+pub(super) enum Touch {
+    Garden { post: PostId, stage: Maturity, at: Timestamp },
+    Series {
+        post: PostId,
+        title: String,
+        #[serde(default)]
+        goal: Option<u32>,
+    },
+    Question { post: PostId },
+    /// Ticks the `index`-th to-do.
+    Tick { post: PostId, index: usize, at: Timestamp },
+    Edit { post: PostId, text: String, note: String, at: Timestamp },
+}
+
+impl Touch {
+    pub fn apply(self, state: &mut AppState, now: Timestamp) -> Result<()> {
+        let at = match &self {
+            Self::Garden { at, .. } | Self::Tick { at, .. } | Self::Edit { at, .. } => *at,
+            Self::Series { .. } | Self::Question { .. } => now,
+        };
+        crate::time::with_now(at, || match self {
+            Self::Garden { post, stage, at } => state.set_garden(&post, Some(stage), at).map(|_| ()),
+            Self::Series { post, title, goal } => state.add_to_series(&post, &title, goal).map(|_| ()),
+            Self::Question { post } => state.set_question(&post, true),
+            Self::Tick { post, index, .. } => state.toggle_todo(&post, index).map(|_| ()),
+            Self::Edit { post, text, note, at } => {
+                let edit = PostEdit { note, ..PostEdit::text(text) };
+                let revision = state.edit_post_version(&post, &edit, at)?;
+                revision.map(|_| ()).ok_or_else(|| failed(format!("the edit of {} changes nothing", post.as_str())))
+            }
+        })
+    }
+}

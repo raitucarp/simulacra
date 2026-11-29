@@ -10,11 +10,13 @@
 //!
 //! The parsers accept these forms and `jiff`'s own.
 
+mod clock;
 mod rfc3339;
 pub mod serde_offset;
 #[cfg(test)]
 mod tests;
 
+pub use clock::{fix_now, now, with_now};
 pub use rfc3339::{offset_rfc3339, parse_offset, parse_timestamp, rfc3339};
 
 use jiff::civil::Date;
@@ -29,9 +31,9 @@ pub const fn days(n: i64) -> SignedDuration {
     SignedDuration::from_secs(n * SECONDS_PER_DAY)
 }
 
-/// The current moment in the operating system's time zone.
+/// The current moment ([`now`]) in the operating system's time zone.
 pub fn local_now() -> ZonedDateTime {
-    ZonedDateTime::now()
+    local(now())
 }
 
 /// `at` in the operating system's time zone.

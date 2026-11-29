@@ -12,6 +12,7 @@ pub mod color;
 pub mod derive;
 pub mod gradient;
 pub mod kit;
+pub mod menu;
 pub mod palette;
 pub mod palettes;
 pub mod registry;

@@ -1,0 +1,93 @@
+{
+ "goals": [
+  {"id": "goal_demo_ethics", "network_id": "net_philosophy", "title": "Read the Ethics to the end", "why": "To see whether the proof style changes what I think, or only how I say it.", "target": "@+33d",
+   "links": [{"kind": "document", "id": "doc_ethics"}, {"kind": "concept", "name": "substance"}, {"kind": "concept", "name": "affect"}, {"kind": "thread", "root_id": "demo_p08"}],
+   "tasks": [{"id": "task_demo_1", "text": "Part II, propositions 1 to 13", "done": true, "added_on": "@-20d", "done_on": "@-6d"},
+             {"id": "task_demo_2", "text": "Write back the scholium of II p7", "done": true, "added_on": "@-13d", "done_on": "@-2d"},
+             {"id": "task_demo_3", "text": "Part III, definitions of the affects", "done": false, "added_on": "@-6d", "done_on": null}],
+   "completed": false, "created_on": "@-40d", "created_at": "@-40d 09:10"},
+  {"id": "goal_demo_attention", "network_id": "net_philosophy", "title": "An essay on attention", "why": "Weil and the scroll bar: I owe myself an argument, not a mood.", "target": "@+12d",
+   "links": [{"kind": "post", "id": "demo_p03"}, {"kind": "document", "id": "doc_demo_attention"}, {"kind": "concept", "name": "attention"}],
+   "tasks": [{"id": "task_demo_4", "text": "Outline in one page", "done": true, "added_on": "@-9d", "done_on": "@-4d"},
+             {"id": "task_demo_5", "text": "First draft", "done": false, "added_on": "@-4d", "done_on": null}],
+   "completed": false, "created_on": "@-15d", "created_at": "@-15d 18:25"}
+ ],
+ "palaces": [
+  {"id": "palace_demo_ethics", "network_id": "net_philosophy", "name": "The Ethics, walked",
+   "rooms": [{"id": "room_demo_hall", "name": "Part I", "kind": "hall", "loci": [
+     {"slot": 0, "name": "", "placement": {"target": {"kind": "item", "id": "item_demo_substance"}, "cue": "A door that opens into itself", "image": null}},
+     {"slot": 1, "name": "", "placement": {"target": {"kind": "item", "id": "item_demo_mode"}, "cue": "A mirror wearing the room as a coat", "image": null}},
+     {"slot": 2, "name": "", "placement": null}]},
+    {"id": "room_demo_library", "name": "Part II", "kind": "library", "loci": [
+     {"slot": 0, "name": "", "placement": {"target": {"kind": "post", "id": "demo_p08"}, "cue": "A ladder whose shadow climbs beside it", "image": null}},
+     {"slot": 3, "name": "", "placement": null}]}],
+   "created_at": "@-18d 20:15"}
+ ],
+ "cycles": [
+  {"id": "cycle_demo_1", "day": "@-6d", "started_at": "@-6d 09:00", "ended_at": "@-6d 09:25", "minutes": 25, "link": {"kind": "goal", "id": "goal_demo_ethics", "title": "Read the Ethics to the end"}},
+  {"id": "cycle_demo_2", "day": "@-6d", "started_at": "@-6d 09:30", "ended_at": "@-6d 09:55", "minutes": 25},
+  {"id": "cycle_demo_3", "day": "@-4d", "started_at": "@-4d 10:05", "ended_at": "@-4d 10:30", "minutes": 25, "link": {"kind": "post", "id": "demo_p03"}},
+  {"id": "cycle_demo_4", "day": "@-3d", "started_at": "@-3d 08:30", "ended_at": "@-3d 08:55", "minutes": 25},
+  {"id": "cycle_demo_5", "day": "@-3d", "started_at": "@-3d 09:00", "ended_at": "@-3d 09:25", "minutes": 25, "link": {"kind": "task", "post": "demo_p34", "index": 1, "text": "reread Gravity and Grace, chapter on attention"}},
+  {"id": "cycle_demo_6", "day": "@-2d", "started_at": "@-2d 11:00", "ended_at": "@-2d 11:25", "minutes": 25},
+  {"id": "cycle_demo_7", "day": "@-1d", "started_at": "@-1d 08:15", "ended_at": "@-1d 08:40", "minutes": 25},
+  {"id": "cycle_demo_8", "day": "@-1d", "started_at": "@-1d 08:45", "ended_at": "@-1d 09:10", "minutes": 25, "link": {"kind": "goal", "id": "goal_demo_attention", "title": "An essay on attention"}},
+  {"id": "cycle_demo_9", "day": "@+0d", "started_at": "@+0d 08:00", "ended_at": "@+0d 08:25", "minutes": 25}
+ ],
+ "credences": [
+  {"post_id": "demo_p14", "percent": 70, "sentence": null, "resolves_by": "@+20d", "note": "", "outcome": null, "created_at": "@-62d 19:55", "resolved_at": null},
+  {"post_id": "demo_p32", "percent": 60, "sentence": null, "resolves_by": "@-1d", "note": "", "outcome": null, "created_at": "@-6d 09:50", "resolved_at": null},
+  {"post_id": "demo_p16", "percent": 80, "sentence": null, "resolves_by": "@-20d", "note": "Still doing it, and it stuck.", "outcome": "true", "created_at": "@-55d 21:40", "resolved_at": "@-20d 08:00"},
+  {"post_id": "demo_p11", "percent": 55, "sentence": null, "resolves_by": "@-30d", "note": "The study I had in mind was retracted.", "outcome": "false", "created_at": "@-76d 07:10", "resolved_at": "@-30d 08:00"},
+  {"post_id": "demo_p21", "percent": 65, "sentence": null, "resolves_by": "@-10d", "note": "", "outcome": "true", "created_at": "@-40d 10:15", "resolved_at": "@-10d 08:00"}
+ ],
+ "items": [
+  {"id": "item_demo_substance", "document": "doc_ethics", "text": "By substance I understand what is in itself and is conceived through itself.", "side": "back", "written": "What does Spinoza mean by substance?", "tags": ["spinoza"], "at": "@-30d 09:00", "answers": [["@-30d 09:05", "good"], ["@-27d 09:05", "good"], ["@-18d 09:05", "good"]]},
+  {"id": "item_demo_mode", "document": "doc_ethics", "text": "A mode is an affection of substance: something that is in another and is conceived through it.", "side": "back", "written": "What is a mode?", "tags": ["spinoza"], "at": "@-30d 09:10", "answers": [["@-30d 09:12", "hard"], ["@-28d 09:10", "again"], ["@-27d 09:10", "good"], ["@-22d 09:10", "good"]]},
+  {"id": "item_demo_parallel", "post": "demo_p08", "side": "front", "written": "One order, two descriptions: body and mind.", "tags": ["spinoza", "mind"], "at": "@-20d 20:00", "answers": [["@-20d 20:05", "good"], ["@-17d 20:05", "easy"]]},
+  {"id": "item_demo_attention", "post": "demo_p04", "side": "back", "written": "How does Weil describe attention?", "tags": ["weil", "attention"], "at": "@-14d 08:00", "answers": [["@-14d 08:05", "good"], ["@-11d 08:05", "good"]]},
+  {"id": "item_demo_freedom", "post": "demo_p27", "side": "back", "written": "What is freedom for Spinoza?", "tags": ["spinoza"], "at": "@-12d 21:00", "answers": [["@-12d 21:05", "hard"], ["@-10d 21:05", "good"]]},
+  {"id": "item_demo_silence", "document": "doc_tractatus", "text": "What we cannot talk about we must pass over in silence.", "side": "front", "written": "Proposition 7: the limit of what can be said.", "tags": ["wittgenstein"], "at": "@-5d 10:00", "answers": [["@-5d 10:05", "good"]]},
+  {"id": "item_demo_picture", "document": "doc_tractatus", "text": "The proposition is a picture of reality.", "side": "back", "written": "How does a proposition relate to reality?", "tags": ["wittgenstein"], "at": "@-2d 10:00", "answers": []},
+  {"id": "item_demo_error", "post": "demo_p10", "side": "back", "written": "What is error, if not a thing?", "tags": ["spinoza"], "at": "@-1d 22:30", "answers": []}
+ ],
+ "bookmarks": [["demo_p08", "@-60d 08:00"], ["demo_p20", "@-44d 08:00"], ["demo_p27", "@-17d 09:30"], ["demo_p35", "@-2d 08:30"]],
+ "shelf": [
+  {"collection": "coll_foundations", "post": "demo_p08", "note": "The parallelism, in Spinoza's own words.", "at": "@-50d 08:00"},
+  {"collection": "coll_foundations", "document": "doc_ethics", "note": "Read one proposition a morning.", "at": "@-49d 08:00"},
+  {"collection": "coll_attention", "document": "doc_demo_attention", "note": "", "at": "@-14d 08:00"},
+  {"collection": "coll_attention", "post": "demo_p03", "note": "Where the essay starts.", "at": "@-14d 08:05"},
+  {"collection": "coll_attention", "post": "demo_p04", "note": "", "at": "@-14d 08:06"}
+ ],
+ "collections": [
+  {"id": "coll_attention", "network_id": "net_philosophy", "name": "Attention", "description": "Material for the essay on attention."}
+ ],
+ "reactions": [
+  ["demo_p36", "agent_spinoza", "💡", "@-1d 22:20"], ["demo_p36", "agent_simone", "💡", "@-1d 22:40"], ["demo_p34", "agent_socrates", "👍", "@-3d 09:00"],
+  ["demo_p27", "user_main", "❤️", "@-17d 08:00"], ["demo_p35", "user_main", "🔥", "@-2d 08:00"], ["demo_p18", "agent_simone", "🤔", "@-46d 08:00"]
+ ],
+ "documents": [
+  {"id": "doc_demo_attention", "net": "net_philosophy", "title": "Notes on attention", "at": "@-16d 09:20",
+   "content": "# What attention is not\nAttention is often mistaken for strain. The brow tightens, the hand grips the pen, and the page stays shut.\n\n# Waiting\nTo attend is to leave room. The thought is held back, empty, ready to receive the thing as it is.\n\n> The soul empties itself in order to receive what it is looking at.\n\n# At a screen\nA feed asks for a glance and pays in glances. One post read twice is worth more than twenty skimmed.\n\n# Practice\nRead a paragraph. Close the book. Say it back. Open it again and look for what you left out.",
+   "record": {"kind": "note", "creators": [{"name": "Arya Wiratama", "role": "author"}], "date": "2026", "language": "en", "description": "Working notes for an essay on attention: waiting, emptiness and the scroll bar.", "subjects": ["subj_ethics"], "collections": ["coll_attention"], "provenance": {"added_by": "Arya Wiratama", "origin": "typed"}, "reading": {"status": "read", "progress": 100}}},
+  {"id": "doc_demo_meno", "net": "net_philosophy", "title": "Meno", "at": "@-28d 14:05",
+   "content": "# Can virtue be taught?\nMeno asks whether virtue comes by teaching, by practice or by nature. Socrates answers that he does not yet know what virtue is.\n\n# The slave boy\nA boy who never studied geometry is asked, step by step, how to double a square. He errs, notices that he errs, and finds the diagonal.\n\n> All inquiry and all learning is but recollection.\n\n# True opinion\nTrue opinion is as good a guide as knowledge, but it runs away unless it is tied down by an account of why.",
+   "record": {"kind": "book", "creators": [{"name": "Plato", "role": "author"}, {"name": "Benjamin Jowett", "role": "translator"}], "date": "1871", "language": "en", "rights": "Public domain", "description": "Socrates and Meno on whether virtue can be taught, and what learning is.", "extent": {"pages": 48}, "subjects": ["subj_ethics", "subj_metaphysics"], "collections": ["coll_foundations"], "provenance": {"added_by": "Arya Wiratama", "origin": "import"}, "reading": {"status": "reading", "progress": 60}}},
+  {"id": "doc_demo_signs", "net": "net_philosophy", "title": "On a new list of categories", "at": "@-9d 16:40",
+   "content": "# Signs\nA sign stands to somebody for something in some respect. It addresses somebody: it creates in the mind of that person an equivalent sign, or perhaps a more developed one.\n\n# Three kinds\nAn icon resembles, an index points, a symbol holds by habit. Most words do a little of each.",
+   "record": {"kind": "article", "creators": [{"name": "Charles Sanders Peirce", "role": "author"}], "date": "1867", "language": "en", "rights": "Public domain", "description": "Where the three kinds of sign begin: likeness, index and symbol.", "subjects": ["subj_language"], "provenance": {"added_by": "Arya Wiratama", "origin": "import"}, "reading": {"status": "unread", "progress": 0}}}
+ ],
+ "touches": [
+  {"do": "garden", "post": "demo_p13", "stage": "budding", "at": "@-60d 09:00"},
+  {"do": "garden", "post": "demo_p21", "stage": "evergreen", "at": "@-30d 09:00"},
+  {"do": "series", "post": "demo_p01", "title": "A proposition a morning", "goal": 12},
+  {"do": "series", "post": "demo_p23", "title": "A proposition a morning"},
+  {"do": "series", "post": "demo_p36", "title": "A proposition a morning"},
+  {"do": "question", "post": "demo_p18"},
+  {"do": "question", "post": "demo_p38"},
+  {"do": "tick", "post": "demo_p07", "index": 0, "at": "@-85d 10:00"},
+  {"do": "tick", "post": "demo_p26", "index": 1, "at": "@-19d 10:00"},
+  {"do": "tick", "post": "demo_p34", "index": 2, "at": "@-1d 10:00"},
+  {"do": "edit", "post": "demo_p32", "text": "Small finding from the cadence heatmap: I write most on Wednesday mornings, and those posts get the most replies. Moving the seminar prep there from next week. #Method", "note": "Say when it starts", "at": "@-5d 12:00"}
+ ]
+}

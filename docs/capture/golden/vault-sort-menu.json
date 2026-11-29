@@ -1,0 +1,13 @@
+{"elements": [
+{"bounds":[1166.0,222.0,137.0,260.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[1170.0,226.0,129.0,23.0],"label":"Sort by","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[1170.0,251.0,129.0,26.0],"label":"Relevance","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[1170.0,279.0,129.0,26.0],"label":"Title","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1170.0,307.0,129.0,26.0],"checked":true,"label":"Date added","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1170.0,335.0,129.0,26.0],"label":"Date published","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1170.0,363.0,129.0,26.0],"label":"Most linked","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1166.0,393.0,137.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[1170.0,399.0,129.0,23.0],"label":"Order","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false},
+{"bounds":[1170.0,424.0,129.0,26.0],"label":"Ascending","path":"gpui_component::menu::menu_item::MenuItemElement/8","role":"menu_item","selected":false},
+{"bounds":[1170.0,452.0,129.0,26.0],"checked":true,"label":"Descending","path":"gpui_component::menu::menu_item::MenuItemElement/9","role":"menu_item","selected":false}
+], "version": 1}

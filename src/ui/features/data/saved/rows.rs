@@ -13,7 +13,7 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
-const ROW_ID: &str = "saved-row";
+const ROW_ID: &str = crate::ui::dev_ids::SAVED_ROW;
 const OPEN_ID: &str = "saved-open";
 const REMOVE_ID: &str = "saved-remove";
 const NOTE_ID: &str = "saved-note";

@@ -29,6 +29,12 @@ name = "devapi-client"
 path = "src/bin/devapi_client/main.rs"
 required-features = ["codegen", "dev-api"]
 
+# The documentation screenshots (WS2): `cargo run --features codegen --bin docs-capture` (docs/capture/README.md).
+[[bin]]
+name = "docs-capture"
+path = "src/bin/docs_capture.rs"
+required-features = ["codegen", "dev-api"]
+
 [dependencies]
 gpui-kit = "0.10.0"
 rusqlite = { version = "0.43", features = ["bundled", "backup"] }

@@ -1,0 +1,11 @@
+{"elements": [
+{"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
+{"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[1122.0,441.0,108.0,24.0],"label":"Show again","path":"gpui_base::button::Button/settings-row-command.guides.show-run","role":"button"},
+{"bounds":[428.0,736.0,804.0,20.0],"label":"Search themes by name or author…","path":"input/input-state#2","placeholder":"Search themes by name or author…","role":"text_input","value":""},
+{"bounds":[1073.0,614.0,157.0,24.0],"label":"Simulacra Midnight","path":"gpui_base::button::Button/appearance-preferred-dark","role":"button"},
+{"bounds":[1106.0,650.0,124.0,24.0],"label":"Graphite Light","path":"gpui_base::button::Button/appearance-preferred-light","role":"button"},
+{"bounds":[1194.0,386.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-appearance.guides-switch","role":"switch"},
+{"bounds":[1194.0,277.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-appearance.reduced_motion-switch","role":"switch"}
+], "version": 1}

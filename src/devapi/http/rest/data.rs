@@ -45,8 +45,9 @@ async fn patch_settings(State(http): State<Http>, JsonBody(patch): JsonBody) -> 
     Ok(ok(call(&http, "settings.set", json!({ "patch": patch })).await?))
 }
 
-async fn load_fixture(State(http): State<Http>, Path(name): Path<String>) -> Result<Response, ApiError> {
-    Ok(ok(call(&http, "fixtures.load", json!({ "name": name })).await?))
+/// `PUT /fixtures/{name}` (optionally `{now}`).
+async fn load_fixture(State(http): State<Http>, Path(name): Path<String>, JsonBody(body): JsonBody) -> Result<Response, ApiError> {
+    Ok(ok(call(&http, "fixtures.load", with(body, "name", name)).await?))
 }
 
 async fn post_by_id(State(http): State<Http>, Path(id): Path<String>) -> Result<Response, ApiError> {

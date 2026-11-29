@@ -1,9 +1,10 @@
 //! The store and the app's registries: the state summary, posts, networks, settings, commands
-//! and gpui actions; fixtures are planned.
+//! and gpui actions.
 
 use super::nav::tab_id;
 use super::window::{with_view, with_window};
-use crate::devapi::error::{DevError, DevResult, ErrorKind};
+use crate::devapi::error::{DevError, DevResult};
+use crate::devapi::merge::merge_patch;
 use crate::devapi::params::Params;
 use crate::domain::preferences::Preferences;
 use crate::domain::{NetworkId, Post};
@@ -20,7 +21,6 @@ pub fn call(name: &str, params: &Params, cx: &mut App) -> DevResult<Value> {
         "commands.list" => Ok(commands()),
         "actions.list" => Ok(Value::from(cx.all_action_names().iter().map(|name| json!({ "name": name })).collect::<Vec<_>>())),
         "actions.dispatch" => dispatch_action(params, cx),
-        "fixtures.load" => Err(DevError::new(ErrorKind::NotImplemented, "fixtures.load is not implemented yet; load demo data with the capture scripts for now")),
         _ => with_view(cx, |view, window, cx| match name {
             "state.summary" => Ok(summary(&view.state)),
             "posts.list" => posts(&view.state, params),
@@ -42,26 +42,6 @@ pub fn call(name: &str, params: &Params, cx: &mut App) -> DevResult<Value> {
             }
             other => Err(DevError::internal(format!("{other} is not a data method"))),
         }),
-    }
-}
-
-/// RFC 7396: objects merge key by key, `null` removes, anything else replaces.
-pub fn merge_patch(target: &mut Value, patch: Value) {
-    let Value::Object(patch) = patch else {
-        *target = patch;
-        return;
-    };
-    if !target.is_object() {
-        *target = json!({});
-    }
-    if let Some(map) = target.as_object_mut() {
-        for (key, value) in patch {
-            if value.is_null() {
-                map.remove(&key);
-            } else {
-                merge_patch(map.entry(key).or_insert(Value::Null), value);
-            }
-        }
     }
 }
 

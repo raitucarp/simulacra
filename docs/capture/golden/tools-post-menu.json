@@ -1,0 +1,16 @@
+{"elements": [
+{"bounds":[1253.0,118.0,171.0,310.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[1257.0,122.0,163.0,26.0],"label":"Reply","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[1257.0,150.0,163.0,26.0],"label":"Quote","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[1257.0,362.0,163.0,26.0],"label":"Edit & history","path":"gpui_component::menu::menu_item::MenuItemElement/10","role":"menu_item","selected":false},
+{"bounds":[1253.0,392.0,171.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/11","role":"menu_item","selected":false},
+{"bounds":[1257.0,398.0,163.0,26.0],"path":"gpui_component::menu::menu_item::MenuItemElement/12","role":"menu_item","selected":false},
+{"bounds":[1257.0,178.0,163.0,26.0],"label":"Reply in the margin…","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1253.0,208.0,171.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1257.0,214.0,163.0,26.0],"label":"Think with AI","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1257.0,242.0,163.0,26.0],"label":"Study","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1257.0,270.0,163.0,26.0],"label":"Organize","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[1257.0,298.0,163.0,26.0],"label":"View","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false},
+{"bounds":[1253.0,328.0,171.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/8","role":"menu_item","selected":false},
+{"bounds":[1257.0,334.0,163.0,26.0],"label":"Share & copy","path":"gpui_component::menu::menu_item::MenuItemElement/9","role":"menu_item","selected":false}
+], "version": 1}

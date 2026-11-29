@@ -1,0 +1,261 @@
+[
+  {"id": "menu-post-more", "page": "", "subject": "View, Edit & history of the post menu.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "View"},
+      {"do": "snapshot", "id": "menu-post-view", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Edit & history"},
+      {"do": "snapshot", "id": "menu-post-edit-history", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-post-agent", "page": "", "subject": "The menu of an agent's post.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p27"},
+      {"do": "click", "target": "post-overflow-btn-demo_p27", "index": 0},
+      {"do": "snapshot", "id": "menu-post-agent", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Study"},
+      {"do": "snapshot", "id": "menu-post-agent-study", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Organize"},
+      {"do": "snapshot", "id": "menu-post-agent-organize", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-post-question", "page": "", "subject": "The Study submenu of an open question of mine.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p38"},
+      {"do": "click", "target": "post-overflow-btn-demo_p38", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Study"},
+      {"do": "snapshot", "id": "menu-post-question", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-post-garden", "page": "", "subject": "The Organize submenu of a garden note.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p13"},
+      {"do": "click", "target": "post-overflow-btn-demo_p13", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Organize"},
+      {"do": "snapshot", "id": "menu-post-garden", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Garden"},
+      {"do": "snapshot", "id": "menu-post-garden-stage", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-post-series", "page": "", "subject": "The series submenu of a post.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_x02"},
+      {"do": "click", "target": "post-overflow-btn-demo_x02", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Organize"},
+      {"do": "hover", "role": "menu_item", "label": "Add to a series"},
+      {"do": "snapshot", "id": "menu-post-series", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-post", "page": "", "subject": "Right-click on a post card.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "right_click", "target": "post-item-demo_p36", "index": 0, "x": 120, "y": 12},
+      {"do": "snapshot", "id": "context-post", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-post-edge", "page": "", "subject": "Right-click on a card near the bottom right corner.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "right_click", "target": "post-item-demo_p36", "index": 0, "x": 660, "y": 60},
+      {"do": "snapshot", "id": "context-post-edge", "of": "menu", "padding": 12}
+    ]},
+  {"id": "app-menu-submenus", "page": "", "subject": "Every submenu of the ☰ menu.", "set": "check",
+    "actions": [
+      {"do": "click", "target": "title-bar-app-menu"},
+      {"do": "hover", "role": "menu_item", "label": "File"},
+      {"do": "snapshot", "id": "app-menu-file", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Post"},
+      {"do": "snapshot", "id": "app-menu-post", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "View"},
+      {"do": "snapshot", "id": "app-menu-view", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Go"},
+      {"do": "snapshot", "id": "app-menu-go", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Tools"},
+      {"do": "snapshot", "id": "app-menu-tools", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Insights"},
+      {"do": "snapshot", "id": "app-menu-insights", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Help"},
+      {"do": "snapshot", "id": "app-menu-help", "of": "menu", "padding": 12}
+    ]},
+  {"id": "app-menu-file-more", "page": "", "subject": "File › More of the ☰ menu.", "set": "check",
+    "actions": [
+      {"do": "click", "target": "title-bar-app-menu"},
+      {"do": "hover", "role": "menu_item", "label": "File"},
+      {"do": "hover", "role": "menu_item", "label": "More"},
+      {"do": "snapshot", "id": "app-menu-file-more", "of": "menu", "padding": 12}
+    ]},
+  {"id": "new-menu-more", "page": "", "subject": "More of the New menu.", "set": "check",
+    "actions": [
+      {"do": "click", "target": "sidebar-new-button"},
+      {"do": "hover", "role": "menu_item", "label": "More"},
+      {"do": "snapshot", "id": "new-menu-more", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-vault", "page": "", "subject": "Right-click on a document of the shelf.", "set": "check",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "right_click", "target": "vault-card-doc_ethics"},
+      {"do": "snapshot", "id": "context-vault", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-sidebar-place", "page": "", "subject": "Right-click on a place of the sidebar.", "set": "check",
+    "actions": [
+      {"do": "right_click", "target": "nav:journal"},
+      {"do": "snapshot", "id": "context-sidebar-place", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-sidebar-row", "page": "", "subject": "Right-click on a source of the sidebar.", "set": "check",
+    "actions": [
+      {"do": "right_click", "target": "sidebar-row-source-0"},
+      {"do": "snapshot", "id": "context-sidebar-row", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-journal", "page": "", "subject": "Right-click on a journal entry.", "set": "check",
+    "actions": [
+      {"do": "nav", "tab": "journal"},
+      {"do": "click", "x": 657, "y": 200},
+      {"do": "right_click", "target": "journal-entry-row-0", "x": 80, "y": 30},
+      {"do": "snapshot", "id": "context-journal", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-task", "page": "", "subject": "Right-click on a task.", "set": "check",
+    "actions": [
+      {"do": "nav", "tab": "tasks"},
+      {"do": "right_click", "target": "tasks-card-demo_p34-0", "x": 80, "y": 20},
+      {"do": "snapshot", "id": "context-task", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-review", "page": "", "subject": "Right-click on a review item.", "set": "check",
+    "actions": [
+      {"do": "nav", "tab": "review"},
+      {"do": "click", "x": 1190, "y": 166},
+      {"do": "right_click", "target": "review-item-row--0", "x": 80, "y": 20},
+      {"do": "snapshot", "id": "context-review", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-roster", "page": "", "subject": "Right-click on an agent.", "set": "check",
+    "actions": [
+      {"do": "nav", "tab": "agents"},
+      {"do": "right_click", "target": "contact-row-1-agent_spinoza"},
+      {"do": "snapshot", "id": "context-roster", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-saved-chip", "page": "", "subject": "Right-click on a saved shelf.", "set": "check",
+    "actions": [
+      {"do": "command", "key": "open_collection"},
+      {"do": "right_click", "target": "saved-chip--0"},
+      {"do": "snapshot", "id": "context-saved-chip", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-saved-row", "page": "", "subject": "Right-click on a saved post.", "set": "check",
+    "actions": [
+      {"do": "command", "key": "open_collection"},
+      {"do": "right_click", "target": "saved-row-0", "x": 60, "y": 16},
+      {"do": "snapshot", "id": "context-saved-row", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-post-edited", "page": "", "subject": "Edit & history of an edited post.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p32"},
+      {"do": "click", "target": "post-overflow-btn-demo_p32", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Edit & history"},
+      {"do": "snapshot", "id": "menu-post-edited", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-graph", "page": "", "subject": "Right-click on the Mind Graph.", "set": "check",
+    "actions": [
+      {"do": "nav", "tab": "mind_graph"},
+      {"do": "wait", "ms": 1200},
+      {"do": "wait"},
+      {"do": "right_click", "target": "mind-graph-view", "x": 600, "y": 430},
+      {"do": "snapshot", "id": "context-graph", "of": "menu", "padding": 12}
+    ]},
+  {"id": "context-graph-node", "page": "", "subject": "Right-click on a node of the Mind Graph.", "set": "check",
+    "actions": [
+      {"do": "nav", "tab": "mind_graph"},
+      {"do": "wait", "ms": 1200},
+      {"do": "wait"},
+      {"do": "right_click", "x": 824, "y": 508},
+      {"do": "snapshot", "id": "context-graph-node", "of": "menu", "padding": 12}
+    ]},
+  {"id": "palette-categories", "page": "", "subject": "The palette by category, scrolled.", "set": "check",
+    "actions": [
+      {"do": "palette", "mode": "commands"},
+      {"do": "snapshot", "id": "palette-categories-1", "of": "element", "target": "command-palette-card"},
+      {"do": "scroll", "target": "command-palette-results", "deltaY": -420},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "palette-categories-2", "of": "element", "target": "command-palette-card"},
+      {"do": "scroll", "target": "command-palette-results", "deltaY": -900},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "palette-categories-3", "of": "element", "target": "command-palette-card"}
+    ]},
+  {"id": "palette-typed", "page": "", "subject": "The palette searching for journ.", "set": "check",
+    "actions": [
+      {"do": "palette"},
+      {"do": "type", "text": "journ"},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "palette-typed", "of": "element", "target": "command-palette-card"}
+    ]},
+  {"id": "keys-post-menu", "page": "", "subject": "The post menu driven by the keyboard: down, right, left, Escape.", "set": "check",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "key", "keys": "down down down down"},
+      {"do": "snapshot", "id": "keys-post-menu-down", "of": "menu", "padding": 12},
+      {"do": "key", "keys": "right"},
+      {"do": "snapshot", "id": "keys-post-menu-right", "of": "menu", "padding": 12},
+      {"do": "key", "keys": "down down"},
+      {"do": "snapshot", "id": "keys-post-menu-in", "of": "menu", "padding": 12},
+      {"do": "key", "keys": "left"},
+      {"do": "snapshot", "id": "keys-post-menu-left", "of": "menu", "padding": 12},
+      {"do": "key", "keys": "escape"},
+      {"do": "snapshot", "id": "keys-post-menu-closed"}
+    ]},
+  {"id": "keys-language", "page": "", "subject": "The language menu by the keyboard, Enter on the third.", "set": "check",
+    "actions": [
+      {"do": "click", "target": "lang-menu-btn"},
+      {"do": "key", "keys": "down"},
+      {"do": "snapshot", "id": "keys-language-down"},
+      {"do": "key", "keys": "down enter"},
+      {"do": "snapshot", "id": "keys-language-chosen"}
+    ]},
+  {"id": "menu-language-light", "page": "", "subject": "The language menu with Arabic ticked.", "set": "check",
+    "actions": [
+      {"do": "theme", "locale": "ar"},
+      {"do": "click", "target": "lang-menu-btn"},
+      {"do": "snapshot", "id": "menu-language-ar", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-post-de", "page": "", "subject": "The post menu in German.", "set": "check",
+    "actions": [
+      {"do": "theme", "locale": "de"},
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "snapshot", "id": "menu-post-de", "of": "menu", "padding": 12},
+      {"do": "key", "keys": "down down down down right"},
+      {"do": "snapshot", "id": "menu-post-de-ai", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-post-ar", "page": "", "subject": "The post menu in Arabic.", "set": "check",
+    "actions": [
+      {"do": "theme", "locale": "ar"},
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "snapshot", "id": "menu-post-ar", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-app-ja", "page": "", "subject": "The ☰ menu in Japanese.", "set": "check",
+    "actions": [
+      {"do": "theme", "locale": "ja"},
+      {"do": "click", "target": "title-bar-app-menu"},
+      {"do": "key", "keys": "down right"},
+      {"do": "snapshot", "id": "menu-app-ja", "of": "menu", "padding": 12}
+    ]},
+  {"id": "menu-settings-choice", "page": "", "subject": "A choice in Settings.", "set": "check",
+    "actions": [
+      {"do": "settings", "tab": "general"},
+      {"do": "click", "role": "button", "label": "Follow the language"},
+      {"do": "snapshot", "id": "menu-settings-choice", "of": "menu", "padding": 12}
+    ]},
+  {"id": "welcome-steps", "page": "", "subject": "The steps of the welcome.", "set": "check",
+    "actions": [
+      {"do": "command", "key": "replay_welcome"},
+      {"do": "snapshot", "id": "welcome-1"},
+      {"do": "click", "target": "onboarding-next"},
+      {"do": "snapshot", "id": "welcome-2"},
+      {"do": "click", "target": "onboarding-next"},
+      {"do": "snapshot", "id": "welcome-3"},
+      {"do": "click", "target": "onboarding-next"},
+      {"do": "snapshot", "id": "welcome-4"}
+    ]},
+  {"id": "guide-cards", "page": "", "subject": "Guide cards and coach marks.", "set": "check",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"guides": true}}},
+      {"do": "snapshot", "id": "guide-timeline"},
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "snapshot", "id": "guide-knowledge"},
+      {"do": "nav", "tab": "journey"},
+      {"do": "snapshot", "id": "guide-journey"}
+    ]}
+]

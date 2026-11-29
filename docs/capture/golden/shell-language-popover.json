@@ -1,0 +1,14 @@
+{"elements": [
+{"bounds":[1106.0,38.0,140.0,311.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[1110.0,42.0,132.0,23.0],"label":"Interface language","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[1110.0,67.0,132.0,26.0],"checked":true,"label":"English","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[1110.0,319.0,132.0,26.0],"label":"ﺔﻴﺑﺮﻌﻟﺍ","path":"gpui_component::menu::menu_item::MenuItemElement/10","role":"menu_item","selected":false},
+{"bounds":[1110.0,95.0,132.0,26.0],"label":"Bahasa Indonesia","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1110.0,123.0,132.0,26.0],"label":"Español","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1110.0,151.0,132.0,26.0],"label":"简体中文","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1110.0,179.0,132.0,26.0],"label":"日本語","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1110.0,207.0,132.0,26.0],"label":"Français","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[1110.0,235.0,132.0,26.0],"label":"Deutsch","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false},
+{"bounds":[1110.0,263.0,132.0,26.0],"label":"Português","path":"gpui_component::menu::menu_item::MenuItemElement/8","role":"menu_item","selected":false},
+{"bounds":[1110.0,291.0,132.0,26.0],"label":"Русский","path":"gpui_component::menu::menu_item::MenuItemElement/9","role":"menu_item","selected":false}
+], "version": 1}

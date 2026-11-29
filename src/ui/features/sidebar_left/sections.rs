@@ -37,7 +37,7 @@ pub(super) fn render_sections(state: &AppState, sidebar: &SidebarState, callback
 }
 
 fn row_id(kind: &str, at: usize) -> SharedString {
-    SharedString::from(format!("sidebar-{kind}-{at}"))
+    SharedString::from(format!("{}{kind}-{at}", crate::ui::dev_ids::SIDEBAR_ROW))
 }
 
 /// Rows of the resolvable `references` (avatars for profiles).

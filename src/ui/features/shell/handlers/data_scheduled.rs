@@ -22,7 +22,7 @@ impl AppView {
                 return;
             }
             DataEvent::EditScheduled(id) => return self.open_scheduled_editor(&id, window, cx),
-            DataEvent::PublishScheduledNow(id) => self.state.publish_scheduled_now(&id, Timestamp::now()).map(|ids| crate::i18n::t_count("post.scheduled.published", ids.len())),
+            DataEvent::PublishScheduledNow(id) => self.state.publish_scheduled_now(&id, crate::time::now()).map(|ids| crate::i18n::t_count("post.scheduled.published", ids.len())),
             DataEvent::CancelScheduled(id) => self.state.cancel_scheduled(&id).map(|_| tr("data.scheduled.cancelled")),
             _ => {
                 self.data.scheduled_open = false;
@@ -53,7 +53,7 @@ impl AppView {
     /// Saves the composer's edit of the waiting post `id`: its text, tint and moment (none
     /// publishes its thread at once).
     pub(crate) fn save_scheduled_edit(&mut self, id: PostId, (content, tint): (String, Option<Tint>), publish_at: Option<Timestamp>, window: &mut Window, cx: &mut Context<Self>) {
-        match self.state.edit_scheduled(&id, ScheduledEdit { content, tint, publish_at }, Timestamp::now()) {
+        match self.state.edit_scheduled(&id, ScheduledEdit { content, tint, publish_at }, crate::time::now()) {
             Ok(()) => {
                 self.close_composer_modal(window, cx);
                 let text = if publish_at.is_some() { tr("data.scheduled.saved") } else { crate::i18n::t_count("post.scheduled.published", 1) };

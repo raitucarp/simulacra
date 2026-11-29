@@ -1,0 +1,11 @@
+{"elements": [
+{"bounds":[12.0,38.0,128.0,210.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[16.0,42.0,120.0,26.0],"label":"File","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[16.0,70.0,120.0,26.0],"label":"Post","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[16.0,98.0,120.0,26.0],"label":"View","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[16.0,126.0,120.0,26.0],"label":"Go","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[16.0,154.0,120.0,26.0],"label":"Tools","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[16.0,182.0,120.0,26.0],"label":"Insights","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[12.0,212.0,128.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[16.0,218.0,120.0,26.0],"label":"Help","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false}
+], "version": 1}

@@ -20,7 +20,7 @@ impl AppState {
     pub fn toggle_reaction(&mut self, post: &PostId, emoji: &str) -> Option<Reaction> {
         let (post, emoji) = (self.reaction_target(post)?, normalize_emoji(emoji)?);
         let profile = self.active_profile_id.clone();
-        let changed = self.reactions.toggle(&post, &profile, &emoji, Timestamp::now());
+        let changed = self.reactions.toggle(&post, &profile, &emoji, crate::time::now());
         self.saved_reaction(changed)
     }
 
@@ -49,7 +49,7 @@ impl AppState {
     pub fn clap(&mut self, post: &PostId, times: u32) -> Option<Reaction> {
         let post = self.reaction_target(post)?;
         let profile = self.active_profile_id.clone();
-        let changed = self.reactions.clap(&post, &profile, times, Timestamp::now());
+        let changed = self.reactions.clap(&post, &profile, times, crate::time::now());
         self.saved_reaction(changed)
     }
 
@@ -57,7 +57,7 @@ impl AppState {
     pub fn unclap(&mut self, post: &PostId, times: u32) -> Option<Reaction> {
         let post = self.reaction_target(post)?;
         let profile = self.active_profile_id.clone();
-        let changed = self.reactions.unclap(&post, &profile, times, Timestamp::now());
+        let changed = self.reactions.unclap(&post, &profile, times, crate::time::now());
         self.saved_reaction(changed)
     }
 

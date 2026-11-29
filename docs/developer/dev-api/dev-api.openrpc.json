@@ -2638,7 +2638,7 @@
     },
     {
       "name": "fixtures.load",
-      "summary": "Loads a named demo data set through the store (not implemented yet).",
+      "summary": "Replaces the whole vault with a demo data set and shows it: demo, busy or empty. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH (what the vault held before is kept beside it).",
       "paramStructure": "either",
       "params": [
         {
@@ -2648,6 +2648,15 @@
           "schema": {
             "type": "string",
             "description": "Fixture name."
+          }
+        },
+        {
+          "name": "now",
+          "required": false,
+          "description": "RFC 3339 moment the data is dated from; the app's clock stops there (by default the dates count from now and the clock runs).",
+          "schema": {
+            "type": "string",
+            "description": "RFC 3339 moment the data is dated from; the app's clock stops there (by default the dates count from now and the clock runs)."
           }
         }
       ],

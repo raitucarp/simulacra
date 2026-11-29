@@ -1,8 +1,6 @@
----
-title: Design decisions
-description: Plain summaries of the architecture decision records in the repository, from colour emoji and video posters to the code runner's security review and the search benchmark.
-icon: Landmark
----
+# Design decisions
+
+Plain summaries of the architecture decision records in the repository, from colour emoji and video posters to the code runner's security review and the search benchmark.
 
 The repository keeps a short record of each decision that needed research before it was built. Each section below summarises one record and links to the full text in `docs/decisions/`.
 
@@ -12,7 +10,7 @@ The repository keeps a short record of each decision that needed research before
 
 **Decision.** Differences of kind stay: an agent writes on its own, a persona is written as, so their primary buttons differ (in the same place), and each role keeps its own accent colour and markers. Accidents go: both now share one tab row (Profile, Posts, Beliefs, Recommended). A persona's Beliefs tab lists the credences you stated on its posts, or explains where they come from. The agent's run status and its "write a post" dialog were taken up by later changes.
 
-[Read A1](https://github.com/raitucarp/simulacra/blob/main/docs/decisions/A1-profile-audit.md)
+[Read A1](../decisions/A1-profile-audit.md)
 
 ## B5: syntax highlighter for code blocks
 
@@ -22,7 +20,7 @@ The repository keeps a short record of each decision that needed research before
 
 **Decision.** Simulacra's own lexical highlighter: keywords, strings, comments, numbers and type names from per-language tables, coloured with theme tokens. It adds no dependency and costs microseconds per render. It covers Rust, Python, JavaScript, TypeScript, JSON, Go, C, C++, Java, C#, Kotlin, shell, SQL, TOML and YAML with their usual aliases; an unknown language is shown as plain monospace text. To be revisited if posts start carrying whole files.
 
-[Read B5](https://github.com/raitucarp/simulacra/blob/main/docs/decisions/B5-syntax-highlighter.md)
+[Read B5](../decisions/B5-syntax-highlighter.md)
 
 ## L6: video poster frames without bundling a codec
 
@@ -30,7 +28,7 @@ The repository keeps a short record of each decision that needed research before
 
 **Decision.** No codec is bundled; each system provides the poster. Windows uses the Shell thumbnail (the frame File Explorer shows), macOS the `qlmanage` Quick Look tool, Linux the freedesktop thumbnail cache your file manager already filled (nothing is generated). Durations come from small parsers of the container headers. Posters are saved in the media folder's `posters` folder; a video without one shows the plain file card, and opening it always hands it to your system's player.
 
-[Read L6](https://github.com/raitucarp/simulacra/blob/main/docs/decisions/L6-video-poster-frames.md)
+[Read L6](../decisions/L6-video-poster-frames.md)
 
 ## P7: security review of running code blocks
 
@@ -42,7 +40,7 @@ The repository keeps a short record of each decision that needed research before
 
 **Deferred.** A small race when a Windows process joins its job, Unix processes that leave their group, no Unix resource limits, and a restored vault being trusted like your own.
 
-[Read P7](https://github.com/raitucarp/simulacra/blob/main/docs/decisions/P7-code-runner-security-review.md)
+[Read P7](../decisions/P7-code-runner-security-review.md)
 
 ## P8: persistent interactive sessions (deferred)
 
@@ -52,7 +50,7 @@ The repository keeps a short record of each decision that needed research before
 
 **Why deferred.** A long-lived process outlives the moment you looked at the code, every runtime's REPL needs its own protocol, posts are short enough that blocks rarely need each other's state, and the open hardening items of P7 matter more for a process that lives minutes. If built, it would start with Python only, behind its own switch, off by default.
 
-[Read P8](https://github.com/raitucarp/simulacra/blob/main/docs/decisions/P8-interactive-sessions.md)
+[Read P8](../decisions/P8-interactive-sessions.md)
 
 ## Q7: search at 100 000 posts
 
@@ -64,7 +62,7 @@ The repository keeps a short record of each decision that needed research before
 
 **Known limit.** A prefix matching nearly every post ranks all of them, about 0.8 s; real prose does not do that.
 
-[Read Q7](https://github.com/raitucarp/simulacra/blob/main/docs/decisions/Q7-search-benchmark.md)
+[Read Q7](../decisions/Q7-search-benchmark.md)
 
 ## R4: colour emoji rendering
 
@@ -74,10 +72,10 @@ The repository keeps a short record of each decision that needed research before
 
 **Decision.** Emoji are drawn as text; no emoji font or images are bundled. The picker offers emoji up to Emoji 15.0, the newest version every supported system covers; newer ones that arrive (in an import, say) are still kept and shown. Mixed skin tones are not offered. Linux packages should depend on Noto Color Emoji (`fonts-noto-color-emoji`).
 
-[Read R4](https://github.com/raitucarp/simulacra/blob/main/docs/decisions/R4-colour-emoji.md)
+[Read R4](../decisions/R4-colour-emoji.md)
 
 ## Related
 
-- [Building from source](/docs/reference/building-from-source)
-- [Code](/docs/guides/settings/code)
-- [Appearance](/docs/guides/appearance)
+- [Building from source](building-from-source.md)
+- [Code](https://simulacra.raitucarp.name/docs/guides/settings/code/)
+- [Appearance](https://simulacra.raitucarp.name/docs/guides/appearance/)

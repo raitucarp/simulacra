@@ -1,6 +1,6 @@
 //! The API's machine-readable documents, generated from the catalogue: OpenRPC (`rpc.discover`,
 //! `/api/v1/openrpc.json`) and OpenAPI 3.1 (`/api/v1/openapi.json`). The GraphQL SDL comes from
-//! the generated schema. `docs/public/dev-api/` keeps exported copies, checked
+//! the generated schema. `docs/developer/dev-api/` keeps exported copies, checked
 //! by a test.
 
 mod openapi;

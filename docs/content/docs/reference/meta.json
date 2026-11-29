@@ -10,9 +10,6 @@
     "data-and-files",
     "languages",
     "glossary",
-    "troubleshooting",
-    "---For contributors---",
-    "building-from-source",
-    "design-decisions"
+    "troubleshooting"
   ]
 }

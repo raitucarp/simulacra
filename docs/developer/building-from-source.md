@@ -1,8 +1,6 @@
----
-title: Building from source
-description: For contributors. Build and run Simulacra from its Rust source, install the Linux libraries, run the tests and checks CI runs, and build this documentation.
-icon: Hammer
----
+# Building from source
+
+For contributors. Build and run Simulacra from its Rust source, install the Linux libraries, run the tests and checks CI runs, and build this documentation.
 
 Simulacra is one Rust program. Everything it needs at run time (illustrations, themes, palettes, seed data and translations) is embedded in the binary, so a build is a single executable.
 
@@ -23,7 +21,7 @@ sudo apt-get install -y --no-install-recommends pkg-config clang \
   libssl-dev libzstd-dev
 ```
 
-For colour emoji on Linux, also install `fonts-noto-color-emoji` (see [R4](/docs/reference/design-decisions#r4-colour-emoji-rendering)).
+For colour emoji on Linux, also install `fonts-noto-color-emoji` (see [R4](design-decisions.md#r4-colour-emoji-rendering)).
 
 ## Build and run
 
@@ -41,7 +39,7 @@ Use a scratch vault while you work, so your real one is never touched:
 SIMULACRA_DB_PATH="$PWD/scratch/simulacra.db" cargo run
 ```
 
-(Create the `scratch` folder first.) Other variables are listed in [Data and files](/docs/reference/data-and-files#environment-variables).
+(Create the `scratch` folder first.) Other variables are listed in [Data and files](https://simulacra.raitucarp.name/docs/reference/data-and-files/#environment-variables).
 
 ## Tests and checks
 
@@ -59,7 +57,7 @@ Tests marked `#[ignore]` are manual tools:
 
 | Purpose | Command |
 |---|---|
-| Search at 100,000 posts (see [Q7](/docs/reference/design-decisions#q7-search-at-100-000-posts)) | `cargo test --lib state::search::bench -- --ignored --nocapture` |
+| Search at 100,000 posts (see [Q7](design-decisions.md#q7-search-at-100-000-posts)) | `cargo test --lib state::search::bench -- --ignored --nocapture` |
 | Write avatar previews as PNG files | `SIMULACRA_PREVIEW_DIR=<folder> cargo test --lib render_avatar_previews -- --ignored` |
 | Live model suite against the real Gemini API: text, structured output, engine jobs, post actions, tutor, arena and embeddings (tier A), tools, Google Search grounding, custom requests and the OpenAI-compatible endpoint (B), images and audio (C, opt-in), real error classification (D). Needs `GEMINI_API_KEY`; `SIMULACRA_LIVE_TIERS` (default `a,b,d`, or `all`), `SIMULACRA_LIVE_MODEL`, `SIMULACRA_LIVE_IMAGE_MODEL`, `SIMULACRA_LIVE_EMBED_MODEL` and `SIMULACRA_LIVE_AUDIO` (an audio file) adjust it. Writes `target/live-report.md`; see `tests/live/README.md` | `cargo live` |
 
@@ -88,5 +86,5 @@ How to write a page, the components and the screenshot lists are described in `d
 
 ## Related
 
-- [Design decisions](/docs/reference/design-decisions)
-- [Data and files](/docs/reference/data-and-files)
+- [Design decisions](design-decisions.md)
+- [Data and files](https://simulacra.raitucarp.name/docs/reference/data-and-files/)

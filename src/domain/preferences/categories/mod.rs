@@ -9,6 +9,7 @@ mod embeddings;
 mod general;
 mod images;
 mod import;
+mod journey; // WS4
 mod learning;
 mod notifications;
 mod privacy;
@@ -26,6 +27,7 @@ pub use embeddings::{
 pub use general::GeneralPrefs;
 pub use images::ImagePrefs;
 pub use import::{ImportPrefs, MAX_FILE_MB};
+pub use journey::{JourneyPrefs, DAILY_QUESTS, LONG_BREAK_MINUTES, POMODORO_ROUNDS, SHORT_BREAK_MINUTES, WORK_MINUTES};
 pub use learning::{LearningPrefs, DAILY_REVIEWS, DESIRED_RETENTION, NEW_CARDS};
 pub use notifications::{NotificationPrefs, ToastKind};
 pub use privacy::PrivacyPrefs;

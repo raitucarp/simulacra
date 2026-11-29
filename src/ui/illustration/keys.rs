@@ -17,12 +17,17 @@ pub enum IllustrationKind {
     Portrait,
     /// A post symbol (S3).
     Symbol,
+    /// A Journey badge, trophy, emblem, tree, flower or roof (WS4).
+    Journey,
 }
 
 impl IllustrationKind {
     /// The family of the illustration key `key` (`empty/no_posts`), from its folder.
     pub fn of_key(key: &str) -> Self {
         match key.split('/').next().unwrap_or_default() {
+            "journey" if key.starts_with("journey/scenes/") => Self::Step,
+            "journey" if key.starts_with("journey/pomodoro/") => Self::Empty,
+            "journey" => Self::Journey,
             "steps" | "vault" => Self::Step,
             "classes" | "palettes" => Self::Class,
             "guide" => Self::Guide,
@@ -43,6 +48,7 @@ impl IllustrationKind {
             Self::Empty => (240.0, 160.0),
             Self::Portrait => (256.0, 256.0),
             Self::Symbol => (64.0, 64.0),
+            Self::Journey => (128.0, 128.0),
         }
     }
 }
@@ -128,6 +134,7 @@ art_keys! {
         Ideas => "ideas", Connections => "connections", Memory => "memory", Reading => "reading",
         Writing => "writing", Debate => "debate", Calm => "calm",
         Journal => "journal", // sb E3: the Journal page header
+        Atlas => "atlas", // WS4: the Journey page header
     }
 }
 

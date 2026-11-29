@@ -1,10 +1,9 @@
 //! Tab content panes of the unified right sidebar.
 
 use super::super::dot_graph::{render_mini_graph, OpenGraphCallback};
-use super::super::heatmap::{render_clickable_heatmap, ClickDayCallback, HeatmapParams};
+use super::super::heatmap::{render_clickable_heatmap, HeatmapParams};
 use super::super::spark_feed::{pick_sparks, render_random_spark_feed_with_lookup, MAX_SPARK_FEED_ITEMS};
 use super::super::trending::{render_popular_tags_title, render_trending_list};
-use crate::domain::activity::ActivityHeatmap;
 use crate::domain::Post;
 use crate::state::graph::GraphScene;
 use crate::state::AppState;
@@ -20,11 +19,11 @@ use std::rc::Rc;
 pub(super) struct MindPaneParams<'a> {
     pub state: &'a AppState,
     pub posts: &'a [Post],
-    pub heatmap: &'a ActivityHeatmap,
-    pub selected_day: Option<jiff::civil::Date>,
-    pub on_click_day: ClickDayCallback,
+    pub cadence: HeatmapParams<'a>,
     pub graph: Rc<GraphScene>,
     pub on_open_graph: OpenGraphCallback,
+    /// WS4: the Journey card, while the Journey is on.
+    pub journey: Option<crate::ui::features::journey::widget::JourneyWidget>,
 }
 
 fn padded_row(theme: &ThemeTokens) -> Div {
@@ -34,6 +33,7 @@ fn padded_row(theme: &ThemeTokens) -> Div {
 /// Dot graph, cadence heatmap and spark feed.
 pub(super) fn render_mind_cadence_pane(params: MindPaneParams<'_>, theme: &ThemeTokens) -> Div {
     let sparks = todays_sparks(&params);
+    let journey = params.journey.map(|widget| padded_row(theme).child(widget.render(theme)));
     div()
         .w_full()
         .flex_1()
@@ -42,14 +42,8 @@ pub(super) fn render_mind_cadence_pane(params: MindPaneParams<'_>, theme: &Theme
         .flex_col()
         .gap(theme.stack_gap)
         .child(padded_row(theme).child(render_mini_graph(params.graph, params.on_open_graph, theme)))
-        .child(padded_row(theme).child(render_clickable_heatmap(
-            HeatmapParams {
-                heatmap: params.heatmap,
-                selected: params.selected_day,
-                on_click_day: params.on_click_day,
-            },
-            theme,
-        )))
+        .child(padded_row(theme).child(render_clickable_heatmap(params.cadence, theme)))
+        .children(journey)
         .child(render_random_spark_feed_with_lookup(&sparks, params.state, theme))
 }
 

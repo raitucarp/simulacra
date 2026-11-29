@@ -113,6 +113,8 @@ theme_tokens! {
         pack_card_width, pack_sample_height, // WS5: an illustration pack's picker card and the height of its sample previews
         todo_help_sample_width, todo_indent, todo_box_size, tasks_page_max_width, tasks_filter_label_width, // epic D: to-dos (the syntax help card, the indent of a nested item, a box, the Tasks page and its filter labels)
         search_page_max_width, code_output_max_height, // epic Q: the Search page column; P6: the output panel under a code block
+        journey_page_max_width, journey_card_min_width, journey_portrait_width, journey_emblem_size, journey_ring_size, journey_ring_stroke, journey_bar_height, journey_radar_size, journey_stat_width, journey_map_column, journey_map_row, journey_map_node, journey_map_label_width, journey_map_edge, journey_scene_width, journey_badge_art, journey_badge_tile, journey_trophy_tile, journey_trophy_art, journey_clock_text, journey_round_dot, journey_stage_art, journey_tree_size, journey_log_max_height, journey_celebration_width, journey_celebration_art, journey_celebration_top, journey_particle, journey_confetti_height, // WS4: Journey screen, celebrations
+        cadence_tree, cadence_flower, cadence_building_min, cadence_building_max, cadence_window, cadence_star_min, cadence_star_max, cadence_sky_height, cadence_ring_max, cadence_skyline_height, // WS4: cadence views
         view_gutter_width, calendar_cell_min_height, board_column_width, ink_canvas_width, ink_canvas_height, ink_card_height, // epic W: the bullet gutter of the rapid log, a calendar day, a board column; N12: the drawing pad, a drawing on its card
     ],
     // Typography Hierarchy & Line Height; heatmap level opacities; graph dimming & curvature
@@ -125,6 +127,7 @@ theme_tokens! {
         forge_disabled_opacity, forge_backdrop_opacity, post_failed_tool_opacity, settings_disabled_opacity,
         line_height_reading, vault_motion_duration_ms, vault_muted_opacity, // sb B1: reader leading, calm entry fade, read-state dimming
         symbol_glyph_scale, // epic S: a library icon's share of its symbol disc
+        journey_locked_opacity, journey_celebration_ms, journey_bar_ms, // WS4: a locked badge, the celebration and the experience bar (ms)
         file_missing_opacity, // L11: the dimmed art of a missing file
         clap_idle_opacity, // Q6: the colour clap emoji, quiet until the persona claps
     ],

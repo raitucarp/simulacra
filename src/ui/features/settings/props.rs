@@ -50,8 +50,8 @@ pub struct SettingsData {
     pub query: String,
     /// The AI provider draft differs from the saved settings.
     pub ai_dirty: bool,
-    /// "Reset all settings" was clicked once and waits for the confirming click.
-    pub confirm_reset: bool,
+    /// The destructive command clicked once, waiting for the confirming click.
+    pub confirming: Option<crate::ui::features::settings::SettingsCommand>,
     /// An embedding run is going: only then can Stop indexing stop something.
     pub indexing: bool,
 }

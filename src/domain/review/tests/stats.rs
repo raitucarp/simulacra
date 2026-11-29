@@ -65,10 +65,9 @@ fn the_heatmap_has_week_columns_and_quartile_levels() {
     assert!(weeks.iter().all(|week| week.len() == 7));
     let cells: Vec<&HeatmapCell> = weeks.iter().flatten().collect();
     let today = cells.iter().find(|c| c.day == day(0)).unwrap();
-    assert_eq!((today.count, today.level), (8, HEATMAP_LEVELS));
+    assert_eq!((today.count, today.level), (8, crate::domain::activity::MAX_ACTIVITY_LEVEL));
     assert_eq!(cells.iter().find(|c| c.day == day(-1)).unwrap().level, 1);
     assert!(cells.iter().filter(|c| c.day > day(0)).all(|c| c.future && c.count == 0));
-    assert_eq!(heatmap_level(0, 10), 0);
 }
 
 #[test]

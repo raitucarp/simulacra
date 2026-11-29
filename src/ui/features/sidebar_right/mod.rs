@@ -1,6 +1,7 @@
 //! Right sidebar feature: unified Mind & Cadence / Vault & Telemetry panel, the
 //! secondary and legacy sidebars, and their cards (knowledge, topics, roster, agents).
 
+pub mod cadence; // WS4
 pub mod dot_graph;
 pub mod heatmap;
 mod heatmap_chrome;

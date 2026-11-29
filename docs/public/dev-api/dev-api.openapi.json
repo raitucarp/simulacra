@@ -2313,7 +2313,7 @@
       },
       "put": {
         "operationId": "putnavGo",
-        "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings). / Opens Settings on a category (general, appearance, advanced…). / Closes Settings (unsaved provider picks are reverted). / Opens a post: the Timeline, scrolled to it, with the post in the inspector.",
+        "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search (appearance opens Settings). / Opens Settings on a category (general, appearance, advanced…). / Closes Settings (unsaved provider picks are reverted). / Opens a post: the Timeline, scrolled to it, with the post in the inspector.",
         "x-rpc-methods": [
           "nav.go",
           "settings.open",
@@ -2350,7 +2350,7 @@
                 "oneOf": [
                   {
                     "type": "object",
-                    "description": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings).",
+                    "description": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search (appearance opens Settings).",
                     "properties": {
                       "tab": {
                         "type": "string",

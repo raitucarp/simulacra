@@ -7,7 +7,8 @@ use super::super::text::{day_label, tr};
 use super::common::{block_title, caption, surface};
 use super::heat::heat_columns;
 use crate::domain::journal::mood::summary::{by_hour, by_weekday, daily_means, MoodMean};
-use crate::domain::review::stats::{heatmap_level, HeatmapCell, HEATMAP_LEVELS};
+use crate::domain::activity::{ActivityScale, MAX_ACTIVITY_LEVEL};
+use crate::domain::review::stats::HeatmapCell;
 use crate::theme::color::with_alpha;
 use crate::ui::features::insights::chart::columns::{Column, ColumnChart};
 use crate::ui::icons::LucideIcon;
@@ -22,8 +23,6 @@ const WEEKDAY_ID: &str = "journal-mood-weekday";
 const HOUR_ID: &str = "journal-mood-hour";
 const WEEKS_COMPACT: usize = 12;
 const WEEKS_WIDE: usize = 26;
-/// Valence magnitude mapped onto the heat levels.
-const LEVEL_SCALE: f32 = 100.0;
 
 impl JournalPanel {
     pub(super) fn render_mood_charts(&self, class: LayoutClass) -> Div {
@@ -51,7 +50,7 @@ impl JournalPanel {
     fn mood_fill(&self, cell: &HeatmapCell, means: &BTreeMap<Date, MoodMean>) -> Rgba {
         let theme = &self.theme;
         let Some(mean) = means.get(&cell.day).filter(|_| !cell.future) else { return super::heat::heat_colour(&HeatmapCell { level: 0, ..*cell }, theme.accent_brand, theme) };
-        let level = heatmap_level((mean.valence.abs() * LEVEL_SCALE) as usize, LEVEL_SCALE as usize).clamp(1, HEATMAP_LEVELS);
+        let level = ActivityScale::level_of_share(mean.valence.abs()).clamp(1, MAX_ACTIVITY_LEVEL);
         let alphas = [theme.cadence_alpha_1, theme.cadence_alpha_2, theme.cadence_alpha_3, theme.cadence_alpha_4];
         let accent = if mean.valence >= 0.0 { theme.accent_success } else { theme.accent_danger };
         with_alpha(accent, alphas[level as usize - 1])

@@ -1,10 +1,9 @@
 //! Review heatmap: answers per day over the last weeks, as week columns of seven days.
 
+use crate::domain::activity::ActivityScale;
 use crate::domain::review::log::ReviewEntry;
 use jiff::civil::Date;
 
-/// Intensity levels above zero.
-pub const HEATMAP_LEVELS: u8 = 4;
 const DAYS_PER_WEEK: usize = 7;
 
 /// One day of the heatmap.
@@ -12,18 +11,18 @@ const DAYS_PER_WEEK: usize = 7;
 pub struct HeatmapCell {
     pub day: Date,
     pub count: usize,
-    /// 0 (none) to [`HEATMAP_LEVELS`].
+    /// 0 (none) to [`crate::domain::activity::MAX_ACTIVITY_LEVEL`].
     pub level: u8,
     /// Whether the day is after today (drawn empty).
     pub future: bool,
 }
 
-/// The level of `count` against the busiest day `max` (quartiles of the busiest day).
-pub fn heatmap_level(count: usize, max: usize) -> u8 {
-    if count == 0 || max == 0 {
-        return 0;
-    }
-    (count * HEATMAP_LEVELS as usize).div_ceil(max).clamp(1, HEATMAP_LEVELS as usize) as u8
+/// Week columns of `counts` as cells, levelled by the shared [`ActivityScale`].
+pub fn level_weeks(counts: Vec<Vec<(Date, usize)>>, today: Date) -> Vec<Vec<HeatmapCell>> {
+    let of = |count: usize| u32::try_from(count).unwrap_or(u32::MAX);
+    let scale = ActivityScale::of(counts.iter().flatten().map(|(_, count)| of(*count)));
+    let cell = |(day, count): (Date, usize)| HeatmapCell { day, count, level: scale.level(of(count)), future: day > today };
+    counts.into_iter().map(|week| week.into_iter().map(cell).collect()).collect()
 }
 
 /// `weeks` week columns ending with the week of `today` (each Monday first), oldest first.
@@ -39,11 +38,7 @@ pub fn review_heatmap(log: &[ReviewEntry], today: Date, weeks: usize) -> Vec<Vec
                 .collect()
         })
         .collect();
-    let max = counts.iter().flatten().map(|(_, count)| *count).max().unwrap_or(0);
-    counts
-        .into_iter()
-        .map(|week| week.into_iter().map(|(day, count)| HeatmapCell { day, count, level: heatmap_level(count, max), future: day > today }).collect())
-        .collect()
+    level_weeks(counts, today)
 }
 
 /// Consecutive days with at least one answer, ending today (or yesterday, when today has

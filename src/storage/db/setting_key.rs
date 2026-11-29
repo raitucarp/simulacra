@@ -91,6 +91,8 @@ setting_keys! {
     PrefsImages => "preferences.images",
     PrefsAgents => "preferences.agents",
     PrefsLearning => "preferences.learning",
+    /// WS4: Settings › Journey.
+    PrefsJourney => "preferences.journey",
     PrefsImport => "preferences.import",
     PrefsPrivacy => "preferences.privacy",
     PrefsNotifications => "preferences.notifications",

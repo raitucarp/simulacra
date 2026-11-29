@@ -47,6 +47,11 @@ pub fn day_summary(date: Date, count: u32) -> String {
     t!(key.as_str(), count = count, date = date).to_string()
 }
 
+/// "Activity on <date>: N", when a day counts more than posts (WS4).
+pub fn activity_summary(date: Date, count: u32) -> String {
+    t!("cadence.day_activity", date = format_day(date), count = count).to_string()
+}
+
 /// Dismissible chip announcing the active day filter.
 pub fn render_day_filter_chip(day: Date, on_clear: ClearDayFilterCallback, theme: &ThemeTokens) -> impl IntoElement {
     let clear = div()

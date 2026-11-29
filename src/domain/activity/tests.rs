@@ -1,4 +1,3 @@
-use super::levels::quantile_levels;
 use super::*;
 use crate::domain::{NetworkId, Post, Profile};
 use jiff::Timestamp;
@@ -86,6 +85,16 @@ fn buckets_use_the_local_calendar_date() {
     assert_eq!(heatmap.count_on(date(2026, 11, 15)), 1);
     assert_eq!(heatmap.count_on(today()), 0);
     assert_eq!(local_date(&posts[0], &west), date(2026, 11, 15));
+}
+
+fn quantile_levels(counts: &[u32]) -> Vec<u8> {
+    let scale = ActivityScale::of(counts.iter().copied());
+    counts.iter().map(|count| scale.level(*count)).collect()
+}
+
+#[test]
+fn a_fixed_share_has_its_own_levels() {
+    assert_eq!([0.0, 0.1, 0.3, 0.6, 1.0, 2.0].map(ActivityScale::level_of_share), [0, 1, 2, 3, 4, 4]);
 }
 
 #[test]

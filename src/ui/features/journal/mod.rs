@@ -12,7 +12,7 @@
 pub mod data;
 pub mod events;
 mod panel;
-mod render;
+pub(in crate::ui::features) mod render;
 pub mod tab;
 pub mod text;
 

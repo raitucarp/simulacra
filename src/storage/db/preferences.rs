@@ -11,7 +11,7 @@ use serde::Serialize;
 const BACKUP_INTO: &str = "VACUUM INTO ?1";
 
 /// Every category row, in [`Preferences`] field order.
-pub const PREFERENCE_KEYS: [SettingKey; 13] = [
+pub const PREFERENCE_KEYS: [SettingKey; 14] = [
     SettingKey::PrefsGeneral,
     SettingKey::PrefsAppearance,
     SettingKey::PrefsWriting,
@@ -20,6 +20,7 @@ pub const PREFERENCE_KEYS: [SettingKey; 13] = [
     SettingKey::PrefsImages,
     SettingKey::PrefsAgents,
     SettingKey::PrefsLearning,
+    SettingKey::PrefsJourney,
     SettingKey::PrefsImport,
     SettingKey::PrefsPrivacy,
     SettingKey::PrefsNotifications,
@@ -35,7 +36,7 @@ fn json<T: Serialize>(value: &T) -> Result<String> {
 pub fn preference_rows(prefs: &Preferences) -> Result<Vec<(SettingKey, String)>> {
     let values = [
         json(&prefs.general)?, json(&prefs.appearance)?, json(&prefs.writing)?, json(&prefs.ai)?,
-        json(&prefs.embeddings)?, json(&prefs.images)?, json(&prefs.agents)?, json(&prefs.learning)?,
+        json(&prefs.embeddings)?, json(&prefs.images)?, json(&prefs.agents)?, json(&prefs.learning)?, json(&prefs.journey)?,
         json(&prefs.import)?, json(&prefs.privacy)?, json(&prefs.notifications)?, json(&prefs.code)?, json(&prefs.advanced)?,
     ];
     Ok(PREFERENCE_KEYS.into_iter().zip(values).collect())
@@ -65,6 +66,7 @@ impl Database {
             images: self.preference_row(SettingKey::PrefsImages),
             agents: self.preference_row(SettingKey::PrefsAgents),
             learning: self.preference_row(SettingKey::PrefsLearning),
+            journey: self.preference_row(SettingKey::PrefsJourney),
             import: self.preference_row(SettingKey::PrefsImport),
             privacy: self.preference_row(SettingKey::PrefsPrivacy),
             notifications: self.preference_row(SettingKey::PrefsNotifications),

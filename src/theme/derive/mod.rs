@@ -16,6 +16,7 @@ mod insight_more;
 mod insights;
 mod learning;
 mod journal;
+mod journey; // WS4
 mod media;
 mod metrics;
 mod navigation;
@@ -69,7 +70,7 @@ pub fn derive_tokens(
     review::apply_review_layout(&mut t); review::apply_review_map_layout(&mut t);
     insights::apply_insights_layout(&mut t); insight_more::apply_insight_more_layout(&mut t); // sb F3: lens views
     learning::apply_learning_layout(&mut t);
-    journal::apply_journal_layout(&mut t); arena::apply_arena_layout(&mut t); // sb F1: Arena and Beliefs sizes
+    journal::apply_journal_layout(&mut t); journey::apply_journey_layout(&mut t); arena::apply_arena_layout(&mut t); // sb F1: Arena and Beliefs sizes
     responsive::apply_responsive_layout(&mut t);
     vault::apply_vault_layout(&mut t);
     actions::apply_actions_layout(&mut t);

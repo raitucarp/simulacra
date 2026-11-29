@@ -1,6 +1,8 @@
 //! Title, subtitle and node/link counters of the Mind Graph view.
 
 use crate::theme::ThemeTokens;
+use crate::ui::components::hero_band;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use gpui_kit::{div, Div, FontWeight, ParentElement, Rgba, Styled};
 use crate::i18n::t_count;
 use rust_i18n::t;
@@ -48,7 +50,7 @@ fn render_counter(label: String, color: Rgba, theme: &ThemeTokens) -> Div {
 /// Header row with titles on the left and node/link counters on the right (wrapping under
 /// the titles when the panel is narrow).
 pub(super) fn render_header(total_nodes: usize, total_links: usize, theme: &ThemeTokens) -> Div {
-    div()
+    hero_band(theme)
         .flex()
         .flex_wrap()
         .items_center()
@@ -69,6 +71,7 @@ pub(super) fn render_header(total_nodes: usize, total_links: usize, theme: &Them
                     t_count("graph.links_count", total_links),
                     theme.accent_user,
                     theme,
-                )),
+                ))
+                .children(coach_mark(CoachMark::GraphCanvas, theme)),
         )
 }

@@ -2,14 +2,17 @@
 //! background queue embeds ("Indexing 120 of 800" with a thin progress bar and a stop
 //! button), or after it paused on a failure (click to open the Embeddings settings).
 
-use crate::theme::ThemeTokens;
+use crate::theme::{Gradient, ThemeTokens};
+use crate::ui::components::progress_line;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::PulseExt;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
+const PROGRESS_ID: &str = "semantic-indexing-progress";
 const INDICATOR_ID: &str = "semantic-indexing-indicator";
 const STOP_ID: &str = "semantic-indexing-stop";
 
@@ -49,9 +52,18 @@ pub fn render_indexing_indicator(badge: &IndexingBadge, on_stop: BadgeAction, on
         .elevation_shadow(theme)
         .cursor_pointer()
         .on_click(move |_, window, cx| on_open(window, cx))
-        .child(Icon::new(icon).size(theme.icon_size_sm).text_color(color))
+        .child(status_icon(badge, icon, color, theme))
         .child(render_text(badge, theme))
         .child(stop_button(on_stop))
+}
+
+/// The icon, breathing while the indexing runs.
+fn status_icon(badge: &IndexingBadge, icon: LucideIcon, color: Rgba, theme: &ThemeTokens) -> AnyElement {
+    let icon = div().flex_none().child(Icon::new(icon).size(theme.icon_size_sm).text_color(color));
+    match badge {
+        IndexingBadge::Progress { .. } => icon.pulse(INDICATOR_ID).into_any_element(),
+        IndexingBadge::Paused { .. } => icon.into_any_element(),
+    }
 }
 
 /// The title, the pause reason and the progress bar.
@@ -71,7 +83,7 @@ fn render_text(badge: &IndexingBadge, theme: &ThemeTokens) -> Div {
         .gap(theme.spacing_3xs)
         .child(div().text_size(theme.font_size_xs).text_color(theme.text_primary).child(title))
         .children(reason.map(|reason| div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(reason))) // the whole reason: cut at two lines it lost its advice mid-word
-        .children(fraction.map(|fraction| progress_bar(fraction, theme)))
+        .children(fraction.map(|fraction| progress_line(PROGRESS_ID, fraction, Gradient::Brand, theme).h(theme.similarity_bar_height)))
 }
 
 fn stop_button(on_stop: BadgeAction) -> Button {
@@ -84,14 +96,4 @@ fn stop_button(on_stop: BadgeAction) -> Button {
             cx.stop_propagation();
             on_stop(window, cx);
         })
-}
-
-fn progress_bar(fraction: f32, theme: &ThemeTokens) -> Div {
-    div()
-        .w_full()
-        .h(theme.similarity_bar_height)
-        .rounded(theme.radius_full)
-        .bg(theme.border_subtle)
-        .overflow_hidden()
-        .child(div().h_full().w(relative(fraction.clamp(0.0, 1.0))).bg(theme.accent_brand))
 }

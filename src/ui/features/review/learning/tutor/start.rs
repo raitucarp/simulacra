@@ -6,7 +6,9 @@ use super::super::super::render::common::{block_title, caption, control_row, sur
 use super::super::super::text::tr;
 use super::super::render::{chip, framed_input, section_label};
 use crate::domain::learning::{TutorPhase, TutorSession, TutorSource};
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{Illustration, SpotKey};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::prelude::FluentBuilder;
@@ -79,7 +81,7 @@ impl ReviewPanel {
                 .child(div().truncate().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(session.title.clone()))
                 .child(caption(self.session_line(session), theme))
         }).collect::<Vec<_>>();
-        let empty = sessions.is_empty().then(|| caption(tr("learning.tutor.no_sessions"), theme));
+        let empty = sessions.is_empty().then(|| art_note(Illustration::spot(SpotKey::Memory), tr("learning.tutor.no_sessions"), theme));
         surface(theme).gap(theme.spacing_xs).child(block_title(LucideIcon::RotateCcw, theme.accent_brand, tr("learning.tutor.sessions"), theme)).children(empty).children(rows)
     }
 }

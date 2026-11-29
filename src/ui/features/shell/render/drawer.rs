@@ -7,6 +7,7 @@ use super::super::view::AppView;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::responsive::LayoutClass;
 use crate::ui::components::DevId;
+use crate::ui::motion::{Edge, MotionExt};
 use gpui_kit::*;
 
 const DRAWER_SCRIM_ID: &str = "right-drawer-scrim";
@@ -32,7 +33,8 @@ impl AppView {
                 .border_l(t.border_width_hairline)
                 .border_color(t.border)
                 .elevation_shadow(t)
-                .child(self.panels.cached(ShellSection::RightSidebar));
+                .child(self.panels.cached(ShellSection::RightSidebar))
+                .slide_in(crate::ui::dev_ids::RIGHT_DRAWER, Edge::Right, t);
             div().absolute().top(t.titlebar_height).left_0().right_0().bottom_0().child(scrim).child(panel)
         })
     }

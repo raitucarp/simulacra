@@ -7,6 +7,7 @@ use crate::i18n::t_count;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::screen::{BrowseLayout, Screen};
 use crate::ui::features::vault::VaultEvent;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::scroll::ScrollableElement;
@@ -70,7 +71,7 @@ impl VaultPanel {
                     .child(t!("vault.title").to_string()),
             )
             .child(div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(summary));
-        div().flex().flex_wrap().items_center().justify_between().gap(theme.control_gap).child(title).child(self.render_header_actions(compact, cx))
+        crate::ui::components::hero_band(theme).flex().flex_wrap().items_center().justify_between().gap(theme.control_gap).child(title).child(self.render_header_actions(compact, cx))
     }
 
     fn render_header_actions(&self, compact: bool, cx: &mut Context<Self>) -> impl IntoElement {
@@ -95,6 +96,6 @@ impl VaultPanel {
             .icon(Icon::new(LucideIcon::Plus))
             .label(t!("vault.add_document").to_string())
             .on_click(cx.listener(|this, _, window, cx| this.open_editor(None, window, cx)));
-        div().flex().items_center().gap(self.theme.control_gap).child(index).child(import).child(add)
+        div().flex().items_center().gap(self.theme.control_gap).child(index).child(import).child(add).children(coach_mark(CoachMark::VaultAdd, &self.theme))
     }
 }

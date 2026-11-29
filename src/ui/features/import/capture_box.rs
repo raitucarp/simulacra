@@ -4,6 +4,7 @@
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::MotionExt;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Escape, Input, InputState};
 use gpui_kit::component::{Icon, Sizable};
@@ -64,7 +65,8 @@ impl RenderOnce for CaptureBox {
                     .gap(theme.stack_gap)
                     .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
                     .child(self.entry_row())
-                    .child(self.hint_row()),
+                    .child(self.hint_row())
+                    .slide_up(BOX_ID, theme),
             )
     }
 }

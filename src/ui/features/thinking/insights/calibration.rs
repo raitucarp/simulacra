@@ -8,7 +8,9 @@ use crate::domain::thinking::credence::{CalibrationSummary, Outcome};
 use crate::theme::ThemeTokens;
 use crate::ui::features::insights::chart::columns::Column;
 use crate::ui::features::insights::chart::ranked::RankedRow;
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
@@ -58,7 +60,7 @@ pub fn histogram(summary: &CalibrationSummary, theme: &ThemeTokens) -> (Vec<Colu
 /// The open predictions (only the due ones when asked), each with its resolve buttons.
 pub fn prediction_list(data: &CalibrationData, on_request: &RequestAction, theme: &ThemeTokens) -> Div {
     let rows: Vec<&PredictionRow> = data.open.iter().filter(|row| !data.due_only || row.is_due).collect();
-    let empty = rows.is_empty().then(|| div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(tr(if data.due_only { "thinking.calibration.none_due" } else { "thinking.calibration.none_open" })));
+    let empty = rows.is_empty().then(|| art_note(Illustration::empty(EmptyKey::ReviewDone), tr(if data.due_only { "thinking.calibration.none_due" } else { "thinking.calibration.none_open" }), theme));
     div().w_full().flex().flex_col().gap(theme.spacing_3xs).children(rows.into_iter().enumerate().map(|(i, row)| prediction_row(i, row, on_request, theme))).children(empty)
 }
 

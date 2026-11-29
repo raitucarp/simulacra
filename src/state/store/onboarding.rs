@@ -1,11 +1,11 @@
-//! The first-run welcome: whether to offer it, and remembering that it was completed or
-//! skipped (`SettingKey::OnboardingDone` in the `settings` table).
+//! The first-run tour: whether to offer it, and remembering that it was completed or skipped
+//! (`SettingKey::OnboardingDone` in the `settings` table); and which guide cards were dismissed.
 
 use super::AppState;
 use crate::domain::ProfileId;
 use crate::state::seed::seed_profiles;
 use crate::storage::SettingKey;
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 
 /// A fresh vault has not finished the welcome yet.
 const ONBOARDING_DONE_DEFAULT: bool = false;
@@ -31,6 +31,21 @@ impl AppState {
             if let Err(e) = db.set_setting(SettingKey::OnboardingDone, &done.to_string()) {
                 eprintln!("simulacra: failed to persist the onboarding flag: {e}");
             }
+        }
+    }
+
+    /// Keys of the guide cards the user put away.
+    pub fn dismissed_guides(&self) -> BTreeSet<String> {
+        let raw = self.db.as_ref().and_then(|db| db.get_setting(SettingKey::GuidesDismissed).ok().flatten());
+        raw.and_then(|json| serde_json::from_str(&json).ok()).unwrap_or_default()
+    }
+
+    /// Remembers the guide cards the user put away.
+    pub fn set_dismissed_guides(&self, keys: &BTreeSet<String>) {
+        let Some(db) = self.db.as_ref() else { return };
+        let saved = serde_json::to_string(keys).map_err(|e| e.to_string()).and_then(|json| db.set_setting(SettingKey::GuidesDismissed, &json).map_err(|e| e.to_string()));
+        if let Err(e) = saved {
+            eprintln!("simulacra: failed to persist the dismissed guides: {e}");
         }
     }
 

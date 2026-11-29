@@ -1,12 +1,11 @@
-//! Small building blocks shared by the vault screens: headings, tags, meta lines, the
-//! progress bar and the calm entrance of a screen.
+//! Small building blocks shared by the vault screens: headings, tags, meta lines and the
+//! progress bar.
 
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
-use std::time::Duration;
 
 /// Middle dot between meta items ("1677 · Book").
 pub const META_SEPARATOR: &str = " · ";
@@ -99,13 +98,4 @@ pub fn card(theme: &ThemeTokens) -> Div {
         .flex()
         .flex_col()
         .gap(theme.stack_gap)
-}
-
-/// `element` fading in over the vault's calm duration (instantly with reduced motion).
-pub fn entrance(element: Div, id: impl Into<ElementId>, reduced_motion: bool, theme: &ThemeTokens) -> AnyElement {
-    if reduced_motion {
-        return element.into_any_element();
-    }
-    let duration = Duration::from_millis(theme.vault_motion_duration_ms as u64);
-    element.with_animation(id, Animation::new(duration).with_easing(ease_in_out), |el, delta| el.opacity(delta)).into_any_element()
 }

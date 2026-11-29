@@ -6,7 +6,9 @@ use super::super::kit::{block_title, caption, prose, side_badge, side_color, sur
 use super::super::panel::ArenaPanel;
 use super::super::text::{role_label, side_label, tr};
 use crate::domain::arena::debate::{Debate, Side, Turn};
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{Illustration, SpotKey};
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -42,7 +44,7 @@ impl ArenaPanel {
             RunState::Speaking(id, speaker) if *id == debate.id => Some(t!("arena.debate.is_speaking", name = self.data.agent_name(speaker)).to_string()),
             _ => None,
         };
-        let empty = (debate.turns.is_empty() && speaking.is_none()).then(|| caption(tr("arena.debate.no_turns"), theme));
+        let empty = (debate.turns.is_empty() && speaking.is_none()).then(|| art_note(Illustration::spot(SpotKey::Debate), tr("arena.debate.no_turns"), theme));
         surface(theme)
             .child(block_title(LucideIcon::MessageSquare, theme.text_secondary, tr("arena.debate.transcript"), theme))
             .children(debate.turns.iter().map(|turn| self.render_turn(turn)))

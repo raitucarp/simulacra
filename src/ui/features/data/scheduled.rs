@@ -2,11 +2,13 @@
 //! and Cancel (confirmed first, since a cancelled post is deleted).
 
 use super::events::{DataAction, DataEvent};
-use super::sheet::{footer, hint, sheet_frame, SheetParts};
+use super::sheet::{footer, sheet_frame, SheetParts};
 use super::text::{format_time, tr};
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{GuideKey, Illustration};
 use gpui_kit::component::button::{Button, ButtonVariant, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable, WindowExt};
 use gpui_kit::*;
@@ -78,7 +80,7 @@ fn row(item: &ScheduledRow, on_event: &DataAction, theme: &ThemeTokens) -> Div {
 /// The overlay.
 pub fn render_scheduled_sheet(rows: &[ScheduledRow], on_event: DataAction, theme: &ThemeTokens) -> Stateful<Div> {
     let body = match rows.is_empty() {
-        true => div().child(hint(tr("data.scheduled.empty"), theme)),
+        true => art_note(Illustration::scene(GuideKey::Schedule), tr("data.scheduled.empty"), theme),
         false => div().children(rows.iter().map(|item| row(item, &on_event, theme))),
     };
     let (close, closing) = (on_event.clone(), on_event);

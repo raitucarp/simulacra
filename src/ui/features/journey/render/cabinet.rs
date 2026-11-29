@@ -5,10 +5,12 @@ use super::super::panel::JourneyPanel;
 use super::super::text::{award_name, badge_hint, progress_text, tr, trophy_hint};
 use crate::domain::journey::badges::BADGES;
 use crate::domain::journey::{Award, Trophy};
+use crate::theme::Gradient;
 use crate::ui::components::DevId;
 use crate::ui::dev_ids;
 use crate::ui::features::day_filter::format_day;
-use crate::ui::features::journal::render::common::{block_title, caption, progress_bar, surface};
+use crate::ui::features::journal::render::common::{block_title, caption, surface};
+use crate::ui::components::progress_line;
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, JourneyArt};
 use gpui_kit::prelude::FluentBuilder;
@@ -62,7 +64,7 @@ impl JourneyPanel {
         let art = div().when(earned.is_none(), |art| art.opacity(theme.journey_locked_opacity)).child(Illustration::journey(JourneyArt::from(award)).width(size));
         let foot = match earned {
             Some(at) => caption(t!("journey.cabinet.earned_on", date = format_day(crate::time::local_date(at))).to_string(), theme).text_center(),
-            None => div().w_full().flex().flex_col().gap(theme.spacing_2xs).child(progress_bar(done as f32 / goal.max(1) as f32, theme.accent_brand, theme)).child(caption(progress_text(done, goal), theme).text_center()),
+            None => div().w_full().flex().flex_col().gap(theme.spacing_2xs).child(progress_line(format!("journey-award-{}", award.id()), done as f32 / goal.max(1) as f32, Gradient::Journey, theme)).child(caption(progress_text(done, goal), theme).text_center()),
         };
         div()
             .flex_none()

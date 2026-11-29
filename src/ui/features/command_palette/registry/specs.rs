@@ -85,7 +85,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::ShowShortcuts, I::Keyboard, Ready),
     action(C::OpenPalette, I::Search, ShortcutOnly),
     action(C::OpenCommands, I::Command, ShortcutOnly),
-    action(C::ReplayWelcome, I::Sparkles, Ready),
+    action(C::ReplayWelcome, I::Compass, Ready), action(C::ScreenGuide, I::HelpCircle, Ready), action(C::ShowGuides, I::Lightbulb, Ready),
     action(C::SemanticSearch, I::Sparkles, Ready),
     action(C::FindSimilar, I::Compass, Ready),
     action(C::LearnPost, I::GraduationCap, Ready),

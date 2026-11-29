@@ -12,6 +12,7 @@ use super::props::{AiPaneProps, SettingsData, SettingsInputs};
 use super::row::RowContext;
 use super::tabs::SettingsTab;
 use crate::theme::ThemeTokens;
+use crate::ui::motion::MotionExt;
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::*;
@@ -25,6 +26,7 @@ pub struct SettingsModal {
     inputs: SettingsInputs,
     actions: SettingsActions,
     panes: EmbeddedPanes,
+    guide: Option<crate::ui::features::guides::GuideCard>,
 }
 
 impl SettingsModal {
@@ -37,7 +39,7 @@ impl SettingsModal {
         appearance: Entity<AppearancePanel>,
     ) -> Self {
         let panes = EmbeddedPanes { ai: None, credentials: None, appearance: Some(appearance), scheduler: data.scheduler.clone(), dev_api: data.dev_api.clone(), symbols: None, licences: None, runtimes: None, packs: None };
-        Self { theme, active_tab, data, inputs, actions, panes }
+        Self { theme, active_tab, data, inputs, actions, panes, guide: None }
     }
 
     /// Supplies the AI provider pane.
@@ -64,6 +66,12 @@ impl SettingsModal {
         self
     }
 
+    /// Supplies the guide card, while it shows.
+    pub fn guide(mut self, guide: Option<crate::ui::features::guides::GuideCard>) -> Self {
+        self.guide = guide;
+        self
+    }
+
     /// Supplies Settings › Appearance › Illustrations (WS5).
     pub fn packs(mut self, packs: super::panes::IllustrationPacksProps) -> Self {
         self.panes.packs = Some(packs);
@@ -83,7 +91,7 @@ impl RenderOnce for SettingsModal {
     fn render(self, window: &mut Window, _cx: &mut App) -> impl IntoElement {
         let hits = self.hits();
         let searching = !self.data.query.trim().is_empty();
-        let Self { theme, active_tab, data, inputs, actions, panes } = self;
+        let Self { theme, active_tab, data, inputs, actions, panes, guide } = self;
         let theme = &theme;
         let ctx = RowContext { theme, data: &data, inputs: &inputs, actions: &actions };
         let subject = if searching { HeaderSubject::Search(hits.len()) } else { HeaderSubject::Tab(active_tab) };
@@ -99,6 +107,7 @@ impl RenderOnce for SettingsModal {
             .flex_col()
             .children(top_search)
             .child(render_header(theme, subject, actions.on_close.clone()))
+            .children(guide)
             .child(
                 div()
                     .dev_id(SharedString::from(format!("{BODY_ID}-{}", if searching { "search" } else { active_tab.id() })))
@@ -107,7 +116,7 @@ impl RenderOnce for SettingsModal {
                     .min_w_0()
                     .overflow_y_scrollbar()
                     .p(theme.panel_padding)
-                    .child(body),
+                    .child(div().w_full().child(body).slide_up(if searching { "search" } else { active_tab.id() }, theme)),
             )
             .child(render_footer(theme, &actions, data.ai_dirty, show_save));
         let rail = RailView { active: active_tab, data: &data, inputs: &inputs, hits: &hits, on_select: actions.on_select.clone(), compact };

@@ -90,7 +90,7 @@ impl SplashView {
     /// (maximized) and closes the splash window.
     fn finish(&mut self, main: AnyWindowHandle, window: &mut Window, cx: &mut Context<Self>) {
         let wait = fade_delay(self.shown_at.elapsed(), millis(self.theme.splash_min_duration_ms));
-        let fade = millis(self.theme.splash_fade_duration_ms);
+        let fade = if cx.reduce_motion() { std::time::Duration::ZERO } else { millis(self.theme.splash_fade_duration_ms) };
         cx.spawn_in(window, async move |this, cx| {
             cx.background_executor().timer(wait).await;
             let _ = this.update(cx, |this, cx| this.set_phase(SplashPhase::Fading, cx));

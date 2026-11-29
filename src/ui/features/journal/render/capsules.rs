@@ -10,6 +10,7 @@ use super::confirm::DeleteKind;
 use crate::domain::journal::capsule::notify::in_list_order;
 use crate::domain::journal::capsule::{CapsuleState, SealProblem, TimeCapsule};
 use crate::i18n::t_count;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::*;
 
@@ -47,7 +48,7 @@ impl JournalPanel {
         let preview = crate::domain::journal::capsule::parse_until(&until).and_then(|u| crate::domain::journal::capsule::opening_day(u, self.data.today));
         let opens = preview.map(|day| caption(rust_i18n::t!("journal.capsule.opens_on", date = day_label(day)).to_string(), theme));
         surface(theme)
-            .child(block_title(LucideIcon::Mail, theme.accent_dialectic, tr("journal.capsule.form_title"), theme))
+            .child(block_title(LucideIcon::Mail, theme.accent_dialectic, tr("journal.capsule.form_title"), theme).children(coach_mark(CoachMark::TimeCapsule, theme)))
             .child(caption(tr("journal.capsule.form_hint"), theme))
             .child(area_field(&self.fields.capsule_body, theme))
             .child(control_row(theme).child(div().w(theme.journal_row_label_width).child(line_field(&self.fields.capsule_until, theme))).child(caption(tr("journal.capsule.until_label"), theme)))

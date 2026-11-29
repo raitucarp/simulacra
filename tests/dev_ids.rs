@@ -7,7 +7,8 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// The catalogue files; `ALL` is in the first.
-const CATALOGUE: &[&str] = &["src/ui/dev_ids/mod.rs", "src/ui/dev_ids/buttons.rs", "src/ui/dev_ids/journey.rs"];
+const CATALOGUE: &[&str] =
+    &["src/ui/dev_ids/mod.rs", "src/ui/dev_ids/buttons.rs", "src/ui/dev_ids/guides.rs", "src/ui/dev_ids/journey.rs"];
 const CATALOGUE_DIR: &str = "dev_ids";
 const UI_ROOT: &str = "src/ui";
 

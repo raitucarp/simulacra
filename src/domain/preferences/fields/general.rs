@@ -55,14 +55,14 @@ impl GeneralField {
 
 category_fields! {
     /// An Appearance preference (density and text size live in the theme settings).
-    AppearanceField { ReadingWidth => "reading_width", ReducedMotion => "reduced_motion" }
+    AppearanceField { ReadingWidth => "reading_width", ReducedMotion => "reduced_motion", Guides => "guides" }
 }
 
 impl AppearanceField {
     pub fn kind(self) -> FieldKind {
         match self {
             Self::ReadingWidth => choices::<ReadingWidth>(),
-            Self::ReducedMotion => FieldKind::Toggle,
+            Self::ReducedMotion | Self::Guides => FieldKind::Toggle,
         }
     }
 
@@ -70,6 +70,7 @@ impl AppearanceField {
         match self {
             Self::ReadingWidth => choice_value(prefs.reading_width),
             Self::ReducedMotion => SettingValue::Toggle(prefs.reduced_motion),
+            Self::Guides => SettingValue::Toggle(prefs.guides),
         }
     }
 
@@ -77,6 +78,7 @@ impl AppearanceField {
         match self {
             Self::ReadingWidth => AppearancePrefs { reading_width: choice(value, prefs.reading_width), ..prefs },
             Self::ReducedMotion => AppearancePrefs { reduced_motion: toggle(value, prefs.reduced_motion), ..prefs },
+            Self::Guides => AppearancePrefs { guides: toggle(value, prefs.guides), ..prefs },
         }
     }
 }

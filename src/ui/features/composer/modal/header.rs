@@ -3,6 +3,7 @@
 
 use super::super::consts::{MODAL_CANCEL_BTN_ID, MODAL_MORE_BTN_ID};
 use super::{ComposerModalView, ModalActionCallback};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use crate::ui::menus::{render_menu, MenuItem, MenuSection, MenuSpec, MenuText};
@@ -25,7 +26,7 @@ impl ComposerModalView {
             .justify_between()
             .child(self.cancel_button())
             .child(self.title_block())
-            .child(self.more_options_button())
+            .child(div().flex().items_center().gap(theme.spacing_2xs).children(coach_mark(CoachMark::Composer, theme)).child(self.more_options_button()))
     }
 
     /// The mode title over the audience line ("Visible to members of this network"), which the

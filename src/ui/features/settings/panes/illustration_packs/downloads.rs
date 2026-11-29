@@ -55,8 +55,7 @@ fn row(theme: &ThemeTokens, pack: &DownloadableView, props: &IllustrationPacksPr
 fn progress(theme: &ThemeTokens, fraction: Option<f32>, props: &IllustrationPacksProps) -> Div {
     let fraction = fraction.unwrap_or_default().clamp(0.0, 1.0);
     let percent = t!("packs.progress", percent = (fraction * 100.0).round() as u32).to_string();
-    let bar = div().h_full().w(theme.symbol_progress_width * fraction).rounded(theme.radius_full).bg(theme.accent_brand);
-    let track = div().w(theme.symbol_progress_width).h(theme.symbol_progress_height).rounded(theme.radius_full).bg(theme.border_subtle).child(bar);
+    let track = crate::ui::components::progress_line(CANCEL_ID, fraction, crate::theme::Gradient::Brand, theme).w(theme.symbol_progress_width).h(theme.symbol_progress_height);
     let run = button_action(props, PackAction::CancelDownload);
     let cancel = Button::new(CANCEL_ID).ghost().xsmall().label(t!("packs.cancel_download").to_string()).on_click(move |_, window, cx| run(window, cx));
     div().flex_none().flex().items_center().gap(theme.spacing_xs).child(track).child(div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(percent)).child(cancel)

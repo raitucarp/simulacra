@@ -1,43 +1,67 @@
-//! The first-run welcome: showing it, opening the forge from it, skipping it and replaying it
-//! from Settings › General. Completing or skipping is remembered in the settings table.
+//! The onboarding tour: showing it, moving through it, ending it, opening the forge from it and
+//! replaying it (Help, Settings › General). Completing or skipping is remembered in the settings
+//! table.
 
 use super::super::binder::Binder;
 use super::super::view::AppView;
 use crate::state::NavigationTab;
-use crate::ui::features::onboarding::WelcomeOverlay;
+use crate::ui::features::onboarding::{TourActions, TourOverlay};
 use gpui_kit::*;
 use std::rc::Rc;
 
 impl AppView {
-    /// The welcome overlay, while open (never over an open forge).
-    pub(in crate::ui::features::shell) fn welcome_overlay(&self, bind: &Binder) -> Option<WelcomeOverlay> {
+    /// The tour, while open (never over an open forge).
+    pub(in crate::ui::features::shell) fn welcome_overlay(&self, bind: &Binder) -> Option<TourOverlay> {
         (self.chrome.is_onboarding_open && self.forge.is_none()).then(|| {
-            WelcomeOverlay::new(&self.theme, Rc::new(bind.act(Self::start_from_welcome)), Rc::new(bind.act(Self::skip_welcome)))
+            let actions = TourActions {
+                on_step: Rc::new(bind.with(Self::show_tour_step)),
+                on_start: Rc::new(bind.act(Self::start_from_welcome)),
+                on_end: Rc::new(bind.act(Self::skip_welcome)),
+            };
+            TourOverlay::new(&self.theme, self.guides.tour_step, self.guides.tour_focus.clone(), actions)
         })
     }
 
-    /// "Create your first thinker": marks the welcome done and opens the forge's class picker.
+    /// Gives an open tour the keyboard while nothing in the shell has it (at startup, and when
+    /// a menu that opened it closes).
+    pub(in crate::ui::features::shell) fn focus_open_tour(&self, window: &mut Window, cx: &mut Context<Self>) {
+        let shows = self.chrome.is_onboarding_open && self.forge.is_none();
+        if shows && self.palette.shell_focus.is_focused(window) {
+            window.focus(&self.guides.tour_focus, cx);
+        }
+    }
+
+    /// Shows the tour's step at `index`; the dialog keeps the keyboard, so its keys go on.
+    fn show_tour_step(&mut self, index: usize, window: &mut Window, cx: &mut Context<Self>) {
+        self.guides.tour_step = index;
+        window.focus(&self.guides.tour_focus, cx);
+        cx.notify();
+    }
+
+    /// "Create your first thinker": marks the tour done and opens the forge's class picker.
     pub(crate) fn start_from_welcome(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.finish_welcome(cx);
+        self.finish_welcome(window, cx);
         self.state.active_tab = NavigationTab::AgentLab;
         self.open_forge_new(window, cx);
     }
 
-    /// "Skip for now" (or a click on the scrim).
-    pub(crate) fn skip_welcome(&mut self, _: &mut Window, cx: &mut Context<Self>) {
-        self.finish_welcome(cx);
+    /// Skipped, or finished without making a thinker.
+    pub(crate) fn skip_welcome(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.finish_welcome(window, cx);
     }
 
-    /// Shows the welcome again (Settings › General), closing the settings modal.
+    /// Shows the tour again from its first step, closing the settings modal.
     pub(crate) fn replay_welcome(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.close_settings(window, cx);
         self.chrome.is_onboarding_open = true;
-        cx.notify();
+        self.show_tour_step(0, window, cx);
     }
 
-    fn finish_welcome(&mut self, cx: &mut Context<Self>) {
+    fn finish_welcome(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.chrome.is_onboarding_open = false;
+        self.guides.tour_step = 0;
         self.state.set_onboarding_done(true);
+        window.focus(&self.palette.shell_focus, cx);
         cx.notify();
     }
 }

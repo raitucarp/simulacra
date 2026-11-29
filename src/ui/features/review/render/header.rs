@@ -4,7 +4,8 @@
 use super::super::events::{PickerMode, ReviewEvent};
 use super::super::panel::{ReviewPanel, Screen};
 use super::super::text::tr;
-use crate::ui::components::{segment_pill, segmented_track, Segment};
+use crate::ui::components::{hero_band, segment_pill, segmented_track, Segment};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
@@ -53,7 +54,7 @@ impl ReviewPanel {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .child(div().flex().flex_wrap().items_center().gap(theme.control_gap).child(titles).child(pick).child(map))
+            .child(hero_band(theme).flex().flex_wrap().items_center().gap(theme.control_gap).child(titles).child(pick).child(map).children(coach_mark(CoachMark::LearnPosts, theme)))
             .child(self.render_tabs(cx))
     }
 

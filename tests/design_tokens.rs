@@ -4,6 +4,8 @@
 //! Scans `src/ui/**` (test files excluded) and fails on:
 //! - `px(` / `rems(` / `relative(` called with a numeric literal;
 //! - raw color literals: `rgb(0x..)`, `rgba(0x..)`, `hsla(<number>..)`;
+//! - gradient stops written out (`linear_gradient(`, `linear_color_stop(`): UI code fills with a
+//!   gradient token (`theme.gradient(Gradient::Hero)`);
 //! - Tailwind-style size utilities such as `.text_xs()`, `.p_2()`, `.gap_1p5()`,
 //!   `.rounded_md()`, `.w_4()`, `.size_3()` or `.border_1()` (zero steps like `.min_w_0()` and
 //!   layout utilities like `.w_full()` are fine);
@@ -22,6 +24,8 @@ const PENDING_CLEANUP: &[&str] = &[];
 const LITERAL_CALLS: &[&str] = &["px(", "rems(", "relative(", "hsla("];
 /// Calls that must never receive a hex color literal.
 const HEX_CALLS: &[&str] = &["rgb(0x", "rgba(0x"];
+/// Gradients come from `theme.gradient(…)`: their stops are tokens too.
+const GRADIENT_CALLS: &[&str] = &["linear_gradient(", "linear_color_stop("];
 /// Size calls whose argument must be a size token, never a step of the spacing grid.
 const SIZE_CALLS: &[&str] = &[".w(", ".h(", ".size(", ".min_w(", ".min_h(", ".max_w(", ".max_h("];
 /// Prefix of the spacing grid tokens (`spacing_sm`, `spacing_xs_plus`, ...).
@@ -123,7 +127,7 @@ fn line_violations(code: &str) -> Vec<String> {
             }
         }
     }
-    found.extend(HEX_CALLS.iter().filter(|call| code.contains(*call)).map(|call| call.to_string()));
+    found.extend(HEX_CALLS.iter().chain(GRADIENT_CALLS).filter(|call| code.contains(*call)).map(|call| call.to_string()));
     for (at, _) in code.match_indices("()") {
         let head = &code[..at];
         let start = head.rfind(|c: char| !(c.is_alphanumeric() || c == '_')).map_or(0, |i| i + 1);
@@ -169,6 +173,7 @@ fn guard_flags_literals_and_utilities() {
         ".gap_0p5()", ".rounded_md()", ".rounded_t_lg()", ".w_4()", ".size_3()", ".border_1()",
         ".border_b_1()", ".min_w_6()", ".gap_x_2()", ".w(theme.spacing_sm)", ".h(self.theme.spacing_xs)",
         ".size(theme.spacing_md * 2.0)", ".min_h(max(theme.spacing_lg, theme.avatar_size_sm))", ".max_w(p.spacing_xl)",
+        ".bg(linear_gradient(90.0, a, b))", "linear_color_stop(theme.accent_brand, 0.0)",
     ];
     for code in bad {
         assert!(!line_violations(code).is_empty(), "missed {code}");
@@ -178,7 +183,7 @@ fn guard_flags_literals_and_utilities() {
         ".w_full()", ".size_full()", ".flex_1()", ".px(theme.spacing_sm)", ".text_size(theme.font_size_xs)",
         ".rounded(theme.radius_full)", "Pixels::ZERO", ".border(theme.border_width_hairline)",
         ".w(theme.dot_size_sm).gap(theme.spacing_xs)", ".text_size(theme.font_size_sm)", ".max_h(theme.post_image_max_height)",
-        ".p(theme.panel_padding).h(theme.feed_header_height)",
+        ".p(theme.panel_padding).h(theme.feed_header_height)", ".bg(theme.gradient(Gradient::Hero))",
     ];
     for code in good {
         assert!(line_violations(code).is_empty(), "false positive on {code}: {:?}", line_violations(code));

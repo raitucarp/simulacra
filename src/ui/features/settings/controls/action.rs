@@ -16,7 +16,8 @@ const LABEL_PREFIX: &str = "prefs.command";
 
 const fn icon(command: SettingsCommand) -> LucideIcon {
     match command {
-        SettingsCommand::ReplayWelcome => LucideIcon::Sparkles,
+        SettingsCommand::ReplayWelcome => LucideIcon::Compass,
+        SettingsCommand::ShowGuides => LucideIcon::Lightbulb,
         SettingsCommand::ReindexEmbeddings => LucideIcon::RefreshCw,
         SettingsCommand::CancelReindex => LucideIcon::X,
         SettingsCommand::OpenDatabaseFolder | SettingsCommand::OpenMediaFolder => LucideIcon::Folder,

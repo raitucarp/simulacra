@@ -3,15 +3,18 @@
 
 use super::super::panel::{ReviewPanel, Screen};
 use super::super::text::{percent, tr};
-use super::common::{block_title, caption, control_row, progress_bar, surface};
+use super::common::{block_title, caption, control_row, surface};
 use crate::domain::review::quiz::QuizKind;
 use crate::domain::review::stats::calibration;
+use crate::theme::Gradient;
+use crate::ui::components::progress_line;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
+const PROGRESS_ID: &str = "review-quiz-progress";
 const FINISH_ID: &str = "review-quiz-finish";
 const AGAIN_ID: &str = "review-quiz-again";
 const BACK_ID: &str = "review-quiz-back";
@@ -26,7 +29,7 @@ impl ReviewPanel {
             .items_center()
             .gap(theme.control_gap)
             .child(caption(progress, theme).flex_none())
-            .child(div().flex_1().child(progress_bar(share, theme.accent_dialectic, theme)))
+            .child(div().flex_1().child(progress_line(PROGRESS_ID, share as f32, Gradient::Brand, theme)))
             .child(finish)
     }
 

@@ -6,7 +6,8 @@ use crate::domain::palette::{Palette, PaletteCategory};
 use crate::ui::features::forge::text::{tr, tr_with};
 use crate::ui::features::forge::view::{ForgeHandle, ForgeView};
 use crate::ui::features::forge::widgets::{CardGrid, GridCell, OptionCardSpec};
-use crate::ui::illustration::{Illustration, IllustrationKind};
+use crate::ui::components::art_note;
+use crate::ui::illustration::{EmptyKey, Illustration, IllustrationKind};
 use gpui_kit::*;
 
 /// Palette cards per row until the grid's width is first measured.
@@ -48,7 +49,7 @@ impl ForgeView {
         let palettes = self.gallery_palettes();
         let query = self.start.search.trim().to_string();
         if palettes.is_empty() {
-            return muted(tr_with(NO_RESULTS_KEY, &[(ARG_QUERY, query)]), &self.theme).into_any_element();
+            return art_note(Illustration::empty(EmptyKey::NoResults), tr_with(NO_RESULTS_KEY, &[(ARG_QUERY, query)]), &self.theme).into_any_element();
         }
         let cells = palettes.into_iter().map(|palette| self.palette_card(palette, handle)).collect();
         let grid = CardGrid::new(GALLERY_GRID_ID, cells, GALLERY_COLUMNS, self.theme.stack_gap).auto_columns(self.theme.forge_class_card_width);

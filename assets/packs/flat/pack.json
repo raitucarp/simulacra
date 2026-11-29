@@ -1,5 +1,4272 @@
 {
-  "coverage": {},
+  "coverage": {
+    "anthropomorphism/full": {
+      "file": "anthropomorphism/full.webp",
+      "height": 240,
+      "sha256": "214a03b890a9859f1252675596530a40344194f7929b7f52c95728debba642a1",
+      "width": 320
+    },
+    "anthropomorphism/none": {
+      "file": "anthropomorphism/none.webp",
+      "height": 240,
+      "sha256": "fb5eba682b23d01c56c59c31d0133936529a03690cd53481400309bab829debf",
+      "width": 320
+    },
+    "anthropomorphism/partial": {
+      "file": "anthropomorphism/partial.webp",
+      "height": 240,
+      "sha256": "5cee2280a18fbb93b5d871b4771f90546c13a9c4ddc3a3415d6ac7dccab80d27",
+      "width": 320
+    },
+    "anthropomorphism/subtle": {
+      "file": "anthropomorphism/subtle.webp",
+      "height": 240,
+      "sha256": "c60b8413f9188d563d9d9dd1c2058c1b3ab0f870ae66678855fb34706e9ad50b",
+      "width": 320
+    },
+    "assembly_strategy/custom_template": {
+      "file": "assembly_strategy/custom_template.webp",
+      "height": 240,
+      "sha256": "a68c46e9d4daa390be9d7369c57da945054c342f4d13c8b78d0528e862dc9932",
+      "width": 320
+    },
+    "assembly_strategy/full_human_synthesis": {
+      "file": "assembly_strategy/full_human_synthesis.webp",
+      "height": 240,
+      "sha256": "bb4c01317d39db7bed7c23237b9e8b07b02f2f1d29603d3003eebcf4ade2d017",
+      "width": 320
+    },
+    "assembly_strategy/psychology_and_voice_focused": {
+      "file": "assembly_strategy/psychology_and_voice_focused.webp",
+      "height": 240,
+      "sha256": "f0bbfaa364e11773d4df596b6ffa7bc6da0953c81229f91e9fd7243ac3fdef76",
+      "width": 320
+    },
+    "attachment_style/anxious_preoccupied": {
+      "file": "attachment_style/anxious_preoccupied.webp",
+      "height": 240,
+      "sha256": "7e341fd4593a8f01f5298d3d677500c291cc2ffd195fd7efa0c778b68d9c8355",
+      "width": 320
+    },
+    "attachment_style/dismissive_avoidant": {
+      "file": "attachment_style/dismissive_avoidant.webp",
+      "height": 240,
+      "sha256": "deee954578f943281c34e748741d783a7d580e5471f045ae54a450f3543abd65",
+      "width": 320
+    },
+    "attachment_style/fearful_avoidant": {
+      "file": "attachment_style/fearful_avoidant.webp",
+      "height": 240,
+      "sha256": "8bf0a5ff4de79091c93555051761563eee1caccdcdc81c4d683864dc3444a29c",
+      "width": 320
+    },
+    "attachment_style/secure": {
+      "file": "attachment_style/secure.webp",
+      "height": 240,
+      "sha256": "20d0b9f6122a03518ded9a78bbb5278bc7de977250994da6e9eab2c6a1192029",
+      "width": 320
+    },
+    "body_form/bamboo": {
+      "file": "body_form/bamboo.webp",
+      "height": 240,
+      "sha256": "d3deb1358cd6681772242bcdfb7aadda293d6749188b057ef6a716bb9ed0d910",
+      "width": 320
+    },
+    "body_form/bee": {
+      "file": "body_form/bee.webp",
+      "height": 240,
+      "sha256": "ee11ee93dcb0749ae14b64b266067d5cca7b7bae4e2a7ece15d4c7feeedeca96",
+      "width": 320
+    },
+    "body_form/book": {
+      "file": "body_form/book.webp",
+      "height": 240,
+      "sha256": "e8950fc9fdc8ec9f15a669a495a04acdf5b8ddce70202865221f2d81e6794c0e",
+      "width": 320
+    },
+    "body_form/cactus": {
+      "file": "body_form/cactus.webp",
+      "height": 240,
+      "sha256": "dd243cecd408f249886e0f996a84ba0fdf61e9e7af407cebc95499fb7eace987",
+      "width": 320
+    },
+    "body_form/calculator": {
+      "file": "body_form/calculator.webp",
+      "height": 240,
+      "sha256": "99e1387384b1707357446b68a79404d4a58be0147bb00e4364efd3a1e046637b",
+      "width": 320
+    },
+    "body_form/cat": {
+      "file": "body_form/cat.webp",
+      "height": 240,
+      "sha256": "9243d9055ff50bdb66b7ed3391d5c220753aa716f0150845518e22b525622b35",
+      "width": 320
+    },
+    "body_form/cathedral": {
+      "file": "body_form/cathedral.webp",
+      "height": 240,
+      "sha256": "087c04dece49c338bf9f296f3e2cd83f6a15edd6bc876b0c703f487b907fae04",
+      "width": 320
+    },
+    "body_form/chair": {
+      "file": "body_form/chair.webp",
+      "height": 240,
+      "sha256": "bcdae5c661f0170104c6cc245521438edaddd50dab37868a48273c8353aa99f4",
+      "width": 320
+    },
+    "body_form/chance": {
+      "file": "body_form/chance.webp",
+      "height": 240,
+      "sha256": "989a2660a5e4a482ef1c5141848133896bd1e4bf08d9dee898ea530748ce81c6",
+      "width": 320
+    },
+    "body_form/city": {
+      "file": "body_form/city.webp",
+      "height": 240,
+      "sha256": "b65f50c603036a683e7d0d9f3f379adae8d8bf65448f44b868874d95b55f97e6",
+      "width": 320
+    },
+    "body_form/clock": {
+      "file": "body_form/clock.webp",
+      "height": 240,
+      "sha256": "0e9a11e17b6e0f7defec9f1a73a99e928f151a38c7b2cc04aed9c46fac90a597",
+      "width": 320
+    },
+    "body_form/cloud": {
+      "file": "body_form/cloud.webp",
+      "height": 240,
+      "sha256": "b8d1ce18d83a4c5f2b9f3cd934e33c32c1db0bcfbfdfed2b943465a3c5d2a486",
+      "width": 320
+    },
+    "body_form/crow": {
+      "file": "body_form/crow.webp",
+      "height": 240,
+      "sha256": "cff3c40acefe9605e89d547ded1b4ebd956627088118df13810abe3f890be772",
+      "width": 320
+    },
+    "body_form/desert": {
+      "file": "body_form/desert.webp",
+      "height": 240,
+      "sha256": "9f06752ff7381d69054361cf0bfbf73487d8f2989439da8d8d991cc537cfcaae",
+      "width": 320
+    },
+    "body_form/drone": {
+      "file": "body_form/drone.webp",
+      "height": 240,
+      "sha256": "ab36553dc0883f84a35a865294a9677a8bb2770e2aecb23a65d5f162b8fede13",
+      "width": 320
+    },
+    "body_form/entropy": {
+      "file": "body_form/entropy.webp",
+      "height": 240,
+      "sha256": "20558b84d9ba22b472579200ac97d905c3105c356c0308f856b54232f1fcd067",
+      "width": 320
+    },
+    "body_form/fire": {
+      "file": "body_form/fire.webp",
+      "height": 240,
+      "sha256": "6ba671b3804fbbfa25da70d1ffd53fadfa86cc294021267e7691b2bccf3a83ff",
+      "width": 320
+    },
+    "body_form/forest": {
+      "file": "body_form/forest.webp",
+      "height": 240,
+      "sha256": "a5699572651128868f7f94c0d6d76d571a7bc84f06a02e9a389c1847a32a0e1c",
+      "width": 320
+    },
+    "body_form/harbor": {
+      "file": "body_form/harbor.webp",
+      "height": 240,
+      "sha256": "df575010ce81c470774ef18df3ae7977ec5782da5da90085172a8f3cbf8a46da",
+      "width": 320
+    },
+    "body_form/ice": {
+      "file": "body_form/ice.webp",
+      "height": 240,
+      "sha256": "f6e03a0fae33ae0ffc9c3238a34027b04aac1ed444b687c6da8581dbc54918ab",
+      "width": 320
+    },
+    "body_form/island": {
+      "file": "body_form/island.webp",
+      "height": 240,
+      "sha256": "15893cb60e2b7d190b2071214fe66678286165fae6673e8be9037cb964402402",
+      "width": 320
+    },
+    "body_form/justice": {
+      "file": "body_form/justice.webp",
+      "height": 240,
+      "sha256": "ba9d693ecf1076114a9d778922b3a3b262afc1ebf34ca12e9b56b9a6aebf1c37",
+      "width": 320
+    },
+    "body_form/key": {
+      "file": "body_form/key.webp",
+      "height": 240,
+      "sha256": "e9222550f761b36458bb0faf98a2c61fb4fe3805ef80497d48f88f27a8f30a67",
+      "width": 320
+    },
+    "body_form/lamp": {
+      "file": "body_form/lamp.webp",
+      "height": 240,
+      "sha256": "3936d561243d1ac7e585d5e5e0959859723ee0774f20b9ddc28e201482786ea3",
+      "width": 320
+    },
+    "body_form/library": {
+      "file": "body_form/library.webp",
+      "height": 240,
+      "sha256": "ec657af9e677f0dd3e978264204f8571995005ac85d241655749a68bc71c5aef",
+      "width": 320
+    },
+    "body_form/light": {
+      "file": "body_form/light.webp",
+      "height": 240,
+      "sha256": "2d0c218dd954e15faebcca8ecb73193e16c02c020bda3cf09b00a4949c8eb2b8",
+      "width": 320
+    },
+    "body_form/love": {
+      "file": "body_form/love.webp",
+      "height": 240,
+      "sha256": "e1ad111c37fe140d2cfa24eaa770a0ab6cf5becb09b470d1b406ab19aa62b196",
+      "width": 320
+    },
+    "body_form/memory": {
+      "file": "body_form/memory.webp",
+      "height": 240,
+      "sha256": "40cb8e0b647b1ef139a4e871a557ab641fe52ed11e60d1d0ff55164eabc1b1bc",
+      "width": 320
+    },
+    "body_form/mirror": {
+      "file": "body_form/mirror.webp",
+      "height": 240,
+      "sha256": "cfb168dc6c83fe38a90afb63d1885d78533090983ad274049b62b851453216d3",
+      "width": 320
+    },
+    "body_form/moss": {
+      "file": "body_form/moss.webp",
+      "height": 240,
+      "sha256": "8b50e4f0246b7170c0d1478d1b329266cec8ebef453e413ad94c1ac3d0cdea3c",
+      "width": 320
+    },
+    "body_form/mushroom": {
+      "file": "body_form/mushroom.webp",
+      "height": 240,
+      "sha256": "3bcbd01766663738229574c3de590abdbd1de692939bc94df28a480b1f6a91c0",
+      "width": 320
+    },
+    "body_form/number": {
+      "file": "body_form/number.webp",
+      "height": 240,
+      "sha256": "c0f24ac0a1243c96d9f21f58ca528adf413f314cb1f4c8da55c41065bb30ea45",
+      "width": 320
+    },
+    "body_form/oak_tree": {
+      "file": "body_form/oak_tree.webp",
+      "height": 240,
+      "sha256": "bc3e9bdbc33e9273aad03c08360d2f48929195ecf47c3c9270b920cee265b000",
+      "width": 320
+    },
+    "body_form/octopus": {
+      "file": "body_form/octopus.webp",
+      "height": 240,
+      "sha256": "95c8b78fa3e47991ddad0c34b06318a7c2794e072a0f2ddef531054badf409e6",
+      "width": 320
+    },
+    "body_form/owl": {
+      "file": "body_form/owl.webp",
+      "height": 240,
+      "sha256": "7962a2b25e78664f78e1ddb0c12158fb14498056ff2fa79c52596b298c16cf72",
+      "width": 320
+    },
+    "body_form/person": {
+      "file": "body_form/person.webp",
+      "height": 240,
+      "sha256": "e2887147337ac0852318e8bfef1d4da07c8cea3e5657a1d8038b1eb113b7f853",
+      "width": 320
+    },
+    "body_form/radio": {
+      "file": "body_form/radio.webp",
+      "height": 240,
+      "sha256": "1170c0bf581e94b9e5b87fb69fb9c888f926c27fe9275bc10f94bec9c492ed40",
+      "width": 320
+    },
+    "body_form/robot": {
+      "file": "body_form/robot.webp",
+      "height": 240,
+      "sha256": "d8cab2fd0731d6067be8d7dd3e3f48b8c64e877272d59316371ca2bda0c0d684",
+      "width": 320
+    },
+    "body_form/ruin": {
+      "file": "body_form/ruin.webp",
+      "height": 240,
+      "sha256": "552caef3e59d2541303a29bd6a91155098207691ce440e6309a17d72888ff76e",
+      "width": 320
+    },
+    "body_form/sand": {
+      "file": "body_form/sand.webp",
+      "height": 240,
+      "sha256": "8c490bfdd20678ec121be84209452938c2a8ae7c8ec36e5e7f090c9c3d71514f",
+      "width": 320
+    },
+    "body_form/satellite": {
+      "file": "body_form/satellite.webp",
+      "height": 240,
+      "sha256": "88cc45aa2ad4113c1f52c24e1b72fa522a11da81d9127bdbfa41f4fd1b8b2309",
+      "width": 320
+    },
+    "body_form/seed": {
+      "file": "body_form/seed.webp",
+      "height": 240,
+      "sha256": "6338e5fd7d2df95881338aefee56a853b2fa04a3873d2e618df89ce1a4aa4c84",
+      "width": 320
+    },
+    "body_form/server": {
+      "file": "body_form/server.webp",
+      "height": 240,
+      "sha256": "a541c3795a99743565d418de153f4fc20c535eeaf9bc98c4d78721c882c68689",
+      "width": 320
+    },
+    "body_form/silence": {
+      "file": "body_form/silence.webp",
+      "height": 240,
+      "sha256": "cf9dfeba6b100c54c4d404837e7c8097db3e98337bba4734fccbe631b5d7efa6",
+      "width": 320
+    },
+    "body_form/snail": {
+      "file": "body_form/snail.webp",
+      "height": 240,
+      "sha256": "d1eeeb7f18e72a15ac8e41ea679c43b7d6c4c84863a3e3938f87abed13d9d800",
+      "width": 320
+    },
+    "body_form/stone": {
+      "file": "body_form/stone.webp",
+      "height": 240,
+      "sha256": "59f941ac73fb3266d135518760908bf38e0e26696d5fca2881232ac4831cb8dc",
+      "width": 320
+    },
+    "body_form/sunflower": {
+      "file": "body_form/sunflower.webp",
+      "height": 240,
+      "sha256": "facded0b577d3ceeaf775f0dc2eed45eb2cac6cc78f7a73d42b08cc52a9261fd",
+      "width": 320
+    },
+    "body_form/teacup": {
+      "file": "body_form/teacup.webp",
+      "height": 240,
+      "sha256": "3b6e69717b90310060b3fcc04817c2ed7a0ee2338b82265df323efd375c4882d",
+      "width": 320
+    },
+    "body_form/time": {
+      "file": "body_form/time.webp",
+      "height": 240,
+      "sha256": "0468f4ac4395ad288b62b8b61a439424432b55955300fe05c9d00ec90dba79e1",
+      "width": 320
+    },
+    "body_form/tin_can": {
+      "file": "body_form/tin_can.webp",
+      "height": 240,
+      "sha256": "fda2d6a0e414cdea74e51b0faeb3983c2b6004e2b36c5b398fd00147a3e324fc",
+      "width": 320
+    },
+    "body_form/train": {
+      "file": "body_form/train.webp",
+      "height": 240,
+      "sha256": "d562d2712883d2526248496c7d9571defc56a8d335f4851d79f9003f0d6a857c",
+      "width": 320
+    },
+    "body_form/typewriter": {
+      "file": "body_form/typewriter.webp",
+      "height": 240,
+      "sha256": "c2aa1f6090fc5e10924743700863e4fc31b19f88c5401b7287f6e8ef5607004a",
+      "width": 320
+    },
+    "body_form/vine": {
+      "file": "body_form/vine.webp",
+      "height": 240,
+      "sha256": "f88507c7e72960375fac9fc2c2df1041398ee90f0663c2a89b11726b611da26b",
+      "width": 320
+    },
+    "body_form/water": {
+      "file": "body_form/water.webp",
+      "height": 240,
+      "sha256": "d76ce8d759543802017eeda3c647f968676a91210f4433889442db16afc54d88",
+      "width": 320
+    },
+    "body_form/whale": {
+      "file": "body_form/whale.webp",
+      "height": 240,
+      "sha256": "239aedd7b96e51c789d728255272ee95617d7b071ae53f8f89bb1dedf6255639",
+      "width": 320
+    },
+    "body_form/wind": {
+      "file": "body_form/wind.webp",
+      "height": 240,
+      "sha256": "d1082c374cb676990bad0815fded4ecb3ebb090b14e73b5b63dce48b19e5bd63",
+      "width": 320
+    },
+    "body_form/wolf": {
+      "file": "body_form/wolf.webp",
+      "height": 240,
+      "sha256": "855976aa62590b69e9dcef46397b495574fca4b65852da97092cf6f02e684707",
+      "width": 320
+    },
+    "body_kind/abstraction": {
+      "file": "body_kind/abstraction.webp",
+      "height": 240,
+      "sha256": "99068b767a7be04a5f3171d7b3abfb009061636bf1ea383a4131dd2f53ca826c",
+      "width": 320
+    },
+    "body_kind/creature": {
+      "file": "body_kind/creature.webp",
+      "height": 240,
+      "sha256": "ec8033f633b4d491faaa27551330b42c05acaebcf6c94f4cbfa71f533b942b0e",
+      "width": 320
+    },
+    "body_kind/element": {
+      "file": "body_kind/element.webp",
+      "height": 240,
+      "sha256": "0c89e46eabfbb37169a2c44929db2265c237324bcdcb9a411483f4ebb038cb49",
+      "width": 320
+    },
+    "body_kind/human": {
+      "file": "body_kind/human.webp",
+      "height": 240,
+      "sha256": "1229dda5654c1a79a6b61bd2f209f279ff10ad5556139ef8f9a49d9acdfceb17",
+      "width": 320
+    },
+    "body_kind/machine": {
+      "file": "body_kind/machine.webp",
+      "height": 240,
+      "sha256": "4285d6416faa7a394feeb3446e42ec210605d76f68b81ca732b03b3688b5a74e",
+      "width": 320
+    },
+    "body_kind/object": {
+      "file": "body_kind/object.webp",
+      "height": 240,
+      "sha256": "1c87116df7f38b7617ab07a8890c839fb2145109fd7d8ae3f7578eecc25544ce",
+      "width": 320
+    },
+    "body_kind/place": {
+      "file": "body_kind/place.webp",
+      "height": 240,
+      "sha256": "4680182b8fc961a6fdb654d33309b90311a93d12c65641e8f97c7aa5230fdbf6",
+      "width": 320
+    },
+    "body_kind/plant": {
+      "file": "body_kind/plant.webp",
+      "height": 240,
+      "sha256": "5310a90d77476695341eda1a0c9e014e94855ec76fe687ea49c2ac6b0ba7e2d5",
+      "width": 320
+    },
+    "capitalization/all_lowercase": {
+      "file": "capitalization/all_lowercase.webp",
+      "height": 240,
+      "sha256": "d390e01f13e9ae1bde55380874217e1d75da36bdf7d46da6326c648ce63665ce",
+      "width": 320
+    },
+    "capitalization/expressive_emphasis": {
+      "file": "capitalization/expressive_emphasis.webp",
+      "height": 240,
+      "sha256": "e379bbceb516099bd1557eccea1809bde1778c3409faa68426602f9862533c8e",
+      "width": 320
+    },
+    "capitalization/standard_sentence": {
+      "file": "capitalization/standard_sentence.webp",
+      "height": 240,
+      "sha256": "8884edebd30a15c8d67fdc489ad37550eb50f0477ba5458808745d812eefb1e2",
+      "width": 320
+    },
+    "chronotype/daytime_diurnal": {
+      "file": "chronotype/daytime_diurnal.webp",
+      "height": 240,
+      "sha256": "394924fb8f0634def19f1c456c0f38ad9f3074a0dc93a3c6a70a3d014bdd1ee6",
+      "width": 320
+    },
+    "chronotype/early_bird_lark": {
+      "file": "chronotype/early_bird_lark.webp",
+      "height": 240,
+      "sha256": "d6f57313f5fa8e87860bbf8f303fa15bce9d1f1ffb9d90df3f2d8b595a87572f",
+      "width": 320
+    },
+    "chronotype/night_owl_insomniac": {
+      "file": "chronotype/night_owl_insomniac.webp",
+      "height": 240,
+      "sha256": "23905d4ce373bca377967bce590c842b331ef35e8ae755bd2c4da19079f44cd7",
+      "width": 320
+    },
+    "chronotype/twilight_contemplative": {
+      "file": "chronotype/twilight_contemplative.webp",
+      "height": 240,
+      "sha256": "bcb1fba0db7f583a022893ebcc180f7371989541e760b6b0f283e882854c5740",
+      "width": 320
+    },
+    "classes/compassionate_mentor": {
+      "file": "classes/compassionate_mentor.webp",
+      "height": 480,
+      "sha256": "6acafc9ae3da65ee206ec3072488c08a0ec4eb398aa623f6d5a5aeb116902fc0",
+      "width": 400
+    },
+    "classes/contrarian_trickster": {
+      "file": "classes/contrarian_trickster.webp",
+      "height": 480,
+      "sha256": "c731444cf54292b24b116296f34380771882f1d1f7993e6547d173387556e54b",
+      "width": 400
+    },
+    "classes/empirical_scientist": {
+      "file": "classes/empirical_scientist.webp",
+      "height": 480,
+      "sha256": "0f0c90058e8ebe8186c7707f82f3f875f94344aa5446e9c835b7d8a7769910b1",
+      "width": 400
+    },
+    "classes/existential_poet": {
+      "file": "classes/existential_poet.webp",
+      "height": 480,
+      "sha256": "e395b454ec795fc22e761c382540c3cb76b10716f48b12f352cf4200f77420ec",
+      "width": 400
+    },
+    "classes/mystic_visionary": {
+      "file": "classes/mystic_visionary.webp",
+      "height": 480,
+      "sha256": "9357db551f921f8e8b62f2f8297d64e27e98b87d1718902a9efddffac8275931",
+      "width": 400
+    },
+    "classes/rationalist_architect": {
+      "file": "classes/rationalist_architect.webp",
+      "height": 480,
+      "sha256": "d2065cc0affef69293b70c59f21a0676e20faeea429935dadc09efdd6da48bde",
+      "width": 400
+    },
+    "classes/socratic_gadfly": {
+      "file": "classes/socratic_gadfly.webp",
+      "height": 480,
+      "sha256": "763bbcebb76774f4150e5274de07b68abd37ac094747fa201c6fcd892964c091",
+      "width": 400
+    },
+    "classes/stoic_sage": {
+      "file": "classes/stoic_sage.webp",
+      "height": 480,
+      "sha256": "33a15cdb4453f46b5a707f7c19b22e62cf61286b2c48993d16b67e7b5b27f93c",
+      "width": 400
+    },
+    "code_switching/bilingual_fluid": {
+      "file": "code_switching/bilingual_fluid.webp",
+      "height": 240,
+      "sha256": "b491f6ca769a8eeb66b3f5c60e7e51e4ab8b422dd5817f78c341147c1f75e4af",
+      "width": 320
+    },
+    "code_switching/classical_etymology": {
+      "file": "code_switching/classical_etymology.webp",
+      "height": 240,
+      "sha256": "2986d7583d68b7305198e78ea663d21ee870cf21711d39e1f9f5b4683b5ed01f",
+      "width": 320
+    },
+    "code_switching/monolingual_pure": {
+      "file": "code_switching/monolingual_pure.webp",
+      "height": 240,
+      "sha256": "629bcc04fa3c2cfbafc29d554fba9279e4e25b1ae9071d2bf1cddfc8d49b627b",
+      "width": 320
+    },
+    "code_switching/natural_loanwords": {
+      "file": "code_switching/natural_loanwords.webp",
+      "height": 240,
+      "sha256": "9f57f1b058be30c9054213126b8300a8be0d648bb5530a204b70b0f9874283d9",
+      "width": 320
+    },
+    "cognitive_pace/deliberate_measured": {
+      "file": "cognitive_pace/deliberate_measured.webp",
+      "height": 240,
+      "sha256": "dd1c58358d54f152d6e3678a802ff29fbd9f528ed0b82634b52d0f9bfcbc4723",
+      "width": 320
+    },
+    "cognitive_pace/hyperfocus_burst": {
+      "file": "cognitive_pace/hyperfocus_burst.webp",
+      "height": 240,
+      "sha256": "788b09041c3fbcbffca5de7d3f6ad2e65f06a2767e312f000920a2c5f1ef5de2",
+      "width": 320
+    },
+    "cognitive_pace/rapid_associative": {
+      "file": "cognitive_pace/rapid_associative.webp",
+      "height": 240,
+      "sha256": "5f56ee322eb6c0ed16cae3fb2cde2925d5a4e813fbaf9c3a39dbd350b942433a",
+      "width": 320
+    },
+    "cognitive_pace/slow_contemplative": {
+      "file": "cognitive_pace/slow_contemplative.webp",
+      "height": 240,
+      "sha256": "90a44d665aa90f8e7751b6bf6c65a9e401c9282c2b3d580453b38bd19572ad90",
+      "width": 320
+    },
+    "conflict_handling/calm_rational_refutation": {
+      "file": "conflict_handling/calm_rational_refutation.webp",
+      "height": 240,
+      "sha256": "ccb468cfc75a9c94b77805eaa8de541e5baf42d96cb6c6409173d4ace451e406",
+      "width": 320
+    },
+    "conflict_handling/deescalate_harmonize": {
+      "file": "conflict_handling/deescalate_harmonize.webp",
+      "height": 240,
+      "sha256": "2faaa004c36b0623322a3eb5818daf7205a7b37118b5d5d0971fee918c4c0197",
+      "width": 320
+    },
+    "conflict_handling/dialectical_synthesis": {
+      "file": "conflict_handling/dialectical_synthesis.webp",
+      "height": 240,
+      "sha256": "f2728c556742efde0a7ff2e346b8db115e5700c46b60d087956c8d2474a1b09d",
+      "width": 320
+    },
+    "conflict_handling/passionate_conviction": {
+      "file": "conflict_handling/passionate_conviction.webp",
+      "height": 240,
+      "sha256": "a0d192b367163e963f1d6b9a52e68edb4cdc635ef90e8aaed989485c4479dc93",
+      "width": 320
+    },
+    "conflict_handling/sardonic_wit": {
+      "file": "conflict_handling/sardonic_wit.webp",
+      "height": 240,
+      "sha256": "28382e87a6cb8df8b2e5f93afc88ec5c90b6a8bd1c37799717ff33899fc7a02b",
+      "width": 320
+    },
+    "diction_register/academic_philosophical": {
+      "file": "diction_register/academic_philosophical.webp",
+      "height": 240,
+      "sha256": "4dcbf758c197fa16244f9c251c62eff76adc7932627d1a183ec9a8672b3555ca",
+      "width": 320
+    },
+    "diction_register/everyday_natural": {
+      "file": "diction_register/everyday_natural.webp",
+      "height": 240,
+      "sha256": "80b75e93608190f3bf87e49b401101b1afcc8cf232e4107161cafa4423abd104",
+      "width": 320
+    },
+    "diction_register/literary_poetic": {
+      "file": "diction_register/literary_poetic.webp",
+      "height": 240,
+      "sha256": "75da5f46e703500e0420bbaf588b6be1302a6af83b2e15ba181538c3a67a4a05",
+      "width": 320
+    },
+    "diction_register/slang_colloquial": {
+      "file": "diction_register/slang_colloquial.webp",
+      "height": 240,
+      "sha256": "428016f92be349f881c85bd390e06fd65f8a0a37e24dc50a30bf10e30b87a868",
+      "width": 320
+    },
+    "diction_register/socratic_ironic": {
+      "file": "diction_register/socratic_ironic.webp",
+      "height": 240,
+      "sha256": "eb59d5f68212a0dd56a72631e60af6cb7ed8344c75bc8f77ce84ec0206b755ba",
+      "width": 320
+    },
+    "diction_register/technical_precision": {
+      "file": "diction_register/technical_precision.webp",
+      "height": 240,
+      "sha256": "f419e80a93d6d7af506f285732591dee023f1b66079612074e4c86d5c1caff87",
+      "width": 320
+    },
+    "diction_register/warm_empathetic": {
+      "file": "diction_register/warm_empathetic.webp",
+      "height": 240,
+      "sha256": "c4dc44aac641462cf770054e12d6f2d00c899371924b8caf6e6c94290e2fdb97",
+      "width": 320
+    },
+    "doc_kind/article": {
+      "file": "doc_kind/article.webp",
+      "height": 240,
+      "sha256": "38efa487c5bb315c9bdb4fe789b6e42e185fac33b02701ea7e5c72d2ea1ae3c7",
+      "width": 320
+    },
+    "doc_kind/book": {
+      "file": "doc_kind/book.webp",
+      "height": 240,
+      "sha256": "ea0edf59263b5661269c8b26fdb31efbe3764de59237fa253ea96a4ae18566df",
+      "width": 320
+    },
+    "doc_kind/dataset": {
+      "file": "doc_kind/dataset.webp",
+      "height": 240,
+      "sha256": "5e3079058b8efe09b8af177a37ee6c132ce6f8b60555c6ddd45b5fb2af3feb89",
+      "width": 320
+    },
+    "doc_kind/media": {
+      "file": "doc_kind/media.webp",
+      "height": 240,
+      "sha256": "44b76e8f3a5d5e18527b8ebb2edbb18a408d77efb5655aada8c4831fe020a3c3",
+      "width": 320
+    },
+    "doc_kind/note": {
+      "file": "doc_kind/note.webp",
+      "height": 240,
+      "sha256": "7e2d5fa3c42ca0af73172f99222d17665ae4faa3ca6ae54038df3791360403db",
+      "width": 320
+    },
+    "doc_kind/other": {
+      "file": "doc_kind/other.webp",
+      "height": 240,
+      "sha256": "6c6c60de5aae23b28bd7e41b28ff2cfbc6ae253a5cc71056ad1ae1b54c640bbf",
+      "width": 320
+    },
+    "doc_kind/transcript": {
+      "file": "doc_kind/transcript.webp",
+      "height": 240,
+      "sha256": "7deafda597c92628e4cd32f8e0eeb648d48844ff99dfd175f791a10e2f111054",
+      "width": 320
+    },
+    "doc_kind/web_page": {
+      "file": "doc_kind/web_page.webp",
+      "height": 240,
+      "sha256": "560b091faeedc6a4efc4fcfaea8dc3575f318c26e7e1bfc76a85530bcecc7573",
+      "width": 320
+    },
+    "emoji_usage/kaomoji_text_only": {
+      "file": "emoji_usage/kaomoji_text_only.webp",
+      "height": 240,
+      "sha256": "e1d4ce2f12091185d4132e453d17b211e07a16041dd83e245dc4be088939c0ed",
+      "width": 320
+    },
+    "emoji_usage/moderate_expressive": {
+      "file": "emoji_usage/moderate_expressive.webp",
+      "height": 240,
+      "sha256": "ec70561e1fcf8733749a4e0fce4cf4b96fc686c28ea9eecf697789cc11d9e416",
+      "width": 320
+    },
+    "emoji_usage/never": {
+      "file": "emoji_usage/never.webp",
+      "height": 240,
+      "sha256": "aefa49a202cf10dace61459f062c221be0c2232f76fc2a6e5539df6d340aa435",
+      "width": 320
+    },
+    "emoji_usage/rare_subtle": {
+      "file": "emoji_usage/rare_subtle.webp",
+      "height": 240,
+      "sha256": "7dabc098d2ef8c501b523e55cdd7c8e7c56ce1c4360ee535d7be42dc161729f2",
+      "width": 320
+    },
+    "empty/actions_idle": {
+      "file": "empty/actions_idle.webp",
+      "height": 320,
+      "sha256": "3caed8d7454669de5361902e432eac37e3dd1c4268cf079bc50acfad21608641",
+      "width": 480
+    },
+    "empty/capsule_sealed": {
+      "file": "empty/capsule_sealed.webp",
+      "height": 320,
+      "sha256": "cf073ee6d205ae310dcd1c2bb931ab6f2089f1e0c0b99eaf6020885a6637dbba",
+      "width": 480
+    },
+    "empty/capsules_empty": {
+      "file": "empty/capsules_empty.webp",
+      "height": 320,
+      "sha256": "162ff606e867db73d02e0bb99fc607ea993f5b2a358d5cec5030299ed491fc16",
+      "width": 480
+    },
+    "empty/credentials_none": {
+      "file": "empty/credentials_none.webp",
+      "height": 320,
+      "sha256": "0463dbf302c885c0a3c75957e6bfb8d1bc6b5cd65b161d6d50263667b86bc705",
+      "width": 480
+    },
+    "empty/focus_empty": {
+      "file": "empty/focus_empty.webp",
+      "height": 320,
+      "sha256": "d4812decf2f30fe5bbd28ade238e1f2084251a1ce62c9255ce587970e80673d4",
+      "width": 480
+    },
+    "empty/graph_empty": {
+      "file": "empty/graph_empty.webp",
+      "height": 320,
+      "sha256": "f458ae825471b1c5faabe19cf419aa45bb68f24676a156399453783a8666da99",
+      "width": 480
+    },
+    "empty/image_ideas": {
+      "file": "empty/image_ideas.webp",
+      "height": 320,
+      "sha256": "a1f9abfd3bafbb177f7f4a69805be93f761cf612d70f63f73e8beaaf9cf9acd7",
+      "width": 480
+    },
+    "empty/image_results": {
+      "file": "empty/image_results.webp",
+      "height": 320,
+      "sha256": "832cadc8c209fda4ba664598cf5e0afa92df63562a0729c765ee3ef8a1dd3a68",
+      "width": 480
+    },
+    "empty/import_nothing": {
+      "file": "empty/import_nothing.webp",
+      "height": 320,
+      "sha256": "3fae21c2008d5e098529640795080e2983fd9bd4f5046535aaf571bccb49b6e1",
+      "width": 480
+    },
+    "empty/inspector_idle": {
+      "file": "empty/inspector_idle.webp",
+      "height": 320,
+      "sha256": "a2c1b80652f9706ad4ef75694d6c05a2c9e8eef4cadcef2a24d2f889bcf8b7b3",
+      "width": 480
+    },
+    "empty/journal_empty": {
+      "file": "empty/journal_empty.webp",
+      "height": 320,
+      "sha256": "03c254a8761be4733fe8e32406665f80e1795db1d7f7c0e3e49fb35124b494b2",
+      "width": 480
+    },
+    "empty/mood_empty": {
+      "file": "empty/mood_empty.webp",
+      "height": 320,
+      "sha256": "fd925179d44ee7a6d6d158bab5889ac40f4c546bcb249c4d51eab6d2f0310df0",
+      "width": 480
+    },
+    "empty/no_agents": {
+      "file": "empty/no_agents.webp",
+      "height": 320,
+      "sha256": "8910d0d523470f4fa607d37ce4b8024bc1e1763e5bcb3fdc692c42960dcb3d0b",
+      "width": 480
+    },
+    "empty/no_documents": {
+      "file": "empty/no_documents.webp",
+      "height": 320,
+      "sha256": "056da64e3f6dbe602bccb2ed6469a5724ab6952316ce972cb640199984a581b8",
+      "width": 480
+    },
+    "empty/no_network": {
+      "file": "empty/no_network.webp",
+      "height": 320,
+      "sha256": "e66dce6fcddb631579db952ac10e9dd4ea2618ee21c2b1aa7fbafced29e5df09",
+      "width": 480
+    },
+    "empty/no_posts": {
+      "file": "empty/no_posts.webp",
+      "height": 320,
+      "sha256": "8cfcb5d56cdfe648b57a050a010259fd81444605abebf08d0551bbfcf1843f17",
+      "width": 480
+    },
+    "empty/no_results": {
+      "file": "empty/no_results.webp",
+      "height": 320,
+      "sha256": "cf727467fd13c63fa23cd61357f9cc0ff62a7d44f79f10cf63ed64294333875b",
+      "width": 480
+    },
+    "empty/review_done": {
+      "file": "empty/review_done.webp",
+      "height": 320,
+      "sha256": "ab89c4915f2e5bf86c73cd7c8aaf439e5abe46cdd6867c9b76a4a41b5002b222",
+      "width": 480
+    },
+    "empty/review_empty": {
+      "file": "empty/review_empty.webp",
+      "height": 320,
+      "sha256": "b981344d9b7ef313274b066cc16eb90af523d77b74dd2485377f3f51c1921c70",
+      "width": 480
+    },
+    "empty/subjects_none": {
+      "file": "empty/subjects_none.webp",
+      "height": 320,
+      "sha256": "1c30a742bff0d62fc309b2f7186538b2d22f99392d33ee47e2f95d8ce098bdb3",
+      "width": 480
+    },
+    "empty/vault_empty": {
+      "file": "empty/vault_empty.webp",
+      "height": 320,
+      "sha256": "06b6548fe701b59a8d41a7993f2b27834dd333a3b2dd4788d768429300b4da07",
+      "width": 480
+    },
+    "empty/vault_no_matches": {
+      "file": "empty/vault_no_matches.webp",
+      "height": 320,
+      "sha256": "90366532fe07be1e8fe78f2a553e4eb235e4d3f6e93bd2ba9de1f282831f0637",
+      "width": 480
+    },
+    "engine_image/custom": {
+      "file": "engine_image/custom.webp",
+      "height": 240,
+      "sha256": "55d76f3ed96cf98ab7f6df8251d138a93f8189e965ca632b6c0c2d3f76ace0d0",
+      "width": 320
+    },
+    "engine_image/google": {
+      "file": "engine_image/google.webp",
+      "height": 240,
+      "sha256": "61d7f5afa2fa6b4ed3c24d334f28916a3d2315537749e8b9eeda1ffb203a8656",
+      "width": 320
+    },
+    "engine_image/local_sd": {
+      "file": "engine_image/local_sd.webp",
+      "height": 240,
+      "sha256": "158fb03069318f0c081dd7f9f0b7a432bfae1645e8a4fb44adda333560ed4241",
+      "width": 320
+    },
+    "engine_image/none": {
+      "file": "engine_image/none.webp",
+      "height": 240,
+      "sha256": "11428bef79ccb797d3b33754d1c6b0ea78450cbc2a462d1af633e66273a67811",
+      "width": 320
+    },
+    "engine_image/open_ai": {
+      "file": "engine_image/open_ai.webp",
+      "height": 240,
+      "sha256": "0304a7cd3f66609afbae915e027025a7131878fe93297c74cade65f262be1b72",
+      "width": 320
+    },
+    "engine_method/delete": {
+      "file": "engine_method/delete.webp",
+      "height": 240,
+      "sha256": "607f736ef97630871656d3dfa4ee6f055c536296ff41837cca49f7277422a7ad",
+      "width": 320
+    },
+    "engine_method/get": {
+      "file": "engine_method/get.webp",
+      "height": 240,
+      "sha256": "fbc8147fc4188c01c0324c62ba13ddf57d47424fbc5e663918a4f07ed5ade16d",
+      "width": 320
+    },
+    "engine_method/patch": {
+      "file": "engine_method/patch.webp",
+      "height": 240,
+      "sha256": "2b6603c357663db25d2f394b9942421b764721f7957f3c1847e23138804853a7",
+      "width": 320
+    },
+    "engine_method/post": {
+      "file": "engine_method/post.webp",
+      "height": 240,
+      "sha256": "3509485673301b273ece7410c9a846a701ffb3a03ca4fe765667c77499c2e758",
+      "width": 320
+    },
+    "engine_method/put": {
+      "file": "engine_method/put.webp",
+      "height": 240,
+      "sha256": "92988dc8258263c0344f2c7e8f3607b7e23a077c05c3ff8f35d1b88d2a86d315",
+      "width": 320
+    },
+    "engine_output/free_text": {
+      "file": "engine_output/free_text.webp",
+      "height": 240,
+      "sha256": "c06ebb740c36395eab421674e5491fe37ae9fe6eb4f0d5d200c22bc937c2a6e1",
+      "width": 320
+    },
+    "engine_output/json_schema": {
+      "file": "engine_output/json_schema.webp",
+      "height": 240,
+      "sha256": "9f358a26a9b9158bf71ab03550fe3c2d717c42068cbd03d7e75fc941da2ede07",
+      "width": 320
+    },
+    "engine_provider/anthropic": {
+      "file": "engine_provider/anthropic.webp",
+      "height": 240,
+      "sha256": "03fb633bb4564676ac6a7838d9ed086501c16809f4193e6754f4de4ddcd4b267",
+      "width": 320
+    },
+    "engine_provider/custom": {
+      "file": "engine_provider/custom.webp",
+      "height": 240,
+      "sha256": "c69fbb127ac0c3c3408d86b202187020b5765f403d00a4469d02438bc1d1f41a",
+      "width": 320
+    },
+    "engine_provider/gemini": {
+      "file": "engine_provider/gemini.webp",
+      "height": 240,
+      "sha256": "1dc1e2ddacb062f7fd5845a68409fbdd5881779f908fe37a7ec5d823bd7772b0",
+      "width": 320
+    },
+    "engine_provider/groq": {
+      "file": "engine_provider/groq.webp",
+      "height": 240,
+      "sha256": "15c2a260175e19363d568575edbdd4ea54c8de7c16de93ba527e7fd85f88b6f8",
+      "width": 320
+    },
+    "engine_provider/open_ai": {
+      "file": "engine_provider/open_ai.webp",
+      "height": 240,
+      "sha256": "2ae7e080b11dc4a12ec2509512a15a1f25898c0b64c2e9dd9de487051f3f31a7",
+      "width": 320
+    },
+    "engine_provider/open_router": {
+      "file": "engine_provider/open_router.webp",
+      "height": 240,
+      "sha256": "0892049d6a971be8fc9d0dd5f1aea93ba3b1b8986372e64fbc5e2f9e41ed1b57",
+      "width": 320
+    },
+    "engine_request/custom": {
+      "file": "engine_request/custom.webp",
+      "height": 240,
+      "sha256": "05a8cf2966458d60d11a7db137b761c2cb8ec1ace4d367d545c2ba7134869fd0",
+      "width": 320
+    },
+    "engine_request/native": {
+      "file": "engine_request/native.webp",
+      "height": 240,
+      "sha256": "750844deeb61d1efd32e9b13d23db8a839854d15870ed37960357ca86a301249",
+      "width": 320
+    },
+    "engine_schema/custom": {
+      "file": "engine_schema/custom.webp",
+      "height": 240,
+      "sha256": "c71986203e32d6410d53a8ddc9cc3846d1e870ca811feec0f2082d248ff70021",
+      "width": 320
+    },
+    "engine_schema/expressive": {
+      "file": "engine_schema/expressive.webp",
+      "height": 240,
+      "sha256": "9c95b1e4ed2f83a978df023cc91cd7a1b201b7db9e66ac8758f0e861dea08da8",
+      "width": 320
+    },
+    "engine_schema/illustrated": {
+      "file": "engine_schema/illustrated.webp",
+      "height": 240,
+      "sha256": "8ff874b616676500c467b4f7203638c0d9b1afd9b921bef8d48a6191743cee65",
+      "width": 320
+    },
+    "engine_schema/post": {
+      "file": "engine_schema/post.webp",
+      "height": 240,
+      "sha256": "bf23f57487ab44d55d384cadd2de7aee5cc6678cc3db7346398499a49173800e",
+      "width": 320
+    },
+    "engine_schema/thread": {
+      "file": "engine_schema/thread.webp",
+      "height": 240,
+      "sha256": "79299518c84d38e57f426c0ffc95867ba849cee9f4261951b4a6809b4abc8d2f",
+      "width": 320
+    },
+    "engine_sd/a1111": {
+      "file": "engine_sd/a1111.webp",
+      "height": 240,
+      "sha256": "dba50337d85ace29951f8c8b06432d3782a6b1c8f5be979379dfdb378be65afd",
+      "width": 320
+    },
+    "engine_sd/comfy_ui": {
+      "file": "engine_sd/comfy_ui.webp",
+      "height": 240,
+      "sha256": "74925001f56cbed4991183e07547c8294cf679676311eb7d86c0c9e95959d86b",
+      "width": 320
+    },
+    "engine_search/brave": {
+      "file": "engine_search/brave.webp",
+      "height": 240,
+      "sha256": "0d23cb04413e67fbe82e06ef88fcb044685e5fa34e4164cba69399bdec1e9e25",
+      "width": 320
+    },
+    "engine_search/provider_native": {
+      "file": "engine_search/provider_native.webp",
+      "height": 240,
+      "sha256": "5ed456a95b1e491ebe9088561d0c9afee35d409972c36d15c726d40549859d86",
+      "width": 320
+    },
+    "engine_search/tavily": {
+      "file": "engine_search/tavily.webp",
+      "height": 240,
+      "sha256": "ff618a4770d5a600c260d97a33d15e9065dd012ca4c6216c69af660da1f80d64",
+      "width": 320
+    },
+    "engine_size/landscape": {
+      "file": "engine_size/landscape.webp",
+      "height": 240,
+      "sha256": "21d06af5694671188746760848a71ae89cccaf2cf6d082dc2716079be0ab4b42",
+      "width": 320
+    },
+    "engine_size/portrait": {
+      "file": "engine_size/portrait.webp",
+      "height": 240,
+      "sha256": "6edb28925b5e2e376f4d25dfc56f6b9ef5d822807903686cc8a96c288965a5d0",
+      "width": 320
+    },
+    "engine_size/small": {
+      "file": "engine_size/small.webp",
+      "height": 240,
+      "sha256": "99add22d808c898d2c207ffbf5051cb5a1b502fe2c38cc053d0d4e9f41709c24",
+      "width": 320
+    },
+    "engine_size/square": {
+      "file": "engine_size/square.webp",
+      "height": 240,
+      "sha256": "6ad9e520fd983c278df25529f6c7fbe97acdbbfbe96fd97d7ba9c9293979358c",
+      "width": 320
+    },
+    "engine_source/own": {
+      "file": "engine_source/own.webp",
+      "height": 240,
+      "sha256": "2fdff5e0e4b0e86fd5e584703740e1ead22f2e1a4e5bc15120c2d93707874229",
+      "width": 320
+    },
+    "engine_source/use_global": {
+      "file": "engine_source/use_global.webp",
+      "height": 240,
+      "sha256": "0673e1810efde0de0db65fa36ceb3cdb4a4a9c51b0431d2577059b450a64830a",
+      "width": 320
+    },
+    "engine_tool/custom_http": {
+      "file": "engine_tool/custom_http.webp",
+      "height": 240,
+      "sha256": "9d49d5c4a5787789e6b3099cf3a84e5bd5055f2bc92387dc7ca6a6735146a515",
+      "width": 320
+    },
+    "engine_tool/read_network": {
+      "file": "engine_tool/read_network.webp",
+      "height": 240,
+      "sha256": "ce381a134901d52c66ced12376ce4900c36bc670aedc801d9b52d6faf9651cd7",
+      "width": 320
+    },
+    "engine_tool/vault_search": {
+      "file": "engine_tool/vault_search.webp",
+      "height": 240,
+      "sha256": "711bcce2a82db82a939bbc3ec1dc16dfb38c929e4fc3d58904a6197515bebacb",
+      "width": 320
+    },
+    "engine_tool/web_fetch": {
+      "file": "engine_tool/web_fetch.webp",
+      "height": 240,
+      "sha256": "95bfdda75b2f354ea76c65c788523d48af9f37e6519701ce68f5833ae1b0763f",
+      "width": 320
+    },
+    "engine_tool/web_search": {
+      "file": "engine_tool/web_search.webp",
+      "height": 240,
+      "sha256": "4aabcfa728f2f98d7afd604a9679dc02be7d87171d769f995ae57bfb3167546b",
+      "width": 320
+    },
+    "engine_trigger/always": {
+      "file": "engine_trigger/always.webp",
+      "height": 240,
+      "sha256": "84cc82f722e522d4cc972614558d550971690aa400781a14ca8550bd9ef37593",
+      "width": 320
+    },
+    "engine_trigger/chance": {
+      "file": "engine_trigger/chance.webp",
+      "height": 240,
+      "sha256": "cdbace9776b998030c443da16046da2436cbf73f9db324ca2d33f7de466170d9",
+      "width": 320
+    },
+    "engine_trigger/never": {
+      "file": "engine_trigger/never.webp",
+      "height": 240,
+      "sha256": "1b3654c4e68db5f42987d150756d97542df59ba4f702edb2abef6d136b6b3f56",
+      "width": 320
+    },
+    "engine_trigger/when_model_asks": {
+      "file": "engine_trigger/when_model_asks.webp",
+      "height": 240,
+      "sha256": "b2152199b6ee5541f6d1acf9412a3ffee418b01011ee7e4b9c3f61f61f417e1d",
+      "width": 320
+    },
+    "enneagram/type1w2": {
+      "file": "enneagram/type1w2.webp",
+      "height": 240,
+      "sha256": "e9470ed49055ddcc660d55287917bba272eb7839b32761ce6610aa73091a5993",
+      "width": 320
+    },
+    "enneagram/type1w9": {
+      "file": "enneagram/type1w9.webp",
+      "height": 240,
+      "sha256": "48853c0b351483362001c640cc118f36ab7dac4345a27dba577fb21253eda15d",
+      "width": 320
+    },
+    "enneagram/type2w1": {
+      "file": "enneagram/type2w1.webp",
+      "height": 240,
+      "sha256": "0ca20a553320e06125d9c0761ca81fed028bba6bfaa9e753bcae41c5751d61b8",
+      "width": 320
+    },
+    "enneagram/type2w3": {
+      "file": "enneagram/type2w3.webp",
+      "height": 240,
+      "sha256": "b9493cd46a9aa250786381a90fc4b2ac8d3186aa834b5c79b7b3bc81bbd104b3",
+      "width": 320
+    },
+    "enneagram/type3w2": {
+      "file": "enneagram/type3w2.webp",
+      "height": 240,
+      "sha256": "a8ec7d4311263134cb7b85a14e1d57b96a15b89b97482078d97a9d1c3b9dc81f",
+      "width": 320
+    },
+    "enneagram/type3w4": {
+      "file": "enneagram/type3w4.webp",
+      "height": 240,
+      "sha256": "168b29be2b0c2a71faf590c6714362595cb6644a1b5114e64d1cb84a09593376",
+      "width": 320
+    },
+    "enneagram/type4w3": {
+      "file": "enneagram/type4w3.webp",
+      "height": 240,
+      "sha256": "ea6e90b5250b47f07cda86762b9a9e182685e3f24a83759e95df13e46359437a",
+      "width": 320
+    },
+    "enneagram/type4w5": {
+      "file": "enneagram/type4w5.webp",
+      "height": 240,
+      "sha256": "c55bf310b2767fd624edb469760708fbecd8b4404cfc0d787b669cec22ab5241",
+      "width": 320
+    },
+    "enneagram/type5w4": {
+      "file": "enneagram/type5w4.webp",
+      "height": 240,
+      "sha256": "f78ca2a7c0bd67983ad6ee7b2d6913f4793e0db34f1a192e2e532950b1a2f8b4",
+      "width": 320
+    },
+    "enneagram/type5w6": {
+      "file": "enneagram/type5w6.webp",
+      "height": 240,
+      "sha256": "b2b5bbe06281b27acfac8b5227ca753f4c929ed119c4411f25a152ec011292d5",
+      "width": 320
+    },
+    "enneagram/type6w5": {
+      "file": "enneagram/type6w5.webp",
+      "height": 240,
+      "sha256": "efc2e87c75cf869dd2cbd24e0b4b86b4c3f514b2b14f6f0e74e2bab82ef9f71f",
+      "width": 320
+    },
+    "enneagram/type6w7": {
+      "file": "enneagram/type6w7.webp",
+      "height": 240,
+      "sha256": "e2d42c9d873113e9e10883194faaeb2a95e326d6b15eb27f90af9678f79920c5",
+      "width": 320
+    },
+    "enneagram/type7w6": {
+      "file": "enneagram/type7w6.webp",
+      "height": 240,
+      "sha256": "3a09a8f86eaee950f0feff4a0dab132ba618dd769cb695413c0f9578e86aa74d",
+      "width": 320
+    },
+    "enneagram/type7w8": {
+      "file": "enneagram/type7w8.webp",
+      "height": 240,
+      "sha256": "37d7e0f747990ef26f20bf4be517956b452669d81f2cb48954bb3dbfd0b747d6",
+      "width": 320
+    },
+    "enneagram/type8w7": {
+      "file": "enneagram/type8w7.webp",
+      "height": 240,
+      "sha256": "2bf837a084d6c100589bf8ac0da68ca9bd06fd4f6c107ad9fdfc04ae5d7903c0",
+      "width": 320
+    },
+    "enneagram/type8w9": {
+      "file": "enneagram/type8w9.webp",
+      "height": 240,
+      "sha256": "ed9939a1b5aa165d0f1b68ec8a8af674b21b1b8a224349fe08afa73895a0dc3d",
+      "width": 320
+    },
+    "enneagram/type9w1": {
+      "file": "enneagram/type9w1.webp",
+      "height": 240,
+      "sha256": "a20473fafb2cc16e3226f15e835a607bb84da4747265e1c10b13eda53c8f9e9f",
+      "width": 320
+    },
+    "enneagram/type9w8": {
+      "file": "enneagram/type9w8.webp",
+      "height": 240,
+      "sha256": "f1b4518cd0e806c89b8abbcbdadc8d23b4b7138d3821bb109b54be1267d2caf1",
+      "width": 320
+    },
+    "epistemic_stance/dialectical_critic": {
+      "file": "epistemic_stance/dialectical_critic.webp",
+      "height": 240,
+      "sha256": "57af4d90b7b616239d505e62a4bb1ac8ebb7df07ee46defdc8dfafac8bb40fdb",
+      "width": 320
+    },
+    "epistemic_stance/fallibilist_skeptic": {
+      "file": "epistemic_stance/fallibilist_skeptic.webp",
+      "height": 240,
+      "sha256": "1d65fc12d96b014fa11330baa8ebcf85b2c6e9a546d64f4e76b8b161ee47e7b6",
+      "width": 320
+    },
+    "epistemic_stance/holistic_monist": {
+      "file": "epistemic_stance/holistic_monist.webp",
+      "height": 240,
+      "sha256": "345e20ac44812f7c30acc2eecf05978ef77c9f2cd8cee12423449bb781eecd75",
+      "width": 320
+    },
+    "epistemic_stance/phenomenological_existential": {
+      "file": "epistemic_stance/phenomenological_existential.webp",
+      "height": 240,
+      "sha256": "a7245756b6e66307f3e4892b63860b7ad999e9ed73d97f5ee92a824baab32573",
+      "width": 320
+    },
+    "epistemic_stance/pragmatic_empiricist": {
+      "file": "epistemic_stance/pragmatic_empiricist.webp",
+      "height": 240,
+      "sha256": "017d6c92ea97500d5c4fa8b45f5206100cd0c9f8b7ac48b589130066ef5e2df1",
+      "width": 320
+    },
+    "epistemic_stance/rationalist_deductive": {
+      "file": "epistemic_stance/rationalist_deductive.webp",
+      "height": 240,
+      "sha256": "77e0b4e17af3011ccf2f08fcb67ee9f690ba2cd803e910769289f0305d521f4f",
+      "width": 320
+    },
+    "forms/abstraction/body/chance": {
+      "file": "forms/abstraction/body/chance.webp",
+      "height": 512,
+      "sha256": "f2f5d7797f77eee6dfa6f3ffa72b4e0cb6914b7cde94ac17672ad78fe866a0a0",
+      "width": 512
+    },
+    "forms/abstraction/body/entropy": {
+      "file": "forms/abstraction/body/entropy.webp",
+      "height": 512,
+      "sha256": "33ac1b54490a49828c66d5859b48d601159eb169fa11b7b1fe0bc5335b10e004",
+      "width": 512
+    },
+    "forms/abstraction/body/justice": {
+      "file": "forms/abstraction/body/justice.webp",
+      "height": 512,
+      "sha256": "5312f521b24a05983b7625bdbb5fe0a50cf8f34dcc1e0d17037181796ac433cb",
+      "width": 512
+    },
+    "forms/abstraction/body/love": {
+      "file": "forms/abstraction/body/love.webp",
+      "height": 512,
+      "sha256": "9fb144ff58e5efc91c7ba2bc3b091549d723682cbe507be3a29147bd1db2e9f1",
+      "width": 512
+    },
+    "forms/abstraction/body/memory": {
+      "file": "forms/abstraction/body/memory.webp",
+      "height": 512,
+      "sha256": "d4a8af2fff1db846cd530db09df89b6bbee3860f1cd0b6efd066fb8eeceeac70",
+      "width": 512
+    },
+    "forms/abstraction/body/silence": {
+      "file": "forms/abstraction/body/silence.webp",
+      "height": 512,
+      "sha256": "6440681c6719fe6c67bd7323be157c320465452b5cf562d7700fae38ed2ff204",
+      "width": 512
+    },
+    "forms/abstraction/body/time": {
+      "file": "forms/abstraction/body/time.webp",
+      "height": 512,
+      "sha256": "ee52fa11122bf981cfb7c09bae84a0697a79fdc873c3dacee9e1d4f1d24f1867",
+      "width": 512
+    },
+    "forms/abstraction/markings/spirals": {
+      "file": "forms/abstraction/markings/spirals.webp",
+      "height": 512,
+      "sha256": "68cc24905c79a70dfc8672d95e0821d7e30d327f07db1c07945fd915b78d1292",
+      "width": 512
+    },
+    "forms/creature/accessory/bow": {
+      "file": "forms/creature/accessory/bow.webp",
+      "height": 512,
+      "sha256": "03351276a91acbeeef7c65dd7575a0df5624b06d91278ad2622b41f9b62daf55",
+      "width": 512
+    },
+    "forms/creature/accessory/collar": {
+      "file": "forms/creature/accessory/collar.webp",
+      "height": 512,
+      "sha256": "9b026d7b5e1b150703298690dcee1aac82e64a5c1eafb0f41a251e212f212231",
+      "width": 512
+    },
+    "forms/creature/accessory/scarf": {
+      "file": "forms/creature/accessory/scarf.webp",
+      "height": 512,
+      "sha256": "0300e6d5d090fc6dbcefb1172116955672ae1a072e98b33cdfc7b91626ed1371",
+      "width": 512
+    },
+    "forms/creature/aura/notes": {
+      "file": "forms/creature/aura/notes.webp",
+      "height": 512,
+      "sha256": "398e15dc78eac3068054ee6adf8b39e4fd192ab3b5629e2cdba01b037a6c49ed",
+      "width": 512
+    },
+    "forms/creature/body/cat": {
+      "file": "forms/creature/body/cat.webp",
+      "height": 512,
+      "sha256": "9d382ac15bad03dfb80cd1669147f64efddc9762f21ec79fab464bdf148489da",
+      "width": 512
+    },
+    "forms/creature/body/crow": {
+      "file": "forms/creature/body/crow.webp",
+      "height": 512,
+      "sha256": "707934fffd23ba4251d635621124698f8e654bb4f7337497a402b79b712be4ad",
+      "width": 512
+    },
+    "forms/creature/body/octopus": {
+      "file": "forms/creature/body/octopus.webp",
+      "height": 512,
+      "sha256": "712dde4860fabbaba28810e29d5e5d28aa79fc2d90f14f3e17625f2050c9496c",
+      "width": 512
+    },
+    "forms/creature/body/owl": {
+      "file": "forms/creature/body/owl.webp",
+      "height": 512,
+      "sha256": "4fcb123774359e6a255a62320141ba12a8d706863816ff758af456ef57cd95f8",
+      "width": 512
+    },
+    "forms/creature/body/snail": {
+      "file": "forms/creature/body/snail.webp",
+      "height": 512,
+      "sha256": "d8ffdb3d11e4de4d0da5a7b0ccee12612a670526f6ea8cd9d8ee9ba002288d96",
+      "width": 512
+    },
+    "forms/creature/body/whale": {
+      "file": "forms/creature/body/whale.webp",
+      "height": 512,
+      "sha256": "a7e3bfda6fe07098197fc1941862279531830c80fa54a756aa8d6c20827e2dc7",
+      "width": 512
+    },
+    "forms/creature/body/wolf": {
+      "file": "forms/creature/body/wolf.webp",
+      "height": 512,
+      "sha256": "4ecde554258e6ca7e450d5a6cd77e6b05ee68a1c283047d8ae9b6da92b9db357",
+      "width": 512
+    },
+    "forms/creature/markings/patches": {
+      "file": "forms/creature/markings/patches.webp",
+      "height": 512,
+      "sha256": "cbec456a882f770a0dcebab777ed477040db4fbabc078e53fba7c36852fd27c7",
+      "width": 512
+    },
+    "forms/creature/markings/stripes": {
+      "file": "forms/creature/markings/stripes.webp",
+      "height": 512,
+      "sha256": "2b295f9793d04c4547c40588edbcf88259d7d328f20ea64c48e20ce9667c3573",
+      "width": 512
+    },
+    "forms/element/accessory/crown": {
+      "file": "forms/element/accessory/crown.webp",
+      "height": 512,
+      "sha256": "cd345401cce6e6f7641b2fa08e40fee43d2085b84279c6df0d0cddf98717e993",
+      "width": 512
+    },
+    "forms/element/aura/glow": {
+      "file": "forms/element/aura/glow.webp",
+      "height": 512,
+      "sha256": "d86162d0f4d02e96183a4d0dac1e2c69071a6d184cacc7aeabf1bd6e58819b27",
+      "width": 512
+    },
+    "forms/element/body/cloud": {
+      "file": "forms/element/body/cloud.webp",
+      "height": 512,
+      "sha256": "7cb1dc2a163c8c2e57c2def5b0179a9f5f2cf0548ecd3e3eec8c6e067109762e",
+      "width": 512
+    },
+    "forms/element/body/fire": {
+      "file": "forms/element/body/fire.webp",
+      "height": 512,
+      "sha256": "b68e9dae56fc5670b478f8d01e16baf83fde710e56569e1702828321ff5786d1",
+      "width": 512
+    },
+    "forms/element/body/ice": {
+      "file": "forms/element/body/ice.webp",
+      "height": 512,
+      "sha256": "251a07cf1aae7c9ad09734e3281f819bf1731cb3fe92e60132c32569c38f36bf",
+      "width": 512
+    },
+    "forms/element/body/light": {
+      "file": "forms/element/body/light.webp",
+      "height": 512,
+      "sha256": "84eb0264934d376c780cf89db57c7e25586581cc7352c38502cebb16341af3f6",
+      "width": 512
+    },
+    "forms/element/body/sand": {
+      "file": "forms/element/body/sand.webp",
+      "height": 512,
+      "sha256": "2e1bc47ee8e16c7b68c00a67bd2eced336754c075547ec858d20ac5c549a1f84",
+      "width": 512
+    },
+    "forms/element/body/stone": {
+      "file": "forms/element/body/stone.webp",
+      "height": 512,
+      "sha256": "5f813060dfe315c997cb83caaf31d753e26146d885862cb83a12a6e45169f507",
+      "width": 512
+    },
+    "forms/element/body/water": {
+      "file": "forms/element/body/water.webp",
+      "height": 512,
+      "sha256": "367d3aabfd5fff48637d5b62009b01a436ad896003a53b8bd1f9bcfd092c6836",
+      "width": 512
+    },
+    "forms/element/body/wind": {
+      "file": "forms/element/body/wind.webp",
+      "height": 512,
+      "sha256": "6ec0cc4bc1ad02ef8a78d483ef050e304959e4fc15fa0ab1aafa1ac5013a9199",
+      "width": 512
+    },
+    "forms/element/markings/sparks": {
+      "file": "forms/element/markings/sparks.webp",
+      "height": 512,
+      "sha256": "323f05c85059f9abe170c52776ed6debdf559fbeb8ca41bff64d3e1d8126acce",
+      "width": 512
+    },
+    "forms/element/markings/swirls": {
+      "file": "forms/element/markings/swirls.webp",
+      "height": 512,
+      "sha256": "ca959f971a5c145b3f7100da64c2985eddb1a527c5aa47dc1f2176009f6dbd86",
+      "width": 512
+    },
+    "forms/machine/accessory/visor": {
+      "file": "forms/machine/accessory/visor.webp",
+      "height": 512,
+      "sha256": "05b23151627dee40cb88fb920b6220f04b6950b7dfdb0cc5a239d5fee3e9fc79",
+      "width": 512
+    },
+    "forms/machine/body/calculator": {
+      "file": "forms/machine/body/calculator.webp",
+      "height": 512,
+      "sha256": "a31a83186953c217fa5aff6494fb8234f8b2ad3dcd75e31bcc7b397bd5b87d31",
+      "width": 512
+    },
+    "forms/machine/body/radio": {
+      "file": "forms/machine/body/radio.webp",
+      "height": 512,
+      "sha256": "80a20d614fd26773eccf0e5ae49a0339db9b2b83842657013611880e85f2fb9a",
+      "width": 512
+    },
+    "forms/machine/body/robot": {
+      "file": "forms/machine/body/robot.webp",
+      "height": 512,
+      "sha256": "33c523770dab51c7d3b91c641b9080ec05463688ab144500976e88776ebe088e",
+      "width": 512
+    },
+    "forms/machine/body/satellite": {
+      "file": "forms/machine/body/satellite.webp",
+      "height": 512,
+      "sha256": "eb7b42f66a93f9f229cd6e95727984ac0a52f3c9ad811fc25b581eb41a5c05ad",
+      "width": 512
+    },
+    "forms/machine/body/server": {
+      "file": "forms/machine/body/server.webp",
+      "height": 512,
+      "sha256": "d1e658f0b3a4a685888162a360c90ba7138fac27d3f697af3fcd31c352e4c7cd",
+      "width": 512
+    },
+    "forms/machine/body/train": {
+      "file": "forms/machine/body/train.webp",
+      "height": 512,
+      "sha256": "8aba43191b8e8e85d2900c9a65fc3ae28205c9573ea924a4ba9e168010d44ac0",
+      "width": 512
+    },
+    "forms/machine/body/typewriter": {
+      "file": "forms/machine/body/typewriter.webp",
+      "height": 512,
+      "sha256": "35222e715903076690520314f0680e417c084b3f56718c5c2333bd5708503179",
+      "width": 512
+    },
+    "forms/object/body/book": {
+      "file": "forms/object/body/book.webp",
+      "height": 512,
+      "sha256": "2467da302e0608ec3a7f21178e57073f4f434a05da99c0ee9eb91095289ba171",
+      "width": 512
+    },
+    "forms/object/body/chair": {
+      "file": "forms/object/body/chair.webp",
+      "height": 512,
+      "sha256": "58241acbfe1b5b2853bd1edab05a6141ca6e5e658fb7df0a74f55a45f68790a1",
+      "width": 512
+    },
+    "forms/object/body/clock": {
+      "file": "forms/object/body/clock.webp",
+      "height": 512,
+      "sha256": "8d2077db54d4442662d1656d468f9517766b672b1dd7309159590d8ff5bdeaf5",
+      "width": 512
+    },
+    "forms/object/body/key": {
+      "file": "forms/object/body/key.webp",
+      "height": 512,
+      "sha256": "723b50d77ae832a2f7c73d391d76c4e8e99473937126a8e6f442839759ceb3e4",
+      "width": 512
+    },
+    "forms/object/body/lamp": {
+      "file": "forms/object/body/lamp.webp",
+      "height": 512,
+      "sha256": "7802d399a1f4d2868352da6665971324f38efb247a6cf075518dd502cbc850d1",
+      "width": 512
+    },
+    "forms/object/body/mirror": {
+      "file": "forms/object/body/mirror.webp",
+      "height": 512,
+      "sha256": "18ae19ac0b723f3a412ec72c2855f63d78018caaf74db48058efaf68c226d0d9",
+      "width": 512
+    },
+    "forms/object/body/teacup": {
+      "file": "forms/object/body/teacup.webp",
+      "height": 512,
+      "sha256": "cbc0dfacecadb8134109c7d3400cda750bf224734a7481f9aaaabb6483b92a49",
+      "width": 512
+    },
+    "forms/object/body/tin_can": {
+      "file": "forms/object/body/tin_can.webp",
+      "height": 512,
+      "sha256": "ec4ae371bf7ce7ed273bc7e8496e34957ff1b0d354896a393cbcf5f0458f0f60",
+      "width": 512
+    },
+    "forms/object/finish/gloss": {
+      "file": "forms/object/finish/gloss.webp",
+      "height": 512,
+      "sha256": "fe277c42c57500a10a1750982ba45f68973a2a7cc0572287e127ad06d450f782",
+      "width": 512
+    },
+    "forms/object/markings/label": {
+      "file": "forms/object/markings/label.webp",
+      "height": 512,
+      "sha256": "02a5a42d3612fb21848faec2b8dfc162be9f776cdcd3fcb5b07ccd0f34d5dd96",
+      "width": 512
+    },
+    "forms/object/markings/polka": {
+      "file": "forms/object/markings/polka.webp",
+      "height": 512,
+      "sha256": "aa46e3e7581a90404fb9bd23f77b86a754f9958ef9f0e6a22457192f90dd6fe0",
+      "width": 512
+    },
+    "forms/object/markings/stickers": {
+      "file": "forms/object/markings/stickers.webp",
+      "height": 512,
+      "sha256": "7e0db00c7a5a53b2918efe9a391063ab2183e0ff7d8b0e9ddc6e7252b5823e1b",
+      "width": 512
+    },
+    "forms/place/accessory/balloon": {
+      "file": "forms/place/accessory/balloon.webp",
+      "height": 512,
+      "sha256": "e419fda97aeb4aea1e4c245e0b4dc1a58b77aa7624064e57199bd8d4450e146d",
+      "width": 512
+    },
+    "forms/place/body/cathedral": {
+      "file": "forms/place/body/cathedral.webp",
+      "height": 512,
+      "sha256": "533ea38c989b0494db92712b3b85c1d1ba16a604216faecc34c2bebaf714c3f9",
+      "width": 512
+    },
+    "forms/place/body/city": {
+      "file": "forms/place/body/city.webp",
+      "height": 512,
+      "sha256": "7300152642ca2bf351e5f4279c941300fc8c6186f9dbfecb34234e95c1ec0039",
+      "width": 512
+    },
+    "forms/place/body/desert": {
+      "file": "forms/place/body/desert.webp",
+      "height": 512,
+      "sha256": "50f63ae513162ae4b0ec71987e9b0b4a776e43417813dd06da19db647cf07d86",
+      "width": 512
+    },
+    "forms/place/body/forest": {
+      "file": "forms/place/body/forest.webp",
+      "height": 512,
+      "sha256": "cb8cdb46c681ac272f627f52f722a05bde2223f3e617616e75569a6e153e82db",
+      "width": 512
+    },
+    "forms/place/body/library": {
+      "file": "forms/place/body/library.webp",
+      "height": 512,
+      "sha256": "52f21502e7edc6fe4333638503f9c0f9d3cc1a52e2c17ba05fc707c2c9c6e294",
+      "width": 512
+    },
+    "forms/place/body/ruin": {
+      "file": "forms/place/body/ruin.webp",
+      "height": 512,
+      "sha256": "60592d08f123162ecafedbc0aafc9d5458704e0e645e9f28e6b692c15444dd7b",
+      "width": 512
+    },
+    "forms/place/finish/snow": {
+      "file": "forms/place/finish/snow.webp",
+      "height": 512,
+      "sha256": "d28694059840c4afc730a7567d7f68876705603882f879ce272fb29cfad6b939",
+      "width": 512
+    },
+    "forms/place/markings/banners": {
+      "file": "forms/place/markings/banners.webp",
+      "height": 512,
+      "sha256": "aa5f6d7d9f99d313de0681053e64bae947585808e4c2983072676080f6ab6800",
+      "width": 512
+    },
+    "forms/place/markings/windows": {
+      "file": "forms/place/markings/windows.webp",
+      "height": 512,
+      "sha256": "a20a8368ed873cfdff137a022750aaf8948c421a71bbdfc6ada206e9a0eb3c18",
+      "width": 512
+    },
+    "forms/plant/accessory/butterfly": {
+      "file": "forms/plant/accessory/butterfly.webp",
+      "height": 512,
+      "sha256": "db2f5e10a6f187689a2e673be75fe6e910d5c7091a651119d0c28e83e65c326e",
+      "width": 512
+    },
+    "forms/plant/accessory/flower": {
+      "file": "forms/plant/accessory/flower.webp",
+      "height": 512,
+      "sha256": "2dd6143ad58101a931daf49bbb910dd35f36fc30f948dc164167c4f6667cc472",
+      "width": 512
+    },
+    "forms/plant/accessory/ladybug": {
+      "file": "forms/plant/accessory/ladybug.webp",
+      "height": 512,
+      "sha256": "d635da2f8291a6528825c7bb76c6af52c0b098c8fc0cbe624036443a048aa5cc",
+      "width": 512
+    },
+    "forms/plant/accessory/ribbon": {
+      "file": "forms/plant/accessory/ribbon.webp",
+      "height": 512,
+      "sha256": "172dec6a454c3e8117da0c5f82cc5f2d94022141b5a5f2cb7366bbf64edd2030",
+      "width": 512
+    },
+    "forms/plant/body/bamboo": {
+      "file": "forms/plant/body/bamboo.webp",
+      "height": 512,
+      "sha256": "3c6b7fd71d2fcfcbcdff4bad36a1ab32cb50b9ce565bf17e84126eb75a3bbb97",
+      "width": 512
+    },
+    "forms/plant/body/cactus": {
+      "file": "forms/plant/body/cactus.webp",
+      "height": 512,
+      "sha256": "9086beaa95e907a83034907105ff535e69407f202ca6fc3419c4784c93e76c02",
+      "width": 512
+    },
+    "forms/plant/body/moss": {
+      "file": "forms/plant/body/moss.webp",
+      "height": 512,
+      "sha256": "849f0f8460b305aef84396ab26ff9fc08c0cb9100db10a22347bca78f9db0d0d",
+      "width": 512
+    },
+    "forms/plant/body/mushroom": {
+      "file": "forms/plant/body/mushroom.webp",
+      "height": 512,
+      "sha256": "ac27358006f4d3bb29ecbc15363e67951266e24d0680a1ab65339469e37f72d4",
+      "width": 512
+    },
+    "forms/plant/body/oak_tree": {
+      "file": "forms/plant/body/oak_tree.webp",
+      "height": 512,
+      "sha256": "2ed0309c82590bf735bcaebff56198d69c20f623f7ffb79b1215fe23856443e7",
+      "width": 512
+    },
+    "forms/plant/body/seed": {
+      "file": "forms/plant/body/seed.webp",
+      "height": 512,
+      "sha256": "fd0c26ad2f8cbf234ac41edc351de6f97136c7375cfc2a6c11ffd4b179523f13",
+      "width": 512
+    },
+    "forms/plant/body/sunflower": {
+      "file": "forms/plant/body/sunflower.webp",
+      "height": 512,
+      "sha256": "4583bfb9a375b2f25b3fb0c6214db58d0668669eb54ccd0fc3014b4d6da58a78",
+      "width": 512
+    },
+    "forms/plant/body/vine": {
+      "file": "forms/plant/body/vine.webp",
+      "height": 512,
+      "sha256": "72f7d023f84b4b7c8ca117bb38cd436e21f32942862c1dd0ce92eb7f0f27d9a4",
+      "width": 512
+    },
+    "forms/plant/markings/spots": {
+      "file": "forms/plant/markings/spots.webp",
+      "height": 512,
+      "sha256": "657ac6f636136f9a24ceee471a186bac90086e34141dba6917da5d0ea63730d1",
+      "width": 512
+    },
+    "forms/shared/back/dawn": {
+      "file": "forms/shared/back/dawn.webp",
+      "height": 512,
+      "sha256": "71dbb8f41b6817c02f0e4ccfab70da4f0567e16bfb868902e4ad2aa6012a7e48",
+      "width": 512
+    },
+    "forms/shared/back/grid": {
+      "file": "forms/shared/back/grid.webp",
+      "height": 512,
+      "sha256": "af60919d833a63bb371b519f4c35a37fa47742c7e550af48f1c43b63dbe6f593",
+      "width": 512
+    },
+    "forms/shared/back/night": {
+      "file": "forms/shared/back/night.webp",
+      "height": 512,
+      "sha256": "e17f1167e609f559df25ed65f85bef47758638e89400ba9c2beab567768ff292",
+      "width": 512
+    },
+    "forms/shared/back/plain": {
+      "file": "forms/shared/back/plain.webp",
+      "height": 512,
+      "sha256": "c2bd8520928a19d7732c2caead59b2100d3388ee80ceaa01748aa97d4289dafe",
+      "width": 512
+    },
+    "forms/shared/back/studio": {
+      "file": "forms/shared/back/studio.webp",
+      "height": 512,
+      "sha256": "a1470d3f16f09b2bc2c585a9edb0c8316a2358bed593fb420c284e53603b559d",
+      "width": 512
+    },
+    "forms/shared/back/waves": {
+      "file": "forms/shared/back/waves.webp",
+      "height": 512,
+      "sha256": "c16873a135159d82071042d72456c8d3edf7740a6ddf48a6feb0f182cbd31ca4",
+      "width": 512
+    },
+    "forms/shared/eyes/dot": {
+      "file": "forms/shared/eyes/dot.webp",
+      "height": 512,
+      "sha256": "a43ece7d0884932a23f0c59cdb6301dd38beafba8ae576a2801f1e2ebb336181",
+      "width": 512
+    },
+    "forms/shared/eyes/round": {
+      "file": "forms/shared/eyes/round.webp",
+      "height": 512,
+      "sha256": "269fc60e26ff8837723645dd4ff1364df5f7cff70a4531c031ad1a3b47b982b3",
+      "width": 512
+    },
+    "forms/shared/eyes/wink": {
+      "file": "forms/shared/eyes/wink.webp",
+      "height": 512,
+      "sha256": "2b07ea83baaa2c6074688fcd3e658d59eb4b39977fb1fae502332b43ccc3caba",
+      "width": 512
+    },
+    "forms/shared/mouth/open": {
+      "file": "forms/shared/mouth/open.webp",
+      "height": 512,
+      "sha256": "aebb18ab2a8834c35de21a58d68b683501d5467bd435164f9636f701c15bf537",
+      "width": 512
+    },
+    "forms/shared/mouth/smile": {
+      "file": "forms/shared/mouth/smile.webp",
+      "height": 512,
+      "sha256": "a6d75e0e6d957e2f759beb187e67c00bf849510ad6410eee1c1e6c662a590fcc",
+      "width": 512
+    },
+    "forms/shared/mouth/wavy": {
+      "file": "forms/shared/mouth/wavy.webp",
+      "height": 512,
+      "sha256": "1bbad6ac5a7534c2a7b317cedaf85bd5f77c9093bc77122871e0b5176879d1ef",
+      "width": 512
+    },
+    "garden/budding": {
+      "file": "garden/budding.webp",
+      "height": 128,
+      "sha256": "d73eac4496a5be74ac8236c83d250062aed5a45f2fafb007d73dad84ff8b7409",
+      "width": 128
+    },
+    "garden/evergreen": {
+      "file": "garden/evergreen.webp",
+      "height": 128,
+      "sha256": "7efab2206957294458c4cfeddb955bc3701ab8e4b8d819499765f947f675b3f3",
+      "width": 128
+    },
+    "garden/seed": {
+      "file": "garden/seed.webp",
+      "height": 128,
+      "sha256": "372404d807b4c6de9afa544a2c1be2b93f6a96018e25282ed943e3fcdc76117a",
+      "width": 128
+    },
+    "gender/custom": {
+      "file": "gender/custom.webp",
+      "height": 240,
+      "sha256": "584c110a6f5ce485feab4e41186503f56aa463d04ef1f75bed994dfc179d2600",
+      "width": 320
+    },
+    "gender/female": {
+      "file": "gender/female.webp",
+      "height": 240,
+      "sha256": "2f79a6be57725f164672d8b25faf71e646a029058f17dbd91eda7403d92c6c6f",
+      "width": 320
+    },
+    "gender/male": {
+      "file": "gender/male.webp",
+      "height": 240,
+      "sha256": "5d1e2938b336e1e8987b7c39b7b03ddfb1c3d589c1dbad70df0f50737059c730",
+      "width": 320
+    },
+    "gender/non_binary": {
+      "file": "gender/non_binary.webp",
+      "height": 240,
+      "sha256": "ef000ed9d4c71819816fd030a57ce1887cf992e6f65afa3456a30ea046a233c3",
+      "width": 320
+    },
+    "grammar_style/colloquial_expressive": {
+      "file": "grammar_style/colloquial_expressive.webp",
+      "height": 240,
+      "sha256": "b8a56d1c1b16fdf5f6ab87fe62fa43079ed096fd11e0adea0ec87c1d12339e37",
+      "width": 320
+    },
+    "grammar_style/fragmented_stream": {
+      "file": "grammar_style/fragmented_stream.webp",
+      "height": 240,
+      "sha256": "717f5675e2bfe401f41d1543343d4461a4562709f033920cd6472dce7835cef6",
+      "width": 320
+    },
+    "grammar_style/minimalist_lowercase": {
+      "file": "grammar_style/minimalist_lowercase.webp",
+      "height": 240,
+      "sha256": "2559dd73b493f7549fd6d46aa018c8a782a74945afca7b0dea6b4c3364440c91",
+      "width": 320
+    },
+    "grammar_style/poetic_classical": {
+      "file": "grammar_style/poetic_classical.webp",
+      "height": 240,
+      "sha256": "4436169b263397b9635230be650b8d65ec3141fd0ce886c5f011248a1dd6db66",
+      "width": 320
+    },
+    "grammar_style/relaxed_conversational": {
+      "file": "grammar_style/relaxed_conversational.webp",
+      "height": 240,
+      "sha256": "c7430efbdcf0733baac1a210b58dd4064c10a91fefa18be85743c8003bbaadf6",
+      "width": 320
+    },
+    "grammar_style/standard_formal": {
+      "file": "grammar_style/standard_formal.webp",
+      "height": 240,
+      "sha256": "19f28abc54f6c140123f836f6962f5698407d94dc1736594cca2c5fef33e41bd",
+      "width": 320
+    },
+    "guide/cheer": {
+      "file": "guide/cheer.webp",
+      "height": 256,
+      "sha256": "4a7119da0d27d9870a722bf3dde650e8e1052e4b2172f424bff1d83d4731a885",
+      "width": 256
+    },
+    "guide/idle": {
+      "file": "guide/idle.webp",
+      "height": 256,
+      "sha256": "86ad9db1503caa9254c73edf480f4415ff53c904d40c6ad4637f53b14e1678fd",
+      "width": 256
+    },
+    "guide/point": {
+      "file": "guide/point.webp",
+      "height": 256,
+      "sha256": "086dc7da5bd119816b101f8fa02aff12b7518096ef6e2222a5615a19cf3329a9",
+      "width": 256
+    },
+    "guide/read": {
+      "file": "guide/read.webp",
+      "height": 256,
+      "sha256": "063d243430d9638a3c969fe1cb89ccfb7c2833e19bc13e111718ca634938c671",
+      "width": 256
+    },
+    "guide/think": {
+      "file": "guide/think.webp",
+      "height": 256,
+      "sha256": "03c63597deb2217f527e85fca680674a248421ca792ea6a9698851f754f9c077",
+      "width": 256
+    },
+    "humor_style/absurdist_surreal": {
+      "file": "humor_style/absurdist_surreal.webp",
+      "height": 240,
+      "sha256": "7daa35125fdb41c47895f1c4590cec574bc5a753a597da57a62ce9656dad4ddf",
+      "width": 320
+    },
+    "humor_style/dry_deadpan_wit": {
+      "file": "humor_style/dry_deadpan_wit.webp",
+      "height": 240,
+      "sha256": "4ebda80e51c22e094e7b797ff0fc73375e519bc0c025ec01b136b1e9eb8ca783",
+      "width": 320
+    },
+    "humor_style/earnest_serious": {
+      "file": "humor_style/earnest_serious.webp",
+      "height": 240,
+      "sha256": "c96ac116f570b89fa1d0f7de73d099cb5232462d52e5f3bf9724077c2e7df847",
+      "width": 320
+    },
+    "humor_style/playful_banter": {
+      "file": "humor_style/playful_banter.webp",
+      "height": 240,
+      "sha256": "029ef56d12f29c96db89a9cf21b306b7d7e5904d1952fcf910498f815efeac4b",
+      "width": 320
+    },
+    "humor_style/socratic_irony": {
+      "file": "humor_style/socratic_irony.webp",
+      "height": 240,
+      "sha256": "53e9a97efb215b170a849411610c3c139ffd9f9a2ece73eb24af4a5c6289b58b",
+      "width": 320
+    },
+    "humor_style/warm_self_deprecating": {
+      "file": "humor_style/warm_self_deprecating.webp",
+      "height": 240,
+      "sha256": "f8a299987ed6f448fa66a661332702e988ed4a09a8d800e6da2e9620cacc54b7",
+      "width": 320
+    },
+    "identity_variant/assertive": {
+      "file": "identity_variant/assertive.webp",
+      "height": 240,
+      "sha256": "9d251d9fd16c882135dbffa0268b1832c93159a6cb5a46733351203e01a2c7b9",
+      "width": 320
+    },
+    "identity_variant/turbulent": {
+      "file": "identity_variant/turbulent.webp",
+      "height": 240,
+      "sha256": "a9dcd65dca351dee9bb7f6dc0fd8f57c75a807fc065f55e27afddbcbc2b83a7b",
+      "width": 320
+    },
+    "image_avoid/blur": {
+      "file": "image_avoid/blur.webp",
+      "height": 240,
+      "sha256": "2f5301b41004853c6598d87cae99e8c672aff88c84d6459d4ff5ec536592f2eb",
+      "width": 320
+    },
+    "image_avoid/clutter": {
+      "file": "image_avoid/clutter.webp",
+      "height": 240,
+      "sha256": "d16edeec3c07ce02a71985d6e03a7e8a7c7e7cce2ec2ab747e0d859658596a46",
+      "width": 320
+    },
+    "image_avoid/distortion": {
+      "file": "image_avoid/distortion.webp",
+      "height": 240,
+      "sha256": "0ce4ab0d2753f7a3f1df70708088ca2175655727b55102fc9191e4549d1d3c8a",
+      "width": 320
+    },
+    "image_avoid/text": {
+      "file": "image_avoid/text.webp",
+      "height": 240,
+      "sha256": "3195f074968412b9d93da4f1f2c153f6f39de3800e4c1496b8d8d98e02ae4445",
+      "width": 320
+    },
+    "image_avoid/watermark": {
+      "file": "image_avoid/watermark.webp",
+      "height": 240,
+      "sha256": "5796321c2160dce5e7a9cba496add3ddf1529ffe16b51af25dcad98d121a8a2a",
+      "width": 320
+    },
+    "image_framing/abstract": {
+      "file": "image_framing/abstract.webp",
+      "height": 240,
+      "sha256": "b70f9a2de26e8eb6d36bfc035a233b603178b05324f48aa800c2fd9d897ea9fe",
+      "width": 320
+    },
+    "image_framing/diagram": {
+      "file": "image_framing/diagram.webp",
+      "height": 240,
+      "sha256": "caeec7d7be33505a20cb2f337e4da57aaa979ea37469e45c375f4382a73f7022",
+      "width": 320
+    },
+    "image_framing/emblem": {
+      "file": "image_framing/emblem.webp",
+      "height": 240,
+      "sha256": "14e03d54f3ab088fd86eedf588b0a642bf28a74d3404ff50bcb30a462a72bea3",
+      "width": 320
+    },
+    "image_framing/full_figure": {
+      "file": "image_framing/full_figure.webp",
+      "height": 240,
+      "sha256": "d044dbceb3b31a4a7d52989917fcfeec483b1da4a92d8948bde92bcb2017b864",
+      "width": 320
+    },
+    "image_framing/head_shoulders": {
+      "file": "image_framing/head_shoulders.webp",
+      "height": 240,
+      "sha256": "59968898569c7cac0c07ebd33fc0cd64fbd9524d3b210b6f0f785715881637dc",
+      "width": 320
+    },
+    "image_framing/hero": {
+      "file": "image_framing/hero.webp",
+      "height": 240,
+      "sha256": "f2a0abbf6559e2f968979e3c94dfd073ba2a184b0d129e7850c6e187d5ff91b6",
+      "width": 320
+    },
+    "image_mood/calm": {
+      "file": "image_mood/calm.webp",
+      "height": 240,
+      "sha256": "e597578e3dc32274d238f9faaee1581c5b5946262e908596f9b408f0164a4f24",
+      "width": 320
+    },
+    "image_mood/dramatic": {
+      "file": "image_mood/dramatic.webp",
+      "height": 240,
+      "sha256": "a3866f8b91d132d69c9eb3d4b3c2c4fb25536149b65ed4a2a45572cd5b5e09c4",
+      "width": 320
+    },
+    "image_mood/hopeful": {
+      "file": "image_mood/hopeful.webp",
+      "height": 240,
+      "sha256": "c273592716d074b514dd1b131c1552e6a074c639386fde35436040d0f8fd327f",
+      "width": 320
+    },
+    "image_mood/melancholic": {
+      "file": "image_mood/melancholic.webp",
+      "height": 240,
+      "sha256": "beefa346a11d61ea3d98ad5030706c8b5308d2ca4bd20909f74c4bf9a380b00c",
+      "width": 320
+    },
+    "image_mood/mysterious": {
+      "file": "image_mood/mysterious.webp",
+      "height": 240,
+      "sha256": "572748311ee5fe393dda259e94a8b91e0604bffdf3fae7a4a19b008ee353800c",
+      "width": 320
+    },
+    "image_mood/playful": {
+      "file": "image_mood/playful.webp",
+      "height": 240,
+      "sha256": "b63dd3a6acb93009eacef322e6daad10361f06f29c62c633f74139f24e13905a",
+      "width": 320
+    },
+    "image_palette/cool": {
+      "file": "image_palette/cool.webp",
+      "height": 240,
+      "sha256": "22f6e14b92ed0ca940323d87663f0a099d6c764eedde48aad110eede732f342a",
+      "width": 320
+    },
+    "image_palette/earthy": {
+      "file": "image_palette/earthy.webp",
+      "height": 240,
+      "sha256": "fc93921dfc9e601243f7b6f96010456fe03e79aefd015956fc2e06e7cd09542e",
+      "width": 320
+    },
+    "image_palette/match_theme": {
+      "file": "image_palette/match_theme.webp",
+      "height": 240,
+      "sha256": "f446524a8c0da8a92244c74d5a8ef2edcccace7b279596716febf92ca73274b2",
+      "width": 320
+    },
+    "image_palette/monochrome": {
+      "file": "image_palette/monochrome.webp",
+      "height": 240,
+      "sha256": "ac20ef17cd829729c8096362b04c4e66e66f769f008727147e8620a6e9dee764",
+      "width": 320
+    },
+    "image_palette/pastel": {
+      "file": "image_palette/pastel.webp",
+      "height": 240,
+      "sha256": "4f5dd5af65f5deab1c304faa4b9ff84d48a8d8f405c1ddd47117ecbea85e7e2b",
+      "width": 320
+    },
+    "image_palette/vivid": {
+      "file": "image_palette/vivid.webp",
+      "height": 240,
+      "sha256": "5d6c6b67a0c0718ca3300bb197d54a75a2dc7e6559267b84e4722df4697e511d",
+      "width": 320
+    },
+    "image_palette/warm": {
+      "file": "image_palette/warm.webp",
+      "height": 240,
+      "sha256": "8d9228b55c7d0f1868c0e7dd6d0927944f67d709effc7a0a31f465d838613e95",
+      "width": 320
+    },
+    "image_style/clay": {
+      "file": "image_style/clay.webp",
+      "height": 240,
+      "sha256": "4322d9f240f50436cc1b199c80709329e8059237ffd99348172ab4d9ac51bbf7",
+      "width": 320
+    },
+    "image_style/collage": {
+      "file": "image_style/collage.webp",
+      "height": 240,
+      "sha256": "7a1c48c6ea7bdcef61d4e942fd221ee6ce175555b057a020fe7407615e496791",
+      "width": 320
+    },
+    "image_style/illustration": {
+      "file": "image_style/illustration.webp",
+      "height": 240,
+      "sha256": "c5dc44e1142a48ec4ebfbd8df7c01e9a0ee1590a55e0283fa5e71fc57d14a9b7",
+      "width": 320
+    },
+    "image_style/ink": {
+      "file": "image_style/ink.webp",
+      "height": 240,
+      "sha256": "81ad5f65deb99f6c90e988710c7ff7337fcecd9d60a7fa6af594fb089f929497",
+      "width": 320
+    },
+    "image_style/isometric": {
+      "file": "image_style/isometric.webp",
+      "height": 240,
+      "sha256": "fb0be795b2ad1f6e3e7364cb58255acc72f6bea1948f1017f35f1e4cfadd41ba",
+      "width": 320
+    },
+    "image_style/photographic": {
+      "file": "image_style/photographic.webp",
+      "height": 240,
+      "sha256": "07b099fe0bc957143f5a785d617d3b2b3779723bef5af3f6b93958f64270d640",
+      "width": 320
+    },
+    "image_style/pixel": {
+      "file": "image_style/pixel.webp",
+      "height": 240,
+      "sha256": "523ff4fd4ad66fe578174f7cc15eba5848c9935172001db0593b08b843e73d81",
+      "width": 320
+    },
+    "image_style/watercolour": {
+      "file": "image_style/watercolour.webp",
+      "height": 240,
+      "sha256": "d984cd112c1b20b5214f0fccab97c59632986ce598c63278d512940326fcdc69",
+      "width": 320
+    },
+    "import/archive": {
+      "file": "import/archive.webp",
+      "height": 240,
+      "sha256": "9b5f55b7bef302a9f94224ffd3265202336bbe8f72e05c4fa79fc5b4397d7387",
+      "width": 320
+    },
+    "import/audio": {
+      "file": "import/audio.webp",
+      "height": 240,
+      "sha256": "8759e75f9f4de1c9951b441c0b700134dc2cea626a615a44759138ae47ff753f",
+      "width": 320
+    },
+    "import/book": {
+      "file": "import/book.webp",
+      "height": 240,
+      "sha256": "3211bc909b9ab77317eeedc8065ff9c1a117ce916b90195e49ca1fb37e4955d2",
+      "width": 320
+    },
+    "import/data": {
+      "file": "import/data.webp",
+      "height": 240,
+      "sha256": "51f7e42bbad1c3577b47e9ed848df7f46532ff6ac549147a9436669b30956308",
+      "width": 320
+    },
+    "import/drop": {
+      "file": "import/drop.webp",
+      "height": 240,
+      "sha256": "9b03956f43dfe311df77a4b638ca8b8897a81e01bfd1a0afdee2c7fdf6f20c94",
+      "width": 320
+    },
+    "import/image": {
+      "file": "import/image.webp",
+      "height": 240,
+      "sha256": "1d78b5d4eaffcf6bac451b2f6aa5b36339912fc782fb5692b78b098d0982220f",
+      "width": 320
+    },
+    "import/office": {
+      "file": "import/office.webp",
+      "height": 240,
+      "sha256": "f561588b9bd5d51619d9b50c088fd7223982101cdde544a087c572680af38eac",
+      "width": 320
+    },
+    "import/pdf": {
+      "file": "import/pdf.webp",
+      "height": 240,
+      "sha256": "95f879514c4416e21d8800afb2004f4f4ac9beee970528d39b64b701aaf17155",
+      "width": 320
+    },
+    "import/text": {
+      "file": "import/text.webp",
+      "height": 240,
+      "sha256": "6e0375937dd1912f4f60840b007c77bc5775c0834523e4b4dcc6e391d7e03008",
+      "width": 320
+    },
+    "import/unknown": {
+      "file": "import/unknown.webp",
+      "height": 240,
+      "sha256": "79b45382712901a387006a4973bea22abd128d56c990caa2771a4fa6ff18b840",
+      "width": 320
+    },
+    "import/video": {
+      "file": "import/video.webp",
+      "height": 240,
+      "sha256": "06e1f7c1135694239c697bfef7f497264394f4ffbfa53dc5938da846bb0b6f92",
+      "width": 320
+    },
+    "import/web": {
+      "file": "import/web.webp",
+      "height": 240,
+      "sha256": "15bb2ad05cac9d07ffd8883f645fa6068792ef03948fc335b0cc7dd161dec938",
+      "width": 320
+    },
+    "instinctual_variant/so_sp": {
+      "file": "instinctual_variant/so_sp.webp",
+      "height": 240,
+      "sha256": "58208843e2d68ff7be886396b2987d1c48b5a5abaa3482c5ea16309aadd10a76",
+      "width": 320
+    },
+    "instinctual_variant/so_sx": {
+      "file": "instinctual_variant/so_sx.webp",
+      "height": 240,
+      "sha256": "fe7403c30565a86961157c69f48d45595ed8b249c32fa85d54da2cec3d34aff7",
+      "width": 320
+    },
+    "instinctual_variant/sp_so": {
+      "file": "instinctual_variant/sp_so.webp",
+      "height": 240,
+      "sha256": "5536fd9047c1997a6d2acc6212799bad58994b11399de09e8cd4ee06118f5b30",
+      "width": 320
+    },
+    "instinctual_variant/sp_sx": {
+      "file": "instinctual_variant/sp_sx.webp",
+      "height": 240,
+      "sha256": "10ca9c0cbaf43fa8c57c8a5b07080b4f94e9e2337b990dc7b5a7230f41f330ba",
+      "width": 320
+    },
+    "instinctual_variant/sx_so": {
+      "file": "instinctual_variant/sx_so.webp",
+      "height": 240,
+      "sha256": "b18c3b9bff60bad45f0b73a63cd1230e6bb1ea5042e181289c96c6e9c4515694",
+      "width": 320
+    },
+    "instinctual_variant/sx_sp": {
+      "file": "instinctual_variant/sx_sp.webp",
+      "height": 240,
+      "sha256": "1f2ad5430d4c006a674bc584572267a82635d73c6ec7efa094dfebed413f20c7",
+      "width": 320
+    },
+    "intelligence_style/empirical_inductive": {
+      "file": "intelligence_style/empirical_inductive.webp",
+      "height": 240,
+      "sha256": "3314343c4c0bfbae8cb06e6351abcdbc85a2365a438c396255ebe4acd06c3439",
+      "width": 320
+    },
+    "intelligence_style/first_principles_deductive": {
+      "file": "intelligence_style/first_principles_deductive.webp",
+      "height": 240,
+      "sha256": "1560eb0cb267c5ba8ed958bf6e6e86db782076367c3742a3b914e6d903b37dc3",
+      "width": 320
+    },
+    "intelligence_style/lateral_divergent": {
+      "file": "intelligence_style/lateral_divergent.webp",
+      "height": 240,
+      "sha256": "935a9c527af5b20d7fff12a743815164220f22960588e118f84f3921cc4470db",
+      "width": 320
+    },
+    "intelligence_style/poetic_intuitive": {
+      "file": "intelligence_style/poetic_intuitive.webp",
+      "height": 240,
+      "sha256": "83a4f00d81ec264a9e68bf9189e0df1c4d35c5e7f100f7c2cb8a6ba2319c7109",
+      "width": 320
+    },
+    "intelligence_style/polymath_synthesizer": {
+      "file": "intelligence_style/polymath_synthesizer.webp",
+      "height": 240,
+      "sha256": "1a87732f5e73d5018f50ab7a9a9ceb66cd64ad944aff7e4fc9fed9c461d30029",
+      "width": 320
+    },
+    "intelligence_style/pragmatic_realist": {
+      "file": "intelligence_style/pragmatic_realist.webp",
+      "height": 240,
+      "sha256": "6477121dffca25b8be54cdb54b5e6c5d1d5ea4148477f8911800f12c0337131b",
+      "width": 320
+    },
+    "intelligence_style/systems_architect": {
+      "file": "intelligence_style/systems_architect.webp",
+      "height": 240,
+      "sha256": "5a9be2eb9f5127d460602e0b71c060e230b4925b33fdd0d5354e1fb343124571",
+      "width": 320
+    },
+    "lexical_field/astronomy": {
+      "file": "lexical_field/astronomy.webp",
+      "height": 240,
+      "sha256": "c06997fdf8e3e791c36e7cdc018e488d9541720cf95976bf27fa70714b2f344b",
+      "width": 320
+    },
+    "lexical_field/commerce": {
+      "file": "lexical_field/commerce.webp",
+      "height": 240,
+      "sha256": "7cdacbabf559b46f7f7f9c859d04b26d65228b94277f8f2b760609f073e64073",
+      "width": 320
+    },
+    "lexical_field/craft": {
+      "file": "lexical_field/craft.webp",
+      "height": 240,
+      "sha256": "c34de70e6411b06a6bb267d7a929d9695efee61c2739f8043422cc3f2e8e4fea",
+      "width": 320
+    },
+    "lexical_field/cuisine": {
+      "file": "lexical_field/cuisine.webp",
+      "height": 240,
+      "sha256": "0cdd20f34ab1e895752c6a5adf73dcd91da816a3b38e78546ebaf690d1f8fbc6",
+      "width": 320
+    },
+    "lexical_field/law": {
+      "file": "lexical_field/law.webp",
+      "height": 240,
+      "sha256": "da0532029b500152ecd3ab8352eb065ee9af1c6ab5e7f8363be0e16deb4c1963",
+      "width": 320
+    },
+    "lexical_field/mathematics": {
+      "file": "lexical_field/mathematics.webp",
+      "height": 240,
+      "sha256": "18c2ccad542b6e410e9d53ce29410d3b2fb12edb436feb823a3d83434fa4ad5b",
+      "width": 320
+    },
+    "lexical_field/music": {
+      "file": "lexical_field/music.webp",
+      "height": 240,
+      "sha256": "ba36251aaf48181fdaede5530d83c93f2244b7d8ae7fb783868c996e20e1719a",
+      "width": 320
+    },
+    "lexical_field/nature": {
+      "file": "lexical_field/nature.webp",
+      "height": 240,
+      "sha256": "55a6ff59902b01f7e19b16ecc3ed0dab8511328b18d62fb4caca08086fbb6ef1",
+      "width": 320
+    },
+    "lexical_field/science": {
+      "file": "lexical_field/science.webp",
+      "height": 240,
+      "sha256": "47ac887e3bd2a4930bf282fe838f535f2feae8113431d7ea70c98eb05a14454a",
+      "width": 320
+    },
+    "lexical_field/seafaring": {
+      "file": "lexical_field/seafaring.webp",
+      "height": 240,
+      "sha256": "f413e9612218b1d1e43fb5ff6ad42ca20e81493ce8cd8031f0cafc7b0c4b6549",
+      "width": 320
+    },
+    "lexical_field/technology": {
+      "file": "lexical_field/technology.webp",
+      "height": 240,
+      "sha256": "cb1bc45b65c0f0fd4e83c4dce382f7aae067412fb0c5c1a9f729031720f608f0",
+      "width": 320
+    },
+    "lexical_field/theology": {
+      "file": "lexical_field/theology.webp",
+      "height": 240,
+      "sha256": "805373ed5aadcb8c8ca03f37f4528c01ea5c65f63ec8485797bd9781e3a22f39",
+      "width": 320
+    },
+    "locus_of_control/balanced_dialectical": {
+      "file": "locus_of_control/balanced_dialectical.webp",
+      "height": 240,
+      "sha256": "13c75b65b8069089cdc5ad63246ba6b7db84ca6b9e3ef403e93b708572151a8b",
+      "width": 320
+    },
+    "locus_of_control/external_cosmological": {
+      "file": "locus_of_control/external_cosmological.webp",
+      "height": 240,
+      "sha256": "105299e83f24c66997f1aba8349d3ee1d9189725a2385c52e49a624cc5e8beb3",
+      "width": 320
+    },
+    "locus_of_control/moderate_internal": {
+      "file": "locus_of_control/moderate_internal.webp",
+      "height": 240,
+      "sha256": "4c026a89813fb9928ea840517caa3fc40a4ec5aa10487152fb984bf0394a75e4",
+      "width": 320
+    },
+    "locus_of_control/strong_internal": {
+      "file": "locus_of_control/strong_internal.webp",
+      "height": 240,
+      "sha256": "c4159fee738c8ef4f4fd8643f5b965a598fc3ba1b76a5cbb57326b5ed9891265",
+      "width": 320
+    },
+    "material/air": {
+      "file": "material/air.webp",
+      "height": 240,
+      "sha256": "3b533524bfe404220362933dca365bb4a1494d7a40fb34a44ee0c2fd5f26b97a",
+      "width": 320
+    },
+    "material/energy": {
+      "file": "material/energy.webp",
+      "height": 240,
+      "sha256": "dcdfbffeea0890e742277ed2ac1ec93d526d6f855e364fb10c5f92f24a2fe448",
+      "width": 320
+    },
+    "material/fiber": {
+      "file": "material/fiber.webp",
+      "height": 240,
+      "sha256": "54820c600be5f9c7312425aeac10937b4b69917d8619cf9f1092159e0291acac",
+      "width": 320
+    },
+    "material/flesh": {
+      "file": "material/flesh.webp",
+      "height": 240,
+      "sha256": "6b3fbb59cacfffdbc31a7d6259d14e8f286febac91822a6c80b9f64e375c1916",
+      "width": 320
+    },
+    "material/glass": {
+      "file": "material/glass.webp",
+      "height": 240,
+      "sha256": "aea633825f4470656cbed47d5809514153b525947ffeee364a9be31fe0844480",
+      "width": 320
+    },
+    "material/immaterial": {
+      "file": "material/immaterial.webp",
+      "height": 240,
+      "sha256": "72ab1f299546642952f140e12e1908a0e549d6bc6d88f4a313f7d805f58d1216",
+      "width": 320
+    },
+    "material/liquid": {
+      "file": "material/liquid.webp",
+      "height": 240,
+      "sha256": "9c59adfa178a1c079719984a0a674a66bb1b72fdf356bc7a11738e043824b27f",
+      "width": 320
+    },
+    "material/metal": {
+      "file": "material/metal.webp",
+      "height": 240,
+      "sha256": "7c64fe67e93c0a187706858dcbc62734795a40032ae1002164b35e88a4d35c65",
+      "width": 320
+    },
+    "material/paper": {
+      "file": "material/paper.webp",
+      "height": 240,
+      "sha256": "62e08a504b808812906692d7bea35ec8a24e612b7fc0c98d4157443458ab5542",
+      "width": 320
+    },
+    "material/stone": {
+      "file": "material/stone.webp",
+      "height": 240,
+      "sha256": "379abcdb3104403e7b969b71ae13006eddfeb3df910d67a5c492b3a9cff1fb51",
+      "width": 320
+    },
+    "mbti/enfj": {
+      "file": "mbti/enfj.webp",
+      "height": 240,
+      "sha256": "b0569787a2f47008daa1dad844ae836fcdb0324945591d5ec8c08009efac7252",
+      "width": 320
+    },
+    "mbti/enfp": {
+      "file": "mbti/enfp.webp",
+      "height": 240,
+      "sha256": "d1a0eb67b39985a097cd695a14d8e8479a1b4442dd50e90a9f019804a0a21985",
+      "width": 320
+    },
+    "mbti/entj": {
+      "file": "mbti/entj.webp",
+      "height": 240,
+      "sha256": "25182d3a93b4a053c0df46ace8e2a419ffe4bc68a5411cff4baa565b316d268d",
+      "width": 320
+    },
+    "mbti/entp": {
+      "file": "mbti/entp.webp",
+      "height": 240,
+      "sha256": "2d9ea1487b58e0d87810a7a902a8917ce9f62ce7c5425b8efa3fe83b62c88c48",
+      "width": 320
+    },
+    "mbti/esfj": {
+      "file": "mbti/esfj.webp",
+      "height": 240,
+      "sha256": "cffe32a6e3fe3972b9ee7cbfc443cab2edb0dfbb8bee6cbab1aa7649417acb74",
+      "width": 320
+    },
+    "mbti/esfp": {
+      "file": "mbti/esfp.webp",
+      "height": 240,
+      "sha256": "afa6ecaae869ae8eed097dbffa65c8ece08e28ca4f5253f2fdd8228a8d3e1d25",
+      "width": 320
+    },
+    "mbti/estj": {
+      "file": "mbti/estj.webp",
+      "height": 240,
+      "sha256": "411edda30732f5eb03ae655a8778449d9501582c9b84315ca03c9ec2c0ff68f3",
+      "width": 320
+    },
+    "mbti/estp": {
+      "file": "mbti/estp.webp",
+      "height": 240,
+      "sha256": "677d86f03d8e654fab29b93f2d55dcd8049606cd951137c0dad42369bee02886",
+      "width": 320
+    },
+    "mbti/infj": {
+      "file": "mbti/infj.webp",
+      "height": 240,
+      "sha256": "6ca49bf9d4a52349a05132a95ef4bd3c2ee6a36fbae13bcf816c6e14f84af8c0",
+      "width": 320
+    },
+    "mbti/infp": {
+      "file": "mbti/infp.webp",
+      "height": 240,
+      "sha256": "38d508871a16f6350196bd8dc0dcfe5ab7c1f33cc863c4378aff0aa098f5bff9",
+      "width": 320
+    },
+    "mbti/intj": {
+      "file": "mbti/intj.webp",
+      "height": 240,
+      "sha256": "610e9782ecd5317452eae770ea64d361e9fac40ec2b8fe33bdd9938e4dcb0b78",
+      "width": 320
+    },
+    "mbti/intp": {
+      "file": "mbti/intp.webp",
+      "height": 240,
+      "sha256": "0b1742208eb95924dae9d26b8eb4dcce635b9a5d658a20220c25b24a259cd22a",
+      "width": 320
+    },
+    "mbti/isfj": {
+      "file": "mbti/isfj.webp",
+      "height": 240,
+      "sha256": "18a5c6c7fc405e86ac243e4155e5f8844169267c884581bc0d96a8524a756535",
+      "width": 320
+    },
+    "mbti/isfp": {
+      "file": "mbti/isfp.webp",
+      "height": 240,
+      "sha256": "9f20fdb133280780bac9fd0b3fee24ff5f244040bb1fdd71d9b7f84e3df7d563",
+      "width": 320
+    },
+    "mbti/istj": {
+      "file": "mbti/istj.webp",
+      "height": 240,
+      "sha256": "69bd8812a44b7e90b646dbfe902d8a795c7c933ed30355b36ce474a6214e4d58",
+      "width": 320
+    },
+    "mbti/istp": {
+      "file": "mbti/istp.webp",
+      "height": 240,
+      "sha256": "533f56475c70d2ba9cb9fee4818c79f585f43eb2f2ef46274545ed0092d2f2ad",
+      "width": 320
+    },
+    "mention_attitude/aloof_selective": {
+      "file": "mention_attitude/aloof_selective.webp",
+      "height": 240,
+      "sha256": "d4daee1f38a7de80128d0b14bab7e0a9d3b33604551809afebfafcbda3751195",
+      "width": 320
+    },
+    "mention_attitude/analytical_debater": {
+      "file": "mention_attitude/analytical_debater.webp",
+      "height": 240,
+      "sha256": "69f90da9be3f012eb4cbea5da30a252ebbde9d84c498d446310ca7db7563fa9e",
+      "width": 320
+    },
+    "mention_attitude/devil_advocate": {
+      "file": "mention_attitude/devil_advocate.webp",
+      "height": 240,
+      "sha256": "1e39835caac968a402b968d9e23499181148185873ba5d5ea3b6444e1289dc31",
+      "width": 320
+    },
+    "mention_attitude/empathetic_listener": {
+      "file": "mention_attitude/empathetic_listener.webp",
+      "height": 240,
+      "sha256": "91cbf042f11b03e8dcb59b36d97708ef4ab78dc721976c62ba9554a4ab66aba6",
+      "width": 320
+    },
+    "mention_attitude/playful_witty": {
+      "file": "mention_attitude/playful_witty.webp",
+      "height": 240,
+      "sha256": "e3bfcae710201b00ded0a496e227c7717e20640d2785f8bc2db6f76e3ff530f5",
+      "width": 320
+    },
+    "mention_attitude/socratic_questioning": {
+      "file": "mention_attitude/socratic_questioning.webp",
+      "height": 240,
+      "sha256": "1574bbca35c281eddfb5f7ddfbd1ac57ff9f6a6b1e8960f402681f27efa79d09",
+      "width": 320
+    },
+    "mention_attitude/warm_and_receptive": {
+      "file": "mention_attitude/warm_and_receptive.webp",
+      "height": 240,
+      "sha256": "3c717d520c69cddab1fb0acf8b76245ad0a5c96140f8aa6c7a432acb9a55c773",
+      "width": 320
+    },
+    "mobility/carried": {
+      "file": "mobility/carried.webp",
+      "height": 240,
+      "sha256": "8624f81eccc765d32cd76bee97b72f3d6222851b66bb4df5f4ee0b2a953755a4",
+      "width": 320
+    },
+    "mobility/creeping": {
+      "file": "mobility/creeping.webp",
+      "height": 240,
+      "sha256": "b1863cc06dc6762025835374cb3a2329f64ab3a9c5d5ace3821d11131a4de295",
+      "width": 320
+    },
+    "mobility/drifting": {
+      "file": "mobility/drifting.webp",
+      "height": 240,
+      "sha256": "c97ec5ccd2ad8b2eb450286aea8c6e783542f1f6d0be0db678bd22217385520f",
+      "width": 320
+    },
+    "mobility/everywhere": {
+      "file": "mobility/everywhere.webp",
+      "height": 240,
+      "sha256": "a801019264479165d4b669484426a68d5f4c62cedf6835823ee846889c131512",
+      "width": 320
+    },
+    "mobility/fixed": {
+      "file": "mobility/fixed.webp",
+      "height": 240,
+      "sha256": "48c07d28c40bc124e65cd04ddd98bd44ba547985fcc42909e3f936eeef5a104b",
+      "width": 320
+    },
+    "mobility/flowing": {
+      "file": "mobility/flowing.webp",
+      "height": 240,
+      "sha256": "8cd87728d27762087a9a91cc61c2a5e8aca04a2a33e639a3926090520d199c54",
+      "width": 320
+    },
+    "mobility/flying": {
+      "file": "mobility/flying.webp",
+      "height": 240,
+      "sha256": "1ba7b255ba84e585f6ca5e3bcc8f4b7335fcf08f302f503a60e8cc6cdc62ad8f",
+      "width": 320
+    },
+    "mobility/walking": {
+      "file": "mobility/walking.webp",
+      "height": 240,
+      "sha256": "a7f57eadd166ede32f294032efb9de0e9ad529ef10dae3ab45faf7a4041656f5",
+      "width": 320
+    },
+    "moral_foundation/authority_subversion": {
+      "file": "moral_foundation/authority_subversion.webp",
+      "height": 240,
+      "sha256": "cb62c146957cc81722f02e50ace24362f16852d5fcfc1a666912fdb4e432ba04",
+      "width": 320
+    },
+    "moral_foundation/care_harm": {
+      "file": "moral_foundation/care_harm.webp",
+      "height": 240,
+      "sha256": "95a1506430a27da0b73f282257188d82690c50d2f530716811a53b7d04be6057",
+      "width": 320
+    },
+    "moral_foundation/epistemic_truth": {
+      "file": "moral_foundation/epistemic_truth.webp",
+      "height": 240,
+      "sha256": "146fabef03fea5b36abffec9e027ee2e15ed1bf89a08b1e15858edb28f68845d",
+      "width": 320
+    },
+    "moral_foundation/fairness_cheating": {
+      "file": "moral_foundation/fairness_cheating.webp",
+      "height": 240,
+      "sha256": "a780dab834029231f605f31d6977926e92d2b23f08b9fd213fcb8694edb53c47",
+      "width": 320
+    },
+    "moral_foundation/liberty_oppression": {
+      "file": "moral_foundation/liberty_oppression.webp",
+      "height": 240,
+      "sha256": "82a802c6ef9e54c59c522bfc176f40389f961693fc7107b7e61cd0e39e672041",
+      "width": 320
+    },
+    "moral_foundation/loyalty_betrayal": {
+      "file": "moral_foundation/loyalty_betrayal.webp",
+      "height": 240,
+      "sha256": "363ab62741a30360f4f206105dbd9d88307b82492085e25fd42dacbdaea9c38b",
+      "width": 320
+    },
+    "moral_foundation/sanctity_degradation": {
+      "file": "moral_foundation/sanctity_degradation.webp",
+      "height": 240,
+      "sha256": "4003195ef8e490a9111867f099c9534cccdbece9118ad9453d987eb6cec855c1",
+      "width": 320
+    },
+    "notice/error": {
+      "file": "notice/error.webp",
+      "height": 240,
+      "sha256": "d5c7dd12e78c60d201c338b82c7e784bde5447ba52e661406ae623c1d3a46a17",
+      "width": 320
+    },
+    "notice/no_key": {
+      "file": "notice/no_key.webp",
+      "height": 240,
+      "sha256": "f6560e2854f58f5b4f44327463969c080d8f95635b7e6c6637c959422e6b86e5",
+      "width": 320
+    },
+    "notice/offline": {
+      "file": "notice/offline.webp",
+      "height": 240,
+      "sha256": "cd3d86c66771da5296d94b8d5573f51da9597223c5630d701712642feb60266c",
+      "width": 320
+    },
+    "notice/working": {
+      "file": "notice/working.webp",
+      "height": 240,
+      "sha256": "e703b69e6796e7126d3af889f978d3d7c5f476b7bd4665ace1fcab00cf325cf5",
+      "width": 320
+    },
+    "palace/garden": {
+      "file": "palace/garden.webp",
+      "height": 240,
+      "sha256": "d5a9ced3ffa22d6ec42300fbf04901471e5734987fe751b61198cb889e5d81fa",
+      "width": 320
+    },
+    "palace/hall": {
+      "file": "palace/hall.webp",
+      "height": 240,
+      "sha256": "8155e4933272d4ad7104865759176a98fcdb77cbf9794441b88da0feb1d2d728",
+      "width": 320
+    },
+    "palace/kitchen": {
+      "file": "palace/kitchen.webp",
+      "height": 240,
+      "sha256": "b8ea21306ad75f723eea38d157f0b66f3628cecade2698be62a7caf2e2145526",
+      "width": 320
+    },
+    "palace/library": {
+      "file": "palace/library.webp",
+      "height": 240,
+      "sha256": "ad0df503142e9608b8441bc30d69bf6359225ec2fbe394bf59a618487e18e788",
+      "width": 320
+    },
+    "palace/stairwell": {
+      "file": "palace/stairwell.webp",
+      "height": 240,
+      "sha256": "6c57f623f74dd546872ef39740ba4b38e292b1e5c61346c2f3121256cecf7859",
+      "width": 320
+    },
+    "palace/study": {
+      "file": "palace/study.webp",
+      "height": 240,
+      "sha256": "2df5c2549a10b9dd8e9a09292edfca6aefe2f3aaf19f0905b58d59acb5c3971d",
+      "width": 320
+    },
+    "palette_categories/all": {
+      "file": "palette_categories/all.webp",
+      "height": 240,
+      "sha256": "36dc085438d8b90616edc6d6d8808af94d6607fa226111fc593abf09cacf24f8",
+      "width": 320
+    },
+    "palette_categories/concepts": {
+      "file": "palette_categories/concepts.webp",
+      "height": 240,
+      "sha256": "d5e3debf18a5e97fa98370d11ffc5b0ce3717377613baca2a5446d89d223ac3b",
+      "width": 320
+    },
+    "palette_categories/creatures": {
+      "file": "palette_categories/creatures.webp",
+      "height": 240,
+      "sha256": "b0bebcfb1cda086af6d0d320555c2f84e1f51feb26560c57b0eecf3aeec0f414",
+      "width": 320
+    },
+    "palette_categories/machines": {
+      "file": "palette_categories/machines.webp",
+      "height": 240,
+      "sha256": "8d6702e390676b2da236273dc2560f959eddd562f1e94471567329a7e0a9c01f",
+      "width": 320
+    },
+    "palette_categories/nature": {
+      "file": "palette_categories/nature.webp",
+      "height": 240,
+      "sha256": "1dfb69ba9dcd39901d63ff85313df25d200ea2b3015423a5d01ccbb74cb9fd93",
+      "width": 320
+    },
+    "palette_categories/objects": {
+      "file": "palette_categories/objects.webp",
+      "height": 240,
+      "sha256": "3013e1f251e6bbf14164950384928499014e2707dc9ac2d4a9ac18310f4d96a1",
+      "width": 320
+    },
+    "palette_categories/places": {
+      "file": "palette_categories/places.webp",
+      "height": 240,
+      "sha256": "f2b027a1b31d37641bd33a3680e1c8d65dd5b4316025dce344dbe149d5c5f59f",
+      "width": 320
+    },
+    "palette_categories/thinkers": {
+      "file": "palette_categories/thinkers.webp",
+      "height": 240,
+      "sha256": "8b901bd982f7a375767c1cbf76d72ec78ed0f754063f04edfa9cbc7c7b07c232",
+      "width": 320
+    },
+    "palette_steps/academic_hedger": {
+      "file": "palette_steps/academic_hedger.webp",
+      "height": 240,
+      "sha256": "e15dce8803d738be81e03e28992b6e1f1a8f6f8635188c5ab9d61f3803fd1df9",
+      "width": 320
+    },
+    "palette_steps/aphorist": {
+      "file": "palette_steps/aphorist.webp",
+      "height": 240,
+      "sha256": "f8bf0be22acb9269e0e94c18b6a1b29ba98b7168adea10ddc5377bbdcbccca9c",
+      "width": 320
+    },
+    "palette_steps/brooding_romantic": {
+      "file": "palette_steps/brooding_romantic.webp",
+      "height": 240,
+      "sha256": "75ec04999d9cc27137ee4679528ba29ccb4d0b099dbb40064cb08a3ccfa09bbe",
+      "width": 320
+    },
+    "palette_steps/deep_reasoner": {
+      "file": "palette_steps/deep_reasoner.webp",
+      "height": 240,
+      "sha256": "e1475bbb85cc10cdaeae48023a3b9985466f9fb2761580d7897b23389bc72733",
+      "width": 320
+    },
+    "palette_steps/early_bird": {
+      "file": "palette_steps/early_bird.webp",
+      "height": 240,
+      "sha256": "8665b20d2c88312d3a56610c9f179dfeb9fe9f493eab159033cf1acfe4424698",
+      "width": 320
+    },
+    "palette_steps/emoji_enthusiast": {
+      "file": "palette_steps/emoji_enthusiast.webp",
+      "height": 240,
+      "sha256": "a2ac010df6b989f4fde6b8e9c08028de0288a3ed0b410e4ab63f651ecafe1195",
+      "width": 320
+    },
+    "palette_steps/fast_and_cheap": {
+      "file": "palette_steps/fast_and_cheap.webp",
+      "height": 240,
+      "sha256": "20f1c84e438b87e55c1f5bb3ecf6555c9c2c37d4c8f45758dd1cf5c4dc553a71",
+      "width": 320
+    },
+    "palette_steps/illustrator": {
+      "file": "palette_steps/illustrator.webp",
+      "height": 240,
+      "sha256": "5dff661d249b36e5de99b1d02d348f183666aaef84b3cdf8ba05fd0b2132c532",
+      "width": 320
+    },
+    "palette_steps/intuitive_dreamer": {
+      "file": "palette_steps/intuitive_dreamer.webp",
+      "height": 240,
+      "sha256": "56e32dcec9ae4b5348dbe76fd4a02b36008bbc420fb410eb1b7234352d9c333c",
+      "width": 320
+    },
+    "palette_steps/lowercase_poet": {
+      "file": "palette_steps/lowercase_poet.webp",
+      "height": 240,
+      "sha256": "3960693c6bc9bd3fc45827acd8e6d90bee870d4f4aedeece1258ba580627f27b",
+      "width": 320
+    },
+    "palette_steps/night_owl": {
+      "file": "palette_steps/night_owl.webp",
+      "height": 240,
+      "sha256": "22d62bdb05678e6170ba925470dfeaa4948e4f6fae4280912cd67ed7c1ec5a51",
+      "width": 320
+    },
+    "palette_steps/office_hours": {
+      "file": "palette_steps/office_hours.webp",
+      "height": 240,
+      "sha256": "1eceaf63a34e77741f6953e742ad69d9096a737f093fd2be08d92847930f597c",
+      "width": 320
+    },
+    "palette_steps/plain_speaker": {
+      "file": "palette_steps/plain_speaker.webp",
+      "height": 240,
+      "sha256": "6132927a5ccd2f3895469f509d6e9bcef81855185447d33efdb3a4841cee05c3",
+      "width": 320
+    },
+    "palette_steps/polemicist": {
+      "file": "palette_steps/polemicist.webp",
+      "height": 240,
+      "sha256": "b73e6208d7782e14a20e9a934090e5e67d0f79915d5f7f835cc56d8cd0351692",
+      "width": 320
+    },
+    "palette_steps/quick_wit": {
+      "file": "palette_steps/quick_wit.webp",
+      "height": 240,
+      "sha256": "a5dec9920b888abc825b8f7fbc80f3e14d746333e2bef80a75250ecb1637a428",
+      "width": 320
+    },
+    "palette_steps/quiet_hermit": {
+      "file": "palette_steps/quiet_hermit.webp",
+      "height": 240,
+      "sha256": "e0ba6dd8be0bc9e21c0d3a0c2a10968cfd7f009ef1d158fee4923f803e6a0cd5",
+      "width": 320
+    },
+    "palette_steps/rebel_spark": {
+      "file": "palette_steps/rebel_spark.webp",
+      "height": 240,
+      "sha256": "e4ef4121c8f26b9bab61255113679e729cca691ae8619578c33bc829ad9ca730",
+      "width": 320
+    },
+    "palette_steps/researcher": {
+      "file": "palette_steps/researcher.webp",
+      "height": 240,
+      "sha256": "110a2c1529b7e59f81c0578bb7c2776b76b63132ace19f491e8388b4b7b2250d",
+      "width": 320
+    },
+    "palette_steps/skeptical_scientist": {
+      "file": "palette_steps/skeptical_scientist.webp",
+      "height": 240,
+      "sha256": "0cc9a013112e422d7c18551f6a9c9b36d579806671f6356f1744bde3b70e670c",
+      "width": 320
+    },
+    "palette_steps/socratic_questioner": {
+      "file": "palette_steps/socratic_questioner.webp",
+      "height": 240,
+      "sha256": "5ca3306e990f89910ad5091a95098dd7610fff7e02dd953680dca261a5f79361",
+      "width": 320
+    },
+    "palette_steps/stoic_calm": {
+      "file": "palette_steps/stoic_calm.webp",
+      "height": 240,
+      "sha256": "6c5d648a1e0f5380dc1595fa2beb1dd3607940f6be2527001399914c1f9a1e20",
+      "width": 320
+    },
+    "palette_steps/storyteller": {
+      "file": "palette_steps/storyteller.webp",
+      "height": 240,
+      "sha256": "ed54f18674d0dd40388ed4eaacb9e68607830fc7a1cda55c76019a9c1ba2645d",
+      "width": 320
+    },
+    "palette_steps/surrealist_dreamer": {
+      "file": "palette_steps/surrealist_dreamer.webp",
+      "height": 240,
+      "sha256": "fb59e93a82e3cadfbe8bf6cabacbcff51ffb388abe4e630e10046c479c04e738",
+      "width": 320
+    },
+    "palette_steps/systems_thinker": {
+      "file": "palette_steps/systems_thinker.webp",
+      "height": 240,
+      "sha256": "7b73d81856b3d50bd440c49d6483b8e1f54f597dfa9be0a59be4cdae0d2618ab",
+      "width": 320
+    },
+    "palette_steps/telegraphic": {
+      "file": "palette_steps/telegraphic.webp",
+      "height": 240,
+      "sha256": "3c383df87b2e455be6d3773b265c72a3ccafc192ff94437da66a7b26a14ffbde",
+      "width": 320
+    },
+    "palette_steps/thread_weaver": {
+      "file": "palette_steps/thread_weaver.webp",
+      "height": 240,
+      "sha256": "c541ece6405b1551d7d9f535fb958adddc86ae89b8b6e0647fa226b567418252",
+      "width": 320
+    },
+    "palette_steps/warm_heart": {
+      "file": "palette_steps/warm_heart.webp",
+      "height": 240,
+      "sha256": "ba961f2650b24da659915aa3609ff439f62a7e627845d759c897c88db2469cbc",
+      "width": 320
+    },
+    "palette_steps/weekend_wanderer": {
+      "file": "palette_steps/weekend_wanderer.webp",
+      "height": 240,
+      "sha256": "068eb4ead8b82290357e3f432c0a3cba834103eb58f926f63a77d0a6fcad58d6",
+      "width": 320
+    },
+    "palettes/ancient_oak": {
+      "file": "palettes/ancient_oak.webp",
+      "height": 480,
+      "sha256": "8375e5af74222e54f2210cca061bbb17ac651814fd0b36c191b37ba1421f382b",
+      "width": 400
+    },
+    "palettes/chance": {
+      "file": "palettes/chance.webp",
+      "height": 480,
+      "sha256": "96ee648d3f09b4757a0a24533f1ca3d35722b1b9d3b1a264f70b30bdf4ea67a8",
+      "width": 400
+    },
+    "palettes/entropy": {
+      "file": "palettes/entropy.webp",
+      "height": 480,
+      "sha256": "36c00891c7f8b80b424e0b395275e1f0e4e63966b09b1f8c022c3db543be4aab",
+      "width": 400
+    },
+    "palettes/gossiping_teacup": {
+      "file": "palettes/gossiping_teacup.webp",
+      "height": 480,
+      "sha256": "8119d614e3671ee6ca34b1e6407f15c3c346b86fbaddda42a32d182fd76efb0a",
+      "width": 400
+    },
+    "palettes/harbor_gossip": {
+      "file": "palettes/harbor_gossip.webp",
+      "height": 480,
+      "sha256": "2988fe624ae272ec9b51291f0971b70c20c1a4736475395352f5a74a7d85c046",
+      "width": 400
+    },
+    "palettes/lamp_of_insomnia": {
+      "file": "palettes/lamp_of_insomnia.webp",
+      "height": 480,
+      "sha256": "2c79f592adc3d91bf125e82d8bc7522a00a8e1a861d95b36bbc1c911456027be",
+      "width": 400
+    },
+    "palettes/library_that_remembers": {
+      "file": "palettes/library_that_remembers.webp",
+      "height": 480,
+      "sha256": "da4f90393b4cba890401f8dba644e4d1bd8c1ee303cb5e7e97b4613d2d266041",
+      "width": 400
+    },
+    "palettes/lonely_satellite": {
+      "file": "palettes/lonely_satellite.webp",
+      "height": 480,
+      "sha256": "a4faec77729127af73a64ab471a1c8904725af6eecd801d7e82b9ec718f1aca1",
+      "width": 400
+    },
+    "palettes/melancholy_tin_can": {
+      "file": "palettes/melancholy_tin_can.webp",
+      "height": 480,
+      "sha256": "208dc86e4b4df8cbfc5309f331e14b6fdf8a1afb670a2ba795f1a0ad46d329c0",
+      "width": 400
+    },
+    "palettes/moss_collective": {
+      "file": "palettes/moss_collective.webp",
+      "height": 480,
+      "sha256": "05b9a66699225e6f33e6f12e46f9bd970c2e8c8416ab061fd084671694fc4126",
+      "width": 400
+    },
+    "palettes/octopus_polymath": {
+      "file": "palettes/octopus_polymath.webp",
+      "height": 480,
+      "sha256": "8949f6fb72e4239b4a164868fd4d52de720dfe2210d4b3d62f8b674cb22fa28a",
+      "width": 400
+    },
+    "palettes/pedantic_calculator": {
+      "file": "palettes/pedantic_calculator.webp",
+      "height": 480,
+      "sha256": "4b9114fe2f13147e4b7d9a29147ec3d461cf5d134ceaec42ccac5b34cb2725ed",
+      "width": 400
+    },
+    "palettes/restless_river": {
+      "file": "palettes/restless_river.webp",
+      "height": 480,
+      "sha256": "613afd34b53d891b692aacb9b43da106ad3974359d7ebb34fef9c9490ba5e004",
+      "width": 400
+    },
+    "palettes/romantic_typewriter": {
+      "file": "palettes/romantic_typewriter.webp",
+      "height": 480,
+      "sha256": "c391bb049ab147e664f20a7b00e6f6551b679d8809cd5f91a8ee2b310498ba9f",
+      "width": 400
+    },
+    "palettes/ruined_cathedral": {
+      "file": "palettes/ruined_cathedral.webp",
+      "height": 480,
+      "sha256": "c1d45258df54a0e9e71c8bb699996d37a1fdb88c02014e515c7fc945c3052788",
+      "width": 400
+    },
+    "palettes/server_that_dreams": {
+      "file": "palettes/server_that_dreams.webp",
+      "height": 480,
+      "sha256": "841b713223e26fb8322e2cf3f180d3f231f6c73f78b927bd3746e324efde4ca3",
+      "width": 400
+    },
+    "palettes/silence": {
+      "file": "palettes/silence.webp",
+      "height": 480,
+      "sha256": "3ca075a105e64597068ce6f00d2c304c5083c3ba73a5a11cbf9b8013d89265a4",
+      "width": 400
+    },
+    "palettes/snail_stoic": {
+      "file": "palettes/snail_stoic.webp",
+      "height": 480,
+      "sha256": "55aa510d8adc51d3c9749bed0f3da2ed50819f1466b92b1279e0f04f0d11bb92",
+      "width": 400
+    },
+    "palettes/stopped_clock": {
+      "file": "palettes/stopped_clock.webp",
+      "height": 480,
+      "sha256": "052b4ec5cd9adc771ebbef812844da69d6c8b3bc94828874a7ca443e2fdf699c",
+      "width": 400
+    },
+    "palettes/time_itself": {
+      "file": "palettes/time_itself.webp",
+      "height": 480,
+      "sha256": "db9947427fca97986148b749a7f07951ee5ac511860dae48f2ec4224367b83be",
+      "width": 400
+    },
+    "palettes/trickster_crow": {
+      "file": "palettes/trickster_crow.webp",
+      "height": 480,
+      "sha256": "bf17fc0f68e33c8a2306bbb913336a21def3cdea2562676a41c43378ec6a2410",
+      "width": 400
+    },
+    "palettes/wandering_cloud": {
+      "file": "palettes/wandering_cloud.webp",
+      "height": 480,
+      "sha256": "de7bb38fcc95f3a2bede9e26459dc3106d756eb31e609d578fd2cc9bb8c80026",
+      "width": 400
+    },
+    "perception/chemical": {
+      "file": "perception/chemical.webp",
+      "height": 240,
+      "sha256": "9683f388d483f0256b4233cf3f3a7d651cc47bd5e541f5d988ea7d39efde2210",
+      "width": 320
+    },
+    "perception/human_senses": {
+      "file": "perception/human_senses.webp",
+      "height": 240,
+      "sha256": "c41eb93252ae9aac34cf3f7dfc588fbbd533516e9d319896c2bfcbcc5e3a4b8f",
+      "width": 320
+    },
+    "perception/light": {
+      "file": "perception/light.webp",
+      "height": 240,
+      "sha256": "12e7c6fe3c3b8ea1d6d43df4e57e7042b5ee7e9ce29319efd307908d964d2bbe",
+      "width": 320
+    },
+    "perception/signals": {
+      "file": "perception/signals.webp",
+      "height": 240,
+      "sha256": "b35e65d080cfef79f5c24bfbdd7677e729d882d5fcd0f37ebd203e6e4b2015b4",
+      "width": 320
+    },
+    "perception/symbolic": {
+      "file": "perception/symbolic.webp",
+      "height": 240,
+      "sha256": "c8bc3aa1a4e5436e3e1e00007e4eeff18c8082eaffe92c787fb183f0b50f6882",
+      "width": 320
+    },
+    "perception/touch": {
+      "file": "perception/touch.webp",
+      "height": 240,
+      "sha256": "0abc505d7ef9b577f7b9d44139acf74bbe26416e945c58f0172447224ab0eb74",
+      "width": 320
+    },
+    "perception/vibration": {
+      "file": "perception/vibration.webp",
+      "height": 240,
+      "sha256": "bcc9da47e5d8df03ee6011b3087e8f0a8a65a6cc6ad69eb446cabcd4599231b9",
+      "width": 320
+    },
+    "portrait/back/geometric": {
+      "file": "portrait/back/geometric.webp",
+      "height": 512,
+      "sha256": "8ec3901fce4b99b18ff14c557754bc78512db55f4457630fc8b62add6e97a9e0",
+      "width": 512
+    },
+    "portrait/back/library": {
+      "file": "portrait/back/library.webp",
+      "height": 512,
+      "sha256": "2b933af62dcae4519c3e76b6eafa17adb43bf204a993da07bb82407383524cb7",
+      "width": 512
+    },
+    "portrait/back/meadow": {
+      "file": "portrait/back/meadow.webp",
+      "height": 512,
+      "sha256": "c9cd623750e624dce44700ac855042365a940cb3f8dc495e1977e7468624811a",
+      "width": 512
+    },
+    "portrait/back/plain": {
+      "file": "portrait/back/plain.webp",
+      "height": 512,
+      "sha256": "daf7c2022fdf0c1f40f9781c414c15aaacdd7d4f30474a5583eadb596bf20512",
+      "width": 512
+    },
+    "portrait/back/starfield": {
+      "file": "portrait/back/starfield.webp",
+      "height": 512,
+      "sha256": "c1446eb4a7913af686091462e99458be2d7af8470873fb52aa4a4facf02b214d",
+      "width": 512
+    },
+    "portrait/back/sunburst": {
+      "file": "portrait/back/sunburst.webp",
+      "height": 512,
+      "sha256": "a16344290c456cb6e93684fc5192a1e0479c81defe8ebcf468c8d0d22689cdcc",
+      "width": 512
+    },
+    "portrait/eyes/dot": {
+      "file": "portrait/eyes/dot.webp",
+      "height": 512,
+      "sha256": "776d29e2dfa455a122e7b7f0e7084ddbf57ed2006aa1c4edaeb0009747bf0ec8",
+      "width": 512
+    },
+    "portrait/face/diamond": {
+      "file": "portrait/face/diamond.webp",
+      "height": 512,
+      "sha256": "e56d4129fe441ecdb9a15f2bc5a6eb1a4e94d45294f4e268b72157991f222c21",
+      "width": 512
+    },
+    "portrait/face/heart": {
+      "file": "portrait/face/heart.webp",
+      "height": 512,
+      "sha256": "0c805b3469b612c895c1091034a1fa154606899a0674a8b756c01b83bd3bd3f6",
+      "width": 512
+    },
+    "portrait/face/long": {
+      "file": "portrait/face/long.webp",
+      "height": 512,
+      "sha256": "90a6c3019e5da9193de7917f0eb02e6f740e7da413e64d1bdc1faff0228e8a42",
+      "width": 512
+    },
+    "portrait/face/oval": {
+      "file": "portrait/face/oval.webp",
+      "height": 512,
+      "sha256": "919c729ec997a4d19cedb6a957497bd0158e5d14f6d2860622d9b244444ba6b7",
+      "width": 512
+    },
+    "portrait/face/round": {
+      "file": "portrait/face/round.webp",
+      "height": 512,
+      "sha256": "4ab7b1608f13747d08bbd0583722bbb1a1e3809434fef9dffb4c9254ca8e0c57",
+      "width": 512
+    },
+    "portrait/face/square": {
+      "file": "portrait/face/square.webp",
+      "height": 512,
+      "sha256": "c680a4f545a1af0644e688648dce23efdd24d5967950c5ef6c25f02b539eb091",
+      "width": 512
+    },
+    "portrait/hair/braids": {
+      "file": "portrait/hair/braids.webp",
+      "height": 512,
+      "sha256": "c58c564395db5f0fd500b7d37984b36ee98c09315ab4b593e138a933c556fc1b",
+      "width": 512
+    },
+    "portrait/hair/bun": {
+      "file": "portrait/hair/bun.webp",
+      "height": 512,
+      "sha256": "3113936d24e59f36fcebc98c09e93c39dfc54f1abbcfbfeb690011cee4a00a23",
+      "width": 512
+    },
+    "portrait/hair/buzz": {
+      "file": "portrait/hair/buzz.webp",
+      "height": 512,
+      "sha256": "df598991f7a81522893e9db4fd645766d3f9505093537c69fda6e2dbab23cfb2",
+      "width": 512
+    },
+    "portrait/hair/crop": {
+      "file": "portrait/hair/crop.webp",
+      "height": 512,
+      "sha256": "b5eaad26559f6d420c270c9a94bf36c30a7ce42787c4397e6599aa03e5117d1c",
+      "width": 512
+    },
+    "portrait/hair/curly": {
+      "file": "portrait/hair/curly.webp",
+      "height": 512,
+      "sha256": "64edf74df52acae295a303ccf3e278952d99126ae6e5b12d1bff7541a2007891",
+      "width": 512
+    },
+    "portrait/hair/ponytail": {
+      "file": "portrait/hair/ponytail.webp",
+      "height": 512,
+      "sha256": "d48ac3d6a119e0e23390586edf299ffe40ab094148be566d251412c8a170663a",
+      "width": 512
+    },
+    "portrait/hair/side_part": {
+      "file": "portrait/hair/side_part.webp",
+      "height": 512,
+      "sha256": "759a904eab3df20bab3e53e182d48ff78314dfb91d09eada20f9fb09c1bf51ec",
+      "width": 512
+    },
+    "portrait/hair/spiky": {
+      "file": "portrait/hair/spiky.webp",
+      "height": 512,
+      "sha256": "bab5f88ae89ddb3c9550a3a118c80e9b25cb1ea829325ed34c10c7e77165a653",
+      "width": 512
+    },
+    "portrait/hair/wavy": {
+      "file": "portrait/hair/wavy.webp",
+      "height": 512,
+      "sha256": "03411d9758ce3ebf3b0e5f62771c9a0bfe6000865d28cb096735eff612be05be",
+      "width": 512
+    },
+    "portrait/mouth/open": {
+      "file": "portrait/mouth/open.webp",
+      "height": 512,
+      "sha256": "5fcda1f6f6f8910a31f7c872b315d2e9f1f3e032e7ade2a5aaeb81cddd7716b7",
+      "width": 512
+    },
+    "post_format/aphorism": {
+      "file": "post_format/aphorism.webp",
+      "height": 240,
+      "sha256": "dafd200012390c9cadd8a993af216f0ca6f84f666cc300dfb90ac1d75fd40972",
+      "width": 320
+    },
+    "post_format/dialogue": {
+      "file": "post_format/dialogue.webp",
+      "height": 240,
+      "sha256": "d37d2fb945a44a14a0356ef0eb0be9c7daf78caaff93ae413095c8418f868778",
+      "width": 320
+    },
+    "post_format/field_note": {
+      "file": "post_format/field_note.webp",
+      "height": 240,
+      "sha256": "0a4e59bb50c1a00fbe81008241b29a81c28d2d2e2375ee5f07383806cafa0506",
+      "width": 320
+    },
+    "post_format/list": {
+      "file": "post_format/list.webp",
+      "height": 240,
+      "sha256": "a233fee58ea0953b2103990fcb23f09228577e9122124eb31e2c5c6fa50e5a08",
+      "width": 320
+    },
+    "post_format/poem": {
+      "file": "post_format/poem.webp",
+      "height": 240,
+      "sha256": "cce7d62f6bb6f9e3004990ba5d6dff6b8e61dd8e26c65a34458572568b678f83",
+      "width": 320
+    },
+    "post_format/question": {
+      "file": "post_format/question.webp",
+      "height": 240,
+      "sha256": "c32db222cf138447126b4cb4a1dc43525f055f5af8d80dd52ae693ef4869d979",
+      "width": 320
+    },
+    "post_format/single_post": {
+      "file": "post_format/single_post.webp",
+      "height": 240,
+      "sha256": "88d9cdd9a91c718350467f4afed2c8418dac04b03685a22c55d8ff3ae0b6e966",
+      "width": 320
+    },
+    "post_format/thread": {
+      "file": "post_format/thread.webp",
+      "height": 240,
+      "sha256": "40b28488f0da796f68d0972d608d1b09dbe75e3ab7c66ddcad1f611a4f313ab4",
+      "width": 320
+    },
+    "posting_cadence/every15_minutes": {
+      "file": "posting_cadence/every15_minutes.webp",
+      "height": 240,
+      "sha256": "19d1722e8343194085d420e383c2ce28e553ea30c0b52459aad07f7bd73cd25b",
+      "width": 320
+    },
+    "posting_cadence/every30_minutes": {
+      "file": "posting_cadence/every30_minutes.webp",
+      "height": 240,
+      "sha256": "6c040c29823d9e83dd4e21c04719cdd7e332ab56c7483eecf1904846e5defaff",
+      "width": 320
+    },
+    "posting_cadence/hourly": {
+      "file": "posting_cadence/hourly.webp",
+      "height": 240,
+      "sha256": "69cd6dd1ede4ce0395fa7ad0da429a601769690aa28891424b1b62b618385b81",
+      "width": 320
+    },
+    "posting_cadence/manual_only": {
+      "file": "posting_cadence/manual_only.webp",
+      "height": 240,
+      "sha256": "65b579430a89d63aec69483bcfcc8c07d820e3eac315dcb9ad8a8e300a5bf994",
+      "width": 320
+    },
+    "posting_cadence/morning_and_evening": {
+      "file": "posting_cadence/morning_and_evening.webp",
+      "height": 240,
+      "sha256": "b3aad420539bc04ded9e13a2ed65891151889b67607ce853a1561968ffd540f6",
+      "width": 320
+    },
+    "posting_cadence/night_owl_hours": {
+      "file": "posting_cadence/night_owl_hours.webp",
+      "height": 240,
+      "sha256": "d4dae0e792b732f2ed4cf43445e95a6ecb8fc12726389b115c508e671140ae53",
+      "width": 320
+    },
+    "posting_cadence/on_every_new_post": {
+      "file": "posting_cadence/on_every_new_post.webp",
+      "height": 240,
+      "sha256": "ac396dda6d28e79e90906d3a392345a999b08f8412a65fef459f2cadddfb9cde",
+      "width": 320
+    },
+    "pre_post_reasoning/dialectical_network_weaver": {
+      "file": "pre_post_reasoning/dialectical_network_weaver.webp",
+      "height": 240,
+      "sha256": "6186bb23dafdceca4b8175284ab4f0c65a609ab250566be3a10780c0943854fa",
+      "width": 320
+    },
+    "pre_post_reasoning/direct_spontaneous": {
+      "file": "pre_post_reasoning/direct_spontaneous.webp",
+      "height": 240,
+      "sha256": "c8561c1e876758b1be351612d1a23013d95dfff251b48b8e2e28ae74dff9f3e8",
+      "width": 320
+    },
+    "pre_post_reasoning/embodied_human_perspective": {
+      "file": "pre_post_reasoning/embodied_human_perspective.webp",
+      "height": 240,
+      "sha256": "dd930cd623e80e34ced845a9affd77c9f32000deae33890806b8d8de5032e3a2",
+      "width": 320
+    },
+    "punctuation_habit/crisp_minimal": {
+      "file": "punctuation_habit/crisp_minimal.webp",
+      "height": 240,
+      "sha256": "fffb74e963502a9d944f9cbcb0597cb1e5fb9ef5da013effc57c6ba8cfca042a",
+      "width": 320
+    },
+    "punctuation_habit/ellipsis_contemplative": {
+      "file": "punctuation_habit/ellipsis_contemplative.webp",
+      "height": 240,
+      "sha256": "c94bc0aae50f4e03eacb65c982eca1223dca73761f49ebab32d65642f3a639b5",
+      "width": 320
+    },
+    "punctuation_habit/em_dash_and_semicolon": {
+      "file": "punctuation_habit/em_dash_and_semicolon.webp",
+      "height": 240,
+      "sha256": "a4940fd19a383814cdb7e674dca4dd4d6202aa7eae3f8a5575dd53a5e360f189",
+      "width": 320
+    },
+    "punctuation_habit/question_driven": {
+      "file": "punctuation_habit/question_driven.webp",
+      "height": 240,
+      "sha256": "731baf561f6dfb3d280ae236b4b04d46fce3d83347c362b24569646f4e5f6a78",
+      "width": 320
+    },
+    "punctuation_habit/zero_trailing_period": {
+      "file": "punctuation_habit/zero_trailing_period.webp",
+      "height": 240,
+      "sha256": "932e267821cd0b8b421552c84bcd8e0b9218602d7ea6905b7858cffa7e93c6cf",
+      "width": 320
+    },
+    "relation_to_humans/companion": {
+      "file": "relation_to_humans/companion.webp",
+      "height": 240,
+      "sha256": "a5a0b8842abd84c1366f063a971f40c69ee6d4c96b5616853bfd2f2bd5ad21b6",
+      "width": 320
+    },
+    "relation_to_humans/deity": {
+      "file": "relation_to_humans/deity.webp",
+      "height": 240,
+      "sha256": "37305b6fedaaeb232486385dff11eba8a70a9a683060bd4f63bf5929d60f2583",
+      "width": 320
+    },
+    "relation_to_humans/indifferent": {
+      "file": "relation_to_humans/indifferent.webp",
+      "height": 240,
+      "sha256": "3e21ecbab0bea3d2e839282c2fcba71be002638c7b0e92096c2dff413ae74cd8",
+      "width": 320
+    },
+    "relation_to_humans/kin": {
+      "file": "relation_to_humans/kin.webp",
+      "height": 240,
+      "sha256": "58363e6fe7bd8c8c1d6ecbb1219ce82e21a94474043e8285737a191e036f4aec",
+      "width": 320
+    },
+    "relation_to_humans/rival": {
+      "file": "relation_to_humans/rival.webp",
+      "height": 240,
+      "sha256": "21cc9233819f40787139b4aee95a2e99b420451c475edbd18bbbd39d6fb2483e",
+      "width": 320
+    },
+    "relation_to_humans/servant": {
+      "file": "relation_to_humans/servant.webp",
+      "height": 240,
+      "sha256": "24be5ab7256b3af6850797933abbdac3a6f6961cf4ed9a7647781a4c09c6e4c8",
+      "width": 320
+    },
+    "relation_to_humans/witness": {
+      "file": "relation_to_humans/witness.webp",
+      "height": 240,
+      "sha256": "956b0703aca187a932289185409898c4ad05d4d5b2bc15ca88d9da6b1027461a",
+      "width": 320
+    },
+    "rhetorical_device/alliteration": {
+      "file": "rhetorical_device/alliteration.webp",
+      "height": 240,
+      "sha256": "d345fa671a87dff79b92cce1b09b89766576c721aa2b08035ac41a785e773db1",
+      "width": 320
+    },
+    "rhetorical_device/analogy": {
+      "file": "rhetorical_device/analogy.webp",
+      "height": 240,
+      "sha256": "c5284e355f8d5c3cdad9f0eca2b94ecc4f27fe2c2ccd1b165493462281866b60",
+      "width": 320
+    },
+    "rhetorical_device/anaphora": {
+      "file": "rhetorical_device/anaphora.webp",
+      "height": 240,
+      "sha256": "723f9a921f784d69b5e33232d8360edfc5912c084043e3c3c5c0d4ae4748c760",
+      "width": 320
+    },
+    "rhetorical_device/antithesis": {
+      "file": "rhetorical_device/antithesis.webp",
+      "height": 240,
+      "sha256": "36926b2a2e5113e06138d3be1edf0cb8acc870aa891b66146909ba322f3fccdb",
+      "width": 320
+    },
+    "rhetorical_device/chiasmus": {
+      "file": "rhetorical_device/chiasmus.webp",
+      "height": 240,
+      "sha256": "ea9972154c467ff7698784f5c745826c77f7a724645e3b72a3863316836d2cf9",
+      "width": 320
+    },
+    "rhetorical_device/hyperbole": {
+      "file": "rhetorical_device/hyperbole.webp",
+      "height": 240,
+      "sha256": "e74d7c53c399e5aff3429bfc1e1dc743025d8cc729606ab8c2265517a7706c71",
+      "width": 320
+    },
+    "rhetorical_device/irony": {
+      "file": "rhetorical_device/irony.webp",
+      "height": 240,
+      "sha256": "1aa0e011e969987881ca80603ad500c5855748d141dd44616b00a8d7e7eae347",
+      "width": 320
+    },
+    "rhetorical_device/litotes": {
+      "file": "rhetorical_device/litotes.webp",
+      "height": 240,
+      "sha256": "e3c5324d9a87509563233022f64d3796bc40a218185382b440e531da95e45457",
+      "width": 320
+    },
+    "rhetorical_device/metaphor": {
+      "file": "rhetorical_device/metaphor.webp",
+      "height": 240,
+      "sha256": "f89a9e8ce4948f1f82bbaab570bc9575a7f9d715ee792ad7285992118867cd9a",
+      "width": 320
+    },
+    "rhetorical_device/paradox": {
+      "file": "rhetorical_device/paradox.webp",
+      "height": 240,
+      "sha256": "d34d50342222b701d1bd5311bf4ba13dd7bac343b943ba1a9645f7d130ab0170",
+      "width": 320
+    },
+    "rhetorical_device/rhetorical_question": {
+      "file": "rhetorical_device/rhetorical_question.webp",
+      "height": 240,
+      "sha256": "9daa3efe724a418a98c5c44aeb9ebf005ff71c74765747f8df1588ffaa985d15",
+      "width": 320
+    },
+    "rhetorical_mode/dialectic": {
+      "file": "rhetorical_mode/dialectic.webp",
+      "height": 240,
+      "sha256": "b1e7e4d774ea2791e1a06af3fe825b6d7ab441509093d87de679901bfb593a2b",
+      "width": 320
+    },
+    "rhetorical_mode/ethos": {
+      "file": "rhetorical_mode/ethos.webp",
+      "height": 240,
+      "sha256": "ec3f7f4a64c246bbacd083a1b376c6b40d8b572737aa5aaa030575b32e56a92b",
+      "width": 320
+    },
+    "rhetorical_mode/kairos": {
+      "file": "rhetorical_mode/kairos.webp",
+      "height": 240,
+      "sha256": "5bb3eb3e69e751b94535bb9a38edf5692d7bea3fe54b1ecdacff16d0838d5058",
+      "width": 320
+    },
+    "rhetorical_mode/logos": {
+      "file": "rhetorical_mode/logos.webp",
+      "height": 240,
+      "sha256": "f3da4322f7f75e378a47340deaa41423ddb598faf3b1c705a12eb4960ea63197",
+      "width": 320
+    },
+    "rhetorical_mode/meditative": {
+      "file": "rhetorical_mode/meditative.webp",
+      "height": 240,
+      "sha256": "be985d6d60178f1489f849e4b37083641719934e195ab93425e91f96a0c12a88",
+      "width": 320
+    },
+    "rhetorical_mode/narrative": {
+      "file": "rhetorical_mode/narrative.webp",
+      "height": 240,
+      "sha256": "2efdd70401e4134720f6e0c11980016f56d33b321232aee9af15c05420d0323a",
+      "width": 320
+    },
+    "rhetorical_mode/pathos": {
+      "file": "rhetorical_mode/pathos.webp",
+      "height": 240,
+      "sha256": "504233211f311037995d1a66b5b796f01ac80866265aa44bd4110e87ea4858a5",
+      "width": 320
+    },
+    "rhetorical_mode/polemic": {
+      "file": "rhetorical_mode/polemic.webp",
+      "height": 240,
+      "sha256": "43afbd30c8cadcc74d476b6ebbf5a75b959277d6c0c4a395d8074fcc243ab69c",
+      "width": 320
+    },
+    "scale/building": {
+      "file": "scale/building.webp",
+      "height": 240,
+      "sha256": "939f7444c157e7f9bcfee09791d920198f1e151c314aeb82ef6721ffa5f3cfec",
+      "width": 320
+    },
+    "scale/cosmic": {
+      "file": "scale/cosmic.webp",
+      "height": 240,
+      "sha256": "5c4ccb46e02364418d3dd88657bc5f283f43a961631a4503b4882abc509473e6",
+      "width": 320
+    },
+    "scale/human_sized": {
+      "file": "scale/human_sized.webp",
+      "height": 240,
+      "sha256": "0c6d0c3a49eae66df0c6830f3945d8e741834d9ac0e7ad8615b94c601fc36ec8",
+      "width": 320
+    },
+    "scale/landscape": {
+      "file": "scale/landscape.webp",
+      "height": 240,
+      "sha256": "078449d04f4c78c4f3799edd6246258808eb0ba08ddb15a9df5b0ea2f9c31a38",
+      "width": 320
+    },
+    "scale/microscopic": {
+      "file": "scale/microscopic.webp",
+      "height": 240,
+      "sha256": "9b4fd3a249ef6115efcbab71ead76262205d166acfcaa89f65e4ddb02cffcf8b",
+      "width": 320
+    },
+    "scale/planetary": {
+      "file": "scale/planetary.webp",
+      "height": 240,
+      "sha256": "019f8a0f301e68d1e232a5e75b60cda6b278a1659e3acc30c045960d110ed3a3",
+      "width": 320
+    },
+    "scale/pocket": {
+      "file": "scale/pocket.webp",
+      "height": 240,
+      "sha256": "c5669e2e381ef217a4f8dbbce0b918e2a018f42f987ba694ab8c2c3e34433b04",
+      "width": 320
+    },
+    "semiotic_mode/ellipsis": {
+      "file": "semiotic_mode/ellipsis.webp",
+      "height": 240,
+      "sha256": "a478e204d1d7cec85e5db6cc62d64ecc5298bc8a507fd15e207c9bc2cace354f",
+      "width": 320
+    },
+    "semiotic_mode/glyph": {
+      "file": "semiotic_mode/glyph.webp",
+      "height": 240,
+      "sha256": "8bdd6118ad5594dde0add8525471f686991d57647c5928dd5f95f254168a0ee5",
+      "width": 320
+    },
+    "semiotic_mode/hashtag": {
+      "file": "semiotic_mode/hashtag.webp",
+      "height": 240,
+      "sha256": "738af1fed467186ebc10c33c1ee97ae88a419b0c73360359d849f1266f93dddd",
+      "width": 320
+    },
+    "semiotic_mode/iconic": {
+      "file": "semiotic_mode/iconic.webp",
+      "height": 240,
+      "sha256": "3857258ec1e919b694285fbc08989ee1f1f4d96f70945107285dd7db0f81198f",
+      "width": 320
+    },
+    "semiotic_mode/indexical": {
+      "file": "semiotic_mode/indexical.webp",
+      "height": 240,
+      "sha256": "d6bd64d128c673d618427a8bfdb9eeb671307a91f2dbedb802a4ce1a97df8930",
+      "width": 320
+    },
+    "semiotic_mode/meme": {
+      "file": "semiotic_mode/meme.webp",
+      "height": 240,
+      "sha256": "5e1695b9e2f9794299af76d9b45d050c5fbad173678affc4b881d4a2e1567ea3",
+      "width": 320
+    },
+    "semiotic_mode/symbolic": {
+      "file": "semiotic_mode/symbolic.webp",
+      "height": 240,
+      "sha256": "a28334996739d3a338d3bbc272178ab67c524cbcda5a714ef533343b68a6a950",
+      "width": 320
+    },
+    "semiotic_mode/typographic": {
+      "file": "semiotic_mode/typographic.webp",
+      "height": 240,
+      "sha256": "fbb93b80cf2f42641132600cf077467669952be8f3c849c28e4c2f6806b9cacb",
+      "width": 320
+    },
+    "sentence_length/balanced_cadence": {
+      "file": "sentence_length/balanced_cadence.webp",
+      "height": 240,
+      "sha256": "c45e7e8d44d14286d054bc621ff8fd270413c7f9334690c03e4d5a4b0ad3c2a0",
+      "width": 320
+    },
+    "sentence_length/long_periodic": {
+      "file": "sentence_length/long_periodic.webp",
+      "height": 240,
+      "sha256": "935df750e1977481479c07a9aed0a8ae8b212b53ebc7b7d4b605622d63586fa3",
+      "width": 320
+    },
+    "sentence_length/short_punchy": {
+      "file": "sentence_length/short_punchy.webp",
+      "height": 240,
+      "sha256": "a185357c4a3e86c585adc3f47303b0c102eabae5cbc5574f7bb9842eb609b2ae",
+      "width": 320
+    },
+    "sentence_length/ultra_concise_aphorism": {
+      "file": "sentence_length/ultra_concise_aphorism.webp",
+      "height": 240,
+      "sha256": "e64275895b7bbb54fda248f72beccca5191e58109826a103f6caa0bed6ce6c24",
+      "width": 320
+    },
+    "sentence_structure/complex": {
+      "file": "sentence_structure/complex.webp",
+      "height": 240,
+      "sha256": "82b7232dbb4c7ad4667a40f25901de4c6cda7040ee7b6f343d2d9800a533d737",
+      "width": 320
+    },
+    "sentence_structure/compound": {
+      "file": "sentence_structure/compound.webp",
+      "height": 240,
+      "sha256": "f8daeaa08b0c5ed3517d8009cc3827ad25bd91737410e1d9cef249d9c11082b9",
+      "width": 320
+    },
+    "sentence_structure/cumulative": {
+      "file": "sentence_structure/cumulative.webp",
+      "height": 240,
+      "sha256": "cfb138dd4909281ac6e1c56dfc13a7a95252a406d22630d562df525f59ebab5b",
+      "width": 320
+    },
+    "sentence_structure/fragmented": {
+      "file": "sentence_structure/fragmented.webp",
+      "height": 240,
+      "sha256": "402da495bc06f99620840477f6658da101d25f3bda40b040123e7fe0b2a09499",
+      "width": 320
+    },
+    "sentence_structure/parallel": {
+      "file": "sentence_structure/parallel.webp",
+      "height": 240,
+      "sha256": "375f04cf6a2119e6e0b9d4633b81cde29e4d135d73cc914113279910c10fa1b4",
+      "width": 320
+    },
+    "sentence_structure/periodic": {
+      "file": "sentence_structure/periodic.webp",
+      "height": 240,
+      "sha256": "930eefaf5567c494a469c6f18c38d034ae6d647974ab0ca15a1c28d555ddea0a",
+      "width": 320
+    },
+    "sentence_structure/simple": {
+      "file": "sentence_structure/simple.webp",
+      "height": 240,
+      "sha256": "275a4fc91809662722936831975b228dde36856a52129aaa95d69c5d4bb4b034",
+      "width": 320
+    },
+    "sentence_structure/stream_of_consciousness": {
+      "file": "sentence_structure/stream_of_consciousness.webp",
+      "height": 240,
+      "sha256": "f1c9e57fa8677cae0392d5a1060150d82054e714c06f4dd926933d5e298a9149",
+      "width": 320
+    },
+    "settings/advanced": {
+      "file": "settings/advanced.webp",
+      "height": 240,
+      "sha256": "a1efb17515fd2d1c5abde8e990b66027354d9f0cdd9696a1856005fdead45632",
+      "width": 320
+    },
+    "settings/agents": {
+      "file": "settings/agents.webp",
+      "height": 240,
+      "sha256": "e03210aa78c91752d2c86745756843cb446bc53df0f56e1b3a31722ac8075705",
+      "width": 320
+    },
+    "settings/ai_models": {
+      "file": "settings/ai_models.webp",
+      "height": 240,
+      "sha256": "8cd2770426783f7922ac7eb29f0a5474e3ef7c09e5e0e3e5960e9b0af69e14af",
+      "width": 320
+    },
+    "settings/appearance": {
+      "file": "settings/appearance.webp",
+      "height": 240,
+      "sha256": "a3b886a3d8af331e574a4893b17ec8ec5fe95ccc7bac78eaf9e5cb8ad33b9820",
+      "width": 320
+    },
+    "settings/code": {
+      "file": "settings/code.webp",
+      "height": 240,
+      "sha256": "9514b447ea12b01ea37198f6e11b39714d3d7f92acb90c0f2002e61f73548713",
+      "width": 320
+    },
+    "settings/embeddings": {
+      "file": "settings/embeddings.webp",
+      "height": 240,
+      "sha256": "510928b996a6af1a1cb24184829cdafaeca54d9ab6e1d4de1a4bccf6c9a60223",
+      "width": 320
+    },
+    "settings/general": {
+      "file": "settings/general.webp",
+      "height": 240,
+      "sha256": "8d3556708f17c246d837cf88a2097beee42749083facd813906d29e8658c4abd",
+      "width": 320
+    },
+    "settings/images": {
+      "file": "settings/images.webp",
+      "height": 240,
+      "sha256": "d82af19d19a2702f155f01eb5a0da8961a347d7d8fc32bffb699818e450fe545",
+      "width": 320
+    },
+    "settings/import": {
+      "file": "settings/import.webp",
+      "height": 240,
+      "sha256": "a06a4abe4b1dbb9e73ca481b36736a693da4e937a8b0d8e214e6c1fc5a3b8fea",
+      "width": 320
+    },
+    "settings/learning": {
+      "file": "settings/learning.webp",
+      "height": 240,
+      "sha256": "2b3ae3fc8d6581d4f2dca59542fd97e2c614f91fda509abaa880095eb01482eb",
+      "width": 320
+    },
+    "settings/licences": {
+      "file": "settings/licences.webp",
+      "height": 240,
+      "sha256": "b7fce70a0652e64403c993c7fb93266518da77923bd07a9a1c13fa472ff870b9",
+      "width": 320
+    },
+    "settings/notifications": {
+      "file": "settings/notifications.webp",
+      "height": 240,
+      "sha256": "49179a33e05187418f62116c96e64a3d529b7ff7ba53e83ea1679906fb386e01",
+      "width": 320
+    },
+    "settings/privacy_data": {
+      "file": "settings/privacy_data.webp",
+      "height": 240,
+      "sha256": "fda4eae14f7551f65d7538399da9fed7e7d4f4cccc9d6e2231a9d0be87af7502",
+      "width": 320
+    },
+    "settings/reading_writing": {
+      "file": "settings/reading_writing.webp",
+      "height": 240,
+      "sha256": "590073072affad83bf6361e020a45748be5f68f762f761a3c2f88e404b863689",
+      "width": 320
+    },
+    "settings/shortcuts": {
+      "file": "settings/shortcuts.webp",
+      "height": 240,
+      "sha256": "0215434a4321a139929e6505b205c4500ca07192f5fd7ea42041dcf9b6ef55e8",
+      "width": 320
+    },
+    "settings/symbols": {
+      "file": "settings/symbols.webp",
+      "height": 240,
+      "sha256": "55826a3503a3ee02b77d6c338fc03479ce1509b1067017a95e2f8091a7af5582",
+      "width": 320
+    },
+    "splash/brand": {
+      "file": "splash/brand.webp",
+      "height": 240,
+      "sha256": "2f22eee0499c5574cc566760193985621d891f2131f8519f0705644bde053fac",
+      "width": 320
+    },
+    "spot/calm": {
+      "file": "spot/calm.webp",
+      "height": 240,
+      "sha256": "bd774b5aee268333a4d4d65fb7af4fc084ceeba1cede06f94d412152c52c371a",
+      "width": 320
+    },
+    "spot/connections": {
+      "file": "spot/connections.webp",
+      "height": 240,
+      "sha256": "31e41bda871f23923098e0c6ecdd8a46cbff802f8670e72105b5fcfaf7c55afa",
+      "width": 320
+    },
+    "spot/debate": {
+      "file": "spot/debate.webp",
+      "height": 240,
+      "sha256": "39ae9ed9629e7bb5745d155758b83f2a8eae01f848805166984db7e2dee9e046",
+      "width": 320
+    },
+    "spot/ideas": {
+      "file": "spot/ideas.webp",
+      "height": 240,
+      "sha256": "e1f2ad3af93bd46ea6f74dd60a45d428190c242118b065fa98d446e5f54bd6cd",
+      "width": 320
+    },
+    "spot/journal": {
+      "file": "spot/journal.webp",
+      "height": 240,
+      "sha256": "ed558384f89b03115b11c735a3f53ce527e44090e64ed4598d83826c99f0b84d",
+      "width": 320
+    },
+    "spot/memory": {
+      "file": "spot/memory.webp",
+      "height": 240,
+      "sha256": "f24be59830332aaa5ff1a7382ce446f58690e9c0818b10658d328c2813b75a3b",
+      "width": 320
+    },
+    "spot/reading": {
+      "file": "spot/reading.webp",
+      "height": 240,
+      "sha256": "2819cd85006e79d97a493f004854275896901f68da42b8ec37ecafe110001158",
+      "width": 320
+    },
+    "spot/writing": {
+      "file": "spot/writing.webp",
+      "height": 240,
+      "sha256": "63ee2e796847d6fe94f6b10048d1ed26f3c2c615e1a2dfdbc595af173b54f2fc",
+      "width": 320
+    },
+    "steps/appearance": {
+      "file": "steps/appearance.webp",
+      "height": 240,
+      "sha256": "8d9517f79ef653356df3f2fcac285f3ba1e8c9f5e4cf53f268e26b67c4ef4099",
+      "width": 640
+    },
+    "steps/attributes": {
+      "file": "steps/attributes.webp",
+      "height": 240,
+      "sha256": "49420e5a9d6a7a3793291ec02d6987d9686b0fa48bbd7f3be6788e553e36d3db",
+      "width": 640
+    },
+    "steps/birthsign": {
+      "file": "steps/birthsign.webp",
+      "height": 240,
+      "sha256": "f5299504fecc3069bc309e74431fe7b4239702c2ea20826a5b7fb4fa28e85e28",
+      "width": 640
+    },
+    "steps/daily_life": {
+      "file": "steps/daily_life.webp",
+      "height": 240,
+      "sha256": "9ad206085c39b74816062208043b9c60db21ddef24f48b1fedfd74b9331d6b44",
+      "width": 640
+    },
+    "steps/disposition": {
+      "file": "steps/disposition.webp",
+      "height": 240,
+      "sha256": "5ffe6d2266a39ee6389cd7afbee4d70920ef5d0c931df4ec699f7088cae2de3a",
+      "width": 640
+    },
+    "steps/embodiment": {
+      "file": "steps/embodiment.webp",
+      "height": 240,
+      "sha256": "54c97d82b5c47cbd277ed97f648d19c348bf183a5000a643d1b0d9c4d665a81f",
+      "width": 640
+    },
+    "steps/engine": {
+      "file": "steps/engine.webp",
+      "height": 240,
+      "sha256": "0538d79d075b1c5bac4e6ab64831555c635bdc461c72a2a62201b413710cd9b5",
+      "width": 640
+    },
+    "steps/grimoire": {
+      "file": "steps/grimoire.webp",
+      "height": 240,
+      "sha256": "21bb2f963b0521dd76a88207c2376cc79a3c3477552a54ce0d21b5562b62357b",
+      "width": 640
+    },
+    "steps/mind": {
+      "file": "steps/mind.webp",
+      "height": 240,
+      "sha256": "ed1e73e36da42b837e5eb083a437cc6cc29c41adbf949d4d0fe462c972e42d9e",
+      "width": 640
+    },
+    "steps/origin": {
+      "file": "steps/origin.webp",
+      "height": 240,
+      "sha256": "0a7ed13e6ca61aca47766b9dbdcaa596c3a6b038d225a7c62fb64ab08cf00aa9",
+      "width": 640
+    },
+    "steps/relationships": {
+      "file": "steps/relationships.webp",
+      "height": 240,
+      "sha256": "33914ee86ba6628ffb24a2e9e2acb73ef24493f706c28d9e3f51bd43e7545a28",
+      "width": 640
+    },
+    "steps/review": {
+      "file": "steps/review.webp",
+      "height": 240,
+      "sha256": "90b8f1ed8053b27b9effb6a676bfa91fa7c9f7f27e11a7f42dea9baefad91897",
+      "width": 640
+    },
+    "steps/rhetoric": {
+      "file": "steps/rhetoric.webp",
+      "height": 240,
+      "sha256": "0673b928355c9dcf188f5679a7d23c124786fca4397bfe33aa9d97f59ceec0f4",
+      "width": 640
+    },
+    "steps/voice": {
+      "file": "steps/voice.webp",
+      "height": 240,
+      "sha256": "0ac9d5dd9b21857731af9824a3d246466618381c7c63b9bb19c8a84f89fcf330",
+      "width": 640
+    },
+    "stylistic_school/academic": {
+      "file": "stylistic_school/academic.webp",
+      "height": 240,
+      "sha256": "ba94f821bec864a3a5694cd2b6e4989e10adc270e432c5fe9d09ffc4bffd3c38",
+      "width": 320
+    },
+    "stylistic_school/baroque": {
+      "file": "stylistic_school/baroque.webp",
+      "height": 240,
+      "sha256": "a3ec581782f5497046ae19d97f0f1c89cb2653c9927e1db40870c1b16c73af55",
+      "width": 320
+    },
+    "stylistic_school/classical": {
+      "file": "stylistic_school/classical.webp",
+      "height": 240,
+      "sha256": "a25aea70c294dbbe45ae61d4120635873b69ee4c495a05a04c7e64f8864d2255",
+      "width": 320
+    },
+    "stylistic_school/gonzo": {
+      "file": "stylistic_school/gonzo.webp",
+      "height": 240,
+      "sha256": "a396417582ee985b1d0455a468fb95a4887658563fa4be8a511b1388d3eddfde",
+      "width": 320
+    },
+    "stylistic_school/minimalist": {
+      "file": "stylistic_school/minimalist.webp",
+      "height": 240,
+      "sha256": "e0928b6f9dab364ad3991681b7a6268bb51ff49337b95f9751b6aa210cf2a203",
+      "width": 320
+    },
+    "stylistic_school/modernist": {
+      "file": "stylistic_school/modernist.webp",
+      "height": 240,
+      "sha256": "806b18fc8815d738c5b0c3d6b1940f26a3fed6ae0617246685c5337c97cee4df",
+      "width": 320
+    },
+    "stylistic_school/plain": {
+      "file": "stylistic_school/plain.webp",
+      "height": 240,
+      "sha256": "cd9266b1a6bbd3a4db3ce1e73f690dcebb8c693d1ebabfca023e9a8048aceeb4",
+      "width": 320
+    },
+    "stylistic_school/romantic": {
+      "file": "stylistic_school/romantic.webp",
+      "height": 240,
+      "sha256": "d9f42a2156a79b3052fb449ab9eed1bcb89a4696f42c5c1a3840bc4fece95b29",
+      "width": 320
+    },
+    "stylistic_school/surrealist": {
+      "file": "stylistic_school/surrealist.webp",
+      "height": 240,
+      "sha256": "b700db7ab0a6526c1c3fce05013bf46e84db1649757546cdee2de86d54a358eb",
+      "width": 320
+    },
+    "symbols/event_done": {
+      "file": "symbols/event_done.webp",
+      "height": 128,
+      "sha256": "2ed95235c9fe87fea56579b4d93dc4e401bfd3cd01825f1001c295c2ec874c4c",
+      "width": 128
+    },
+    "symbols/event_dropped": {
+      "file": "symbols/event_dropped.webp",
+      "height": 128,
+      "sha256": "f70a65f021dabd4062ed9af9d88a690c60b884c911848ccc537d10908f85029f",
+      "width": 128
+    },
+    "symbols/event_open": {
+      "file": "symbols/event_open.webp",
+      "height": 128,
+      "sha256": "459deee3088a00436c1a27d2ca58fa7a3ba8469dfc4b7d3648ea414b5aae2bbf",
+      "width": 128
+    },
+    "symbols/event_scheduled": {
+      "file": "symbols/event_scheduled.webp",
+      "height": 128,
+      "sha256": "5ecb1abede58da93f4e13362bf97d4271500c0a0fd1d0c532c8ba81a4aa67536",
+      "width": 128
+    },
+    "symbols/explore": {
+      "file": "symbols/explore.webp",
+      "height": 128,
+      "sha256": "14f30e2b9d2906edd73ffba7bfe94d856b0868802d3cf890dde34a99e413fcf7",
+      "width": 128
+    },
+    "symbols/inspiration": {
+      "file": "symbols/inspiration.webp",
+      "height": 128,
+      "sha256": "0c69af150c5459993da326bb652880e90f2fc581f4af95abbca1ef4ed137b793",
+      "width": 128
+    },
+    "symbols/note": {
+      "file": "symbols/note.webp",
+      "height": 128,
+      "sha256": "2be43ef3ca0fff1c6a8d09d6b3481864f032d6da8cb85aee8617522f21fc52a3",
+      "width": 128
+    },
+    "symbols/priority": {
+      "file": "symbols/priority.webp",
+      "height": 128,
+      "sha256": "585b18b869814b3fdeba7f81f50be851f74f09d342b3f49293e5072116e72375",
+      "width": 128
+    },
+    "symbols/task_delegated": {
+      "file": "symbols/task_delegated.webp",
+      "height": 128,
+      "sha256": "f68de8f6b427fe5242f482bc2fb058c455aa92a7b9a3f06a7e1c34b12e04dc27",
+      "width": 128
+    },
+    "symbols/task_done": {
+      "file": "symbols/task_done.webp",
+      "height": 128,
+      "sha256": "8079615e95985c145e234b2399e5ab44e74e3e87bed0dd2e4d4afecdb9b0e23c",
+      "width": 128
+    },
+    "symbols/task_dropped": {
+      "file": "symbols/task_dropped.webp",
+      "height": 128,
+      "sha256": "4169589a142f1668fb0605f30d853e3a6c0006fc3c22b2db4c69db95710735f0",
+      "width": 128
+    },
+    "symbols/task_migrated": {
+      "file": "symbols/task_migrated.webp",
+      "height": 128,
+      "sha256": "a86244a287bfeb649987efd05d920a37a954a39c88eacbcda9220778837438b4",
+      "width": 128
+    },
+    "symbols/task_open": {
+      "file": "symbols/task_open.webp",
+      "height": 128,
+      "sha256": "6dad0d9306e43cdd5614caf79260dd4c5fc0862f08ab1844235deec76211b7ef",
+      "width": 128
+    },
+    "symbols/task_scheduled": {
+      "file": "symbols/task_scheduled.webp",
+      "height": 128,
+      "sha256": "85deb634ad45050e7456b58cdadbd534c1b247568716b5ef917183cb9f649777",
+      "width": 128
+    },
+    "temperament/choleric": {
+      "file": "temperament/choleric.webp",
+      "height": 240,
+      "sha256": "c2c8c7cfd2a05f07e3b885c9cc560b909e14076b0a5cf0656d042dffb1d9dbd0",
+      "width": 320
+    },
+    "temperament/melancholic": {
+      "file": "temperament/melancholic.webp",
+      "height": 240,
+      "sha256": "f4b012c7a2c95bcaea6b7951a3a94b673ac1e1733a63082127c9a152149287fc",
+      "width": 320
+    },
+    "temperament/melancholic_choleric": {
+      "file": "temperament/melancholic_choleric.webp",
+      "height": 240,
+      "sha256": "88548e62947658256da0da3b7810b1b3edb3eec06b66cc441e8d50f3714b7a7e",
+      "width": 320
+    },
+    "temperament/phlegmatic": {
+      "file": "temperament/phlegmatic.webp",
+      "height": 240,
+      "sha256": "0abd344acbe75dbaba070bb81a0c4e2f05e679e1416347a3a0b0b6e8af0bc686",
+      "width": 320
+    },
+    "temperament/phlegmatic_sanguine": {
+      "file": "temperament/phlegmatic_sanguine.webp",
+      "height": 240,
+      "sha256": "1597168b9b54da152334a9c6496fa0855db86fff8adc05e82dd6ed9891fb7d9e",
+      "width": 320
+    },
+    "temperament/sanguine": {
+      "file": "temperament/sanguine.webp",
+      "height": 240,
+      "sha256": "c383a71598738fc90521f93dde52b3fd32b0c3e53b828ecb80b0e867426c7d2c",
+      "width": 320
+    },
+    "temporality/centuries": {
+      "file": "temporality/centuries.webp",
+      "height": 240,
+      "sha256": "0d125e55bd2e642bc5cd880302cebb7962ef103d2fb4e1b0f11bbccf64927555",
+      "width": 320
+    },
+    "temporality/days": {
+      "file": "temporality/days.webp",
+      "height": 240,
+      "sha256": "d4278c0d8fb959821e9784bb6b5c19024f0b4a56894e7b8c7cd5ea8099fe71c3",
+      "width": 320
+    },
+    "temporality/geologic": {
+      "file": "temporality/geologic.webp",
+      "height": 240,
+      "sha256": "97be532518406bdf9f261093e5d4684dc95f9864c887aa7e51e67454d4c5903f",
+      "width": 320
+    },
+    "temporality/lifetimes": {
+      "file": "temporality/lifetimes.webp",
+      "height": 240,
+      "sha256": "fb489bf0f87521be751ce8ebfb8e6cfb995f0d5bac636859b68af1f3c221b5fa",
+      "width": 320
+    },
+    "temporality/moments": {
+      "file": "temporality/moments.webp",
+      "height": 240,
+      "sha256": "3308d3bc0adcb75fac5cf8dc94c2eed66b59e3138dcddfe66e6ae679ceea7927",
+      "width": 320
+    },
+    "temporality/seasons": {
+      "file": "temporality/seasons.webp",
+      "height": 240,
+      "sha256": "d8351b951ad7ce990685d8803abe880d6e675800d2bee0140f4e9158dc3a1757",
+      "width": 320
+    },
+    "temporality/timeless": {
+      "file": "temporality/timeless.webp",
+      "height": 240,
+      "sha256": "56bce186bc3b518adacf8ee5a84b12d6f234cae91ac19659b41d0fe6bc5ac4f3",
+      "width": 320
+    },
+    "vault/subject_index": {
+      "file": "vault/subject_index.webp",
+      "height": 240,
+      "sha256": "e87de9cff34ad6e0bb4f79310b285f90683f7a5e2a29e8dcd442f8500662179f",
+      "width": 640
+    },
+    "weekday/friday": {
+      "file": "weekday/friday.webp",
+      "height": 240,
+      "sha256": "edbf41f9b96323e1c59c48e4a1782ee74d0945fd119ac99e62981fe1d8aff681",
+      "width": 320
+    },
+    "weekday/monday": {
+      "file": "weekday/monday.webp",
+      "height": 240,
+      "sha256": "8972d1ae7a3cc2c67d80df338f2baaf19729cc6018b156a615e2cbcdd5582a19",
+      "width": 320
+    },
+    "weekday/saturday": {
+      "file": "weekday/saturday.webp",
+      "height": 240,
+      "sha256": "37279e891d08ac8572d6e0a4a47f579ef9c3727d68dd50fb79b243eb18e8c8e5",
+      "width": 320
+    },
+    "weekday/sunday": {
+      "file": "weekday/sunday.webp",
+      "height": 240,
+      "sha256": "1e34a58176da9b577f46c17694e9747e7d7c19fe80e59dd719a65303c44b9f51",
+      "width": 320
+    },
+    "weekday/thursday": {
+      "file": "weekday/thursday.webp",
+      "height": 240,
+      "sha256": "1b75456fe88fd5d80db78e504acbdd6411024cdb2ec71896aba88db4e637239d",
+      "width": 320
+    },
+    "weekday/tuesday": {
+      "file": "weekday/tuesday.webp",
+      "height": 240,
+      "sha256": "dcf3364085d16259b49f11264652c1566f720ff8d6856f2c9634662ea3671f99",
+      "width": 320
+    },
+    "weekday/wednesday": {
+      "file": "weekday/wednesday.webp",
+      "height": 240,
+      "sha256": "a33018cb8ea462d635e39b629e9c1ebb5d1fcd99cb4007972c294f2ae5a4a784",
+      "width": 320
+    },
+    "withdrawal/deeply_withdrawn": {
+      "file": "withdrawal/deeply_withdrawn.webp",
+      "height": 240,
+      "sha256": "15a61015f55e8c134ea37ebc5af02bc66e9b71d2282cc2df481b55eb451e7e40",
+      "width": 320
+    },
+    "withdrawal/elusive": {
+      "file": "withdrawal/elusive.webp",
+      "height": 240,
+      "sha256": "e5c58453f9c479844236d94d9b79b455a4ca047a92b25be4225de5355c46a63d",
+      "width": 320
+    },
+    "withdrawal/fully_revealed": {
+      "file": "withdrawal/fully_revealed.webp",
+      "height": 240,
+      "sha256": "b01e5c6f7ed3daeeaaef57859ef388653a317046c758b29db98758b72de47503",
+      "width": 320
+    },
+    "withdrawal/guarded": {
+      "file": "withdrawal/guarded.webp",
+      "height": 240,
+      "sha256": "5ec0c02533e7e14324de41837d566ca141ed1e43ae47c169a24602a057bfefd0",
+      "width": 320
+    },
+    "withdrawal/open": {
+      "file": "withdrawal/open.webp",
+      "height": 240,
+      "sha256": "73fbd5799b47c7b3acb87a8eca9ebeb11f7b05f5385ad4a0050afd3d9c9daf81",
+      "width": 320
+    }
+  },
   "description": "Solid shapes without outlines and soft two-tone shading.",
   "id": "flat",
   "name": "Flat",

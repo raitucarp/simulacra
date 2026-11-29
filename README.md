@@ -52,6 +52,8 @@ sudo apt-get install -y --no-install-recommends pkg-config clang \
   libssl-dev libzstd-dev
 ```
 
+Tests, checks and the records of design decisions are described in [docs/developer/](docs/developer/).
+
 ## Documentation
 
 The user guide lives in [docs/](docs/) (Next.js + Fumadocs) and is published to GitHub Pages at

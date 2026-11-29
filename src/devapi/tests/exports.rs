@@ -1,4 +1,4 @@
-//! The reference copies in `docs/public/dev-api/` match what the server serves. Set
+//! The reference copies in `docs/developer/dev-api/` match what the server serves. Set
 //! `SIMULACRA_UPDATE_DEV_API_DOCS=1` to rewrite them after changing the catalogue:
 //! `SIMULACRA_UPDATE_DEV_API_DOCS=1 cargo test --lib devapi::tests::exports`.
 
@@ -8,8 +8,8 @@ use crate::devapi::testing::dispatcher;
 use std::path::Path;
 
 const UPDATE_ENV: &str = "SIMULACRA_UPDATE_DEV_API_DOCS";
-/// Served by the docs site as static files (JSON under `docs/content` would be read as page metadata).
-const REFERENCE_DIR: &str = "docs/public/dev-api";
+/// Developer documentation, kept in the repository and not published.
+const REFERENCE_DIR: &str = "docs/developer/dev-api";
 
 fn check(file: &str, generated: String) {
     let path = Path::new(REFERENCE_DIR).join(file);

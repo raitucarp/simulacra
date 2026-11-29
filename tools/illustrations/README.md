@@ -118,15 +118,34 @@ group sentences), `packs.json` (name, version, description, style and samples of
    cargo run --features codegen --bin illustration-sheets -- flat --compose pilot-g4-01 --grid 4 --keys mbti/infj,enneagram/type5w6,...
    ```
 
+   For a full API run, plan every key still to make (`generate: true`, no inbox image of its
+   own or of a sheet that holds it, ignoring `_` folders such as `_rejected/`, and not yet in
+   the pack's `pack.json`) densely:
+
+   ```
+   cargo run --features codegen --bin illustration-sheets -- flat --plan dense --dry-run   # counts and cost only
+   cargo run --features codegen --bin illustration-sheets -- flat --plan dense             # sheets + plan-dense.json
+   ```
+
+   Keys that share a canvas, fit and layering (the `--compose` rule) go together in catalog
+   order, across groups (each cell keeps its own subject): 4×4 for non-layered canvases of
+   160×120 or smaller, 3×3 for the others and for layers; catalog singles stay singles, and a
+   lone key left at the end of its run becomes one. Sheets are named `<group>-d<N>-<NN>` after
+   their first key's group. The plan, `sheets/<pack>/plan-dense.json`, lists the jobs in
+   generation order for `illustration-gemini <pack> --plan dense`.
+
 5. **Generate through the Gemini API** (paid; the key is read only from `GEMINI_API_KEY` and
    never printed, logged or stored):
 
    ```
    cargo run --locked --features codegen --bin illustration-gemini -- flat pilot-g4-01 pilot-g4-02 --size 2K --dry-run
    cargo run --locked --features codegen --bin illustration-gemini -- flat pilot-g4-01 pilot-g4-02 --size 2K
+   cargo run --locked --features codegen --bin illustration-gemini -- flat --plan dense [--group mbti] [--limit 10] --size 2K
    ```
 
-   Each argument is a sheet id (`sheets/<pack>/<id>.json` exists) or a single key. Each job is
+   Each argument is a sheet id (`sheets/<pack>/<id>.json` exists) or a single key; `--plan
+   dense` takes the jobs of `plan-dense.json` in order instead (`--group` keeps the jobs whose
+   first key is in that group, `--limit` the first N still to do). Each job is
    one `generateContent` request with the anchor `anchors/<pack>-1.jpg`, the reference
    (`sheets/<pack>/<id>.png` or `refs-magenta/<key>.png`) and the prompt (the sheet `.txt`, or
    the catalog's `prompts.<pack>`), asking for one image at the job's aspect and `--size` (1K, 2K

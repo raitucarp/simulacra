@@ -1,4 +1,5 @@
-//! `illustration-gemini <pack> <sheet-id|key>… [--size 1K|2K|4K] [--model M] [--dry-run] [--yes]`:
+//! `illustration-gemini <pack> (<sheet-id|key>… | --plan dense [--group G] [--limit N]) [--size 1K|2K|4K]
+//! [--model M] [--dry-run] [--yes]`:
 //! prints the jobs and their estimated cost, asks before spending (unless `--yes`), then
 //! generates each and saves the image to `inbox/<pack>/<id>.<ext>` for `illustration-process`.
 
@@ -35,7 +36,7 @@ fn confirmed() -> bool {
 }
 
 fn execute(args: impl IntoIterator<Item = String>) -> Result<(), String> {
-    let args = Args::parse(args, &["dry-run", "yes"], &["size", "model"])?;
+    let args = Args::parse(args, &["dry-run", "yes"], &["size", "model", "plan", "group", "limit"])?;
     let plan = plan(&args)?;
     print_plan(&plan);
     if plan.jobs.is_empty() {

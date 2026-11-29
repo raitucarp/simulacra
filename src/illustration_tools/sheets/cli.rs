@@ -2,8 +2,10 @@
 //! [--refs DIR] [--out DIR] [--catalog FILE] [--placeholder]` writes
 //! `sheets/<pack>/<id>.{png,txt,json}` for every sheet batch of the catalog (one group's, or the
 //! named ids); `--compose ID --keys K1,K2,…` writes one ad-hoc sheet of those keys (they share a
-//! canvas), which `illustration-process --sheet ID` slices like any other.
+//! canvas), which `illustration-process --sheet ID` slices like any other; `--plan dense
+//! [--dry-run]` plans every key still to make ([`super::dense_cli`]).
 
+use super::dense_cli::run_dense;
 use super::{sheet_batches, write_sheet_shaped, Shape, LONG_SIDE};
 use crate::domain::packs::is_safe_id;
 use crate::illustration_tools::args::Args;
@@ -11,7 +13,7 @@ use crate::illustration_tools::catalog::{Catalog, Entry};
 use crate::illustration_tools::paths::{self, PACK_IDS};
 use std::process::ExitCode;
 
-const OPTIONS: [&str; 9] = ["group", "batch", "refs", "out", "catalog", "grid", "size", "compose", "keys"];
+const OPTIONS: [&str; 10] = ["group", "batch", "refs", "out", "catalog", "grid", "size", "compose", "keys", "plan"];
 
 /// Runs the command.
 pub fn main(args: impl IntoIterator<Item = String>) -> ExitCode {
@@ -55,13 +57,18 @@ pub fn compose_entries(catalog: &Catalog, keys: &[String]) -> Result<Vec<Entry>,
 }
 
 fn run(args: impl IntoIterator<Item = String>) -> Result<(), String> {
-    let args = Args::parse(args, &["placeholder"], &OPTIONS)?;
+    let args = Args::parse(args, &["placeholder", "dry-run"], &OPTIONS)?;
     let pack = match args.positional.as_slice() {
         [pack] if PACK_IDS.contains(&pack.as_str()) => pack.clone(),
-        _ => return Err(format!("usage: illustration-sheets <{}> [--group G] [--batch ID]... [--grid N] [--size 2048|4096] [--compose ID --keys K1,K2,…] [--placeholder]", PACK_IDS.join("|"))),
+        _ => return Err(format!("usage: illustration-sheets <{}> [--group G] [--batch ID]... [--grid N] [--size 2048|4096] [--compose ID --keys K1,K2,…] [--plan dense [--dry-run]] [--placeholder]", PACK_IDS.join("|"))),
     };
     let catalog = Catalog::load(&args.path("catalog").unwrap_or_else(paths::catalog_file))?;
     let (grid, long_side) = (args.number("grid")?, long_side(&args)?);
+    match args.value("plan") {
+        Some("dense") => return run_dense(&pack, &catalog, &args, long_side),
+        Some(other) => return Err(format!("--plan takes dense, not {other}")),
+        None => {}
+    }
     let batches = match args.value("compose") {
         Some(id) if is_safe_id(id) => {
             let keys: Vec<String> = args.value("keys").unwrap_or_default().split(',').map(str::trim).filter(|k| !k.is_empty()).map(str::to_string).collect();

@@ -3,6 +3,7 @@
 
 mod catalog;
 mod dense;
+mod dense_plan;
 mod gemini;
 mod grid;
 mod helpers;

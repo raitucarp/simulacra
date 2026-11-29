@@ -2052,7 +2052,7 @@
     },
     {
       "name": "nav.go",
-      "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings).",
+      "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search (appearance opens Settings).",
       "paramStructure": "either",
       "params": [
         {

@@ -937,7 +937,7 @@ type Mutation {
 		timeoutMs: Int
 	): WaitResult
 	"""
-	Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings). (`nav.go`)
+	Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search (appearance opens Settings). (`nav.go`)
 	"""
 	navGo(
 		"""

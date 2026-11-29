@@ -9,6 +9,7 @@
 
 mod arena_host;
 mod binder;
+mod cadence_host; // WS4
 mod consts;
 mod construct;
 mod credential_state;
@@ -26,6 +27,7 @@ mod image_ideas_state;
 mod import_state;
 mod insights_host;
 mod journal_host;
+mod journey_host; // WS4
 mod inspector_state;
 mod lab_state;
 mod lens_host; // sb F3

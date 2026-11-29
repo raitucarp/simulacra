@@ -1,5 +1,6 @@
 //! [`Illustration`]: a themed illustration template rendered as a sized `img()`.
 
+use super::journey::JourneyArt;
 use super::keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey};
 use super::pack::load_illustration;
 use super::template::{raster_width, TemplateExtras};
@@ -59,6 +60,11 @@ impl Illustration {
     /// The art beside a notice (sb D3).
     pub fn notice(key: NoticeKey) -> Self {
         Self::asset(key.path(), NoticeKey::KIND)
+    }
+
+    /// A piece of Journey art (WS4).
+    pub fn journey(art: JourneyArt) -> Self {
+        Self::asset(art.path(), art.kind())
     }
 
     /// Displayed width (height follows the canvas aspect ratio).

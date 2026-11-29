@@ -6,7 +6,7 @@ mod associations;
 mod capsule_open;
 mod capsules;
 mod checkin;
-mod common;
+pub(in crate::ui::features) mod common; // WS4: the Journey's cards too
 pub(in crate::ui::features::journal) mod confirm; // sb P16: deletes ask first
 mod editor;
 mod empty;

@@ -6,6 +6,7 @@
 //!   unavailable and the user chooses an audio file instead.
 //! - [`play`]: plays a note back (WAV in the app on Windows, anything else in the system player).
 
+pub mod chime; // WS4
 pub mod play;
 pub mod record;
 

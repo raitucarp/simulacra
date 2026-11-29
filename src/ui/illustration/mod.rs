@@ -25,6 +25,7 @@ mod active;
 mod cache;
 mod element;
 pub mod form;
+mod journey; // WS4
 mod keys;
 pub mod pack; // WS5
 pub mod photo;
@@ -35,6 +36,7 @@ pub mod template;
 pub use active::{active_palette, forget_illustrations, set_active_palette, with_active_cache};
 pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
+pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 pub use pack::{active_pack_id, configure_packs, set_active_pack, RasterPack};
 pub use form::{compose_form_template, form_image, form_source};

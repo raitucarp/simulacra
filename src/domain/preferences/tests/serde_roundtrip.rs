@@ -72,5 +72,7 @@ fn every_choice_key_parses_back() {
     check::<ImageEngineChoice>();
     check::<ImageAspect>();
     check::<LogLevel>();
+    check::<JourneyClass>();
+    check::<CadenceView>();
     check::<Language>();
 }

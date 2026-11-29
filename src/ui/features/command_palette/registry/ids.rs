@@ -127,4 +127,12 @@ command_ids! {
     NewDrawing => "new_drawing",
     /// N18: the page of every question still open.
     OpenQuestions => "open_questions",
+    /// WS4: the Journey screen and its tabs, and the Pomodoro.
+    GoJourney => "go_journey",
+    JourneyQuests => "journey_quests",
+    JourneyCabinet => "journey_cabinet",
+    JourneyForest => "journey_forest",
+    PomodoroToggle => "pomodoro_toggle",
+    PomodoroSkip => "pomodoro_skip",
+    PomodoroVoid => "pomodoro_void",
 }

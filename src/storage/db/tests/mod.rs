@@ -6,6 +6,7 @@ mod embeddings;
 mod learning;
 mod legacy_time;
 mod journal;
+mod journey; // WS4
 mod location;
 mod media;
 mod post_shape;

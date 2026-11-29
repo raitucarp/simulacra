@@ -32,8 +32,12 @@ pub struct AppTitleBar {
     appearance: Option<(AppearanceMode, TitleBarAction)>,
     /// The shell focus the app menu's commands run from (M1); `None` hides the menu.
     app_menu: Option<gpui_kit::FocusHandle>,
+    /// Whether the app menu lists the Journey (WS4).
+    journey: bool,
     /// `DEV API · :47613` while the developer API runs (WS1).
     dev_badge: Option<String>,
+    /// The Pomodoro's small timer (WS4).
+    mini_timer: Option<gpui_kit::Entity<crate::ui::features::journey::PomodoroClock>>,
 }
 
 impl AppTitleBar {
@@ -57,7 +61,9 @@ impl AppTitleBar {
             on_toggle_settings: Box::new(on_toggle_settings),
             appearance: None,
             app_menu: None,
+            journey: false,
             dev_badge: None,
+            mini_timer: None,
         }
     }
 
@@ -67,9 +73,15 @@ impl AppTitleBar {
         self
     }
 
-    /// Adds the ☰ app menu, its commands run from `shell_focus`.
-    pub fn app_menu(mut self, shell_focus: gpui_kit::FocusHandle) -> Self {
-        self.app_menu = Some(shell_focus);
+    /// Adds the ☰ app menu, its commands run from `shell_focus`; `journey`: with its commands.
+    pub fn app_menu(mut self, shell_focus: gpui_kit::FocusHandle, journey: bool) -> Self {
+        (self.app_menu, self.journey) = (Some(shell_focus), journey);
+        self
+    }
+
+    /// Shows the Pomodoro's small timer (nothing for `None`, WS4).
+    pub fn mini_timer(mut self, timer: Option<gpui_kit::Entity<crate::ui::features::journey::PomodoroClock>>) -> Self {
+        self.mini_timer = timer;
         self
     }
 

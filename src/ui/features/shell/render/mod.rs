@@ -63,7 +63,8 @@ impl Render for AppView {
             .children(self.capture_box(&bind))
             .children(self.learn_sheet(cx))
             .children(self.drop_hint(cx))
-            .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)); // sb F2; X4
+            .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)) // sb F2; X4
+            .children(self.celebration_layer(cx)); // WS4
         div().dev_id(crate::ui::dev_ids::SHELL).size_full().child(shell) // WS1
     }
 }
@@ -83,6 +84,7 @@ impl AppView {
         self.sync_journal(window, cx);
         self.sync_arena(cx);
         self.sync_thinking(cx);
+        self.sync_journey(window, cx); // WS4: after everything it reads
         self.sync_lenses(cx); // sb F3
         self.sync_forge_theme(cx);
         self.feed.relabel(self.chrome.current_language, window, cx);

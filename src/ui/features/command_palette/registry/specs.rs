@@ -68,6 +68,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoArena, I::Swords),
     screen(C::GoTasks, I::ListChecks), // D9
     screen(C::GoSearch, I::Search), // Q4
+    screen(C::GoJourney, I::Compass), // WS4
     action(C::NewThread, I::MessageSquarePlus, Ready),
     action(C::NewNote, I::StickyNote, Ready),
     action(C::ImportFile, I::FileUp, Ready),
@@ -102,6 +103,8 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::ScheduledPosts, I::CalendarClock, Ready), // Y4
     action(C::SymbolKey, I::BookOpen, Ready), action(C::MigrationReview, I::ListChecks, Ready), // S9, S16
     action(C::NewVoiceNote, I::Mic, Ready), action(C::NewDrawing, I::PenTool, Ready), action(C::OpenQuestions, I::HelpCircle, Ready), // N11, N12, N18
+    action(C::JourneyQuests, I::Waypoints, Ready), action(C::JourneyCabinet, I::Trophy, Ready), action(C::JourneyForest, I::Sprout, Ready), // WS4
+    action(C::PomodoroToggle, I::Timer, Ready), action(C::PomodoroSkip, I::ArrowRight, Ready), action(C::PomodoroVoid, I::CircleStop, Ready),
 ];
 
 /// The registry row of `id`.

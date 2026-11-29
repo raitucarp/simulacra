@@ -18,7 +18,8 @@ const SETTINGS_KEYWORDS_KEY: &str = "palette.settings_keywords";
 
 /// Every searchable item of the active network, in group order.
 pub fn collect_items(state: &AppState) -> Vec<PaletteItem> {
-    let commands = COMMANDS.iter().filter(|spec| spec.is_listed()).map(command_item);
+    let journey = state.preferences().journey.enabled; // WS4: its commands hide with it
+    let commands = COMMANDS.iter().filter(|spec| spec.is_listed() && (journey || !spec.id.is_journey())).map(command_item);
     let people = state.current_network_agents().into_iter().chain(state.current_network_personas()).map(profile_item);
     let posts = state.current_network_posts().map(|post| post_item(post, state.author_of(post)));
     let documents = state.current_documents().map(document_item);

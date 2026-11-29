@@ -29,14 +29,16 @@ pub enum SettingsCommand {
     CopyDevApiToken,
     RegenerateDevApiToken,
     OpenDevApiExplorer,
+    /// WS4: forgets all Journey progress (Settings › Journey).
+    ResetJourney,
 }
 
 impl SettingsCommand {
     /// Every command.
-    pub const ALL: [SettingsCommand; 15] = [
+    pub const ALL: [SettingsCommand; 16] = [
         Self::ReplayWelcome, Self::ReindexEmbeddings, Self::CancelReindex, Self::OpenDatabaseFolder, Self::OpenMediaFolder,
         Self::Backup, Self::Export, Self::ClearCaches, Self::OpenKeymap, Self::ResetAll, Self::EncryptedSnapshot, Self::RestoreSnapshot,
-        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer,
+        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer, Self::ResetJourney,
     ];
 
     /// Stable command id.
@@ -57,6 +59,7 @@ impl SettingsCommand {
             Self::CopyDevApiToken => "devapi.copy_token",
             Self::RegenerateDevApiToken => "devapi.regenerate_token",
             Self::OpenDevApiExplorer => "devapi.open_explorer",
+            Self::ResetJourney => "journey.reset",
         }
     }
 
@@ -67,6 +70,6 @@ impl SettingsCommand {
 
     /// Whether the button is drawn as destructive (and asks for a second click).
     pub const fn is_destructive(self) -> bool {
-        matches!(self, Self::ResetAll)
+        matches!(self, Self::ResetAll | Self::ResetJourney)
     }
 }

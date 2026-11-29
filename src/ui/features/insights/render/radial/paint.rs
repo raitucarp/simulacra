@@ -2,6 +2,7 @@
 
 use super::geometry::{axes, dial, hours, radar, radar_point, sector, TRAIT_MAX};
 use super::HOUR_MARKS;
+use crate::domain::activity::{ActivityScale, MAX_ACTIVITY_LEVEL};
 use crate::domain::insights::activity::{HOURS, WEEKDAYS};
 use crate::domain::insights::facts::TRAIT_AXES;
 use crate::theme::ThemeTokens;
@@ -33,7 +34,7 @@ fn surface(prepaint: impl Fn(Bounds<Pixels>) + 'static, paint: impl Fn(Frame, &m
 
 /// The weekly rhythm dial.
 pub fn rhythm_canvas(rhythm: [[usize; HOURS]; WEEKDAYS], hover: Option<(usize, usize)>, slot: Rc<Cell<Option<Frame>>>, theme: ThemeTokens) -> AnyElement {
-    let max = rhythm.iter().flatten().copied().max().unwrap_or(0).max(1) as f32;
+    let scale = ActivityScale::of(rhythm.iter().flatten().map(|count| *count as u32)); // WS4: every heatmap's levels
     let total: usize = rhythm.iter().flatten().sum();
     surface(move |bounds| slot.set(Some(Frame::from(bounds))), move |frame, window, cx| {
         let d = dial(&frame);
@@ -41,7 +42,7 @@ pub fn rhythm_canvas(rhythm: [[usize; HOURS]; WEEKDAYS], hover: Option<(usize, u
         for (day, row) in rhythm.iter().enumerate() {
             for (hour, &count) in row.iter().enumerate() {
                 let cell = sector(&d, day, hour);
-                polygon(window, &cell, sequential(count as f32 / max, &theme));
+                polygon(window, &cell, sequential(f32::from(scale.level(count as u32)) / f32::from(MAX_ACTIVITY_LEVEL), &theme));
                 cell.iter().zip(cell.iter().cycle().skip(1)).for_each(|(a, b)| seams.line(*a, *b, window));
             }
         }

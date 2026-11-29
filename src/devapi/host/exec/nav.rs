@@ -17,7 +17,7 @@ pub const TABS: &[(&str, NavigationTab)] = &[
     ("timeline", NavigationTab::Timeline), ("knowledge", NavigationTab::Knowledge), ("agents", NavigationTab::AgentLab),
     ("personas", NavigationTab::PersonaLab), ("mind_graph", NavigationTab::MindGraph), ("review", NavigationTab::Review),
     ("appearance", NavigationTab::Appearance), ("insights", NavigationTab::Insights), ("journal", NavigationTab::Journal),
-    ("arena", NavigationTab::Arena), ("tasks", NavigationTab::Tasks), ("search", NavigationTab::Search),
+    ("arena", NavigationTab::Arena), ("tasks", NavigationTab::Tasks), ("search", NavigationTab::Search), ("docs", NavigationTab::Docs),
 ];
 
 /// The API id of `tab`.
@@ -37,6 +37,7 @@ pub fn route(view: &AppView, cx: &App) -> Value {
         "forgeOpen": view.forge.is_some(),
         "onboardingOpen": view.chrome.is_onboarding_open,
         "selectedPost": view.feed.selected_thread_post_id.as_ref().map(|id| id.as_str()),
+        "docsPage": view.docs.page(cx),
     })
 }
 
@@ -44,7 +45,7 @@ pub fn call(name: &str, params: &Params, cx: &mut App) -> DevResult<Value> {
     with_view(cx, |view, window, cx| {
         match name {
             "nav.current" => {}
-            "nav.go" => view.select_nav(parse_tab(params.req_str("tab")?)?, window, cx),
+            "nav.go" => go(view, params, window, cx)?,
             "settings.open" => view.open_settings_tab(parse_settings_tab(params.str("tab").unwrap_or("general"))?, window, cx),
             "settings.close" if view.chrome.is_settings_open => view.close_settings(window, cx),
             "settings.close" => {}
@@ -56,6 +57,21 @@ pub fn call(name: &str, params: &Params, cx: &mut App) -> DevResult<Value> {
         }
         Ok(route(view, cx))
     })
+}
+
+/// Opens a tab; the docs also on a page (and section) of theirs.
+fn go(view: &mut AppView, params: &Params, window: &mut Window, cx: &mut Context<AppView>) -> DevResult<()> {
+    let tab = parse_tab(params.req_str("tab")?)?;
+    let Some(page) = params.str("page").filter(|_| tab == NavigationTab::Docs) else {
+        view.select_nav(tab, window, cx);
+        return Ok(());
+    };
+    let (slug, anchor) = page.split_once('#').map_or((page, None), |(slug, anchor)| (slug, Some(anchor)));
+    if crate::docs::library().meta(slug).is_none() {
+        return Err(DevError::not_found(format!("no docs page `{slug}`")));
+    }
+    view.open_docs_at(slug, anchor, window, cx);
+    Ok(())
 }
 
 fn parse_tab(id: &str) -> DevResult<NavigationTab> {

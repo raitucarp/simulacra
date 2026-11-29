@@ -45,6 +45,8 @@ impl AppView {
             self.select_lab_profile(active_id, window, cx);
         } else if tab == NavigationTab::Search {
             self.open_search_page(window, cx); // Q4
+        } else if tab == NavigationTab::Docs {
+            self.focus_docs(window, cx); // WS6
         } else if tab == NavigationTab::MindGraph {
             self.graph.panel.update(cx, |panel, cx| panel.fit_to_view(cx));
         }

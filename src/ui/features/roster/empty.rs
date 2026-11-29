@@ -35,4 +35,5 @@ pub(super) fn render_empty_roster(mode: LabMode, theme: &ThemeTokens, on_create:
                 .label(create_label(mode))
                 .on_click(move |_, w, cx| on_create(w, cx)),
         )
+        .child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Agents, theme))
 }

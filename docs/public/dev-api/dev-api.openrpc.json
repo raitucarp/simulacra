@@ -2052,7 +2052,7 @@
     },
     {
       "name": "nav.go",
-      "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings).",
+      "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search, docs (appearance opens Settings).",
       "paramStructure": "either",
       "params": [
         {
@@ -2071,6 +2071,15 @@
           "schema": {
             "type": "string",
             "description": "Tab id."
+          }
+        },
+        {
+          "name": "page",
+          "required": false,
+          "description": "With docs: the page to open, and its section (`guides/shell/keyboard#read-the-sheet`).",
+          "schema": {
+            "type": "string",
+            "description": "With docs: the page to open, and its section (`guides/shell/keyboard#read-the-sheet`)."
           }
         }
       ],
@@ -3176,6 +3185,10 @@
           "selectedPost": {
             "type": "string",
             "description": "Post open in the inspector."
+          },
+          "docsPage": {
+            "type": "string",
+            "description": "Page open in the docs (the home page is empty)."
           }
         }
       },

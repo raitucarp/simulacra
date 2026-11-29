@@ -92,7 +92,7 @@ pub fn render_tasks_page(view: TasksView<'_>, state: &AppState, theme: &ThemeTok
     let count = div().text_size(theme.font_size_sm).text_color(theme.text_muted).child(crate::i18n::t_count("todo.tasks.count", view.rows.len()));
     let header = div().flex().items_baseline().gap(theme.control_gap).child(title).child(count);
     let list = if view.rows.is_empty() {
-        div().py(theme.section_gap).text_size(theme.font_size_sm).text_color(theme.text_muted).child(t!("todo.tasks.empty").to_string())
+        div().py(theme.section_gap).flex().flex_col().items_start().gap(theme.spacing_xs).text_size(theme.font_size_sm).text_color(theme.text_muted).child(t!("todo.tasks.empty").to_string()).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Tasks, theme))
     } else {
         div().flex().flex_col().children(view.rows.iter().map(|row| task_card(row, state, &view.on_event, theme)))
     };

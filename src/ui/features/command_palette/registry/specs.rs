@@ -102,6 +102,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::ScheduledPosts, I::CalendarClock, Ready), // Y4
     action(C::SymbolKey, I::BookOpen, Ready), action(C::MigrationReview, I::ListChecks, Ready), // S9, S16
     action(C::NewVoiceNote, I::Mic, Ready), action(C::NewDrawing, I::PenTool, Ready), action(C::OpenQuestions, I::HelpCircle, Ready), // N11, N12, N18
+    action(C::OpenDocs, I::BookOpenText, Ready), action(C::SearchDocs, I::Search, Ready), // WS6
 ];
 
 /// The registry row of `id`.

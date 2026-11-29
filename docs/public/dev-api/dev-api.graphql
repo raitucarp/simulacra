@@ -937,7 +937,7 @@ type Mutation {
 		timeoutMs: Int
 	): WaitResult
 	"""
-	Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings). (`nav.go`)
+	Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search, docs (appearance opens Settings). (`nav.go`)
 	"""
 	navGo(
 		"""
@@ -947,7 +947,11 @@ type Mutation {
 		"""
 		Tab id.
 		"""
-		tab: String!
+		tab: String!,
+		"""
+		With docs: the page to open, and its section (`guides/shell/keyboard#read-the-sheet`).
+		"""
+		page: String
 	): Route
 	"""
 	Opens Settings on a category (general, appearance, advanced…). (`settings.open`)
@@ -1502,6 +1506,10 @@ type Route {
 	Post open in the inspector.
 	"""
 	selectedPost: String
+	"""
+	Page open in the docs (the home page is empty).
+	"""
+	docsPage: String
 }
 
 """

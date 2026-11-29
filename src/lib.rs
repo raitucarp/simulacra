@@ -10,6 +10,7 @@ rust_i18n::i18n!("locales", fallback = "en", backend = crate::i18n::VisualArabic
 
 pub mod agent;
 pub mod devapi; // WS1: the developer-mode API (feature `dev-api`)
+pub mod docs; // WS6: the in-app documentation
 pub mod domain;
 pub mod error;
 pub mod i18n;

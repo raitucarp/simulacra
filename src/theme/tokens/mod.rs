@@ -114,6 +114,7 @@ theme_tokens! {
         todo_help_sample_width, todo_indent, todo_box_size, tasks_page_max_width, tasks_filter_label_width, // epic D: to-dos (the syntax help card, the indent of a nested item, a box, the Tasks page and its filter labels)
         search_page_max_width, code_output_max_height, // epic Q: the Search page column; P6: the output panel under a code block
         view_gutter_width, calendar_cell_min_height, board_column_width, ink_canvas_width, ink_canvas_height, ink_card_height, // epic W: the bullet gutter of the rapid log, a calendar day, a board column; N12: the drawing pad, a drawing on its card
+        docs_tree_width, docs_toc_width, docs_drawer_width, docs_search_width, docs_shot_medium_width, docs_shot_small_width, docs_grid_min_width, docs_card_min_width, docs_step_marker_size, docs_list_marker_width, docs_tree_indent, // WS6: the in-app documentation
     ],
     // Typography Hierarchy & Line Height; heatmap level opacities; graph dimming & curvature
     floats: [

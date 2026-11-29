@@ -49,6 +49,7 @@ impl VaultPanel {
             .on_click(cx.listener(|_, _, _, cx| cx.emit(VaultEvent::Import)));
         self.empty_state(EMPTY_VAULT_ART, t!("vault.empty_title").to_string(), t!("vault.empty_hint").to_string())
             .child(div().flex().gap(self.theme.control_gap).child(add).child(import))
+            .child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Vault, &self.theme))
     }
 
     pub(super) fn render_no_matches(&self, cx: &mut Context<Self>) -> impl IntoElement {

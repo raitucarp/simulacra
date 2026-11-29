@@ -65,6 +65,7 @@ pub const TYPES: &[TypeDef] = &[
         opt("tab", S, "Navigation tab."), opt("settingsOpen", B, "Settings open."), opt("settingsTab", S, "Settings category."),
         opt("composerOpen", B, "Composer open."), opt("paletteOpen", B, "Command palette open."), opt("shortcutsOpen", B, "Shortcut sheet open."),
         opt("forgeOpen", B, "Agent Forge open."), opt("onboardingOpen", B, "Welcome open."), opt("selectedPost", S, "Post open in the inspector."),
+        opt("docsPage", S, "Page open in the docs (the home page is empty)."),
     ]),
     ty("Command", "A palette command.", &[opt("key", S, "Wire key."), opt("title", S, "Localized title."), opt("kind", S, "screen or action."), opt("runnable", B, "Does something."), opt("listed", B, "Offered by the palette.")]),
     ty("Action", "A gpui action.", &[opt("name", S, "Action name (`namespace::Name`).")]),

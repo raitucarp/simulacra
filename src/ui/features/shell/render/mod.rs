@@ -41,7 +41,7 @@ impl Render for AppView {
             // Global shortcuts (the central keymap's `RunCommand`) reach the shell from anywhere
             .key_context(SHELL_KEY_CONTEXT)
             .track_focus(&self.palette.shell_focus)
-            .on_action(cx.listener(Self::on_run_command))
+            .on_action(cx.listener(Self::on_run_command)).on_action(cx.listener(Self::on_open_docs_page)) // WS6
             .on_key_down(cx.listener(Self::on_shell_key))
             .flex()
             .flex_col();
@@ -84,6 +84,7 @@ impl AppView {
         self.sync_arena(cx);
         self.sync_thinking(cx);
         self.sync_lenses(cx); // sb F3
+        self.sync_docs(cx); // WS6
         self.sync_forge_theme(cx);
         self.feed.relabel(self.chrome.current_language, window, cx);
     }

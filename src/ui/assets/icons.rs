@@ -44,5 +44,8 @@ gpui_kit::assets::icon_assets!(
         Sprout, Mic, PenTool,
         // M1: the title bar app menu
         Menu,
+        // WS6: icons of the docs pages
+        Anchor, AppWindow, Bell, BookA, BookOpenText, ClipboardCheck, Database, FileInput, FolderTree, Footprints, Hammer, HardDrive, HeartHandshake, Hourglass, IdCard,
+        Landmark, LifeBuoy, Megaphone, MessageSquareQuote, MessagesSquare, Paintbrush, PenLine, PencilRuler, Rocket, Shapes, SquareTerminal, Sunrise, SwatchBook, Type, UsersRound, Wand,
     ]
 );

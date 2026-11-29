@@ -57,6 +57,7 @@ impl ReviewPanel {
         let order = self.quiz_button(DONE_ORDER_ID, QuizKind::Order, cx);
         self.empty_state(EmptyKey::ReviewEmpty, tr("review.empty.title"), tr("review.empty.hint"))
             .child(control_row(&self.theme).justify_center().child(pick).child(map).child(order))
+            .child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Review, &self.theme))
     }
 
     pub(super) fn render_caught_up(&self, cx: &mut Context<Self>) -> impl IntoElement {

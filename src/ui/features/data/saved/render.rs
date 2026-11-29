@@ -81,7 +81,7 @@ fn empty(view: &SavedView, theme: &ThemeTokens) -> Div {
         SavedTarget::Bookmarks => (tr("data.saved.no_bookmarks"), tr("data.saved.no_bookmarks_hint")),
         SavedTarget::Collection(_) => (tr("data.saved.empty_collection"), tr("data.saved.empty_collection_hint")),
     };
-    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width), title, hint), theme))
+    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width), title, hint), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Saved, theme)))
 }
 
 /// The page.

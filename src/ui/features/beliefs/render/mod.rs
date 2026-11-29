@@ -48,7 +48,7 @@ impl BeliefsPanel {
     fn render_empty(&self) -> Div {
         let theme = &self.theme;
         let state = ArtState::titled(Illustration::empty(EmptyKey::NoResults).width(theme.art_compact_width), tr("beliefs.empty_title"), tr("beliefs.empty_hint"));
-        surface(theme).items_center().child(art_state(state, theme))
+        surface(theme).items_center().child(art_state(state, theme)).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Beliefs, theme))
     }
 }
 

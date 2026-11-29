@@ -113,6 +113,7 @@ pub const SHORTCUTS: &[Shortcut] = &[
     shell("secondary-7", C::GoInsights),
     shell("secondary-8", C::GoJournal),
     shell("secondary-9", C::GoArena),
+    shell("f1", C::OpenDocs), // WS6
     scoped("secondary-enter", T::SubmitPost, KeyScope::Input),
     scoped("secondary-b", T::Format(F::Bold), KeyScope::Input), scoped("secondary-i", T::Format(F::Italic), KeyScope::Input),
     scoped("secondary-u", T::Format(F::Underline), KeyScope::Input), scoped("secondary-e", T::Format(F::Code), KeyScope::Input),

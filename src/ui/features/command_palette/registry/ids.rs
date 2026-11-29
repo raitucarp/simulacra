@@ -127,4 +127,7 @@ command_ids! {
     NewDrawing => "new_drawing",
     /// N18: the page of every question still open.
     OpenQuestions => "open_questions",
+    /// WS6: the in-app documentation, and its search box.
+    OpenDocs => "open_docs",
+    SearchDocs => "search_docs",
 }

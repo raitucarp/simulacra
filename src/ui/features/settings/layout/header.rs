@@ -5,6 +5,7 @@ use super::super::callbacks::PlainAction;
 use super::super::consts::CLOSE_BUTTON_ID;
 use super::super::tabs::SettingsTab;
 use crate::theme::ThemeTokens;
+use crate::ui::features::docs::{learn_more, topic_of_tab};
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, IllustrationKind};
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -21,9 +22,9 @@ pub(in crate::ui::features::settings) enum HeaderSubject {
 
 /// The header bar.
 pub(in crate::ui::features::settings) fn render_header(theme: &ThemeTokens, subject: HeaderSubject, on_close: PlainAction) -> Div {
-    let (title, subtitle, art) = match subject {
-        HeaderSubject::Tab(tab) => (tab.title(), tab.description(), Some(tab.illustration())),
-        HeaderSubject::Search(count) => (t!("prefs.ui.search_title").to_string(), t!("prefs.ui.search_count", count = count).to_string(), None),
+    let (title, subtitle, art, topic) = match subject {
+        HeaderSubject::Tab(tab) => (tab.title(), tab.description(), Some(tab.illustration()), Some(topic_of_tab(tab))),
+        HeaderSubject::Search(count) => (t!("prefs.ui.search_title").to_string(), t!("prefs.ui.search_count", count = count).to_string(), None, None),
     };
     div()
         .flex_none()
@@ -46,6 +47,7 @@ pub(in crate::ui::features::settings) fn render_header(theme: &ThemeTokens, subj
                 .child(div().text_size(theme.font_size_lg).font_weight(FontWeight::BOLD).text_color(theme.text_primary).child(title))
                 .child(div().text_size(theme.font_size_hint).text_color(theme.text_muted).child(subtitle)),
         )
+        .children(topic.map(|topic| learn_more(topic, theme))) // WS6
         .child(
             Button::new(CLOSE_BUTTON_ID)
                 .ghost()

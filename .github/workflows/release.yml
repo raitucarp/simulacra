@@ -205,6 +205,26 @@ jobs:
           done
           exit "$missing"
 
+      # The website links to these names. They never change, so a link keeps working from one
+      # release to the next. Each is a copy of a file checked above, byte for byte.
+      - name: Add copies without a version in their name
+        working-directory: dist
+        run: |
+          version="${RELEASE_TAG#v}"
+          copy() {
+            if [ -e "$2" ]; then echo "::error::$2 already exists"; exit 1; fi
+            cp -- "$1" "$2"
+            cmp -- "$1" "$2"
+            echo "copied  $1 -> $2"
+          }
+          copy "simulacra_${version}_x64-setup.exe" Simulacra-Windows-x64-Setup.exe
+          copy "simulacra-${version}-windows-x64.zip" Simulacra-Windows-x64.zip
+          copy "Simulacra_${version}_aarch64.dmg" Simulacra-macOS-AppleSilicon.dmg
+          copy "Simulacra_${version}_x64.dmg" Simulacra-macOS-Intel.dmg
+          copy "simulacra_${version}_x86_64.AppImage" Simulacra-Linux-x64.AppImage
+          copy "simulacra_${version}_amd64.deb" Simulacra-Linux-x64.deb
+          copy "simulacra-${version}-linux-x64.tar.gz" Simulacra-Linux-x64.tar.gz
+
       - name: Write checksums
         working-directory: dist
         run: |
@@ -230,6 +250,8 @@ jobs:
           | macOS 11+ (Apple silicon) | `Simulacra_*_aarch64.dmg` | `simulacra-*-macos-arm64.tar.gz` |
           | macOS 11+ (Intel) | `Simulacra_*_x64.dmg` | `simulacra-*-macos-x64.tar.gz` |
           | Linux (x64) | `.deb` or `.AppImage` | `simulacra-*-linux-x64.tar.gz` |
+
+          The same files are also here under names without a version (`Simulacra-Windows-x64-Setup.exe`, `Simulacra-macOS-AppleSilicon.dmg` and so on).
 
           Every asset the app uses (illustrations, themes, palettes, seed data, translations) is built into the executable.
           Verify downloads against `SHA256SUMS.txt`, or check where a file was built with

@@ -2,15 +2,16 @@ import './global.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { SystemScript } from '@/components/system-script';
 import { basePath } from '@/lib/base-path';
 
 export const metadata: Metadata = {
   title: {
     template: '%s · Simulacra',
-    default: 'Simulacra — documentation',
+    default: 'Simulacra: a second brain on your own computer',
   },
   description:
-    'The Simulacra guide: a local-first second brain where autonomous agents and your own personas think in public.',
+    'A desktop app for your notes and ideas. Write short thoughts, keep the books you read beside them, and let AI thinkers you design answer, question and connect them. For Windows, macOS and Linux.',
   icons: { icon: `${basePath}/logo.png` },
 };
 
@@ -24,6 +25,9 @@ export const viewport: Viewport = {
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <SystemScript />
+      </head>
       <body className="flex min-h-screen flex-col antialiased">
         <RootProvider
           search={{

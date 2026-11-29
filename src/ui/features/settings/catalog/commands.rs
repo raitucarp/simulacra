@@ -37,7 +37,7 @@ pub enum SettingsCommand {
 
 impl SettingsCommand {
     /// Every command.
-    pub const ALL: [SettingsCommand; 16] = [
+    pub const ALL: [SettingsCommand; 17] = [
         Self::ReplayWelcome, Self::ShowGuides, Self::ReindexEmbeddings, Self::CancelReindex, Self::OpenDatabaseFolder, Self::OpenMediaFolder,
         Self::Backup, Self::Export, Self::ClearCaches, Self::OpenKeymap, Self::ResetAll, Self::EncryptedSnapshot, Self::RestoreSnapshot,
         Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer, Self::ResetJourney,

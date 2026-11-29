@@ -5,8 +5,9 @@ use super::super::data::SmallQuest;
 use super::super::panel::JourneyPanel;
 use super::super::text::{objective_label, progress_text, reward_text, tr};
 use crate::domain::journey::quests::Period;
-use crate::theme::ThemeTokens;
-use crate::ui::features::journal::render::common::{block_title, caption, progress_bar, surface};
+use crate::theme::{Gradient, ThemeTokens};
+use crate::ui::features::journal::render::common::{block_title, caption, surface};
+use crate::ui::components::progress_line;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::*;
@@ -25,7 +26,7 @@ pub(in crate::ui::features::journey) fn small_quest_row(quest: &SmallQuest, them
         .child(Icon::new(icon).flex_none().size(theme.icon_size_sm).text_color(colour))
         .child(div().flex_1().min_w_0().text_size(theme.font_size_xs).text_color(theme.text_primary).child(objective_label(&objective)))
         .child(div().flex_none().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(facts));
-    div().w_full().flex().flex_col().gap(theme.spacing_2xs).child(label).child(progress_bar(share, colour, theme))
+    div().w_full().flex().flex_col().gap(theme.spacing_2xs).child(label).child(progress_line(format!("journey-quest-{:?}", quest.quest), share, if quest.is_done() { Gradient::Success } else { Gradient::Journey }, theme))
 }
 
 impl JourneyPanel {

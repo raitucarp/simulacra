@@ -6,12 +6,15 @@ mod filters;
 #[cfg(test)]
 mod tests;
 
-use crate::ui::components::DevId;
+use crate::ui::components::{art_state, hero_band, ArtState, DevId};
+use crate::ui::illustration::{GuideKey, Illustration};
+use crate::ui::motion::MotionExt;
 use crate::ui::dev_ids;
 use crate::domain::todo::tasks::{DueFilter, TaskFilter, TaskRow};
 use crate::domain::PostId;
 use crate::state::AppState;
 use crate::theme::ThemeTokens;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::features::post::{render_task_row, BodyLinks};
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{render_menu, MenuItem, MenuSpec, MenuText};
@@ -24,6 +27,7 @@ use std::rc::Rc;
 const ROOT_ID: &str = dev_ids::TASKS;
 const OPEN_ID: &str = "tasks-open-post";
 const CARD_ID: &str = "tasks-card";
+const ENTER_ID: &str = "tasks-enter";
 
 /// Everything the Tasks page asks the shell to do.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -90,11 +94,13 @@ fn task_card(row: &TaskRow, state: &AppState, on_event: &TasksAction, theme: &Th
 pub fn render_tasks_page(view: TasksView<'_>, state: &AppState, theme: &ThemeTokens) -> AnyElement {
     let title = div().text_size(theme.font_size_xl).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(t!("todo.tasks.title").to_string());
     let count = div().text_size(theme.font_size_sm).text_color(theme.text_muted).child(crate::i18n::t_count("todo.tasks.count", view.rows.len()));
-    let header = div().flex().items_baseline().gap(theme.control_gap).child(title).child(count);
+    let titles = div().flex().items_baseline().gap(theme.control_gap).child(title).child(count);
+    let header = hero_band(theme).flex().items_center().gap(theme.control_gap).child(titles).children(coach_mark(CoachMark::TaskFilters, theme));
     let list = if view.rows.is_empty() {
-        div().py(theme.section_gap).text_size(theme.font_size_sm).text_color(theme.text_muted).child(t!("todo.tasks.empty").to_string())
+        art_state(ArtState::hint(Illustration::scene(GuideKey::Tasks), t!("todo.tasks.empty").to_string()), theme).py(theme.section_gap)
     } else {
-        div().flex().flex_col().children(view.rows.iter().map(|row| task_card(row, state, &view.on_event, theme)))
+        let cards = view.rows.iter().enumerate().map(|(n, row)| div().w_full().child(task_card(row, state, &view.on_event, theme)).stagger_in(SharedString::from(format!("{ENTER_ID}-{}-{}", row.post_id, row.entry.index)), n, theme));
+        div().flex().flex_col().children(cards)
     };
     let column = div().w_full().max_w(theme.tasks_page_max_width).flex().flex_col().gap(theme.section_gap).child(header).child(filters::render_filters(&view, theme)).child(list);
     div().dev_id(ROOT_ID).size_full().overflow_y_scroll().bg(theme.bg_app).flex().justify_center().items_start().px(theme.panel_padding).py(theme.panel_padding).child(column).into_any_element()

@@ -10,6 +10,8 @@ mod chrome;
 mod code;
 mod data;
 mod forge;
+mod gradients;
+mod guides; // the "How this works" card, the tour and coach marks
 mod image_prompt;
 mod import;
 mod insight_more;
@@ -75,11 +77,11 @@ pub fn derive_tokens(
     actions::apply_actions_layout(&mut t);
     suggestions::apply_suggestions_layout(&mut t);
     image_prompt::apply_image_prompt_layout(&mut t);
-    thinking::apply_thinking_layout(&mut t); data::apply_data_layout(&mut t); reactions::apply_reactions_layout(&mut t); symbols::apply_symbols_layout(&mut t); todos::apply_todos_layout(&mut t); search::apply_search_layout(&mut t); views::apply_views_layout(&mut t); // sb F2; epic R, S, D, Q, W
+    thinking::apply_thinking_layout(&mut t); data::apply_data_layout(&mut t); reactions::apply_reactions_layout(&mut t); symbols::apply_symbols_layout(&mut t); todos::apply_todos_layout(&mut t); search::apply_search_layout(&mut t); views::apply_views_layout(&mut t); guides::apply_guides_layout(&mut t); // sb F2; epic R, S, D, Q, W
     surfaces::apply_surfaces(&mut t, palette);
     text::apply_text(&mut t, palette);
     accents::apply_accents(&mut t, palette); accents::apply_shades(&mut t, palette);
-    tints::apply_tints(&mut t, palette); // sb C1: after the text colors it keeps readable
+    tints::apply_tints(&mut t, palette); gradients::apply_gradients(&mut t, palette); // sb C1: after the text colors they keep readable
     code::apply_code(&mut t, palette); // posts B: syntax colors, after the surfaces they sit on
     t.quantize_colors();
     t

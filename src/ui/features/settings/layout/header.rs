@@ -4,7 +4,7 @@
 use super::super::callbacks::PlainAction;
 use super::super::consts::CLOSE_BUTTON_ID;
 use super::super::tabs::SettingsTab;
-use crate::theme::ThemeTokens;
+use crate::theme::{Gradient, ThemeTokens};
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, IllustrationKind};
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -32,6 +32,7 @@ pub(in crate::ui::features::settings) fn render_header(theme: &ThemeTokens, subj
         .py(theme.spacing_sm)
         .border_b(theme.border_width_hairline)
         .border_color(theme.border)
+        .bg(theme.gradient(Gradient::Hero))
         .flex()
         .items_center()
         .gap(theme.section_gap)

@@ -97,7 +97,7 @@ pub const SHORTCUTS: &[Shortcut] = &[
     shell("secondary-k", C::OpenPalette),
     shell("secondary-shift-p", C::OpenCommands),
     shell("secondary-shift-k", C::SemanticSearch),
-    shell("secondary-/", C::ShowShortcuts),
+    shell("secondary-/", C::ShowShortcuts), shell("f1", C::ScreenGuide),
     shell("secondary-b", C::ToggleSidebar),
     shell("secondary-alt-b", C::ToggleRightSidebar),
     shell("secondary-,", C::OpenSettings),

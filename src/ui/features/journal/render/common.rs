@@ -57,17 +57,6 @@ pub fn count_tile(value: String, label: String, color: Rgba, theme: &ThemeTokens
         .child(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(label))
 }
 
-/// A thin track filled to `share` (0–1) in `color`.
-pub fn progress_bar(share: f32, color: Rgba, theme: &ThemeTokens) -> Div {
-    div()
-        .w_full()
-        .h(theme.journal_progress_height)
-        .rounded(theme.radius_full)
-        .bg(theme.border_subtle)
-        .overflow_hidden()
-        .child(div().h_full().w(relative(share.clamp(0.0, 1.0))).rounded(theme.radius_full).bg(color))
-}
-
 /// A row of controls that wraps on narrow windows.
 pub fn control_row(theme: &ThemeTokens) -> Div {
     div().flex().flex_wrap().items_center().gap(theme.control_gap)
@@ -106,13 +95,4 @@ pub fn ghost_button(id: impl Into<ElementId>, icon: LucideIcon, label: String) -
 pub fn labelled(label: String, control: impl IntoElement, theme: &ThemeTokens) -> Div {
     let label = div().w(theme.journal_row_label_width).flex_none().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(label);
     div().w_full().flex().flex_wrap().items_center().gap(theme.control_gap).child(label).child(div().flex_1().min_w_0().child(control))
-}
-
-/// `element` fading in over the calm motion duration (at once with reduced motion).
-pub fn entrance(element: Div, id: impl Into<ElementId>, reduced_motion: bool, theme: &ThemeTokens) -> AnyElement {
-    if reduced_motion {
-        return element.into_any_element();
-    }
-    let duration = std::time::Duration::from_millis(theme.vault_motion_duration_ms as u64);
-    element.with_animation(id, Animation::new(duration).with_easing(ease_in_out), |el, delta| el.opacity(delta)).into_any_element()
 }

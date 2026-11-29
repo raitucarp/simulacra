@@ -3,6 +3,7 @@
 
 use super::common::section_heading;
 use crate::domain::document::facets::{Facet, FacetCount};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::text::{facet_label, facet_value_label};
 use crate::ui::icons::LucideIcon;
@@ -43,7 +44,7 @@ impl VaultPanel {
             .flex()
             .flex_col()
             .gap(theme.section_gap)
-            .child(div().pt(theme.spacing_sm).child(section_heading(t!("vault.browse_by").to_string(), theme)))
+            .child(div().pt(theme.spacing_sm).flex().items_center().gap(theme.inline_gap).child(section_heading(t!("vault.browse_by").to_string(), theme)).children(coach_mark(CoachMark::Facets, theme)))
             .children(groups)
     }
 

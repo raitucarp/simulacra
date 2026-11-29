@@ -29,6 +29,7 @@ use super::keys::REVIEW_KEY_CONTEXT;
 use super::panel::{ReviewPanel, Screen};
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::prelude::FluentBuilder;
+use crate::ui::motion::MotionExt;
 use gpui_kit::*;
 
 const ROOT_ID: &str = "review-root";
@@ -46,7 +47,7 @@ impl Render for ReviewPanel {
             .flex_col()
             .gap(theme.section_gap)
             .child(self.render_header(cx))
-            .child(body);
+            .child(div().w_full().flex().flex_col().child(body).slide_up(self.screen.key(), &theme));
         div()
             .id(ROOT_ID)
             .size_full()

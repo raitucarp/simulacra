@@ -5,7 +5,7 @@ use super::super::kit::caption;
 use super::super::panel::ArenaPanel;
 use super::super::tab::ArenaTab;
 use super::super::text::tr;
-use crate::ui::components::{segment_pill, segmented_track, Segment};
+use crate::ui::components::{hero_band, segment_pill, segmented_track, Segment};
 use crate::ui::illustration::{Illustration, SpotKey};
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::prelude::FluentBuilder;
@@ -29,7 +29,7 @@ impl ArenaPanel {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .child(div().flex().items_center().gap(theme.section_gap).when(!class.is_compact(), |row| row.child(art)).child(titles))
+            .child(hero_band(theme).flex().items_center().gap(theme.section_gap).when(!class.is_compact(), |row| row.child(art)).child(titles))
             .child(self.render_tabs(cx))
     }
 

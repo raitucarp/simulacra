@@ -4,6 +4,7 @@ use super::section::{render_count_badge, render_section_header, render_section_t
 use crate::domain::activity::{ActivityHeatmap, MAX_ACTIVITY_LEVEL};
 use crate::theme::ThemeTokens;
 use crate::ui::features::day_filter::day_summary;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use jiff::civil::Date;
 use gpui_kit::*;
@@ -30,7 +31,8 @@ pub(super) fn render_heatmap_header(total: usize, theme: &ThemeTokens) -> Div {
             theme.accent_success,
             t!("sidebar.thought_cadence_title").to_string(),
             theme,
-        ),
+        )
+        .children(coach_mark(CoachMark::Cadence, theme)),
         render_count_badge(t_count("cadence.badge", total), theme.accent_success, theme)
             .rounded(theme.radius_full),
     )

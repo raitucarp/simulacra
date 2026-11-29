@@ -41,6 +41,7 @@ impl AppView {
             CommandId::ShowShortcuts => self.toggle_shortcut_sheet(window, cx),
             CommandId::OpenPalette => self.open_palette(PaletteMode::Everything, window, cx),
             CommandId::OpenCommands => self.open_palette(PaletteMode::Commands, window, cx),
+            CommandId::ScreenGuide => self.toggle_screen_guide(window, cx), CommandId::ShowGuides => self.show_guides_again(window, cx),
             CommandId::ReplayWelcome => self.replay_welcome(window, cx), CommandId::OpenCollection | CommandId::BookmarkPost | CommandId::ExportBundle | CommandId::EncryptedSnapshot | CommandId::RestoreSnapshot | CommandId::ScheduledPosts | CommandId::SymbolKey | CommandId::MigrationReview | CommandId::NewVoiceNote | CommandId::NewDrawing | CommandId::OpenQuestions => self.run_data_command(id, window, cx), // sb F2, N11, N12, N18, Y4, S9, S16
             CommandId::SemanticSearch => self.open_palette(PaletteMode::Semantic, window, cx),
             CommandId::FindSimilar => self.find_similar_to_open_thought(window, cx),

@@ -5,6 +5,7 @@ use super::super::panel::JournalPanel;
 use super::super::text::{region_label, tr};
 use super::common::{block_title, caption, control_row, labelled, line_field, primary_button, surface};
 use crate::domain::journal::mood::{ENERGY_MAX, ENERGY_MIN};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::component::checkbox::Checkbox;
@@ -37,7 +38,7 @@ impl JournalPanel {
             .child(control_row(theme).child(self.save_checkin_button(cx)));
         let body = div().w_full().flex().gap(theme.section_gap).when(class.is_compact(), |b| b.flex_col().items_center()).child(self.render_affect_grid(cx)).child(side);
         surface(theme)
-            .child(block_title(LucideIcon::HeartPulse, theme.accent_brand, tr("journal.checkin.title"), theme))
+            .child(block_title(LucideIcon::HeartPulse, theme.accent_brand, tr("journal.checkin.title"), theme).children(coach_mark(CoachMark::MoodGrid, theme)))
             .child(caption(tr("journal.checkin.hint"), theme))
             .child(body)
     }

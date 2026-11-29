@@ -8,6 +8,7 @@ use super::super::consts::{BACKDROP_ID, DIALOG_ID, KEY_ESCAPE, SPLIT_ID};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::components::{persisted_h_resizable, SplitPane};
+use crate::ui::motion::MotionExt;
 use gpui_kit::*;
 
 /// `(width, height)` of the dialog in a `viewport`-sized window (pure).
@@ -70,6 +71,7 @@ pub(in crate::ui::features::settings) fn render_frame(
                         key_close(window, cx);
                     }
                 })
-                .child(split(theme, compact, rail, content)),
+                .child(split(theme, compact, rail, content))
+                .slide_up(DIALOG_ID, theme),
         )
 }

@@ -65,7 +65,7 @@ impl AppView {
         let scheduler = SchedulerState::new(state.scheduler_enabled(), state.preferences().agents.max_concurrent as usize);
         let (sidebar, palette) = (SidebarState::load(state.db.as_ref(), window.viewport_size().width), PaletteHost::new(state.db.as_ref(), cx));
         let mut view = Self {
-            code: super::code_host::CodeHost::new(&state), theme: state.theme_tokens.clone(), post_actions: PostActionsUi::new(window, cx), image_ideas: ImageIdeasUi::new(window, cx), inspector: InspectorState::load(state.db.as_ref(), cx),
+            guides: super::guides_host::GuidesHost::load(&state, cx), code: super::code_host::CodeHost::new(&state), theme: state.theme_tokens.clone(), post_actions: PostActionsUi::new(window, cx), image_ideas: ImageIdeasUi::new(window, cx), inspector: InspectorState::load(state.db.as_ref(), cx),
             state,
             chrome: ChromeState { is_onboarding_open: onboarding, ..ChromeState::new(initial_lang) },
             feed, composer_modal, appearance, llm_inputs, settings_ui,
@@ -90,6 +90,7 @@ impl AppView {
 
     /// The long-running tasks every window needs (key bindings are the central keymap's).
     fn start_background_work(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        crate::ui::motion::apply_reduced_motion(self.state.preferences().appearance.reduced_motion, cx);
         crate::ui::features::import::keys::init_key_bindings(cx);
         crate::ui::features::feed::inspector_outline::init_key_bindings(cx);
         self.import_command_line_files(window, cx);

@@ -55,7 +55,7 @@ impl CommandId {
             C::LogMood | C::StartFocus | C::MigrationReview => K::Practice,
             C::InsightsOverview | C::InsightsNetwork | C::InsightsSets | C::InsightsSymmetry | C::InsightsCategories | C::InsightsEmbedding | C::InsightsActivity => K::Insights,
             C::InsightsCalibration | C::InsightsTensions | C::InsightsTimeline | C::InsightsDiversity | C::InsightsReadability => K::Insights,
-            C::OpenSettings | C::OpenAppearance | C::ShowShortcuts | C::ReplayWelcome | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot => K::Settings,
+            C::OpenSettings | C::OpenAppearance | C::ShowShortcuts | C::ReplayWelcome | C::ScreenGuide | C::ShowGuides | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot => K::Settings,
         }
     }
 }

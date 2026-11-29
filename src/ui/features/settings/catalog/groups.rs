@@ -37,6 +37,7 @@ const GENERAL: &[SettingsGroup] = &[
 ];
 const APPEARANCE: &[SettingsGroup] = &[
     group("reading", &[Theme(ThemeScale::Density), Theme(ThemeScale::FontSize), Field(F::Appearance(App::ReadingWidth)), Field(F::Appearance(App::ReducedMotion))]),
+    group("guides", &[Field(F::Appearance(App::Guides)), Action(Cmd::ShowGuides)]),
     group("themes", &[Embedded(Pane::Themes)]),
     group("illustrations", &[Embedded(Pane::IllustrationPacks)]), // WS5
 ];

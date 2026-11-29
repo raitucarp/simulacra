@@ -54,7 +54,7 @@ pub fn render_ideas_sheet(inputs: IdeasInputs<'_>) -> Stateful<Div> {
         .items_center()
         .justify_center()
         .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(IdeasEvent::Close, window, cx))
-        .child(card)
+        .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }
 
 /// The elevated card (clicks inside never reach the scrim).

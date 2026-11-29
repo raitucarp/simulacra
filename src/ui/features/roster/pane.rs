@@ -5,6 +5,7 @@ use super::mode_switch::render_mode_switch;
 use super::params::{LabMode, RosterCallbacks, RosterData, RosterParams};
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::MotionExt;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::Icon;
@@ -14,6 +15,7 @@ use std::rc::Rc;
 
 const PANE_ID: &str = "roster-contact-pane";
 const LIST_ID: &str = "roster-contact-list";
+const ENTER_ID: &str = "roster-contact-enter";
 const CREATE_BUTTON_ID: &str = "roster-create-profile";
 
 pub(super) fn render_roster_pane(params: &RosterParams<'_>, data: &RosterData<'_>, callbacks: &RosterCallbacks) -> Stateful<Div> {
@@ -47,7 +49,7 @@ fn contact_list(params: &RosterParams<'_>, data: &RosterData<'_>, callbacks: &Ro
                 selected: selected_id == Some(&prof.id),
                 active_user_persona: params.state.active_profile_id == prof.id,
             };
-            render_contact_row(idx, prof, state, theme, callbacks)
+            div().w_full().child(render_contact_row(idx, prof, state, theme, callbacks)).stagger_in(SharedString::from(format!("{ENTER_ID}-{}", prof.id)), idx, theme)
         }))
 }
 

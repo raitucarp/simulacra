@@ -11,6 +11,7 @@ pub mod illustration;
 pub mod keymap;
 pub mod menus;
 pub mod molecules;
+pub mod motion;
 pub mod organisms;
 pub mod render_stats;
 pub mod responsive;

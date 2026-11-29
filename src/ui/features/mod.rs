@@ -9,6 +9,7 @@ pub mod composer;
 pub mod day_filter;
 pub mod feed;
 pub mod forge;
+pub mod guides; // visual guides: cards, coach marks
 pub mod image_prompt;
 pub mod import;
 pub mod insights;

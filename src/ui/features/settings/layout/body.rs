@@ -91,7 +91,7 @@ fn no_results(theme: &ThemeTokens) -> Div {
         .flex_col()
         .items_center()
         .gap(theme.stack_gap)
-        .child(Illustration::empty(EmptyKey::NoResults).width(theme.settings_empty_art_width))
+        .child(crate::ui::components::art_backdrop(Illustration::empty(EmptyKey::NoResults).width(theme.settings_empty_art_width), theme))
         .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(t!("prefs.ui.no_results").to_string()))
         .child(div().text_size(theme.font_size_hint).text_color(theme.text_muted).child(t!("prefs.ui.no_results_hint").to_string()))
 }

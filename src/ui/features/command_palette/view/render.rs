@@ -56,7 +56,7 @@ impl Render for CommandPalette {
             .items_center()
             .pt(theme.palette_top_offset)
             .on_mouse_down(MouseButton::Left, cx.listener(|_, _, _, cx| cx.emit(PaletteEvent::Dismiss)))
-            .child(card)
+            .child(crate::ui::motion::MotionExt::fade_in(card, CARD_ID, crate::ui::motion::Speed::Fast))
     }
 }
 

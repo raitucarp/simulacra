@@ -20,6 +20,7 @@ impl AppView {
     pub(crate) fn run_settings_command(&mut self, command: SettingsCommand, window: &mut Window, cx: &mut Context<Self>) {
         match command {
             SettingsCommand::ReplayWelcome => self.replay_welcome(window, cx),
+            SettingsCommand::ShowGuides => self.show_guides_again(window, cx),
             SettingsCommand::OpenDatabaseFolder => self.open_folder(self.state.vault_dir(), window, cx),
             SettingsCommand::OpenMediaFolder => self.open_folder(Some(self.state.media_dir()), window, cx),
             SettingsCommand::Backup => self.backup_vault(window, cx),

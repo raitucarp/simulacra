@@ -75,7 +75,7 @@ impl RenderOnce for ImportSheet {
             .items_center()
             .justify_center()
             .on_mouse_down(MouseButton::Left, move |_, window, cx| close(window, cx))
-            .child(self.dialog())
+            .child(crate::ui::motion::MotionExt::slide_up(self.dialog(), DIALOG_ID, &self.theme))
     }
 }
 

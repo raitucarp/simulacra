@@ -3,6 +3,7 @@
 use super::super::text::{grade_hint, grade_label, interval_label};
 use crate::domain::review::Grade;
 use crate::theme::ThemeTokens;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::keymap::render_key_cap;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::prelude::FluentBuilder;
@@ -64,5 +65,5 @@ pub fn render_grade_buttons(intervals: Option<[u32; 4]>, suggested: Option<Grade
         let interval = intervals.map(|all| all[grade.index()]);
         grade_button(grade, interval, suggested == Some(grade), on_grade.clone(), theme)
     });
-    div().w_full().flex().gap(theme.control_gap).children(buttons)
+    div().w_full().flex().items_center().gap(theme.control_gap).children(buttons).children(coach_mark(CoachMark::Grades, theme))
 }

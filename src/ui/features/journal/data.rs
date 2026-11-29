@@ -50,7 +50,6 @@ pub struct JournalData {
     pub wikilinks: Rc<WikilinkPreviews>,
     /// The open thought and a few vault documents, for linking a focus session.
     pub link_choices: Vec<LinkChoice>,
-    pub reduced_motion: bool,
     /// Where capsule images are copied.
     pub media_dir: PathBuf,
 }
@@ -63,7 +62,6 @@ impl JournalData {
             activity: Rc::default(),
             wikilinks: Rc::default(),
             link_choices: Vec::new(),
-            reduced_motion: false,
             media_dir: PathBuf::new(),
         }
     }

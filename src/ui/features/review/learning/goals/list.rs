@@ -11,7 +11,9 @@ use crate::domain::learning::Forecast;
 use crate::domain::review::day::days_between;
 use crate::i18n::t_count;
 use crate::theme::ThemeTokens;
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{Illustration, SpotKey};
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
@@ -84,7 +86,7 @@ impl ReviewPanel {
         let weekly = Button::new(WEEKLY_ID).ghost().small().icon(Icon::new(LucideIcon::Calendar)).label(tr("learning.weekly.open")).on_click(cx.listener(|this, _, _, cx| this.open_weekly_review(cx)));
         let goals = &self.data.learning.goals;
         let cards = goals.iter().enumerate().map(|(index, view)| self.goal_card(index, view, cx).min_w(if class.is_compact() { Pixels::ZERO } else { theme.learning_side_width }).flex_1()).collect::<Vec<_>>();
-        let empty = goals.is_empty().then(|| caption(tr("learning.goals.empty"), theme));
+        let empty = goals.is_empty().then(|| art_note(Illustration::spot(SpotKey::Ideas), tr("learning.goals.empty"), theme));
         div()
             .w_full()
             .flex()

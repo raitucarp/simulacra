@@ -8,7 +8,9 @@ use crate::domain::arena::debate::{claim_standings, Debate};
 use crate::domain::thinking::argument::{ArgumentMap, Standing};
 use crate::theme::ThemeTokens;
 use crate::ui::components::{meta_badge, BadgeColors};
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{Illustration, SpotKey};
 use gpui_kit::*;
 
 fn standing_colors(standing: Standing, theme: &ThemeTokens) -> BadgeColors {
@@ -34,7 +36,7 @@ impl ArenaPanel {
                 .child(meta_badge(&standing_label(claim.standing), standing_colors(claim.standing, theme), theme).flex_none())
                 .child(div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(text).child(caption(speaker, theme)))
         });
-        let empty = claims.is_empty().then(|| caption(tr("arena.claims.none"), theme));
+        let empty = claims.is_empty().then(|| art_note(Illustration::spot(SpotKey::Connections), tr("arena.claims.none"), theme));
         surface(theme)
             .child(block_title(LucideIcon::Waypoints, theme.accent_success, tr("arena.claims.title"), theme))
             .child(caption(tr("arena.claims.hint"), theme))

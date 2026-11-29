@@ -98,6 +98,7 @@ impl ForgeView {
             .py(theme.panel_padding)
             .border_b(theme.border_width_hairline)
             .border_color(theme.border_subtle)
+            .bg(theme.gradient(crate::theme::Gradient::Hero))
             .child(div().flex().flex_col().gap(theme.spacing_2xs).child(title(tr(TITLE_KEY), theme)).child(muted(tr(SUBTITLE_KEY), theme)))
             .child(
                 div()

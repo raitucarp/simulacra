@@ -6,6 +6,7 @@ use super::super::text::tr;
 use super::common::{block_title, caption, control_row, labelled, line_field, primary_button, surface};
 use crate::domain::journal::focus::FocusLink;
 use crate::ui::components::choice_chip;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::component::Disableable;
@@ -40,7 +41,7 @@ impl JournalPanel {
         let lengths = control_row(theme).children(presets).child(custom).when(self.focus_run.preset.is_none(), |row| row.child(div().w(theme.journal_row_label_width).child(line_field(&self.fields.minutes, theme))));
         let start = primary_button(START_ID, LucideIcon::Play, tr("journal.focus.start")).disabled(self.chosen_minutes(cx).is_none()).on_click(cx.listener(|this, _, _, cx| this.start_focus(cx)));
         surface(theme)
-            .child(block_title(LucideIcon::Target, theme.accent_success, tr("journal.focus.title"), theme))
+            .child(block_title(LucideIcon::Target, theme.accent_success, tr("journal.focus.title"), theme).children(coach_mark(CoachMark::FocusTimer, theme)))
             .child(labelled(tr("journal.focus.intention"), line_field(&self.fields.intention, theme), theme))
             .child(labelled(tr("journal.focus.length"), lengths, theme))
             .child(labelled(tr("journal.focus.link"), self.link_chips(), theme))

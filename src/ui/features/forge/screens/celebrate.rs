@@ -7,6 +7,7 @@ use crate::ui::features::forge::logic::GuideMoment;
 use crate::ui::features::forge::text::{tr, tr_with};
 use crate::ui::features::forge::view::{ForgeHandle, ForgeView};
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::{MotionExt, Speed};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::*;
 
@@ -15,6 +16,7 @@ const BODY_KEY: &str = "forge.ui.celebrate_body";
 const DONE_KEY: &str = "forge.ui.back_to_roster";
 const AGAIN_KEY: &str = "forge.ui.forge_another";
 const ARG_NAME: &str = "name";
+const ENTER_ID: &str = "forge-celebrate";
 const DONE_ID: &str = "forge-celebrate-done";
 const AGAIN_ID: &str = "forge-celebrate-again";
 
@@ -41,7 +43,8 @@ impl ForgeView {
                     .child(title(tr_with(TITLE_KEY, &[(ARG_NAME, profile.name.clone())]), theme).text_center())
                     .child(muted(tr(BODY_KEY), theme))
                     .child(guide_bubble(GuideMoment::Celebrating, theme))
-                    .child(buttons),
+                    .child(buttons)
+                    .fade_in(ENTER_ID, Speed::Celebrate),
             )
             .into_any_element()
     }

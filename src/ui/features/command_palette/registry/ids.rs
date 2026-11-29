@@ -127,4 +127,7 @@ command_ids! {
     NewDrawing => "new_drawing",
     /// N18: the page of every question still open.
     OpenQuestions => "open_questions",
+    /// Visual guides: the guide of the screen in front, and every guide again.
+    ScreenGuide => "screen_guide",
+    ShowGuides => "show_guides",
 }

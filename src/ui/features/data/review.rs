@@ -6,7 +6,9 @@ use super::sheet::{footer, hint, sheet_frame, SheetParts};
 use super::text::tr;
 use crate::domain::symbols::ReviewChoice;
 use crate::theme::ThemeTokens;
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::Sizable;
 use gpui_kit::prelude::FluentBuilder;
@@ -62,7 +64,7 @@ fn current_task(text: &str, view: &ReviewView, on_event: &DataAction, theme: &Th
 pub fn render_review_sheet(view: &ReviewView, on_event: DataAction, theme: &ThemeTokens) -> Stateful<Div> {
     let body = match (&view.current, view.total) {
         (Some(text), _) => current_task(text, view, &on_event, theme),
-        (None, 0) => div().child(hint(tr("symbols.review.empty"), theme)),
+        (None, 0) => art_note(Illustration::empty(EmptyKey::ReviewDone), tr("symbols.review.empty"), theme),
         (None, _) => div().child(hint(tally_text("symbols.review.done", view.tally), theme)),
     };
     let finished = view.current.is_none() && view.total > 0;

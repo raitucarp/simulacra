@@ -8,6 +8,7 @@ use crate::state::graph::GraphScene;
 use crate::theme::ThemeTokens;
 use crate::ui::features::mind_graph::paint::{Focus, PaintOptions, ScenePainter};
 use crate::ui::features::mind_graph::viewport::{Frame, Viewport};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::*;
 use crate::i18n::{t_count, COUNT_SEPARATOR};
@@ -31,7 +32,8 @@ fn render_graph_header(scene: &GraphScene, theme: &ThemeTokens) -> Div {
             theme.accent_agent,
             t!("sidebar.mind_graph_title").to_string(),
             theme,
-        ),
+        )
+        .children(coach_mark(CoachMark::MiniGraph, theme)),
         render_count_badge(counts, theme.accent_agent, theme).rounded(theme.radius_sm),
     )
 }

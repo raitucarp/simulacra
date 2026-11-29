@@ -13,7 +13,9 @@ use super::LearnTool;
 use crate::domain::learning::{GapDimension, GapReport, GoalId};
 use crate::ui::features::insights::chart::legend::{legend, LegendEntry};
 use crate::ui::features::insights::chart::summary::summary_line;
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{Illustration, SpotKey};
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::*;
 use paint::{radar_canvas, RadarSeries};
@@ -76,7 +78,7 @@ impl ReviewPanel {
             .child(caption(tr("learning.gaps.intro"), theme))
             .child(self.scope_chips(cx));
         if report.entries.is_empty() {
-            return div().w_full().flex().flex_col().gap(theme.section_gap).child(head).child(surface(theme).child(caption(tr("learning.gaps.empty"), theme))).into_any_element();
+            return div().w_full().flex().flex_col().gap(theme.section_gap).child(head).child(surface(theme).child(art_note(Illustration::spot(SpotKey::Memory), tr("learning.gaps.empty"), theme))).into_any_element();
         }
         let side = if class.is_compact() { Pixels::ZERO } else { theme.learning_side_width };
         let body = div().w_full().flex().flex_wrap().gap(theme.section_gap).child(div().flex_1().min_w(side).child(self.radar_card(&report))).child(div().flex_1().min_w(side).child(self.render_gap_list(&report, cx)));

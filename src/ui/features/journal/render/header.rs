@@ -7,7 +7,7 @@ use super::super::text::{day_label, tr};
 use super::common::caption;
 use crate::domain::journal::streak::streaks;
 use crate::i18n::t_count;
-use crate::ui::components::{segment_pill, segmented_track, Segment};
+use crate::ui::components::{hero_band, segment_pill, segmented_track, Segment};
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, SpotKey};
 use crate::ui::responsive::LayoutClass;
@@ -39,7 +39,7 @@ impl JournalPanel {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .child(div().flex().items_center().gap(theme.section_gap).when(!class.is_compact(), |row| row.child(art)).child(titles))
+            .child(hero_band(theme).flex().items_center().gap(theme.section_gap).when(!class.is_compact(), |row| row.child(art)).child(titles))
             .child(self.render_tabs(class, cx))
     }
 

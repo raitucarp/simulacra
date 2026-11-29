@@ -5,6 +5,7 @@ use super::events::{DataAction, DataEvent};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::MotionExt;
 use gpui_kit::component::Icon;
 use gpui_kit::*;
 use std::rc::Rc;
@@ -126,7 +127,7 @@ pub(super) fn sheet_frame(parts: SheetParts, theme: &ThemeTokens) -> Stateful<Di
         .px(theme.panel_padding_compact)
         .pt(theme.palette_top_offset)
         .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(window, cx))
-        .child(card)
+        .child(card.slide_up(id, theme))
 }
 
 /// Escape closes `sheet` with `close` while the keyboard is inside it (the shell focuses

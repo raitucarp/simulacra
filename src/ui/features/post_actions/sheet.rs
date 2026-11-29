@@ -61,7 +61,7 @@ pub fn render_actions_sheet(inputs: SheetInputs<'_>) -> Stateful<Div> {
         .pt(theme.palette_top_offset)
         .pb(theme.palette_top_offset)
         .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(SheetEvent::Close, window, cx))
-        .child(card)
+        .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }
 
 /// The elevated card (clicks inside never reach the scrim).

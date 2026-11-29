@@ -73,7 +73,7 @@ mod file_pump; // L7: scans of attached files
 mod relink; // L11: relinking a moved file
 mod navigation;
 mod networks;
-mod onboarding;
+mod onboarding; mod guides; // the tour; the visual guides
 mod palette;
 mod post_actions;
 mod profile_posts; // W7

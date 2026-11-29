@@ -7,10 +7,11 @@ use super::render::small_quest_row;
 use super::text::{class_title, tr};
 use crate::domain::journey::quests::Period;
 use crate::domain::journey::{JourneyClass, LevelProgress};
-use crate::theme::ThemeTokens;
+use crate::theme::{Gradient, ThemeTokens};
 use crate::ui::components::observed;
 use crate::ui::dev_ids;
-use crate::ui::features::journal::render::common::{caption, progress_bar};
+use crate::ui::features::journal::render::common::{caption};
+use crate::ui::components::progress_line;
 use crate::ui::illustration::{Illustration, JourneyArt};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -63,7 +64,7 @@ impl JourneyWidget {
             .hover(move |style| style.bg(hover))
             .on_click(move |_, window, cx| on_open(window, cx))
             .child(head)
-            .child(progress_bar(self.level.share(), theme.accent_brand, theme))
+            .child(progress_line("journey-widget-level", self.level.share(), Gradient::Journey, theme))
             .children(shown.iter().map(|quest| small_quest_row(quest, theme)))
             .when(hidden > 0, |card| card.child(caption(t!("journey.widget.private", count = hidden).to_string(), theme)));
         observed(card.tooltip(|window, cx| gpui_kit::component::tooltip::Tooltip::new(tr("journey.widget.open")).build(window, cx))).into_any_element()

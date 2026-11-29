@@ -50,7 +50,7 @@ impl AppRoot {
 
     fn reveal(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.set_cover(Cover::Fading, cx);
-        let fade = millis(self.app.read(cx).theme.splash_fade_duration_ms);
+        let fade = if cx.reduce_motion() { std::time::Duration::ZERO } else { millis(self.app.read(cx).theme.splash_fade_duration_ms) };
         cx.spawn_in(window, async move |this, cx| {
             cx.background_executor().timer(fade).await;
             let _ = this.update(cx, |this, cx| this.set_cover(Cover::Gone, cx));

@@ -44,6 +44,8 @@ impl AppView {
             crate::i18n::set_locale(current.general.language);
         }
         crate::ui::format::set_clock(crate::ui::format::Clock::of(&current.general));
+        crate::ui::motion::apply_reduced_motion(current.appearance.reduced_motion, cx);
+        crate::ui::features::guides::set_guides_visible(current.appearance.guides);
         self.scheduler.queue.set_max_in_flight(current.agents.max_concurrent as usize);
         if current.embeddings.provider != previous.embeddings.provider {
             self.settings_ui.sync_inputs(&current, window, cx);

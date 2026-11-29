@@ -22,6 +22,7 @@ mod lab_selection;
 mod feed_budget; // N4
 mod feed_state;
 mod graph_state;
+mod guides_host; // visual guides
 mod handlers;
 mod image_ideas_state;
 mod import_state;

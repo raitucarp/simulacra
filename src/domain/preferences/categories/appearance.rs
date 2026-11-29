@@ -10,8 +10,10 @@ use serde::{Deserialize, Serialize};
 pub struct AppearancePrefs {
     /// Maximum width of post prose. Consumed by a later wave.
     pub reading_width: ReadingWidth,
-    /// Replace animations with instant changes. Consumed by a later wave.
+    /// Replace animations with instant changes (`ui::motion`).
     pub reduced_motion: bool,
+    /// Show the visual guides: the "How this works" cards and the "?" marks.
+    pub guides: bool,
     /// Id of the illustration pack (WS5): `flat` (built in, the default), `classic` or an
     /// installed pack. A pack that is not available draws Classic.
     pub illustration_pack: String,
@@ -19,7 +21,7 @@ pub struct AppearancePrefs {
 
 impl Default for AppearancePrefs {
     fn default() -> Self {
-        Self { reading_width: ReadingWidth::default(), reduced_motion: false, illustration_pack: DEFAULT_PACK_ID.to_string() }
+        Self { reading_width: ReadingWidth::default(), reduced_motion: false, guides: true, illustration_pack: DEFAULT_PACK_ID.to_string() }
     }
 }
 

@@ -7,9 +7,10 @@ use super::super::panel::JourneyPanel;
 use super::super::text::{stage_name, tr};
 use crate::domain::journal::focus::Phase;
 use crate::domain::journey::pomodoro::Pomodoro;
-use crate::ui::components::{choice_chip, DevId};
+use crate::theme::Gradient;
+use crate::ui::components::{choice_chip, progress_line, DevId};
 use crate::ui::dev_ids;
-use crate::ui::features::journal::render::common::{block_title, caption, control_row, ghost_button, primary_button, progress_bar, surface};
+use crate::ui::features::journal::render::common::{block_title, caption, control_row, ghost_button, primary_button, surface};
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, JourneyArt};
 use crate::ui::responsive::LayoutClass;
@@ -47,7 +48,7 @@ impl JourneyPanel {
             .when(!class.is_compact(), |card| card.child(Illustration::journey(JourneyArt::Pomodoro(cycle.stage)).width(theme.journey_stage_art)))
             .child(div().text_size(theme.font_size_md).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(stage_name(cycle.stage)))
             .child(time)
-            .child(progress_bar(clock.progress(), if cycle.stage.is_break() { theme.info } else { theme.accent_success }, theme))
+            .child(progress_line("journey-pomodoro-clock", clock.progress(), if cycle.stage.is_break() { Gradient::Brand } else { Gradient::Success }, theme))
             .child(self.round_dots(&cycle))
             .when(slept, |card| card.child(caption(tr("journey.pomodoro.slept"), theme)))
             .child(self.clock_buttons(&cycle, cx))

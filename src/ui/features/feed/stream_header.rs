@@ -4,6 +4,7 @@
 use super::consts::{FEED_ORDER_ID, STREAM_TAB_ID};
 use super::params::{FeedDiscovery, FeedOrder, RunCommandCallback, SelectFeedTabCallback};
 use crate::ui::features::command_palette::{spec, CommandId};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
@@ -38,7 +39,7 @@ pub(crate) fn render_stream_header(
         .flex()
         .items_center()
         .justify_between()
-        .child(div().flex().items_center().gap(theme.spacing_xl).h_full().children(tabs))
+        .child(div().flex().items_center().gap(theme.spacing_xl).h_full().children(tabs).children(coach_mark(CoachMark::FeedTabs, theme)))
         .child(div().flex().items_center().gap(theme.inline_gap).children(order).child(render_header_commands(theme, on_command)))
 }
 

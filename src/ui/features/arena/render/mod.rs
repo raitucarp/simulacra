@@ -25,6 +25,7 @@ use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, NoticeKey};
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::component::Icon;
+use crate::ui::motion::MotionExt;
 use gpui_kit::*;
 
 const ROOT_ID: &str = "arena-root";
@@ -46,7 +47,7 @@ impl Render for ArenaPanel {
             .gap(theme.section_gap)
             .child(self.render_header(class, cx))
             .children(self.render_notice())
-            .child(body);
+            .child(div().w_full().child(body).slide_up(self.tab.key(), &theme));
         let inset = if class.is_compact() { theme.panel_padding_compact } else { theme.panel_padding };
         div()
             .id(ROOT_ID)

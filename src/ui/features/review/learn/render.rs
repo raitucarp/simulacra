@@ -40,7 +40,7 @@ impl Render for LearnSheet {
             .px(theme.panel_padding)
             .pt(theme.palette_top_offset)
             .on_mouse_down(MouseButton::Left, cx.listener(|this, _, _, cx| this.close(cx)))
-            .child(sheet)
+            .child(crate::ui::motion::MotionExt::slide_up(sheet, SHEET_ID, &theme))
             .into_any_element()
     }
 }

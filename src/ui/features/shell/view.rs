@@ -95,6 +95,8 @@ pub struct AppView {
     pub tasks: super::tasks_host::TasksHost,
     /// Q4: the Search page, made when it first opens.
     pub search: Option<super::search_host::SearchHost>,
+    /// Visual guides: the cards showing, the tour's step and focus.
+    pub guides: super::guides_host::GuidesHost,
     /// Epic P: Settings › Code (the runtime detection).
     pub code: super::code_host::CodeHost,
     /// Cached views of the sidebars and the center column.
@@ -117,7 +119,7 @@ pub struct ChromeState {
     /// The right panel's drawer is open (compact layout class, where it is not a column).
     pub is_right_drawer_open: bool,
     pub right_sidebar_tab: RightSidebarTab,
-    /// The first-run welcome overlay is showing.
+    /// The onboarding tour is showing.
     pub is_onboarding_open: bool,
 }
 

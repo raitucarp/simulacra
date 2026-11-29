@@ -9,11 +9,12 @@ use super::saved_row::saved_row;
 use super::{SearchAction, SearchEvent, SearchView};
 use crate::theme::ThemeTokens;
 use crate::ui::components::chip::{choice_chip, chip_row};
-use crate::ui::components::{art_state, ArtState};
-use crate::ui::illustration::{EmptyKey, Illustration};
+use crate::ui::components::{art_state, hero_band, ArtState};
+use crate::ui::illustration::{EmptyKey, GuideKey, Illustration};
 use gpui_kit::component::input::Input;
 use gpui_kit::*;
 use crate::ui::features::data::tr;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use rust_i18n::t;
 
 const ROOT_ID: &str = dev_ids::SEARCH;
@@ -48,13 +49,13 @@ fn chips(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
     });
     let label = div().flex_none().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!("search.page.filters").to_string());
     let versions = chip(VERSIONS_ID.to_string(), &t!("search.page.include_versions"), view.include_versions, SearchEvent::ToggleVersions, &view.on_event, theme); // Q6
-    div().flex().items_center().flex_wrap().gap(theme.control_gap).child(label).child(chip_row(theme).children(active).children(quick).child(versions))
+    div().flex().items_center().flex_wrap().gap(theme.control_gap).child(label).child(chip_row(theme).children(active).children(quick).child(versions)).children(coach_mark(CoachMark::SearchFilters, theme))
 }
 
 fn header(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
     let title = div().text_size(theme.font_size_xl).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(t!("search.page.title").to_string());
     let count = (!view.query.is_empty()).then(|| div().text_size(theme.font_size_sm).text_color(theme.text_muted).child(crate::i18n::t_count("search.page.count", view.rows.len())));
-    div().flex().items_baseline().gap(theme.control_gap).child(title).children(count)
+    hero_band(theme).flex().items_baseline().gap(theme.control_gap).child(title).children(count)
 }
 
 fn field(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
@@ -70,7 +71,7 @@ fn results(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
             return div().flex().flex_col().children(rows);
         }
     };
-    let art = Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width);
+    let art = if view.query.is_empty() { Illustration::scene(GuideKey::Search).width(theme.art_compact_width) } else { Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width) };
     div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme))
 }
 

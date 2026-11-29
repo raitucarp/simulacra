@@ -3,7 +3,9 @@
 
 use super::input::ViewInput;
 use crate::theme::ThemeTokens;
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{GuideKey, Illustration};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
@@ -20,9 +22,10 @@ pub fn locked_note(theme: &ThemeTokens) -> Div {
         .child(t!("posts.lock.locked").to_string())
 }
 
-/// A muted line saying why a view is empty.
+/// Why a view is empty, under its illustration.
 pub fn empty_note(key: &str, theme: &ThemeTokens) -> AnyElement {
-    div().p(theme.panel_padding).text_size(theme.font_size_sm).text_color(theme.text_muted).child(t!(key).to_string()).into_any_element()
+    let art = Illustration::scene(GuideKey::Views);
+    div().w_full().p(theme.panel_padding).child(art_note(art, t!(key).to_string(), theme)).into_any_element()
 }
 
 /// A muted section heading (a day, a month, a state).

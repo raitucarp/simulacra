@@ -29,7 +29,7 @@ impl RenderOnce for ComposerModalView {
             .on_mouse_down(MouseButton::Left, move |_ev, window, cx| {
                 (on_close_backdrop)(window, cx);
             })
-            .child(crate::ui::components::observed(self.dialog()))
+            .child(crate::ui::motion::MotionExt::slide_up(crate::ui::components::observed(self.dialog()), MODAL_DIALOG_ID, &self.theme))
     }
 }
 

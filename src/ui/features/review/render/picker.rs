@@ -11,7 +11,9 @@ use crate::domain::review::quiz::piece_text;
 use crate::domain::review::AnchorSide;
 use crate::i18n::t_count;
 use crate::ui::atoms::render_profile_avatar;
+use crate::ui::components::art_note;
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Disableable, Icon, Sizable};
 use gpui_kit::prelude::FluentBuilder;
@@ -42,7 +44,7 @@ impl ReviewPanel {
         let query = self.picker_query(cx);
         let visible = picker.visible(&query);
         let rows: Vec<AnyElement> = visible.iter().enumerate().map(|(index, view)| self.picker_row(picker, index, view, cx).into_any_element()).collect();
-        let empty = rows.is_empty().then(|| caption(tr("review.picker.none"), theme));
+        let empty = rows.is_empty().then(|| art_note(Illustration::empty(EmptyKey::NoResults), tr("review.picker.none"), theme));
         surface(theme)
             .child(block_title(LucideIcon::ListChecks, theme.accent_brand, tr(&format!("{key}_title")), theme))
             .child(caption(tr(&format!("{key}_hint")), theme))

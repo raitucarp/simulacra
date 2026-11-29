@@ -23,6 +23,7 @@ mod today;
 use super::panel::JournalPanel;
 use super::tab::JournalTab;
 use crate::ui::responsive::LayoutClass;
+use crate::ui::motion::MotionExt;
 use gpui_kit::*;
 
 const ROOT_ID: &str = "journal-root";
@@ -43,7 +44,7 @@ impl Render for JournalPanel {
             .flex_col()
             .gap(theme.section_gap)
             .child(self.render_header(class, cx))
-            .child(self.render_tab(class, cx));
+            .child(div().w_full().child(self.render_tab(class, cx)).slide_up(self.tab.key(), &theme));
         let inset = if class.is_compact() { theme.panel_padding_compact } else { theme.panel_padding };
         // Top-aligned: a stretched column would be clipped to the viewport and never scroll.
         root.child(div().id(SCROLL_ID).size_full().overflow_y_scroll().flex().justify_center().items_start().px(inset).py(theme.panel_padding).child(column))

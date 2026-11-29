@@ -79,7 +79,7 @@ pub fn render_similar_sheet(view: &SimilarView, actions: SheetActions, focus: &F
         .items_center()
         .pt(theme.palette_top_offset)
         .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(window, cx))
-        .child(card)
+        .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }
 
 /// The elevated card (clicks inside never reach the scrim).

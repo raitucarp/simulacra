@@ -1,8 +1,10 @@
 //! sRGB color math for theme derivation: mixing, alpha, hue, hex text and WCAG 2.x contrast.
 
 mod hue;
+mod oklab;
 
 pub use hue::with_hue;
+pub use oklab::mix_oklab;
 
 use gpui_kit::Rgba;
 

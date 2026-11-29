@@ -12,6 +12,7 @@ use super::new_menu::render_new_button;
 use super::sections::{render_rail_pins, render_sections};
 use super::LeftSidebarParams;
 use crate::ui::features::command_palette::{spec, CommandId};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -32,7 +33,7 @@ pub fn render_left_sidebar(params: LeftSidebarParams<'_>) -> impl IntoElement {
         .gap(theme.stack_gap)
         .when(is_rail, |top| top.items_center())
         .child(if is_rail { div().child(switcher) } else { div().flex().items_center().gap(theme.spacing_2xs).child(switcher).child(render_collapse_toggle(false, &callbacks, theme)) })
-        .child(if is_rail { div().flex().flex_col().items_center().gap(theme.spacing_2xs).child(new_button).child(search) } else { div().flex().items_center().gap(theme.spacing_2xs).child(new_button).child(search) })
+        .child(if is_rail { div().flex().flex_col().items_center().gap(theme.spacing_2xs).child(new_button).child(search) } else { div().flex().items_center().gap(theme.spacing_2xs).child(new_button).child(search).children(coach_mark(CoachMark::NewMenu, theme)) })
         .child(render_nav_list(state, review_due, is_rail, &callbacks, theme));
     let middle = div().dev_id(SECTIONS_ID).flex_1().min_h_0().overflow_y_scroll().flex().flex_col().pt(theme.stack_gap);
     let middle = if is_rail {

@@ -5,9 +5,11 @@ use super::super::events::JourneyAction;
 use super::super::panel::JourneyPanel;
 use super::super::text::{choice_label, objective_label, progress_text, quest_story, quest_title, reward_text, tr};
 use crate::domain::journey::quests::{Choice, Next, NodeState, QuestNode};
+use crate::theme::Gradient;
 use crate::ui::components::DevId;
 use crate::ui::dev_ids;
-use crate::ui::features::journal::render::common::{caption, control_row, progress_bar, prose, small_button, surface};
+use crate::ui::features::journal::render::common::{caption, control_row, prose, small_button, surface};
+use crate::ui::components::progress_line;
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, JourneyArt};
 use gpui_kit::component::button::ButtonVariants;
@@ -58,7 +60,7 @@ impl JourneyPanel {
                 .text_color(theme.text_secondary)
                 .child(div().min_w_0().child(objective_label(objective)))
                 .child(div().flex_none().child(progress_text(done, objective.count)));
-            div().w_full().flex().flex_col().gap(theme.spacing_2xs).child(label).child(progress_bar(done as f32 / objective.count.max(1) as f32, theme.accent_brand, theme))
+            div().w_full().flex().flex_col().gap(theme.spacing_2xs).child(label).child(progress_line(("journey-objective", i), done as f32 / objective.count.max(1) as f32, Gradient::Journey, theme))
         };
         if state == NodeState::Ahead { Vec::new() } else { node.objectives.iter().enumerate().map(row).collect() }
     }

@@ -67,7 +67,7 @@ impl NewDocument {
 
     /// [`Self::into_document`] with a fresh id, added now.
     pub fn into_new_document(self) -> GroundingDocument {
-        self.into_document(generated_id(DOCUMENT_ID_PREFIX), Timestamp::now())
+        self.into_document(generated_id(DOCUMENT_ID_PREFIX), crate::time::now())
     }
 }
 

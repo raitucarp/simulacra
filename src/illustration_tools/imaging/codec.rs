@@ -4,7 +4,7 @@
 use image::{DynamicImage, ImageReader};
 use std::path::Path;
 
-pub use super::webp::encode_webp;
+pub use super::webp::{encode_webp, encode_webp_lossless};
 
 /// The image at `path`, whatever its format (Flow serves JPEG).
 pub fn open_image(path: &Path) -> Result<DynamicImage, String> {

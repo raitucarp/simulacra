@@ -1,0 +1,94 @@
+[
+  {"id": "tools-post-menu", "page": "guides/post-tools/index.mdx", "subject": "The \"…\" menu of a post.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "snapshot", "id": "tools-post-menu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "tools-actions-submenu", "page": "guides/post-tools/ai-post-actions.mdx", "subject": "Think with AI and its Understand submenu.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Think with AI"},
+      {"do": "snapshot", "id": "tools-actions-submenu", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Understand"},
+      {"do": "snapshot", "id": "menu-post-understand", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Challenge"},
+      {"do": "snapshot", "id": "menu-post-challenge", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Explore"},
+      {"do": "snapshot", "id": "menu-post-explore", "of": "menu", "padding": 12}
+    ]},
+  {"id": "review-post-learn-menu", "page": "guides/review/learn-posts.mdx", "subject": "The Study submenu of a post.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Study"},
+      {"do": "snapshot", "id": "review-post-learn-menu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "tools-collection-submenu", "page": "guides/post-tools/bookmarks-and-collections.mdx", "subject": "Organize and its submenus.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Organize"},
+      {"do": "snapshot", "id": "menu-post-organize", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Add to collection"},
+      {"do": "snapshot", "id": "tools-collection-submenu", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Archive automatically"},
+      {"do": "snapshot", "id": "menu-post-archive-automatically", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Delete automatically"},
+      {"do": "snapshot", "id": "lifecycle-auto-delete-submenu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "tools-audience-submenu", "page": "guides/post-tools/who-can-read.mdx", "subject": "Share & copy and who can read a post.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Share & copy"},
+      {"do": "snapshot", "id": "menu-post-share", "of": "menu", "padding": 12},
+      {"do": "hover", "role": "menu_item", "label": "Who can read this"},
+      {"do": "snapshot", "id": "tools-audience-submenu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "thread-references-menu", "page": "guides/posts/links.mdx", "subject": "The references of a post.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p27"},
+      {"do": "click", "target": "refs-btn-demo_p27", "index": 0},
+      {"do": "snapshot", "id": "thread-references-menu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "view-switcher-thread", "page": "guides/views/index.mdx", "subject": "The view menu of a thread.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "click", "target": "inspector-mode-menu"},
+      {"do": "snapshot", "id": "view-switcher-thread", "of": "menu", "padding": 12}
+    ]},
+  {"id": "shell-new-menu", "page": "getting-started/the-window.mdx", "subject": "The New menu of the sidebar.",
+    "actions": [
+      {"do": "click", "target": "sidebar-new-button"},
+      {"do": "snapshot", "id": "shell-new-menu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "shell-language-popover", "page": "guides/shell/language.mdx", "subject": "The language menu.",
+    "actions": [
+      {"do": "click", "target": "lang-menu-btn"},
+      {"do": "snapshot", "id": "shell-language-popover", "of": "menu", "padding": 12}
+    ]},
+  {"id": "network-popover", "page": "guides/networks.mdx", "subject": "The network menu.",
+    "actions": [
+      {"do": "command", "key": "switch_network"},
+      {"do": "snapshot", "id": "network-popover", "of": "menu", "padding": 12}
+    ]},
+  {"id": "vault-sort-menu", "page": "guides/vault/index.mdx", "subject": "The sort menu of the vault.",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "click", "target": "vault-sort"},
+      {"do": "snapshot", "id": "vault-sort-menu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "composer-more-menu", "page": "", "subject": "The More menu of the composer.",
+    "actions": [
+      {"do": "composer"},
+      {"do": "click", "target": "modal-more-options-btn"},
+      {"do": "snapshot", "id": "composer-more-menu", "of": "menu", "padding": 12}
+    ]},
+  {"id": "shell-app-menu", "page": "", "subject": "The ☰ menu.",
+    "actions": [
+      {"do": "click", "target": "title-bar-app-menu"},
+      {"do": "snapshot", "id": "shell-app-menu", "of": "menu", "padding": 12}
+    ]}
+]

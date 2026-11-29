@@ -8,7 +8,7 @@
 //! Classic draws them).
 
 mod contact;
-mod label;
+pub mod label;
 
 use super::imaging::{alpha_coverage, corners_clear, magenta_share, open_image};
 use super::jsonio::write_json;

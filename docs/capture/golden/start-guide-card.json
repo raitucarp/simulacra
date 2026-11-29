@@ -1,0 +1,17 @@
+{"elements": [
+{"bounds":[8.0,96.0,164.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[212.0,102.0,20.0,20.0],"description":"Help: New","label":"Help: New","path":"gpui_base::button::Button/coach-new_menu","role":"button"},
+{"bounds":[1089.0,249.0,166.0,24.0],"label":"New connection map","path":"gpui_base::button::Button/review-new-map","role":"button"},
+{"bounds":[934.0,249.0,147.0,24.0],"label":"Pick posts to learn","path":"gpui_base::button::Button/review-pick-posts","role":"button"},
+{"bounds":[1263.0,251.0,20.0,20.0],"description":"Help: Making questions","label":"Help: Making questions","path":"gpui_base::button::Button/coach-learn_posts","role":"button"},
+{"bounds":[393.0,531.0,137.0,32.0],"label":"Start review (5)","path":"gpui_base::button::Button/review-start","role":"button"},
+{"bounds":[256.0,46.0,1168.0,154.0],"description":"Pick posts to learn. They become small questions. Try to remember first, then show the answer. Say honestly how it went: that sets the next date.","label":"Remembering with review","path":"review/guide-card","role":"note"},
+{"bounds":[1391.0,59.0,20.0,20.0],"description":"Hide this guide","label":"Hide this guide","path":"gpui_base::button::Button/guide-close","role":"button"},
+{"bounds":[1342.0,163.0,69.0,24.0],"label":"Got it","path":"gpui_base::button::Button/guide-got-it","role":"button"},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

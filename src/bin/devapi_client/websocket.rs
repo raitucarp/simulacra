@@ -2,7 +2,7 @@
 //! client frames, fragmented server messages, ping / pong and close. Enough for the developer
 //! API's JSON-RPC endpoint, without a WebSocket dependency.
 
-use super::client::Result;
+use simulacra::devapi::client::Result;
 use base64::Engine;
 use chacha20poly1305::aead::Generate;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};

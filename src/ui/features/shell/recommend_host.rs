@@ -12,7 +12,6 @@ use crate::state::semantic::{hits_for, SemanticHit};
 use crate::state::{FeedRanking, FeedTab};
 use crate::ui::features::feed::{FeedDiscovery, FeedOrder};
 use gpui_kit::*;
-use jiff::Timestamp;
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
@@ -58,12 +57,12 @@ fn cached<T: Clone>(cache: &Cached<T>, stamp: Stamp, make: impl FnOnce() -> T) -
 impl AppView {
     fn recommend_stamp(&self, model: &str, subject: String) -> Stamp {
         let posts = (self.state.index.revision(), self.state.posts.len(), self.state.engagement);
-        let hour = Timestamp::now().as_second() / SECONDS_PER_HOUR;
+        let hour = crate::time::now().as_second() / SECONDS_PER_HOUR;
         Stamp { posts, vectors: self.semantic.index.len(), model: model.to_owned(), hour, subject }
     }
 
     fn recommender<'a>(&'a self, model: &'a str) -> Recommender<'a> {
-        Recommender { state: &self.state, index: &self.semantic.index, model, now: Timestamp::now() }
+        Recommender { state: &self.state, index: &self.semantic.index, model, now: crate::time::now() }
     }
 
     /// The "For you" ranking while the recommended order is on and "For you" is shown.

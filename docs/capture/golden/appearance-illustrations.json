@@ -1,0 +1,11 @@
+{"elements": [
+{"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
+{"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[430.0,374.0,88.0,24.0],"label":"Copy JSON","path":"gpui_base::button::Button/appearance-copy-json","role":"button"},
+{"bounds":[711.0,374.0,85.0,24.0],"label":"Open file…","path":"gpui_base::button::Button/appearance-open-file","role":"button"},
+{"bounds":[526.0,374.0,89.0,24.0],"label":"Paste JSON","path":"gpui_base::button::Button/appearance-paste-json","role":"button"},
+{"bounds":[1136.0,273.0,94.0,24.0],"label":"Reset layout","path":"gpui_base::button::Button/appearance-reset-layout","role":"button"},
+{"bounds":[623.0,374.0,80.0,24.0],"label":"Save file…","path":"gpui_base::button::Button/appearance-save-file","role":"button"},
+{"bounds":[430.0,670.0,171.0,24.0],"label":"Install pack from file…","path":"gpui_base::button::Button/settings-packs-install-file","role":"button"}
+], "version": 1}

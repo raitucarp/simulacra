@@ -1,5 +1,51 @@
 # Documentation screenshots
 
+## `docs-capture` (the pipeline to use)
+
+`docs-capture` runs the shot lists against the app through its developer API, in Rust like the rest
+of the repository. The app runs in the background on a throw-away profile with demo data and a
+stopped clock, so two runs give the same pictures; the pointer, the keyboard and the windows of the
+desktop are never touched.
+
+```text
+cargo build --features codegen --bin simulacra --bin docs-capture
+cargo run --features codegen --bin docs-capture -- --list
+cargo run --features codegen --bin docs-capture -- --theme both            # publish every docs shot
+cargo run --features codegen --bin docs-capture -- --only tools-post-menu  # publish one
+cargo run --features codegen --bin docs-capture -- --compare               # report what changed, publish nothing
+cargo run --features codegen --bin docs-capture -- --set check --out DIR   # the menu check, into DIR
+```
+
+| Path | What it is |
+|---|---|
+| `shots/run-*.json` | Runnable shots: entries with `actions`. `set` is `docs` (published, the default) or `check` (only looked at). |
+| `public/screenshots/<id>.webp`, `light/<id>.webp` | The dark pictures and their light twins (lossless WebP). |
+| `components/screenshots.json` | The manifest the site reads; a run adds to it. |
+| `capture/golden/<id>.json` | `ui.dump` of each published picture, compared by `--compare`. |
+| `target/docs-capture/` | Contact sheets of the last run and `compare/report.html` (never committed). |
+
+A shot has an `id`, a `subject` (what it must show), a `page`, a `fixture` (`demo`, `busy` or
+`empty`), a `window` size and `actions`:
+
+| `do` | Parameters |
+|---|---|
+| `nav`, `settings`, `command`, `reveal`, `composer`, `palette`, `network`, `close_settings` | `tab`; `tab`; `key`; `post`; `mode`, `post`; `mode`; `id` |
+| `click`, `double_click`, `right_click`, `hover`, `scroll`, `drag`, `open_menu` | an element (`target`, `label`, `role`, `text`, `index`) or `x` and `y` |
+| `type`, `key` | `text`; `keys` |
+| `theme`, `set`, `resize` | `appearance.set`; a preferences `patch`; `width`, `height` |
+| `wait` | `ms`, or an element and `state`, or nothing (until the window holds still) |
+| `mark` | remembers the window for a `change` |
+| `snapshot` | `id`; `of`: `window`, `element`, `region`, `menu` (every open menu) or `change` (since the mark); `padding`; `crop` |
+
+The parameters are the developer API's own. `cargo test --lib docs_capture::` checks every shot: the
+actions parse, and every id, tab, command, post and word they name exists. A right click on a text
+field opens the operating system's own menu, which cannot be captured and holds the app until it is
+closed: leave those out.
+
+## The older scripts
+
+Kept until every old shot is converted or dropped; do not add to them.
+
 Every image in the guide is captured from the real app by replayable scripts, so the whole set can
 be re-shot after a UI change. Windows only (it drives the window with SendInput, captures it with
 `PrintWindow` and finds labels with the built-in Windows OCR engine).

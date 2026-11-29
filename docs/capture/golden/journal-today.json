@@ -1,0 +1,20 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[689.0,789.0,119.0,24.0],"disabled":true,"label":"Save check-in","path":"gpui_base::button::Button/journal-checkin-save","role":"button"},
+{"bounds":[501.0,408.0,135.0,24.0],"label":"Another prompt","path":"gpui_base::button::Button/journal-today-another","role":"button"},
+{"bounds":[744.0,246.0,69.0,24.0],"label":"Open","path":"gpui_base::button::Button/journal-today-open-capsule-0","role":"button"},
+{"bounds":[644.0,408.0,122.0,24.0],"label":"Morning page","path":"gpui_base::button::Button/journal-today-template-0","role":"button"},
+{"bounds":[774.0,408.0,127.0,24.0],"label":"Evening review","path":"gpui_base::button::Button/journal-today-template-1","role":"button"},
+{"bounds":[909.0,408.0,123.0,24.0],"label":"Weekly review","path":"gpui_base::button::Button/journal-today-template-2","role":"button"},
+{"bounds":[373.0,408.0,120.0,24.0],"label":"Write about it","path":"gpui_base::button::Button/journal-today-write","role":"button"},
+{"bounds":[848.0,719.0,440.0,20.0],"label":"Optional, one line","path":"input/input-state","placeholder":"Optional, one line","role":"text_input","value":""},
+{"bounds":[848.0,673.0,440.0,20.0],"label":"Optional, e.g. work, walk","path":"input/input-state#2","placeholder":"Optional, e.g. work, walk","role":"text_input","value":""},
+{"bounds":[848.0,627.0,440.0,20.0],"label":"Optional, e.g. 7.5","path":"input/input-state#3","placeholder":"Optional, e.g. 7.5","role":"text_input","value":""},
+{"bounds":[689.0,759.0,16.0,16.0],"checked":false,"path":"gpui_base::checkbox::Checkbox/journal-support-0","role":"check_box"},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

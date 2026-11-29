@@ -1,0 +1,8 @@
+{"elements": [
+{"bounds":[845.0,338.0,148.0,126.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[849.0,342.0,140.0,26.0],"label":"Add to thread","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[845.0,372.0,148.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[849.0,378.0,140.0,26.0],"label":"Attach link","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[849.0,406.0,140.0,26.0],"label":"Pick image","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[849.0,434.0,140.0,26.0],"label":"Insert hashtag (#)","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false}
+], "version": 1}

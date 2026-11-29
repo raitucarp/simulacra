@@ -18,5 +18,12 @@ pub(super) const METHODS: &[MethodSpec] = &[
     query("posts.get", "One post.", Side::Main, &[req("id", Ty::Str, "Post id.")], Ty::Obj("Post"), rest(Verb::Get, "/posts/{id}")),
     query("networks.list", "Every network.", Side::Main, &[], Ty::List(&NETWORK), rest(Verb::Get, "/networks")),
     mutation("networks.select", "Makes a network the active one.", Side::Main, &[req("id", Ty::Str, "Network id.")], NETWORK, rest(Verb::Put, "/networks/active")),
-    mutation("fixtures.load", "Loads a named demo data set through the store (not implemented yet).", Side::Main, &[req("name", Ty::Str, "Fixture name.")], Ty::Obj("Ack"), rest(Verb::Put, "/fixtures/{name}")),
+    mutation(
+        "fixtures.load",
+        "Replaces the whole vault with a demo data set and shows it: demo, busy or empty. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH (what the vault held before is kept beside it).",
+        Side::Main,
+        &[req("name", Ty::Str, "Fixture name."), opt("now", Ty::Str, "RFC 3339 moment the data is dated from; the app's clock stops there (by default the dates count from now and the clock runs).")],
+        Ty::Obj("Ack"),
+        rest(Verb::Put, "/fixtures/{name}"),
+    ),
 ];

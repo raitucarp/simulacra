@@ -7,6 +7,7 @@ use super::SidebarCallbacks;
 use crate::domain::Profile;
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::render_profile_avatar;
+use crate::ui::components::observed;
 use crate::ui::features::forge::widgets::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{render_menu, MenuItem, MenuSpec, MenuText};
@@ -56,7 +57,7 @@ fn row_menu(row: &ItemRow, callbacks: &SidebarCallbacks) -> MenuSpec {
 
 pub(super) fn render_item_row(row: ItemRow, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> AnyElement {
     let menu = row_menu(&row, callbacks);
-    render_row_body(row, callbacks, theme).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx)).into_any_element()
+    observed(render_row_body(row, callbacks, theme)).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx)).into_any_element()
 }
 
 fn render_row_body(row: ItemRow, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Stateful<Div> {

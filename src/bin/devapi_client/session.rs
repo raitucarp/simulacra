@@ -2,7 +2,7 @@
 //! WebSocket endpoint. Both send the token with `auth` first, then answer calls and collect
 //! server notifications (subscribed events).
 
-use super::client::Result;
+use simulacra::devapi::client::Result;
 use super::websocket::WebSocket;
 use serde_json::{json, Value};
 use simulacra::devapi::tcp::framing::{encode, next_frame, Framing};
@@ -51,7 +51,7 @@ impl Session {
     pub async fn call(&mut self, method: &str, params: Value) -> Result<Value> {
         self.next_id += 1;
         let id = self.next_id;
-        self.send(&super::client::request(id, method, &params)).await?;
+        self.send(&simulacra::devapi::client::request(id, method, &params)).await?;
         loop {
             let message = tokio::time::timeout(REPLY_TIMEOUT, self.receive()).await.map_err(|_| format!("{method}: no reply"))??;
             if message.get("id") == Some(&Value::from(id)) {

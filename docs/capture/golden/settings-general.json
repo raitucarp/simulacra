@@ -1,0 +1,10 @@
+{"elements": [
+{"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
+{"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[1122.0,669.0,108.0,24.0],"label":"Show again","path":"gpui_base::button::Button/settings-row-command.onboarding.replay-run","role":"button"},
+{"bounds":[1136.0,555.0,94.0,24.0],"label":"Last used","path":"gpui_base::button::Button/settings-row-general.default_persona-menu","role":"button"},
+{"bounds":[1150.0,218.0,80.0,24.0],"label":"English","path":"gpui_base::button::Button/settings-row-general.language-menu","role":"button"},
+{"bounds":[1068.0,389.0,162.0,24.0],"label":"Follow the language","path":"gpui_base::button::Button/settings-row-general.number_format-menu","role":"button"},
+{"bounds":[1141.0,612.0,89.0,24.0],"label":"Timeline","path":"gpui_base::button::Button/settings-row-general.startup_screen-menu","role":"button"}
+], "version": 1}

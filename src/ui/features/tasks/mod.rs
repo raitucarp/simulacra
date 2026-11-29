@@ -6,7 +6,7 @@ mod filters;
 #[cfg(test)]
 mod tests;
 
-use crate::ui::components::{art_state, hero_band, ArtState, DevId};
+use crate::ui::components::{art_state, hero_band, observed, ArtState, DevId};
 use crate::ui::illustration::{GuideKey, Illustration};
 use crate::ui::motion::MotionExt;
 use crate::ui::dev_ids;
@@ -26,7 +26,7 @@ use std::rc::Rc;
 
 const ROOT_ID: &str = dev_ids::TASKS;
 const OPEN_ID: &str = "tasks-open-post";
-const CARD_ID: &str = "tasks-card";
+const CARD_ID: &str = dev_ids::TASK_CARD;
 const ENTER_ID: &str = "tasks-enter";
 
 /// Everything the Tasks page asks the shell to do.
@@ -86,8 +86,8 @@ fn task_card(row: &TaskRow, state: &AppState, on_event: &TasksAction, theme: &Th
     let body = render_task_row(&row.entry, row.post_id.as_str(), row.written, state, theme, &BodyLinks::default(), Some(toggle));
     let menu = task_menu(row, on_event);
     let card_id = SharedString::from(format!("{CARD_ID}-{}-{}", row.post_id, row.entry.index));
-    div().id(card_id).w_full().flex().flex_col().gap(theme.spacing_3xs).py(theme.spacing_xs).border_b(theme.border_width_hairline).border_color(theme.border_subtle).child(body).child(open_line(row, state, on_event, theme))
-        .context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
+    let card = div().id(card_id).w_full().flex().flex_col().gap(theme.spacing_3xs).py(theme.spacing_xs).border_b(theme.border_width_hairline).border_color(theme.border_subtle).child(body).child(open_line(row, state, on_event, theme));
+    observed(card).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
 }
 
 /// The page: a header with the count, the filters, then the list (or why it is empty).

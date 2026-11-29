@@ -1,0 +1,16 @@
+{"elements": [
+{"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
+{"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[1151.0,249.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-ci","role":"button"},
+{"bounds":[1151.0,301.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-fa","role":"button"},
+{"bounds":[1151.0,353.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-fa6","role":"button"},
+{"bounds":[1151.0,665.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-fi","role":"button"},
+{"bounds":[1151.0,769.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-gi","role":"button"},
+{"bounds":[1151.0,613.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-go","role":"button"},
+{"bounds":[1151.0,405.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-io","role":"button"},
+{"bounds":[1151.0,457.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-io5","role":"button"},
+{"bounds":[1151.0,717.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-lu","role":"button"},
+{"bounds":[1151.0,509.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-md","role":"button"},
+{"bounds":[1151.0,561.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-ti","role":"button"}
+], "version": 1}

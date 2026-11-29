@@ -9,7 +9,6 @@ use crate::domain::PostId;
 use super::learning_events::learning_post_ids;
 use crate::ui::features::review::learning::LearningData;
 use crate::ui::features::review::{PickerMode, PostView, PostViews, ReviewData, ReviewEvent, ReviewPanel};
-use jiff::Timestamp;
 use jiff::civil::Date;
 use gpui_kit::*;
 use std::collections::HashMap;
@@ -64,7 +63,7 @@ impl AppView {
     fn apply_review_answer(&mut self, answer: Answer, cx: &mut Context<Self>) {
         let Some(item) = self.review.deck.item(&answer.item_id).cloned() else { return };
         let policy = learning_policy(&self.state.preferences().learning).1;
-        let (item, entry) = apply_answer(&item, &answer, Timestamp::now(), review_today(), &policy);
+        let (item, entry) = apply_answer(&item, &answer, crate::time::now(), review_today(), &policy);
         if let Some(db) = &self.state.db {
             let _ = db.save_review_items(vec![item.clone()]);
             let _ = db.append_review_entry(entry.clone());

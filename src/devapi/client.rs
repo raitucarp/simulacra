@@ -1,8 +1,9 @@
-//! The HTTP side of the client: discovery, REST, JSON-RPC over HTTP, GraphQL and snapshots.
+//! A client of a running app's API (codegen builds: `devapi-client` and `docs-capture`):
+//! discovery, REST, JSON-RPC over HTTP, GraphQL and snapshots.
 
 use serde_json::{json, Value};
-use simulacra::devapi::config::DISCOVERY_FILE;
-use simulacra::storage::db::location::{resolve_db_path, Platform};
+use crate::devapi::config::DISCOVERY_FILE;
+use crate::storage::db::location::{resolve_db_path, Platform};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 

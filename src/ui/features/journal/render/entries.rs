@@ -8,6 +8,8 @@ use super::confirm::DeleteKind;
 use crate::domain::journal::search::{excerpt_around, search_entries};
 use crate::domain::journal::templates::Template;
 use crate::domain::journal::JournalEntry;
+use crate::ui::components::observed;
+use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{render_menu, MenuItem, MenuSection, MenuSpec, MenuText};
 use crate::ui::responsive::LayoutClass;
@@ -20,7 +22,7 @@ const TEMPLATE_ID: &str = "journal-new-template";
 const EDIT_ID: &str = "journal-entry-edit";
 const POST_ID: &str = "journal-entry-post";
 const DELETE_ID: &str = "journal-entry-delete";
-const ROW_ID: &str = "journal-entry-row";
+const ROW_ID: &str = dev_ids::JOURNAL_ENTRY_ROW;
 /// Characters on each side of a search hit in a result's excerpt.
 const EXCERPT_RADIUS: usize = 90;
 
@@ -83,7 +85,7 @@ impl JournalPanel {
         let delete = ghost_button((DELETE_ID, index), LucideIcon::Trash, tr("journal.entry.delete")).on_click(self.confirm_delete(DeleteKind::Entry, delete_id, cx));
         let meta = format!("{}{}{}", day_label(entry.day), crate::i18n::COUNT_SEPARATOR, t!("journal.entry.words", count = entry.word_count()));
         let menu = self.entry_menu(entry, cx);
-        div()
+        let row = div()
             .id((ROW_ID, index))
             .w_full()
             .pt(theme.stack_gap)
@@ -95,8 +97,7 @@ impl JournalPanel {
             .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(entry.title()))
             .child(caption(meta, theme))
             .child(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(excerpt_around(entry, query, EXCERPT_RADIUS)))
-            .child(control_row(theme).child(edit).child(post).child(delete))
-            .context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
-            .into_any_element()
+            .child(control_row(theme).child(edit).child(post).child(delete));
+        observed(row).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx)).into_any_element()
     }
 }

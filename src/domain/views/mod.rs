@@ -46,10 +46,10 @@ keyed_enum! {
         Branches => "branches",
         /// N10: each series with its parts in order and its progress.
         Series => "series",
-        /// N13: the claims due for a check, the one due longest first.
-        StillTrue => "still_true",
         /// N16: each lens fan of a thread, its replies side by side.
         LensFan => "lens_fan",
+        /// N13: the claims due for a check, the one due longest first.
+        StillTrue => "still_true",
         /// N17: the terms the posts define, with their definitions.
         Glossary => "glossary",
         /// N18: the questions still open, the one asked longest ago first.

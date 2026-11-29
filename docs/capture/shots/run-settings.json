@@ -1,0 +1,113 @@
+[
+  {"id": "settings-general", "page": "guides/settings/general.mdx", "subject": "The general pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "general"},
+      {"do": "snapshot", "id": "settings-general", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "appearance-pane", "page": "guides/appearance/index.mdx", "subject": "The appearance pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null, "guides": null}}},
+      {"do": "settings", "tab": "appearance"},
+      {"do": "click", "target": "settings-modal-dialog/guide-got-it"},
+      {"do": "snapshot", "id": "appearance-pane", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-reading-writing", "page": "guides/settings/reading-writing.mdx", "subject": "The reading_writing pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "reading_writing"},
+      {"do": "snapshot", "id": "settings-reading-writing", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-ai-provider", "page": "guides/settings/ai-and-models.mdx", "subject": "The ai_models pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "ai_models"},
+      {"do": "snapshot", "id": "settings-ai-provider", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-embeddings", "page": "guides/settings/embeddings.mdx", "subject": "The embeddings pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "embeddings"},
+      {"do": "snapshot", "id": "settings-embeddings", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-images", "page": "guides/settings/images.mdx", "subject": "The images pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "images"},
+      {"do": "snapshot", "id": "settings-images", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-agents", "page": "guides/settings/agents-and-simulation.mdx", "subject": "The agents pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "agents"},
+      {"do": "snapshot", "id": "settings-agents", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-learning", "page": "guides/settings/learning.mdx", "subject": "The learning pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "learning"},
+      {"do": "snapshot", "id": "settings-learning", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-journey", "page": "", "subject": "The journey pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "journey"},
+      {"do": "snapshot", "id": "settings-journey", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-import", "page": "guides/settings/import.mdx", "subject": "The import pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "import"},
+      {"do": "snapshot", "id": "settings-import", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-privacy-data", "page": "guides/settings/privacy-and-data.mdx", "subject": "The privacy_data pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "privacy_data"},
+      {"do": "snapshot", "id": "settings-privacy-data", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-notifications", "page": "guides/settings/notifications.mdx", "subject": "The notifications pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "notifications"},
+      {"do": "snapshot", "id": "settings-notifications", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-shortcuts", "page": "", "subject": "The shortcuts pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "shortcuts"},
+      {"do": "snapshot", "id": "settings-shortcuts", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-code", "page": "guides/settings/code.mdx", "subject": "The code pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "code"},
+      {"do": "snapshot", "id": "settings-code", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "appearance-icon-sets", "page": "guides/appearance/icon-sets.mdx", "subject": "The symbols pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "symbols"},
+      {"do": "snapshot", "id": "appearance-icon-sets", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "appearance-licences", "page": "guides/appearance/icon-sets.mdx", "subject": "The licences pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "licences"},
+      {"do": "snapshot", "id": "appearance-licences", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "settings-advanced", "page": "guides/settings/shortcuts-and-advanced.mdx", "subject": "The advanced pane of Settings.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "advanced"},
+      {"do": "snapshot", "id": "settings-advanced", "of": "element", "target": "settings-modal-dialog"}
+    ]},
+  {"id": "appearance-illustrations", "page": "", "subject": "Settings › Appearance on its illustration packs.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "appearance"},
+      {"do": "scroll", "x": 900, "y": 600, "deltaY": -20000},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "appearance-illustrations", "of": "element", "target": "settings-modal-dialog"}
+    ]}
+]

@@ -31,16 +31,30 @@ impl AppRoot {
     /// Builds the shell and hands the kit its theme; the cover starts fading on the first
     /// frame the window actually paints.
     pub fn new(state: AppState, window: &mut Window, cx: &mut Context<Self>) -> Self {
+        let app = Self::shell(state, window, cx);
+        cx.on_next_frame(window, |this, window, cx| this.reveal(window, cx));
+        Self { app, cover: Cover::Up }
+    }
+
+    /// A new shell around `state`, announced to the kit's theme and the developer API.
+    fn shell(state: AppState, window: &mut Window, cx: &mut Context<Self>) -> Entity<AppView> {
         let app = cx.new(|cx| AppView::with_state(state, window, cx));
         let theme = app.read(cx).theme.clone();
         crate::theme::sync_kit_theme(&theme, cx);
         #[cfg(feature = "dev-api")]
         {
             let (prefs, database) = (app.read(cx).state.preferences().clone(), app.read(cx).state.db.as_ref().map(|vault| vault.path()));
-            crate::devapi::host::attach(window.window_handle(), app.downgrade(), &prefs, database, cx);
+            let main = crate::devapi::host::MainWindow { handle: window.window_handle(), root: cx.weak_entity(), view: app.downgrade() };
+            crate::devapi::host::attach(main, &prefs, database, cx);
         }
-        cx.on_next_frame(window, |this, window, cx| this.reveal(window, cx));
-        Self { app, cover: Cover::Up }
+        app
+    }
+
+    /// Puts a new shell around `state` in the place of the one shown (demo data was loaded).
+    pub fn replace(&mut self, state: AppState, window: &mut Window, cx: &mut Context<Self>) {
+        self.app = Self::shell(state, window, cx);
+        self.cover = Cover::Gone;
+        cx.notify();
     }
 
     /// The shell.
@@ -49,6 +63,9 @@ impl AppRoot {
     }
 
     fn reveal(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.cover == Cover::Gone {
+            return; // demo data was loaded before the first frame
+        }
         self.set_cover(Cover::Fading, cx);
         let fade = if cx.reduce_motion() { std::time::Duration::ZERO } else { millis(self.app.read(cx).theme.splash_fade_duration_ms) };
         cx.spawn_in(window, async move |this, cx| {

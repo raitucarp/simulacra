@@ -13,7 +13,8 @@ use gpui_kit::{Context, Styled, Window};
 
 /// `menu` filled from `spec`: its sections apart by separators, each under its label.
 pub fn render_menu(menu: PopupMenu, spec: &MenuSpec, window: &mut Window, cx: &mut Context<PopupMenu>) -> PopupMenu {
-    let mut menu = menu.check_side(Side::Right).scrollable(spec.scrollable);
+    // A menu that fits must not scroll: the kit would open it a few pixels down, at its tick.
+    let mut menu = menu.check_side(Side::Right).scrollable(spec.scrollable && !spec.fits(window));
     if let Some(width) = spec.min_width {
         menu = menu.min_w(width);
     }

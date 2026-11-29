@@ -34,7 +34,7 @@ impl AppView {
     /// The title-bar badge (`DEV API · :47613`) while the server runs.
     pub(crate) fn dev_api_badge(&self, cx: &App) -> Option<String> {
         #[cfg(feature = "dev-api")]
-        return crate::devapi::host::status(cx).running.map(|(http, _)| t!("devapi.badge", port = http).to_string());
+        return crate::devapi::host::status(cx).running.filter(|_| !crate::ui::features::splash::launch::LaunchMode::current().is_background()).map(|(http, _)| t!("devapi.badge", port = http).to_string());
         #[cfg(not(feature = "dev-api"))]
         {
             let _ = cx;

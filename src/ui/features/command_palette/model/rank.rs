@@ -16,6 +16,10 @@ const USE_BONUS: i32 = 3;
 const MAX_USE_BONUS: i32 = 30;
 /// A match found only in the keywords ranks this much below a title match.
 const KEYWORD_PENALTY: i32 = 24;
+/// Added to a screen whose name is being typed (from this many letters on): going somewhere by
+/// its name comes first, also with "Go to" before it.
+const SCREEN_BONUS: i32 = 30;
+const SCREEN_NAME_LETTERS: usize = 3;
 /// Most skipped characters per matched one before a title match counts as noise.
 const MAX_GAP_PER_CHAR: usize = 3;
 
@@ -84,13 +88,20 @@ fn holds_literally(title: &str, text: &str) -> bool {
     text.split_whitespace().all(|word| title.contains(&word.to_lowercase()))
 }
 
+/// [`SCREEN_BONUS`] when `text` starts a word of a screen's title.
+fn screen_bonus(item: &PaletteItem, text: &str) -> i32 {
+    let named = item.group == PaletteGroup::Screens && text.chars().count() >= SCREEN_NAME_LETTERS;
+    let text = text.to_lowercase();
+    if named && item.title.to_lowercase().split_whitespace().any(|word| word.starts_with(&text)) { SCREEN_BONUS } else { 0 }
+}
+
 /// Title match (highlighted, compact; literal for prose) or keyword match (a literal
 /// substring, lower), plus the use bonus.
 fn score_item(item: &PaletteItem, text: &str, history: &PaletteHistory) -> Option<(i32, Vec<usize>)> {
     let title = fuzzy_match(text, &item.title)
         .filter(|found| is_compact(&found.positions))
         .filter(|_| !is_prose(item.group) || holds_literally(&item.title, text))
-        .map(|found| (found.score, found.positions));
+        .map(|found| (found.score + screen_bonus(item, text), found.positions));
     let keywords = || {
         let literal = item.keywords.to_lowercase().contains(&text.to_lowercase());
         literal.then(|| fuzzy_match(text, &item.keywords)).flatten().map(|found| (found.score - KEYWORD_PENALTY, Vec::new()))

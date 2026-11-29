@@ -42,7 +42,7 @@ impl JourneyPanel {
         let tiles = sorted.into_iter().map(|award| self.award_tile(award));
         surface(theme)
             .child(div().w_full().flex().justify_between().child(block_title(icon, theme.warning, tr(title), theme)).child(caption(count, theme)))
-            .child(div().w_full().flex().flex_wrap().gap(theme.control_gap).children(tiles))
+            .child(div().w_full().flex().flex_wrap().justify_center().gap(theme.control_gap).children(tiles))
     }
 
     /// Count reached and needed, and how the award is earned.

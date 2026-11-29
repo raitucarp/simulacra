@@ -29,13 +29,13 @@ pub(super) const fn portrait(class: JourneyClass) -> ClassKey {
 impl JourneyPanel {
     pub(super) fn render_character(&self, class: LayoutClass, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = &self.theme;
+        let left = div().w_full().flex().flex_col().gap(theme.section_gap).child(self.sheet(class)).child(self.rhythm_card());
         div()
             .w_full()
             .flex()
             .flex_col()
             .gap(theme.section_gap)
-            .child(card_pair(self.sheet(class), self.attributes_card(), theme))
-            .child(self.rhythm_card())
+            .child(card_pair(left, self.attributes_card(), theme))
             .child(self.class_card(cx))
     }
 

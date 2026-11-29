@@ -50,6 +50,7 @@ guide_screens! {
     Saved => "saved", GuideArt::Guide(GuideKey::Saved), [I::Bookmark, I::Folder];
     Journal => "journal", GuideArt::Spot(SpotKey::Journal), [I::Lock, I::HeartPulse, I::Timer, I::Mail];
     Review => "review", GuideArt::Spot(SpotKey::Memory), [I::GraduationCap, I::Eye, I::Calendar];
+    Journey => "journey", GuideArt::Spot(SpotKey::Atlas), [I::Compass, I::Waypoints, I::Sprout, I::Lock];
     Arena => "arena", GuideArt::Spot(SpotKey::Debate), [I::Swords, I::FlaskConical, I::Cpu];
     Agents => "agents", GuideArt::Settings("agents"), [I::UserPlus, I::Users, I::Zap];
     Personas => "personas", GuideArt::Spot(SpotKey::Ideas), [I::UserCheck, I::Repeat, I::UserPlus];
@@ -79,6 +80,7 @@ impl GuideScreen {
             NavigationTab::Review => Self::Review,
             NavigationTab::Insights => Self::Insights,
             NavigationTab::Journal => Self::Journal,
+            NavigationTab::Journey => Self::Journey,
             NavigationTab::Arena => Self::Arena,
             NavigationTab::Tasks => Self::Tasks,
             NavigationTab::Search => Self::Search,

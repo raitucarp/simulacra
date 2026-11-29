@@ -4,7 +4,7 @@
 use super::super::panel::JourneyPanel;
 use super::super::tab::JourneyTab;
 use super::super::text::{class_title, tr};
-use crate::ui::components::{observed, segment_pill, segmented_track, Segment};
+use crate::ui::components::{hero_band, observed, segment_pill, segmented_track, Segment};
 use crate::ui::dev_ids;
 use crate::ui::features::journal::render::common::caption;
 use crate::ui::icons::LucideIcon;
@@ -34,7 +34,7 @@ impl JourneyPanel {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .child(div().flex().items_center().gap(theme.section_gap).when(!class.is_compact(), |row| row.child(art)).child(titles))
+            .child(hero_band(theme).flex().items_center().gap(theme.section_gap).when(!class.is_compact(), |row| row.child(art)).child(titles))
             .child(self.render_tabs(class, cx))
     }
 

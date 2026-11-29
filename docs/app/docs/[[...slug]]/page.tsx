@@ -1,9 +1,12 @@
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import { Lightbox } from 'fumadocs-ui/components/image-zoom';
+import { DocsBody, DocsPage } from 'fumadocs-ui/layouts/notebook/page';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { getMDXComponents } from '@/mdx-components';
+import { PageEnd, PageHeader } from '@/components/page-parts';
+import { pageLook } from '@/lib/page-look';
 import { source } from '@/lib/source';
+import { getMDXComponents } from '@/mdx-components';
 
 interface PageProps {
   params: Promise<{ slug?: string[] }>;
@@ -17,12 +20,21 @@ export default async function Page(props: PageProps) {
   const MDX = page.data.body;
 
   return (
-    <DocsPage toc={page.data.toc} full={page.data.full} tableOfContent={{ style: 'clerk' }}>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      <DocsDescription className="mb-2 text-[15px] leading-relaxed md:text-base">{page.data.description}</DocsDescription>
+    <DocsPage
+      key={page.url}
+      className="sim-page"
+      toc={page.data.toc}
+      full={page.data.full}
+      tableOfContent={{ style: 'clerk' }}
+      footer={{ enabled: false }}
+    >
+      <PageHeader title={page.data.title} description={page.data.description} {...pageLook(page)} />
       <DocsBody>
-        <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+        <Lightbox>
+          <MDX components={getMDXComponents({ a: createRelativeLink(source, page) })} />
+        </Lightbox>
       </DocsBody>
+      <PageEnd url={page.url} />
     </DocsPage>
   );
 }

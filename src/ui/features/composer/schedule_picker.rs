@@ -2,6 +2,7 @@
 //! field (local time, `2026-11-22 09:00`), one-click presets, and a line saying when the
 //! thread goes out or why the typed moment cannot be used.
 
+use crate::ui::dev_ids;
 use crate::domain::post::schedule::{format_moment, SchedulePreset, ScheduleProblem};
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
@@ -20,7 +21,7 @@ pub type PresetCallback = Rc<dyn Fn(SchedulePreset, &mut Window, &mut App) + 'st
 pub type ScheduleAction = Rc<dyn Fn(&mut Window, &mut App) + 'static>;
 
 const BUTTON_ID: &str = "composer-schedule";
-const CLEAR_ID: &str = "composer-schedule-clear";
+const CLEAR_ID: &str = dev_ids::COMPOSER_SCHEDULE_CLEAR;
 const PRESET_ID: &str = "composer-schedule-preset";
 
 /// The open picker.

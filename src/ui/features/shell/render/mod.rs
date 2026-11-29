@@ -17,6 +17,7 @@ mod workspace;
 
 use super::binder::Binder;
 use super::view::AppView;
+use crate::ui::components::DevId;
 use crate::ui::keymap::SHELL_KEY_CONTEXT;
 use crate::ui::render_stats;
 use crate::ui::responsive::LayoutClass;
@@ -44,8 +45,8 @@ impl Render for AppView {
             .on_key_down(cx.listener(Self::on_shell_key))
             .flex()
             .flex_col();
-        self.with_import_listeners(self.with_activity_listeners(root, cx), cx) // X4: activity keeps unlocked posts open
-            .child(self.title_bar(&bind))
+        let shell = self.with_import_listeners(self.with_activity_listeners(root, cx), cx) // X4: activity keeps unlocked posts open
+            .child(self.title_bar(&bind, cx))
             // Fully Resizable Multi-Column Layout Container
             .child(div().w_full().flex_1().min_h_0().overflow_hidden().child(columns))
             .children(self.right_drawer(&bind, class))
@@ -55,15 +56,15 @@ impl Render for AppView {
             .children(self.welcome_overlay(&bind))
             .children(self.indexing_indicator(&bind))
             .children(self.similar_sheet(&bind))
-            .children(self.post_actions_sheet(&bind)).children(self.atomic_sheet_overlay(&bind))
-            .children(self.image_ideas_sheet(&bind))
+            .children(self.post_actions_sheet(&bind)).children(self.atomic_sheet_overlay(&bind)).children(self.image_ideas_sheet(&bind))
             .children(self.palette.palette.clone())
             .children(self.shortcut_sheet(&bind))
             .children(self.import_sheet(&bind, cx))
             .children(self.capture_box(&bind))
             .children(self.learn_sheet(cx))
             .children(self.drop_hint(cx))
-            .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)) // sb F2; X4
+            .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)); // sb F2; X4
+        div().dev_id(crate::ui::dev_ids::SHELL).size_full().child(shell) // WS1
     }
 }
 

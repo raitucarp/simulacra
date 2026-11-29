@@ -16,9 +16,8 @@ impl AppView {
 
     /// Runs `id`; planned commands do nothing until a later wave implements them.
     pub(crate) fn run_command(&mut self, id: CommandId, window: &mut Window, cx: &mut Context<Self>) {
-        if !spec(id).is_runnable() {
-            return;
-        }
+        if !spec(id).is_runnable() { return; }
+        crate::devapi::hooks::command_run(id.wire_key()); // WS1: reported to developer API subscribers
         match id {
             CommandId::GoTimeline => self.select_nav(NavigationTab::Timeline, window, cx),
             CommandId::GoKnowledge => self.select_nav(NavigationTab::Knowledge, window, cx),

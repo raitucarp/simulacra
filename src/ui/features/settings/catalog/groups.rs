@@ -94,6 +94,10 @@ const NOTIFICATIONS: &[SettingsGroup] = &[group(
 const SHORTCUTS: &[SettingsGroup] = &[group("keymap", &[Action(Cmd::OpenKeymap)])];
 const ADVANCED: &[SettingsGroup] = &[
     group("diagnostics", &[Field(F::Advanced(Adv::LogLevel)), Field(F::Advanced(Adv::DeveloperOptions))]),
+    group("developer_api", &[ // WS1
+        Field(F::Advanced(Adv::DevApi)), Embedded(Pane::DevApiStatus), Field(F::Advanced(Adv::DevApiHttpPort)), Field(F::Advanced(Adv::DevApiTcpPort)),
+        Action(Cmd::CopyDevApiToken), Action(Cmd::RegenerateDevApiToken), Action(Cmd::OpenDevApiExplorer),
+    ]),
     group("reset", &[Action(Cmd::ResetAll)]),
 ];
 

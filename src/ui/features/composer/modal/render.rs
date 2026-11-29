@@ -1,5 +1,6 @@
 //! Modal shell: scrim backdrop and the dialog stacking header, context, thread, notice and footer.
 
+use crate::ui::components::DevId;
 use super::super::consts::{MODAL_BACKDROP_ID, MODAL_DIALOG_ID};
 use super::super::feeling_bar::feeling_row;
 use super::super::lock_picker::lock_row;
@@ -17,7 +18,7 @@ impl RenderOnce for ComposerModalView {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
         let on_close_backdrop = self.callbacks.on_close.clone();
         div()
-            .id(MODAL_BACKDROP_ID)
+            .dev_id(MODAL_BACKDROP_ID)
             .absolute()
             .inset_0()
             .occlude()
@@ -28,7 +29,7 @@ impl RenderOnce for ComposerModalView {
             .on_mouse_down(MouseButton::Left, move |_ev, window, cx| {
                 (on_close_backdrop)(window, cx);
             })
-            .child(self.dialog())
+            .child(crate::ui::components::observed(self.dialog()))
     }
 }
 

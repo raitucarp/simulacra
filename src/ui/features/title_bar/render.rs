@@ -6,6 +6,8 @@ use gpui_kit::{
     div, App, InteractiveElement, IntoElement, ParentElement, RenderOnce, Styled, Window,
     WindowControlArea,
 };
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use rust_i18n::t;
 
 impl RenderOnce for AppTitleBar {
@@ -24,6 +26,7 @@ impl RenderOnce for AppTitleBar {
         };
 
         div()
+            .dev_id(dev_ids::TITLE_BAR)
             .w_full()
             .h(theme.titlebar_height)
             .bg(theme.bg_card)
@@ -37,6 +40,7 @@ impl RenderOnce for AppTitleBar {
             .child(render_brand_section(self.on_toggle_left_sidebar, self.app_menu, active_net_name, &theme))
             // 2. Center Draggable Area
             .child(div().flex_1().h_full().window_control_area(WindowControlArea::Drag))
+            .children(self.dev_badge.map(|text| super::dev_badge::render_dev_badge(text, &theme)))
             // 3. Right Section: PanelRight Toggle + Language + Settings + Window Controls
             .child(render_action_cluster(
                 callbacks,

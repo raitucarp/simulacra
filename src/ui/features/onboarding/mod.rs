@@ -2,6 +2,8 @@
 //! is, and the primary action opens the Agent Forge to create the first thinker. Skipping
 //! (or the scrim) dismisses it; both are remembered by the host.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
@@ -12,9 +14,9 @@ use rust_i18n::t;
 use std::rc::Rc;
 
 const BACKDROP_ID: &str = "onboarding-backdrop";
-const DIALOG_ID: &str = "onboarding-dialog";
-const START_ID: &str = "onboarding-start";
-const SKIP_ID: &str = "onboarding-skip";
+const DIALOG_ID: &str = dev_ids::ONBOARDING;
+const START_ID: &str = dev_ids::ONBOARDING_START;
+const SKIP_ID: &str = dev_ids::ONBOARDING_SKIP;
 const TITLE_KEY: &str = "onboarding.title";
 const SUBTITLE_KEY: &str = "onboarding.subtitle";
 const REPLAY_HINT_KEY: &str = "onboarding.replay_hint";
@@ -104,7 +106,7 @@ impl RenderOnce for WelcomeOverlay {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
         let theme = self.theme.clone();
         let dialog = div()
-            .id(DIALOG_ID)
+            .dev_id(DIALOG_ID)
             .w(theme.onboarding_width)
             .p(theme.panel_padding)
             .flex()

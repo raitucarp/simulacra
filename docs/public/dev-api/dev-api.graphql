@@ -1,0 +1,1700 @@
+"""
+Acknowledges a command.
+"""
+type Ack {
+	"""
+	Whether it was done.
+	"""
+	ok: Boolean
+	"""
+	What happened.
+	"""
+	message: String
+}
+
+"""
+A gpui action.
+"""
+type Action {
+	"""
+	Action name (`namespace::Name`).
+	"""
+	name: String
+}
+
+"""
+The running app.
+"""
+type AppInfo {
+	"""
+	Product name.
+	"""
+	name: String
+	"""
+	App version.
+	"""
+	version: String
+	"""
+	Process id.
+	"""
+	pid: Int
+	"""
+	windows, macos or linux.
+	"""
+	os: String
+	"""
+	A debug build.
+	"""
+	debug: Boolean
+	"""
+	Interface language code.
+	"""
+	locale: String
+	"""
+	Id of the active network.
+	"""
+	activeNetwork: String
+	"""
+	Open windows.
+	"""
+	windowCount: Int
+	"""
+	RFC 3339 start time.
+	"""
+	startedAt: String
+}
+
+"""
+Theme, density, language and motion.
+"""
+type Appearance {
+	"""
+	dark, light or system.
+	"""
+	mode: String
+	"""
+	Active palette id.
+	"""
+	palette: String
+	"""
+	compact, comfortable or cozy.
+	"""
+	density: String
+	"""
+	small, default or large.
+	"""
+	typeScale: String
+	"""
+	Interface language code.
+	"""
+	locale: String
+	"""
+	Reduced motion.
+	"""
+	reducedMotion: Boolean
+	"""
+	Palette ids.
+	"""
+	palettes: [String]
+	"""
+	Mode ids.
+	"""
+	modes: [String]
+	"""
+	Density ids.
+	"""
+	densities: [String]
+	"""
+	Language codes.
+	"""
+	locales: [String]
+}
+
+"""
+A rectangle in logical pixels (window coordinates).
+"""
+type Bounds {
+	"""
+	Left.
+	"""
+	x: Float
+	"""
+	Top.
+	"""
+	y: Float
+	"""
+	Width.
+	"""
+	width: Float
+	"""
+	Height.
+	"""
+	height: Float
+}
+
+"""
+What this build and platform can do.
+"""
+type Capabilities {
+	"""
+	API version.
+	"""
+	apiVersion: String
+	"""
+	Endpoint URLs and ports.
+	"""
+	transports: JSON
+	"""
+	Snapshot support and formats.
+	"""
+	snapshots: JSON
+	"""
+	Every method name.
+	"""
+	methods: [String]
+	"""
+	Event kinds.
+	"""
+	events: [String]
+	"""
+	Request limits.
+	"""
+	limits: JSON
+}
+
+"""
+A palette command.
+"""
+type Command {
+	"""
+	Wire key.
+	"""
+	key: String
+	"""
+	Localized title.
+	"""
+	title: String
+	"""
+	screen or action.
+	"""
+	kind: String
+	"""
+	Does something.
+	"""
+	runnable: Boolean
+	"""
+	Offered by the palette.
+	"""
+	listed: Boolean
+}
+
+"""
+Expected versus actual UI.
+"""
+type Diff {
+	"""
+	No differences.
+	"""
+	equal: Boolean
+	"""
+	Differences, by path.
+	"""
+	differences: [Difference]
+	"""
+	Counts per kind.
+	"""
+	summary: JSON
+}
+
+"""
+One difference between an expected and the actual UI dump.
+"""
+type Difference {
+	"""
+	Stable element path.
+	"""
+	path: String
+	"""
+	missing, unexpected or changed.
+	"""
+	kind: String
+	"""
+	Changed field.
+	"""
+	field: String
+	"""
+	Expected value.
+	"""
+	expected: JSON
+	"""
+	Actual value.
+	"""
+	actual: JSON
+}
+
+"""
+A registered UI element from the last frame.
+"""
+type Element {
+	"""
+	Element path (segments joined by `/`).
+	"""
+	path: String
+	"""
+	Last path segment.
+	"""
+	id: String
+	"""
+	Accessibility role.
+	"""
+	role: String
+	"""
+	Accessibility label.
+	"""
+	label: String
+	"""
+	Accessibility value.
+	"""
+	value: String
+	"""
+	Accessibility description.
+	"""
+	description: String
+	"""
+	Placeholder.
+	"""
+	placeholder: String
+	"""
+	Text painted inside.
+	"""
+	text: String
+	"""
+	Checked.
+	"""
+	checked: Boolean
+	"""
+	Selected.
+	"""
+	selected: Boolean
+	"""
+	Expanded.
+	"""
+	expanded: Boolean
+	"""
+	Disabled.
+	"""
+	disabled: Boolean
+	"""
+	Painted inside the window.
+	"""
+	visible: Boolean
+	"""
+	Holds (or contains) keyboard focus.
+	"""
+	focused: Boolean
+	"""
+	Bounds (logical).
+	"""
+	bounds: Bounds
+	"""
+	Path length.
+	"""
+	depth: Int
+}
+
+"""
+Something that happened in the app.
+"""
+type Event {
+	"""
+	Sequence number.
+	"""
+	seq: Int
+	"""
+	navigation, command, appearance, toast…
+	"""
+	kind: String
+	"""
+	RFC 3339 time.
+	"""
+	at: String
+	"""
+	Details.
+	"""
+	data: JSON
+}
+
+"""
+An event subscription of a streaming session.
+"""
+type EventSubscription {
+	"""
+	Subscription id.
+	"""
+	subscription: String
+	"""
+	Kinds delivered (all when empty).
+	"""
+	kinds: [String]
+}
+
+"""
+Liveness of the server and the UI thread.
+"""
+type Health {
+	"""
+	Healthy.
+	"""
+	ok: Boolean
+	"""
+	Server uptime.
+	"""
+	uptimeMs: Int
+	"""
+	UI thread round trip.
+	"""
+	mainThreadMs: Int
+}
+
+"""
+A dispatched input.
+"""
+type InputResult {
+	"""
+	Input kind.
+	"""
+	action: String
+	"""
+	Pointer x (logical).
+	"""
+	x: Float
+	"""
+	Pointer y (logical).
+	"""
+	y: Float
+	"""
+	Path of the targeted element.
+	"""
+	target: String
+}
+
+"""
+Any JSON value.
+"""
+scalar JSON
+
+"""
+Changes: snapshots, input, waits, navigation, settings and data.
+"""
+type Mutation {
+	"""
+	Quits the app (the reply comes first). (`app.quit`)
+	"""
+	appQuit: Ack
+	"""
+	Sets a window's client size in logical pixels and waits for the new layout. (`windows.resize`)
+	"""
+	windowsResize(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Client width.
+		"""
+		width: Float!,
+		"""
+		Client height.
+		"""
+		height: Float!
+	): Window
+	"""
+	Changes any of theme mode, palette, density, type scale, language and reduced motion (saved like a Settings change). (`appearance.set`)
+	"""
+	appearanceSet(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		dark, light or system.
+		"""
+		mode: String,
+		"""
+		Palette id.
+		"""
+		palette: String,
+		"""
+		compact, comfortable or cozy.
+		"""
+		density: String,
+		"""
+		small, default or large.
+		"""
+		typeScale: String,
+		"""
+		Language code (en, id, es, zh-CN, ja, fr, de, pt, ru, ar).
+		"""
+		locale: String,
+		"""
+		Reduced motion.
+		"""
+		reducedMotion: Boolean
+	): Appearance
+	"""
+	Draws a fresh frame and captures the whole window as a PNG (device pixels). (`snapshot.window`)
+	"""
+	snapshotWindow(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		`idle` waits for the UI to settle first, `frame` for one fresh frame.
+		"""
+		wait: String,
+		"""
+		Also return the PNG as base64 in `data`.
+		"""
+		inline: Boolean
+	): Snapshot
+	"""
+	Captures one element, cropped to its bounds (plus padding) times the scale factor. (`snapshot.element`)
+	"""
+	snapshotElement(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Extra logical pixels around the element.
+		"""
+		padding: Float,
+		"""
+		`idle` waits for the UI to settle first, `frame` for one fresh frame.
+		"""
+		wait: String,
+		"""
+		Also return the PNG as base64 in `data`.
+		"""
+		inline: Boolean
+	): Snapshot
+	"""
+	Captures a rectangle of the window given in logical pixels. (`snapshot.region`)
+	"""
+	snapshotRegion(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Left.
+		"""
+		x: Float!,
+		"""
+		Top.
+		"""
+		y: Float!,
+		"""
+		Width.
+		"""
+		width: Float!,
+		"""
+		Height.
+		"""
+		height: Float!,
+		"""
+		`idle` waits for the UI to settle first, `frame` for one fresh frame.
+		"""
+		wait: String,
+		"""
+		Also return the PNG as base64 in `data`.
+		"""
+		inline: Boolean
+	): Snapshot
+	"""
+	Forgets a kept snapshot. (`snapshot.delete`)
+	"""
+	snapshotDelete(
+		"""
+		Snapshot id.
+		"""
+		id: String!
+	): Ack
+	"""
+	Left click at the target's centre (or at x, y). (`input.click`)
+	"""
+	inputClick(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Window x in logical pixels (instead of a target), or an offset into the target.
+		"""
+		x: Float,
+		"""
+		Window y in logical pixels (instead of a target), or an offset into the target.
+		"""
+		y: Float,
+		"""
+		Held modifiers: ctrl, alt, shift, cmd (platform), fn.
+		"""
+		modifiers: [String]
+	): InputResult
+	"""
+	Double click. (`input.double_click`)
+	"""
+	inputDoubleClick(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Window x in logical pixels (instead of a target), or an offset into the target.
+		"""
+		x: Float,
+		"""
+		Window y in logical pixels (instead of a target), or an offset into the target.
+		"""
+		y: Float,
+		"""
+		Held modifiers: ctrl, alt, shift, cmd (platform), fn.
+		"""
+		modifiers: [String]
+	): InputResult
+	"""
+	Right click (opens context menus). (`input.right_click`)
+	"""
+	inputRightClick(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Window x in logical pixels (instead of a target), or an offset into the target.
+		"""
+		x: Float,
+		"""
+		Window y in logical pixels (instead of a target), or an offset into the target.
+		"""
+		y: Float,
+		"""
+		Held modifiers: ctrl, alt, shift, cmd (platform), fn.
+		"""
+		modifiers: [String]
+	): InputResult
+	"""
+	Moves the pointer over the target. (`input.hover`)
+	"""
+	inputHover(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Window x in logical pixels (instead of a target), or an offset into the target.
+		"""
+		x: Float,
+		"""
+		Window y in logical pixels (instead of a target), or an offset into the target.
+		"""
+		y: Float,
+		"""
+		Held modifiers: ctrl, alt, shift, cmd (platform), fn.
+		"""
+		modifiers: [String]
+	): InputResult
+	"""
+	Turns the wheel over the target. (`input.scroll`)
+	"""
+	inputScroll(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Window x in logical pixels (instead of a target), or an offset into the target.
+		"""
+		x: Float,
+		"""
+		Window y in logical pixels (instead of a target), or an offset into the target.
+		"""
+		y: Float,
+		"""
+		Horizontal pixels.
+		"""
+		deltaX: Float,
+		"""
+		Vertical pixels (positive scrolls up, as gpui reports it).
+		"""
+		deltaY: Float,
+		"""
+		Deltas are lines, not pixels.
+		"""
+		lines: Boolean
+	): InputResult
+	"""
+	Drags from the target (or x, y) to another target (or toX, toY). (`input.drag`)
+	"""
+	inputDrag(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Window x in logical pixels (instead of a target), or an offset into the target.
+		"""
+		x: Float,
+		"""
+		Window y in logical pixels (instead of a target), or an offset into the target.
+		"""
+		y: Float,
+		"""
+		Selector of the drop target.
+		"""
+		to: String,
+		"""
+		Drop x.
+		"""
+		toX: Float,
+		"""
+		Drop y.
+		"""
+		toY: Float
+	): InputResult
+	"""
+	Presses a key chord (`ctrl-k`, `escape`, `enter`, `cmd-shift-p`) on the focused element. (`input.key`)
+	"""
+	inputKey(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Space-separated chords, pressed in turn.
+		"""
+		keys: String!
+	): InputResult
+	"""
+	Types text into the focused element. (`input.type`)
+	"""
+	inputType(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Text to type.
+		"""
+		text: String!
+	): InputResult
+	"""
+	Waits for this many presented frames. (`wait.frames`)
+	"""
+	waitFrames(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Frames (default 1).
+		"""
+		count: Int,
+		"""
+		Give up after this long (default 5000).
+		"""
+		timeoutMs: Int
+	): WaitResult
+	"""
+	Waits until the UI tree (and the pixels) stop changing. (`wait.idle`)
+	"""
+	waitIdle(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Give up after this long (default 5000).
+		"""
+		timeoutMs: Int,
+		"""
+		How long nothing may change (default 250).
+		"""
+		quietMs: Int,
+		"""
+		Also compare rendered pixels (default true).
+		"""
+		pixels: Boolean
+	): WaitResult
+	"""
+	Waits until an element is visible (or gone). (`wait.element`)
+	"""
+	waitElement(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		visible (default) or gone.
+		"""
+		state: String,
+		"""
+		Give up after this long (default 5000).
+		"""
+		timeoutMs: Int
+	): WaitResult
+	"""
+	Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, arena, tasks, search (appearance opens Settings). (`nav.go`)
+	"""
+	navGo(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Tab id.
+		"""
+		tab: String!
+	): Route
+	"""
+	Opens Settings on a category (general, appearance, advanced…). (`settings.open`)
+	"""
+	settingsOpen(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Category id (general by default).
+		"""
+		tab: String
+	): Route
+	"""
+	Closes Settings (unsaved provider picks are reverted). (`settings.close`)
+	"""
+	settingsClose(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String
+	): Route
+	"""
+	Merges a JSON merge patch (RFC 7396) into the preferences, validates and saves them. (`settings.set`)
+	"""
+	settingsSet(
+		"""
+		Merge patch over `settings.get`.
+		"""
+		patch: JSON!
+	): JSON
+	"""
+	Runs a command by wire key (`go_review`, `new_thread`…), as the palette would. (`commands.run`)
+	"""
+	commandsRun(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Wire key.
+		"""
+		key: String!
+	): Ack
+	"""
+	Opens a post: the Timeline, scrolled to it, with the post in the inspector. (`post.reveal`)
+	"""
+	postReveal(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Post id.
+		"""
+		id: String!
+	): Route
+	"""
+	Opens the composer: new_thread, or reply / quote / edit with a post. (`composer.open`)
+	"""
+	composerOpen(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		new_thread (default), reply, quote or edit.
+		"""
+		mode: String,
+		"""
+		The post replied to, quoted or edited.
+		"""
+		post: String
+	): Route
+	"""
+	Opens the command palette: everything (default), commands or semantic. (`palette.open`)
+	"""
+	paletteOpen(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Palette mode.
+		"""
+		mode: String
+	): Route
+	"""
+	Opens a menu by clicking its trigger element (right click for a context menu). (`menu.open`)
+	"""
+	menuOpen(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Right click (a context menu).
+		"""
+		context: Boolean
+	): InputResult
+	"""
+	Builds a gpui action by name (with JSON data) and dispatches it to the focused element. (`actions.dispatch`)
+	"""
+	actionsDispatch(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Action name.
+		"""
+		name: String!,
+		"""
+		Action data.
+		"""
+		data: JSON
+	): Ack
+	"""
+	Makes a network the active one. (`networks.select`)
+	"""
+	networksSelect(
+		"""
+		Network id.
+		"""
+		id: String!
+	): Network
+	"""
+	Loads a named demo data set through the store (not implemented yet). (`fixtures.load`)
+	"""
+	fixturesLoad(
+		"""
+		Fixture name.
+		"""
+		name: String!
+	): Ack
+}
+
+"""
+A network.
+"""
+type Network {
+	"""
+	Network id.
+	"""
+	id: String
+	"""
+	Name.
+	"""
+	name: String
+	"""
+	Slug.
+	"""
+	slug: String
+	"""
+	Description.
+	"""
+	description: String
+	"""
+	The active network.
+	"""
+	active: Boolean
+	"""
+	Documents.
+	"""
+	docCount: Int
+	"""
+	Agents.
+	"""
+	agentCount: Int
+}
+
+"""
+A post.
+"""
+type Post {
+	"""
+	Post id.
+	"""
+	id: String
+	"""
+	Network id.
+	"""
+	networkId: String
+	"""
+	Author profile id.
+	"""
+	authorId: String
+	"""
+	Author name.
+	"""
+	authorName: String
+	"""
+	Text.
+	"""
+	content: String
+	"""
+	RFC 3339 time.
+	"""
+	createdAt: String
+	"""
+	Parent post.
+	"""
+	replyToId: String
+	"""
+	Quoted post.
+	"""
+	quoteId: String
+	"""
+	Likes.
+	"""
+	likes: Int
+	"""
+	Replies.
+	"""
+	repliesCount: Int
+}
+
+"""
+Reads: the app, windows, the UI tree, snapshots, routes, commands and data.
+"""
+type Query {
+	"""
+	The running app: version, process, platform, language and windows. (`app.info`)
+	"""
+	appInfo: AppInfo
+	"""
+	Versions of the app and of this API. (`app.version`)
+	"""
+	appVersion: Version
+	"""
+	Transports, snapshot support, methods, event kinds and limits. (`app.capabilities`)
+	"""
+	appCapabilities: Capabilities
+	"""
+	Whether the server and the UI thread answer. (`app.health`)
+	"""
+	appHealth: Health
+	"""
+	Draws frames back to back and times them (layout, prepaint and paint), with the number of registered elements. (`app.perf`)
+	"""
+	appPerf(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Frames to time (default 30, at most 600).
+		"""
+		frames: Int
+	): JSON
+	"""
+	The OpenRPC document of this API. (`rpc.discover`)
+	"""
+	rpcDiscover: JSON
+	"""
+	Every open window. (`windows.list`)
+	"""
+	windowsList: [Window]
+	"""
+	One window: title, bounds, viewport and scale factor. (`windows.get`)
+	"""
+	windowsGet(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String
+	): Window
+	"""
+	Theme mode, palette, density, type scale, language and reduced motion, with the choices. (`appearance.get`)
+	"""
+	appearanceGet(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String
+	): Appearance
+	"""
+	The most recent events (newest last). (`events.recent`)
+	"""
+	eventsRecent(
+		"""
+		At most this many (default 50).
+		"""
+		limit: Int
+	): [Event]
+	"""
+	One kept snapshot (metadata; `inline` adds the PNG). (`snapshot.get`)
+	"""
+	snapshotGet(
+		"""
+		Snapshot id.
+		"""
+		id: String!,
+		"""
+		Also return the PNG as base64 in `data`.
+		"""
+		inline: Boolean
+	): Snapshot
+	"""
+	Every kept snapshot, oldest first. (`snapshot.list`)
+	"""
+	snapshotList: [Snapshot]
+	"""
+	Compares two kept snapshots pixel by pixel. (`snapshot.compare`)
+	"""
+	snapshotCompare(
+		"""
+		First snapshot id.
+		"""
+		a: String!,
+		"""
+		Second snapshot id.
+		"""
+		b: String!,
+		"""
+		Per-channel difference ignored (0–255).
+		"""
+		tolerance: Int
+	): JSON
+	"""
+	Every registered element of the last frame, top to bottom, with role, label, value, text and bounds. (`ui.tree`)
+	"""
+	uiTree(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Only this element and what is inside it (a selector).
+		"""
+		root: String,
+		"""
+		Only elements painted inside the window.
+		"""
+		visibleOnly: Boolean,
+		"""
+		Include painted text (default true).
+		"""
+		withText: Boolean
+	): [Element]
+	"""
+	Elements matching a query (all criteria must hold). (`ui.find`)
+	"""
+	uiFind(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).
+		"""
+		target: String,
+		"""
+		Exact last path segment.
+		"""
+		id: String,
+		"""
+		Accessibility label contains this (case-insensitive).
+		"""
+		label: String,
+		"""
+		Accessibility role (`button`, `check_box`…).
+		"""
+		role: String,
+		"""
+		Painted text contains this (case-insensitive).
+		"""
+		text: String,
+		"""
+		Which match, top to bottom then left to right (0-based); without it a target must be unique.
+		"""
+		index: Int,
+		"""
+		Only elements painted inside the window.
+		"""
+		visibleOnly: Boolean
+	): [Element]
+	"""
+	One element by its exact path. (`ui.get`)
+	"""
+	uiGet(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Element path.
+		"""
+		path: String!
+	): Element
+	"""
+	A deterministic semantic dump for golden files: stable paths (no view ids), sorted keys, rounded bounds. (`ui.dump`)
+	"""
+	uiDump(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Only this element and what is inside it (a selector).
+		"""
+		root: String,
+		"""
+		Include bounds (default true).
+		"""
+		bounds: Boolean
+	): JSON
+	"""
+	Compares an expected dump with the actual one and lists the differences. (`ui.diff`)
+	"""
+	uiDiff(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String,
+		"""
+		Only this element and what is inside it (a selector).
+		"""
+		root: String,
+		"""
+		A dump from `ui.dump`.
+		"""
+		expected: JSON!,
+		"""
+		Fields left out of the comparison (`bounds`, `text`…).
+		"""
+		ignore: [String],
+		"""
+		Bounds differences up to this many logical pixels are equal.
+		"""
+		tolerance: Float
+	): Diff
+	"""
+	Where the main window is: tab, open overlays and the open post. (`nav.current`)
+	"""
+	navCurrent(
+		"""
+		Window id (`main` by default).
+		"""
+		window: String
+	): Route
+	"""
+	Every preference, as stored. (`settings.get`)
+	"""
+	settingsGet: JSON
+	"""
+	Every palette command with its wire key and localized title. (`commands.list`)
+	"""
+	commandsList: [Command]
+	"""
+	Every registered gpui action name. (`actions.list`)
+	"""
+	actionsList: [Action]
+	"""
+	Counts of networks, posts, profiles and documents, and what is active. (`state.summary`)
+	"""
+	stateSummary: StateSummary
+	"""
+	Posts of a network, newest first (the active network by default). (`posts.list`)
+	"""
+	postsList(
+		"""
+		Network id.
+		"""
+		network: String,
+		"""
+		Skip this many.
+		"""
+		offset: Int,
+		"""
+		At most this many (default 50, at most 500).
+		"""
+		limit: Int
+	): [Post]
+	"""
+	One post. (`posts.get`)
+	"""
+	postsGet(
+		"""
+		Post id.
+		"""
+		id: String!
+	): Post
+	"""
+	Every network. (`networks.list`)
+	"""
+	networksList: [Network]
+}
+
+"""
+Where the main window is.
+"""
+type Route {
+	"""
+	Navigation tab.
+	"""
+	tab: String
+	"""
+	Settings open.
+	"""
+	settingsOpen: Boolean
+	"""
+	Settings category.
+	"""
+	settingsTab: String
+	"""
+	Composer open.
+	"""
+	composerOpen: Boolean
+	"""
+	Command palette open.
+	"""
+	paletteOpen: Boolean
+	"""
+	Shortcut sheet open.
+	"""
+	shortcutsOpen: Boolean
+	"""
+	Agent Forge open.
+	"""
+	forgeOpen: Boolean
+	"""
+	Welcome open.
+	"""
+	onboardingOpen: Boolean
+	"""
+	Post open in the inspector.
+	"""
+	selectedPost: String
+}
+
+"""
+A PNG capture kept by the server.
+"""
+type Snapshot {
+	"""
+	Snapshot id.
+	"""
+	id: String
+	"""
+	Window id.
+	"""
+	window: String
+	"""
+	window, element:<path> or region.
+	"""
+	target: String
+	"""
+	Width in device pixels.
+	"""
+	width: Int
+	"""
+	Height in device pixels.
+	"""
+	height: Int
+	"""
+	SHA-256 of the PNG (the ETag).
+	"""
+	sha256: String
+	"""
+	PNG size.
+	"""
+	bytes: Int
+	"""
+	Device pixels per logical pixel.
+	"""
+	scaleFactor: Float
+	"""
+	Captured area (logical).
+	"""
+	bounds: Bounds
+	"""
+	RFC 3339 time.
+	"""
+	createdAt: String
+	"""
+	REST location of the PNG.
+	"""
+	url: String
+	"""
+	Base64 PNG (when `inline`).
+	"""
+	data: String
+}
+
+"""
+Counts of the loaded store.
+"""
+type StateSummary {
+	"""
+	Active network id.
+	"""
+	activeNetwork: String
+	"""
+	Active persona id.
+	"""
+	activeProfile: String
+	"""
+	Navigation tab.
+	"""
+	activeTab: String
+	"""
+	Networks.
+	"""
+	networks: Int
+	"""
+	Posts.
+	"""
+	posts: Int
+	"""
+	Profiles.
+	"""
+	profiles: Int
+	"""
+	Documents.
+	"""
+	documents: Int
+}
+
+"""
+Streams of app events.
+"""
+type Subscription {
+	"""
+	Streams events: navigation, command, appearance, toast, window. JSON-RPC sessions get `events.event` notifications; REST serves Server-Sent Events. (`events.subscribe`)
+	"""
+	eventsSubscribe(
+		"""
+		Only these kinds (all when empty).
+		"""
+		kinds: [String]
+	): Event!
+}
+
+"""
+Versions of the app and of this API.
+"""
+type Version {
+	"""
+	App version.
+	"""
+	version: String
+	"""
+	API version (major.minor).
+	"""
+	apiVersion: String
+}
+
+"""
+The end of a wait.
+"""
+type WaitResult {
+	"""
+	The condition held.
+	"""
+	ok: Boolean
+	"""
+	The UI stopped changing (idle).
+	"""
+	settled: Boolean
+	"""
+	Time waited.
+	"""
+	waitedMs: Int
+	"""
+	Frames drawn.
+	"""
+	frames: Int
+	"""
+	The awaited element.
+	"""
+	element: Element
+}
+
+"""
+An open window.
+"""
+type Window {
+	"""
+	`main`, `splash` or `window-<n>`.
+	"""
+	id: String
+	"""
+	main, splash or other.
+	"""
+	kind: String
+	"""
+	Window title.
+	"""
+	title: String
+	"""
+	Has keyboard focus.
+	"""
+	active: Boolean
+	"""
+	Outer bounds on the desktop.
+	"""
+	bounds: Bounds
+	"""
+	Drawable area.
+	"""
+	viewport: Bounds
+	"""
+	Device pixels per logical pixel.
+	"""
+	scaleFactor: Float
+	"""
+	light or dark (the system's).
+	"""
+	appearance: String
+}
+
+"""
+Directs the executor to include this field or fragment only when the `if` argument is true.
+"""
+directive @include(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+"""
+Directs the executor to skip this field or fragment when the `if` argument is true.
+"""
+directive @skip(if: Boolean!) on FIELD | FRAGMENT_SPREAD | INLINE_FRAGMENT
+schema {
+	query: Query
+	mutation: Mutation
+	subscription: Subscription
+}

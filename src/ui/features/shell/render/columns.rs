@@ -10,7 +10,8 @@ use super::super::consts::{
 };
 use super::super::panels::ShellSection;
 use super::super::view::AppView;
-use crate::ui::components::{persisted_h_resizable, SplitPane};
+use crate::ui::components::{persisted_h_resizable, DevId, SplitPane};
+use crate::ui::dev_ids;
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::*;
 
@@ -27,6 +28,11 @@ fn layout_id(forge: bool, medium: bool, collapsed: bool) -> &'static str {
 }
 
 impl AppView {
+    /// A cached column, registered under its stable id (WS1).
+    fn region(&self, id: &'static str, section: ShellSection) -> impl IntoElement {
+        div().dev_id(id).size_full().child(self.panels.cached(section))
+    }
+
     /// Layout id, width and resize range of the left sidebar.
     fn left_column(&self, class: LayoutClass) -> (&'static str, Pixels, Pixels, Pixels) {
         let collapsed = self.is_left_rail();
@@ -46,9 +52,9 @@ impl AppView {
         let t = &self.theme;
         let columns = persisted_h_resizable(layout_id, t)
             // Panel 1: Left Navigation Sidebar
-            .pane(SplitPane::sized(width, min..max).child(self.panels.cached(ShellSection::LeftSidebar)))
+            .pane(SplitPane::sized(width, min..max).child(self.region(dev_ids::LEFT_SIDEBAR, ShellSection::LeftSidebar)))
             // Panel 2: Center: feed, roster, Mind Graph or the Agent Forge
-            .pane(SplitPane::flex(t.split_flex_min).child(self.panels.cached(ShellSection::Center)));
+            .pane(SplitPane::flex(t.split_flex_min).child(self.region(dev_ids::CENTER, ShellSection::Center)));
         if self.forge.is_some() || class.is_compact() {
             return columns;
         }
@@ -57,7 +63,7 @@ impl AppView {
         columns.pane(
             SplitPane::sized(right, right_min..right_max)
                 .visible(self.is_right_panel_shown(window_width))
-                .child(self.panels.cached(ShellSection::RightSidebar)),
+                .child(self.region(dev_ids::RIGHT_SIDEBAR, ShellSection::RightSidebar)),
         )
     }
 }

@@ -1,5 +1,6 @@
 //! Threads-style action bar (Heart, Reply, Repost, Quote, Refs, Share).
 
+use crate::ui::components::DevId;
 use super::consts::{LIKE_BTN_ID_PREFIX, QUOTE_BTN_ID_PREFIX, REPLY_BTN_ID_PREFIX, REPOST_BTN_ID_PREFIX};
 use super::controls::{render_refs_button, render_share_button, PostAction, PostCardHandlers, PostReference};
 use crate::domain::{Post, Profile};
@@ -32,7 +33,7 @@ fn render_action_btn(
     let base_color = if look.is_active { active_color } else { theme.text_muted };
     let hover_bg = theme.hover_bg;
     let btn = div()
-        .id(id)
+        .dev_id(id)
         .flex()
         .items_center()
         .gap(theme.spacing_xs)

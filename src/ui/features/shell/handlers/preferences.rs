@@ -54,6 +54,10 @@ impl AppView {
         if current.agents.autonomous_posting != previous.agents.autonomous_posting {
             self.on_scheduler_switched(current.agents.autonomous_posting, window, cx);
         }
+        #[cfg(feature = "dev-api")]
+        if current.advanced != previous.advanced {
+            crate::devapi::host::sync(&current, cx);
+        }
         self.settings_ui.confirm_reset = false;
         cx.notify();
     }
@@ -85,6 +89,7 @@ impl AppView {
     /// Shows `note` unless the user silenced toasts of `kind`.
     pub(crate) fn toast(&self, kind: ToastKind, note: Notification, window: &mut Window, cx: &mut App) {
         if self.state.preferences().notifications.allows(kind) {
+            crate::devapi::hooks::toast(&format!("{kind:?}")); // WS1: reported to developer API subscribers
             window.push_notification(note, cx);
         }
     }

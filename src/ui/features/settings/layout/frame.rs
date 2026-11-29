@@ -2,6 +2,7 @@
 //! (never larger than the window minus an inset), holding the resizable rail | content split
 //! (a fixed icon rail in a compact window). Escape closes it.
 
+use crate::ui::components::DevId;
 use super::super::callbacks::PlainAction;
 use super::super::consts::{BACKDROP_ID, DIALOG_ID, KEY_ESCAPE, SPLIT_ID};
 use crate::theme::ThemeTokens;
@@ -39,7 +40,7 @@ pub(in crate::ui::features::settings) fn render_frame(
     let (width, height) = dialog_size(window.viewport_size(), theme);
     let (scrim_close, key_close) = (on_close.clone(), on_close);
     div()
-        .id(BACKDROP_ID)
+        .dev_id(BACKDROP_ID)
         .absolute()
         .inset_0()
         .occlude()
@@ -50,7 +51,7 @@ pub(in crate::ui::features::settings) fn render_frame(
         .on_mouse_down(MouseButton::Left, move |_, window, cx| scrim_close(window, cx))
         .child(
             div()
-                .id(DIALOG_ID)
+                .dev_id(DIALOG_ID)
                 .w(width)
                 .h(height)
                 .max_w_full()

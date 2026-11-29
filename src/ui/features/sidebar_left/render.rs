@@ -1,6 +1,8 @@
 //! Root composition: context row, create-and-find row, places, the scrolling sections (or the
 //! rail's pins) and the footer.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::footer::render_footer;
 use super::header::{render_collapse_toggle, render_network_switcher};
 use super::icon_button::render_icon_button;
@@ -14,8 +16,8 @@ use crate::ui::icons::LucideIcon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
-const SEARCH_ID: &str = "sidebar-open-palette";
-const SECTIONS_ID: &str = "sidebar-sections-scroll";
+const SEARCH_ID: &str = dev_ids::SIDEBAR_SEARCH;
+const SECTIONS_ID: &str = dev_ids::SIDEBAR_SECTIONS;
 
 pub fn render_left_sidebar(params: LeftSidebarParams<'_>) -> impl IntoElement {
     let LeftSidebarParams { state, theme, sidebar, is_workspace_open, shell_focus, callbacks, review_due } = params;
@@ -32,7 +34,7 @@ pub fn render_left_sidebar(params: LeftSidebarParams<'_>) -> impl IntoElement {
         .child(if is_rail { div().child(switcher) } else { div().flex().items_center().gap(theme.spacing_2xs).child(switcher).child(render_collapse_toggle(false, &callbacks, theme)) })
         .child(if is_rail { div().flex().flex_col().items_center().gap(theme.spacing_2xs).child(new_button).child(search) } else { div().flex().items_center().gap(theme.spacing_2xs).child(new_button).child(search) })
         .child(render_nav_list(state, review_due, is_rail, &callbacks, theme));
-    let middle = div().id(SECTIONS_ID).flex_1().min_h_0().overflow_y_scroll().flex().flex_col().pt(theme.stack_gap);
+    let middle = div().dev_id(SECTIONS_ID).flex_1().min_h_0().overflow_y_scroll().flex().flex_col().pt(theme.stack_gap);
     let middle = if is_rail {
         middle.items_center().gap(theme.spacing_2xs).children(render_rail_pins(state, sidebar, &callbacks, theme))
     } else {

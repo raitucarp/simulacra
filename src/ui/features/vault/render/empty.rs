@@ -1,6 +1,7 @@
 //! Illustrated empty states: an empty vault (with the two ways in) and a search that found
 //! nothing (with the way back).
 
+use crate::ui::dev_ids;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::VaultEvent;
 use crate::ui::icons::LucideIcon;
@@ -14,9 +15,9 @@ use rust_i18n::t;
 /// `EmptyKey::VaultNoMatches`).
 pub const EMPTY_VAULT_ART: &str = "illustrations/empty/vault_empty.svg";
 pub const NO_MATCHES_ART: &str = "illustrations/empty/vault_no_matches.svg";
-const EMPTY_ADD_ID: &str = "vault-empty-add";
-const EMPTY_IMPORT_ID: &str = "vault-empty-import";
-const EMPTY_CLEAR_ID: &str = "vault-empty-clear";
+const EMPTY_ADD_ID: &str = dev_ids::VAULT_EMPTY_ADD;
+const EMPTY_IMPORT_ID: &str = dev_ids::VAULT_EMPTY_IMPORT;
+const EMPTY_CLEAR_ID: &str = dev_ids::VAULT_EMPTY_CLEAR;
 
 impl VaultPanel {
     fn empty_state(&self, art: &str, title: String, hint: String) -> Div {

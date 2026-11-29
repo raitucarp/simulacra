@@ -95,7 +95,8 @@ impl SplashView {
             cx.background_executor().timer(wait).await;
             let _ = this.update(cx, |this, cx| this.set_phase(SplashPhase::Fading, cx));
             cx.background_executor().timer(fade).await;
-            let _ = main.update(cx, |_, window, _| window.activate_window());
+            let client = super::launch::LaunchMode::current().client_size();
+            let _ = main.update(cx, |_, window, cx| super::window::show_window(window, client, cx));
             let _ = this.update_in(cx, |_, window, _| window.remove_window());
         })
         .detach();

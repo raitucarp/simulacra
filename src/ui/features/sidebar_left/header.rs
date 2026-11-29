@@ -1,6 +1,7 @@
 //! The sidebar's top row: a one-line network switcher (just its badge in the rail) and the
 //! collapse button.
 
+use crate::ui::dev_ids;
 use super::tooltip::with_tooltip;
 use super::SidebarCallbacks;
 use crate::domain::Network;
@@ -15,8 +16,8 @@ use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
-const SWITCHER_ID: &str = "sidebar-network-switcher";
-const COLLAPSE_ID: &str = "sidebar-collapse-toggle";
+const SWITCHER_ID: &str = dev_ids::SIDEBAR_NETWORK_SWITCHER;
+const COLLAPSE_ID: &str = dev_ids::SIDEBAR_COLLAPSE;
 /// Shown in the badge when the network has no name.
 const FALLBACK_INITIAL: &str = "?";
 

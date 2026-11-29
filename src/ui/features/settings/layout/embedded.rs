@@ -2,8 +2,8 @@
 
 use super::super::catalog::EmbeddedPane;
 use super::super::credentials::{render_credentials_section, CredentialsPaneProps};
-use super::super::panes::{render_ai_pane, render_scheduler_status, AppearancePanel};
-use super::super::props::{AiPaneProps, SchedulerStatus};
+use super::super::panes::{render_ai_pane, render_dev_api_status, render_scheduler_status, AppearancePanel};
+use super::super::props::{AiPaneProps, DevApiView, SchedulerStatus};
 use crate::theme::ThemeTokens;
 use gpui_kit::{AnyElement, Entity, IntoElement};
 
@@ -13,6 +13,7 @@ pub(in crate::ui::features::settings) struct EmbeddedPanes {
     pub credentials: Option<CredentialsPaneProps>,
     pub appearance: Option<Entity<AppearancePanel>>,
     pub scheduler: SchedulerStatus,
+    pub dev_api: DevApiView,
     pub symbols: Option<super::super::panes::SymbolSetsProps>,
     pub licences: Option<Vec<super::super::panes::LicenceView>>,
     pub runtimes: Option<super::super::panes::RuntimesProps>, // P1
@@ -22,7 +23,7 @@ pub(in crate::ui::features::settings) struct EmbeddedPanes {
 impl EmbeddedPanes {
     /// Whether `pane` brings its own section headings (it is not wrapped in a card).
     pub const fn is_block(pane: EmbeddedPane) -> bool {
-        !matches!(pane, EmbeddedPane::SchedulerStatus)
+        !matches!(pane, EmbeddedPane::SchedulerStatus | EmbeddedPane::DevApiStatus)
     }
 
     /// The element of `pane` (the first time only).
@@ -36,6 +37,7 @@ impl EmbeddedPanes {
             EmbeddedPane::Runtimes => self.runtimes.take().map(|props| super::super::panes::render_runtimes(theme, props).into_any_element()),
             EmbeddedPane::IllustrationPacks => self.packs.take().map(|props| super::super::panes::render_illustration_packs(theme, props).into_any_element()),
             EmbeddedPane::SchedulerStatus => Some(render_scheduler_status(theme, &self.scheduler).into_any_element()),
+            EmbeddedPane::DevApiStatus => Some(render_dev_api_status(theme, &self.dev_api).into_any_element()),
         }
     }
 }

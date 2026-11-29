@@ -2,6 +2,7 @@
 //! wide as the sidebar at a token aspect ratio (no labels), with matching node/edge counts.
 //! Clicking it opens the full graph.
 
+use crate::ui::dev_ids;
 use super::section::{render_divided_section, render_count_badge, render_section_header, render_section_title};
 use crate::state::graph::GraphScene;
 use crate::theme::ThemeTokens;
@@ -16,7 +17,7 @@ use std::rc::Rc;
 /// Callback opening the full Mind Graph view.
 pub type OpenGraphCallback = Rc<dyn Fn(&mut Window, &mut App) + 'static>;
 
-const MINI_GRAPH_ID: &str = "sidebar-mini-graph";
+const MINI_GRAPH_ID: &str = dev_ids::RIGHT_SIDEBAR_MINI_GRAPH;
 
 fn render_graph_header(scene: &GraphScene, theme: &ThemeTokens) -> Div {
     let counts = [

@@ -3,6 +3,7 @@
 //! dispatched to the shell root, so the menu shows each shortcut; planned commands stay
 //! hidden until a later wave marks them ready.
 
+use crate::ui::dev_ids;
 use crate::theme::ThemeTokens;
 use crate::ui::features::command_palette::CommandId;
 use crate::ui::icons::LucideIcon;
@@ -13,7 +14,7 @@ use gpui_kit::component::Icon;
 use gpui_kit::*;
 use rust_i18n::t;
 
-const NEW_BUTTON_ID: &str = "sidebar-new-button";
+const NEW_BUTTON_ID: &str = dev_ids::SIDEBAR_NEW;
 const NEW_LABEL_KEY: &str = "sidebar.new";
 
 use CommandId as C;

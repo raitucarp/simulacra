@@ -6,6 +6,8 @@ mod filters;
 #[cfg(test)]
 mod tests;
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use crate::domain::todo::tasks::{DueFilter, TaskFilter, TaskRow};
 use crate::domain::PostId;
 use crate::state::AppState;
@@ -19,7 +21,7 @@ use jiff::civil::Date;
 use rust_i18n::t;
 use std::rc::Rc;
 
-const ROOT_ID: &str = "tasks-root";
+const ROOT_ID: &str = dev_ids::TASKS;
 const OPEN_ID: &str = "tasks-open-post";
 const CARD_ID: &str = "tasks-card";
 
@@ -95,5 +97,5 @@ pub fn render_tasks_page(view: TasksView<'_>, state: &AppState, theme: &ThemeTok
         div().flex().flex_col().children(view.rows.iter().map(|row| task_card(row, state, &view.on_event, theme)))
     };
     let column = div().w_full().max_w(theme.tasks_page_max_width).flex().flex_col().gap(theme.section_gap).child(header).child(filters::render_filters(&view, theme)).child(list);
-    div().id(ROOT_ID).size_full().overflow_y_scroll().bg(theme.bg_app).flex().justify_center().items_start().px(theme.panel_padding).py(theme.panel_padding).child(column).into_any_element()
+    div().dev_id(ROOT_ID).size_full().overflow_y_scroll().bg(theme.bg_app).flex().justify_center().items_start().px(theme.panel_padding).py(theme.panel_padding).child(column).into_any_element()
 }

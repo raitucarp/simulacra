@@ -14,7 +14,7 @@ use rust_i18n::t;
 
 use CommandId as C;
 
-const APP_MENU_ID: &str = "title-bar-app-menu";
+const APP_MENU_ID: &str = crate::ui::dev_ids::TITLE_BAR_APP_MENU;
 
 fn section(label: Option<&'static str>, ids: &[CommandId]) -> MenuSection {
     let section = label.map_or_else(MenuSection::new, MenuSection::labelled);

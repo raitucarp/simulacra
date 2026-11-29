@@ -8,6 +8,7 @@
 pub mod art_state;
 pub mod badge;
 pub mod chip;
+pub mod dev_id; // WS1: stable ids for the developer API
 pub mod document_picker;
 pub mod hover_row;
 pub mod image_picker;
@@ -21,6 +22,7 @@ pub mod stepper;
 pub use art_state::{art_state, ArtState};
 pub use badge::{meta_badge, mono_tag, BadgeColors};
 pub use chip::{chip_row, choice_chip};
+pub use dev_id::{observed, DevId};
 pub use document_picker::{
     pick_document_path, read_document_file, DocumentImportError, MAX_DOCUMENT_KB,
 };

@@ -21,6 +21,7 @@ mod composer_locked; // X3
 mod composer_locked_edit; // X5
 mod feeling_journal; // M6
 mod credentials;
+mod devapi; // WS1: the developer API rows of Settings › Advanced
 mod data; // sb F2: history, export, snapshots, collections and bookmarks
 mod data_export;
 mod data_history;

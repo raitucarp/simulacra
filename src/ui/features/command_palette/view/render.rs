@@ -1,5 +1,7 @@
 //! The palette overlay: scrim, search row, grouped results and the key hint footer.
 
+use crate::ui::components::DevId;
+use crate::ui::dev_ids;
 use super::footer::render_footer;
 use super::rows::{render_category_heading, render_group_heading, render_result_row};
 use super::{CommandPalette, PaletteEvent};
@@ -14,15 +16,15 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
 
-const BACKDROP_ID: &str = "command-palette-backdrop";
-const CARD_ID: &str = "command-palette-card";
-const LIST_ID: &str = "command-palette-results";
+const BACKDROP_ID: &str = dev_ids::PALETTE_BACKDROP;
+const CARD_ID: &str = dev_ids::PALETTE;
+const LIST_ID: &str = dev_ids::PALETTE_RESULTS;
 
 impl Render for CommandPalette {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = self.theme.clone();
         let card = div()
-            .id(CARD_ID)
+            .dev_id(CARD_ID)
             .w(theme.palette_width)
             .flex()
             .flex_col()
@@ -37,7 +39,7 @@ impl Render for CommandPalette {
             .child(self.render_results(&theme, cx))
             .child(render_footer(&theme));
         div()
-            .id(BACKDROP_ID)
+            .dev_id(BACKDROP_ID)
             .key_context(PALETTE_KEY_CONTEXT)
             .on_action(cx.listener(Self::select_previous))
             .on_action(cx.listener(Self::select_next))
@@ -113,7 +115,7 @@ impl CommandPalette {
     /// The scrolling list of result rows.
     pub(super) fn results_list(&self, theme: &ThemeTokens, children: Vec<AnyElement>) -> AnyElement {
         div()
-            .id(LIST_ID)
+            .dev_id(LIST_ID)
             .max_h(theme.palette_results_max_height)
             .overflow_y_scroll()
             .track_scroll(&self.scroll)

@@ -1,6 +1,7 @@
 //! The selected locus: its landmark, what is placed there (a review item or a post), its
 //! vivid cue (text, and a picture from image ideas), or the ways to place something.
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, surface};
 use super::super::super::text::tr;
@@ -18,10 +19,10 @@ use rust_i18n::t;
 use std::path::PathBuf;
 use std::rc::Rc;
 
-const CLEAR_ID: &str = "learning-locus-clear";
-const IDEAS_ID: &str = "learning-locus-ideas";
-const NO_IMAGE_ID: &str = "learning-locus-no-image";
-const POST_ID: &str = "learning-locus-post";
+const CLEAR_ID: &str = dev_ids::LEARNING_LOCUS_CLEAR;
+const IDEAS_ID: &str = dev_ids::LEARNING_LOCUS_IDEAS;
+const NO_IMAGE_ID: &str = dev_ids::LEARNING_LOCUS_NO_IMAGE;
+const POST_ID: &str = dev_ids::LEARNING_LOCUS_POST;
 const ITEM_ID_PREFIX: &str = "learning-locus-item-";
 /// Characters of a placed post shown.
 const POST_CHARS: usize = 160;

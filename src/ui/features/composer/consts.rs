@@ -24,9 +24,9 @@ pub(super) const SUBMIT_POST_BTN_ID: &str = "submit-post-btn";
 pub(super) const INLINE_TEXTAREA_WRAPPER_ID: &str = "composer-textarea-wrapper";
 
 // Composer modal element ids.
-pub(super) const MODAL_BACKDROP_ID: &str = "composer-modal-backdrop";
-pub(super) const MODAL_DIALOG_ID: &str = "composer-modal-dialog";
-pub(super) const MODAL_CANCEL_BTN_ID: &str = "modal-cancel-btn";
+pub(super) const MODAL_BACKDROP_ID: &str = crate::ui::dev_ids::COMPOSER_BACKDROP;
+pub(super) const MODAL_DIALOG_ID: &str = crate::ui::dev_ids::COMPOSER;
+pub(super) const MODAL_CANCEL_BTN_ID: &str = crate::ui::dev_ids::COMPOSER_CANCEL;
 pub(super) const MODAL_TEXTAREA_WRAPPER_ID: &str = "modal-composer-textarea-wrapper";
 pub(super) const MODAL_CLEAR_LINK_BTN_ID: &str = "modal-clear-link-btn";
 pub(super) const MODAL_IMAGE_INPUT_ROW_ID: &str = "modal-image-input-row";
@@ -41,7 +41,7 @@ pub(super) const MODAL_TAG_BTN_ID: &str = "modal-tag-btn";
 pub(super) const MODAL_IMAGE_IDEAS_BTN_ID: &str = "modal-image-ideas-btn";
 pub(super) const MODAL_MORE_BTN_ID: &str = "modal-more-options-btn";
 pub(super) const MODAL_SUBMIT_POST_BTN_ID: &str = "modal-submit-post-btn";
-pub(super) const MODAL_THREAD_SCROLL_ID: &str = "modal-thread-scroll";
+pub(super) const MODAL_THREAD_SCROLL_ID: &str = crate::ui::dev_ids::COMPOSER_THREAD;
 pub(super) const MODAL_ADD_DRAFT_BTN_ID: &str = "modal-add-draft-btn";
 pub(super) const MODAL_SPLIT_DRAFT_BTN_ID: &str = "modal-split-draft-btn";
 pub(super) const MODAL_REMOVE_DRAFT_BTN_ID: &str = "modal-remove-draft-btn";

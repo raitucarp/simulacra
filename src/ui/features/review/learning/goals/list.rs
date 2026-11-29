@@ -1,6 +1,7 @@
 //! The goals list: a card per goal (title, why, target, forecast, progress against the time
 //! spent, the main numbers), with "New goal" and "Weekly review" above.
 
+use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, surface};
 use super::super::super::text::{percent, tr};
@@ -17,8 +18,8 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
-const NEW_ID: &str = "learning-goals-new";
-const WEEKLY_ID: &str = "learning-goals-weekly";
+const NEW_ID: &str = dev_ids::LEARNING_GOALS_NEW;
+const WEEKLY_ID: &str = dev_ids::LEARNING_GOALS_WEEKLY;
 const GOAL_ID_PREFIX: &str = "learning-goal-";
 /// How a target date is written.
 pub const DATE_FORMAT: &str = "%Y-%m-%d";

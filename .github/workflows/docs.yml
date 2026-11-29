@@ -48,7 +48,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check pages and screenshots
+      - name: Check pages, pictures and download links
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run check
 
       - name: Build
@@ -56,6 +58,8 @@ jobs:
           # Read from the Pages settings: empty on the custom domain, where the site sits at the root,
           # and "/simulacra" if the domain is ever removed.
           DOCS_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Asks GitHub for the newest release, whose files the download buttons link to.
+          GITHUB_TOKEN: ${{ github.token }}
         run: npm run build
 
       - name: Upload site

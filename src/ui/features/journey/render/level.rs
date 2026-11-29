@@ -3,7 +3,7 @@
 
 use super::super::text::tr;
 use crate::domain::journey::LevelProgress;
-use crate::theme::ThemeTokens;
+use crate::theme::{Gradient, ThemeTokens};
 use crate::ui::features::insights::chart::paint::to_point;
 use crate::ui::features::mind_graph::viewport::Frame;
 use gpui_kit::*;
@@ -60,7 +60,7 @@ pub(super) fn level_ring(progress: LevelProgress, theme: &ThemeTokens) -> Div {
 /// The bar from this level to the next, growing to its share.
 pub(super) fn xp_bar(progress: LevelProgress, theme: &ThemeTokens) -> Div {
     let share = progress.share();
-    let fill = div().h_full().rounded(theme.radius_full).bg(theme.accent_brand);
+    let fill = div().h_full().rounded(theme.radius_full).bg(theme.gradient(Gradient::Journey));
     let id = ElementId::Name(format!("{BAR_ID}-{}-{}", progress.level, progress.into).into());
     let motion = Animation::new(Duration::from_millis(theme.journey_bar_ms as u64)).with_easing(ease_in_out);
     let grown = fill.with_animation(id, motion, move |bar, delta| bar.w(relative(share * delta)));

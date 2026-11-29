@@ -5,7 +5,7 @@
 
 use crate::ui::features::command_palette::CommandId;
 use crate::ui::icons::LucideIcon;
-use crate::ui::menus::{command_item, command_items, render_menu, MenuSection, MenuSpec, MenuText, Submenu};
+use crate::ui::menus::{command_item, command_items, named_command_items, render_menu, MenuSection, MenuSpec, MenuText, Submenu};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::DropdownMenu;
 use gpui_kit::component::Icon;
@@ -19,6 +19,11 @@ const APP_MENU_ID: &str = crate::ui::dev_ids::TITLE_BAR_APP_MENU;
 fn section(label: Option<&'static str>, ids: &[CommandId]) -> MenuSection {
     let section = label.map_or_else(MenuSection::new, MenuSection::labelled);
     section.entries(command_items(ids))
+}
+
+/// [`section`] of places or views by their own names.
+fn named(label: &'static str, ids: &[CommandId]) -> MenuSection {
+    MenuSection::labelled(label).entries(named_command_items(ids))
 }
 
 fn submenu(id: &'static str, key: &'static str, icon: LucideIcon, spec: MenuSpec) -> Submenu {
@@ -41,8 +46,8 @@ fn go(journey: bool) -> Submenu {
     let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks];
     let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
-        .section(section(Some("menus.app.places"), &places))
-        .section(section(Some("palette.category.practice"), &practice))
+        .section(named("menus.app.places", &places))
+        .section(named("palette.category.practice", &practice))
         .section(section(Some("menus.app.lists"), &[C::OpenInbox, C::OpenCollection, C::ScheduledPosts, C::OpenQuestions]))
         .section(section(Some("menus.app.switch"), &[C::SwitchNetwork, C::SwitchPersona]));
     submenu("app.go", "menus.app.go", LucideIcon::Compass, spec)
@@ -62,7 +67,7 @@ fn tools(journey: bool) -> Submenu {
 fn insights() -> Submenu {
     let network = [C::InsightsOverview, C::InsightsNetwork, C::InsightsSets, C::InsightsSymmetry, C::InsightsCategories, C::InsightsEmbedding, C::InsightsActivity];
     let thinking = [C::InsightsCalibration, C::InsightsTensions, C::InsightsTimeline, C::InsightsDiversity, C::InsightsReadability];
-    let spec = MenuSpec::new().section(section(Some("menus.app.insights_network"), &network)).section(section(Some("menus.app.insights_thinking"), &thinking));
+    let spec = MenuSpec::new().section(named("menus.app.insights_network", &network)).section(named("menus.app.insights_thinking", &thinking));
     submenu("app.insights", "palette.category.insights", LucideIcon::ChartColumn, spec)
 }
 

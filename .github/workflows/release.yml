@@ -242,7 +242,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          # What changes for users: this version's part of the changelog at the tag.
+          version="${RELEASE_TAG#v}"
+          gh api "repos/$GITHUB_REPOSITORY/contents/CHANGELOG.md?ref=$RELEASE_TAG" \
+            -H "Accept: application/vnd.github.raw+json" > "$RUNNER_TEMP/changelog.md"
+          awk -v start="## [$version]" 'index($0, start) == 1 { on = 1; next } /^## / || /^[[][0-9]/ { on = 0 } on' \
+            "$RUNNER_TEMP/changelog.md" > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md has nothing about $version"; exit 1
+          fi
+          cat >> "$RUNNER_TEMP/notes.md" <<'NOTES'
           ## Downloads
           | Platform | Installer | Without installer |
           |---|---|---|

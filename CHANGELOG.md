@@ -1,0 +1,72 @@
+# Changelog
+
+What changes for people who use Simulacra, newest version first. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow
+[Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
+second number and fixes alone raise the third.
+
+## [0.3.0] - Unreleased
+
+### Added
+
+- **Journey.** What you already do earns experience: levels, six attributes, six classes, 42 badges,
+  15 trophies, daily and weekly quests and a branching story. Nothing is taken away for a day off.
+  One switch in Settings › Journey hides all of it, and it never leaves your computer.
+- **Pomodoro.** Work and break periods with a small timer in the title bar. Each finished period
+  plants a tree in your forest.
+- **Six ways to see your rhythm:** the classic grid, a forest, a garden, a skyline, a constellation
+  and year rings.
+- **Illustrations everywhere.** A new Flat style, drawn for every screen. Switch between styles
+  (illustration packs) in Settings › Appearance, or install another one from a file.
+- **Help where you need it.** A welcome tour, a "How this works" card on every screen (F1 brings it
+  back) and small ? marks beside tricky controls.
+- **The guide inside the app.** All its pages, with search, without the internet. Press Shift+F1.
+- **A new guide for everyone,** on the website and in the app: plain words, from the first five
+  minutes to expert, a picture on every page, in dark and light.
+- **An app menu** (☰) in the title bar, and **right-click menus** on posts, documents, journal
+  entries, tasks, review items, agents, places in the sidebar and the Mind Graph.
+- **Downloads that start at once** from the website, and release files with names that stay the same.
+- **Developer mode** (Settings › Advanced, off by default): lets programs on your own computer look
+  at the window and operate it, with a secret token, for testing and screenshots.
+
+### Changed
+
+- **Menus are regrouped by what you want to do:** respond, think, study, organize, look, share, edit,
+  who can read, delete. Every old action is still there.
+- **Reduce motion** (Settings › Appearance) now applies to the whole app.
+- **Newer AI models** are offered for Gemini and Claude. A model that 0.2.0 offered and
+  that is no longer served (such as `gemini-1.5-flash`) is replaced with a current one by itself.
+- Answers get more room, so that models that think before they answer no longer stop short.
+- The command palette groups commands by topic and finds a screen after three letters of its name.
+- "Developer options" is now called "Developer mode".
+- The program is larger, because the illustrations and the guide are inside it.
+
+### Fixed
+
+- Problems an AI service reports (a blocked answer, an answer cut short, no picture) say why.
+- The Agent Forge names the AI service that has no key, instead of showing a placeholder.
+- A snapshot dropped on the open restore window, or an audio file dropped on the open voice note
+  window, is used there.
+- The first click after a start is no longer lost under the starting window.
+
+### Security
+
+- AI settings and picture requests never print a key in an error or a log.
+- The encryption library is updated. Locked posts and snapshots made with 0.2.0 still open.
+
+### Updating from 0.2.0
+
+1. Make a snapshot first: Settings › Privacy & Data › Encrypted snapshot.
+2. Close Simulacra and install the new version over the old one.
+3. On the first start, the vault gets new tables for the Journey, filled from what you already wrote.
+   Your posts, documents and other notes are not changed.
+
+Going back to 0.2.0 is possible: it opens the updated vault and ignores the Journey. Settings that are
+new in 0.3.0 are lost when 0.2.0 saves settings.
+
+## [0.2.0] - 2026-11-25
+
+See the [release notes](https://github.com/raitucarp/simulacra/releases/tag/v0.2.0).
+
+[0.3.0]: https://github.com/raitucarp/simulacra/compare/v0.2.0...v0.3.0
+[0.2.0]: https://github.com/raitucarp/simulacra/releases/tag/v0.2.0

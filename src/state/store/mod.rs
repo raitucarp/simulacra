@@ -85,8 +85,7 @@ pub enum NavigationTab {
     AgentLab,
     PersonaLab,
     MindGraph,
-    /// Spaced-repetition review, quizzes and statistics (sb C1).
-    Review,
+    Review, // Spaced-repetition review, quizzes and statistics (sb C1).
     Appearance,
     /// Charts and graph analytics of the network (sb D2).
     Insights,
@@ -94,6 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
+    Docs, // The in-app documentation (WS6).
 }
 
 /// Application state container.

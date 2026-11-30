@@ -46,7 +46,7 @@ impl InsightsPanel {
         let list = card(theme).child(card_title(LucideIcon::CalendarClock, tr("thinking.calibration.open_title"), Some(due_chip.into_any_element()), theme)).child(prediction_list(data, &on_request, theme));
         let Some(summary) = data.summary.as_ref().filter(|s| s.resolved > 0) else {
             let art = Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width);
-            let empty = card(theme).items_center().child(art_state(ArtState::titled(art, tr("thinking.calibration.empty_title"), tr("thinking.calibration.empty_hint")), theme));
+            let empty = card(theme).items_center().child(art_state(ArtState::titled(art, tr("thinking.calibration.empty_title"), tr("thinking.calibration.empty_hint")), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Calibration, theme)));
             return div().w_full().flex().flex_col().gap(theme.section_gap).child(empty).child(list);
         };
         let figures = key_figures(summary, theme);
@@ -73,7 +73,7 @@ impl InsightsPanel {
         let cards = data.rows.iter().enumerate().map(|(i, row)| card(theme).child(tension_card(i, row, room == Room::Narrow, &on_request, theme)));
         let empty = (data.rows.is_empty() && data.scanned && !data.running).then(|| {
             let art = Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width);
-            card(theme).items_center().child(art_state(ArtState::titled(art, tr("thinking.tensions.empty_title"), tr("thinking.tensions.empty_hint")), theme))
+            card(theme).items_center().child(art_state(ArtState::titled(art, tr("thinking.tensions.empty_title"), tr("thinking.tensions.empty_hint")), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Tensions, theme)))
         });
         div().w_full().flex().flex_col().gap(theme.section_gap).child(header).children(empty).children(cards)
     }

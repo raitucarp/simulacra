@@ -97,7 +97,7 @@ pub fn render_tasks_page(view: TasksView<'_>, state: &AppState, theme: &ThemeTok
     let titles = div().flex().items_baseline().gap(theme.control_gap).child(title).child(count);
     let header = hero_band(theme).flex().items_center().gap(theme.control_gap).child(titles).children(coach_mark(CoachMark::TaskFilters, theme));
     let list = if view.rows.is_empty() {
-        art_state(ArtState::hint(Illustration::scene(GuideKey::Tasks), t!("todo.tasks.empty").to_string()), theme).py(theme.section_gap)
+        art_state(ArtState::hint(Illustration::scene(GuideKey::Tasks), t!("todo.tasks.empty").to_string()), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Tasks, theme)).py(theme.section_gap)
     } else {
         let cards = view.rows.iter().enumerate().map(|(n, row)| div().w_full().child(task_card(row, state, &view.on_event, theme)).stagger_in(SharedString::from(format!("{ENTER_ID}-{}-{}", row.post_id, row.entry.index)), n, theme));
         div().flex().flex_col().children(cards)

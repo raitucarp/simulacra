@@ -2374,7 +2374,7 @@
       },
       "put": {
         "operationId": "putnavGo",
-        "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search (appearance opens Settings). / Opens Settings on a category (general, appearance, advanced…). / Closes Settings (unsaved provider picks are reverted). / Opens a post: the Timeline, scrolled to it, with the post in the inspector.",
+        "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search, docs (appearance opens Settings). / Opens Settings on a category (general, appearance, advanced…). / Closes Settings (unsaved provider picks are reverted). / Opens a post: the Timeline, scrolled to it, with the post in the inspector.",
         "x-rpc-methods": [
           "nav.go",
           "settings.open",
@@ -2411,11 +2411,15 @@
                 "oneOf": [
                   {
                     "type": "object",
-                    "description": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search (appearance opens Settings).",
+                    "description": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search, docs (appearance opens Settings).",
                     "properties": {
                       "tab": {
                         "type": "string",
                         "description": "Tab id."
+                      },
+                      "page": {
+                        "type": "string",
+                        "description": "With docs: the page to open, and its section (`guides/shell/keyboard#read-the-sheet`)."
                       }
                     },
                     "required": [
@@ -3263,6 +3267,10 @@
           "selectedPost": {
             "type": "string",
             "description": "Post open in the inspector."
+          },
+          "docsPage": {
+            "type": "string",
+            "description": "Page open in the docs (the home page is empty)."
           }
         }
       },

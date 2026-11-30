@@ -100,6 +100,6 @@ impl ArenaPanel {
         let theme = &self.theme;
         let art = if self.data.has_key { Illustration::spot(crate::ui::illustration::SpotKey::Debate) } else { Illustration::notice(NoticeKey::NoKey) };
         let state = ArtState::titled(art.width(theme.art_empty_width), super::text::tr(title_key), super::text::tr(hint_key));
-        super::kit::surface(theme).items_center().py(theme.section_gap).child(art_state(state, theme))
+        super::kit::surface(theme).items_center().py(theme.section_gap).child(art_state(state, theme)).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Arena, theme))
     }
 }

@@ -66,7 +66,7 @@ impl MindGraphPanel {
 
     fn render_empty(&self) -> Div {
         let art = Illustration::empty(EmptyKey::GraphEmpty).width(self.theme.art_empty_width);
-        art_state(ArtState::titled(art, t!("graph.empty").to_string(), t!("art.graph_empty_hint").to_string()), &self.theme)
+        art_state(ArtState::titled(art, t!("graph.empty").to_string(), t!("art.graph_empty_hint").to_string()), &self.theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::MindGraph, &self.theme))
     }
 
     fn render_card(&self, cx: &mut Context<Self>) -> Div {

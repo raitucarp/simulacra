@@ -95,6 +95,8 @@ pub struct AppView {
     pub tasks: super::tasks_host::TasksHost,
     /// Q4: the Search page, made when it first opens.
     pub search: Option<super::search_host::SearchHost>,
+    /// WS6: the docs screen, made when it first opens.
+    pub docs: super::docs_host::DocsHost,
     /// Visual guides: the cards showing, the tour's step and focus.
     pub guides: super::guides_host::GuidesHost,
     /// Epic P: Settings › Code (the runtime detection).

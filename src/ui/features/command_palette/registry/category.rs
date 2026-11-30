@@ -1,6 +1,6 @@
 //! [`CommandCategory`] (M1): what a command is about, so the palette can list its commands
 //! under headings. Seeded from the shortcut sheet's groups (Navigation, Writing); categories
-//! without a command yet (Docs, Developer) are added with their first command.
+//! without a command yet (Developer) are added with their first command.
 
 use super::ids::CommandId;
 
@@ -20,12 +20,14 @@ pub enum CommandCategory {
     /// Quests, badges, the forest and the Pomodoro (WS4).
     Journey,
     Insights,
+    /// The in-app documentation (WS6).
+    Docs,
     /// Preferences, backups and help with the app.
     Settings,
 }
 
 impl CommandCategory {
-    pub const ALL: [Self; 8] = [Self::Navigate, Self::Create, Self::Post, Self::Thinking, Self::Practice, Self::Journey, Self::Insights, Self::Settings];
+    pub const ALL: [Self; 9] = [Self::Navigate, Self::Create, Self::Post, Self::Thinking, Self::Practice, Self::Journey, Self::Insights, Self::Docs, Self::Settings];
 
     /// Locale key of the heading.
     pub const fn title_key(self) -> &'static str {
@@ -37,6 +39,7 @@ impl CommandCategory {
             Self::Practice => "palette.category.practice",
             Self::Journey => "palette.category.journey",
             Self::Insights => "palette.category.insights",
+            Self::Docs => "palette.category.docs",
             Self::Settings => "palette.category.settings",
         }
     }
@@ -64,6 +67,7 @@ impl CommandId {
             C::JourneyQuests | C::JourneyCabinet | C::JourneyForest | C::PomodoroToggle | C::PomodoroSkip | C::PomodoroVoid => K::Journey,
             C::InsightsOverview | C::InsightsNetwork | C::InsightsSets | C::InsightsSymmetry | C::InsightsCategories | C::InsightsEmbedding | C::InsightsActivity => K::Insights,
             C::InsightsCalibration | C::InsightsTensions | C::InsightsTimeline | C::InsightsDiversity | C::InsightsReadability => K::Insights,
+            C::OpenDocs | C::SearchDocs => K::Docs, // WS6
             C::OpenSettings | C::OpenAppearance | C::ShowShortcuts | C::ReplayWelcome | C::ScreenGuide | C::ShowGuides | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot => K::Settings,
         }
     }

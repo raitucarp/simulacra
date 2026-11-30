@@ -5,7 +5,7 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
-## [0.3.0] - Unreleased
+## [0.3.0] - 2026-11-30
 
 ### Added
 

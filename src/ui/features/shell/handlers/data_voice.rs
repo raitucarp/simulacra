@@ -91,17 +91,21 @@ impl AppView {
     }
 
     fn choose_voice_file(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let (title, filter, media_dir) = (tr("posts.voice.choose_title"), tr("posts.voice.audio_filter"), self.state.media_dir());
+        let (title, filter) = (tr("posts.voice.choose_title"), tr("posts.voice.audio_filter"));
         cx.spawn_in(window, async move |entity, cx| {
             let Some(file) = rfd::AsyncFileDialog::new().set_title(&title).add_filter(filter, &audio_extensions()).pick_file().await else { return };
             let path = file.path().to_path_buf();
-            let _ = entity.update_in(cx, |this, window, cx| {
-                this.edit_voice(|dialog| dialog.storing = true);
-                let task = cx.background_executor().spawn(async move { store_voice_file(&path, &media_dir) });
-                this.finish_voice_store(task, window, cx);
-            });
+            let _ = entity.update_in(cx, |this, window, cx| this.use_voice_file(path, window, cx));
         })
         .detach();
+    }
+
+    /// Stores the audio file `path` as the sheet's voice note (chosen, or dropped on the window).
+    pub(in crate::ui::features::shell) fn use_voice_file(&mut self, path: std::path::PathBuf, window: &mut Window, cx: &mut Context<Self>) {
+        let media_dir = self.state.media_dir();
+        self.edit_voice(|dialog| dialog.storing = true);
+        let task = cx.background_executor().spawn(async move { store_voice_file(&path, &media_dir) });
+        self.finish_voice_store(task, window, cx);
     }
 
     /// Puts the stored note in the sheet once `task` is done, or says why it is not.

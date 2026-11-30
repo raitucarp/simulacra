@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "يملأ النموذج هذه ال�
 forge.field.engine_max_tool_steps: "جولات الأدوات"
 forge.explain.engine_max_tool_steps.what: "عدد جولات استدعاء الأدوات المتاحة للوكيل قبل أن يكتب المنشور."
 forge.explain.engine_max_tool_steps.effect: "المزيد من الجولات يتيح بحثًا أعمق لكنه يبطئ كل منشور."
-forge.issue.engine_credential_missing: "لا يوجد مفتاح %{service} محفوظ لهذا المحرك بعد."
+forge.issue.engine_credential_missing: "لا يوجد مفتاح %{value} محفوظ لهذا المحرك بعد."
 forge.issue.engine_credential_gone: "حُذف مفتاح يستخدمه هذا المحرك."
 forge.issue.engine_url_empty: "طلب مخصّص أو خادم صور أو أداة بلا عنوان URL."
 forge.issue.engine_body_invalid: "قالب المتن ليس JSON صالحًا: %{value}"

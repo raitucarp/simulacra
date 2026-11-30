@@ -349,6 +349,16 @@
   "light": true,
   "width": 842
  },
+ "docs-in-app": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "docs-in-app-search": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
  "engine-credential-picker": {
   "height": 140,
   "light": true,

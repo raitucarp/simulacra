@@ -62,7 +62,7 @@ impl ArgumentPanel {
 
     fn render_idle(&self) -> Div {
         let art = Illustration::spot(SpotKey::Debate).width(self.theme.art_spot_width);
-        art_state(ArtState::titled(art, tr("thinking.argument.idle_title"), tr("thinking.argument.idle_hint")), &self.theme)
+        art_state(ArtState::titled(art, tr("thinking.argument.idle_title"), tr("thinking.argument.idle_hint")), &self.theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::ArgumentMap, &self.theme))
     }
 
     fn render_unmapped(&self, thread: &ArgumentThread, cx: &mut Context<Self>) -> Div {

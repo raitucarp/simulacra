@@ -72,7 +72,7 @@ fn results(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
         }
     };
     let art = if view.query.is_empty() { Illustration::scene(GuideKey::Search).width(theme.art_compact_width) } else { Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width) };
-    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme))
+    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Search, theme)))
 }
 
 /// The page.

@@ -28,8 +28,7 @@ macro_rules! lucide_catalog {
 
 lucide_catalog! {
     Activity => "icons/activity.svg", Archive => "icons/archive.svg",
-    ArrowDown => "icons/arrow-down.svg",
-    ArrowLeft => "icons/arrow-left.svg",
+    ArrowDown => "icons/arrow-down.svg", ArrowLeft => "icons/arrow-left.svg",
     ArrowRight => "icons/arrow-right.svg",
     ArrowUp => "icons/arrow-up.svg",
     BookOpen => "icons/book-open.svg",
@@ -146,5 +145,6 @@ lucide_catalog! {
     FaceSlightlySmilingPlus => "icons/face-slightly-smiling-plus.svg", NotebookText => "icons/notebook-text.svg", CalendarDays => "icons/calendar-days.svg", CalendarRange => "icons/calendar-range.svg", SquareKanban => "icons/square-kanban.svg", // epic R: add a reaction; epic W: the views
     Save => "icons/save.svg", Bold => "icons/bold.svg", Italic => "icons/italic.svg", Underline => "icons/underline.svg", Code => "icons/code.svg", // sb F1; posts B: composer formatting
     Pencil => "icons/pencil.svg", RotateCcwClock => "icons/rotate-ccw-clock.svg", BookmarkCheck => "icons/bookmark-check.svg", FolderPlus => "icons/folder-plus.svg", Download => "icons/download.svg", KeyRound => "icons/key-round.svg", ShieldCheck => "icons/shield-check.svg", ArchiveRestore => "icons/archive-restore.svg", Package => "icons/package.svg", LockKeyhole => "icons/lock-keyhole.svg", FileDiff => "icons/file-diff.svg", // sb F2
-    Sprout => "icons/sprout.svg", Mic => "icons/mic.svg", PenTool => "icons/pen-tool.svg", Menu => "icons/menu.svg", // N3: the garden; N11: voice notes; N12: drawings; M1: the app menu
+    Anchor => "icons/anchor.svg", AppWindow => "icons/app-window.svg", Bell => "icons/bell.svg", BookA => "icons/book-a.svg", BookOpenText => "icons/book-open-text.svg", ClipboardCheck => "icons/clipboard-check.svg", Database => "icons/database.svg", FileInput => "icons/file-input.svg", FolderTree => "icons/folder-tree.svg", Footprints => "icons/footprints.svg", Hammer => "icons/hammer.svg", HardDrive => "icons/hard-drive.svg", HeartHandshake => "icons/heart-handshake.svg", Hourglass => "icons/hourglass.svg", IdCard => "icons/id-card.svg", Landmark => "icons/landmark.svg", LifeBuoy => "icons/life-buoy.svg", Megaphone => "icons/megaphone.svg", MessageSquareQuote => "icons/message-square-quote.svg", MessagesSquare => "icons/messages-square.svg", Paintbrush => "icons/paintbrush.svg", PenLine => "icons/pen-line.svg", PencilRuler => "icons/pencil-ruler.svg", Rocket => "icons/rocket.svg", Shapes => "icons/shapes.svg", SquareTerminal => "icons/square-terminal.svg", Sunrise => "icons/sunrise.svg", SwatchBook => "icons/swatch-book.svg", Type => "icons/type.svg", UsersRound => "icons/users-round.svg", Wand => "icons/wand.svg", // WS6: icons of the docs pages
+    Sprout => "icons/sprout.svg", Flower2 => "icons/flower-2.svg", Images => "icons/images.svg", Map => "icons/map.svg", Mountain => "icons/mountain.svg", Rows3 => "icons/rows-3.svg", Trees => "icons/trees.svg", TreePine => "icons/tree-pine.svg", Mic => "icons/mic.svg", PenTool => "icons/pen-tool.svg", Menu => "icons/menu.svg", // N3: the garden; N11: voice notes; N12: drawings; M1: the app menu
 }

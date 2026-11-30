@@ -119,6 +119,7 @@ theme_tokens! {
         journey_page_max_width, journey_card_min_width, journey_portrait_width, journey_emblem_size, journey_ring_size, journey_ring_stroke, journey_bar_height, journey_radar_size, journey_stat_width, journey_map_column, journey_map_row, journey_map_node, journey_map_label_width, journey_map_edge, journey_scene_width, journey_badge_art, journey_badge_tile, journey_trophy_tile, journey_trophy_art, journey_clock_text, journey_round_dot, journey_stage_art, journey_tree_size, journey_log_max_height, journey_celebration_width, journey_celebration_art, journey_celebration_top, journey_particle, journey_confetti_height, // WS4: Journey screen, celebrations
         cadence_tree, cadence_flower, cadence_building_min, cadence_building_max, cadence_window, cadence_star_min, cadence_star_max, cadence_sky_height, cadence_ring_max, cadence_skyline_height, // WS4: cadence views
         view_gutter_width, calendar_cell_min_height, board_column_width, ink_canvas_width, ink_canvas_height, ink_card_height, // epic W: the bullet gutter of the rapid log, a calendar day, a board column; N12: the drawing pad, a drawing on its card
+        docs_tree_width, docs_toc_width, docs_drawer_width, docs_search_width, docs_shot_medium_width, docs_shot_small_width, docs_grid_min_width, docs_card_min_width, docs_step_marker_size, docs_list_marker_width, docs_tree_indent, docs_art_height, docs_card_art_height, // WS6: the in-app documentation
     ],
     // Typography Hierarchy & Line Height; heatmap level opacities; graph dimming & curvature
     floats: [

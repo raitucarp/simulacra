@@ -47,7 +47,7 @@ fn opens_whole(path: &Path) {
 fn a_vault_of_0_2_0_opens_whole_and_gets_the_journey() {
     let dir = scratch("vault");
     let path = dir.join("simulacra.db");
-    std::fs::copy(Path::new(FIXTURES).join("vault-0.2.0.db"), &path).expect("a copy");
+    std::fs::copy(Path::new(FIXTURES).join("vault-0.2.0.sqlite"), &path).expect("a copy");
     opens_whole(&path);
     let _ = std::fs::remove_dir_all(dir);
 }

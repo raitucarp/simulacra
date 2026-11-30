@@ -1,0 +1,232 @@
+[
+ {
+  "id": "import-hume",
+  "page": "guides/vault/import.mdx",
+  "subject": "The import sheet for the Hume EPUB: header, details, post as, split into and the footer.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "hume-enquiry.epub"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet",
+    "of": "window"
+   },
+   {
+    "do": "snapshot",
+    "id": "import-tutorial-sheet",
+    "of": "region",
+    "region": [
+     343,
+     89,
+     760,
+     713
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet-header",
+    "of": "region",
+    "region": [
+     343,
+     89,
+     760,
+     110
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet-footer",
+    "of": "region",
+    "region": [
+     343,
+     759,
+     760,
+     44
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet-units",
+    "of": "region",
+    "region": [
+     343,
+     496,
+     760,
+     262
+    ]
+   },
+   {
+    "do": "click",
+    "x": 969,
+    "y": 426
+   },
+   {
+    "do": "type",
+    "text": "Philo"
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet-post-as",
+    "of": "region",
+    "region": [
+     343,
+     378,
+     760,
+     154
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "import-image",
+  "page": "guides/vault/import.mdx",
+  "subject": "The sheet for an image.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "photo.png"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet-image",
+    "of": "region",
+    "region": [
+     343,
+     89,
+     760,
+     713
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "import-failed",
+  "page": "guides/vault/import.mdx",
+  "subject": "The sheet for a file over the limit.",
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "import": {
+      "max_file_mb": 1
+     }
+    }
+   },
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "two-megabytes.txt"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet-failed",
+    "of": "region",
+    "region": [
+     343,
+     341,
+     760,
+     213
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "import-reading",
+  "page": "guides/vault/import.mdx",
+  "subject": "The sheet while a big book is read.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "long-book.epub"
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "import-sheet-reading",
+    "of": "region",
+    "region": [
+     343,
+     303,
+     760,
+     288
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 3000
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ }
+]

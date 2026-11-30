@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "Model mengisi tepat kolom-kolom ini,
 forge.field.engine_max_tool_steps: "Putaran alat"
 forge.explain.engine_max_tool_steps.what: "Berapa putaran panggilan alat yang didapat agen sebelum harus menulis postingan."
 forge.explain.engine_max_tool_steps.effect: "Lebih banyak putaran memungkinkan riset lebih dalam, tetapi setiap postingan jadi lebih lambat."
-forge.issue.engine_credential_missing: "Belum ada kunci %{service} yang tersimpan untuk mesin ini."
+forge.issue.engine_credential_missing: "Belum ada kunci %{value} yang tersimpan untuk mesin ini."
 forge.issue.engine_credential_gone: "Kunci yang dipakai mesin ini sudah dihapus."
 forge.issue.engine_url_empty: "Ada permintaan kustom, server gambar, atau alat yang belum punya URL."
 forge.issue.engine_body_invalid: "Templat body bukan JSON yang valid: %{value}"

@@ -1,12 +1,16 @@
 ---
 title: Keyboard shortcuts
-description: Every keyboard shortcut in Simulacra, grouped as on the in-app shortcut sheet, with where each one works.
+description: Every key combination in the app, grouped as on the in-app sheet, with where each one works.
 icon: Keyboard
+level: beginner
+illustration: steps/voice
 ---
 
-These are the bindings of the app's keymap, in the sections and order of the shortcut sheet (<Shortcut keys="Ctrl+/" />). The names are the sheet's own. On macOS, <Kbd>⌘</Kbd> replaces <Kbd>Ctrl</Kbd> and <Kbd>Alt</Kbd> is shown as <Kbd>⌥</Kbd>, except where a row says otherwise. How scopes work is explained in [Keyboard](/docs/guides/shell/keyboard).
+Shortcuts save you a trip to the mouse. This page lists all of them, in the same groups and order as the sheet inside the app, which you can open with <Shortcut keys="Ctrl+/" />. The names are the sheet's own.
 
-**Where** names the scope: *Main window* works anywhere in the window, even while you type; the others work only in that part of the app.
+<Screenshot id="shell-shortcut-sheet" alt="The keyboard shortcut sheet with its groups General, Navigation, Writing, Command palette and Agent Forge" caption="The sheet inside the app." />
+
+On a Mac, <Kbd>⌘</Kbd> takes the place of <Kbd>Ctrl</Kbd> and <Kbd>Alt</Kbd> shows as <Kbd>⌥</Kbd>, unless a row says otherwise. The **Where** column says where a key works. *Main window* means anywhere in the window, even while you type. Every other place works only in that part of the app. How this fits together is in [Keyboard](/docs/guides/shell/keyboard).
 
 ## General
 
@@ -16,6 +20,7 @@ These are the bindings of the app's keymap, in the sections and order of the sho
 | <UiLabel>Run a command</UiLabel> | <Shortcut keys="Ctrl+Shift+P" /> | Main window |
 | <UiLabel>Search by meaning</UiLabel> | <Shortcut keys="Ctrl+Shift+K" /> | Main window |
 | <UiLabel>Keyboard shortcuts</UiLabel> | <Shortcut keys="Ctrl+/" /> | Main window |
+| <UiLabel>How this screen works</UiLabel> | <Kbd>F1</Kbd> | Main window |
 | <UiLabel>Open settings</UiLabel> | <Shortcut keys="Ctrl+," /> | Main window |
 | <UiLabel>Close this sheet</UiLabel> | <Kbd>Esc</Kbd> | Shortcut sheet |
 | <UiLabel>Close the image viewer</UiLabel> | <Kbd>Esc</Kbd> | Image viewer |
@@ -26,7 +31,7 @@ These are the bindings of the app's keymap, in the sections and order of the sho
 
 | Action | Keys | Where |
 |---|---|---|
-| <UiLabel>Toggle navigation sidebar</UiLabel> | <Shortcut keys="Ctrl+B" /> | Main window (in the composer, <Shortcut keys="Ctrl+B" /> is Bold) |
+| <UiLabel>Toggle navigation sidebar</UiLabel> | <Shortcut keys="Ctrl+B" /> | Main window (in the composer, <Shortcut keys="Ctrl+B" /> makes text bold) |
 | <UiLabel>Toggle insights panel</UiLabel> | <Shortcut keys="Ctrl+Alt+B" /> | Main window |
 | <UiLabel>Go to Timeline</UiLabel> | <Shortcut keys="Ctrl+1" /> | Main window |
 | <UiLabel>Go to Knowledge Vault</UiLabel> | <Shortcut keys="Ctrl+2" /> | Main window |
@@ -37,8 +42,10 @@ These are the bindings of the app's keymap, in the sections and order of the sho
 | <UiLabel>Insights</UiLabel> | <Shortcut keys="Ctrl+7" /> | Main window |
 | <UiLabel>Journal</UiLabel> | <Shortcut keys="Ctrl+8" /> | Main window |
 | <UiLabel>Arena</UiLabel> | <Shortcut keys="Ctrl+9" /> | Main window |
+| <UiLabel>Go to Journey</UiLabel> | <Shortcut keys="Ctrl+0" /> | Main window |
+| <UiLabel>Start or pause the Pomodoro</UiLabel> | <Shortcut keys="Ctrl+Alt+P" /> | Main window |
 
-<UiLabel>Toggle insights panel</UiLabel> shows or hides the right sidebar (its drawer below 900 px).
+<UiLabel>Toggle insights panel</UiLabel> shows or hides the right sidebar (a drawer on a narrow window). The last two keys belong to the [Journey](/docs/guides/journey) and work while it is switched on.
 
 ## Writing
 
@@ -54,7 +61,7 @@ These are the bindings of the app's keymap, in the sections and order of the sho
 | <UiLabel>Code</UiLabel> | <Shortcut keys="Ctrl+E" /> | Composer |
 | <UiLabel>Spoiler</UiLabel> | <Shortcut keys="Ctrl+Shift+S" /> | Composer |
 
-The formatting keys apply a mark to the selected text. See [the composer](/docs/guides/composer) and [post syntax](/docs/reference/post-syntax).
+The formatting keys mark the text you have selected. See [the composer](/docs/guides/composer) and [Writing marks](/docs/reference/post-syntax).
 
 ## Command palette
 
@@ -67,14 +74,14 @@ The formatting keys apply a mark to the selected text. See [the composer](/docs/
 | <UiLabel>Next group</UiLabel> | <Kbd>Tab</Kbd> | Palette search field |
 | <UiLabel>Previous group</UiLabel> | <Shortcut keys="Shift+Tab" mac={false} /> | Palette search field |
 
-Two prefixes change what the palette searches: `>` for commands only, `?` for search by meaning. See [Command palette](/docs/guides/shell/command-palette).
+Two signs at the start of a search change what the palette looks for: `>` for commands only, `?` for search by meaning. See [Command palette](/docs/guides/shell/command-palette).
 
 ## Agent Forge
 
 | Action | Keys | Where |
 |---|---|---|
 | <UiLabel>Undo</UiLabel> | <Shortcut keys="Ctrl+Z" /> | Agent Forge |
-| <UiLabel>Redo</UiLabel> | <Shortcut keys="Ctrl+Shift+Z" />, <Shortcut keys="Ctrl+Y" mac={false} /> | Agent Forge (<Shortcut keys="Ctrl+Y" mac={false} /> is Ctrl on macOS too) |
+| <UiLabel>Redo</UiLabel> | <Shortcut keys="Ctrl+Shift+Z" />, <Shortcut keys="Ctrl+Y" mac={false} /> | Agent Forge (<Shortcut keys="Ctrl+Y" mac={false} /> is Ctrl on a Mac too) |
 | <UiLabel>Close a hint, then the forge</UiLabel> | <Kbd>Esc</Kbd> | Agent Forge |
 
 See [the Agent Forge](/docs/guides/agents).
@@ -89,21 +96,27 @@ See [the Agent Forge](/docs/guides/agents).
 | <UiLabel>Grade: Good (or pick option 3)</UiLabel> | <Kbd>3</Kbd> | A review card |
 | <UiLabel>Grade: Easy (or pick option 4)</UiLabel> | <Kbd>4</Kbd> | A review card |
 
-In a quiz, the number keys pick the answer option instead. See [Review](/docs/guides/review).
+In a quiz, the number keys pick the answer instead. See [Review](/docs/guides/review).
 
-## Keys not on the sheet
+## Keys that are not on the sheet
 
 | Keys | Where | What they do |
 |---|---|---|
-| <Shortcut keys="Ctrl+V" /> | Main window, no text field focused | Paste anywhere: imports copied files, posts a copied image, captures copied text to your Inbox. |
-| <Kbd>Enter</Kbd> / <Kbd>Esc</Kbd> | Quick capture | Save to your Inbox / close. |
-| <Kbd>Esc</Kbd> | Main window | Closes the language or network menu, then the import sheet, then the Atomicity sheet; in the Knowledge Vault, leaves the reader or the add/edit form (like its Cancel) and closes the facet drawer. |
-| <Kbd>↑</Kbd> <Kbd>↓</Kbd> | Thread Inspector, outline view | Previous / next row. |
-| <Kbd>←</Kbd> <Kbd>→</Kbd> | Thread Inspector, outline view | Fold / unfold. |
-| <Kbd>Enter</Kbd> | Thread Inspector, outline view | Open the row. |
-| <Kbd>Home</Kbd> / <Kbd>End</Kbd> | Thread Inspector, outline view | First / last row. |
-| <Kbd>Tab</Kbd>, then <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | Left sidebar | Move to a place, section or item; open it. |
+| <Shortcut keys="Ctrl+V" /> | Main window, no text field active | Paste anywhere: copied files are brought in, a copied picture becomes a post, copied text is saved to your Inbox. |
+| <Kbd>Enter</Kbd> / <Kbd>Esc</Kbd> | Quick note | Save to your Inbox / close. |
+| <Kbd>Esc</Kbd> | Main window | Closes the language or network menu, then the import sheet, then the Atomicity sheet. In the Knowledge Vault it leaves the reader or the add and edit form, and closes the filter drawer. |
+| <Kbd>↑</Kbd> <Kbd>↓</Kbd> | Open conversation, outline view | Previous or next row. |
+| <Kbd>←</Kbd> <Kbd>→</Kbd> | Open conversation, outline view | Fold or unfold. |
+| <Kbd>Enter</Kbd> | Open conversation, outline view | Open the row. |
+| <Kbd>Home</Kbd> / <Kbd>End</Kbd> | Open conversation, outline view | First or last row. |
+| <Kbd>Tab</Kbd>, then <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> | Left sidebar | Move to a place, section or item, then open it. |
 
-## Commands without a shortcut
+## Commands without a key
 
-Every other command, such as <UiLabel>Switch network</UiLabel>, <UiLabel>Go to Tasks</UiLabel> or <UiLabel>Search posts</UiLabel>, runs from the [command palette](/docs/guides/shell/command-palette). They are all listed in the [commands reference](/docs/reference/commands).
+Every other command, such as <UiLabel>Switch network</UiLabel>, <UiLabel>Go to Tasks</UiLabel> or <UiLabel>Search posts</UiLabel>, runs from the [command palette](/docs/guides/shell/command-palette). They are all in [Commands](/docs/reference/commands).
+
+<NextSteps>
+<NextStep href="/docs/reference/commands" />
+<NextStep href="/docs/guides/shell/keyboard" />
+<NextStep href="/docs/reference/accessibility" />
+</NextSteps>

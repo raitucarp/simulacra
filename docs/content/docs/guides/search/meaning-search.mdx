@@ -1,57 +1,61 @@
 ---
 title: Search by meaning
-description: Find posts and vault documents that say what you mean, even in other words, once an embedding provider is set up.
+description: Find posts and documents that say what you mean, even in other words, once you have chosen a service to prepare them.
 icon: Sparkles
+level: comfortable
+illustration: settings/embeddings
 ---
 
-Search by meaning finds posts and documents that are close to a question or an idea, not only those that share its words. Ask "where do our ideas come from?" and a passage about impressions and sense experience can come up although it never uses the word "ideas".
+Search by meaning finds posts and documents that are close to a question or an idea, not only those that share its words. Ask "where do our ideas come from?" and a passage about impressions and the senses can come up, although it never uses the word "ideas".
 
 <Screenshot id="search-meaning-results" alt="The command palette in Meaning mode with the query where do our ideas come from, a By meaning group of posts, each with an excerpt and a similarity bar" caption="Results by meaning, each with its closest passage and a similarity score." />
 
-It works by turning every post and document into vectors (embeddings) with an embedding provider you choose, then comparing your query's vector with them. [Search by meaning, explained](/docs/concepts/meaning-search) describes how.
+Think of a friend who has read all your notes. You describe what you are after, and they point to the right page without knowing its exact words. To do that, the app first needs to read everything once, through a service you choose. This page shows how to set that up. [Finding things by meaning](/docs/concepts/meaning-search) explains the idea.
 
 ## Set it up
 
 <Steps>
 <Step>
-### Choose a provider
+### Choose a service
 
 Open Settings (<Shortcut keys="Ctrl+," />) › <UiLabel>Embeddings</UiLabel> and pick an <UiLabel>Embedding provider</UiLabel>:
 
-| Provider | Needs | Default model |
+| Service | You need | Does your text leave your computer? |
 |---|---|---|
-| <UiLabel>Gemini</UiLabel> (the default) | A Gemini key | `gemini-embedding-001` |
-| <UiLabel>Local server</UiLabel> | An embedding server on your computer, such as one serving `embeddinggemma` | `embeddinggemma` |
-| <UiLabel>OpenAI</UiLabel> | An OpenAI key | `text-embedding-3-small` |
-| <UiLabel>Custom</UiLabel> | Any OpenAI-compatible service; a key if it asks for one | `text-embedding-3-small` |
+| <UiLabel>Gemini</UiLabel> (the default) | A Gemini key | Yes |
+| <UiLabel>Local server</UiLabel> | A program on your own computer that prepares text | No |
+| <UiLabel>OpenAI</UiLabel> | An OpenAI key | Yes |
+| <UiLabel>Custom</UiLabel> | Any service that works like OpenAI's, and a key if it asks for one | Depends on the service |
+
+The app picks a suitable model for each service. You can type another in <UiLabel>Embedding model</UiLabel>.
 </Step>
 <Step>
-### Add the key or address
+### Add the key or the address
 
-Keys go in Settings › AI & Models, with your other credentials (see [AI engines](/docs/concepts/ai-engines)). If Gemini is already your text provider, its key is used. A local server or custom service listens at <UiLabel>Local server address</UiLabel>, `http://localhost:11434` unless you change it.
+Keys go in Settings › AI & Models, with your other credentials (see [AI engines](/docs/concepts/ai-engines)). If Gemini already writes your text, its key is used here too. A local or custom service is found at <UiLabel>Local server address</UiLabel>, which is `http://localhost:11434` unless you change it.
 </Step>
 <Step>
-### Let it index
+### Let it get ready
 
-Leave <UiLabel>Semantic search</UiLabel> on (it is on by default). Indexing starts by itself in the background, and a small pill in the bottom-right corner shows its progress.
+Leave <UiLabel>Semantic search</UiLabel> on (it is on by default). The app starts reading your posts and documents in the background. A small pill in the bottom-right corner shows how far it has got.
 </Step>
 </Steps>
 
-### Embedding settings
+### The settings
 
-| Setting (Settings › Embeddings) | What it does | Default |
+| Setting (Settings › <UiLabel>Embeddings</UiLabel>) | What it does | Default |
 |---|---|---|
-| <UiLabel>Embedding provider</UiLabel> | The service that turns text into vectors | Gemini |
-| <UiLabel>Embedding model</UiLabel> | The model id; blank uses the provider's default. Switching provider moves a default model to the new provider's default and keeps one you typed. | `gemini-embedding-001` |
-| <UiLabel>Local server address</UiLabel> | Where a local server (or a custom service) listens | `http://localhost:11434` |
-| <UiLabel>Vector size</UiLabel> | Numbers per vector, 128 to 3072. Smaller is lighter; a change re-embeds everything. | 768 |
-| <UiLabel>Chunk size</UiLabel> | How much text goes into one vector, 128 to 4096 tokens | 512 |
-| <UiLabel>Chunk overlap</UiLabel> | Text shared by neighbouring chunks, at most half a chunk | 64 |
+| <UiLabel>Embedding provider</UiLabel> | The service that prepares your texts | Gemini |
+| <UiLabel>Embedding model</UiLabel> | Which model the service uses. Blank means its usual one. Switching service moves a standard choice to the new service's and keeps one you typed. | The service's own |
+| <UiLabel>Local server address</UiLabel> | Where a local or custom service answers | `http://localhost:11434` |
+| <UiLabel>Vector size</UiLabel> | How detailed the notes about each text are (128 to 3072). Smaller is lighter. Changing it prepares everything again. | 768 |
+| <UiLabel>Chunk size</UiLabel> | How much text is read as one passage (128 to 4096) | 512 |
+| <UiLabel>Chunk overlap</UiLabel> | Text shared by neighbouring passages, at most half a passage | 64 |
 | <UiLabel>Semantic search</UiLabel> | Find posts and documents by meaning as well as by words | On |
-| <UiLabel>Rebuild the index</UiLabel> | Embed every post and document again with the current model | |
-| <UiLabel>Stop indexing</UiLabel> | Stop the embedding that is running | |
+| <UiLabel>Rebuild the index</UiLabel> | Prepare every post and document again with the current choices | |
+| <UiLabel>Stop indexing</UiLabel> | Stop the preparation that is running | |
 
-Tokens are estimated at about four characters each. See [Settings reference](/docs/reference/settings) for every setting.
+The two size settings are counted in small pieces of text, roughly four characters each. The defaults suit most people. [Settings](/docs/reference/settings) lists every setting.
 
 ## Search from the palette
 
@@ -59,102 +63,99 @@ Tokens are estimated at about four characters each. See [Settings reference](/do
 <Step>
 ### Open Meaning mode
 
-Press <Shortcut keys="Ctrl+Shift+K" />, or run <UiLabel>Search by meaning</UiLabel> from the palette. You can also type `?` at the start of the ordinary palette field. The field shows <UiLabel>Meaning</UiLabel> and a sparkle while in this mode.
+Press <Shortcut keys="Ctrl+Shift+K" />, or run <UiLabel>Search by meaning</UiLabel> from the palette. You can also type `?` at the start of the ordinary palette field. The field shows <UiLabel>Meaning</UiLabel> and a sparkle while you are in this mode.
 
 <Screenshot id="search-meaning-prompt" alt="The palette in Meaning mode before typing: Type a question or an idea to find posts and documents by meaning." size="md" />
 </Step>
 <Step>
 ### Ask
 
-Type a question or an idea. Once you pause typing, <UiLabel>Searching by meaning…</UiLabel> appears, then the results.
+Type a question or an idea. When you pause, <UiLabel>Searching by meaning…</UiLabel> appears, then the results.
 </Step>
 <Step>
 ### Open a result
 
-Move with <Kbd>↑</Kbd> <Kbd>↓</Kbd> and press <Kbd>Enter</Kbd>, or click. A post opens in the timeline; a document opens its vault entry.
+Move with <Kbd>↑</Kbd> <Kbd>↓</Kbd> and press <Kbd>Enter</Kbd>, or click. A post opens in the timeline, and a document opens its page in the vault.
 </Step>
 </Steps>
 
-Each result row shows:
+Each result shows:
 
 - an icon: a speech bubble for a post, a page for a document;
 - the author's name and handle, or the document's title;
-- the passage of the post or document closest to your query;
-- a bar and a percentage of similarity, from 0 % to 100 %.
+- the passage closest to your question;
+- a bar and a percentage showing how close it is, from 0 % to 100 %.
 
-The palette lists up to 12 results of the active network, under <UiLabel>By meaning</UiLabel>. If nothing is close it says <UiLabel>Nothing close to “your query” yet.</UiLabel>
+The palette lists up to 12 results from the active network, under <UiLabel>By meaning</UiLabel>. If nothing is close it says <UiLabel>Nothing close to “your query” yet.</UiLabel> A full question usually finds better passages than a single word.
 
 ### When meaning is not available
 
 <Screenshot id="search-meaning-fallback" alt="The palette in Meaning mode showing the note Search by meaning is off in Settings, so these are word matches, and a Matching words group" size="md" />
 
-The palette still answers, with word matches under <UiLabel>Matching words</UiLabel> and a note saying why:
+The palette still answers. It shows word matches under <UiLabel>Matching words</UiLabel>, with a note saying why:
 
 | Note | Cause |
 |---|---|
 | <UiLabel>Search by meaning is off in Settings, so these are word matches.</UiLabel> | <UiLabel>Semantic search</UiLabel> is off. |
-| <UiLabel>No embedding key is set, so these are word matches.</UiLabel> | The provider needs a key that is missing. |
-| <UiLabel>Nothing is indexed by meaning yet, so these are word matches.</UiLabel> | Nothing has been embedded with the current model yet. |
-| A provider message, then <UiLabel>Showing word matches instead.</UiLabel> | Embedding the query failed. |
+| <UiLabel>No embedding key is set, so these are word matches.</UiLabel> | The service needs a key and none is set. |
+| <UiLabel>Nothing is indexed by meaning yet, so these are word matches.</UiLabel> | Nothing has been prepared yet with the current choices. |
+| A message from the service, then <UiLabel>Showing word matches instead.</UiLabel> | The service could not read your question. |
 
-Word matches are scored relative to the best one, so their bars still compare sensibly.
+## Where else meaning helps
 
-## Search by meaning elsewhere
+Once your texts are ready, meaning also powers:
 
-Once the index exists, meaning also powers:
-
-- the [Search page](/docs/guides/search), which merges posts found by meaning with posts found by words and marks the former <UiLabel>by meaning</UiLabel>;
+- the [Search page](/docs/guides/search), which adds posts found by meaning to those found by words and marks them <UiLabel>by meaning</UiLabel>;
 - [Find similar](/docs/guides/search/find-similar), for a post or a document;
-- <UiLabel>Close in meaning</UiLabel> under a vault entry's [related entries](/docs/guides/vault/catalogue#related-entries-and-backlinks);
-- [recommendations](/docs/guides/search/recommendations): the recommended For you order, related thoughts and a profile's recommended posts;
+- <UiLabel>Close in meaning</UiLabel> under a document's [related entries](/docs/guides/vault/catalogue#related-entries-and-posts-that-link-here);
+- [Recommendations](/docs/guides/search/recommendations): the recommended For you order, related thoughts and a profile's recommended posts;
 - the map of meaning in [Insights](/docs/guides/insights).
 
-## Indexing
+## How the preparation works
 
-Indexing runs in the background whenever there is something new:
+The app prepares texts in the background whenever something is new.
 
-- Every post with text and every vault document is embedded, across all your networks. Reposts without text of their own and locked posts are left out. Documents are embedded with their title.
-- Long texts are cut into chunks (see <UiLabel>Chunk size</UiLabel>). Text that has not changed is never sent again; an edit re-embeds only what changed, and deleted items leave the index.
-- Changing the model, provider or vector size re-embeds everything with the new settings. Vectors from different models are never compared.
-- Chunks are sent 32 at a time. Each request counts against the daily budget in Settings › AI & Models (<UiLabel>Daily request budget</UiLabel> and <UiLabel>Daily token cap</UiLabel>; 0 means no limit).
-- Vectors are stored in your local vault, so the index survives restarts.
+- Every post with text and every vault document is prepared, across all your networks. Reposts with no text of their own and locked posts are left out. A document is prepared together with its title.
+- A long text is read in passages. Text that has not changed is never sent again. After an edit only the changed part is redone, and deleted items drop out.
+- Changing the model, the service or <UiLabel>Vector size</UiLabel> prepares everything again, because notes made one way cannot be compared with notes made another way.
+- Work goes in small batches. Each batch counts against your daily AI budget in Settings › AI & Models (<UiLabel>Daily request budget</UiLabel> and <UiLabel>Daily token cap</UiLabel>, where 0 means no limit).
+- The results are stored on your computer, so they survive a restart.
 
-### The indexing pill
+### The progress pill
 
-While indexing runs, a pill in the bottom-right corner reads "Indexing 120 of 800" over a thin progress bar.
+While the app works, a pill in the bottom-right corner reads "Indexing 120 of 800" above a thin bar.
 
-- Click the pill to open Settings › Embeddings.
-- Click its × (<UiLabel>Stop indexing</UiLabel>) to stop. A notice says <UiLabel>Indexing stopped. Rebuild the index in Settings › Embeddings to resume.</UiLabel>
-- <UiLabel>Rebuild the index</UiLabel> confirms with "Rebuilding the index with gemini-embedding-001." and starts over.
+- Click the pill to open Settings › <UiLabel>Embeddings</UiLabel>.
+- Click its cross (<UiLabel>Stop indexing</UiLabel>) to stop. A notice says <UiLabel>Indexing stopped. Rebuild the index in Settings › Embeddings to resume.</UiLabel>
+- <UiLabel>Rebuild the index</UiLabel> confirms with <UiLabel>Rebuilding the index with gemini-embedding-001.</UiLabel> and starts over.
 
-### When indexing stops
+### When the preparation stops
 
 <Screenshot id="search-indexing-paused" alt="The pill reading Indexing paused, with its whole reason: The custom service could not be reached. Check the connection or the address in Settings." size="sm" />
 
-When the provider fails, indexing pauses, the pill reads <UiLabel>Indexing paused</UiLabel> with the reason, and a notice tells you once. The chunks wait and nothing is lost. Close the pill with its ×. Without a key that the provider needs, indexing does not start at all, and <UiLabel>Rebuild the index</UiLabel> answers with the missing-key notice.
+When the service fails, the work pauses. The pill reads <UiLabel>Indexing paused</UiLabel> with the reason, and a notice tells you once. What was already prepared is kept, and nothing is lost. Close the pill with its cross. If the service needs a key you have not set, the work does not start, and <UiLabel>Rebuild the index</UiLabel> answers with the missing-key notice.
 
-| Reason (for the provider you chose) | What to do |
+| Reason (for the service you chose) | What to do |
 |---|---|
 | "Gemini needs a key. Add one in Settings › AI & Models to search by meaning." | Add the key. |
-| "Gemini rejected the embedding key. Check it in Settings › AI & Models." | Fix or replace the key. |
+| <UiLabel>Gemini rejected the embedding key. Check it in Settings › AI & Models.</UiLabel> | Fix or replace the key. |
 | "Gemini rate limit or quota reached. Try again later." | Wait, then rebuild. |
-| "Today's AI budget is used up, so indexing paused. Raise it in Settings › AI & Models." | Raise the budget, or wait for the next day. |
-| "Gemini could not be reached. Check the connection or the address." | Check the network or the server address. |
-| "Gemini does not serve the model …" | Correct the model id. Gemma embedding runs on a local server; the Gemini API serves `gemini-embedding-001`. |
+| "Today's AI budget is used up, so indexing paused. Raise it in Settings › AI & Models." | Raise the budget, or wait for tomorrow. |
+| "Gemini could not be reached. Check the connection or the address." | Check your internet or the server address. |
+| "Gemini does not serve the model …" | Correct the model name. The local Gemma model runs on a local server. Gemini's own service offers `gemini-embedding-001`. |
 | "Gemini had a server error. Try again later." | Wait, then rebuild. |
 | "Gemini sent a reply that could not be read." | Check the model and address of a custom service. |
 
-Rate limits, unreachable servers and server errors are retried automatically first (Settings › AI & Models › <UiLabel>Retries</UiLabel>), waiting longer each time, up to a minute. A paused index resumes when you change the provider, model, address or key, or when you click <UiLabel>Rebuild the index</UiLabel>.
+Busy, unreachable or failing services are tried again automatically first (Settings › AI & Models › <UiLabel>Retries</UiLabel>), waiting longer each time, up to a minute. A paused job resumes when you change the service, model, address or key, or click <UiLabel>Rebuild the index</UiLabel>.
 
-## Tips and limits
+## Good to know
 
-- Results only come from the active network, though the index covers all networks.
-- Except with a local server, the text of your posts and documents is sent to the provider to be embedded, and each query is sent too.
-- Every vector is held in memory: about 30 MB for 10 000 chunks of 768 numbers, plus about half that again for the search graph.
-- Short queries work, but a full question usually finds better passages than one word.
+- Results come from the active network only, although the preparation covers all networks.
+- Unless you use a local server, the text of your posts and documents is sent to the service to be prepared, and so is each question you ask.
+- Your private journal is never prepared. See [Your notes stay with you](/docs/concepts/local-first).
 
-## Related
-
-- [Search by meaning, explained](/docs/concepts/meaning-search)
-- [Find similar](/docs/guides/search/find-similar)
-- [Settings](/docs/guides/settings)
+<NextSteps>
+<NextStep href="/docs/guides/search/find-similar" />
+<NextStep href="/docs/guides/search/recommendations" />
+<NextStep href="/docs/guides/settings/embeddings" />
+</NextSteps>

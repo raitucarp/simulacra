@@ -1,0 +1,20 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[1272.0,51.0,75.0,32.0],"label":"Back","path":"gpui_base::button::Button/forge-back","role":"button"},
+{"bounds":[256.0,51.0,32.0,32.0],"description":"Close the forge","path":"gpui_base::button::Button/forge-close","role":"button"},
+{"bounds":[1277.0,860.0,66.0,32.0],"label":"Discard","path":"gpui_base::button::Button/forge-discard","role":"button"},
+{"bounds":[1351.0,51.0,73.0,32.0],"label":"Next","path":"gpui_base::button::Button/forge-next","role":"button"},
+{"bounds":[324.0,51.0,32.0,32.0],"description":"Redo (Ctrl+Shift+Z)","disabled":true,"path":"gpui_base::button::Button/forge-redo","role":"button"},
+{"bounds":[1351.0,860.0,73.0,32.0],"description":"Fix 2 issues before saving.","disabled":true,"label":"Save","path":"gpui_base::button::Button/forge-save","role":"button"},
+{"bounds":[290.0,51.0,32.0,32.0],"description":"Undo (Ctrl+Z)","path":"gpui_base::button::Button/forge-undo","role":"button"},
+{"bounds":[1404.0,114.0,20.0,20.0],"description":"Hide Mnemo","path":"gpui_base::button::Button/forge-guide-hide","role":"button"},
+{"bounds":[1391.0,416.0,20.0,20.0],"description":"Suggest values that fit the rest of this character","path":"gpui_base::button::Button/forge-hint-ai-mbti","role":"button"},
+{"bounds":[1187.0,314.0,102.0,24.0],"description":"Fills blank fields, and settings still at their starting value, with suggested values. One undo step.","label":"Fill the rest","path":"gpui_base::button::Button/forge-suggest-fill","role":"button"},
+{"bounds":[1050.0,314.0,133.0,24.0],"description":"Each field has examples and a typical range. Let the AI suggest values that fit, or fill the empty ones with sensible defaults.","label":"Suggest with AI","path":"gpui_base::button::Button/forge-suggest-step","role":"button"},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

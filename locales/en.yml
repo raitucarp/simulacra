@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "The model fills exactly these fields
 forge.field.engine_max_tool_steps: "Tool rounds"
 forge.explain.engine_max_tool_steps.what: "How many rounds of tool calls the agent gets before it must write the post."
 forge.explain.engine_max_tool_steps.effect: "More rounds allow deeper research but make each post slower."
-forge.issue.engine_credential_missing: "No %{service} key is stored for this engine yet."
+forge.issue.engine_credential_missing: "No %{value} key is stored for this engine yet."
 forge.issue.engine_credential_gone: "A key this engine uses was deleted."
 forge.issue.engine_url_empty: "A custom request, image server or tool has no URL."
 forge.issue.engine_body_invalid: "The body template is not valid JSON: %{value}"

@@ -36,7 +36,9 @@ pub async fn take(api: &DevApi, shot: &Shot, theme: &str, keep: &mut dyn FnMut(T
         let place = |err: String| format!("action {} ({}): {err}", index + 1, action.verb);
         match step(action).map_err(place)? {
             Step::Call(spec, params) => {
-                api.rpc(spec.name, Value::Object(params.0)).await.map_err(|err| place(err.to_string()))?;
+                let mut params = params.0;
+                super::files::resolve(spec.name, &mut params);
+                api.rpc(spec.name, Value::Object(params)).await.map_err(|err| place(err.to_string()))?;
                 settle(api).await?;
             }
             Step::Mark => mark = Some(window(api).await?),

@@ -1,97 +1,100 @@
 ---
 title: Network
-description: Measure the network's graph, find its communities, bridges and most central items, and draw it by community, kind or measure.
+description: See how your notes link together, with its groups, the links that hold it together and the items at its centre, drawn by group, kind or importance.
 icon: Network
+level: comfortable
+illustration: spot/connections
 ---
 
-The Network tab treats the network as a graph and measures it: how dense it is, how it falls apart into communities, which links hold it together and which items sit at its centre. It is the analytical twin of the [Mind Graph](/docs/guides/mind-graph).
+The Network tab treats your network as a web of dots and lines and measures it. It shows how tightly linked it is, how it falls into groups, which links hold it together and which items sit at the centre. It is the measuring twin of the [Mind Graph](/docs/guides/mind-graph), which is the same web as a picture to wander through.
 
-<Screenshot id="insights-network" alt="The Network card with its controls, the graph coloured by community, its legend and the start of the ranked list under it" caption="The Network tab, coloured by community and ranked by influence." />
+<Screenshot id="insights-network" alt="The Network card with its controls, the graph coloured by community, its legend and the start of the ranked list under it" caption="The Network tab, coloured by group and ranked by influence." />
 
-## Anatomy
+## What you see
 
-1. **Graph-level tiles** above the card (see [Graph numbers](#graph-numbers)).
-2. **The <UiLabel>Network</UiLabel> card**, with <UiLabel>Fit to view</UiLabel> in its title row (greyed out until you pan or zoom).
-3. **Controls**: <UiLabel>Graph</UiLabel>, <UiLabel>Measure</UiLabel> and <UiLabel>Colour by</UiLabel>.
-4. **Canvas** with its legend underneath.
-5. **Side panel**: the ranking by the chosen measure and, once you pick a node, its details. On a wide page the panel sits beside the canvas with the details under the ranking. Otherwise it sits below the canvas, with the details beside the ranking.
-6. **Summary line**, of the form "N nodes and M edges in K communities (modularity Q); X ranks first", where X leads the chosen measure.
+1. **Number tiles** above the card (see [Numbers about the whole](#numbers-about-the-whole)).
+2. **The <UiLabel>Network</UiLabel> card**, with <UiLabel>Fit to view</UiLabel> in its title row (greyed out until you move or zoom).
+3. **Three controls**: <UiLabel>Graph</UiLabel>, <UiLabel>Measure</UiLabel> and <UiLabel>Colour by</UiLabel>.
+4. **The drawing**, with its legend underneath.
+5. **A side panel** with a ranking by the chosen measure and, once you pick an item, its details. On a wide page the panel sits beside the drawing. Otherwise it sits below.
+6. **A sentence** that counts the items, links and groups, says how cleanly the groups separate, and names the item that leads the chosen measure.
 
-## Controls
+## Choose what to draw
 
 | Control | Choice | Effect |
 |---|---|---|
-| <UiLabel>Graph</UiLabel> | <UiLabel>Everything</UiLabel> (default) | The whole knowledge graph: posts, documents, concepts and people with every relation, the same graph as the Mind Graph. |
+| <UiLabel>Graph</UiLabel> | <UiLabel>Everything</UiLabel> (first) | The whole web: posts, documents, concepts and people with every relation, the same as the Mind Graph. |
 | | <UiLabel>Thoughts</UiLabel> | Posts only, joined by replies, quotes, reposts and wikilinks between posts. |
-| | <UiLabel>Concepts</UiLabel> | Hashtags only; two concepts are joined when one post carries both. |
-| <UiLabel>Measure</UiLabel> | <UiLabel>Degree</UiLabel>, <UiLabel>Influence (PageRank)</UiLabel> (default), <UiLabel>Betweenness</UiLabel>, <UiLabel>Clustering</UiLabel> | Sizes the nodes, orders the ranking and, with <UiLabel>Colour by › Measure</UiLabel>, colours them. |
-| <UiLabel>Colour by</UiLabel> | <UiLabel>Community</UiLabel> (default) | The eight largest communities each get a colour; smaller ones share <UiLabel>Other</UiLabel>. |
+| | <UiLabel>Concepts</UiLabel> | Hashtags only. Two concepts are joined when one post carries both. |
+| <UiLabel>Measure</UiLabel> | <UiLabel>Degree</UiLabel>, <UiLabel>Influence (PageRank)</UiLabel> (first), <UiLabel>Betweenness</UiLabel>, <UiLabel>Clustering</UiLabel> | Sizes the dots, orders the ranking and, with <UiLabel>Colour by › Measure</UiLabel>, colours them. |
+| <UiLabel>Colour by</UiLabel> | <UiLabel>Community</UiLabel> (first) | The eight largest groups each get a colour. Smaller ones share <UiLabel>Other</UiLabel>. |
 | | <UiLabel>Kind</UiLabel> | <UiLabel>Thoughts</UiLabel>, <UiLabel>Documents</UiLabel>, <UiLabel>Concepts</UiLabel>, <UiLabel>People</UiLabel>, in the Mind Graph's colours. |
-| | <UiLabel>Measure</UiLabel> | A ramp from a pale tone (low) to the accent colour (high). |
+| | <UiLabel>Measure</UiLabel> | A ramp from pale (low) to the accent colour (high). |
 
-Changing <UiLabel>Graph</UiLabel> recomputes the report; the others redraw at once. With <UiLabel>Community</UiLabel> or <UiLabel>Kind</UiLabel>, click a legend entry to hide those nodes.
+Changing <UiLabel>Graph</UiLabel> takes a moment to work out. The others redraw at once. With <UiLabel>Community</UiLabel> or <UiLabel>Kind</UiLabel>, click a legend entry to hide those dots.
 
-## Explore the graph
+## What the measures mean
+
+| Measure | What it tells you |
+|---|---|
+| <UiLabel>Degree</UiLabel> | How many links touch the item. The tooltip splits them into incoming and outgoing: a reply points at its parent, a post at the tag it carries. |
+| <UiLabel>Influence (PageRank)</UiLabel> | How much attention flows into the item. Links are followed in their direction, so a reply, quote or link passes attention to what it points at. High means many others lead to it. |
+| <UiLabel>Betweenness</UiLabel> | How often the item lies on the shortest way between two others, from 0 to 1. High marks a go-between of groups. |
+| <UiLabel>Clustering</UiLabel> | Of the item's neighbours, how many are linked to each other. High means a tight circle. An item with fewer than two links scores 0. |
+
+## Explore the drawing
 
 | To | Do this |
 |---|---|
-| Read a node's numbers | Hover it. The tooltip shows its label, <UiLabel>Degree</UiLabel> (with incoming and outgoing links), <UiLabel>Influence (PageRank)</UiLabel>, <UiLabel>Betweenness</UiLabel>, <UiLabel>Clustering</UiLabel> and its community. |
-| See its neighbourhood | Hover or pick it: the node and its neighbours stay bright, the rest fades, and its links take the accent colour. |
-| Pick a node | Click it, or click its row in the ranking. A ring marks it and its details appear in the side panel. |
-| Open a node | Click the picked node (or its row) again, double-click it, or press <UiLabel>Open</UiLabel> in its details. Posts open their thread, documents open in the vault, concepts search the Timeline, people open their profile. |
-| Clear the pick | Click empty canvas. |
-| Pan and zoom | Drag; scroll to zoom at the pointer (from half to twelve times). <UiLabel>Fit to view</UiLabel> resets. |
+| Read an item's numbers | Hover it. The tooltip shows its name, <UiLabel>Degree</UiLabel> (with incoming and outgoing links), <UiLabel>Influence (PageRank)</UiLabel>, <UiLabel>Betweenness</UiLabel>, <UiLabel>Clustering</UiLabel> and its group. |
+| See its neighbourhood | Hover or pick it. It and its neighbours stay bright, the rest fades, and its links take the accent colour. |
+| Pick an item | Click it, or click its row in the ranking. A ring marks it and its details appear in the side panel. |
+| Open an item | Click the picked item (or its row) again, double-click it, or press <UiLabel>Open</UiLabel> in its details. Posts open their thread, documents open in the vault, concepts search the Timeline, people open their profile. |
+| Clear the pick | Click empty space. |
+| Move and zoom | Drag to move. Scroll to zoom at the pointer (from half size to twelve times). <UiLabel>Fit to view</UiLabel> resets. |
 
 <ScreenshotGrid cols={2}>
-<Screenshot id="insights-network-tooltip" alt="A node tooltip with degree, influence, betweenness, clustering and community" caption="Hovering a node." size="sm" />
-<Screenshot id="insights-network-picked" alt="The ranking with its first row picked, and the picked node's details and Open button" caption="The ranking and a picked node." size="sm" />
+<Screenshot id="insights-network-tooltip" alt="A node tooltip with degree, influence, betweenness, clustering and community" caption="Hovering an item." size="sm" />
+<Screenshot id="insights-network-picked" alt="The ranking with its first row picked, and the picked node's details and Open button" caption="The ranking and a picked item." size="sm" />
 </ScreenshotGrid>
 
 ### From the keyboard
 
-Tab to the canvas (it shows a focus ring), then:
+Tab to the drawing (it shows a focus ring), then:
 
 | Key | Does |
 |---|---|
-| <Kbd>→</Kbd> or <Kbd>↓</Kbd> | Pick the next node in ranking order. |
-| <Kbd>←</Kbd> or <Kbd>↑</Kbd> | Pick the previous node. |
-| <Kbd>Enter</Kbd> | Open the picked node. |
+| <Kbd>→</Kbd> or <Kbd>↓</Kbd> | Pick the next item in the ranking. |
+| <Kbd>←</Kbd> or <Kbd>↑</Kbd> | Pick the previous item. |
+| <Kbd>Enter</Kbd> | Open the picked item. |
 | <Kbd>Esc</Kbd> | Clear the pick. |
 | <Kbd>0</Kbd> | Fit to view. |
 
-With <UiLabel>Clustering</UiLabel> as the measure, the arrow keys walk the nodes by degree instead.
+With <UiLabel>Clustering</UiLabel> as the measure, the arrow keys walk the items by degree instead.
 
-## Graph numbers
+## Numbers about the whole
 
 | Tile | Meaning |
 |---|---|
 | <UiLabel>Nodes</UiLabel> | Items in the chosen graph. |
 | <UiLabel>Edges</UiLabel> | Links between them, each pair counted once whatever its direction. |
-| <UiLabel>Density</UiLabel> | The share of all possible links that exist, `2m / (n (n − 1))`. A small number is normal: few items are linked to everything. |
-| <UiLabel>Components · largest share</UiLabel> | How many separate pieces the graph has, and what share of the nodes the largest piece holds. Many pieces means many isolated islands of thought. |
-| <UiLabel>Diameter (at least)</UiLabel> | The longest shortest path in the largest piece, in links. It is a lower bound found by two searches (exact when the piece is a tree). |
-| <UiLabel>Bridges · cut points</UiLabel> | Bridges are links whose removal splits their piece in two; cut points are nodes whose removal does. They are the single threads that hold parts of your thinking together. |
+| <UiLabel>Density</UiLabel> | The share of all possible links that exist. A small number is normal: few items are linked to everything. |
+| <UiLabel>Components · largest share</UiLabel> | How many separate pieces the web has, and what share of the items the largest piece holds. Many pieces means many islands of thought. |
+| <UiLabel>Diameter (at least)</UiLabel> | The longest shortest way across the largest piece, counted in links. It is a lower estimate. |
+| <UiLabel>Bridges · cut points</UiLabel> | Bridges are links whose loss would split their piece in two. Cut points are items whose loss would. They are the single threads that hold parts of your thinking together. |
 
-## Node measures
+## Groups
 
-| Measure | What it tells you |
-|---|---|
-| <UiLabel>Degree</UiLabel> | How many links touch the item. The tooltip splits it into incoming and outgoing: a reply points at its parent, a post at the tag it carries. |
-| <UiLabel>Influence (PageRank)</UiLabel> | How much attention flows into the item. Links are followed in their direction, so a reply, quote or link passes influence to what it points at. All values add up to 1. |
-| <UiLabel>Betweenness</UiLabel> | How often the item lies on the shortest paths between other items, from 0 to 1. High betweenness marks a broker between groups. |
-| <UiLabel>Clustering</UiLabel> | Of the item's neighbours, the share that are linked to each other. High clustering is a tight circle; items with fewer than two links score 0. |
+The app looks for **communities**: groups of items that are linked more among themselves than with the rest. Think of the friend groups at a party. Groups are numbered by size, so <UiLabel>Community 1</UiLabel> is always the largest. The score for this (<UiLabel>Modularity</UiLabel> on Overview) says how much more tightly the groups are linked inside than chance would give.
 
-## Communities
+## Good to know
 
-Communities are found with the Louvain method: items start alone and join the neighbouring group that most raises the modularity score, then groups merge into larger groups, until nothing improves. The result is deterministic and numbered by size, so <UiLabel>Community 1</UiLabel> is always the largest. Modularity (shown in the summary and on Overview) says how much more linked the groups are inside than chance would give.
+- On a large web (more than 256 items), betweenness is estimated from a spread of starting points. The sentence then adds <UiLabel>Betweenness is estimated from a sample of starting points on this large graph.</UiLabel>
+- On a very large web, tiny links are skipped while drawing, and only the most important visible items get a label.
+- When the chosen graph has no items in the period, you see <UiLabel>No graph to measure</UiLabel>. Try another <UiLabel>Graph</UiLabel> or a longer period.
 
-## Tips and limits
-
-- On graphs of more than 256 nodes, betweenness is estimated from 256 evenly spread starting points; the summary then adds <UiLabel>Betweenness is estimated from a sample of starting points on this large graph.</UiLabel>
-- On very large graphs, links shorter than about a pixel are skipped while drawing, and only the most important visible nodes get labels.
-- When the chosen graph has no items in the period, the tab shows <UiLabel>No graph to measure</UiLabel>; try another <UiLabel>Graph</UiLabel> or a longer period.
-
-## Related
-
-- [Mind Graph](/docs/guides/mind-graph) and [Nodes and links](/docs/guides/mind-graph/nodes-and-links): what the nodes and links are.
-- [Overview](/docs/guides/insights/overview): communities, modularity and clustering at a glance.
+<NextSteps>
+<NextStep href="/docs/guides/mind-graph" />
+<NextStep href="/docs/guides/mind-graph/nodes-and-links" />
+<NextStep href="/docs/guides/insights/sets" />
+</NextSteps>

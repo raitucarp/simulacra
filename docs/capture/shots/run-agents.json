@@ -1,0 +1,1690 @@
+[
+ {
+  "id": "agents-roster",
+  "page": "guides/agents/index.mdx",
+  "subject": "Roster pictures of the Agents mode.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-mode-switch",
+    "of": "region",
+    "region": [
+     248,
+     46,
+     230,
+     66
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-contact-row",
+    "of": "region",
+    "region": [
+     248,
+     180,
+     227,
+     62
+    ]
+   },
+   {
+    "do": "click",
+    "x": 360,
+    "y": 210
+   },
+   {
+    "do": "click",
+    "x": 754,
+    "y": 72
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-profile-card",
+    "of": "region",
+    "region": [
+     622,
+     52,
+     680,
+     350
+    ]
+   },
+   {
+    "do": "click",
+    "x": 893,
+    "y": 72
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-posts-tab",
+    "of": "region",
+    "region": [
+     612,
+     52,
+     700,
+     846
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1030,
+    "y": 72
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-beliefs-tab",
+    "of": "region",
+    "region": [
+     612,
+     52,
+     700,
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agents-persona",
+  "page": "guides/agents/index.mdx",
+  "subject": "A persona's card.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "personas"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 360,
+    "y": 150
+   },
+   {
+    "do": "click",
+    "x": 754,
+    "y": 72
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-persona-card",
+    "of": "region",
+    "region": [
+     622,
+     52,
+     680,
+     300
+    ]
+   }
+  ]
+ },
+ {
+  "id": "agents-empty",
+  "page": "guides/agents/index.mdx",
+  "subject": "Empty roster.",
+  "fixture": "empty",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-empty-roster",
+    "of": "region",
+    "region": [
+     796,
+     296,
+     340,
+     350
+    ]
+   }
+  ]
+ },
+ {
+  "id": "forge-origin-bars",
+  "page": "guides/agents/forge/index.mdx",
+  "subject": "Origin step with bars, hover cards.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-steps-overview",
+    "of": "window"
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-topbar",
+    "of": "region",
+    "region": [
+     241,
+     38,
+     1199,
+     60
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-save-bar",
+    "of": "region",
+    "region": [
+     241,
+     851,
+     1199,
+     49
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-suggest-bar",
+    "of": "region",
+    "region": [
+     1037,
+     232,
+     387,
+     82
+    ]
+   },
+   {
+    "do": "hover",
+    "x": 1258,
+    "y": 67
+   },
+   {
+    "do": "wait",
+    "ms": 900
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-keyboard-hint",
+    "of": "region",
+    "region": [
+     1092,
+     88,
+     326,
+     248
+    ]
+   }
+  ]
+ },
+ {
+  "id": "forge-steps-a",
+  "page": "guides/agents/forge/index.mdx",
+  "subject": "Step panels",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1414,
+    "y": 124
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 192
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1099,
+    "y": 636
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -840
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-embodiment",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 243
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1095,
+    "y": 272
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 1068,
+    "y": 444
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-appearance",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1271,
+    "y": 274
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-appearance-emblem",
+    "of": "region",
+    "region": [
+     1037,
+     355,
+     387,
+     246
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 294
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -110
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-birthsign",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 345
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-attributes",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 396
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-disposition",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 447
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -1800
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-mind",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 498
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -190
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-voice",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 549
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -190
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-rhetoric",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 600
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -195
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-daily-life",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -2100
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-week-strip",
+    "of": "region",
+    "region": [
+     1037,
+     175,
+     387,
+     283
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 651
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-relationships",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 702
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Open the grimoire"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-grimoire",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Close the grimoire"
+   }
+  ]
+ },
+ {
+  "id": "forge-steps-b",
+  "page": "guides/agents/forge/engine.mdx",
+  "subject": "Engine panels",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1414,
+    "y": 124
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 753
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-tabs",
+    "of": "region",
+    "region": [
+     1033,
+     266,
+     395,
+     62
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1215,
+    "y": 598
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -400
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1195,
+    "y": 519
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-model-own",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": 5000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1144,
+    "y": 299
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1222,
+    "y": 528
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -710
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-request-custom",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": 5000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1220,
+    "y": 299
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1215,
+    "y": 580
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -300
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1215,
+    "y": 690
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -250
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-output-json",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": 5000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1298,
+    "y": 299
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1086,
+    "y": 753
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 1298,
+    "y": 299
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1086,
+    "y": 753
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -380
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-image",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": 5000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1375,
+    "y": 299
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1096,
+    "y": 584
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1340,
+    "y": 584
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -240
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-tools",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": 5000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   }
+  ]
+ },
+ {
+  "id": "forge-start-screen",
+  "page": "guides/agents/forge/start.mdx",
+  "subject": "The start screen",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-start",
+    "of": "window"
+   },
+   {
+    "do": "click",
+    "x": 400,
+    "y": 162
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 660
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-start-preview",
+    "of": "region",
+    "region": [
+     1121,
+     128,
+     319,
+     772
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 680,
+    "y": 600,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-start-tiles",
+    "of": "region",
+    "region": [
+     250,
+     734,
+     880,
+     158
+    ]
+   },
+   {
+    "do": "click",
+    "x": 633,
+    "y": 829
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-roll",
+    "of": "region",
+    "region": [
+     1121,
+     128,
+     319,
+     442
+    ]
+   },
+   {
+    "do": "click",
+    "x": 923,
+    "y": 829
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-describe",
+    "of": "region",
+    "region": [
+     1121,
+     128,
+     319,
+     366
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1408,
+    "y": 82
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   }
+  ]
+ },
+ {
+  "id": "forge-resume-shot",
+  "page": "guides/agents/forge/index.mdx",
+  "subject": "Resume prompt",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 680,
+    "y": 600,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 334,
+    "y": 829
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 272,
+    "y": 67
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-resume",
+    "of": "region",
+    "region": [
+     640,
+     255,
+     388,
+     430
+    ]
+   },
+   {
+    "do": "click",
+    "x": 883,
+    "y": 635
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1408,
+    "y": 82
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   }
+  ]
+ },
+ {
+  "id": "forge-hovers",
+  "page": "guides/agents/forge/suggestions.mdx",
+  "subject": "Explainer, why, palette strip",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1414,
+    "y": 124
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "x": 1099,
+    "y": 403
+   },
+   {
+    "do": "wait",
+    "ms": 900
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-explainer",
+    "of": "region",
+    "region": [
+     925,
+     432,
+     340,
+     210
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 549
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -3000
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "hover",
+    "x": 1362,
+    "y": 236
+   },
+   {
+    "do": "wait",
+    "ms": 900
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-why-card",
+    "of": "region",
+    "region": [
+     1090,
+     255,
+     350,
+     440
+    ]
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 498
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Palettes for this step"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "hover",
+    "x": 1104,
+    "y": 247
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-palette-strip",
+    "of": "region",
+    "region": [
+     1021,
+     115,
+     407,
+     400
+    ]
+   }
+  ]
+ },
+ {
+  "id": "forge-rail-shot",
+  "page": "guides/agents/forge/index.mdx",
+  "subject": "Rail",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1387,
+    "y": 67
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1387,
+    "y": 67
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1387,
+    "y": 67
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-rail",
+    "of": "region",
+    "region": [
+     244,
+     104,
+     212,
+     742
+    ]
+   }
+  ]
+ },
+ {
+  "id": "forge-origin-shot",
+  "page": "guides/agents/forge/origin.mdx",
+  "subject": "Origin options",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 660
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1414,
+    "y": 124
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-origin",
+    "of": "region",
+    "region": [
+     1021,
+     100,
+     419,
+     748
+    ]
+   }
+  ]
+ },
+ {
+  "id": "forge-image-ideas-shot",
+  "page": "guides/agents/forge/appearance.mdx",
+  "subject": "Image ideas sheet",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1414,
+    "y": 124
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 243
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1242,
+    "y": 320
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-image-ideas",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "agent-dialogs",
+  "page": "guides/agents/autonomous-loop.mdx",
+  "subject": "Write a post dialog",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 360,
+    "y": 210
+   },
+   {
+    "do": "click",
+    "label": "Write a post…"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 714,
+    "y": 196
+   },
+   {
+    "do": "type",
+    "text": "What would count as evidence against free will?"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 664,
+    "y": 245
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "agent-trigger-dialog",
+    "of": "region",
+    "region": [
+     490,
+     88,
+     452,
+     325
+    ]
+   },
+   {
+    "do": "click",
+    "x": 827,
+    "y": 379
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   }
+  ]
+ },
+ {
+  "id": "agent-spend",
+  "page": "guides/agents/spend.mdx",
+  "subject": "Spend confirm",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1115,
+    "y": 288
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "agent-spend-confirm",
+    "of": "region",
+    "region": [
+     488,
+     90,
+     452,
+     162
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1408,
+    "y": 82
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   }
+  ]
+ },
+ {
+  "id": "agent-scheduler",
+  "page": "guides/agents/autonomous-loop.mdx",
+  "subject": "Scheduler",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "agents"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 1202,
+    "y": 227
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "agent-scheduler-status",
+    "of": "region",
+    "region": [
+     409,
+     170,
+     842,
+     324
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1202,
+    "y": 227
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "close_settings"
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "snapshot",
+    "id": "agent-failure-notice",
+    "of": "region",
+    "region": [
+     1034,
+     60,
+     380,
+     168
+    ]
+   }
+  ]
+ }
+]

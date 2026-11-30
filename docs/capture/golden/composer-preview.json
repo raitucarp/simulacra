@@ -1,0 +1,21 @@
+{"elements": [
+{"bounds":[652.0,589.0,24.0,24.0],"description":"Post a feeling","path":"gpui_base::button::Button/composer-feeling","role":"button"},
+{"bounds":[684.0,589.0,24.0,24.0],"description":"Free compose: Each line or bullet is a post; indent two spaces to reply.","path":"gpui_base::button::Button/composer-free-compose","role":"button"},
+{"bounds":[620.0,589.0,24.0,24.0],"description":"Lock with password","path":"gpui_base::button::Button/composer-lock","role":"button"},
+{"bounds":[447.0,589.0,24.0,24.0],"description":"Back to editing","path":"gpui_base::button::Button/composer-preview-modal","role":"button"},
+{"bounds":[511.0,589.0,101.0,24.0],"label":"Schedule…","path":"gpui_base::button::Button/composer-schedule","role":"button"},
+{"bounds":[479.0,589.0,24.0,24.0],"description":"Tint and symbols","path":"gpui_base::button::Button/composer-style-toggle","role":"button"},
+{"bounds":[716.0,589.0,24.0,24.0],"description":"To-do syntax","path":"gpui_base::button::Button/composer-todo-help","role":"button"},
+{"bounds":[950.0,589.0,43.0,24.0],"label":"Post","path":"gpui_base::button::Button/modal-submit-post-btn","role":"button"},
+{"bounds":[973.0,286.0,20.0,20.0],"description":"More options","path":"gpui_base::button::Button/modal-more-options-btn","role":"button"},
+{"bounds":[927.0,486.0,20.0,20.0],"description":"Hide this hint","path":"gpui_base::button::Button/atomic-hint-dismiss","role":"button"},
+{"bounds":[878.0,486.0,48.0,20.0],"label":"Split","path":"gpui_base::button::Button/atomic-hint-split","role":"button"},
+{"bounds":[970.0,394.0,20.0,20.0],"description":"Copy code","path":"gpui_base::button::Button/code-block-copy-6","role":"button"},
+{"bounds":[497.0,540.0,121.0,24.0],"label":"Add to thread","path":"gpui_base::button::Button/modal-add-draft-btn","role":"button"},
+{"bounds":[609.0,458.0,24.0,24.0],"description":"Image ideas","path":"gpui_base::button::Button/modal-image-ideas-btn","role":"button"},
+{"bounds":[497.0,458.0,24.0,24.0],"description":"Pick image","path":"gpui_base::button::Button/modal-pick-image-btn","role":"button"},
+{"bounds":[581.0,458.0,24.0,24.0],"description":"Insert hashtag (#)","path":"gpui_base::button::Button/modal-tag-btn","role":"button"},
+{"bounds":[525.0,458.0,24.0,24.0],"description":"Enter Image Path","path":"gpui_base::button::Button/modal-toggle-image-input-btn","role":"button"},
+{"bounds":[553.0,458.0,24.0,24.0],"description":"Attach link","path":"gpui_base::button::Button/modal-toggle-link-btn","role":"button"},
+{"bounds":[610.0,508.0,20.0,20.0],"description":"Hide the readability meter for this post","path":"gpui_base::button::Button/readability-meter-dismiss","role":"button"}
+], "version": 1}

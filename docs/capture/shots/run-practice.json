@@ -1,0 +1,2075 @@
+[
+ {
+  "id": "review-header-quiz",
+  "page": "guides/review/index.mdx",
+  "subject": "The Review page header with its tabs, and the Quiz yourself card on the Today tab.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-header",
+    "of": "region",
+    "region": [
+     372,
+     48,
+     936,
+     142
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "review-quiz-modes",
+    "of": "region",
+    "region": [
+     372,
+     418,
+     936,
+     188
+    ]
+   }
+  ]
+ },
+ {
+  "id": "review-empty",
+  "page": "guides/review/index.mdx",
+  "subject": "The empty state Nothing to learn yet.",
+  "fixture": "empty",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-empty",
+    "of": "region",
+    "region": [
+     372,
+     196,
+     936,
+     336
+    ]
+   }
+  ]
+ },
+ {
+  "id": "review-session",
+  "page": "guides/review/sessions.mdx",
+  "subject": "A review session: an item revealed with the grade buttons, then the summary and the caught-up state.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Start review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-session-revealed",
+    "of": "region",
+    "region": [
+     488,
+     226,
+     704,
+     336
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "review-grade-buttons",
+    "of": "region",
+    "region": [
+     492,
+     484,
+     696,
+     76
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-summary",
+    "of": "region",
+    "region": [
+     372,
+     190,
+     936,
+     294
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Back to today"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-caught-up",
+    "of": "region",
+    "region": [
+     372,
+     196,
+     936,
+     336
+    ]
+   }
+  ]
+ },
+ {
+  "id": "review-learn-badge",
+  "page": "guides/review/learn-posts.mdx",
+  "subject": "The learn chip on a stream card.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p10"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-badge",
+    "of": "region",
+    "region": [
+     286,
+     640,
+     468,
+     56
+    ]
+   }
+  ]
+ },
+ {
+  "id": "review-learn-post",
+  "page": "guides/review/learn-posts.mdx",
+  "subject": "The Pick posts to learn screen and the Learn this post sheet.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Pick posts to learn"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Search posts by words or author"
+   },
+   {
+    "do": "type",
+    "text": "order"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-picker-learn",
+    "of": "region",
+    "region": [
+     372,
+     190,
+     936,
+     408
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Add question",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Write it in your own words"
+   },
+   {
+    "do": "type",
+    "text": "According to Spinoza, how does the order of ideas relate to the order of things?"
+   },
+   {
+    "do": "click",
+    "label": "Comma separated, for example ethics, Spinoza"
+   },
+   {
+    "do": "type",
+    "text": "Spinoza, substance"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-sheet-post",
+    "of": "region",
+    "region": [
+     421,
+     89,
+     598,
+     431
+    ]
+   },
+   {
+    "do": "click",
+    "x": 997,
+    "y": 107
+   },
+   {
+    "do": "wait"
+   }
+  ]
+ },
+ {
+  "id": "review-learn-passages",
+  "page": "guides/review/learn-posts.mdx",
+  "subject": "The Learn passages sheet on Ethics.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-card-doc_ethics"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "target": "vault-entry-learn-passages"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 262
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Write it in your own words"
+   },
+   {
+    "do": "type",
+    "text": "What does it mean that nothing can exist apart from God?"
+   },
+   {
+    "do": "click",
+    "label": "Add another passage"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 352
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Write it in your own words"
+   },
+   {
+    "do": "type",
+    "text": "Is every particular thing a mode of the one substance?"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-sheet-passages",
+    "of": "region",
+    "region": [
+     421,
+     89,
+     598,
+     658
+    ]
+   },
+   {
+    "do": "click",
+    "x": 997,
+    "y": 97
+   },
+   {
+    "do": "wait"
+   }
+  ]
+ },
+ {
+  "id": "review-map",
+  "page": "guides/review/connection-maps.mdx",
+  "subject": "Pick posts for a connection map, then the editor.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "New connection map"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Search posts by words or author"
+   },
+   {
+    "do": "type",
+    "text": "order"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 420
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 470
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-picker-map",
+    "of": "region",
+    "region": [
+     372,
+     190,
+     936,
+     394
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Create map"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 250,
+    "deltaY": -400
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-map-editor",
+    "of": "region",
+    "region": [
+     372,
+     66,
+     936,
+     834
+    ]
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 672
+   },
+   {
+    "do": "click",
+    "x": 490,
+    "y": 500
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Save map"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Start review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "3"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 480,
+    "y": 530
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 350
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 480,
+    "y": 530
+   },
+   {
+    "do": "click",
+    "x": 1190,
+    "y": 530
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-drill",
+    "of": "region",
+    "region": [
+     372,
+     194,
+     936,
+     610
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1125,
+    "y": 773
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 480,
+    "y": 530
+   },
+   {
+    "do": "click",
+    "x": 1190,
+    "y": 530
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 350
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 708
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1201,
+    "y": 773
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 150,
+    "deltaY": -500
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-drill-result",
+    "of": "region",
+    "region": [
+     372,
+     72,
+     936,
+     802
+    ]
+   }
+  ]
+ },
+ {
+  "id": "review-items-stats",
+  "page": "guides/review/items.mdx",
+  "subject": "The Items tab with one row suspended, and the Statistics tab.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1184,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1239,
+    "y": 406
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-items",
+    "of": "region",
+    "region": [
+     372,
+     232,
+     936,
+     450
+    ]
+   },
+   {
+    "do": "click",
+    "x": 955,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-stats",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "review-quiz",
+  "page": "guides/review/quizzes.mdx",
+  "subject": "Multiple choice after a wrong pick, free recall, an ordering puzzle and the end of a quiz.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 540,
+    "y": 543
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 709,
+    "y": 485
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "1"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-quiz-choice",
+    "of": "region",
+    "region": [
+     488,
+     196,
+     704,
+     622
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "2"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "2"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "2"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "2"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "2"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "2"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "2"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-quiz-done",
+    "of": "region",
+    "region": [
+     372,
+     194,
+     936,
+     190
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Back to today"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 543
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 790,
+    "y": 487
+   },
+   {
+    "do": "type",
+    "text": "Freedom is the understanding of causes"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-quiz-recall",
+    "of": "region",
+    "region": [
+     488,
+     196,
+     704,
+     530
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Finish"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1140,
+    "y": 543
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Check order"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-quiz-order",
+    "of": "region",
+    "region": [
+     496,
+     226,
+     688,
+     570
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Finish"
+   },
+   {
+    "do": "wait"
+   }
+  ]
+ },
+ {
+  "id": "review-tutor",
+  "page": "guides/review/tutor.mdx",
+  "subject": "The Socratic tutor: start card, a dialogue in progress, a finished dialogue with its summary.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 727,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 216
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-tutor-start",
+    "of": "region",
+    "region": [
+     372,
+     196,
+     936,
+     506
+    ]
+   },
+   {
+    "do": "click",
+    "x": 600,
+    "y": 601
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-tutor-dialogue",
+    "of": "region",
+    "region": [
+     372,
+     244,
+     936,
+     650
+    ]
+   },
+   {
+    "do": "click",
+    "label": "All dialogues"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 600,
+    "y": 653
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-tutor-summary",
+    "of": "region",
+    "region": [
+     372,
+     398,
+     936,
+     436
+    ]
+   },
+   {
+    "do": "click",
+    "label": "All dialogues"
+   },
+   {
+    "do": "wait"
+   }
+  ]
+ },
+ {
+  "id": "review-goals",
+  "page": "guides/review/goals.mdx",
+  "subject": "Learning goals, a new goal form, a goal detail and the weekly review.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 727,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 727,
+    "y": 216
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-goals",
+    "of": "region",
+    "region": [
+     372,
+     244,
+     936,
+     206
+    ]
+   },
+   {
+    "do": "click",
+    "label": "New goal"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "For example: understand the Ethics"
+   },
+   {
+    "do": "type",
+    "text": "Understand the Ethics"
+   },
+   {
+    "do": "click",
+    "label": "For example: to lead the reading group in spring"
+   },
+   {
+    "do": "type",
+    "text": "To lead the reading group in spring"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-goal-new",
+    "of": "region",
+    "region": [
+     372,
+     236,
+     936,
+     340
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 500,
+    "y": 320
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 500,
+    "deltaY": -120
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-goal-detail",
+    "of": "window"
+   },
+   {
+    "do": "click",
+    "label": "All goals"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Weekly review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-weekly",
+    "of": "window"
+   },
+   {
+    "do": "click",
+    "label": "All goals"
+   },
+   {
+    "do": "wait"
+   }
+  ]
+ },
+ {
+  "id": "review-gaps",
+  "page": "guides/review/gap-radar.mdx",
+  "subject": "The knowledge-gap radar.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 727,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 955,
+    "y": 216
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-gaps",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "review-palace",
+  "page": "guides/review/memory-palace.mdx",
+  "subject": "The memory palace list, its editor and a walk.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 727,
+    "y": 166
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1184,
+    "y": 216
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-palace-list",
+    "of": "region",
+    "region": [
+     372,
+     248,
+     936,
+     605
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Edit"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 927,
+    "y": 495
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 500,
+    "deltaY": -400
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-palace-editor",
+    "of": "window"
+   },
+   {
+    "do": "click",
+    "label": "All palaces"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Walk through",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "space"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "review-learn-palace-walk",
+    "of": "region",
+    "region": [
+     372,
+     246,
+     936,
+     466
+    ]
+   },
+   {
+    "do": "click",
+    "label": "End walk"
+   },
+   {
+    "do": "wait"
+   }
+  ]
+ },
+ {
+  "id": "journal-header-checkin",
+  "page": "guides/journal/index.mdx",
+  "subject": "Journal header, the Today tab check-in and its support note.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "journal"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 458,
+    "y": 201
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-header",
+    "of": "region",
+    "region": [
+     352,
+     48,
+     976,
+     176
+    ]
+   },
+   {
+    "do": "click",
+    "x": 620,
+    "y": 780
+   },
+   {
+    "do": "click",
+    "x": 966,
+    "y": 590
+   },
+   {
+    "do": "click",
+    "label": "Optional, e.g. 7.5"
+   },
+   {
+    "do": "type",
+    "text": "7.5"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-checkin",
+    "of": "region",
+    "region": [
+     352,
+     458,
+     976,
+     396
+    ]
+   },
+   {
+    "do": "click",
+    "x": 697,
+    "y": 767
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 300,
+    "deltaY": -300
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-support",
+    "of": "region",
+    "region": [
+     688,
+     588,
+     634,
+     120
+    ]
+   }
+  ]
+ },
+ {
+  "id": "journal-editor",
+  "page": "guides/journal/entries.mdx",
+  "subject": "The entry editor on an Evening review.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "journal"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 458,
+    "y": 201
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Evening review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-editor",
+    "of": "region",
+    "region": [
+     352,
+     232,
+     976,
+     370
+    ]
+   }
+  ]
+ },
+ {
+  "id": "journal-focus",
+  "page": "guides/journal/focus.mdx",
+  "subject": "Focus setup, running, mode and reflection.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "journal"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1032,
+    "y": 201
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "One concrete thing, e.g. draft the introduction"
+   },
+   {
+    "do": "type",
+    "text": "Draft the introduction"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-focus-setup",
+    "of": "region",
+    "region": [
+     352,
+     236,
+     976,
+     250
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Start"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-focus-running",
+    "of": "region",
+    "region": [
+     352,
+     232,
+     976,
+     216
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Focus mode"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-focus-mode",
+    "of": "window"
+   },
+   {
+    "do": "click",
+    "label": "Leave focus mode"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "End now"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-focus-reflection",
+    "of": "region",
+    "region": [
+     352,
+     240,
+     976,
+     170
+    ]
+   }
+  ]
+ },
+ {
+  "id": "journal-capsule-shots",
+  "page": "guides/journal/capsules.mdx",
+  "subject": "Capsule form and an opened capsule.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "journal"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1223,
+    "y": 201
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Write to your future self"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Dear future me…"
+   },
+   {
+    "do": "type",
+    "text": "Dear me, I hope the Ethics is finished and the reading group still meets."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-capsule-form",
+    "of": "region",
+    "region": [
+     352,
+     232,
+     976,
+     300
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Open",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "journal-capsule-open",
+    "of": "region",
+    "region": [
+     352,
+     274,
+     976,
+     445
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arena-setup",
+  "page": "guides/arena/index.mdx",
+  "subject": "Arena debate setup, debaters and the spend dialog.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "arena"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 557,
+    "y": 177
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "The motion, e.g. Cities should ban private cars from their centres"
+   },
+   {
+    "do": "type",
+    "text": "Symbol prediction is isomorphic to human cognitive modelling."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-debate-setup",
+    "of": "window"
+   },
+   {
+    "do": "click",
+    "x": 603,
+    "y": 484
+   },
+   {
+    "do": "click",
+    "x": 655,
+    "y": 517
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 364,
+    "y": 667
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-debaters",
+    "of": "region",
+    "region": [
+     262,
+     446,
+     430,
+     310
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Start debate"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-spend-confirm",
+    "of": "region",
+    "region": [
+     490,
+     88,
+     468,
+     160
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait"
+   }
+  ]
+ },
+ {
+  "id": "arena-verdict-claims",
+  "page": "guides/arena/debates.mdx",
+  "subject": "A judged debate: verdict and claims.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "arena"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 557,
+    "y": 177
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 885,
+    "y": 618
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-verdict",
+    "of": "region",
+    "region": [
+     706,
+     364,
+     726,
+     512
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 900,
+    "y": 500,
+    "deltaY": -600
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-claims",
+    "of": "region",
+    "region": [
+     706,
+     284,
+     726,
+     280
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arena-lab",
+  "page": "guides/arena/thought-lab.mdx",
+  "subject": "Thought lab form, results and compare.",
+  "window": [
+   1440,
+   1060
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "arena"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1135,
+    "y": 177
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 331,
+    "y": 292
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 330,
+    "y": 905
+   },
+   {
+    "do": "click",
+    "x": 455,
+    "y": 905
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-lab-form",
+    "of": "region",
+    "region": [
+     250,
+     198,
+     452,
+     830
+    ]
+   },
+   {
+    "do": "click",
+    "x": 790,
+    "y": 557
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-lab-results",
+    "of": "region",
+    "region": [
+     706,
+     196,
+     726,
+     515
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-lab-compare",
+    "of": "region",
+    "region": [
+     706,
+     720,
+     726,
+     252
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tasks-filters",
+  "page": "guides/tasks/index.mdx",
+  "subject": "Tasks filters.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "tasks"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tasks-filters",
+    "of": "region",
+    "region": [
+     456,
+     130,
+     490,
+     160
+    ]
+   }
+  ]
+ },
+ {
+  "id": "arena-nokey",
+  "page": "guides/arena/index.mdx",
+  "subject": "Arena notice without AI key.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "ai_models"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 537,
+    "y": 344
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "key",
+    "keys": "backspace"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Save & Apply Settings"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "close_settings"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "nav",
+    "tab": "arena"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 557,
+    "y": 177
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-no-key",
+    "of": "region",
+    "region": [
+     252,
+     198,
+     1180,
+     52
+    ]
+   }
+  ]
+ }
+]

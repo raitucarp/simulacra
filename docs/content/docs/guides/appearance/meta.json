@@ -3,6 +3,7 @@
   "icon": "Palette",
   "pages": [
     "themes",
+    "illustration-packs",
     "custom-themes",
     "typography-and-layout",
     "icon-sets"

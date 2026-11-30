@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "O modelo preenche exatamente estes c
 forge.field.engine_max_tool_steps: "Rodadas de ferramentas"
 forge.explain.engine_max_tool_steps.what: "Quantas rodadas de chamadas de ferramenta o agente tem antes de escrever a publicação."
 forge.explain.engine_max_tool_steps.effect: "Mais rodadas permitem pesquisas mais profundas, mas deixam cada publicação mais lenta."
-forge.issue.engine_credential_missing: "Ainda não há chave de %{service} salva para este motor."
+forge.issue.engine_credential_missing: "Ainda não há chave de %{value} salva para este motor."
 forge.issue.engine_credential_gone: "Uma chave que este motor usa foi excluída."
 forge.issue.engine_url_empty: "Uma requisição personalizada, um servidor de imagens ou uma ferramenta está sem URL."
 forge.issue.engine_body_invalid: "O modelo do corpo não é um JSON válido: %{value}"

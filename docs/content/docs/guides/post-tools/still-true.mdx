@@ -1,17 +1,21 @@
 ---
 title: Still true?
-description: "Your old claims come back for a check: confirm them, revise them, retract them, or ask the AI whether they still hold."
+description: Your old claims come back for a check. Confirm them, revise them, retract them or ask the AI whether they still hold.
 icon: RotateCcwClock
+level: comfortable
+illustration: spot/memory
 ---
 
-A claim you wrote a month ago may no longer be what you think. **Still true?** brings your own posts back once they have stood a while and asks you to look again. Confirming one sends it away for longer each time, so the claims you keep reaffirming bother you less and less.
+A claim you wrote a month ago may not be what you think today. **Still true?** brings your own posts back after they have stood a while and asks you to look again. It is like a pantry check for beliefs: now and then you read the label and decide whether it is still good.
 
-<Screenshot id="tools-still-true-strip" alt="A post card with a strip under its author reading Still true? You wrote this on a date, and buttons Still true, Revise, Retract and Ask the AI" caption="The strip on a claim that is due. The seed post of Epistemology & Mind is due on a fresh profile." />
+Each time you confirm a claim, it waits longer before coming back, so claims you keep reaffirming bother you less and less.
+
+<Screenshot id="tools-still-true-strip" alt="A post card with a strip under its author reading Still true? You wrote this on a date, and buttons Still true, Revise, Retract and Ask the AI" caption="The strip on a claim that is due. The first post of Epistemology & Mind is due on a fresh profile." />
 
 ## Where it appears
 
-- **On the card.** A post that is due shows a strip under its author: "Still true? You wrote this on 2026-09-30." with four buttons. It shows in the stream and in the Thread Inspector.
-- **In the Still true? view.** The <UiLabel>Still true?</UiLabel> entry of a thread's or profile's <UiLabel>View</UiLabel> menu lists the posts due for a check, the one due longest first. See [Claim views](/docs/guides/views/claim-views#still-true).
+- **On the card.** A post that is due shows a strip under its author: "Still true? You wrote this on 2026-09-30." with four buttons. It shows in the stream and in the Thread Inspector (the panel that shows one conversation).
+- **In a list.** The <UiLabel>Show as claims to recheck</UiLabel> entry of a thread's or profile's <UiLabel>View</UiLabel> menu lists the posts that are due, the one due longest first. See [Claim views](/docs/guides/views/claim-views#still-true).
 
 The strip appears only on your own posts, and never on a locked one.
 
@@ -29,13 +33,13 @@ The rule is the same for every post:
 
 An edit restarts the count: the new version comes back 30 days after it was saved, and earlier confirmations no longer count.
 
-Only claims are checked. A post is never due when it is locked, a repost, empty, a feeling, an open question, a question you asked the room, retracted, or archived.
+Only claims are checked. A post is never due when it is locked, a repost, empty, a feeling, an open question, a question you asked the room, retracted or archived.
 
 ## Answer the strip
 
 | Button | What it does |
 |---|---|
-| <UiLabel>Still true</UiLabel> | Confirms the claim. The toast says when it returns: "Confirmed. It will come back in 60 days." |
+| <UiLabel>Still true</UiLabel> | Confirms the claim. The message says when it returns: "Confirmed. It will come back in 60 days." |
 | <UiLabel>Revise</UiLabel> | Opens the composer on the post. Saving makes a new version and restarts the 30-day wait. |
 | <UiLabel>Retract</UiLabel> | Opens the retraction sheet. See [Retract and correct](/docs/guides/post-tools/retract-and-correct). |
 | <UiLabel>Ask the AI</UiLabel> | Asks your AI engine whether the claim still holds. |
@@ -49,27 +53,24 @@ The strip reads "Asking the AI whether it still holds…" and the button hides u
 </Step>
 <Step>
 ### Read the verdict
-The answer appears under the strip as "AI: " followed by STILL TRUE, OUTDATED or UNSURE and one reason, naming what changed if anything did.
+The answer appears under the strip as "AI: " followed by STILL TRUE, OUTDATED or UNSURE, and one reason that names what changed, if anything did.
 </Step>
 <Step>
 ### Decide
-The verdict does not change the post. Confirm, revise or retract it yourself.
+The verdict does not change the post. You confirm, revise or retract it yourself.
 </Step>
 </Steps>
 
-The model receives the claim and the date you wrote it, marked as quoted data, and answers in your interface language in a sentence or two. A failed request shows "No answer from the AI: " and the reason in a toast. The verdict is kept for the session only.
+The AI receives the claim and the date you wrote it, marked as quotation, and answers in your interface language in a sentence or two. If the request fails you see "No answer from the AI: " and the reason. The verdict is kept for the session only.
 
-## Tips and limits
+## Good to know
 
-- The strip keeps asking until you answer it. If a claim is fine as it is, <UiLabel>Still true</UiLabel> is the quickest way to quiet it.
-- A corrected post can still come due; a retracted one never does.
-- Confirming is stored on the post, so the schedule survives restarts.
+- The strip keeps coming back until you answer it. If a claim is fine as it is, <UiLabel>Still true</UiLabel> is the quickest way to quiet it.
+- A corrected post can still come due. A retracted one never does.
+- Your confirmations are saved with the post, so the schedule survives a restart.
 
-## Related
-
-<Cards>
-<Card title="Keep your claims honest" href="/docs/tutorials/keep-your-claims-honest" description="Check, revise, retract and change your mind, step by step." />
-<Card title="Retract and correct" href="/docs/guides/post-tools/retract-and-correct" description="What a retraction does." />
-<Card title="Claim views" href="/docs/guides/views/claim-views" description="Still true?, changes of mind, open questions, glossary." />
-<Card title="Beliefs and credence" href="/docs/concepts/beliefs-and-credence" description="How sure you are, stated." />
-</Cards>
+<NextSteps>
+<NextStep href="/docs/guides/post-tools/retract-and-correct" />
+<NextStep href="/docs/tutorials/keep-your-claims-honest" />
+<NextStep href="/docs/guides/views/claim-views" />
+</NextSteps>

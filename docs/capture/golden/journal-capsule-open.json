@@ -1,0 +1,17 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[620.0,671.0,68.0,24.0],"label":"Close","path":"gpui_base::button::Button/journal-capsule-close","role":"button"},
+{"bounds":[1233.0,746.0,74.0,24.0],"label":"Delete","path":"gpui_base::button::Button/journal-capsule-delete-0","role":"button"},
+{"bounds":[1233.0,830.0,74.0,24.0],"label":"Delete","path":"gpui_base::button::Button/journal-capsule-delete-1","role":"button"},
+{"bounds":[1159.0,830.0,66.0,24.0],"label":"Read","path":"gpui_base::button::Button/journal-capsule-open-1","role":"button"},
+{"bounds":[479.0,671.0,133.0,24.0],"label":"Turn into a post","path":"gpui_base::button::Button/journal-capsule-post","role":"button"},
+{"bounds":[373.0,671.0,98.0,24.0],"label":"Save reply","path":"gpui_base::button::Button/journal-capsule-reply","role":"button"},
+{"bounds":[360.0,233.0,182.0,24.0],"label":"Write to your future self","path":"gpui_base::button::Button/journal-capsule-write","role":"button"},
+{"bounds":[382.0,538.0,916.0,116.0],"label":"Your reply to your past self","path":"input/input-state","placeholder":"Your reply to your past self","role":"multiline_text_input","value":""},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

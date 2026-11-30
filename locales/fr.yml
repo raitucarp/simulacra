@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "Le modèle remplit exactement ces ch
 forge.field.engine_max_tool_steps: "Tours d'outils"
 forge.explain.engine_max_tool_steps.what: "Combien de tours d'appels d'outils l'agent obtient avant de devoir écrire la publication."
 forge.explain.engine_max_tool_steps.effect: "Plus de tours permettent des recherches plus poussées mais ralentissent chaque publication."
-forge.issue.engine_credential_missing: "Aucune clé %{service} n'est encore enregistrée pour ce moteur."
+forge.issue.engine_credential_missing: "Aucune clé %{value} n'est encore enregistrée pour ce moteur."
 forge.issue.engine_credential_gone: "Une clé utilisée par ce moteur a été supprimée."
 forge.issue.engine_url_empty: "Une requête personnalisée, un serveur d'images ou un outil n'a pas d'URL."
 forge.issue.engine_body_invalid: "Le modèle de corps n'est pas un JSON valide : %{value}"

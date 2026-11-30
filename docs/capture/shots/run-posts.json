@@ -1,0 +1,2138 @@
+[
+ {
+  "id": "posts-anatomy",
+  "page": "concepts/posts-and-threads.mdx",
+  "subject": "Card with quote.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_x01"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-card-anatomy",
+    "of": "element",
+    "target": "post-item-demo_x01",
+    "index": 1
+   }
+  ]
+ },
+ {
+  "id": "posts-p32",
+  "page": "guides/posts/index.mdx",
+  "subject": "Edited post author row.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p32"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-author-row",
+    "of": "region",
+    "region": [
+     296,
+     665,
+     455,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-p36",
+  "page": "guides/posts/index.mdx",
+  "subject": "Action bar.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-action-bar",
+    "of": "region",
+    "region": [
+     296,
+     339,
+     455,
+     34
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-backlinks",
+  "page": "guides/posts/links.mdx",
+  "subject": "Referred to by.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p30"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "thread-backlinks",
+    "of": "region",
+    "region": [
+     763,
+     270,
+     676,
+     58
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-reactions",
+  "page": "guides/posts/reactions.mdx",
+  "subject": "Reaction bar and picker.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "mark"
+   },
+   {
+    "do": "click",
+    "x": 602,
+    "y": 636
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-reaction-picker",
+    "of": "change",
+    "padding": 12
+   },
+   {
+    "do": "click",
+    "label": "Search emoji"
+   },
+   {
+    "do": "type",
+    "text": "thinking"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 621,
+    "y": 654
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 602,
+    "y": 636
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Search emoji"
+   },
+   {
+    "do": "type",
+    "text": "thumbs up"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 621,
+    "y": 654
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 565,
+    "y": 636
+   },
+   {
+    "do": "click",
+    "x": 565,
+    "y": 636
+   },
+   {
+    "do": "click",
+    "x": 565,
+    "y": 636
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "x": 900,
+    "y": 500
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-reaction-bar",
+    "of": "element",
+    "target": "post-item-demo_p36",
+    "index": 0
+   }
+  ]
+ },
+ {
+  "id": "posts-embed",
+  "page": "guides/posts/links.mdx",
+  "subject": "Embed.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p08"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p08",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Share & copy"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Copy embed"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Compare with this:"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-v"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "snapshot",
+    "id": "post-embed-card",
+    "of": "region",
+    "region": [
+     241,
+     175,
+     517,
+     252
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-edit",
+  "page": "guides/composer/index.mdx",
+  "subject": "Edit with version row.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p36",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Edit & history"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Edit",
+    "index": 0
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-end"
+   },
+   {
+    "do": "type",
+    "text": " perhaps"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-edit-version",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-inline",
+  "page": "guides/composer/index.mdx",
+  "subject": "Inline composer and the Bold tooltip.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "click",
+    "x": 520,
+    "y": 112
+   },
+   {
+    "do": "type",
+    "text": "Reading the Tractatus tonight. **Limits** of language, limits of world. #Wittgenstein"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-inline",
+    "of": "region",
+    "region": [
+     241,
+     84,
+     517,
+     112
+    ]
+   },
+   {
+    "do": "hover",
+    "x": 406,
+    "y": 170
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-format-buttons",
+    "of": "region",
+    "region": [
+     362,
+     112,
+     207,
+     82
+    ]
+   },
+   {
+    "do": "hover",
+    "x": 900,
+    "y": 600
+   },
+   {
+    "do": "click",
+    "x": 520,
+    "y": 112
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "key",
+    "keys": "backspace"
+   }
+  ]
+ },
+ {
+  "id": "composer-modal-thread",
+  "page": "guides/composer/index.mdx",
+  "subject": "Thread of three.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Three things I keep forgetting about attention."
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "click",
+    "target": "readability-meter-dismiss"
+   },
+   {
+    "do": "click",
+    "label": "Add to thread"
+   },
+   {
+    "do": "type",
+    "text": "It is a budget, not a tap."
+   },
+   {
+    "do": "click",
+    "label": "Add to thread"
+   },
+   {
+    "do": "type",
+    "text": "And it is spent before it is noticed."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-modal-thread",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-footer",
+  "page": "guides/composer/index.mdx",
+  "subject": "Footer and split notice.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Hello"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-footer-tools",
+    "of": "region",
+    "region": [
+     431,
+     551,
+     578,
+     45
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "type",
+    "text": "A reflection carries the shape of the sun but not its warmth, and understanding needs a model that can be wrong, which a mirror never is, so I keep asking whether prediction can be wrong the way a belief can be wrong, because if it cannot then fluent next-word guessing is not yet a way of meaning anything at all"
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "click",
+    "x": 931,
+    "y": 504
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "target": "readability-meter-dismiss"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-split-into-thread",
+    "of": "element",
+    "target": "composer-modal-dialog",
+    "crop": [
+     1,
+     44,
+     1,
+     46
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-free",
+  "page": "guides/composer/index.mdx",
+  "subject": "Free compose.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "click",
+    "target": "composer-free-compose"
+   },
+   {
+    "do": "type",
+    "text": "A reflection carries the shape of the sun, not its warmth."
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "  Understanding needs a model that can be wrong, and a mirror cannot be wrong."
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "So the question is whether prediction can be wrong in the way a belief can. #Epistemology"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-free-compose",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-preview-shot",
+  "page": "guides/composer/index.mdx",
+  "subject": "Preview.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "**Claim:** the answer is ||forty-two||"
+   },
+   {
+    "do": "key",
+    "keys": "enter enter"
+   },
+   {
+    "do": "type",
+    "text": "```python"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "print(6 * 7)"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "```"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 459,
+    "y": 612
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-preview",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-feeling-shot",
+  "page": "guides/composer/index.mdx",
+  "subject": "Feeling bar.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "click",
+    "target": "composer-feeling"
+   },
+   {
+    "do": "type",
+    "text": "relieved"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 465,
+    "y": 382
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Search emoji"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "type",
+    "text": "hot beverage"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 465,
+    "y": 397
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "target": "composer-feeling-step-4"
+   },
+   {
+    "do": "click",
+    "label": "A few words (optional)"
+   },
+   {
+    "do": "type",
+    "text": "after a long read"
+   },
+   {
+    "do": "click",
+    "label": "Search emoji"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "key",
+    "keys": "backspace"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-feeling-bar",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-todo",
+  "page": "guides/composer/checklists-and-todos.mdx",
+  "subject": "Todo.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "[ ] Reply to Spinoza ^t"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-todo-suggest",
+    "of": "element",
+    "target": "composer-modal-dialog",
+    "crop": [
+     1,
+     44,
+     1,
+     44
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "key",
+    "keys": "backspace"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 888,
+    "y": 573
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-todo-help",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-schedule",
+  "page": "guides/composer/scheduling.mdx",
+  "subject": "Schedule.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Can a prediction be wrong in the way a belief can?"
+   },
+   {
+    "do": "click",
+    "label": "Schedule…"
+   },
+   {
+    "do": "click",
+    "label": "Tomorrow at 9:00"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-schedule-row",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-capture",
+  "page": "guides/composer/quick-notes.mdx",
+  "subject": "Capture box.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "new_note"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "A mirror reflects the sun but has no stake in being right."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-capture-box",
+    "of": "region",
+    "region": [
+     385,
+     40,
+     670,
+     187
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-inbox",
+  "page": "guides/composer/quick-notes.mdx",
+  "subject": "Inbox tab.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "new_note"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "https://plato.stanford.edu/entries/mental-representation/"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "command",
+    "key": "open_inbox"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-inbox-tab",
+    "of": "region",
+    "region": [
+     241,
+     40,
+     519,
+     452
+    ]
+   }
+  ]
+ },
+ {
+  "id": "composer-voice",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "Voice sheet.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "new_voice_note"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-voice-sheet",
+    "of": "region",
+    "region": [
+     411,
+     95,
+     622,
+     268
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "composer-ink",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "Ink sheet and post.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "new_drawing"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 446,
+    "y": 218
+   },
+   {
+    "do": "drag",
+    "x": 715,
+    "y": 380,
+    "toX": 711,
+    "toY": 401
+   },
+   {
+    "do": "drag",
+    "x": 711,
+    "y": 401,
+    "toX": 699,
+    "toY": 419
+   },
+   {
+    "do": "drag",
+    "x": 699,
+    "y": 419,
+    "toX": 681,
+    "toY": 431
+   },
+   {
+    "do": "drag",
+    "x": 681,
+    "y": 431,
+    "toX": 660,
+    "toY": 435
+   },
+   {
+    "do": "drag",
+    "x": 660,
+    "y": 435,
+    "toX": 639,
+    "toY": 431
+   },
+   {
+    "do": "drag",
+    "x": 639,
+    "y": 431,
+    "toX": 621,
+    "toY": 419
+   },
+   {
+    "do": "drag",
+    "x": 621,
+    "y": 419,
+    "toX": 609,
+    "toY": 401
+   },
+   {
+    "do": "drag",
+    "x": 609,
+    "y": 401,
+    "toX": 605,
+    "toY": 380
+   },
+   {
+    "do": "drag",
+    "x": 605,
+    "y": 380,
+    "toX": 609,
+    "toY": 359
+   },
+   {
+    "do": "drag",
+    "x": 609,
+    "y": 359,
+    "toX": 621,
+    "toY": 341
+   },
+   {
+    "do": "drag",
+    "x": 621,
+    "y": 341,
+    "toX": 639,
+    "toY": 329
+   },
+   {
+    "do": "drag",
+    "x": 639,
+    "y": 329,
+    "toX": 660,
+    "toY": 325
+   },
+   {
+    "do": "drag",
+    "x": 660,
+    "y": 325,
+    "toX": 681,
+    "toY": 329
+   },
+   {
+    "do": "drag",
+    "x": 681,
+    "y": 329,
+    "toX": 699,
+    "toY": 341
+   },
+   {
+    "do": "drag",
+    "x": 699,
+    "y": 341,
+    "toX": 711,
+    "toY": 359
+   },
+   {
+    "do": "drag",
+    "x": 711,
+    "y": 359,
+    "toX": 715,
+    "toY": 380
+   },
+   {
+    "do": "drag",
+    "x": 715,
+    "y": 380,
+    "toX": 800,
+    "toY": 380
+   },
+   {
+    "do": "drag",
+    "x": 780,
+    "y": 368,
+    "toX": 800,
+    "toY": 380
+   },
+   {
+    "do": "drag",
+    "x": 780,
+    "y": 392,
+    "toX": 800,
+    "toY": 380
+   },
+   {
+    "do": "drag",
+    "x": 660,
+    "y": 435,
+    "toX": 660,
+    "toY": 500
+   },
+   {
+    "do": "drag",
+    "x": 648,
+    "y": 480,
+    "toX": 660,
+    "toY": 500
+   },
+   {
+    "do": "drag",
+    "x": 672,
+    "y": 480,
+    "toX": 660,
+    "toY": 500
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 569
+   },
+   {
+    "do": "type",
+    "text": "One substance, two attributes"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-ink-sheet",
+    "of": "region",
+    "region": [
+     403,
+     95,
+     622,
+     550
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Post drawing"
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "snapshot",
+    "id": "post-ink-card",
+    "of": "region",
+    "region": [
+     241,
+     175,
+     517,
+     311
+    ]
+   }
+  ]
+ },
+ {
+  "id": "composer-lock",
+  "page": "guides/composer/locked-posts.mdx",
+  "subject": "Lock row, locked card, unlock sheet.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "A thought for my eyes only"
+   },
+   {
+    "do": "click",
+    "x": 792,
+    "y": 573
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "orbit lantern pickle granite"
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 562
+   },
+   {
+    "do": "type",
+    "text": "orbit lantern pickle granite"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-lock-row",
+    "of": "element",
+    "target": "composer-modal-dialog"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "post-locked-card",
+    "of": "region",
+    "region": [
+     241,
+     175,
+     517,
+     122
+    ]
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 233
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-unlock-sheet",
+    "of": "region",
+    "region": [
+     413,
+     95,
+     620,
+     212
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "posts-tint",
+  "page": "guides/posts/index.mdx",
+  "subject": "Tinted card.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "A calm thought in blue"
+   },
+   {
+    "do": "click",
+    "target": "composer-style-toggle"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 545,
+    "y": 535
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "post-tinted-card",
+    "of": "region",
+    "region": [
+     241,
+     150,
+     518,
+     178
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-checklist",
+  "page": "guides/composer/checklists-and-todos.mdx",
+  "subject": "Checklist.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Afternoon reading plan"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "[ ] Reread Ethics, part II ^today !! &desk ~1h"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "  [ ] Note three definitions ^today"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "[ ] Reply to Spinoza's post on substance ^tomorrow"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "[ ] Water the plants ^^weekly &home"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "x": 337,
+    "y": 297
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 314,
+    "y": 248
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "hover",
+    "x": 600,
+    "y": 700
+   },
+   {
+    "do": "snapshot",
+    "id": "post-checklist",
+    "of": "region",
+    "region": [
+     241,
+     176,
+     517,
+     302
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-spoiler",
+  "page": "guides/composer/formatting.mdx",
+  "subject": "Spoiler.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "click",
+    "x": 520,
+    "y": 112
+   },
+   {
+    "do": "type",
+    "text": "The twist: ||the narrator is the mirror|| and ||the mirror is you||"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-enter"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "x": 629,
+    "y": 226
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "hover",
+    "x": 600,
+    "y": 700
+   },
+   {
+    "do": "snapshot",
+    "id": "post-spoiler",
+    "of": "region",
+    "region": [
+     296,
+     211,
+     460,
+     29
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-linkcard",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "Link card.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "click",
+    "x": 520,
+    "y": 112
+   },
+   {
+    "do": "type",
+    "text": "Good overview https://plato.stanford.edu/entries/mental-representation/"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-enter"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "snapshot",
+    "id": "post-link-card",
+    "of": "region",
+    "region": [
+     241,
+     175,
+     517,
+     214
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-symbols",
+  "page": "guides/posts/symbols.mdx",
+  "subject": "Symbol faces.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Draft the essay outline"
+   },
+   {
+    "do": "click",
+    "target": "composer-style-toggle"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Seminar at 4"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 532,
+    "y": 562
+   },
+   {
+    "do": "click",
+    "x": 578,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Attention is spent before it is noticed"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 555,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "hover",
+    "x": 900,
+    "y": 500
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-symbol-face",
+    "of": "region",
+    "region": [
+     241,
+     175,
+     517,
+     320
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-symbol-picker",
+  "page": "guides/posts/symbols.mdx",
+  "subject": "Symbol picker.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Draft the essay outline"
+   },
+   {
+    "do": "click",
+    "target": "composer-style-toggle"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "click",
+    "x": 646,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "in"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-symbol-picker",
+    "of": "element",
+    "target": "composer-modal-dialog",
+    "crop": [
+     1,
+     276,
+     1,
+     41
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "posts-entry-menu",
+  "page": "guides/posts/symbols.mdx",
+  "subject": "Entry submenu.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Draft the essay outline"
+   },
+   {
+    "do": "click",
+    "target": "composer-style-toggle"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "click",
+    "x": 733,
+    "y": 197
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Organize"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Entry"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "snapshot",
+    "id": "post-entry-submenu",
+    "of": "menu",
+    "padding": 12
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "posts-symbol-key",
+  "page": "guides/posts/symbols.mdx",
+  "subject": "Symbol key.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "symbol_key"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-symbol-key",
+    "of": "region",
+    "region": [
+     409,
+     95,
+     624,
+     476
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "posts-monthly",
+  "page": "guides/posts/symbols.mdx",
+  "subject": "Monthly review.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Draft the essay outline"
+   },
+   {
+    "do": "click",
+    "target": "composer-style-toggle"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Reread Ethics II p7 and its scholium"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Send the reading list to the group"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Book the seminar room"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Write three discussion questions"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 508,
+    "y": 562
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 700
+   },
+   {
+    "do": "command",
+    "key": "migration_review"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Keep open"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "post-monthly-review",
+    "of": "region",
+    "region": [
+     413,
+     96,
+     620,
+     236
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "posts-code",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "Code block run.",
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "code": {
+      "enabled": true
+     }
+    }
+   },
+   {
+    "do": "settings",
+    "tab": "code"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Refresh"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "close_settings"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "The sum of the first ten numbers:"
+   },
+   {
+    "do": "key",
+    "keys": "enter enter"
+   },
+   {
+    "do": "type",
+    "text": "```python"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "print(sum(range(10)))"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "```"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "click",
+    "label": "Run",
+    "index": 0
+   },
+   {
+    "do": "wait",
+    "ms": 3500
+   },
+   {
+    "do": "hover",
+    "x": 900,
+    "y": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "post-code-block",
+    "of": "region",
+    "region": [
+     298,
+     246,
+     452,
+     124
+    ]
+   }
+  ]
+ },
+ {
+  "id": "posts-feeling",
+  "page": "guides/posts/index.mdx",
+  "subject": "Feeling row.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "click",
+    "target": "composer-feeling"
+   },
+   {
+    "do": "type",
+    "text": "relieved"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 465,
+    "y": 382
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Search emoji"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "type",
+    "text": "hot beverage"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 465,
+    "y": 397
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "target": "composer-feeling-step-4"
+   },
+   {
+    "do": "click",
+    "label": "A few words (optional)"
+   },
+   {
+    "do": "type",
+    "text": "after a long read"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-enter"
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "hover",
+    "x": 900,
+    "y": 500
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "post-feeling-row",
+    "of": "region",
+    "region": [
+     241,
+     175,
+     517,
+     38
+    ]
+   }
+  ]
+ }
+]

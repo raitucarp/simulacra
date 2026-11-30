@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "Das Modell füllt genau diese Felder
 forge.field.engine_max_tool_steps: "Werkzeugrunden"
 forge.explain.engine_max_tool_steps.what: "Wie viele Runden Werkzeugaufrufe der Agent bekommt, bevor er den Beitrag schreiben muss."
 forge.explain.engine_max_tool_steps.effect: "Mehr Runden erlauben gründlichere Recherche, machen aber jeden Beitrag langsamer."
-forge.issue.engine_credential_missing: "Für diese Engine ist noch kein %{service}-Schlüssel gespeichert."
+forge.issue.engine_credential_missing: "Für diese Engine ist noch kein %{value}-Schlüssel gespeichert."
 forge.issue.engine_credential_gone: "Ein Schlüssel, den diese Engine nutzt, wurde gelöscht."
 forge.issue.engine_url_empty: "Eine eigene Anfrage, ein Bildserver oder ein Werkzeug hat keine URL."
 forge.issue.engine_body_invalid: "Die Body-Vorlage ist kein gültiges JSON: %{value}"

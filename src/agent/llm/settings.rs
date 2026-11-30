@@ -55,13 +55,9 @@ impl LlmSettings {
         !self.api_key.trim().is_empty()
     }
 
-    /// The model id, or the provider default when blank.
+    /// The model id; the provider default when it is blank or no longer served.
     pub fn model_or_default(&self) -> &str {
-        if self.model.trim().is_empty() {
-            self.provider.default_model()
-        } else {
-            self.model.trim()
-        }
+        self.provider.served_model(&self.model)
     }
 
     /// Loads saved LLM settings from the SQLite database.
@@ -76,11 +72,7 @@ impl LlmSettings {
             settings.api_key = key;
         }
         if let Some(model) = get(SettingKey::LlmModel) {
-            settings.model = if model.trim().is_empty() {
-                settings.provider.default_model().to_string()
-            } else {
-                model
-            };
+            settings.model = settings.provider.served_model(&model).to_string();
         }
         if let Some(endpoint) = get(SettingKey::LlmEndpoint) {
             settings.custom_endpoint = endpoint;

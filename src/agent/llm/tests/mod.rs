@@ -107,6 +107,20 @@ fn settings_persist_round_trip_and_blank_model_falls_back() {
 }
 
 #[test]
+fn a_retired_model_saved_by_an_older_version_is_replaced() {
+    use crate::storage::SettingKey;
+    let db = crate::storage::Database::in_memory().expect("in-memory db");
+    db.set_setting(SettingKey::LlmModel, "gemini-1.5-flash").expect("what 0.2.0 saved");
+    assert_eq!(LlmSettings::load_from_db(&db).model, "gemini-4-hydrogen");
+    let model = |provider, model: &str| LlmSettings { provider, model: model.into(), ..LlmSettings::default() }.model_or_default().to_string();
+    assert_eq!(model(LlmProvider::Gemini, " gemini-1.5-pro "), "gemini-4-hydrogen");
+    assert_eq!(model(LlmProvider::Gemini, "gemini-4-neon"), "gemini-4-neon");
+    assert_eq!(model(LlmProvider::Anthropic, "claude-3-5-sonnet-20241022"), "claude-sonnet-5-5");
+    assert!(LlmProvider::ALL.iter().all(|provider| provider.preset_models().iter().all(|preset| provider.served_model(preset) == *preset)), "nothing offered is retired");
+    assert_eq!(model(LlmProvider::Custom, "gemini-1.5-pro"), "gemini-1.5-pro", "another service may still serve it");
+}
+
+#[test]
 fn failure_redacts_the_api_key_and_key_query_params() {
     let client = LlmClient::new(LlmSettings {
         api_key: "AIzaSECRET123".to_string(),

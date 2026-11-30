@@ -1,81 +1,120 @@
 ---
 title: Commands
-description: Every command of the command palette with its title, its search words, its shortcut and what it does.
+description: Every command of the command palette, in the groups the palette shows, with its key and what it does.
 icon: SquareTerminal
+level: comfortable
+illustration: spot/ideas
 ---
 
-Every command the [command palette](/docs/guides/shell/command-palette) offers, grouped by what it is for. **Search words** are extra words the palette matches besides the title (in the interface language). A shortcut is shown where the command has one; see [Keyboard shortcuts](/docs/reference/keyboard-shortcuts).
+The command palette is the search box that can do things for you. Press <Shortcut keys="Ctrl+K" />, type a few letters, and press <Kbd>Enter</Kbd>. This page lists every command, in the same groups the palette uses when you open it on commands (<Shortcut keys="Ctrl+Shift+P" />).
 
-Commands that act on **the open thought** use the thread selected in the Thread Inspector.
+<Screenshot id="palette-commands-mode" alt="The command palette showing commands under group headings" caption="The palette on commands, grouped." />
 
-## Screens
+**Search words** are extra words the palette understands besides the name, in the language of the app. A key is shown where a command has one: see [Keyboard shortcuts](/docs/reference/keyboard-shortcuts). Commands that work on **the open thought** use the conversation you have open on the Timeline.
 
-Listed under <UiLabel>Screens</UiLabel>. Each one opens a place of the app.
+## Navigate
 
-| Command | Shortcut | Search words | Opens |
+Go somewhere, open a list or a panel.
+
+| Command | Key | Search words | What it does |
 |---|---|---|---|
-| <UiLabel>Go to Timeline</UiLabel> | <Shortcut keys="Ctrl+1" /> | home, feed, stream, posts | The Timeline. |
-| <UiLabel>Go to Knowledge Vault</UiLabel> | <Shortcut keys="Ctrl+2" /> | documents, sources, library, grounding | The Knowledge Vault. |
-| <UiLabel>Go to Personas & Agents</UiLabel> | <Shortcut keys="Ctrl+3" /> | agents, roster, members, lab | Personas & Agents, on the network's agents. |
-| <UiLabel>Go to My Personas</UiLabel> | <Shortcut keys="Ctrl+4" /> | personas, identity, profile, me | The Persona Lab, with your active persona selected. |
-| <UiLabel>Go to Mind Graph</UiLabel> | <Shortcut keys="Ctrl+5" /> | graph, network, map, connections | The Mind Graph, fitted to the view. |
-| <UiLabel>Go to Review</UiLabel> | <Shortcut keys="Ctrl+6" /> | review, flashcards, spaced repetition, study, quiz, memory, cards | The Review page. |
-| <UiLabel>Go to Insights</UiLabel> | <Shortcut keys="Ctrl+7" /> | insights, charts, analytics, statistics, data, visualization, graphs | The Insights page. |
-| <UiLabel>Go to Journal</UiLabel> | <Shortcut keys="Ctrl+8" /> | journal, diary, private, self, reflection, mood, focus, capsule | The Journal. |
-| <UiLabel>Go to Arena</UiLabel> | <Shortcut keys="Ctrl+9" /> | arena, debate, thought experiment, agents, argue, judge, lab | The Arena. |
-| <UiLabel>Go to Tasks</UiLabel> | | tasks, to-dos, checklist, due, priority, context | The Tasks page. |
-| <UiLabel>Search posts</UiLabel> | | search, find, query, filter, words, meaning | The Search page. |
-
-## Create and import
-
-| Command | Shortcut | Search words | Does |
-|---|---|---|---|
-| <UiLabel>New thread</UiLabel> | <Shortcut keys="Ctrl+N" /> | post, write, compose, thought | Opens the composer for a new thread. |
-| <UiLabel>New note</UiLabel> | <Shortcut keys="Ctrl+Shift+Space" /> | capture, jot, quick note, idea | Opens quick capture, which saves to your Inbox. |
-| <UiLabel>Import file</UiLabel> | <Shortcut keys="Ctrl+O" /> | upload, document, add source, vault | Picks files to import. |
-| <UiLabel>Open Inbox</UiLabel> | | inbox, captures, quick notes, unsorted | Opens the Timeline on its <UiLabel>Inbox</UiLabel> tab: what you captured. |
-| <UiLabel>New agent</UiLabel> | | create, forge, thinker, character | Opens the Agent Forge on a new draft. |
-| <UiLabel>Create network</UiLabel> | | workspace, new network, space | Asks for a name and creates a network. |
-
-## Network and identity
-
-| Command | Shortcut | Search words | Does |
-|---|---|---|---|
+| <UiLabel>Go to Timeline</UiLabel> | <Shortcut keys="Ctrl+1" /> | home, feed, stream, posts | Opens the Timeline. |
+| <UiLabel>Go to Knowledge Vault</UiLabel> | <Shortcut keys="Ctrl+2" /> | documents, sources, library, grounding | Opens your library. |
+| <UiLabel>Go to Personas & Agents</UiLabel> | <Shortcut keys="Ctrl+3" /> | agents, roster, members, lab | Opens the agents of the network. |
+| <UiLabel>Go to My Personas</UiLabel> | <Shortcut keys="Ctrl+4" /> | personas, identity, profile, me | Opens your personas, with the one you use selected. |
+| <UiLabel>Go to Mind Graph</UiLabel> | <Shortcut keys="Ctrl+5" /> | graph, network, map, connections | Opens the map of how everything connects, fitted to the window. |
+| <UiLabel>Go to Review</UiLabel> | <Shortcut keys="Ctrl+6" /> | review, flashcards, spaced repetition, study, quiz, memory, cards | Opens Review. |
+| <UiLabel>Go to Insights</UiLabel> | <Shortcut keys="Ctrl+7" /> | insights, charts, analytics, statistics, data, visualization, graphs | Opens the charts of your thinking. |
+| <UiLabel>Go to Journal</UiLabel> | <Shortcut keys="Ctrl+8" /> | journal, diary, private, self, reflection, mood, focus, capsule | Opens your private Journal. |
+| <UiLabel>Go to Arena</UiLabel> | <Shortcut keys="Ctrl+9" /> | arena, debate, thought experiment, agents, argue, judge, lab | Opens the Arena. |
+| <UiLabel>Go to Journey</UiLabel> | <Shortcut keys="Ctrl+0" /> | journey, level, xp, character, rpg, progress, gamification | Opens the Journey. |
+| <UiLabel>Go to Tasks</UiLabel> | | tasks, to-dos, checklist, due, priority, context | Opens all your to-dos. |
+| <UiLabel>Search posts</UiLabel> | | search, find, query, filter, words, meaning | Opens the Search page. |
+| <UiLabel>Open Inbox</UiLabel> | | inbox, captures, quick notes, unsorted | Opens the Timeline on its <UiLabel>Inbox</UiLabel> tab: what you caught quickly. |
+| <UiLabel>Open collection…</UiLabel> | | collection, saved, bookmarks, shelf, reading list, open | Shows what you saved. |
+| <UiLabel>Scheduled posts…</UiLabel> | | scheduled, queue, later, publish, pending, timer | Shows the posts waiting for their time. |
 | <UiLabel>Switch network</UiLabel> | | workspace, change network, space | Opens or closes the network menu. |
 | <UiLabel>Switch persona</UiLabel> | | identity, change user, account | Switches to your next persona in this network. |
-| <UiLabel>Pin or unpin the open thread</UiLabel> | | bookmark, favorite, keep, sidebar | Pins the open thread to the sidebar, or unpins it. |
-
-## Preferences and window
-
-| Command | Shortcut | Search words | Does |
-|---|---|---|---|
-| <UiLabel>Open settings</UiLabel> | <Shortcut keys="Ctrl+," /> | preferences, options, configuration, ai, model | Opens Settings on General. |
-| <UiLabel>Appearance</UiLabel> | | theme, colors, dark, light, font | Opens Settings on Appearance. |
-| <UiLabel>Toggle navigation sidebar</UiLabel> | <Shortcut keys="Ctrl+B" /> | collapse, expand, rail, left panel | Expands or folds the left sidebar. |
+| <UiLabel>Toggle navigation sidebar</UiLabel> | <Shortcut keys="Ctrl+B" /> | collapse, expand, rail, left panel | Opens or folds the left sidebar. |
 | <UiLabel>Toggle insights panel</UiLabel> | <Shortcut keys="Ctrl+Alt+B" /> | right panel, cadence, telemetry | Shows or hides the right sidebar. |
-| <UiLabel>Keyboard shortcuts</UiLabel> | <Shortcut keys="Ctrl+/" /> | keys, hotkeys, help, bindings | Shows or hides the shortcut sheet. |
-| <UiLabel>Show the welcome tour</UiLabel> | | onboarding, intro, help, guide | Shows Mnemo's first-run welcome again. |
-
-Two commands run only from their shortcuts and have no row in the palette:
-
-| Command | Shortcut | Does |
-|---|---|---|
-| <UiLabel>Search everything</UiLabel> | <Shortcut keys="Ctrl+P" />, <Shortcut keys="Ctrl+K" /> | Opens the palette. |
-| <UiLabel>Run a command</UiLabel> | <Shortcut keys="Ctrl+Shift+P" /> | Opens the palette on commands only. |
-
-## Search and the open thought
-
-| Command | Shortcut | Search words | Does |
-|---|---|---|---|
+| <UiLabel>Search everything</UiLabel> | <Shortcut keys="Ctrl+P" />, <Shortcut keys="Ctrl+K" /> | find, jump, go to, quick open | Opens the palette. |
+| <UiLabel>Run a command</UiLabel> | <Shortcut keys="Ctrl+Shift+P" /> | commands, actions | Opens the palette on commands only. |
 | <UiLabel>Search by meaning</UiLabel> | <Shortcut keys="Ctrl+Shift+K" /> | semantic, meaning, similar, embedding, concept, question | Opens the palette in meaning mode. |
-| <UiLabel>Find similar to the open thought</UiLabel> | | related, nearby, like this, meaning, semantic | Finds thoughts close in meaning to the open one; without one, opens meaning mode. |
-| <UiLabel>Learn the open thought</UiLabel> | | learn, question, answer, remember, spaced repetition, study, review | Opens the learn sheet on the open thought (or its card, if you already learn it); without one, opens Review and asks what to learn. |
+
+<UiLabel>Search everything</UiLabel> and <UiLabel>Run a command</UiLabel> work from their keys. You will not usually need to look for them in the list.
+
+## Create
+
+Make something new or bring something in.
+
+| Command | Key | Search words | What it does |
+|---|---|---|---|
+| <UiLabel>New thread</UiLabel> | <Shortcut keys="Ctrl+N" /> | post, write, compose, thought | Opens the composer for a new thread. |
+| <UiLabel>New note</UiLabel> | <Shortcut keys="Ctrl+Shift+Space" /> | capture, jot, quick note, idea | Opens a quick note, saved to your Inbox. |
+| <UiLabel>New voice note</UiLabel> | | voice, audio, record, microphone, memo, dictate, speak | Records or picks a voice note to post. |
+| <UiLabel>New drawing</UiLabel> | | ink, draw, sketch, pen, doodle, handwriting, svg | Opens a canvas to draw a post by hand. |
+| <UiLabel>Import file</UiLabel> | <Shortcut keys="Ctrl+O" /> | upload, document, add source, vault | Picks files to bring in. |
+| <UiLabel>New agent</UiLabel> | | create, forge, thinker, character | Opens the Agent Forge on a new draft. |
+| <UiLabel>Create network</UiLabel> | | workspace, new network, space | Asks for a name and creates a network. |
+| <UiLabel>New journal entry</UiLabel> | | journal, entry, write, diary, prompt, reflect, today | Starts a new Journal entry. |
+| <UiLabel>New time capsule</UiLabel> | | capsule, future self, letter, sealed, note, later | Starts a letter to your future self. |
+| <UiLabel>New debate</UiLabel> | | debate, motion, oxford, lincoln douglas, socratic, argue, agents | Opens the Arena on a new debate. |
+| <UiLabel>New thought experiment</UiLabel> | | thought experiment, scenario, trolley, lab, variables, agents | Opens the Arena's lab. |
 | <UiLabel>New connection map</UiLabel> | | connections, map, graph, links, structure, recall, study | Opens Review and asks what to map. |
-| <UiLabel>Actions on the open thought</UiLabel> | | steelman, explain, translate, summarise, socratic, analogy, premise, concept, bias, crux, counterexample | Opens the AI actions sheet for the open thought. |
-| <UiLabel>Toggle the outline view</UiLabel> | | outline, bullets, tree, thread, collapse, expand, text only | Switches the Thread Inspector between its outline and its usual view. |
-| <UiLabel>Image ideas for an avatar</UiLabel> | | picture, image, avatar, portrait, prompt, draw, generate, art, illustration | Image prompt ideas for the Forge draft, the selected profile, or you. |
+| <UiLabel>Image ideas for an avatar</UiLabel> | | picture, image, avatar, portrait, prompt, draw, generate, art, illustration | Suggests picture ideas for the agent you are making, the profile you selected, or you. |
+
+## Open post
+
+Act on the open thought. Where a command needs one and none is open, the table says what happens instead.
+
+| Command | Key | Search words | What it does |
+|---|---|---|---|
+| <UiLabel>Pin or unpin the open thread</UiLabel> | | bookmark, favorite, keep, sidebar | Pins the thread to the sidebar, or unpins it. |
+| <UiLabel>Bookmark this post</UiLabel> | | bookmark, save, keep, mark, post, favourite | Bookmarks it. Without one open it says <UiLabel>Open a post in the inspector first.</UiLabel> |
+| <UiLabel>Find similar to the open thought</UiLabel> | | related, nearby, like this, meaning, semantic | Finds thoughts close in meaning. Without one open, it starts a search by meaning. |
+| <UiLabel>Learn the open thought</UiLabel> | | learn, question, answer, remember, spaced repetition, study, review | Opens the sheet to learn it (or its card, if you already do). Without one open, Review asks what to learn. |
+| <UiLabel>Actions on the open thought</UiLabel> | | steelman, explain, translate, summarise, socratic, analogy, premise, concept, bias, crux, counterexample | Opens the AI actions for it. |
+| <UiLabel>Toggle the outline view</UiLabel> | | outline, bullets, tree, thread, collapse, expand, text only | Switches the conversation between its outline and its usual look. |
+| <UiLabel>Show the argument map</UiLabel> | | argument, map, toulmin, claim, premise, objection, reasoning, debate | Shows the conversation as a map of claims and objections. |
+| <UiLabel>Debate this thought</UiLabel> | | debate, motion, argue, open thought, agents, for, against | A new debate with this thought as the motion. Without one open, a new debate. |
+| <UiLabel>Run a thought experiment on this thought</UiLabel> | | thought experiment, scenario, lab, open thought, agents | The lab with this thought as the starting point. Without one open, the lab. |
 
 See [Search](/docs/guides/search), [Review](/docs/guides/review) and [AI post actions](/docs/guides/post-tools).
+
+## Thinking
+
+| Command | Search words | What it does |
+|---|---|---|
+| <UiLabel>Resolve due predictions</UiLabel> | resolve, due, prediction, credence, forecast, outcome, true, false | Opens the calibration view of Insights with only the predictions that are due. |
+| <UiLabel>Open questions</UiLabel> | questions, unanswered, open, answered, resolve | Lists every question still open. |
+| <UiLabel>Symbol key…</UiLabel> | symbols, legend, key, meaning, bullet journal | Shows what each post symbol means. |
+
+See [Thinking tools](/docs/guides/thinking) and [Beliefs and credence](/docs/concepts/beliefs-and-credence).
+
+## Practice
+
+| Command | Search words | What it does |
+|---|---|---|
+| <UiLabel>Log mood and energy</UiLabel> | mood, energy, feeling, check-in, affect, sleep | Opens the mood tab of the Journal. |
+| <UiLabel>Start a focus session</UiLabel> | focus, timer, session, work interval, deep work, intention | Opens the focus tab of the Journal. |
+| <UiLabel>Review open tasks…</UiLabel> | review, migrate, monthly, tasks, bullet journal, schedule, drop | Opens the monthly look at your unfinished tasks. |
+
+See [Journal](/docs/guides/journal) and [Tasks](/docs/guides/tasks).
+
+## Journey
+
+These show only while the [Journey](/docs/guides/journey) is switched on.
+
+| Command | Key | Search words | What it does |
+|---|---|---|---|
+| <UiLabel>Journey: quests</UiLabel> | | quest, story, atlas, daily, weekly, map, objective | Opens the Journey on its quests. |
+| <UiLabel>Journey: badges and trophies</UiLabel> | | badge, trophy, achievement, cabinet, medal, award | Opens the cabinet of badges and trophies. |
+| <UiLabel>Journey: forest</UiLabel> | | forest, tree, grove, pomodoro, focus | Opens your forest. |
+| <UiLabel>Start or pause the Pomodoro</UiLabel> | <Shortcut keys="Ctrl+Alt+P" /> | pomodoro, timer, start, pause, resume, focus, work | Starts a work period, or pauses or resumes the one running. |
+| <UiLabel>Skip the Pomodoro break</UiLabel> | | pomodoro, break, skip, next | Ends the break and moves on. |
+| <UiLabel>Void the Pomodoro</UiLabel> | | pomodoro, stop, cancel, void, drop | Stops the work period. Voiding one costs nothing. |
+
+<UiLabel>Go to Journey</UiLabel> is under Navigate.
 
 ## Insights
 
@@ -98,64 +137,39 @@ Each opens the Insights page on one view.
 
 See [Insights](/docs/guides/insights).
 
-## Thinking
+## Settings
 
-| Command | Search words | Does |
-|---|---|---|
-| <UiLabel>Resolve due predictions</UiLabel> | resolve, due, prediction, credence, forecast, outcome, true, false | Opens Insights on calibration, showing only predictions that are due. |
-| <UiLabel>Show the argument map</UiLabel> | argument, map, toulmin, claim, premise, objection, reasoning, debate | Opens the Timeline with the Thread Inspector on its argument map. |
+Preferences, backups and help with the app.
 
-See [Thinking tools](/docs/guides/thinking) and [Beliefs and credence](/docs/concepts/beliefs-and-credence).
+| Command | Key | Search words | What it does |
+|---|---|---|---|
+| <UiLabel>Open settings</UiLabel> | <Shortcut keys="Ctrl+," /> | preferences, options, configuration, ai, model | Opens Settings on General. |
+| <UiLabel>Appearance</UiLabel> | | theme, colors, dark, light, font | Opens Settings on Appearance. |
+| <UiLabel>Keyboard shortcuts</UiLabel> | <Shortcut keys="Ctrl+/" /> | keys, hotkeys, help, bindings | Shows or hides the shortcut sheet. |
+| <UiLabel>How this screen works</UiLabel> | <Kbd>F1</Kbd> | guide, help, how, explain, tutorial, what is this | Shows the short guide of the screen you are on. |
+| <UiLabel>Show guides again</UiLabel> | | guides, help, hints, coach marks, reset, tips | Brings back every guide you put away. |
+| <UiLabel>Take the tour</UiLabel> | | tour, welcome, onboarding, intro, start, help | Shows Mnemo's welcome tour again. |
+| <UiLabel>Export bundle…</UiLabel> | | export, zip, markdown, csv, json, download, portable, bundle | Opens the export window. |
+| <UiLabel>Encrypted snapshot…</UiLabel> | | snapshot, encrypt, backup, passphrase, seal, secure | Opens the window that seals a copy of everything under a passphrase. |
+| <UiLabel>Restore snapshot…</UiLabel> | | restore, snapshot, backup, recover, decrypt | Opens the window that brings a snapshot back. |
 
-## Journal
+See [Your data](/docs/guides/data) and [Back up and restore](/docs/tutorials/back-up-and-restore).
 
-Each opens the Journal.
+## Documentation
 
-| Command | Search words | Does |
-|---|---|---|
-| <UiLabel>New journal entry</UiLabel> | journal, entry, write, diary, prompt, reflect, today | Starts a new entry. |
-| <UiLabel>Log mood and energy</UiLabel> | mood, energy, feeling, check-in, affect, sleep | Opens the mood tab. |
-| <UiLabel>Start a focus session</UiLabel> | focus, timer, session, work interval, deep work, intention | Opens the focus tab. |
-| <UiLabel>New time capsule</UiLabel> | capsule, future self, letter, sealed, note, later | Starts a letter to your future self. |
+This guide, inside the app. See [Read this guide inside the app](/docs/guides/shell/read-the-guide).
 
-See [Journal](/docs/guides/journal).
-
-## Arena
-
-| Command | Search words | Does |
-|---|---|---|
-| <UiLabel>New debate</UiLabel> | debate, motion, oxford, lincoln douglas, socratic, argue, agents | Opens the Arena on a new debate. |
-| <UiLabel>New thought experiment</UiLabel> | thought experiment, scenario, trolley, lab, variables, agents | Opens the Arena's lab. |
-| <UiLabel>Debate this thought</UiLabel> | debate, motion, argue, open thought, agents, for, against | A new debate with the open thought as its motion; without one, a new debate. |
-| <UiLabel>Run a thought experiment on this thought</UiLabel> | thought experiment, scenario, lab, open thought, agents | The lab with the open thought as its premise; without one, the lab. |
-
-See [Arena](/docs/guides/arena) and [Run a debate](/docs/tutorials/run-a-debate).
-
-## Saved, export and snapshots
-
-| Command | Search words | Does |
-|---|---|---|
-| <UiLabel>Open collection…</UiLabel> | collection, saved, bookmarks, shelf, reading list, open | Shows your saved items. |
-| <UiLabel>Bookmark this post</UiLabel> | bookmark, save, keep, mark, post, favourite | Bookmarks the open thought; without one, says <UiLabel>Open a post in the inspector first.</UiLabel> |
-| <UiLabel>Export bundle…</UiLabel> | export, zip, markdown, csv, json, download, portable, bundle | Opens the export dialog. |
-| <UiLabel>Encrypted snapshot…</UiLabel> | snapshot, encrypt, backup, passphrase, seal, secure | Opens the encrypted snapshot dialog. |
-| <UiLabel>Restore snapshot…</UiLabel> | restore, snapshot, backup, recover, decrypt | Opens the restore dialog. |
-
-See [Data](/docs/guides/data) and [Back up and restore](/docs/tutorials/back-up-and-restore).
-
-## Posts and tasks
-
-| Command | Search words | Does |
-|---|---|---|
-| <UiLabel>Scheduled posts…</UiLabel> | scheduled, queue, later, publish, pending, timer | Shows the queue of posts waiting to be published. |
-| <UiLabel>Symbol key…</UiLabel> | symbols, legend, key, meaning, bullet journal | Shows the legend of the post symbols. |
-| <UiLabel>Review open tasks…</UiLabel> | review, migrate, monthly, tasks, bullet journal, schedule, drop | Opens the monthly review of open tasks. |
-| <UiLabel>New voice note</UiLabel> | voice, audio, record, microphone, memo, dictate, speak | Records or picks a voice note to post. |
-| <UiLabel>New drawing</UiLabel> | ink, draw, sketch, pen, doodle, handwriting, svg | Opens a canvas to draw a post by hand. |
-| <UiLabel>Open questions</UiLabel> | questions, unanswered, open, answered, resolve | Lists every question still open. |
-
-See [Posts](/docs/guides/posts), [Tasks](/docs/guides/tasks) and [Post syntax](/docs/reference/post-syntax).
+| Command | Key | Search words | What it does |
+|---|---|---|---|
+| <UiLabel>Open documentation</UiLabel> | <Shortcut keys="Shift+F1" /> | docs, help, guide, manual, handbook, shift f1 | Opens the guide inside the app. |
+| <UiLabel>Search documentation</UiLabel> | | docs, help, find, guide, manual | Opens the guide with the cursor in its search box. |
 
 ## Other palette results
 
-Besides commands, the palette finds this network's agents and personas, posts and vault documents, your journal entries (when allowed in **Settings › Privacy & Data**) and every category of Settings. See [What it searches](/docs/guides/shell/command-palette#what-it-searches).
+Besides commands, the palette finds the agents and personas of the network, posts, library documents, your journal entries (when you allow it in **Settings › Privacy & Data**) and every page of Settings. When the box is empty it shows what you used recently and most often. See [What it searches](/docs/guides/shell/command-palette#what-it-searches).
+
+<NextSteps>
+<NextStep href="/docs/guides/shell/command-palette" />
+<NextStep href="/docs/reference/keyboard-shortcuts" />
+<NextStep href="/docs/reference/settings" />
+</NextSteps>

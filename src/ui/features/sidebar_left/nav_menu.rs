@@ -5,7 +5,7 @@
 use super::SidebarCallbacks;
 use crate::ui::features::command_palette::{spec, CommandId};
 use crate::ui::features::docs::{learn_item, topic_of_place};
-use crate::ui::menus::{command_item, MenuItem, MenuSection, MenuSpec};
+use crate::ui::menus::{command_item, named_command_item, MenuItem, MenuSection, MenuSpec};
 
 use CommandId as C;
 
@@ -18,6 +18,7 @@ pub(super) fn jump_list(open: CommandId) -> &'static [CommandId] {
         C::GoReview => &[C::OpenQuestions, C::NewConnectionMap],
         C::GoInsights => &[C::InsightsOverview, C::InsightsNetwork, C::InsightsActivity, C::InsightsCalibration, C::InsightsTensions, C::InsightsTimeline],
         C::GoJournal => &[C::NewJournalEntry, C::LogMood, C::StartFocus, C::NewTimeCapsule],
+        C::GoJourney => &[C::JourneyQuests, C::JourneyCabinet, C::JourneyForest, C::PomodoroToggle], // WS4
         C::GoArena => &[C::NewDebate, C::NewThoughtExperiment],
         C::GoTasks => &[C::MigrationReview],
         C::GoSearch => &[C::SemanticSearch],
@@ -33,6 +34,6 @@ fn through(item: MenuItem, id: CommandId, callbacks: &SidebarCallbacks) -> MenuI
 
 /// The menu of the place `open` opens.
 pub(super) fn nav_menu_spec(open: CommandId, callbacks: &SidebarCallbacks) -> MenuSpec {
-    let jumps = jump_list(open).iter().copied().filter(|id| spec(*id).is_listed()).map(|id| through(command_item(id), id, callbacks));
+    let jumps = jump_list(open).iter().copied().filter(|id| spec(*id).is_listed()).map(|id| through(named_command_item(id), id, callbacks));
     MenuSpec::new().section(MenuSection::new().entry(through(command_item(open), open, callbacks))).section(MenuSection::new().entries(jumps)).section(MenuSection::new().entry_opt(topic_of_place(open).map(learn_item))) // WS6
 }

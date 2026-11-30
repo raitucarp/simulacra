@@ -30,6 +30,11 @@ struct PageFiles;
 #[folder = "docs/public/screenshots"]
 #[include = "**/*.webp"]
 #[include = "*.webp"]
+// Taken by the shot lists, shown on no page.
+#[exclude = "*composer-more-menu.webp"]
+#[exclude = "*settings-shortcuts.webp"]
+#[exclude = "*timeline-busy.webp"]
+#[exclude = "*timeline-empty.webp"]
 struct ShotFiles;
 
 const SHOT_MANIFEST: &str = include_str!("../../docs/components/screenshots.json");

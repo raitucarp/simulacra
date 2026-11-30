@@ -23,6 +23,7 @@ use super::panel::VaultPanel;
 use super::screen::Screen;
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::prelude::FluentBuilder;
+use crate::ui::motion::{Edge, MotionExt};
 use gpui_kit::*;
 
 const VAULT_ROOT_ID: &str = "vault-root";
@@ -66,7 +67,8 @@ impl VaultPanel {
                     .bg(theme.bg_sidebar)
                     .border_r(theme.border_width_hairline)
                     .border_color(theme.border)
-                    .child(self.render_facets(cx)),
+                    .child(self.render_facets(cx))
+                    .slide_in(DRAWER_SCRIM_ID, Edge::Left, theme),
             )
             .child(
                 div()

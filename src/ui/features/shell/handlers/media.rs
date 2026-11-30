@@ -3,6 +3,7 @@
 
 use super::super::view::AppView;
 use crate::domain::media::{step_index, Step};
+use crate::domain::post::voice::audio_extensions;
 use crate::ui::features::media::GalleryOpen;
 use gpui_kit::*;
 use std::path::PathBuf;
@@ -33,8 +34,18 @@ impl AppView {
         }
     }
 
-    /// Files dropped on the window: attached to the open composer, otherwise imported.
+    /// Files dropped on the window: a snapshot for the open restore sheet, attached to the open
+    /// composer, otherwise imported.
+    ///
+    /// With the voice note sheet open, an audio file is its note (as if chosen with its button).
     pub(crate) fn drop_files(&mut self, paths: Vec<PathBuf>, window: &mut Window, cx: &mut Context<Self>) {
+        if self.drop_snapshot_file(&paths, cx) {
+            return;
+        }
+        let is_audio = |path: &&PathBuf| path.extension().and_then(|ext| ext.to_str()).is_some_and(|ext| audio_extensions().iter().any(|known| known.eq_ignore_ascii_case(ext)));
+        if let Some(audio) = self.data.ideas.voice.as_ref().and_then(|_| paths.iter().find(is_audio)) {
+            return self.use_voice_file(audio.clone(), window, cx);
+        }
         if !self.composer_modal.read(cx).is_open() {
             return self.import_paths(paths, window, cx);
         }

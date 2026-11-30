@@ -1,4 +1,6 @@
-//! The `---` block at the top of a page: its title, description and icon.
+//! The `---` block at the top of a page: its title, description, icon, level and picture.
+
+use super::level::Level;
 
 const OPEN: &str = "---\n";
 const CLOSE: &str = "\n---";
@@ -12,6 +14,10 @@ pub struct Frontmatter {
     pub description: String,
     /// A Lucide icon name (`BookOpen`).
     pub icon: Option<String>,
+    /// Who the page is written for.
+    pub level: Option<Level>,
+    /// Key of the picture in its header (`spot/reading`).
+    pub illustration: Option<String>,
 }
 
 /// The frontmatter of `source` (LF line ends) and the text after it; the whole source when it
@@ -31,6 +37,8 @@ fn parse(head: &str) -> Frontmatter {
             "title" => matter.title = value,
             "description" => matter.description = value,
             "icon" => matter.icon = Some(value).filter(|icon| !icon.is_empty()),
+            "level" => matter.level = Level::of(&value),
+            "illustration" => matter.illustration = Some(value).filter(|key| !key.is_empty()),
             _ => {}
         }
     }

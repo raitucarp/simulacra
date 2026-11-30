@@ -10,11 +10,11 @@ mod title;
 
 use crate::ui::components::DevId;
 use crate::ui::dev_ids;
-use super::common::entrance;
 use super::cover_view::cover;
 use crate::domain::GroundingDocument;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::MotionExt;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::{Icon, Sizable};
@@ -57,7 +57,7 @@ impl VaultPanel {
             .gap(theme.section_gap)
             .child(self.render_back_bar(cx))
             .child(columns);
-        entrance(div().size_full().child(page), ElementId::Name(format!("vault-entry-{id}").into()), self.data.reduced_motion, theme)
+        div().size_full().child(page).slide_up(ElementId::Name(format!("vault-entry-{id}").into()), theme).into_any_element()
     }
 
     /// "← Back" to wherever the entry was opened from.

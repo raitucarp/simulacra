@@ -29,7 +29,7 @@ impl VaultPanel {
             .flex_col()
             .items_center()
             .gap(theme.stack_gap)
-            .child(Illustration::asset(art, IllustrationKind::Empty).width(theme.vault_empty_art_width))
+            .child(crate::ui::components::art_backdrop(Illustration::asset(art, IllustrationKind::Empty).width(theme.vault_empty_art_width), theme))
             .child(div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_md).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(title))
             .child(div().max_w(theme.reader_measure_width).text_size(theme.font_size_sm).text_color(theme.text_secondary).text_center().child(hint))
     }

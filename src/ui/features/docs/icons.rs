@@ -3,7 +3,7 @@
 use crate::ui::icons::LucideIcon;
 
 /// Icons the site's library calls something else.
-const RENAMED: [(&str, LucideIcon); 2] = [("ArchiveArrowUp", LucideIcon::ArchiveRestore), ("BookBookmark", LucideIcon::BookMarked)];
+const RENAMED: [(&str, LucideIcon); 3] = [("CircleHelp", LucideIcon::HelpCircle), ("ArchiveArrowUp", LucideIcon::ArchiveRestore), ("BookBookmark", LucideIcon::BookMarked)];
 const PREFIX: &str = "icons/";
 const SUFFIX: &str = ".svg";
 

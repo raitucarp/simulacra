@@ -1,7 +1,14 @@
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import type { ReactNode } from 'react';
+import { SiteFooter } from '@/components/site-footer';
 import { baseOptions } from '@/lib/layout.shared';
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <HomeLayout {...baseOptions()}>{children}</HomeLayout>;
+  const { nav, ...options } = baseOptions();
+  return (
+    <HomeLayout {...options} nav={{ ...nav, transparentMode: 'top' }}>
+      {children}
+      <SiteFooter />
+    </HomeLayout>
+  );
 }

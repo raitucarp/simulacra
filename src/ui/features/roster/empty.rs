@@ -25,7 +25,7 @@ pub(super) fn render_empty_roster(mode: LabMode, theme: &ThemeTokens, on_create:
         .items_center()
         .justify_center()
         .gap(theme.spacing_md)
-        .child(Illustration::empty(EmptyKey::NoAgents).width(theme.forge_empty_art_width))
+        .child(crate::ui::components::art_backdrop(Illustration::empty(EmptyKey::NoAgents).width(theme.forge_empty_art_width), theme))
         .child(div().text_size(theme.font_size_lg).font_weight(FontWeight::SEMIBOLD).child(title.to_string()))
         .child(div().text_size(theme.font_size_sm).text_color(theme.text_muted).child(t!("lab.empty_hint").to_string()))
         .child(

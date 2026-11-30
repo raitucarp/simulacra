@@ -1,0 +1,23 @@
+{"elements": [
+{"bounds":[433.0,488.0,131.0,24.0],"label":"Suggest with AI","path":"gpui_base::button::Button/learn-ai","role":"button"},
+{"bounds":[987.0,97.0,20.0,20.0],"description":"Close","path":"gpui_base::button::Button/learn-close","role":"button"},
+{"bounds":[944.0,488.0,63.0,24.0],"label":"Save","path":"gpui_base::button::Button/learn-save","role":"button"},
+{"bounds":[452.0,341.0,536.0,20.0],"label":"Write it in your own words","path":"input/input-state","placeholder":"Write it in your own words","role":"text_input","value":"According to Spinoza, how does the order of ideas relate to the order of things?"},
+{"bounds":[452.0,440.0,536.0,20.0],"label":"Comma separated, for example ethics, Spinoza","path":"input/input-state#2","placeholder":"Comma separated, for example ethics, Spinoza","role":"text_input","value":"Spinoza, substance"},
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[1117.0,83.0,166.0,24.0],"label":"New connection map","path":"gpui_base::button::Button/review-new-map","role":"button"},
+{"bounds":[962.0,83.0,147.0,24.0],"label":"Pick posts to learn","path":"gpui_base::button::Button/review-pick-posts","role":"button"},
+{"bounds":[393.0,553.0,119.0,24.0],"label":"Back to today","path":"gpui_base::button::Button/review-picker-back","role":"button"},
+{"bounds":[412.0,301.0,856.0,20.0],"label":"Search posts by words or author","path":"input/input-state#3","placeholder":"Search posts by words or author","role":"text_input","value":"order"},
+{"bounds":[1196.0,364.0,87.0,20.0],"label":"Add answer","path":"gpui_base::button::Button/review-picker-answer--0","role":"button"},
+{"bounds":[1096.0,364.0,96.0,20.0],"label":"Add question","path":"gpui_base::button::Button/review-picker-question--0","role":"button"},
+{"bounds":[1183.0,431.0,100.0,20.0],"label":"Learning · edit","path":"gpui_base::button::Button/review-picker-question--1","role":"button"},
+{"bounds":[1196.0,498.0,87.0,20.0],"label":"Add answer","path":"gpui_base::button::Button/review-picker-answer--2","role":"button"},
+{"bounds":[1096.0,498.0,96.0,20.0],"label":"Add question","path":"gpui_base::button::Button/review-picker-question--2","role":"button"},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

@@ -72,5 +72,5 @@ fn every_category_has_commands_and_a_title_in_every_locale() {
 #[test]
 fn screens_are_the_go_commands() {
     let screens: Vec<CommandId> = COMMANDS.iter().filter(|spec| spec.kind == CommandKind::Screen).map(|spec| spec.id).collect();
-    assert_eq!(screens, vec![CommandId::GoTimeline, CommandId::GoKnowledge, CommandId::GoAgents, CommandId::GoPersonas, CommandId::GoMindGraph, CommandId::GoReview, CommandId::GoInsights, CommandId::GoJournal, CommandId::GoArena, CommandId::GoTasks, CommandId::GoSearch]);
+    assert_eq!(screens, vec![CommandId::GoTimeline, CommandId::GoKnowledge, CommandId::GoAgents, CommandId::GoPersonas, CommandId::GoMindGraph, CommandId::GoReview, CommandId::GoInsights, CommandId::GoJournal, CommandId::GoJourney, CommandId::GoArena, CommandId::GoTasks, CommandId::GoSearch]);
 }

@@ -4,6 +4,8 @@ use super::cover_view::cover;
 use super::shelf::first_creator;
 use crate::domain::document::query::SortKey;
 use crate::domain::GroundingDocument;
+use crate::ui::components::observed;
+use crate::ui::dev_ids;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::screen::Screen;
 use crate::ui::features::vault::text::kind_label;
@@ -99,8 +101,8 @@ impl VaultPanel {
             (muted(crate::ui::format::date(crate::time::local(doc.created_at).date())).into_any_element(), Some(theme.vault_column_added_width), false),
             (muted(links.to_string()).into_any_element(), Some(theme.vault_column_links_width), true),
         ];
-        div()
-            .id(ElementId::Name(format!("vault-row-{}", doc.id).into()))
+        let row = div()
+            .id(ElementId::Name(format!("{}{}", dev_ids::VAULT_ROW, doc.id).into()))
             .flex()
             .items_center()
             .gap(theme.control_gap)
@@ -111,9 +113,8 @@ impl VaultPanel {
             .cursor_pointer()
             .hover(move |s| s.bg(hover))
             .on_click(cx.listener(move |this, _, _, cx| this.go(Screen::Entry(id.clone()), cx)))
-            .children(cells.into_iter().filter(|(_, _, keep)| *keep || !compact).map(|(cell, width, _)| sized(div().child(cell), width)))
-            .context_menu(super::doc_menu::doc_context_menu(doc, cx.entity().downgrade())) // M1
-            .into_any_element()
+            .children(cells.into_iter().filter(|(_, _, keep)| *keep || !compact).map(|(cell, width, _)| sized(div().child(cell), width)));
+        observed(row).context_menu(super::doc_menu::doc_context_menu(doc, cx.entity().downgrade())).into_any_element() // M1
     }
 
     fn render_title_cell(&self, doc: &GroundingDocument) -> impl IntoElement {

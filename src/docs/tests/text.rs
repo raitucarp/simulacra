@@ -7,7 +7,7 @@ use crate::docs::slug::{slug, Slugger};
 #[test]
 fn frontmatter_is_read_and_taken_off() {
     let (matter, body) = split("---\ntitle: \"A \\\"b\\\"\"\ndescription: One: two\nicon: Book\nother: x\n---\n\nBody\n---\n");
-    assert_eq!(matter, Frontmatter { title: "A \"b\"".into(), description: "One: two".into(), icon: Some("Book".into()) });
+    assert_eq!(matter, Frontmatter { title: "A \"b\"".into(), description: "One: two".into(), icon: Some("Book".into()), ..Frontmatter::default() });
     assert_eq!(body, "\nBody\n---\n");
     assert_eq!(split("No matter").1, "No matter");
     assert_eq!(split("---\ntitle: 'it''s'\n---").0.title, "it's");

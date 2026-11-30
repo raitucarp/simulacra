@@ -5,7 +5,7 @@
 
 use crate::ui::features::command_palette::CommandId;
 use crate::ui::icons::LucideIcon;
-use crate::ui::menus::{command_item, command_items, render_menu, MenuSection, MenuSpec, MenuText, Submenu};
+use crate::ui::menus::{command_item, command_items, named_command_items, render_menu, MenuSection, MenuSpec, MenuText, Submenu};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::DropdownMenu;
 use gpui_kit::component::Icon;
@@ -21,6 +21,11 @@ fn section(label: Option<&'static str>, ids: &[CommandId]) -> MenuSection {
     section.entries(command_items(ids))
 }
 
+/// [`section`] of places or views by their own names.
+fn named(label: &'static str, ids: &[CommandId]) -> MenuSection {
+    MenuSection::labelled(label).entries(named_command_items(ids))
+}
+
 fn submenu(id: &'static str, key: &'static str, icon: LucideIcon, spec: MenuSpec) -> Submenu {
     Submenu::new(id, MenuText::key(key), spec).icon(icon)
 }
@@ -32,46 +37,57 @@ fn file() -> Submenu {
     submenu("app.file", "menus.app.file", LucideIcon::FileText, spec)
 }
 
-fn go() -> Submenu {
-    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoReview, C::GoInsights, C::GoJournal, C::GoArena, C::GoTasks];
+/// The commands of `ids`, without the Journey's while it is off (WS4).
+fn shown(ids: &[CommandId], journey: bool) -> Vec<CommandId> {
+    ids.iter().copied().filter(|id| journey || !id.is_journey()).collect()
+}
+
+fn go(journey: bool) -> Submenu {
+    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks];
+    let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
-        .section(section(Some("menus.app.places"), &places))
+        .section(named("menus.app.places", &places))
+        .section(named("palette.category.practice", &practice))
         .section(section(Some("menus.app.lists"), &[C::OpenInbox, C::OpenCollection, C::ScheduledPosts, C::OpenQuestions]))
         .section(section(Some("menus.app.switch"), &[C::SwitchNetwork, C::SwitchPersona]));
     submenu("app.go", "menus.app.go", LucideIcon::Compass, spec)
 }
 
-fn tools() -> Submenu {
+fn tools(journey: bool) -> Submenu {
+    let journey_tools = shown(&[C::JourneyQuests, C::JourneyCabinet, C::JourneyForest, C::PomodoroToggle, C::PomodoroSkip, C::PomodoroVoid], journey);
     let search = section(Some("menus.app.search"), &[C::GoSearch, C::SemanticSearch]).entry(command_item(C::OpenPalette));
     let spec = MenuSpec::new()
         .section(search)
         .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas]))
-        .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]));
+        .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]))
+        .section(section(Some("palette.category.journey"), &journey_tools)); // WS4
     submenu("app.tools", "menus.app.tools", LucideIcon::Puzzle, spec)
 }
 
 fn insights() -> Submenu {
     let network = [C::InsightsOverview, C::InsightsNetwork, C::InsightsSets, C::InsightsSymmetry, C::InsightsCategories, C::InsightsEmbedding, C::InsightsActivity];
     let thinking = [C::InsightsCalibration, C::InsightsTensions, C::InsightsTimeline, C::InsightsDiversity, C::InsightsReadability];
-    let spec = MenuSpec::new().section(section(Some("menus.app.insights_network"), &network)).section(section(Some("menus.app.insights_thinking"), &thinking));
+    let spec = MenuSpec::new().section(named("menus.app.insights_network", &network)).section(named("menus.app.insights_thinking", &thinking));
     submenu("app.insights", "palette.category.insights", LucideIcon::ChartColumn, spec)
 }
 
-/// The whole app menu (its actions go to the shell once the button sets the context).
-pub fn app_menu_spec() -> MenuSpec {
+/// The whole app menu (its actions go to the shell once the button sets the context);
+/// `journey`: with the Journey's commands.
+pub fn app_menu_spec(journey: bool) -> MenuSpec {
     let post = submenu("app.post", "menus.app.post", LucideIcon::MessageSquare, MenuSpec::of(command_items(&[C::PostActions, C::FindSimilar, C::LearnPost, C::BookmarkPost, C::PinThread, C::DebateOpenThought, C::ExperimentOpenThought])));
     let view = MenuSpec::new().section(section(None, &[C::ToggleSidebar, C::ToggleRightSidebar])).section(section(None, &[C::ToggleOutline, C::ShowArgumentMap])).section(section(None, &[C::OpenAppearance]));
-    let help = MenuSpec::new().section(section(None, &[C::OpenDocs, C::SearchDocs])).section(section(None, &[C::ShowShortcuts, C::ReplayWelcome, C::OpenSettings])); // WS6
-    let top = MenuSection::new().entry(file()).entry(post).entry(submenu("app.view", "menus.post.view", LucideIcon::Eye, view)).entry(go()).entry(tools()).entry(insights());
+    let guides = section(Some("menus.app.guides"), &[C::ScreenGuide, C::ReplayWelcome, C::ShowGuides]);
+    let help = MenuSpec::new().section(section(None, &[C::OpenDocs, C::SearchDocs])).section(guides).section(section(None, &[C::ShowShortcuts, C::OpenSettings]));
+    let top = MenuSection::new().entry(file()).entry(post).entry(submenu("app.view", "menus.post.view", LucideIcon::Eye, view)).entry(go(journey)).entry(tools(journey)).entry(insights());
     MenuSpec::new().section(top).section(MenuSection::new().entry(submenu("app.help", "menus.app.help", LucideIcon::HelpCircle, help)))
 }
 
 /// The ☰ button opening the app menu, its commands run from `shell_focus`.
-pub(super) fn render_app_menu(shell_focus: FocusHandle) -> impl IntoElement {
+pub(super) fn render_app_menu(shell_focus: FocusHandle, journey: bool) -> impl IntoElement {
     Button::new(APP_MENU_ID)
         .ghost()
         .compact()
         .icon(Icon::new(LucideIcon::Menu))
         .tooltip(t!("menus.app.tooltip").to_string())
-        .dropdown_menu(move |menu, window, cx| render_menu(menu, &app_menu_spec().action_context(shell_focus.clone()), window, cx))
+        .dropdown_menu(move |menu, window, cx| render_menu(menu, &app_menu_spec(journey).action_context(shell_focus.clone()), window, cx))
 }

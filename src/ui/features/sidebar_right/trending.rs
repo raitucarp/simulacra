@@ -17,7 +17,7 @@ const TRENDING_ROWS: usize = 4;
 /// The active network's most used tags, counted from its posts.
 fn network_topics(state: &AppState) -> Vec<TrendingTopic> {
     let posts: Vec<&Post> = state.posts().iter().filter(|post| post.network_id == state.active_network_id).collect();
-    let since = jiff::Timestamp::now() - crate::time::days(TRENDING_WINDOW_DAYS);
+    let since = crate::time::now() - crate::time::days(TRENDING_WINDOW_DAYS);
     rank_tags(&posts, since, TRENDING_ROWS)
 }
 

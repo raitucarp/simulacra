@@ -12,11 +12,14 @@
 //! Nothing here knows about gpui; `crate::ui::features::docs` draws it.
 
 pub mod bundle;
+pub mod card;
 pub mod components;
 pub mod frontmatter;
 pub mod learn;
+pub mod level;
 pub mod library;
 pub mod link;
+pub mod meta;
 pub mod model;
 pub mod page;
 pub mod parse;
@@ -28,10 +31,13 @@ pub mod tree;
 #[cfg(test)]
 mod tests;
 
+pub use card::Card;
 pub use learn::LearnTopic;
-pub use library::{library, Library, PageMeta};
+pub use level::Level;
+pub use library::{library, Library};
 pub use link::LinkTarget;
-pub use model::{Block, CalloutKind, Card, FileNode, ListItem, Shot, ShotSize, Table};
+pub use meta::PageMeta;
+pub use model::{Block, CalloutKind, FileNode, ListItem, Shot, ShotSize, Table};
 pub use page::{Page, TocEntry};
 pub use rich::{Rich, RichLink, RichSpan, RichStyle};
 pub use tree::{NavFolder, NavNode, NavPage};

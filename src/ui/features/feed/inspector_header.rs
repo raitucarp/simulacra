@@ -7,6 +7,7 @@ use crate::domain::views::PostView;
 use super::params::ReplyPostCallback;
 use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::Icon;
@@ -54,7 +55,8 @@ pub(crate) fn render_inspector_header(theme: &ThemeTokens, replies_count: Option
                 .items_center()
                 .gap(theme.control_gap)
                 .when_some(replies_count, |this, count| this.child(render_replies_pill(count, theme)))
-                .child(render_mode_toggle(mode, on_command, theme)),
+                .child(render_mode_toggle(mode, on_command, theme))
+                .children(coach_mark(CoachMark::ThreadViews, theme)),
         )
 }
 

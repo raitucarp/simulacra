@@ -1,9 +1,9 @@
 //! Settings window state owned by the root view: the search box, the text inputs of the
-//! text preferences, the rail focus and the pending "reset all" confirmation.
+//! text preferences, the rail focus and the pending confirmation of a destructive command.
 
 use super::view::AppView;
 use crate::domain::preferences::{EmbeddingField, ImageField, Preferences, SettingField, SettingValue, DEFAULT_EMBEDDING_MODEL, DEFAULT_LOCAL_ENDPOINT};
-use crate::ui::features::settings::SettingsInputs;
+use crate::ui::features::settings::{SettingsCommand, SettingsInputs};
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::*;
 use rust_i18n::t;
@@ -15,8 +15,8 @@ pub struct SettingsUi {
     pub embedding_endpoint: Entity<InputState>,
     pub style_prefix: Entity<InputState>,
     pub rail_focus: FocusHandle,
-    /// "Reset all settings" was clicked once.
-    pub confirm_reset: bool,
+    /// The destructive command clicked once.
+    pub confirming: Option<SettingsCommand>,
 }
 
 impl SettingsUi {
@@ -36,7 +36,7 @@ impl SettingsUi {
             Self::bind_text(cx, window, &embedding_endpoint, SettingField::Embeddings(EmbeddingField::Endpoint)),
             Self::bind_text(cx, window, &style_prefix, SettingField::Images(ImageField::StylePrefix)),
         ];
-        let ui = Self { search, embedding_model, embedding_endpoint, style_prefix, rail_focus: cx.focus_handle(), confirm_reset: false };
+        let ui = Self { search, embedding_model, embedding_endpoint, style_prefix, rail_focus: cx.focus_handle(), confirming: None };
         (ui, subscriptions)
     }
 

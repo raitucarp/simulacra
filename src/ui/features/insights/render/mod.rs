@@ -25,6 +25,7 @@ use super::view::InsightsView;
 use crate::domain::insights::InsightsReport;
 use crate::ui::components::measured_width;
 use gpui_kit::prelude::FluentBuilder;
+use crate::ui::motion::MotionExt;
 use gpui_kit::*;
 use std::rc::Rc;
 
@@ -73,7 +74,7 @@ impl Render for InsightsPanel {
             .child(probe)
             .child(self.render_header(room, cx))
             .when(!self.state.view.is_thinking(), |column| column.child(self.render_filters(room, cx)))
-            .child(self.render_body(room, cx));
+            .child(div().w_full().flex().flex_col().child(self.render_body(room, cx)).slide_up(self.state.view.key(), &theme));
         div().dev_id(ROOT_ID).size_full().bg(theme.bg_app).font_family(theme.font_family_ui.clone()).child(
             div()
                 .dev_id(SCROLL_ID)

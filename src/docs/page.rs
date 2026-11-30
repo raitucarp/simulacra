@@ -1,6 +1,8 @@
 //! One parsed page.
 
 use super::frontmatter;
+use super::level::Level;
+use super::meta::PageMeta;
 use super::model::Block;
 use super::parse::parse;
 use super::rich::{Rich, RichLink};
@@ -16,6 +18,8 @@ pub struct Page {
     pub title: String,
     pub description: String,
     pub icon: Option<String>,
+    pub level: Option<Level>,
+    pub illustration: Option<String>,
     pub blocks: Vec<Block>,
     pub toc: Vec<TocEntry>,
     /// Where each link leads, as written, in reading order (a link's number is its place here).
@@ -46,10 +50,24 @@ impl Page {
             title: matter.title,
             description: matter.description,
             icon: matter.icon,
+            level: matter.level,
+            illustration: matter.illustration,
             blocks: parsed.blocks,
             toc,
             links,
             unknown: parsed.unknown,
+        }
+    }
+
+    /// Gives the cards that only name a page (`<NextStep href>`) that page's words and picture.
+    pub fn fill_cards<'a>(&mut self, meta: impl Fn(&str) -> Option<&'a PageMeta>) {
+        for block in &mut self.blocks {
+            let Block::Cards { cards, .. } = block else { continue };
+            for card in cards.iter_mut() {
+                if let Some(meta) = card.link.as_ref().and_then(|link| meta(&link.href)) {
+                    card.take_from(meta);
+                }
+            }
         }
     }
 
@@ -74,7 +92,7 @@ fn number_links(blocks: &mut [Block], links: &mut Vec<String>) {
         match block {
             Block::Heading { text, .. } | Block::Paragraph(text) => number_rich(text, links),
             Block::Table(table) => table.header.iter_mut().chain(table.rows.iter_mut().flatten()).for_each(|cell| number_rich(cell, links)),
-            Block::Cards(cards) => {
+            Block::Cards { cards, .. } => {
                 for card in cards {
                     card.link.iter_mut().for_each(|link| number(link, links));
                     number_rich(&mut card.description, links);

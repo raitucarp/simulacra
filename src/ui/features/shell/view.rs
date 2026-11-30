@@ -19,6 +19,7 @@ use super::vault_host::VaultHost;
 use super::review_host::ReviewHost;
 use super::insights_host::InsightsHost;
 use super::journal_host::JournalHost;
+use super::journey_host::JourneyHost;
 use super::arena_host::ArenaHost;
 use super::thinking_host::ThinkingHost;
 use super::data_host::DataHost;
@@ -63,6 +64,8 @@ pub struct AppView {
     pub insights: InsightsHost,
     /// The private Journal page and its records (sb E3).
     pub journal: JournalHost,
+    /// WS4: levels, quests, badges, the Pomodoro clock and the celebrations.
+    pub journey: JourneyHost,
     /// Debates, thought experiments and agent beliefs (sb F1).
     pub arena: ArenaHost,
     /// The Agent Forge while it is open (it replaces the center and right columns).
@@ -94,6 +97,8 @@ pub struct AppView {
     pub search: Option<super::search_host::SearchHost>,
     /// WS6: the docs screen, made when it first opens.
     pub docs: super::docs_host::DocsHost,
+    /// Visual guides: the cards showing, the tour's step and focus.
+    pub guides: super::guides_host::GuidesHost,
     /// Epic P: Settings › Code (the runtime detection).
     pub code: super::code_host::CodeHost,
     /// Cached views of the sidebars and the center column.
@@ -116,7 +121,7 @@ pub struct ChromeState {
     /// The right panel's drawer is open (compact layout class, where it is not a column).
     pub is_right_drawer_open: bool,
     pub right_sidebar_tab: RightSidebarTab,
-    /// The first-run welcome overlay is showing.
+    /// The onboarding tour is showing.
     pub is_onboarding_open: bool,
 }
 

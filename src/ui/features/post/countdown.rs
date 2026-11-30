@@ -8,7 +8,6 @@ use crate::ui::icons::LucideIcon;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::Icon;
 use gpui_kit::{div, AnyElement, InteractiveElement, IntoElement, ParentElement, SharedString, StatefulInteractiveElement, Styled};
-use jiff::Timestamp;
 use rust_i18n::t;
 
 const CHIP_ID_PREFIX: &str = "post-countdown-";
@@ -25,7 +24,7 @@ pub fn countdown_text(left: Countdown) -> String {
 
 /// The chip of `post` while it waits to delete itself.
 pub(crate) fn render_countdown_chip(post: &Post, theme: &ThemeTokens) -> Option<AnyElement> {
-    let left = countdown_text(Countdown::until(post.lifecycle.delete_at?, Timestamp::now()));
+    let left = countdown_text(Countdown::until(post.lifecycle.delete_at?, crate::time::now()));
     let chip = div()
         .id(SharedString::from(format!("{CHIP_ID_PREFIX}{}", post.id)))
         .flex_none()

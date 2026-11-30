@@ -36,7 +36,7 @@ impl ReviewPanel {
             .flex_col()
             .items_center()
             .gap(theme.stack_gap)
-            .child(Illustration::empty(key).width(theme.review_empty_art_width))
+            .child(crate::ui::components::art_backdrop(Illustration::empty(key).width(theme.review_empty_art_width), theme))
             .child(div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_md).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(title))
             .child(div().max_w(theme.review_card_max_width).text_center().child(caption(hint, theme)))
     }

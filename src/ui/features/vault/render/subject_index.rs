@@ -1,7 +1,7 @@
 //! The subject index: every vocabulary term from A to Z with its document count, its
 //! broader term and scope note; a term opens the catalogue filtered by it.
 
-use super::common::entrance;
+use crate::ui::motion::MotionExt;
 use crate::domain::document::facets::Facet;
 use crate::domain::document::vocabulary::{subject_index, IndexEntry, IndexLetter};
 use crate::domain::document::SubjectId;
@@ -52,7 +52,7 @@ impl VaultPanel {
             .child(banner)
             .children(groups)
             .when_some(empty, |p, e| p.child(e));
-        entrance(div().size_full().child(page), INDEX_SCROLL_ID, self.data.reduced_motion, theme)
+        div().size_full().child(page).slide_up(INDEX_SCROLL_ID, theme).into_any_element()
     }
 
     fn render_index_letter(&self, letter: IndexLetter, cx: &mut Context<Self>) -> AnyElement {

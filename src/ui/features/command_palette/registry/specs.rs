@@ -65,6 +65,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoReview, I::GraduationCap),
     screen(C::GoInsights, I::ChartColumn),
     screen(C::GoJournal, I::NotebookPen),
+    screen(C::GoJourney, I::Compass), // WS4
     screen(C::GoArena, I::Swords),
     screen(C::GoTasks, I::ListChecks), // D9
     screen(C::GoSearch, I::Search), // Q4
@@ -84,7 +85,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::ShowShortcuts, I::Keyboard, Ready),
     action(C::OpenPalette, I::Search, ShortcutOnly),
     action(C::OpenCommands, I::Command, ShortcutOnly),
-    action(C::ReplayWelcome, I::Sparkles, Ready),
+    action(C::ReplayWelcome, I::Compass, Ready), action(C::ScreenGuide, I::HelpCircle, Ready), action(C::ShowGuides, I::Lightbulb, Ready),
     action(C::SemanticSearch, I::Sparkles, Ready),
     action(C::FindSimilar, I::Compass, Ready),
     action(C::LearnPost, I::GraduationCap, Ready),
@@ -103,6 +104,8 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::SymbolKey, I::BookOpen, Ready), action(C::MigrationReview, I::ListChecks, Ready), // S9, S16
     action(C::NewVoiceNote, I::Mic, Ready), action(C::NewDrawing, I::PenTool, Ready), action(C::OpenQuestions, I::HelpCircle, Ready), // N11, N12, N18
     action(C::OpenDocs, I::BookOpenText, Ready), action(C::SearchDocs, I::Search, Ready), // WS6
+    action(C::JourneyQuests, I::Waypoints, Ready), action(C::JourneyCabinet, I::Trophy, Ready), action(C::JourneyForest, I::Sprout, Ready), // WS4
+    action(C::PomodoroToggle, I::Timer, Ready), action(C::PomodoroSkip, I::ArrowRight, Ready), action(C::PomodoroVoid, I::CircleStop, Ready),
 ];
 
 /// The registry row of `id`.

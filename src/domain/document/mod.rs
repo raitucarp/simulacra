@@ -64,7 +64,7 @@ impl GroundingDocument {
         content: impl Into<String>,
     ) -> Self {
         let content: String = content.into();
-        let created_at = Timestamp::now();
+        let created_at = crate::time::now();
         let record = intake::legacy_record(&content);
         Self {
             id: id.into(),

@@ -30,7 +30,7 @@ pub use stage::SplashStage;
 pub use window::{main_window_options, splash_window_options};
 
 use crate::state::AppState;
-use crate::theme::{PaletteMode, ThemeSettings, ThemeTokens};
+use crate::theme::{Gradient, PaletteMode, ThemeSettings, ThemeTokens};
 use boot::Boot;
 use gpui_kit::*;
 use std::time::Instant;
@@ -62,7 +62,9 @@ impl SplashView {
         let theme = settings.tokens();
         let _ = crate::ui::illustration::set_active_palette(&settings.effective_palette().colors);
         if let Ok(db) = database.as_ref() {
-            let _ = crate::ui::illustration::configure_packs(&crate::packs::packs_dir_for(&db.path()), &db.load_preferences().appearance.illustration_pack); // WS5
+            let appearance = db.load_preferences().appearance;
+            let _ = crate::ui::illustration::configure_packs(&crate::packs::packs_dir_for(&db.path()), &appearance.illustration_pack); // WS5
+            crate::ui::motion::apply_reduced_motion(appearance.reduced_motion, cx);
         }
         crate::theme::sync_kit_theme(&theme, cx);
         if launch::LaunchMode::current().is_background() {
@@ -80,6 +82,6 @@ impl SplashView {
 
 impl Render for SplashView {
     fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
-        div().size_full().relative().bg(self.theme.bg_app).child(self.render_splash())
+        div().size_full().relative().bg(self.theme.bg_app).child(div().absolute().inset_0().bg(self.theme.gradient(Gradient::Hero))).child(self.render_splash())
     }
 }

@@ -1,23 +1,27 @@
 ---
 title: Catalogue
-description: Describe documents the way a library does, with subjects, collections, a classification, creators and identifiers, and cite them in three styles.
+description: Describe documents the way a library does, with subjects, collections and classification, and cite them in three styles.
 icon: Library
+level: comfortable
+illustration: vault/subject_index
 ---
 
-Every vault document carries a catalogue record. The record is what lets you browse by subject, find all the treatises of the early modern period, cite a book in one click, and see which entries belong together. This page explains each part of the record and where it shows up.
+Every document has a catalogue card, like the cards in a library drawer. The card lets you browse by subject, find all the treatises of one period, cite a book in one click and see which entries belong together. This page explains each part of the card and where it shows up.
 
-## The record at a glance
+<Screenshot id="vault-entry-filing" alt="Filed under tags: Philosophy › Metaphysics, Philosophy › Ethics, Foundations, Philosophy & psychology, Treatise, Early modern, Amsterdam; then a Contents list" caption="A card's filing, shown as tags." />
+
+## What is on a card
 
 | Part | Fields | Where you set it |
 |---|---|---|
 | Description | Title, subtitle, type, creators, published date, publisher, language, identifier, pages, rights, abstract | <UiLabel>Basics</UiLabel>, <UiLabel>Publication details</UiLabel>, <UiLabel>Abstract</UiLabel> |
-| Subjects | Terms from the shared subject vocabulary | <UiLabel>Classification</UiLabel> |
+| Subjects | Terms from your subject list | <UiLabel>Classification</UiLabel> |
 | Collections | Shelves of this network | <UiLabel>Classification</UiLabel> |
 | Classification | Discipline, form, period, place | <UiLabel>Classification</UiLabel> |
-| Provenance | Who added it, how it arrived, the text's checksum | Set for you |
+| Origin | Who added it, how it arrived, a fingerprint of the text | Set for you |
 | Reading | Status and progress | The reader and <UiLabel>Mark as read</UiLabel> |
 
-See [Documents](/docs/guides/vault/documents#add-a-document) for the form itself.
+The form itself is in [Documents](/docs/guides/vault/documents#add-a-document).
 
 ## Types
 
@@ -34,72 +38,72 @@ See [Documents](/docs/guides/vault/documents#add-a-document) for the form itself
 
 ## Creators
 
-Write creators in one line, separated by semicolons. Add the role in brackets after a name: `(translator)`, `(editor)` or `(contributor)`. A name without a role is an author.
+Write creators on one line, separated by semicolons. After a name, add the role in brackets: `(translator)`, `(editor)` or `(contributor)`. A name without a role is an author.
 
 ```text
 Baruch Spinoza; R. H. M. Elwes (translator)
 ```
 
-Names can be written naturally ("Ludwig Wittgenstein") or inverted ("Wittgenstein, Ludwig"); citations split them into family and given names either way. A single word, such as an organisation, is kept whole.
+Write names naturally ("Ludwig Wittgenstein") or the other way round ("Wittgenstein, Ludwig"). Citations sort out family and given names either way. A single word, such as an organisation, is kept whole.
 
 ## Identifiers
 
-Choose a scheme chip, then type the value. Without a chosen scheme, the identifier is not saved.
+Choose the kind, then type the value. Without a chosen kind, the identifier is not saved.
 
-| Scheme | Accepted |
+| Kind | Accepted |
 |---|---|
-| <UiLabel>ISBN</UiLabel> | ISBN-10 or ISBN-13 with a correct check digit; hyphens and spaces are ignored |
-| <UiLabel>DOI</UiLabel> | `10.` followed by a registrant, a slash and a suffix; a `doi:` or `https://doi.org/` prefix is fine |
-| <UiLabel>URL</UiLabel> | A full `http://` or `https://` address |
+| <UiLabel>ISBN</UiLabel> | ISBN-10 or ISBN-13 with a correct last digit. Hyphens and spaces are ignored. |
+| <UiLabel>DOI</UiLabel> | `10.`, a number, a slash and a suffix. A `doi:` or `https://doi.org/` start is fine. |
+| <UiLabel>URL</UiLabel> | A full `http://` or `https://` address. |
 
-A DOI or URL is added to the end of every citation as a link; an ISBN is not.
+A DOI or URL is added to the end of every citation as a link. An ISBN is not.
 
 ## Subjects
 
 <Screenshot id="vault-subject-tree" alt="The Subjects facet with Philosophy opened to show Ethics, Metaphysics and Philosophy of language, each with a count" size="sm" />
 
-Subjects come from one controlled vocabulary, shared by all your networks. Each term has a preferred label, an optional scope note saying what it covers, and an optional broader term, which makes the vocabulary a tree (Philosophy › Metaphysics).
+Subjects are the topics a document is about. They come from one list shared by all your networks. Each term has a name, an optional note on what it covers, and an optional broader term, which makes the list a tree (Philosophy › Metaphysics).
 
-- In the form, type terms separated by commas, or click the chips of existing terms. A term you type that matches an existing label (in any letter case) reuses it instead of making a copy.
-- A new term starts as a top term. The seed vocabulary shows the shape: Philosophy, with Metaphysics, Philosophy of language and Ethics under it.
-- Filing a document under a narrow term also counts it under the broader ones, so choosing Philosophy in the facets finds documents filed under Metaphysics.
+- In the form, type terms separated by commas, or click the chips of existing terms. A term you type that matches an existing one (in any letter case) reuses it.
+- A new term starts at the top of the tree. The first-run list shows the shape: Philosophy, with Metaphysics, Philosophy of language and Ethics under it.
+- A document filed under a narrow term also counts under the broader ones, so choosing Philosophy finds documents filed under Metaphysics.
 
 ### Subject index
 
 <Screenshot id="vault-subject-index" alt="The Subject index page: an illustration and title, then letters E, M and P with terms, under-notes, document counts and scope notes" />
 
-Click <UiLabel>Subject index</UiLabel> in the vault header. Every term of the vocabulary is listed from A to Z under its initial letter (terms that do not start with a letter go under `#`, last). Each line shows the term, "under" its broader term, the number of documents filed under it, and its scope note. Terms with no documents are dimmed.
+Click <UiLabel>Subject index</UiLabel> in the vault header. Every term is listed from A to Z under its first letter (terms that do not start with a letter go last, under `#`). Each line shows the term, its broader term ("under"), how many documents are filed under it, and its note. Terms with no documents are dimmed.
 
-Click a term to browse every document filed under it: the search is cleared and the facets are set to that term alone. With no terms yet, the page reads <UiLabel>No subjects yet. Add some while editing a document.</UiLabel>
+Click a term to browse everything filed under it. The search is cleared and the filters are set to that term alone. With no terms yet, the page reads <UiLabel>No subjects yet. Add some while editing a document.</UiLabel>
 
 ## Collections
 
-Collections are named shelves of the active network, such as "Foundations". A document can sit on several. Type a name in <UiLabel>Collections</UiLabel> (or click an existing one's chip); a new name creates the collection. Every collection of the network appears in the <UiLabel>Collections</UiLabel> facet, even while empty. Collections also appear as shelves on the <UiLabel>Saved</UiLabel> side of the Knowledge page (see [Data](/docs/guides/data)).
+A collection is a named shelf in one network, such as "Foundations". A document can sit on several. Type a name in <UiLabel>Collections</UiLabel>, or click the chip of an existing one. A new name makes a new collection.
+
+Every collection appears in the <UiLabel>Collections</UiLabel> filter, even while empty, and as a shelf on the <UiLabel>Saved</UiLabel> side (see [Bookmarks and collections](/docs/guides/post-tools/bookmarks-and-collections)).
 
 ## Classification
 
-Four optional facets describe what kind of work a document is, independent of its subjects.
+Four optional descriptions say what kind of work a document is, apart from its subjects.
 
-| Facet | Values |
+| Description | Values |
 |---|---|
 | <UiLabel>Discipline</UiLabel> | General works; Philosophy & psychology; Religion; Social sciences; Language; Sciences & mathematics; Technology; Arts & recreation; Literature; History & geography |
 | <UiLabel>Form</UiLabel> | Treatise, Essay, Dialogue, Aphorisms, Reference, Manual, Fiction, Poetry, Correspondence, Lecture, Report |
 | <UiLabel>Period</UiLabel> | Antiquity (before 500), Middle Ages (500 to 1499), Early modern (1500 to 1799), Modern (1800 to 1944), Contemporary (1945 on) |
-| <UiLabel>Place</UiLabel> | Free text: where the work comes from or what place it treats, such as "Amsterdam" |
+| <UiLabel>Place</UiLabel> | Free text: where the work comes from or what place it is about, such as "Amsterdam" |
 
-The ten disciplines are a small built-in set of main classes, the way general library classifications divide knowledge; they deliberately follow no published scheme.
+The ten disciplines are a small set of main classes, the way libraries divide knowledge. They do not follow any published scheme.
 
 ## Filing
 
-<Screenshot id="vault-entry-filing" alt="Filed under tags: Philosophy › Metaphysics, Philosophy › Ethics, Foundations, Philosophy & psychology, Treatise, Early modern, Amsterdam; then a Contents list" />
-
-<UiLabel>Filed under</UiLabel> on an entry shows the record as tags: each subject with its broader terms (Philosophy › Metaphysics), each collection, then the discipline, form, period and place. Click a tag to browse every document with that value. A record with none of these reads <UiLabel>Not filed yet. Edit the entry to add subjects, a collection or a discipline.</UiLabel>
+<UiLabel>Filed under</UiLabel> on a document's page shows the card as tags: each subject with its broader terms, each collection, then discipline, form, period and place. Click a tag to browse every document with that value. A card with none reads <UiLabel>Not filed yet. Edit the entry to add subjects, a collection or a discipline.</UiLabel>
 
 ## Cite a document
 
 <Screenshot id="vault-entry-citations" alt="The Cite this card with Author–date, Notes and bibliography and Numeric citations of Ethics, each with a Copy button" />
 
-<UiLabel>Cite this</UiLabel> formats the entry in three general styles. Click <UiLabel>Copy</UiLabel> beside one to put it on the clipboard as plain text; the button reads <UiLabel>Copied</UiLabel> until you leave the entry.
+<UiLabel>Cite this</UiLabel> writes the reference in three common styles. Click <UiLabel>Copy</UiLabel> beside one to put it on the clipboard as plain text. The button reads <UiLabel>Copied</UiLabel> until you leave the page.
 
 | Style | Pattern | Example |
 |---|---|---|
@@ -107,35 +111,36 @@ The ten disciplines are a small built-in set of main classes, the way general li
 | <UiLabel>Notes and bibliography</UiLabel> | Family, Given. *Title*. Translated by Given Family. Publisher, Year. | Spinoza, Baruch. *Ethics: Demonstrated in Geometrical Order*. Translated by R. H. M. Elwes. Jan Rieuwertsz, 1677. |
 | <UiLabel>Numeric</UiLabel> | [1] I. Family, *Title*, Publisher, Year. | [1] B. Spinoza, *Ethics: Demonstrated in Geometrical Order*, Jan Rieuwertsz, 1677. |
 
-- Whole works (books, datasets, media, other) are set in italics; parts (articles, notes, web pages, transcripts) in quotation marks. Italics are lost when you copy.
-- Without a year, author–date writes "n.d.". Without translators, author–date names the editors ("Ed.").
+- Whole works (books, datasets, media, other) are set in italics, and parts (articles, notes, web pages, transcripts) in quotation marks. Italics are lost when you copy.
+- With no year, author–date writes "n.d.". With no translators, it names the editors ("Ed.").
 - A DOI is added as a `https://doi.org/` link, a URL as it is.
 
-## Related entries and backlinks
+## Related entries and posts that link here
 
-<Screenshot id="vault-entry-related" alt="Related entries listing Tractatus Logico-Philosophicus with 2 shared subjects, and a section reading No posts link here yet" />
+<Screenshot id="vault-entry-related" alt="Related entries listing Meno, Notes on attention, Tractatus Logico-Philosophicus and On a new list of categories with their shared subjects, and a section reading No posts link here yet" />
 
 <UiLabel>Related entries</UiLabel> lists up to four other documents of the network, best first, each with the reason:
 
 | Reason | When |
 |---|---|
-| "2 shared subjects" | They share subjects, counting broader terms. More shared terms, relative to all their terms, rank higher. |
+| "2 shared subjects" | They share subjects, broader terms included. The bigger the share of all their terms, the higher they rank. |
 | <UiLabel>Same discipline</UiLabel> | No shared subject, but the same discipline. |
-| <UiLabel>Close in meaning</UiLabel> | Their texts are near each other by meaning, once [search by meaning](/docs/guides/search/meaning-search) has indexed them. Used when it scores higher than the subjects. |
+| <UiLabel>Close in meaning</UiLabel> | Their texts say similar things, once [Search by meaning](/docs/guides/search/meaning-search) is set up. Used when it scores higher than the subjects. |
 
-With nothing related: <UiLabel>Nothing related yet: file this entry under a subject to connect it.</UiLabel>
+With nothing related it reads <UiLabel>Nothing related yet: file this entry under a subject to connect it.</UiLabel>
 
-Below it, "1 post links here" lists the posts of the network that link to the document: by a `[[wikilink]]` naming its title or id, by a source chip (as agents and imports add), or because a thread was distilled into it. Each card shows the author, the day and the opening words; click it to open the post in the timeline. With none: "No posts link here yet. Write [[Ethics]] in a thought to link it."
+Below that, "1 post links here" lists the posts of the network that link to the document. A post links to it by a `[[wikilink]]` with its title, by a source chip (as agents and imports add), or because a thread was distilled into it. Each card shows the author, the day and the opening words. Click one to open it in the timeline. With none: "No posts link here yet. Write [[Ethics]] in a thought to link it."
 
-The same link count orders the vault by <UiLabel>Most linked</UiLabel> and fills the <UiLabel>Links</UiLabel> column of the table.
+This count is what <UiLabel>Most linked</UiLabel> sorts by and what fills the <UiLabel>Links</UiLabel> column.
 
-## Tips and limits
+## Good to know
 
 - Subjects are shared by all networks, so the subject index lists every term you have made. Collections belong to one network.
 - A subject or collection cannot be renamed or removed from the vault screens.
-- Records imported from files keep only the fields the catalogue accepts: an unreadable date, language or identifier is left out rather than blocking the import.
+- A file you import keeps only the fields the catalogue accepts. A date, language or identifier it cannot read is left out instead of stopping the import.
 
-## Related
-
-- [Knowledge Vault](/docs/guides/vault): browsing with these facets.
-- [The Knowledge Vault, explained](/docs/concepts/knowledge-vault)
+<NextSteps>
+<NextStep href="/docs/guides/vault/documents" />
+<NextStep href="/docs/guides/vault" />
+<NextStep href="/docs/concepts/knowledge-vault" />
+</NextSteps>

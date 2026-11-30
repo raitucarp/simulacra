@@ -1,5 +1,7 @@
 //! [`Illustration`]: a themed illustration template rendered as a sized `img()`.
 
+use super::guide_keys::GuideKey;
+use super::journey::JourneyArt;
 use super::keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey};
 use super::pack::load_illustration;
 use super::template::{raster_width, TemplateExtras};
@@ -10,7 +12,7 @@ use std::sync::Arc;
 
 /// A themed illustration (trait card, step banner, class art, guide pose or empty state),
 /// width-driven with the template's aspect ratio. Defaults to the template's canvas width.
-#[derive(IntoElement)]
+#[derive(IntoElement, Clone)]
 pub struct Illustration {
     path: String,
     kind: IllustrationKind,
@@ -18,12 +20,14 @@ pub struct Illustration {
     extras: TemplateExtras,
     /// Pack to draw from instead of the active one (pack previews).
     pack: Option<SharedString>,
+    /// Drawn at this share of its size, from the raster of the full size (entrances).
+    scale: f32,
 }
 
 impl Illustration {
     /// Any illustration asset (`illustrations/...svg`) of `kind`.
     pub fn asset(path: impl Into<String>, kind: IllustrationKind) -> Self {
-        Self { path: path.into(), kind, width: px(kind.canvas().0), extras: TemplateExtras::none(), pack: None }
+        Self { path: path.into(), kind, width: px(kind.canvas().0), extras: TemplateExtras::none(), pack: None, scale: 1.0 }
     }
 
     /// Option card of a trait value (`illustrations/<group>/<key>.svg`).
@@ -46,6 +50,11 @@ impl Illustration {
         Self::asset(pose.path(), GuidePose::KIND)
     }
 
+    /// A scene of the visual guides.
+    pub fn scene(key: GuideKey) -> Self {
+        Self::asset(key.path(), GuideKey::KIND)
+    }
+
     /// An empty-state scene.
     pub fn empty(key: EmptyKey) -> Self {
         Self::asset(key.path(), EmptyKey::KIND)
@@ -59,6 +68,11 @@ impl Illustration {
     /// The art beside a notice (sb D3).
     pub fn notice(key: NoticeKey) -> Self {
         Self::asset(key.path(), NoticeKey::KIND)
+    }
+
+    /// A piece of Journey art (WS4).
+    pub fn journey(art: JourneyArt) -> Self {
+        Self::asset(art.path(), art.kind())
     }
 
     /// Displayed width (height follows the canvas aspect ratio).
@@ -101,6 +115,18 @@ impl Illustration {
 impl RenderOnce for Illustration {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
         let (width, height) = self.display_size();
-        img(self.image()).w(width).h(height).flex_shrink_0()
+        img(self.image()).w(width * self.scale).h(height * self.scale).flex_shrink_0()
+    }
+}
+
+impl crate::ui::motion::Scalable for Illustration {
+    fn full_size(&self) -> Size<Pixels> {
+        let (width, height) = self.display_size();
+        size(width, height)
+    }
+
+    fn scaled(mut self, scale: f32) -> Self {
+        self.scale = scale;
+        self
     }
 }

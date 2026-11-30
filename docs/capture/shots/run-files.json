@@ -1,0 +1,427 @@
+[
+ {
+  "id": "composer-attach",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "The first post of the composer with two images (the first described), a PDF chip and the link field open with a URL.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Notes from the seminar"
+   },
+   {
+    "do": "click",
+    "x": 537,
+    "y": 460
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "{files}/picture.png"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "type",
+    "text": "{files}/icon.png"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "label": "Describe this image for people who can't see it",
+    "index": 0
+   },
+   {
+    "do": "type",
+    "text": "Whiteboard with the argument map"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "seminar-paper.pdf"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 565,
+    "y": 569
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "https://plato.stanford.edu/entries/mental-representation/"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "x": 900,
+    "y": 300
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-attachments",
+    "of": "element",
+    "target": "composer-modal-dialog",
+    "crop": [
+     1,
+     44,
+     1,
+     100
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "post-gallery",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "A post with three images, the second described (ALT badge), and the viewer on the second.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Three views of the same tree"
+   },
+   {
+    "do": "click",
+    "x": 537,
+    "y": 460
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "{files}/tree-summer.png"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "type",
+    "text": "{files}/tree-winter.png"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "type",
+    "text": "{files}/tree-autumn.jpg"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "label": "Describe this image for people who can't see it",
+    "index": 1
+   },
+   {
+    "do": "type",
+    "text": "The tree in winter light"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "media-gallery",
+    "of": "region",
+    "region": [
+     248,
+     182,
+     505,
+     348
+    ]
+   },
+   {
+    "do": "click",
+    "x": 410,
+    "y": 360
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "key",
+    "keys": "right"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "media-lightbox",
+    "of": "window"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "post-file",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "A post with a PDF file card.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "The paper we discussed"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "seminar-paper.pdf"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 1800
+   },
+   {
+    "do": "snapshot",
+    "id": "post-file-card",
+    "of": "region",
+    "region": [
+     248,
+     182,
+     505,
+     236
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "post-voice",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "A voice post: its caption, then the voice card with Play and Voice note · 0:12.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "new_voice_note"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "import",
+    "paths": [
+     "voice-note.wav"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "x": 715,
+    "y": 287
+   },
+   {
+    "do": "type",
+    "text": "First thoughts on the definitions"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Post voice note"
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "snapshot",
+    "id": "post-voice-card",
+    "of": "region",
+    "region": [
+     248,
+     182,
+     505,
+     134
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "post-code",
+  "page": "guides/composer/attachments.mdx",
+  "subject": "The Run this code? dialog for code that came in through an import.",
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "code": {
+      "enabled": true
+     }
+    }
+   },
+   {
+    "do": "settings",
+    "tab": "code"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "label": "Refresh"
+   },
+   {
+    "do": "wait",
+    "ms": 4000
+   },
+   {
+    "do": "close_settings"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "code-note.md"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "label": "Create posts"
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "click",
+    "label": "Run",
+    "index": 0
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "post-code-confirm",
+    "of": "region",
+    "region": [
+     482,
+     86,
+     468,
+     312
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ }
+]

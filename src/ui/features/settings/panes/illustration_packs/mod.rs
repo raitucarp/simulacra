@@ -13,9 +13,12 @@ use super::common::{card as surface, muted_note, section, section_label};
 use super::SetDownload;
 use crate::theme::ThemeTokens;
 use crate::ui::illustration::IllustrationKind;
+use crate::ui::motion::HoverLift;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
+
+const LIFT_ID: &str = "pack-lift";
 
 /// Something asked of the packs.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -78,7 +81,7 @@ pub struct IllustrationPacksProps {
 
 /// The ILLUSTRATIONS section.
 pub fn render_illustration_packs(theme: &ThemeTokens, props: IllustrationPacksProps) -> Div {
-    let cards = props.cards.iter().map(|view| card::render(theme, view, &props));
+    let cards = props.cards.iter().map(|view| HoverLift::new(SharedString::from(format!("{LIFT_ID}-{}", view.id)), card::render(theme, view, &props), theme));
     let mut body = surface(theme).gap(theme.stack_gap).child(muted_note(theme, t!("packs.note").to_string()));
     if let Some(error) = &props.error {
         body = body.child(div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(error.clone()));

@@ -1,0 +1,15 @@
+{"elements": [
+{"bounds":[16.0,88.0,32.0,32.0],"description":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[560.0,123.0,127.0,24.0],"label":"Add document","path":"gpui_base::button::Button/vault-add","role":"button"},
+{"bounds":[448.0,194.0,71.0,24.0],"label":"Filters","path":"gpui_base::button::Button/vault-filters","role":"button"},
+{"bounds":[528.0,123.0,24.0,24.0],"description":"Import file","path":"gpui_base::button::Button/vault-import","role":"button"},
+{"bounds":[496.0,123.0,24.0,24.0],"description":"Subject index","path":"gpui_base::button::Button/vault-subject-index","role":"button"},
+{"bounds":[117.0,196.0,304.0,20.0],"label":"Search titles, creators, subjects and text…","path":"input/input-state","placeholder":"Search titles, creators, subjects and text…","role":"text_input","value":""},
+{"bounds":[561.0,194.0,24.0,24.0],"description":"Sort: Date added","path":"gpui_base::button::Button/vault-sort","role":"button"},
+{"bounds":[532.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[570.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[430.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[468.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

@@ -4,6 +4,8 @@ use super::common::{meta_line, progress_bar};
 use super::cover_view::cover;
 use crate::domain::document::record::ReadingStatus;
 use crate::domain::GroundingDocument;
+use crate::ui::components::observed;
+use crate::ui::dev_ids;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::screen::Screen;
 use crate::ui::features::vault::text::kind_label;
@@ -36,8 +38,8 @@ impl VaultPanel {
         let reading = doc.record.reading;
         let hover = theme.hover_bg;
         let mark = self.reading_mark(reading);
-        div()
-            .id(ElementId::Name(format!("vault-card-{}", doc.id).into()))
+        let card = div()
+            .id(ElementId::Name(format!("{}{}", dev_ids::VAULT_CARD, doc.id).into()))
             .w(theme.vault_cover_width)
             .flex_shrink_0()
             .flex()
@@ -59,9 +61,8 @@ impl VaultPanel {
             )
             .child(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).truncate().child(first_creator(doc)))
             .child(meta_line(year_and_kind(doc), theme).text_size(theme.font_size_2xs))
-            .when_some(mark, |card, mark| card.child(mark))
-            .context_menu(super::doc_menu::doc_context_menu(doc, cx.entity().downgrade())) // M1
-            .into_any_element()
+            .when_some(mark, |card, mark| card.child(mark));
+        observed(card).context_menu(super::doc_menu::doc_context_menu(doc, cx.entity().downgrade())).into_any_element() // M1
     }
 
     /// A progress bar while reading, a check once read, nothing before.

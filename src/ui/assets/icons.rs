@@ -41,11 +41,11 @@ gpui_kit::assets::icon_assets!(
         // epic W
         NotebookText, CalendarDays, CalendarRange, SquareKanban,
         // N3: the garden; N11: voice notes; N12: drawings
-        Sprout, Mic, PenTool,
+        Sprout, Flower2, TreePine, Mic, PenTool,
         // M1: the title bar app menu
         Menu,
         // WS6: icons of the docs pages
         Anchor, AppWindow, Bell, BookA, BookOpenText, ClipboardCheck, Database, FileInput, FolderTree, Footprints, Hammer, HardDrive, HeartHandshake, Hourglass, IdCard,
-        Landmark, LifeBuoy, Megaphone, MessageSquareQuote, MessagesSquare, Paintbrush, PenLine, PencilRuler, Rocket, Shapes, SquareTerminal, Sunrise, SwatchBook, Type, UsersRound, Wand,
+        Landmark, LifeBuoy, Megaphone, MessageSquareQuote, MessagesSquare, Paintbrush, PenLine, PencilRuler, Rocket, Shapes, SquareTerminal, Sunrise, SwatchBook, Type, UsersRound, Wand, Images, Map, Mountain, Rows3, Trees,
     ]
 );

@@ -13,7 +13,7 @@ use std::rc::Rc;
 impl AppView {
     /// The Agent Forge while it is open, the roster while a lab tab is active, the Mind Graph
     /// view on its tab, otherwise the main feed.
-    pub(in crate::ui::features::shell) fn center_panel(&self, bind: &Binder, class: LayoutClass) -> AnyElement {
+    pub(super) fn center_screen(&self, bind: &Binder, class: LayoutClass) -> AnyElement {
         if let Some(session) = &self.forge {
             session.view.clone().into_any_element()
         } else if self.is_lab_tab() {
@@ -28,6 +28,8 @@ impl AppView {
             self.insights.panel.clone().into_any_element()
         } else if self.state.active_tab == NavigationTab::Journal {
             self.journal.panel.clone().into_any_element()
+        } else if self.state.active_tab == NavigationTab::Journey {
+            self.journey.panel.clone().into_any_element() // WS4
         } else if self.state.active_tab == NavigationTab::Arena {
             self.arena.panel.clone().into_any_element()
         } else if self.state.active_tab == NavigationTab::Tasks {

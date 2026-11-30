@@ -1,0 +1,74 @@
+[
+ {
+  "id": "data-restore",
+  "page": "guides/data/snapshots.mdx",
+  "subject": "The Restore snapshot sheet: with a snapshot file chosen, then after Verify with its green notice and the red Restore and restart button.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "restore_snapshot"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "import",
+    "paths": [
+     "vault.simsnap"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "data-restore-choose",
+    "of": "region",
+    "region": [
+     406,
+     84,
+     622,
+     325
+    ]
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 310
+   },
+   {
+    "do": "type",
+    "text": "lantern orbit pickle granite meadow quiver"
+   },
+   {
+    "do": "click",
+    "label": "Verify"
+   },
+   {
+    "do": "wait",
+    "ms": 3000
+   },
+   {
+    "do": "snapshot",
+    "id": "data-restore-verified",
+    "of": "region",
+    "region": [
+     406,
+     86,
+     622,
+     270
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   }
+  ]
+ }
+]

@@ -1,5 +1,5 @@
 {
-  "title": "Reference",
+  "title": "Look it up",
   "icon": "BookBookmark",
   "pages": [
     "keyboard-shortcuts",
@@ -9,10 +9,8 @@
     "import-formats",
     "data-and-files",
     "languages",
+    "accessibility",
     "glossary",
-    "troubleshooting",
-    "---For contributors---",
-    "building-from-source",
-    "design-decisions"
+    "troubleshooting"
   ]
 }

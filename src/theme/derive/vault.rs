@@ -17,6 +17,6 @@ pub(super) fn apply_vault_layout(t: &mut ThemeTokens) {
         vault_empty_art_width: px(240.0), vault_banner_width: px(320.0), vault_kind_art_width: px(80.0),
         vault_letter_cell_size: px(26.0), vault_tree_indent: px(14.0),
 
-        line_height_reading: 1.7, vault_motion_duration_ms: 220.0, vault_muted_opacity: 0.6,
+        line_height_reading: 1.7, vault_muted_opacity: 0.6,
     });
 }

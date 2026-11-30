@@ -28,7 +28,7 @@ fn tabs_take_their_labels_from_either_place() {
 #[test]
 fn cards_callouts_and_accordions() {
     let found = blocks("<Cards>\n  <Card title=\"A\" href=\"/docs/x\" description=\"About <UiLabel>A</UiLabel>.\" />\n  <Card title=\"B\">body</Card>\n</Cards>\n<Callout type=\"warn\" title=\"Careful\">\n  Text.\n</Callout>\n<Accordions>\n<Accordion title=\"Why\">\nBecause.\n</Accordion>\n</Accordions>");
-    let Block::Cards(cards) = &found[0] else { panic!("cards") };
+    let Block::Cards { cards, .. } = &found[0] else { panic!("cards") };
     assert_eq!(cards[0].description.plain(), "About A.");
     assert_eq!(cards[0].link.as_ref().map(|link| link.href.as_str()), Some("/docs/x"));
     assert_eq!((cards[1].description.plain().as_str(), cards[1].link.is_none()), ("body", true));
@@ -59,7 +59,7 @@ fn unknown_components_degrade_to_their_children_and_are_named() {
 fn parts_on_their_own_still_show() {
     let found = blocks("<Step>\nalone\n</Step>\n<Card title=\"A\" />\n<Accordion title=\"T\">x</Accordion>\n<File name=\"f\" />");
     assert_eq!(paragraphs(&found), vec!["alone"]);
-    assert!(matches!((&found[1], &found[2], &found[3]), (Block::Cards(_), Block::Accordions(_), Block::Files(_))));
+    assert!(matches!((&found[1], &found[2], &found[3]), (Block::Cards { .. }, Block::Accordions(_), Block::Files(_))));
 }
 
 /// Every component written on a page, outside code: `name → pages`.

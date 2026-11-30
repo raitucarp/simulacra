@@ -3,6 +3,7 @@
 mod center;
 mod columns;
 mod drawer;
+mod guides; // the guide card over the center column
 mod navigation;
 mod image_ideas;
 mod import;
@@ -50,7 +51,7 @@ impl Render for AppView {
             // Fully Resizable Multi-Column Layout Container
             .child(div().w_full().flex_1().min_h_0().overflow_hidden().child(columns))
             .children(self.right_drawer(&bind, class))
-            .children(self.settings_modal(&bind, cx))
+            .children(self.settings_modal(&bind, class, cx))
             .children(self.workspace_popover(&bind))
             .children(self.composer_modal_view(cx))
             .children(self.welcome_overlay(&bind))
@@ -63,7 +64,8 @@ impl Render for AppView {
             .children(self.capture_box(&bind))
             .children(self.learn_sheet(cx))
             .children(self.drop_hint(cx))
-            .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)); // sb F2; X4
+            .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)) // sb F2; X4
+            .children(self.celebration_layer(cx)); // WS4
         div().dev_id(crate::ui::dev_ids::SHELL).size_full().child(shell) // WS1
     }
 }
@@ -72,6 +74,7 @@ impl AppView {
     /// Render hook: focus, then every child view and background index brought up to date.
     fn sync_views(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.claim_idle_focus(window, cx);
+        self.focus_open_tour(window, cx);
         self.sync_composer_view(cx);
         self.sync_stream(cx);
         self.sync_mind_graph(cx);
@@ -83,6 +86,7 @@ impl AppView {
         self.sync_journal(window, cx);
         self.sync_arena(cx);
         self.sync_thinking(cx);
+        self.sync_journey(window, cx); // WS4: after everything it reads
         self.sync_lenses(cx); // sb F3
         self.sync_docs(cx); // WS6
         self.sync_forge_theme(cx);

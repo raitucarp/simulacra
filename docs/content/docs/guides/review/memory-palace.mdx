@@ -1,10 +1,12 @@
 ---
 title: Memory palace
-description: Place review items and posts at the landmarks of imagined rooms, then walk the route and recall each one.
+description: Place review items and posts at landmarks in imagined rooms, then walk the route and recall each one.
 icon: MapPin
+level: comfortable
+illustration: palace/library
 ---
 
-A memory palace (the method of loci) is a route through rooms you can picture. At each landmark you leave something to remember, with a vivid image to see there. Walking the palace visits the places in order: you recall what is placed, reveal it and grade it, and a placed review item is reviewed like in a session.
+A memory palace is an old trick: you picture a route through rooms you know and leave each thing you want to remember at a landmark, with a vivid image to see there. Walking the palace visits the places in order. You recall what you left, reveal it and grade it, and a placed review item is reviewed as it would be in a session.
 
 ## Open it
 
@@ -25,22 +27,22 @@ Under <UiLabel>First room</UiLabel>, pick <UiLabel>Hall</UiLabel>, <UiLabel>Libr
 </Step>
 <Step>
 ### Build it
-Click <UiLabel>Build palace</UiLabel> or press <Kbd>Enter</Kbd> in the name field. The editor opens.
+Click <UiLabel>Build palace</UiLabel>, or press <Kbd>Enter</Kbd> in the name field. The editor opens.
 </Step>
 </Steps>
 
-Each palace card shows its rooms as thumbnails, "N rooms · N of N places filled", and <UiLabel>Edit</UiLabel>, <UiLabel>Walk through</UiLabel> and the bin (<UiLabel>Delete this palace</UiLabel>, at once and without asking).
+Each palace card shows its rooms as small pictures, "N rooms · N of N places filled", and <UiLabel>Edit</UiLabel>, <UiLabel>Walk through</UiLabel> and the bin (<UiLabel>Delete this palace</UiLabel>, at once and without asking).
 
 ## The editor
 
-<Screenshot id="review-learn-palace-editor" alt="The palace editor: the Route card with rooms and their move and remove buttons, a room scene with five numbered places, and the panel of the selected place with a placed post, its image cue and buttons" caption="Click a numbered place to fill it." />
+<Screenshot id="review-learn-palace-editor" alt="The palace editor: the Route card with rooms and their move and remove buttons, a room scene with three numbered places, and the panel of the selected place with a placed review item, its image cue and buttons" caption="Click a numbered place to fill it." />
 
-1. **The head**: <UiLabel>All palaces</UiLabel> and <UiLabel>Walk through</UiLabel>.
-2. **<UiLabel>Route</UiLabel>**, beside the scene and as tall as it: the rooms in walking order ("1. Hall", with "2/5" filled), each with up, down and remove buttons. <UiLabel>Add a room</UiLabel> offers the six kinds; a new room goes at the end.
-3. **The scene**: the selected room's picture with its five places as numbered markers, filled where something is placed and ringed when selected.
-4. **The place panel**, across the full width below: "Place 2: Mirror", then either what to place or what is placed.
+1. **The top**: <UiLabel>All palaces</UiLabel> and <UiLabel>Walk through</UiLabel>.
+2. **<UiLabel>Route</UiLabel>**, beside the scene: the rooms in walking order ("1. Hall", with "2/5" filled), each with up, down and remove buttons. <UiLabel>Add a room</UiLabel> offers the six kinds. A new room goes at the end.
+3. **The scene**: the selected room's picture, with its five places as numbered markers. A place is filled once something is placed there, and ringed when selected.
+4. **The place panel**, across the full width below: "Place 2: Mirror", then what to place or what is placed.
 
-Every room kind has five landmarks, left to right:
+Every room has five landmarks, left to right:
 
 | Room | Places |
 |---|---|
@@ -55,15 +57,15 @@ Every room kind has five landmarks, left to right:
 
 An empty place reads <UiLabel>Nothing here yet.</UiLabel> and offers:
 
-- <UiLabel>Place a review item</UiLabel>: search your items and click one;
-- <UiLabel>Place a post…</UiLabel>: opens the post picker; click <UiLabel>Place here</UiLabel> on a row.
+- <UiLabel>Place a review item</UiLabel>: search your items and click one.
+- <UiLabel>Place a post…</UiLabel>: opens the post picker. Click <UiLabel>Place here</UiLabel> on a row.
 
-Once filled, the panel says <UiLabel>Review item placed here</UiLabel> or <UiLabel>Post placed here</UiLabel> with its text, and offers:
+Once a place is filled, the panel says <UiLabel>Review item placed here</UiLabel> or <UiLabel>Post placed here</UiLabel>, shows its text, and offers:
 
 | Control | What it does |
 |---|---|
-| <UiLabel>Vivid image cue</UiLabel> | "Picture something striking here, then press Enter." Saved as "Image: …" |
-| <UiLabel>Image ideas</UiLabel> | Opens image ideas for the cue; a drawn picture can be set as the cue picture with <UiLabel>Use as the cue picture</UiLabel> |
+| <UiLabel>Vivid image cue</UiLabel> | "Picture something striking here, then press Enter." It is saved as "Image: …". |
+| <UiLabel>Image ideas</UiLabel> | Opens image ideas for the cue. A drawn picture can become the cue picture with <UiLabel>Use as the cue picture</UiLabel>. |
 | <UiLabel>Remove the picture</UiLabel> | Takes the picture off the cue |
 | <UiLabel>Empty this place</UiLabel> | Removes what is placed, and its cue |
 
@@ -80,7 +82,7 @@ Click <UiLabel>Walk through</UiLabel> on a palace card or in the editor. Choose 
 </Step>
 <Step>
 ### Recall
-Each stop shows the room with only its current place marked, and "Hall · Mirror". "What did you leave here? Recall it before you look."
+Each stop shows the room with only the current place marked, and "Hall · Mirror". "What did you leave here? Recall it before you look."
 </Step>
 <Step>
 ### Reveal
@@ -88,15 +90,16 @@ Click <UiLabel>Reveal</UiLabel> or press <Kbd>Space</Kbd>. The cue, its picture 
 </Step>
 <Step>
 ### Grade
-Press <Kbd>1</Kbd>–<Kbd>4</Kbd> or click a grade. The walk moves to the next place.
+Press <Kbd>1</Kbd> to <Kbd>4</Kbd> or click a grade. The walk moves to the next place.
 </Step>
 </Steps>
 
-The progress row reads "Place N of N" with <UiLabel>End walk</UiLabel>, which returns to the editor. At the end: "Walk finished: N% recalled." With nothing to visit: <UiLabel>Nothing to walk: place items at the places, or walk every place.</UiLabel>
+The progress row reads "Place N of N" and has <UiLabel>End walk</UiLabel>, which returns to the editor. At the end you see "Walk finished: N% recalled." With nothing to visit you see <UiLabel>Nothing to walk: place items at the places, or walk every place.</UiLabel>
 
-A stop with a review item (an item placed directly, or a placed post that is being learnt) is reviewed with your grade and logged as a palace review. A forgotten stop is not repeated: the route stays the route.
+A stop with a review item (one placed directly, or a placed post you are learning) is reviewed with your grade and counted as a palace review. A forgotten stop is not repeated: the route stays the route.
 
-## Related
-
-- [The review session](/docs/guides/review/sessions)
-- [Spaced repetition](/docs/concepts/spaced-repetition)
+<NextSteps>
+<NextStep href="/docs/guides/review/sessions" />
+<NextStep href="/docs/guides/review/learn-posts" />
+<NextStep href="/docs/concepts/spaced-repetition" />
+</NextSteps>

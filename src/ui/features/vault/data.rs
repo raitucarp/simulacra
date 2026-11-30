@@ -42,8 +42,7 @@ pub struct VaultData {
     pub vault: Option<Vault>,
     /// Display name of the active persona (recorded as "added by").
     pub persona: String,
-    /// Appearance preferences: instant changes instead of motion, and the reader's measure.
-    pub reduced_motion: bool,
+    /// Appearance preference: the reader's measure.
     pub reading_width: ReadingWidth,
 }
 
@@ -85,7 +84,6 @@ impl VaultData {
             semantic: Rc::default(),
             vault: state.db.clone(),
             persona: state.current_profile().map(|p| p.name.clone()).unwrap_or_default(),
-            reduced_motion: state.preferences().appearance.reduced_motion,
             reading_width: state.preferences().appearance.reading_width,
         }
     }
@@ -98,7 +96,7 @@ impl VaultData {
             .collect();
         let library = format!("{}|{}", state.library.subjects.len(), state.library.collections.len());
         let appearance = &state.preferences().appearance;
-        let display = format!("{}|{}|{}", appearance.reduced_motion, appearance.reading_width.key(), state.active_profile_id);
+        let display = format!("{}|{}", appearance.reading_width.key(), state.active_profile_id);
         let text = format!("{}#{docs}#{library}#{}#{display}", state.active_network_id, state.posts.len());
         fnv1a(text.as_bytes())
     }

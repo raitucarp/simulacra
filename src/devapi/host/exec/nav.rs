@@ -16,7 +16,7 @@ use serde_json::{json, Value};
 pub const TABS: &[(&str, NavigationTab)] = &[
     ("timeline", NavigationTab::Timeline), ("knowledge", NavigationTab::Knowledge), ("agents", NavigationTab::AgentLab),
     ("personas", NavigationTab::PersonaLab), ("mind_graph", NavigationTab::MindGraph), ("review", NavigationTab::Review),
-    ("appearance", NavigationTab::Appearance), ("insights", NavigationTab::Insights), ("journal", NavigationTab::Journal),
+    ("appearance", NavigationTab::Appearance), ("insights", NavigationTab::Insights), ("journal", NavigationTab::Journal), ("journey", NavigationTab::Journey),
     ("arena", NavigationTab::Arena), ("tasks", NavigationTab::Tasks), ("search", NavigationTab::Search), ("docs", NavigationTab::Docs),
 ];
 

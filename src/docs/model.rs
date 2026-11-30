@@ -1,5 +1,6 @@
 //! What a documentation page is made of once parsed.
 
+use super::card::Card;
 use super::rich::Rich;
 
 /// One block of a page.
@@ -18,7 +19,8 @@ pub enum Block {
     Callout { kind: CalloutKind, title: Option<String>, blocks: Vec<Block> },
     /// Numbered steps, each a list of blocks (usually headed by a heading).
     Steps(Vec<Vec<Block>>),
-    Cards(Vec<Card>),
+    /// Link cards, under a title of their own when they have one ("Next steps").
+    Cards { title: Option<String>, cards: Vec<Card> },
     /// Alternatives of which one shows: `(label, blocks)`.
     Tabs(Vec<(String, Vec<Block>)>),
     /// Sections that open on click: `(title, blocks)`.
@@ -26,6 +28,8 @@ pub enum Block {
     Files(Vec<FileNode>),
     Screenshot(Shot),
     ScreenshotGrid { cols: usize, shots: Vec<Shot> },
+    /// The version of the app in use (where the site offers downloads).
+    Version,
     /// An illustration of the active pack, by key (`spot/reading`).
     Illustration { key: String, alt: String, caption: Option<String> },
 }
@@ -67,16 +71,6 @@ impl CalloutKind {
             _ => Self::Info,
         }
     }
-}
-
-/// A link card.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Card {
-    pub title: String,
-    /// Its description (the attribute, or the children).
-    pub description: Rich,
-    /// Where it leads, numbered like the links in text.
-    pub link: Option<super::rich::RichLink>,
 }
 
 /// A file or folder of a `<Files>` listing.

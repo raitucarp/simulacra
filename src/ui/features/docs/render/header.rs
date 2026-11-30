@@ -1,19 +1,24 @@
 //! The top of a page: where it is, its title and what it is about; and the pages before and
 //! after it, at its end.
 
+use super::figure::art;
+use super::level::level_badge;
 use crate::docs::{library, Page};
 use crate::theme::ThemeTokens;
 use crate::ui::features::docs::actions::{DocsAction, Send};
 use crate::ui::features::docs::icons::docs_icon;
 use crate::ui::features::docs::panel::DocsPanel;
 use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::hero_band;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::{MotionExt, Speed};
 use gpui_kit::component::Icon;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
 const CRUMB_ID: &str = "docs-crumb";
+const HEADER_ID: &str = "docs-header";
 const TITLE_ID: &str = "docs-page-title";
 
 /// One crumb: a link to the folder's page, or just its name.
@@ -47,7 +52,8 @@ impl DocsPanel {
         div().flex().flex_wrap().items_center().gap(theme.spacing_xs).children(crumbs.collect::<Vec<_>>())
     }
 
-    pub(super) fn render_header(&self, page: &Page, send: &Send) -> Div {
+    /// The title, level and description of `page`.
+    fn render_title(&self, page: &Page) -> Div {
         let theme = &self.theme;
         let icon = page.icon.as_deref().and_then(docs_icon).map(|icon| Icon::new(icon).flex_none().size(theme.font_size_xl).text_color(theme.accent_brand_text));
         let title = div()
@@ -62,14 +68,22 @@ impl DocsPanel {
             .text_color(theme.text_primary)
             .child(page.title.clone());
         let description = div().text_size(theme.font_size_md).line_height(relative(theme.line_height_body)).text_color(theme.text_muted).child(page.description.clone());
+        let level = page.level.map(|level| div().flex().child(level_badge(level, theme)));
+        let row = div().flex().items_center().gap(theme.spacing_sm).children(icon).child(title);
+        div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_sm).children(level).child(row).child(description)
+    }
+
+    /// `compact`: little room, the picture is left out.
+    pub(super) fn render_header(&self, page: &Page, compact: bool, send: &Send) -> Div {
+        let theme = &self.theme;
+        let picture = page.illustration.as_deref().filter(|_| !compact).map(|key| art(key, theme.docs_art_height));
+        let band = hero_band(theme).flex().items_center().gap(theme.spacing_lg).child(self.render_title(page)).children(picture);
         div()
             .flex()
             .flex_col()
             .gap(theme.spacing_sm)
-            .pt(theme.spacing_2xl)
-            .pb(theme.spacing_xl)
+            .py(theme.spacing_xl)
             .child(self.render_breadcrumbs(&page.slug, send))
-            .child(div().flex().items_center().gap(theme.spacing_sm).children(icon).child(title))
-            .child(description)
+            .child(band.fade_in(SharedString::from(format!("{HEADER_ID}-{}", page.slug)), Speed::Base))
     }
 }

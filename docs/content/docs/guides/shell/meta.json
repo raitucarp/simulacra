@@ -3,10 +3,13 @@
   "icon": "AppWindow",
   "pages": [
     "command-palette",
+    "menus",
     "keyboard",
     "sidebars",
     "personas-switching",
     "language",
-    "notifications"
+    "notifications",
+    "guides-and-tour",
+    "read-the-guide"
   ]
 }

@@ -3,6 +3,8 @@
 use super::super::binder::Binder;
 use super::super::scheduler_state::HEARTBEAT_INTERVAL;
 use super::super::view::AppView;
+use crate::ui::features::guides::GuideScreen;
+use crate::ui::responsive::LayoutClass;
 use crate::ui::features::settings::{
     AiPaneProps, CredentialEditorView, CredentialRowView, CredentialsPaneProps, PersonaOption, SchedulerStatus, SettingsActions,
     SettingsData, SettingsModal,
@@ -12,7 +14,7 @@ use std::rc::Rc;
 
 impl AppView {
     /// Settings window, while open.
-    pub(super) fn settings_modal(&self, bind: &Binder, cx: &App) -> Option<SettingsModal> {
+    pub(super) fn settings_modal(&self, bind: &Binder, class: LayoutClass, cx: &App) -> Option<SettingsModal> {
         self.chrome.is_settings_open.then(|| {
             SettingsModal::new(
                 self.theme.clone(),
@@ -27,6 +29,7 @@ impl AppView {
             .symbols(self.symbol_sets_props(bind), self.licence_views()) // S13
             .packs(self.illustration_packs_props(bind)) // WS5
             .code(self.runtimes_props(bind)) // P1
+            .guide(self.guide_card(GuideScreen::Settings, bind, class))
         })
     }
 
@@ -51,7 +54,7 @@ impl AppView {
             dev_api: self.dev_api_view(cx), // WS1
             query: self.settings_ui.query(cx),
             ai_dirty,
-            confirm_reset: self.settings_ui.confirm_reset,
+            confirming: self.settings_ui.confirming,
             indexing: self.semantic.queue.progress().is_some(),
         }
     }

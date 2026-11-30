@@ -1,0 +1,241 @@
+[
+  {"id": "shell-window-overview", "page": "getting-started/the-window.mdx", "subject": "The whole window on the Timeline: sidebar, stream and a thread open in the Thread Inspector.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "snapshot", "id": "shell-window-overview"}
+    ]},
+  {"id": "shell-layout-medium", "page": "getting-started/the-window.mdx", "subject": "The window at a medium width: the sidebar stays, the inspector follows the space.", "window": [1100, 800],
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "snapshot", "id": "shell-layout-medium"}
+    ]},
+  {"id": "shell-layout-compact", "page": "getting-started/the-window.mdx", "subject": "The window at a narrow width: one column.", "window": [760, 800],
+    "actions": [
+      {"do": "snapshot", "id": "shell-layout-compact"}
+    ]},
+  {"id": "shell-window-arabic", "page": "guides/shell/language.mdx", "subject": "The whole window in Arabic.",
+    "actions": [
+      {"do": "theme", "locale": "ar"},
+      {"do": "snapshot", "id": "shell-window-arabic"}
+    ]},
+  {"id": "timeline-busy", "page": "", "subject": "The Timeline of a busy network.", "fixture": "busy",
+    "actions": [
+      {"do": "snapshot", "id": "timeline-busy"}
+    ]},
+  {"id": "timeline-empty", "page": "", "subject": "The Timeline of a network nobody has written in yet.", "fixture": "empty",
+    "actions": [
+      {"do": "snapshot", "id": "timeline-empty"}
+    ]},
+  {"id": "thread-inspector", "page": "guides/posts/threads.mdx", "subject": "A post and its reply in the Thread Inspector.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p36"},
+      {"do": "snapshot", "id": "thread-inspector", "of": "region", "region": [760, 38, 680, 862]}
+    ]},
+  {"id": "vault-overview", "page": "guides/vault/index.mdx", "subject": "The Knowledge Vault: the facet rail, the toolbar and the shelf.",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "snapshot", "id": "vault-overview"}
+    ]},
+  {"id": "vault-entry", "page": "guides/vault/documents.mdx", "subject": "The record of one document.",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "click", "target": "vault-card-doc_ethics"},
+      {"do": "snapshot", "id": "vault-entry"}
+    ]},
+  {"id": "vault-reader", "page": "guides/vault/documents.mdx", "subject": "A document open in the reader.",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "click", "target": "vault-card-doc_ethics"},
+      {"do": "click", "target": "vault-entry-read"},
+      {"do": "snapshot", "id": "vault-reader"}
+    ]},
+  {"id": "vault-subject-index", "page": "guides/vault/catalogue.mdx", "subject": "The subject index of the vault.",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "click", "target": "vault-subject-index"},
+      {"do": "snapshot", "id": "vault-subject-index"}
+    ]},
+  {"id": "vault-editor", "page": "guides/vault/documents.mdx", "subject": "The form that adds a document.",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "click", "target": "vault-add"},
+      {"do": "snapshot", "id": "vault-editor"}
+    ]},
+  {"id": "vault-empty", "page": "guides/vault/index.mdx", "subject": "The vault before its first document.", "fixture": "empty",
+    "actions": [
+      {"do": "nav", "tab": "knowledge"},
+      {"do": "snapshot", "id": "vault-empty"}
+    ]},
+  {"id": "lab-overview", "page": "guides/agents/index.mdx", "subject": "Personas & Agents: the agents of the network and the profile of the chosen one.",
+    "actions": [
+      {"do": "nav", "tab": "agents"},
+      {"do": "snapshot", "id": "lab-overview"}
+    ]},
+  {"id": "shell-persona-lab-active", "page": "guides/shell/personas-switching.mdx", "subject": "Personas & Agents on the personas.",
+    "actions": [
+      {"do": "nav", "tab": "personas"},
+      {"do": "snapshot", "id": "shell-persona-lab-active"}
+    ]},
+  {"id": "graph-overview", "page": "guides/mind-graph/index.mdx", "subject": "The Mind Graph of the network.",
+    "actions": [
+      {"do": "nav", "tab": "mind_graph"},
+      {"do": "wait", "ms": 1200},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "graph-overview"}
+    ]},
+  {"id": "review-today", "page": "guides/review/index.mdx", "subject": "Review: what is due today and the ways to quiz yourself.",
+    "actions": [
+      {"do": "nav", "tab": "review"},
+      {"do": "snapshot", "id": "review-today"}
+    ]},
+  {"id": "review-session-prompt", "page": "guides/review/sessions.mdx", "subject": "A review session asking for an answer.",
+    "actions": [
+      {"do": "nav", "tab": "review"},
+      {"do": "click", "role": "button", "label": "Start review"},
+      {"do": "snapshot", "id": "review-session-prompt"}
+    ]},
+  {"id": "insights-overview", "page": "guides/insights/overview.mdx", "subject": "The overview of Insights.",
+    "actions": [
+      {"do": "nav", "tab": "insights"},
+      {"do": "snapshot", "id": "insights-overview"}
+    ]},
+  {"id": "journal-today", "page": "guides/journal/index.mdx", "subject": "The Journal's Today tab.",
+    "actions": [
+      {"do": "nav", "tab": "journal"},
+      {"do": "snapshot", "id": "journal-today"}
+    ]},
+  {"id": "journal-entries", "page": "guides/journal/entries.mdx", "subject": "The Journal tab with the entries written so far.",
+    "actions": [
+      {"do": "nav", "tab": "journal"},
+      {"do": "click", "x": 657, "y": 200},
+      {"do": "snapshot", "id": "journal-entries"}
+    ]},
+  {"id": "journal-mood", "page": "guides/journal/mood.mdx", "subject": "The Mood tab: two weeks of check-ins.",
+    "actions": [
+      {"do": "nav", "tab": "journal"},
+      {"do": "click", "x": 848, "y": 200},
+      {"do": "snapshot", "id": "journal-mood"}
+    ]},
+  {"id": "journal-focus-log", "page": "guides/journal/focus.mdx", "subject": "The Focus tab: the sessions so far.",
+    "actions": [
+      {"do": "nav", "tab": "journal"},
+      {"do": "click", "x": 1037, "y": 200},
+      {"do": "snapshot", "id": "journal-focus-log"}
+    ]},
+  {"id": "journal-capsules", "page": "guides/journal/capsules.mdx", "subject": "The Capsules tab: one ready, one sealed, one opened.",
+    "actions": [
+      {"do": "nav", "tab": "journal"},
+      {"do": "click", "x": 1224, "y": 200},
+      {"do": "snapshot", "id": "journal-capsules"}
+    ]},
+  {"id": "journey-character", "page": "", "subject": "Journey: level, class, rhythm and attributes.",
+    "actions": [
+      {"do": "nav", "tab": "journey"},
+      {"do": "snapshot", "id": "journey-character"}
+    ]},
+  {"id": "journey-quests", "page": "", "subject": "Journey's quest map.",
+    "actions": [
+      {"do": "nav", "tab": "journey"},
+      {"do": "click", "target": "journey-tab:quests"},
+      {"do": "snapshot", "id": "journey-quests"}
+    ]},
+  {"id": "journey-cabinet", "page": "", "subject": "Journey's cabinet of awards.",
+    "actions": [
+      {"do": "nav", "tab": "journey"},
+      {"do": "click", "target": "journey-tab:cabinet"},
+      {"do": "snapshot", "id": "journey-cabinet"}
+    ]},
+  {"id": "journey-pomodoro", "page": "", "subject": "Journey's Pomodoro clock and the trees grown.",
+    "actions": [
+      {"do": "nav", "tab": "journey"},
+      {"do": "click", "target": "journey-tab:pomodoro"},
+      {"do": "snapshot", "id": "journey-pomodoro"}
+    ]},
+  {"id": "journey-forest", "page": "", "subject": "Journey's forest.",
+    "actions": [
+      {"do": "nav", "tab": "journey"},
+      {"do": "click", "target": "journey-tab:forest"},
+      {"do": "snapshot", "id": "journey-forest"}
+    ]},
+  {"id": "arena-saved", "page": "guides/arena/index.mdx", "subject": "The Arena: a new debate and the saved ones.",
+    "actions": [
+      {"do": "nav", "tab": "arena"},
+      {"do": "snapshot", "id": "arena-saved"}
+    ]},
+  {"id": "tasks-page", "page": "guides/tasks/index.mdx", "subject": "The Tasks page: every to-do with its filters.",
+    "actions": [
+      {"do": "nav", "tab": "tasks"},
+      {"do": "snapshot", "id": "tasks-page"}
+    ]},
+  {"id": "search-page", "page": "guides/search/index.mdx", "subject": "The Search page before a search.",
+    "actions": [
+      {"do": "nav", "tab": "search"},
+      {"do": "snapshot", "id": "search-page"}
+    ]},
+  {"id": "search-results", "page": "guides/search/index.mdx", "subject": "The Search page with results.",
+    "actions": [
+      {"do": "nav", "tab": "search"},
+      {"do": "type", "text": "attention"},
+      {"do": "wait", "ms": 600},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "search-results"}
+    ]},
+  {"id": "tools-saved-view", "page": "guides/post-tools/bookmarks-and-collections.mdx", "subject": "The saved shelf: bookmarks and collections.",
+    "actions": [
+      {"do": "command", "key": "open_collection"},
+      {"do": "snapshot", "id": "tools-saved-view"}
+    ]},
+  {"id": "composer-modal-new", "page": "guides/composer/index.mdx", "subject": "The composer with a new thread.",
+    "actions": [
+      {"do": "composer"},
+      {"do": "snapshot", "id": "composer-modal-new"}
+    ]},
+  {"id": "composer-modal-reply", "page": "guides/composer/index.mdx", "subject": "The composer replying to a post.",
+    "actions": [
+      {"do": "composer", "mode": "reply", "post": "demo_p36"},
+      {"do": "snapshot", "id": "composer-modal-reply"}
+    ]},
+  {"id": "composer-modal-quote", "page": "guides/composer/index.mdx", "subject": "The composer quoting a post.",
+    "actions": [
+      {"do": "composer", "mode": "quote", "post": "demo_p27"},
+      {"do": "snapshot", "id": "composer-modal-quote"}
+    ]},
+  {"id": "composer-scheduled-sheet", "page": "guides/composer/scheduling.mdx", "subject": "The posts waiting to be published.",
+    "actions": [
+      {"do": "command", "key": "scheduled_posts"},
+      {"do": "snapshot", "id": "composer-scheduled-sheet"}
+    ]},
+  {"id": "palette-blank", "page": "guides/shell/command-palette.mdx", "subject": "The command palette as it opens.",
+    "actions": [
+      {"do": "palette"},
+      {"do": "snapshot", "id": "palette-blank", "of": "element", "target": "command-palette-card", "padding": 0}
+    ]},
+  {"id": "palette-search", "page": "guides/shell/command-palette.mdx", "subject": "The palette while searching everything.",
+    "actions": [
+      {"do": "palette"},
+      {"do": "type", "text": "attention"},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "palette-search", "of": "element", "target": "command-palette-card"}
+    ]},
+  {"id": "palette-commands-mode", "page": "guides/shell/command-palette.mdx", "subject": "The palette listing commands under their categories.",
+    "actions": [
+      {"do": "palette", "mode": "commands"},
+      {"do": "snapshot", "id": "palette-commands-mode", "of": "element", "target": "command-palette-card"}
+    ]},
+  {"id": "shell-shortcut-sheet", "page": "guides/shell/keyboard.mdx", "subject": "The sheet of keyboard shortcuts.",
+    "actions": [
+      {"do": "command", "key": "show_shortcuts"},
+      {"do": "snapshot", "id": "shell-shortcut-sheet"}
+    ]},
+  {"id": "start-welcome", "page": "getting-started/first-launch.mdx", "subject": "The first step of the welcome.",
+    "actions": [
+      {"do": "command", "key": "replay_welcome"},
+      {"do": "snapshot", "id": "start-welcome"}
+    ]},
+  {"id": "start-guide-card", "page": "", "subject": "The \"How this works\" card of a screen.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"guides": true}}},
+      {"do": "nav", "tab": "review"},
+      {"do": "snapshot", "id": "start-guide-card"}
+    ]}
+]

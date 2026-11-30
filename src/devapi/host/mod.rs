@@ -5,20 +5,25 @@
 mod bridge;
 mod exec;
 
+#[cfg(any(test, feature = "codegen"))]
+pub(crate) use exec::TABS as NAV_TABS;
+
 use super::config::{data_dir_of, resolve, DevApiPrefs, EnvOverride, ServerConfig};
 use super::dispatch::ChannelExecutor;
 use super::server::RunningServer;
 use super::token;
 use crate::domain::preferences::Preferences;
 use crate::ui::features::shell::AppView;
+use crate::ui::features::splash::AppRoot;
 use gpui_kit::{AnyWindowHandle, App, Global, WeakEntity};
 use std::path::PathBuf;
 use std::sync::Arc;
 
-/// The main window and its shell.
+/// The main window, its root view and its shell.
 #[derive(Clone)]
 pub struct MainWindow {
     pub handle: AnyWindowHandle,
+    pub root: WeakEntity<AppRoot>,
     pub view: WeakEntity<AppView>,
 }
 
@@ -52,8 +57,8 @@ pub struct DevApiHost {
 impl Global for DevApiHost {}
 
 /// Remembers the main window and applies the settings (starts the server when they, or the
-/// environment, say so). Called once the shell exists.
-pub fn attach(handle: AnyWindowHandle, view: WeakEntity<AppView>, prefs: &Preferences, database: Option<String>, cx: &mut App) {
+/// environment, say so). Called whenever a shell was built.
+pub fn attach(main: MainWindow, prefs: &Preferences, database: Option<String>, cx: &mut App) {
     if !cx.has_global::<DevApiHost>() {
         let env = EnvOverride::from_process();
         let token = env.token.clone().unwrap_or_else(token::generate);
@@ -68,7 +73,7 @@ pub fn attach(handle: AnyWindowHandle, view: WeakEntity<AppView>, prefs: &Prefer
         .detach();
     }
     let host = cx.global_mut::<DevApiHost>();
-    host.main = Some(MainWindow { handle, view });
+    host.main = Some(main);
     host.data_dir = database.as_deref().and_then(data_dir_of);
     sync(prefs, cx);
 }
@@ -127,6 +132,11 @@ pub fn status(cx: &App) -> DevApiStatus {
 /// The main window, while it is attached.
 pub(crate) fn main_window(cx: &App) -> Option<MainWindow> {
     cx.try_global::<DevApiHost>().and_then(|host| host.main.clone())
+}
+
+/// Whether the app was started for automation (`SIMULACRA_DEV_API=1`).
+pub(crate) fn is_automation(cx: &App) -> bool {
+    cx.try_global::<DevApiHost>().is_some_and(|host| host.env.forced)
 }
 
 /// Whether the watch task of `generation` should keep running.

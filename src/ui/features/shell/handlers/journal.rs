@@ -53,7 +53,6 @@ impl AppView {
             activity: Rc::new(self.journal_activity()),
             wikilinks: Rc::new(self.journal_wikilinks()),
             link_choices: self.journal_link_choices(),
-            reduced_motion: self.state.preferences().appearance.reduced_motion,
             media_dir: self.state.media_dir(),
         }
     }

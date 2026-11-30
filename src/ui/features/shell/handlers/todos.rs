@@ -5,7 +5,9 @@
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
+use crate::domain::journey::EventKind;
 use crate::domain::preferences::ToastKind;
+use crate::domain::symbols::EntryState;
 use crate::domain::PostId;
 use crate::ui::features::composer::publish_error_message;
 use crate::ui::features::post::todo_due_label;
@@ -18,8 +20,14 @@ impl AppView {
     pub(in crate::ui::features::shell) fn toggle_todo(&mut self, id: &PostId, index: usize, window: &mut Window, cx: &mut Context<Self>) {
         let rounds = |this: &Self| this.state.post_todos(id).get(index).map(|entry| entry.completions);
         let before = rounds(self);
-        match self.state.toggle_todo(id, index) {
-            Ok(_) if rounds(self) > before => self.say_next_round(id, index, window, cx),
+        let toggled = self.state.toggle_todo(id, index);
+        let came_round = rounds(self) > before;
+        if came_round || matches!(toggled, Ok(EntryState::Done)) {
+            let round = rounds(self).unwrap_or_default();
+            self.record_journey_event(EventKind::Task, format!("{id}#{index}@{round}"), window, cx); // WS4
+        }
+        match toggled {
+            Ok(_) if came_round => self.say_next_round(id, index, window, cx),
             Ok(_) => {}
             Err(err) => self.notify_data(publish_error_message(&err), window, cx),
         }

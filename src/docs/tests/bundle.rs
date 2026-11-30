@@ -9,8 +9,8 @@ use std::collections::BTreeSet;
 /// Captures a page shows that are not bundled, with the reason.
 const SKIPPED_SHOTS: &[(&str, &str)] = &[];
 /// Most bytes of pages and captures embedded together (dark and light captures of a full
-/// reshoot come to about 20 MB).
-const MAX_PAYLOAD: usize = 24 * 1024 * 1024;
+/// reshoot come to about 25 MB).
+const MAX_PAYLOAD: usize = 30 * 1024 * 1024;
 const LIGHT_DIR: &str = "light/";
 
 fn collect<'a>(blocks: &'a [Block], out: &mut Vec<&'a Shot>) {
@@ -73,7 +73,8 @@ fn no_capture_is_bundled_for_nothing() {
 
 #[test]
 fn captures_follow_the_theme_and_load_by_their_asset_path() {
-    for (id, info) in shots() {
+    let shown: BTreeSet<String> = shown().into_iter().map(|(_, id)| id).collect();
+    for (id, info) in shots().iter().filter(|(id, _)| shown.contains(*id)) {
         let dark = shot_asset(id, true).expect("a dark capture");
         assert!(shot_bytes(&dark).is_some_and(|bytes| !bytes.is_empty()), "{dark}");
         let light = shot_asset(id, false);

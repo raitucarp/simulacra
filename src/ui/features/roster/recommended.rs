@@ -4,7 +4,9 @@
 use crate::domain::{PostId, Profile};
 use crate::state::semantic::{HitTarget, SemanticHit};
 use crate::theme::ThemeTokens;
+use crate::ui::components::art_note;
 use crate::ui::features::semantic::{hit_icon, render_scored_row};
+use crate::ui::illustration::{Illustration, SpotKey};
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -16,7 +18,8 @@ pub type OpenPostCallback = Rc<dyn Fn(PostId, &mut Window, &mut App)>;
 pub(super) fn recommended_column(profile: &Profile, hits: &[SemanticHit], on_open: &OpenPostCallback, theme: &ThemeTokens) -> Div {
     let heading = div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(t!("roster.recommended.title", name = profile.name).to_string());
     let hint_key = if hits.is_empty() { "roster.recommended.empty" } else { "roster.recommended.hint" };
-    let hint = div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!(hint_key, name = profile.name).to_string());
+    let text = t!(hint_key, name = profile.name).to_string();
+    let hint = if hits.is_empty() { art_note(Illustration::spot(SpotKey::Connections), text, theme) } else { div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(text) };
     let rows = hits.iter().enumerate().map(|(index, hit)| row(index, hit, on_open, theme));
     div().w_full().max_w(theme.reader_measure_width).flex().flex_col().gap(theme.spacing_xs).child(heading).child(hint).children(rows)
 }

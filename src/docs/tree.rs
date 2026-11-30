@@ -2,7 +2,7 @@
 //! the order its `pages` names them, with labelled separators and links between them.
 
 use super::bundle;
-use super::library::PageMeta;
+use super::meta::PageMeta;
 use serde::Deserialize;
 use std::collections::BTreeMap;
 

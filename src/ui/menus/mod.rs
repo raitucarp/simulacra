@@ -16,12 +16,13 @@ mod item;
 mod query;
 mod render;
 mod rows;
+mod size;
 pub mod post_ids;
 pub mod rules;
 mod spec;
 mod text;
 
-pub use command::{command_item, command_items, COMMAND_PREFIX};
+pub use command::{command_item, command_items, named_command_item, named_command_items, COMMAND_PREFIX};
 pub use entry::{MenuEntry, Submenu};
 pub use host::OpenMenu;
 pub use item::{MenuHandler, MenuItem};

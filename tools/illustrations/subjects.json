@@ -307,6 +307,48 @@
       "subject": "Work in progress: an hourglass in the centre with grey caps on top and bottom and yellow sand flowing from the top bulb into the bottom one, with two small violet sparkles touching its frame at the upper right and lower left.",
       "constraints": []
     },
+    "guides/compose": {
+      "subject": "a writing window with a few lines of text and a post button, a pencil writing on it"
+    },
+    "guides/filters": {
+      "subject": "a large funnel with three small pill-shaped labels around it"
+    },
+    "guides/forge": {
+      "subject": "a character sheet with a portrait and three sliders, beside a tumbling die and sparkles"
+    },
+    "guides/grades": {
+      "subject": "a flash card with a light bulb over a row of four answer buttons: a cross, a dash, a tick and a double tick"
+    },
+    "guides/heatmap": {
+      "subject": "a calendar grid of small squares in many strengths of one colour, a pointer picking one of them"
+    },
+    "guides/insights": {
+      "subject": "a chart card with four bars and a line over them, a magnifying glass on its corner"
+    },
+    "guides/mood": {
+      "subject": "a square divided into four quarters, a smiling face chosen in its upper right quarter, fainter faces elsewhere"
+    },
+    "guides/saved": {
+      "subject": "a large bookmark ribbon with a star over a page of text"
+    },
+    "guides/schedule": {
+      "subject": "a paper plane taking off beside a round clock"
+    },
+    "guides/search": {
+      "subject": "a magnifying glass over a page of text with one highlighted line"
+    },
+    "guides/tasks": {
+      "subject": "a clipboard with three rows, two of them ticked, and a pencil"
+    },
+    "guides/timeline": {
+      "subject": "two post cards, the front one with a smiling face, lines of text, a heart and a speech bubble"
+    },
+    "guides/timer": {
+      "subject": "a stopwatch whose ring is three quarters full"
+    },
+    "guides/views": {
+      "subject": "the same content laid out three ways (a list, a tree and columns) with a round switch button"
+    },
     "guide/idle": {
       "subject": "Mnemo the guide owl, idle: standing front-facing with both wings resting down at his sides, looking straight ahead with big round spectacle-like eyes and a calm, friendly expression.",
       "constraints": [

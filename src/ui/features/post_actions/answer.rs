@@ -71,7 +71,7 @@ fn running(on_event: SheetAction, theme: &ThemeTokens) -> Div {
         .label(t!("post_actions.cancel").to_string())
         .on_click(move |_, window, cx| on_event(SheetEvent::Cancel, window, cx));
     let art = Illustration::notice(NoticeKey::Working).width(theme.art_notice_width);
-    art_state(ArtState::hint(art, t!("post_actions.running").to_string()), theme).child(stop)
+    art_state(ArtState::hint(art, t!("post_actions.running").to_string()), theme).child(crate::ui::motion::shimmer(STOP_ID, theme)).child(stop)
 }
 
 /// An icon and a muted line.

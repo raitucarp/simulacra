@@ -26,6 +26,7 @@ impl AppView {
     /// Navigates to `tab`; "Appearance" opens the settings modal instead. A post's atomicity
     /// sheet closes: it belongs to the place it was opened from.
     pub(crate) fn select_nav(&mut self, tab: NavigationTab, window: &mut Window, cx: &mut Context<Self>) {
+        let tab = if tab == NavigationTab::Journey && !self.journey_enabled() { NavigationTab::Timeline } else { tab }; // WS4: hidden while off
         if tab == NavigationTab::Appearance {
             self.revert_settings_draft(window, cx);
             self.chrome.is_settings_open = true;

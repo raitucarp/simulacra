@@ -4,6 +4,7 @@
 use super::params::ProfileTab;
 use crate::theme::ThemeTokens;
 use crate::ui::components::{segment_pill, segmented_track, Segment};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::*;
 use rust_i18n::t;
@@ -28,6 +29,7 @@ pub(super) fn profile_tabs(active: ProfileTab, is_agent: bool, theme: &ThemeToke
         .child(pill(ProfileTab::Posts, POSTS_ID, LucideIcon::List, "roster.posts.tab"))
         .child(pill(ProfileTab::Beliefs, BELIEFS_ID, LucideIcon::Brain, "beliefs.tab.beliefs"))
         .child(pill(ProfileTab::Recommended, RECOMMENDED_ID, LucideIcon::Sparkles, "roster.recommended.tab"))
+        .children(coach_mark(CoachMark::AgentTabs, theme))
 }
 
 /// The Beliefs view in a reading-width column.

@@ -16,7 +16,7 @@ pub mod webp;
 
 pub use background::{estimate_background, flatten, MAGENTA};
 pub use checks::{alpha_coverage, alpha_iou, corners_clear, magenta_share};
-pub use codec::{encode_webp, open_image, save_png};
+pub use codec::{encode_webp, encode_webp_lossless, open_image, save_png};
 pub use components::{components, kept, remove_specks, significant, Part};
 pub use fit::{fit, subject_bbox};
 pub use keying::{key_background, key_rgb};

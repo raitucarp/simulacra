@@ -28,7 +28,7 @@ fn button(post: &Post, part: &str, icon: LucideIcon, label: &str, event: DataEve
 
 /// The strip; `None` when the post is not due (or not the user's, or locked).
 pub(super) fn render_still_true_strip(post: &Post, theme: &ThemeTokens, handlers: &PostCardHandlers) -> Option<Div> {
-    let data = handlers.data.as_ref().filter(|data| asks_still_true(post, data.own, jiff::Timestamp::now()))?;
+    let data = handlers.data.as_ref().filter(|data| asks_still_true(post, data.own, crate::time::now()))?;
     let (id, on_event) = (post.id.clone(), &data.on_event);
     let written = crate::ui::format::date(crate::time::local_date(post.created_at));
     let question = div().flex_1().min_w_0().text_color(theme.text_primary).child(t!("posts.still_true.ask", date = written).to_string());

@@ -30,8 +30,12 @@ and garments that must stay white/black on every theme (lab coat, scholar gown).
 | Step palette card, category icon | `0 0 160 120` | `illustrations/palette_steps/<palette>.svg`, `illustrations/palette_categories/<category>.svg` |
 | Guide pose | `0 0 128 128` | `illustrations/guide/<pose>.svg` |
 | Empty state | `0 0 240 160` | `illustrations/empty/<name>.svg` |
+| Visual guide scene (guide cards, the tour, coach marks) | `0 0 160 120` | `illustrations/guides/<scene>.svg` |
 | Post symbol (entry state, note, signifier) | `0 0 64 64` | `illustrations/symbols/<key>.svg` |
 | Garden stage (seed, budding, evergreen) | `0 0 64 64` | `illustrations/garden/<maturity>.svg` |
+| Journey badge, trophy, class emblem, tree, flower, roof | `0 0 128 128` | `illustrations/journey/<family>/<key>.svg` |
+| Journey quest scene | `0 0 320 120` | `illustrations/journey/scenes/<scene>.svg` |
+| Journey Pomodoro scene | `0 0 240 160` | `illustrations/journey/pomodoro/<stage>.svg` |
 | Splash brand mark | `0 0 160 120` (hand-drawn, like the guide owl) | `illustrations/splash/brand.svg` |
 | Portrait part | `0 0 256 256` (layered, shared origin) | `illustrations/portrait/<layer>/<variant>.svg` |
 | Form part | `0 0 256 256` (layered, shared origin) | `illustrations/forms/<kind or shared>/<layer>/<variant>.svg` |
@@ -71,6 +75,18 @@ state keeps its own shape, never just a colour.
 One per stage of a garden note (`garden/seed.svg`, `garden/budding.svg`, `garden/evergreen.svg`), drawn like the
 symbols: a backdrop disc in `{{elevated}}` ringed by its hue at `stroke-opacity="0.5"`, with one bold plant: a seed with a
 first shoot, a stem with two leaves and a bud, a small conifer. Each stage keeps its own shape, never just a colour.
+
+## Journey
+- **Badges** (`journey/badges/<family>_<tier>.svg`): a ribboned medal whose frame tells the tier by its shape as well
+  as its colour: bronze a circle, silver a hexagon, gold a starburst, platinum a diamond. The family's emblem sits in a
+  disc in `{{elevated}}`, in `{{accent}}` with `{{fg}}` details.
+- **Trophies** (`journey/trophies/`): one object on the shared plinth. **Emblems** (`journey/emblems/`): a shield with
+  the class's tool. **Scenes** (`journey/scenes/`): a whole `{{elevated}}` card, landscape first.
+- **Trees** (`journey/trees/<season>_<stage>.svg`): five growth stages (a seed, a sprout, a sapling, a young tree, a full
+  crown) in four seasons: `{{success}}` in spring (with blossom) and summer, `{{warning}}` in autumn, bare with snow
+  (`#fff`) in winter. The ground line is at `y=114`, so trees of every stage stand together.
+- **Flowers** (`journey/flowers/`): `soil`, then three species at four levels. **Roofs** (`journey/skyline/roof_<level>.svg`)
+  sit on a wall drawn by the app: the eaves are at `y=118`.
 
 ## Visual rules
 - **Shapes:** soft geometric primitives (circles, rounded rects, arcs). `stroke-linecap="round"`, `stroke-linejoin="round"`.

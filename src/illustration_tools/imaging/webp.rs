@@ -11,6 +11,10 @@ pub const WEBP_QUALITY: f32 = 85.0;
 /// Encoder effort, 0 (fast) to 6 (smallest; Pillow's `method=6`).
 pub const WEBP_METHOD: i32 = 6;
 
+/// Effort of lossless files: the method (0 to 6) and how hard it tries (0 to 100).
+const LOSSLESS_METHOD: i32 = 4;
+const LOSSLESS_EFFORT: f32 = 75.0;
+
 /// A libwebp picture, freed when dropped.
 struct Picture(WebPPicture);
 
@@ -31,12 +35,12 @@ impl Drop for Writer {
     }
 }
 
-/// The encoder settings.
-fn config() -> Result<WebPConfig, String> {
+/// The encoder settings (lossless: the quality is an effort then).
+fn config(lossless: bool) -> Result<WebPConfig, String> {
     let mut config = WebPConfig::new().map_err(|()| "libwebp: no default encoder configuration".to_string())?;
-    config.lossless = 0;
-    config.quality = WEBP_QUALITY;
-    config.method = WEBP_METHOD;
+    config.lossless = i32::from(lossless);
+    config.quality = if lossless { LOSSLESS_EFFORT } else { WEBP_QUALITY };
+    config.method = if lossless { LOSSLESS_METHOD } else { WEBP_METHOD };
     config.alpha_compression = 1;
     config.alpha_quality = 100;
     config.exact = 0;
@@ -49,7 +53,15 @@ fn config() -> Result<WebPConfig, String> {
 
 /// `image` as a lossy WebP with alpha.
 pub fn encode_webp(image: &RgbaImage) -> Result<Vec<u8>, String> {
-    let config = config()?;
+    encode(image, &config(false)?)
+}
+
+/// `image` as a lossless WebP (the documentation's screenshots).
+pub fn encode_webp_lossless(image: &RgbaImage) -> Result<Vec<u8>, String> {
+    encode(image, &config(true)?)
+}
+
+fn encode(image: &RgbaImage, config: &WebPConfig) -> Result<Vec<u8>, String> {
     let (width, height) = (i32::try_from(image.width()).map_err(|e| e.to_string())?, i32::try_from(image.height()).map_err(|e| e.to_string())?);
     let mut picture = Picture(WebPPicture::new().map_err(|()| "libwebp: cannot start a picture".to_string())?);
     (picture.0.use_argb, picture.0.width, picture.0.height) = (1, width, height);
@@ -64,7 +76,7 @@ pub fn encode_webp(image: &RgbaImage) -> Result<Vec<u8>, String> {
     picture.0.writer = Some(WebPMemoryWrite);
     picture.0.custom_ptr = (&mut writer.0 as *mut WebPMemoryWriter).cast();
     // SAFETY: the configuration and picture are initialised, and the writer outlives the call.
-    if unsafe { WebPEncode(&config, &mut picture.0) } == 0 {
+    if unsafe { WebPEncode(config, &mut picture.0) } == 0 {
         return Err(format!("libwebp: {:?}", picture.0.error_code));
     }
     // SAFETY: after a successful encode the writer holds `size` bytes at `mem`.

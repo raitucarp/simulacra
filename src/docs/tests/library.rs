@@ -38,7 +38,7 @@ fn the_tree_keeps_the_site_s_groups_and_order() {
         })
         .collect();
     let at = |name: &str| top.iter().position(|entry| entry == name).unwrap_or_else(|| panic!("{name} is not in {top:?}"));
-    assert!(at("-- Start here") < at("getting-started") && at("getting-started") < at("guides") && at("guides") < at("reference"));
+    assert!(at("-- Begin") < at("getting-started") && at("getting-started") < at("guides") && at("guides") < at("reference"));
 }
 
 #[test]

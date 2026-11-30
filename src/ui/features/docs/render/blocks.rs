@@ -2,7 +2,7 @@
 
 use super::ctx::BlockCtx;
 use super::text::rich_text;
-use super::{callout, cards, figure, files, table};
+use super::{callout, cards, figure, files, table, version};
 use crate::docs::{Block, ListItem, Rich};
 use crate::theme::ThemeTokens;
 use crate::ui::features::post::render_code_block;
@@ -65,7 +65,8 @@ pub(super) fn block_element(block: &Block, ctx: &BlockCtx<'_>) -> AnyElement {
         Block::Rule => div().w_full().border_t(theme.border_width_hairline).border_color(theme.border).into_any_element(),
         Block::Callout { kind, title, blocks } => callout::callout(*kind, title.as_deref(), blocks, ctx).into_any_element(),
         Block::Steps(steps) => div().flex().flex_col().gap(theme.spacing_sm).children(steps.iter().enumerate().map(|(at, blocks)| numbered(at + 1, stack(blocks, ctx), theme))).into_any_element(),
-        Block::Cards(list) => cards::cards(list, ctx).into_any_element(),
+        Block::Version => version::version(ctx).into_any_element(),
+        Block::Cards { title, cards: list } => cards::titled(title.as_deref(), list, ctx).into_any_element(),
         Block::Tabs(panels) | Block::Accordions(panels) => labelled(panels, ctx).into_any_element(),
         Block::Files(nodes) => files::files(nodes, theme).into_any_element(),
         Block::Screenshot(shot) => figure::screenshot(shot, ctx).into_any_element(),

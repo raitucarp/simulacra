@@ -2,12 +2,13 @@
 //! quotations as callouts, and progress saved as the reader scrolls.
 
 use crate::ui::dev_ids;
-use super::common::{entrance, meta_line, progress_bar};
+use super::common::{meta_line, progress_bar};
 use crate::domain::document::record::{ReadingStatus, PROGRESS_COMPLETE};
 use crate::domain::document::text::{blocks, BlockKind, TextBlock};
 use crate::domain::preferences::ReadingWidth;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::MotionExt;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
@@ -50,7 +51,7 @@ impl VaultPanel {
             .child(top)
             .child(progress_bar(progress.min(PROGRESS_COMPLETE), theme))
             .child(scroller);
-        entrance(page, ElementId::Name(format!("vault-reader-{id}").into()), self.data.reduced_motion, &self.theme)
+        page.slide_up(ElementId::Name(format!("vault-reader-{id}").into()), &self.theme).into_any_element()
     }
 
     /// The line length the reading-width preference asks for.

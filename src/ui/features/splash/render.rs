@@ -2,7 +2,8 @@
 //! and stage label, and the version. The whole window is a drag area (it has no title bar).
 
 use super::{SplashPhase, SplashView};
-use crate::theme::ThemeTokens;
+use crate::theme::{Gradient, ThemeTokens};
+use crate::ui::components::progress_line;
 use crate::ui::illustration::{GuidePose, Illustration, IllustrationKind};
 use gpui_kit::*;
 use rust_i18n::t;
@@ -11,6 +12,7 @@ use rust_i18n::t;
 const BRAND_MARK: &str = "illustrations/splash/brand.svg";
 /// Element id of the splash content (also keys its fade animation).
 const SPLASH_ID: &str = "app-splash";
+const PROGRESS_ID: &str = "app-splash-progress";
 /// Version shown under the splash.
 const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -62,12 +64,7 @@ impl SplashView {
     /// Mnemo reading beside the progress line and the current stage label.
     fn progress(&self, theme: &ThemeTokens) -> Div {
         let stage = self.stage();
-        let track = div()
-            .w(theme.splash_progress_width)
-            .h(theme.splash_progress_height)
-            .rounded(theme.radius_full)
-            .bg(theme.border)
-            .child(div().h_full().w(theme.splash_progress_width * stage.progress()).rounded(theme.radius_full).bg(theme.accent_brand));
+        let track = progress_line(PROGRESS_ID, stage.progress(), Gradient::Brand, theme).w(theme.splash_progress_width).h(theme.splash_progress_height).bg(theme.border);
         let label = div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!(stage.label_key()).to_string());
         div()
             .flex()

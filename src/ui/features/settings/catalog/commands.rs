@@ -4,8 +4,10 @@
 /// An action button in the settings window.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum SettingsCommand {
-    /// Shows the first-run welcome again.
+    /// Takes the first-run tour again.
     ReplayWelcome,
+    /// Brings every visual guide back.
+    ShowGuides,
     /// Re-embeds every post and document with the current model.
     ReindexEmbeddings,
     /// Stops the indexing that is running (sb B3).
@@ -29,20 +31,23 @@ pub enum SettingsCommand {
     CopyDevApiToken,
     RegenerateDevApiToken,
     OpenDevApiExplorer,
+    /// WS4: forgets all Journey progress (Settings › Journey).
+    ResetJourney,
 }
 
 impl SettingsCommand {
     /// Every command.
-    pub const ALL: [SettingsCommand; 15] = [
-        Self::ReplayWelcome, Self::ReindexEmbeddings, Self::CancelReindex, Self::OpenDatabaseFolder, Self::OpenMediaFolder,
+    pub const ALL: [SettingsCommand; 17] = [
+        Self::ReplayWelcome, Self::ShowGuides, Self::ReindexEmbeddings, Self::CancelReindex, Self::OpenDatabaseFolder, Self::OpenMediaFolder,
         Self::Backup, Self::Export, Self::ClearCaches, Self::OpenKeymap, Self::ResetAll, Self::EncryptedSnapshot, Self::RestoreSnapshot,
-        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer,
+        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer, Self::ResetJourney,
     ];
 
     /// Stable command id.
     pub const fn id(self) -> &'static str {
         match self {
             Self::ReplayWelcome => "onboarding.replay",
+            Self::ShowGuides => "guides.show",
             Self::ReindexEmbeddings => "embeddings.reindex",
             Self::CancelReindex => "embeddings.cancel",
             Self::OpenDatabaseFolder => "data.open_database_folder",
@@ -57,6 +62,7 @@ impl SettingsCommand {
             Self::CopyDevApiToken => "devapi.copy_token",
             Self::RegenerateDevApiToken => "devapi.regenerate_token",
             Self::OpenDevApiExplorer => "devapi.open_explorer",
+            Self::ResetJourney => "journey.reset",
         }
     }
 
@@ -67,6 +73,6 @@ impl SettingsCommand {
 
     /// Whether the button is drawn as destructive (and asks for a second click).
     pub const fn is_destructive(self) -> bool {
-        matches!(self, Self::ResetAll)
+        matches!(self, Self::ResetAll | Self::ResetJourney)
     }
 }

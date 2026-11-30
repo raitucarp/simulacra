@@ -1,0 +1,10 @@
+{"elements": [
+{"bounds":[1004.0,228.0,212.0,156.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[1008.0,232.0,204.0,23.0],"label":"Refers to","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[1008.0,257.0,204.0,26.0],"path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[1004.0,287.0,212.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1008.0,293.0,204.0,23.0],"label":"Referred to by 1 thought","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1008.0,318.0,204.0,26.0],"label":"Quoted in: Read beside Weil:...","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1004.0,348.0,212.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1008.0,354.0,204.0,26.0],"label":"Open conversation (1 reply)","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false}
+], "version": 1}

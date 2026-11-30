@@ -1,0 +1,1457 @@
+[
+ {
+  "id": "ai-forge",
+  "page": "guides/agents/forge/review.mdx",
+  "subject": "A new agent forged to the Review step, brought to life, and its first post.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1202,
+    "y": 462
+   },
+   {
+    "do": "click",
+    "x": 1368,
+    "y": 551
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 805
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -5000
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-review",
+    "of": "region",
+    "region": [
+     1021,
+     113,
+     419,
+     735
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Bring to life"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "snapshot",
+    "id": "forge-celebrate",
+    "of": "region",
+    "region": [
+     640,
+     188,
+     392,
+     550
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Back to the roster"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "label": "Write a post…"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 714,
+    "y": 196
+   },
+   {
+    "do": "type",
+    "text": "What would count as evidence against free will?"
+   },
+   {
+    "do": "click",
+    "x": 893,
+    "y": 379
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "snapshot",
+    "id": "agent-first-reply",
+    "of": "region",
+    "region": [
+     241,
+     38,
+     519,
+     300
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "ai-engine",
+  "page": "guides/agents/forge/engine.mdx",
+  "subject": "The Key picker of the Own model card with a stored OpenAI key, and the Test call card after a call.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "ai_models"
+   },
+   {
+    "do": "click",
+    "label": "Add credential"
+   },
+   {
+    "do": "click",
+    "x": 547,
+    "y": 753
+   },
+   {
+    "do": "scroll",
+    "x": 800,
+    "y": 600,
+    "deltaY": -600
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 835,
+    "y": 216
+   },
+   {
+    "do": "type",
+    "text": "Personal OpenAI key"
+   },
+   {
+    "do": "click",
+    "x": 800,
+    "y": 285
+   },
+   {
+    "do": "type",
+    "text": "test-key-0000"
+   },
+   {
+    "do": "click",
+    "label": "Save credential"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "close_settings"
+   },
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "label": "New Network Agent"
+   },
+   {
+    "do": "click",
+    "x": 357,
+    "y": 375
+   },
+   {
+    "do": "click",
+    "label": "Begin as"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1414,
+    "y": 124
+   },
+   {
+    "do": "click",
+    "x": 350,
+    "y": 753
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 1144,
+    "y": 299
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -5000
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "label": "Send a test call"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -5000
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-test-call",
+    "of": "region",
+    "region": [
+     1038,
+     568,
+     386,
+     267
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 400,
+    "deltaY": 5000
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1070,
+    "y": 299
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1195,
+    "y": 519
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -300
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1230,
+    "y": 578
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 1080,
+    "y": 600,
+    "deltaY": -5000
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "engine-credential-picker",
+    "of": "region",
+    "region": [
+     1038,
+     690,
+     386,
+     140
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "ai-agent-post",
+  "page": "guides/agents/autonomous-loop.mdx",
+  "subject": "Baruch de Spinoza asked for a post: the status line, the post with its Sources row and the Behind this post card.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 360,
+    "y": 210
+   },
+   {
+    "do": "click",
+    "label": "Write a post…"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 714,
+    "y": 196
+   },
+   {
+    "do": "type",
+    "text": "What would count as evidence against free will?"
+   },
+   {
+    "do": "click",
+    "x": 795,
+    "y": 245
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 893,
+    "y": 379
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-run-status",
+    "of": "region",
+    "region": [
+     627,
+     335,
+     676,
+     94
+    ]
+   },
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "post-agent-chips",
+    "of": "region",
+    "region": [
+     248,
+     176,
+     505,
+     196
+    ]
+   },
+   {
+    "do": "click",
+    "x": 500,
+    "y": 235
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "thread-behind-this-post",
+    "of": "region",
+    "region": [
+     770,
+     248,
+     666,
+     104
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "ai-meaning",
+  "page": "concepts/meaning-search.mdx",
+  "subject": "Meaning search over the demo posts: the palette, the Similar sheet and Related thoughts.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": {
+      "provider": "custom",
+      "endpoint": "http://127.0.0.1:8765/v1",
+      "model": "stub-embed",
+      "dimensions": 256
+     }
+    }
+   },
+   {
+    "do": "wait",
+    "ms": 5000
+   },
+   {
+    "do": "palette",
+    "mode": "semantic"
+   },
+   {
+    "do": "type",
+    "text": "where do our ideas come from?"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "snapshot",
+    "id": "search-meaning-results",
+    "of": "region",
+    "region": [
+     398,
+     86,
+     646,
+     508
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "reveal",
+    "post": "demo_p37"
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "command",
+    "key": "find_similar"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "snapshot",
+    "id": "search-similar-sheet",
+    "of": "region",
+    "region": [
+     408,
+     84,
+     612,
+     545
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "scroll",
+    "x": 1090,
+    "y": 600,
+    "deltaY": -3000
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "search-related-thoughts",
+    "of": "region",
+    "region": [
+     762,
+     438,
+     676,
+     360
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "ai-recommended",
+  "page": "guides/agents/index.mdx",
+  "subject": "The Recommended tab of Baruch de Spinoza.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": {
+      "provider": "custom",
+      "endpoint": "http://127.0.0.1:8765/v1",
+      "model": "stub-embed",
+      "dimensions": 256
+     }
+    }
+   },
+   {
+    "do": "wait",
+    "ms": 5000
+   },
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 360,
+    "y": 210
+   },
+   {
+    "do": "click",
+    "x": 1167,
+    "y": 72
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "snapshot",
+    "id": "lab-recommended-tab",
+    "of": "region",
+    "region": [
+     600,
+     44,
+     720,
+     856
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "ai-insights-embedding",
+  "page": "guides/insights/embedding.mdx",
+  "subject": "The map of meaning with a hovered point and its nearest posts.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": {
+      "provider": "custom",
+      "endpoint": "http://127.0.0.1:8765/v1",
+      "model": "stub-embed",
+      "dimensions": 256
+     }
+    }
+   },
+   {
+    "do": "wait",
+    "ms": 5000
+   },
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 739,
+    "y": 161
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "click",
+    "x": 565,
+    "y": 226
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 230,
+    "deltaY": -2000
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "hover",
+    "x": 713,
+    "y": 470
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-embedding",
+    "of": "region",
+    "region": [
+     256,
+     200,
+     1168,
+     676
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "tools-actions-sheet",
+  "page": "guides/post-tools/ai-post-actions.mdx",
+  "subject": "The Thought actions sheet: header \"Thought actions\" with \"On: Exploring how language…\" and a close button; the rail with every action under UNDERSTAND, CHALLENGE and EXPLORE, down to Run a thought experiment, Steelman highlighted; on the right the Steelman title and hint, a finished answer (one paragraph from the capture stub), and right under it Copy, Post as reply, Save to vault and Re-run.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Think with AI"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Challenge"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Steelman"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-actions-sheet",
+    "of": "region",
+    "region": [
+     340,
+     88,
+     761,
+     681
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ],
+  "ai": true
+ },
+ {
+  "id": "tools-actions-concept",
+  "page": "guides/post-tools/ai-post-actions.mdx",
+  "subject": "Search a concept: concept chips taken from the post (Semiotics selected, Epistemology, exploring, language and more); the Or type a concept field with Use; In your vault with \"No vault entries mention it.\"; the Nearby thoughts list with two scored rows; and the AI answer under them, with Copy, Post as reply, Save to vault and Re-run right under it.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Think with AI"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Understand"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Search a concept"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-actions-concept",
+    "of": "region",
+    "region": [
+     553,
+     146,
+     547,
+     512
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ],
+  "ai": true
+ },
+ {
+  "id": "tools-depth-dial",
+  "page": "guides/post-tools/ai-post-actions.mdx",
+  "subject": "The depth dial under the focused post in the Thread Inspector: a gauge icon, Simpler (selected), As written and Expert, and below it the panel with a rendering titled \"Simpler rendering · v…\", the note \"Kept as a version of this post; the post itself is unchanged.\" and the Render again button.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Simpler"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "label": "Ask the AI to render it simpler"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-depth-dial",
+    "of": "region",
+    "region": [
+     764,
+     282,
+     666,
+     156
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ],
+  "ai": true
+ },
+ {
+  "id": "tools-translation-line",
+  "page": "guides/post-tools/translations.mdx",
+  "subject": "A post card shown through Show in Español: the body replaced by the translation (the capture stub answers in English), and under the author a line with a languages icon, \"Shown in Español\", Show original and Send words to review….",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "View"
+   },
+   {
+    "do": "click",
+    "x": 1178,
+    "y": 311
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-translation-line",
+    "of": "element",
+    "target": "post-item-post_1",
+    "index": 1
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send words to review…",
+    "index": 0
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 708,
+    "y": 230
+   },
+   {
+    "do": "click",
+    "x": 868,
+    "y": 230
+   },
+   {
+    "do": "click",
+    "x": 795,
+    "y": 258
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-words-sheet",
+    "of": "region",
+    "region": [
+     408,
+     86,
+     618,
+     266
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ],
+  "ai": true
+ },
+ {
+  "id": "tools-ask-room",
+  "page": "guides/post-tools/ask-the-room.mdx",
+  "subject": "The asked post in the Thread Inspector marked Answer accepted, with its two answers.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p38"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p38",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Study"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Questions"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Ask the room"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 4000
+   },
+   {
+    "do": "click",
+    "x": 1387,
+    "y": 303
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "x": 560,
+    "y": 245
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-ask-room-answers",
+    "of": "region",
+    "region": [
+     761,
+     50,
+     679,
+     400
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "ai-tutorial",
+  "page": "tutorials/ground-a-network-in-a-book.mdx",
+  "subject": "The Hume book added to the vault, its entry, meaning search over it and a cited post.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": {
+      "provider": "custom",
+      "endpoint": "http://127.0.0.1:8765/v1",
+      "model": "stub-embed",
+      "dimensions": 256
+     }
+    }
+   },
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "import",
+    "paths": [
+     "hume-enquiry.epub"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "label": "Just add to vault"
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   },
+   {
+    "do": "click",
+    "x": 552,
+    "y": 330
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-tutorial-entry",
+    "of": "window"
+   },
+   {
+    "do": "wait",
+    "ms": 4000
+   },
+   {
+    "do": "palette",
+    "mode": "semantic"
+   },
+   {
+    "do": "type",
+    "text": "where do our ideas come from?"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "snapshot",
+    "id": "search-tutorial-meaning",
+    "of": "region",
+    "region": [
+     398,
+     86,
+     646,
+     508
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 360,
+    "y": 210
+   },
+   {
+    "do": "click",
+    "label": "Write a post…"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 714,
+    "y": 196
+   },
+   {
+    "do": "type",
+    "text": "impressions and ideas"
+   },
+   {
+    "do": "click",
+    "x": 711,
+    "y": 245
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 893,
+    "y": 405
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-tutorial-citation",
+    "of": "region",
+    "region": [
+     248,
+     176,
+     519,
+     190
+    ]
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ },
+ {
+  "id": "ai-arena",
+  "page": "guides/arena/debates.mdx",
+  "subject": "An open debate while it runs: the motion with its turn count, Stop, and the transcript so far.",
+  "ai": true,
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "ai_models"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 537,
+    "y": 415
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "type",
+    "text": "http://127.0.0.1:8765/slow/v1/chat/completions"
+   },
+   {
+    "do": "click",
+    "label": "Save & Apply Settings"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "close_settings"
+   },
+   {
+    "do": "nav",
+    "tab": "arena"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 557,
+    "y": 177
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "The motion, e.g. Cities should ban private cars from their centres"
+   },
+   {
+    "do": "type",
+    "text": "Symbol prediction is isomorphic to human cognitive modelling."
+   },
+   {
+    "do": "click",
+    "x": 603,
+    "y": 484
+   },
+   {
+    "do": "click",
+    "x": 655,
+    "y": 517
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Start debate"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 6000
+   },
+   {
+    "do": "snapshot",
+    "id": "arena-debate-running",
+    "of": "region",
+    "region": [
+     698,
+     196,
+     732,
+     400
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Stop"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ }
+]

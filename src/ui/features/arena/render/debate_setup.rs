@@ -8,6 +8,7 @@ use super::super::panel::ArenaPanel;
 use super::super::text::{format_hint, format_label, setup_problem_text, tr};
 use crate::domain::arena::debate::{DebateFormat, Judge};
 use crate::ui::components::{chip_row, choice_chip, mini_step_button};
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::base::Disableable;
 use gpui_kit::*;
@@ -35,7 +36,7 @@ impl ArenaPanel {
             let _ = entity.update(cx, |panel, cx| panel.start_debate(cx));
         });
         surface(theme)
-            .child(block_title(LucideIcon::Swords, theme.accent_brand, tr("arena.debate.setup_title"), theme))
+            .child(block_title(LucideIcon::Swords, theme.accent_brand, tr("arena.debate.setup_title"), theme).children(coach_mark(CoachMark::Debate, theme)))
             .child(section_label(tr("arena.debate.motion"), theme))
             .child(area_field(&self.fields.motion, theme))
             .children(from_thread.map(|button| control_row(theme).child(button)))

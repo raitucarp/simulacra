@@ -8,6 +8,7 @@ use super::super::text::{due_label, kind_label, tr};
 use super::common::{caption, surface};
 use crate::domain::review::{ItemId, ReviewItem};
 use crate::i18n::t_count;
+use crate::ui::components::observed;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{render_menu, MenuItem, MenuSection, MenuSpec, MenuText};
 use gpui_kit::component::menu::ContextMenuExt;
@@ -20,7 +21,7 @@ use rust_i18n::t;
 const EDIT_ID_PREFIX: &str = "review-item-edit-";
 const SUSPEND_ID_PREFIX: &str = "review-item-suspend-";
 const DELETE_ID_PREFIX: &str = "review-item-delete-";
-const ROW_ID_PREFIX: &str = "review-item-row-";
+const ROW_ID_PREFIX: &str = crate::ui::dev_ids::REVIEW_ITEM_ROW;
 /// Most items listed at once.
 const MAX_LISTED: usize = 400;
 /// Lines of a prompt shown in the list.
@@ -68,7 +69,7 @@ impl ReviewPanel {
             .tooltip(tr(if suspended { "review.items.resume" } else { "review.items.suspend" }))
             .on_click(cx.listener(move |_, _, _, cx| cx.emit(ReviewEvent::SetSuspended(id.clone(), !suspended))));
         let menu = self.item_menu(item, cx);
-        div()
+        let row = div()
             .flex()
             .items_center()
             .gap(theme.control_gap)
@@ -88,8 +89,8 @@ impl ReviewPanel {
             )
             .when(!item.retired, |row| row.child(edit).child(toggle))
             .child(self.delete_button(index, item.id.clone(), cx))
-            .id(ElementId::NamedInteger(ROW_ID_PREFIX.into(), index as u64))
-            .context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
+            .id(ElementId::NamedInteger(ROW_ID_PREFIX.into(), index as u64));
+        observed(row).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
     }
 
     fn delete_button(&self, index: usize, id: ItemId, cx: &mut Context<Self>) -> impl IntoElement {

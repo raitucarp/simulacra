@@ -1,9 +1,14 @@
 import { createMDX } from 'fumadocs-mdx/next';
+import { releaseVariable, resolveRelease } from './lib/downloads.ts';
 
 // The site is served at the root of https://simulacra.raitucarp.name, so the base path is empty.
 // The deploy workflow passes the one GitHub Pages reports, which is "/simulacra" only when the
 // repository has no custom domain and Pages serves it from /<repository>.
 const basePath = process.env.DOCS_BASE_PATH ?? '';
+
+// The newest release is asked for once, before the build starts. Every worker that renders pages
+// inherits the answer, so all pages link to the same files.
+process.env[releaseVariable] ??= JSON.stringify(await resolveRelease());
 
 /** @type {import('next').NextConfig} */
 const config = {

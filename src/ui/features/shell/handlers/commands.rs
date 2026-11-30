@@ -34,13 +34,13 @@ impl AppView {
             CommandId::SwitchNetwork => self.toggle_workspace(window, cx),
             CommandId::SwitchPersona => self.switch_persona(window, cx),
             CommandId::PinThread => self.pin_open_thread(window, cx),
-            CommandId::OpenSettings => self.open_settings_tab(SettingsTab::General, window, cx),
-            CommandId::OpenAppearance => self.open_settings_tab(SettingsTab::Appearance, window, cx),
+            CommandId::OpenSettings => self.open_settings_tab(SettingsTab::General, window, cx), CommandId::OpenAppearance => self.open_settings_tab(SettingsTab::Appearance, window, cx),
             CommandId::ToggleSidebar => self.toggle_left_sidebar(window, cx),
             CommandId::ToggleRightSidebar => self.toggle_right_sidebar(window, cx),
             CommandId::ShowShortcuts => self.toggle_shortcut_sheet(window, cx),
             CommandId::OpenPalette => self.open_palette(PaletteMode::Everything, window, cx),
             CommandId::OpenCommands => self.open_palette(PaletteMode::Commands, window, cx),
+            CommandId::ScreenGuide => self.toggle_screen_guide(window, cx), CommandId::ShowGuides => self.show_guides_again(window, cx),
             CommandId::ReplayWelcome => self.replay_welcome(window, cx), CommandId::OpenCollection | CommandId::BookmarkPost | CommandId::ExportBundle | CommandId::EncryptedSnapshot | CommandId::RestoreSnapshot | CommandId::ScheduledPosts | CommandId::SymbolKey | CommandId::MigrationReview | CommandId::NewVoiceNote | CommandId::NewDrawing | CommandId::OpenQuestions => self.run_data_command(id, window, cx), // sb F2, N11, N12, N18, Y4, S9, S16
             CommandId::SemanticSearch => self.open_palette(PaletteMode::Semantic, window, cx), CommandId::OpenDocs | CommandId::SearchDocs => self.open_docs(id == CommandId::SearchDocs, window, cx), // WS6
             CommandId::FindSimilar => self.find_similar_to_open_thought(window, cx),
@@ -50,6 +50,7 @@ impl AppView {
             CommandId::ToggleOutline => self.toggle_inspector_outline(window, cx), CommandId::ImageIdeas => self.open_image_ideas_command(window, cx),
             CommandId::GoInsights | CommandId::InsightsOverview | CommandId::InsightsNetwork | CommandId::InsightsSets
             | CommandId::InsightsSymmetry | CommandId::InsightsCategories | CommandId::InsightsEmbedding | CommandId::InsightsActivity | CommandId::InsightsTimeline | CommandId::InsightsDiversity | CommandId::InsightsReadability => self.open_insights(id, window, cx), // sb F3: lens views
+            CommandId::GoJourney | CommandId::JourneyQuests | CommandId::JourneyCabinet | CommandId::JourneyForest | CommandId::PomodoroToggle | CommandId::PomodoroSkip | CommandId::PomodoroVoid => self.run_journey_command(id, window, cx), // WS4
             CommandId::GoJournal | CommandId::NewJournalEntry | CommandId::LogMood | CommandId::StartFocus | CommandId::NewTimeCapsule => self.open_journal(id, window, cx),
             CommandId::InsightsCalibration | CommandId::InsightsTensions | CommandId::ResolveDuePredictions | CommandId::ShowArgumentMap => self.run_thinking_command(id, window, cx), CommandId::GoArena | CommandId::NewDebate | CommandId::NewThoughtExperiment | CommandId::DebateOpenThought | CommandId::ExperimentOpenThought => self.open_arena(id, window, cx), // sb F1
         }

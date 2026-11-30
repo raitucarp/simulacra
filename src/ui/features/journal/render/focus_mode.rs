@@ -1,17 +1,21 @@
 //! The running timer (intention, clock, progress, pause or resume, stop, a distraction to the
 //! Inbox, focus mode), the reflection after a session, and focus mode itself: the timer alone
-//! in the middle of the window, fading in unless motion is reduced.
+//! in the middle of the window, fading in.
 
 use super::super::panel::{focus_now_ms, JournalPanel};
 use super::super::text::tr;
-use super::common::{caption, control_row, entrance, ghost_button, line_field, primary_button, progress_bar, small_button, surface};
+use super::common::{caption, control_row, ghost_button, line_field, primary_button, small_button, surface};
 use crate::domain::journal::focus::timer::clock_text;
 use crate::domain::journal::focus::{Outcome, Phase};
+use crate::theme::Gradient;
+use crate::ui::components::progress_line;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::{MotionExt, Speed};
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::*;
 use rust_i18n::t;
 
+const PROGRESS_ID: &str = "journal-focus-progress";
 const PAUSE_ID: &str = "journal-focus-pause";
 const STOP_ID: &str = "journal-focus-stop";
 const DISTRACTION_ID: &str = "journal-focus-distraction";
@@ -38,7 +42,7 @@ impl JournalPanel {
             .items_center()
             .child(div().text_size(theme.font_size_md).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).text_center().child(intention))
             .child(clock)
-            .child(progress_bar(timer.progress(now), theme.accent_success, theme))
+            .child(progress_line(PROGRESS_ID, timer.progress(now), Gradient::Success, theme))
             .child(caption(state, theme))
             .child(self.running_buttons(timer.is_running(), cx))
     }
@@ -84,6 +88,6 @@ impl JournalPanel {
         let body = if self.focus_run.timer.is_some() { self.render_running(class, cx) } else { self.render_reflection(cx) };
         let column = div().w_full().max_w(theme.journal_focus_mode_width).px(theme.panel_padding_compact).child(body);
         let view = div().size_full().flex().items_center().justify_center().child(column);
-        entrance(view, FOCUS_MODE_ID, self.data.reduced_motion, theme)
+        view.fade_in(FOCUS_MODE_ID, Speed::Slow).into_any_element()
     }
 }

@@ -7,6 +7,7 @@ use super::groups::{sheet_rows, target_label, ShortcutGroup, SheetRow};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
+use crate::ui::motion::MotionExt;
 use gpui_kit::component::Icon;
 use gpui_kit::*;
 use rust_i18n::t;
@@ -69,7 +70,7 @@ impl RenderOnce for ShortcutSheet {
             .items_center()
             .justify_center()
             .on_mouse_down(MouseButton::Left, move |_, window, cx| on_scrim(window, cx))
-            .child(card)
+            .child(card.slide_up(CARD_ID, theme))
     }
 }
 

@@ -3,6 +3,8 @@
 
 use super::bundle;
 use super::frontmatter;
+use super::link::{resolve, LinkTarget};
+use super::meta::PageMeta;
 use super::page::Page;
 use super::tree::{self, NavNode};
 use std::collections::{BTreeMap, HashMap};
@@ -10,19 +12,6 @@ use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 
 const PAGE_EXT: &str = ".mdx";
 const INDEX: &str = "index";
-
-/// What a page is called, without its body.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct PageMeta {
-    /// Its path without `index` or the extension (the home page is the empty one).
-    pub slug: String,
-    pub file: String,
-    pub title: String,
-    pub description: String,
-    pub icon: Option<String>,
-    /// The page is a folder's `index.mdx`.
-    pub is_folder: bool,
-}
 
 /// The whole documentation.
 #[derive(Debug)]
@@ -55,7 +44,8 @@ impl Library {
             let source = bundle::text(&file)?;
             let matter = frontmatter::split(&source).0;
             let (slug, is_folder) = slug_of(&file);
-            Some((slug.clone(), PageMeta { slug, file, title: matter.title, description: matter.description, icon: matter.icon, is_folder }))
+            let meta = PageMeta { slug: slug.clone(), file, title: matter.title, description: matter.description, icon: matter.icon, level: matter.level, illustration: matter.illustration, is_folder };
+            Some((slug, meta))
         });
         let pages: BTreeMap<String, PageMeta> = metas.collect();
         let tree = tree::build(&pages);
@@ -89,9 +79,19 @@ impl Library {
         if let Some(page) = parsed.get(slug) {
             return Some(Arc::clone(page));
         }
-        let page = Arc::new(Page::parse(slug, &bundle::text(&meta.file)?, cfg!(target_os = "macos")));
+        let mut page = Page::parse(slug, &bundle::text(&meta.file)?, cfg!(target_os = "macos"));
+        page.fill_cards(|href| self.page_at(slug, href));
+        let page = Arc::new(page);
         parsed.insert(slug.to_string(), Arc::clone(&page));
         Some(page)
+    }
+
+    /// The page `href`, written on page `from`, leads to.
+    fn page_at(&self, from: &str, href: &str) -> Option<&PageMeta> {
+        match resolve(self, from, href) {
+            LinkTarget::Page { slug, .. } => self.meta(&slug),
+            LinkTarget::External(_) | LinkTarget::Missing(_) => None,
+        }
     }
 
     /// The pages before and after `slug` in reading order.

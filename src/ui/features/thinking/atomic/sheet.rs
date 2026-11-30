@@ -96,5 +96,5 @@ pub fn render_atomic_sheet(sheet: &AtomicSheet, on_event: SheetAction, theme: &T
         .child(header).child(body(sheet, theme)).child(footer);
     div().id(BACKDROP_ID).absolute().inset_0().occlude().bg(theme.overlay).flex().flex_col().items_center().pt(theme.palette_top_offset)
         .on_mouse_down(MouseButton::Left, move |_, w, cx| dismiss(AtomicSheetEvent::Close, w, cx))
-        .child(card)
+        .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }

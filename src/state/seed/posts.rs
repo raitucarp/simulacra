@@ -67,7 +67,7 @@ impl PostSeed {
 }
 
 pub fn seed_posts() -> Vec<Post> {
-    let now = Timestamp::now();
+    let now = crate::time::now();
     let seeds: Vec<PostSeed> = parse_seed(POSTS_ASSET, POSTS_JSON);
     seeds
         .into_iter()

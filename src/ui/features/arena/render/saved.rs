@@ -7,8 +7,9 @@ use super::super::text::{stamp, tr};
 use crate::domain::arena::debate::Phase;
 use crate::domain::arena::lab::cells;
 use crate::domain::arena::ArenaId;
-use crate::ui::components::selectable_row;
+use crate::ui::components::{art_note, selectable_row};
 use crate::ui::icons::LucideIcon;
+use crate::ui::illustration::{Illustration, SpotKey};
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::*;
 use rust_i18n::t;
@@ -32,7 +33,7 @@ impl ArenaPanel {
     /// A titled list of `rows`, or `empty` said when there are none.
     fn saved_list(&self, id: &'static str, title: String, rows: Vec<Stateful<Div>>, empty: String) -> Div {
         let theme = &self.theme;
-        let none = rows.is_empty().then(|| caption(empty, theme));
+        let none = rows.is_empty().then(|| art_note(Illustration::spot(SpotKey::Debate), empty, theme));
         let list = div().id(id).max_h(theme.arena_saved_max_height).overflow_y_scrollbar().flex().flex_col().gap(theme.spacing_2xs).children(rows);
         surface(theme).child(block_title(LucideIcon::Archive, theme.text_secondary, title, theme)).child(list).children(none)
     }

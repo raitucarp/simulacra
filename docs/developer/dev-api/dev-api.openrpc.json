@@ -1,0 +1,3454 @@
+{
+  "openrpc": "1.3.2",
+  "info": {
+    "title": "Simulacra developer API",
+    "version": "1.0",
+    "description": "Developer-mode API of the Simulacra desktop app: window and element snapshots, the UI tree, input and waits, navigation, commands, settings and data. It listens on 127.0.0.1 only and needs the bearer token (Settings › Advanced › Developer mode, or the dev-api.json discovery file)."
+  },
+  "servers": [
+    {
+      "name": "http",
+      "url": "http://127.0.0.1:47613/rpc"
+    },
+    {
+      "name": "websocket",
+      "url": "ws://127.0.0.1:47613/ws"
+    },
+    {
+      "name": "tcp",
+      "url": "tcp://127.0.0.1:47614",
+      "description": "NDJSON or Content-Length framing; `auth` first."
+    }
+  ],
+  "methods": [
+    {
+      "name": "app.info",
+      "summary": "The running app: version, process, platform, language and windows.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/AppInfo"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "appInfo",
+      "x-rest": "GET /api/v1/app"
+    },
+    {
+      "name": "app.version",
+      "summary": "Versions of the app and of this API.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Version"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "server",
+      "x-graphql": "appVersion",
+      "x-rest": "GET /api/v1/app/version"
+    },
+    {
+      "name": "app.capabilities",
+      "summary": "Transports, snapshot support, methods, event kinds and limits.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Capabilities"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "server",
+      "x-graphql": "appCapabilities",
+      "x-rest": "GET /api/v1/app/capabilities"
+    },
+    {
+      "name": "app.health",
+      "summary": "Whether the server and the UI thread answer.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Health"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "appHealth",
+      "x-rest": "GET /api/v1/health"
+    },
+    {
+      "name": "app.quit",
+      "summary": "Quits the app (the reply comes first).",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "appQuit",
+      "x-rest": "POST /api/v1/app/quit"
+    },
+    {
+      "name": "app.perf",
+      "summary": "Draws frames back to back and times them (layout, prepaint and paint), with the number of registered elements.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "frames",
+          "required": false,
+          "description": "Frames to time (default 30, at most 600).",
+          "schema": {
+            "type": "integer",
+            "description": "Frames to time (default 30, at most 600)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "appPerf",
+      "x-rest": "GET /api/v1/app/perf"
+    },
+    {
+      "name": "rpc.discover",
+      "summary": "The OpenRPC document of this API.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {}
+      },
+      "x-kind": "query",
+      "x-runs-on": "server",
+      "x-graphql": "rpcDiscover",
+      "x-rest": "GET /api/v1/openrpc.json"
+    },
+    {
+      "name": "windows.list",
+      "summary": "Every open window.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Window"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "windowsList",
+      "x-rest": "GET /api/v1/windows"
+    },
+    {
+      "name": "windows.get",
+      "summary": "One window: title, bounds, viewport and scale factor.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Window"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "windowsGet",
+      "x-rest": "GET /api/v1/windows/{window}"
+    },
+    {
+      "name": "windows.resize",
+      "summary": "Sets a window's client size in logical pixels and waits for the new layout.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "width",
+          "required": true,
+          "description": "Client width.",
+          "schema": {
+            "type": "number",
+            "description": "Client width."
+          }
+        },
+        {
+          "name": "height",
+          "required": true,
+          "description": "Client height.",
+          "schema": {
+            "type": "number",
+            "description": "Client height."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Window"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "windowsResize",
+      "x-rest": "PATCH /api/v1/windows/{window}"
+    },
+    {
+      "name": "appearance.get",
+      "summary": "Theme mode, palette, density, type scale, language and reduced motion, with the choices.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Appearance"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "appearanceGet",
+      "x-rest": "GET /api/v1/windows/{window}/appearance"
+    },
+    {
+      "name": "appearance.set",
+      "summary": "Changes any of theme mode, palette, density, type scale, language and reduced motion (saved like a Settings change).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "mode",
+          "required": false,
+          "description": "dark, light or system.",
+          "schema": {
+            "type": "string",
+            "description": "dark, light or system."
+          }
+        },
+        {
+          "name": "palette",
+          "required": false,
+          "description": "Palette id.",
+          "schema": {
+            "type": "string",
+            "description": "Palette id."
+          }
+        },
+        {
+          "name": "density",
+          "required": false,
+          "description": "compact, comfortable or cozy.",
+          "schema": {
+            "type": "string",
+            "description": "compact, comfortable or cozy."
+          }
+        },
+        {
+          "name": "typeScale",
+          "required": false,
+          "description": "small, default or large.",
+          "schema": {
+            "type": "string",
+            "description": "small, default or large."
+          }
+        },
+        {
+          "name": "locale",
+          "required": false,
+          "description": "Language code (en, id, es, zh-CN, ja, fr, de, pt, ru, ar).",
+          "schema": {
+            "type": "string",
+            "description": "Language code (en, id, es, zh-CN, ja, fr, de, pt, ru, ar)."
+          }
+        },
+        {
+          "name": "reducedMotion",
+          "required": false,
+          "description": "Reduced motion.",
+          "schema": {
+            "type": "boolean",
+            "description": "Reduced motion."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Appearance"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "appearanceSet",
+      "x-rest": "PATCH /api/v1/windows/{window}/appearance"
+    },
+    {
+      "name": "events.recent",
+      "summary": "The most recent events (newest last).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "limit",
+          "required": false,
+          "description": "At most this many (default 50).",
+          "schema": {
+            "type": "integer",
+            "description": "At most this many (default 50)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Event"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "server",
+      "x-graphql": "eventsRecent",
+      "x-rest": "GET /api/v1/events"
+    },
+    {
+      "name": "events.subscribe",
+      "summary": "Streams events: navigation, command, appearance, toast, window. JSON-RPC sessions get `events.event` notifications; REST serves Server-Sent Events.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "kinds",
+          "required": false,
+          "description": "Only these kinds (all when empty).",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Only these kinds (all when empty)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Event"
+        }
+      },
+      "x-kind": "subscription",
+      "x-runs-on": "server",
+      "x-graphql": "eventsSubscribe",
+      "x-rest": "GET /api/v1/events"
+    },
+    {
+      "name": "events.unsubscribe",
+      "summary": "Ends a subscription of this session.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "subscription",
+          "required": true,
+          "description": "Subscription id.",
+          "schema": {
+            "type": "string",
+            "description": "Subscription id."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "server",
+      "x-graphql": "eventsUnsubscribe",
+      "x-rest": null
+    },
+    {
+      "name": "snapshot.window",
+      "summary": "Draws a fresh frame and captures the whole window as a PNG (device pixels).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "wait",
+          "required": false,
+          "description": "`idle` waits for the UI to settle first, `frame` for one fresh frame.",
+          "schema": {
+            "type": "string",
+            "description": "`idle` waits for the UI to settle first, `frame` for one fresh frame."
+          }
+        },
+        {
+          "name": "inline",
+          "required": false,
+          "description": "Also return the PNG as base64 in `data`.",
+          "schema": {
+            "type": "boolean",
+            "description": "Also return the PNG as base64 in `data`."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Snapshot"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "snapshotWindow",
+      "x-rest": "POST /api/v1/windows/{window}/snapshots"
+    },
+    {
+      "name": "snapshot.element",
+      "summary": "Captures one element, cropped to its bounds (plus padding) times the scale factor.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "padding",
+          "required": false,
+          "description": "Extra logical pixels around the element.",
+          "schema": {
+            "type": "number",
+            "description": "Extra logical pixels around the element."
+          }
+        },
+        {
+          "name": "wait",
+          "required": false,
+          "description": "`idle` waits for the UI to settle first, `frame` for one fresh frame.",
+          "schema": {
+            "type": "string",
+            "description": "`idle` waits for the UI to settle first, `frame` for one fresh frame."
+          }
+        },
+        {
+          "name": "inline",
+          "required": false,
+          "description": "Also return the PNG as base64 in `data`.",
+          "schema": {
+            "type": "boolean",
+            "description": "Also return the PNG as base64 in `data`."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Snapshot"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "snapshotElement",
+      "x-rest": "POST /api/v1/windows/{window}/snapshots"
+    },
+    {
+      "name": "snapshot.region",
+      "summary": "Captures a rectangle of the window given in logical pixels.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "x",
+          "required": true,
+          "description": "Left.",
+          "schema": {
+            "type": "number",
+            "description": "Left."
+          }
+        },
+        {
+          "name": "y",
+          "required": true,
+          "description": "Top.",
+          "schema": {
+            "type": "number",
+            "description": "Top."
+          }
+        },
+        {
+          "name": "width",
+          "required": true,
+          "description": "Width.",
+          "schema": {
+            "type": "number",
+            "description": "Width."
+          }
+        },
+        {
+          "name": "height",
+          "required": true,
+          "description": "Height.",
+          "schema": {
+            "type": "number",
+            "description": "Height."
+          }
+        },
+        {
+          "name": "wait",
+          "required": false,
+          "description": "`idle` waits for the UI to settle first, `frame` for one fresh frame.",
+          "schema": {
+            "type": "string",
+            "description": "`idle` waits for the UI to settle first, `frame` for one fresh frame."
+          }
+        },
+        {
+          "name": "inline",
+          "required": false,
+          "description": "Also return the PNG as base64 in `data`.",
+          "schema": {
+            "type": "boolean",
+            "description": "Also return the PNG as base64 in `data`."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Snapshot"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "snapshotRegion",
+      "x-rest": "POST /api/v1/windows/{window}/snapshots"
+    },
+    {
+      "name": "snapshot.get",
+      "summary": "One kept snapshot (metadata; `inline` adds the PNG).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "Snapshot id.",
+          "schema": {
+            "type": "string",
+            "description": "Snapshot id."
+          }
+        },
+        {
+          "name": "inline",
+          "required": false,
+          "description": "Also return the PNG as base64 in `data`.",
+          "schema": {
+            "type": "boolean",
+            "description": "Also return the PNG as base64 in `data`."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Snapshot"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "server",
+      "x-graphql": "snapshotGet",
+      "x-rest": "GET /api/v1/snapshots/{id}"
+    },
+    {
+      "name": "snapshot.list",
+      "summary": "Every kept snapshot, oldest first.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Snapshot"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "server",
+      "x-graphql": "snapshotList",
+      "x-rest": "GET /api/v1/snapshots"
+    },
+    {
+      "name": "snapshot.delete",
+      "summary": "Forgets a kept snapshot.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "Snapshot id.",
+          "schema": {
+            "type": "string",
+            "description": "Snapshot id."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "server",
+      "x-graphql": "snapshotDelete",
+      "x-rest": "DELETE /api/v1/snapshots/{id}"
+    },
+    {
+      "name": "snapshot.compare",
+      "summary": "Compares two kept snapshots pixel by pixel.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "a",
+          "required": true,
+          "description": "First snapshot id.",
+          "schema": {
+            "type": "string",
+            "description": "First snapshot id."
+          }
+        },
+        {
+          "name": "b",
+          "required": true,
+          "description": "Second snapshot id.",
+          "schema": {
+            "type": "string",
+            "description": "Second snapshot id."
+          }
+        },
+        {
+          "name": "tolerance",
+          "required": false,
+          "description": "Per-channel difference ignored (0–255).",
+          "schema": {
+            "type": "integer",
+            "description": "Per-channel difference ignored (0–255)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      },
+      "x-kind": "query",
+      "x-runs-on": "server",
+      "x-graphql": "snapshotCompare",
+      "x-rest": "GET /api/v1/snapshots/{a}/comparisons/{b}"
+    },
+    {
+      "name": "ui.tree",
+      "summary": "Every registered element of the last frame, top to bottom, with role, label, value, text and bounds.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "root",
+          "required": false,
+          "description": "Only this element and what is inside it (a selector).",
+          "schema": {
+            "type": "string",
+            "description": "Only this element and what is inside it (a selector)."
+          }
+        },
+        {
+          "name": "visibleOnly",
+          "required": false,
+          "description": "Only elements painted inside the window.",
+          "schema": {
+            "type": "boolean",
+            "description": "Only elements painted inside the window."
+          }
+        },
+        {
+          "name": "withText",
+          "required": false,
+          "description": "Include painted text (default true).",
+          "schema": {
+            "type": "boolean",
+            "description": "Include painted text (default true)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Element"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "uiTree",
+      "x-rest": "GET /api/v1/windows/{window}/elements"
+    },
+    {
+      "name": "ui.find",
+      "summary": "Elements matching a query (all criteria must hold).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "visibleOnly",
+          "required": false,
+          "description": "Only elements painted inside the window.",
+          "schema": {
+            "type": "boolean",
+            "description": "Only elements painted inside the window."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Element"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "uiFind",
+      "x-rest": "GET /api/v1/windows/{window}/elements"
+    },
+    {
+      "name": "ui.get",
+      "summary": "One element by its exact path.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "path",
+          "required": true,
+          "description": "Element path.",
+          "schema": {
+            "type": "string",
+            "description": "Element path."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Element"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "uiGet",
+      "x-rest": "GET /api/v1/windows/{window}/elements/{path}"
+    },
+    {
+      "name": "ui.dump",
+      "summary": "A deterministic semantic dump for golden files: stable paths (no view ids), sorted keys, rounded bounds.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "root",
+          "required": false,
+          "description": "Only this element and what is inside it (a selector).",
+          "schema": {
+            "type": "string",
+            "description": "Only this element and what is inside it (a selector)."
+          }
+        },
+        {
+          "name": "bounds",
+          "required": false,
+          "description": "Include bounds (default true).",
+          "schema": {
+            "type": "boolean",
+            "description": "Include bounds (default true)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "uiDump",
+      "x-rest": "GET /api/v1/windows/{window}/dump"
+    },
+    {
+      "name": "ui.diff",
+      "summary": "Compares an expected dump with the actual one and lists the differences.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "root",
+          "required": false,
+          "description": "Only this element and what is inside it (a selector).",
+          "schema": {
+            "type": "string",
+            "description": "Only this element and what is inside it (a selector)."
+          }
+        },
+        {
+          "name": "expected",
+          "required": true,
+          "description": "A dump from `ui.dump`.",
+          "schema": {
+            "description": "A dump from `ui.dump`."
+          }
+        },
+        {
+          "name": "ignore",
+          "required": false,
+          "description": "Fields left out of the comparison (`bounds`, `text`…).",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Fields left out of the comparison (`bounds`, `text`…)."
+          }
+        },
+        {
+          "name": "tolerance",
+          "required": false,
+          "description": "Bounds differences up to this many logical pixels are equal.",
+          "schema": {
+            "type": "number",
+            "description": "Bounds differences up to this many logical pixels are equal."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Diff"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "uiDiff",
+      "x-rest": "POST /api/v1/windows/{window}/diffs"
+    },
+    {
+      "name": "input.click",
+      "summary": "Left click at the target's centre (or at x, y).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "x",
+          "required": false,
+          "description": "Window x in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window x in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "y",
+          "required": false,
+          "description": "Window y in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window y in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "modifiers",
+          "required": false,
+          "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn.",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputClick",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "input.double_click",
+      "summary": "Double click.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "x",
+          "required": false,
+          "description": "Window x in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window x in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "y",
+          "required": false,
+          "description": "Window y in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window y in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "modifiers",
+          "required": false,
+          "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn.",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputDoubleClick",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "input.right_click",
+      "summary": "Right click (opens context menus).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "x",
+          "required": false,
+          "description": "Window x in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window x in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "y",
+          "required": false,
+          "description": "Window y in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window y in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "modifiers",
+          "required": false,
+          "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn.",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputRightClick",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "input.hover",
+      "summary": "Moves the pointer over the target.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "x",
+          "required": false,
+          "description": "Window x in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window x in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "y",
+          "required": false,
+          "description": "Window y in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window y in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "modifiers",
+          "required": false,
+          "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn.",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Held modifiers: ctrl, alt, shift, cmd (platform), fn."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputHover",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "input.scroll",
+      "summary": "Turns the wheel over the target.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "x",
+          "required": false,
+          "description": "Window x in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window x in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "y",
+          "required": false,
+          "description": "Window y in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window y in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "deltaX",
+          "required": false,
+          "description": "Horizontal pixels.",
+          "schema": {
+            "type": "number",
+            "description": "Horizontal pixels."
+          }
+        },
+        {
+          "name": "deltaY",
+          "required": false,
+          "description": "Vertical pixels (positive scrolls up, as gpui reports it).",
+          "schema": {
+            "type": "number",
+            "description": "Vertical pixels (positive scrolls up, as gpui reports it)."
+          }
+        },
+        {
+          "name": "lines",
+          "required": false,
+          "description": "Deltas are lines, not pixels.",
+          "schema": {
+            "type": "boolean",
+            "description": "Deltas are lines, not pixels."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputScroll",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "input.drag",
+      "summary": "Drags from the target (or x, y) to another target (or toX, toY).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "x",
+          "required": false,
+          "description": "Window x in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window x in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "y",
+          "required": false,
+          "description": "Window y in logical pixels (instead of a target), or an offset into the target.",
+          "schema": {
+            "type": "number",
+            "description": "Window y in logical pixels (instead of a target), or an offset into the target."
+          }
+        },
+        {
+          "name": "to",
+          "required": false,
+          "description": "Selector of the drop target.",
+          "schema": {
+            "type": "string",
+            "description": "Selector of the drop target."
+          }
+        },
+        {
+          "name": "toX",
+          "required": false,
+          "description": "Drop x.",
+          "schema": {
+            "type": "number",
+            "description": "Drop x."
+          }
+        },
+        {
+          "name": "toY",
+          "required": false,
+          "description": "Drop y.",
+          "schema": {
+            "type": "number",
+            "description": "Drop y."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputDrag",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "input.key",
+      "summary": "Presses a key chord (`ctrl-k`, `escape`, `enter`, `cmd-shift-p`) on the focused element.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "keys",
+          "required": true,
+          "description": "Space-separated chords, pressed in turn.",
+          "schema": {
+            "type": "string",
+            "description": "Space-separated chords, pressed in turn."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputKey",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "input.type",
+      "summary": "Types text into the focused element.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "text",
+          "required": true,
+          "description": "Text to type.",
+          "schema": {
+            "type": "string",
+            "description": "Text to type."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "inputType",
+      "x-rest": "POST /api/v1/windows/{window}/inputs"
+    },
+    {
+      "name": "wait.frames",
+      "summary": "Waits for this many presented frames.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "count",
+          "required": false,
+          "description": "Frames (default 1).",
+          "schema": {
+            "type": "integer",
+            "description": "Frames (default 1)."
+          }
+        },
+        {
+          "name": "timeoutMs",
+          "required": false,
+          "description": "Give up after this long (default 5000).",
+          "schema": {
+            "type": "integer",
+            "description": "Give up after this long (default 5000)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/WaitResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "waitFrames",
+      "x-rest": "POST /api/v1/windows/{window}/waits"
+    },
+    {
+      "name": "wait.idle",
+      "summary": "Waits until the UI tree (and the pixels) stop changing.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "timeoutMs",
+          "required": false,
+          "description": "Give up after this long (default 5000).",
+          "schema": {
+            "type": "integer",
+            "description": "Give up after this long (default 5000)."
+          }
+        },
+        {
+          "name": "quietMs",
+          "required": false,
+          "description": "How long nothing may change (default 250).",
+          "schema": {
+            "type": "integer",
+            "description": "How long nothing may change (default 250)."
+          }
+        },
+        {
+          "name": "pixels",
+          "required": false,
+          "description": "Also compare rendered pixels (default true).",
+          "schema": {
+            "type": "boolean",
+            "description": "Also compare rendered pixels (default true)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/WaitResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "waitIdle",
+      "x-rest": "POST /api/v1/windows/{window}/waits"
+    },
+    {
+      "name": "wait.element",
+      "summary": "Waits until an element is visible (or gone).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "state",
+          "required": false,
+          "description": "visible (default) or gone.",
+          "schema": {
+            "type": "string",
+            "description": "visible (default) or gone."
+          }
+        },
+        {
+          "name": "timeoutMs",
+          "required": false,
+          "description": "Give up after this long (default 5000).",
+          "schema": {
+            "type": "integer",
+            "description": "Give up after this long (default 5000)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/WaitResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "waitElement",
+      "x-rest": "POST /api/v1/windows/{window}/waits"
+    },
+    {
+      "name": "nav.current",
+      "summary": "Where the main window is: tab, open overlays and the open post.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Route"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "navCurrent",
+      "x-rest": "GET /api/v1/windows/{window}/route"
+    },
+    {
+      "name": "nav.go",
+      "summary": "Opens a navigation tab: timeline, knowledge, agents, personas, mind_graph, review, insights, journal, journey, arena, tasks, search, docs (appearance opens Settings).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "tab",
+          "required": true,
+          "description": "Tab id.",
+          "schema": {
+            "type": "string",
+            "description": "Tab id."
+          }
+        },
+        {
+          "name": "page",
+          "required": false,
+          "description": "With docs: the page to open, and its section (`guides/shell/keyboard#read-the-sheet`).",
+          "schema": {
+            "type": "string",
+            "description": "With docs: the page to open, and its section (`guides/shell/keyboard#read-the-sheet`)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Route"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "navGo",
+      "x-rest": "PUT /api/v1/windows/{window}/route"
+    },
+    {
+      "name": "settings.open",
+      "summary": "Opens Settings on a category (general, appearance, advanced…).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "tab",
+          "required": false,
+          "description": "Category id (general by default).",
+          "schema": {
+            "type": "string",
+            "description": "Category id (general by default)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Route"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "settingsOpen",
+      "x-rest": "PUT /api/v1/windows/{window}/route"
+    },
+    {
+      "name": "settings.close",
+      "summary": "Closes Settings (unsaved provider picks are reverted).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Route"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "settingsClose",
+      "x-rest": "PUT /api/v1/windows/{window}/route"
+    },
+    {
+      "name": "settings.get",
+      "summary": "Every preference, as stored.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {}
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "settingsGet",
+      "x-rest": "GET /api/v1/settings"
+    },
+    {
+      "name": "settings.set",
+      "summary": "Merges a JSON merge patch (RFC 7396) into the preferences, validates and saves them.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "patch",
+          "required": true,
+          "description": "Merge patch over `settings.get`.",
+          "schema": {
+            "description": "Merge patch over `settings.get`."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {}
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "settingsSet",
+      "x-rest": "PATCH /api/v1/settings"
+    },
+    {
+      "name": "commands.list",
+      "summary": "Every palette command with its wire key and localized title.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Command"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "commandsList",
+      "x-rest": "GET /api/v1/commands"
+    },
+    {
+      "name": "commands.run",
+      "summary": "Runs a command by wire key (`go_review`, `new_thread`…), as the palette would.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "key",
+          "required": true,
+          "description": "Wire key.",
+          "schema": {
+            "type": "string",
+            "description": "Wire key."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "commandsRun",
+      "x-rest": "POST /api/v1/commands/{key}/runs"
+    },
+    {
+      "name": "post.reveal",
+      "summary": "Opens a post: the Timeline, scrolled to it, with the post in the inspector.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "id",
+          "required": true,
+          "description": "Post id.",
+          "schema": {
+            "type": "string",
+            "description": "Post id."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Route"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "postReveal",
+      "x-rest": "PUT /api/v1/windows/{window}/route"
+    },
+    {
+      "name": "composer.open",
+      "summary": "Opens the composer: new_thread, or reply / quote / edit with a post.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "mode",
+          "required": false,
+          "description": "new_thread (default), reply, quote or edit.",
+          "schema": {
+            "type": "string",
+            "description": "new_thread (default), reply, quote or edit."
+          }
+        },
+        {
+          "name": "post",
+          "required": false,
+          "description": "The post replied to, quoted or edited.",
+          "schema": {
+            "type": "string",
+            "description": "The post replied to, quoted or edited."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Route"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "composerOpen",
+      "x-rest": "POST /api/v1/windows/{window}/composer"
+    },
+    {
+      "name": "palette.open",
+      "summary": "Opens the command palette: everything (default), commands or semantic.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "mode",
+          "required": false,
+          "description": "Palette mode.",
+          "schema": {
+            "type": "string",
+            "description": "Palette mode."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Route"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "paletteOpen",
+      "x-rest": "POST /api/v1/windows/{window}/palette"
+    },
+    {
+      "name": "menu.open",
+      "summary": "Opens a menu by clicking its trigger element (right click for a context menu).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "target",
+          "required": false,
+          "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`).",
+          "schema": {
+            "type": "string",
+            "description": "Element selector: path segments joined by `/`, matched in order with the last one last (`post-card:post_3/overflow`)."
+          }
+        },
+        {
+          "name": "id",
+          "required": false,
+          "description": "Exact last path segment.",
+          "schema": {
+            "type": "string",
+            "description": "Exact last path segment."
+          }
+        },
+        {
+          "name": "label",
+          "required": false,
+          "description": "Accessibility label contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility label contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "role",
+          "required": false,
+          "description": "Accessibility role (`button`, `check_box`…).",
+          "schema": {
+            "type": "string",
+            "description": "Accessibility role (`button`, `check_box`…)."
+          }
+        },
+        {
+          "name": "text",
+          "required": false,
+          "description": "Painted text contains this (case-insensitive).",
+          "schema": {
+            "type": "string",
+            "description": "Painted text contains this (case-insensitive)."
+          }
+        },
+        {
+          "name": "index",
+          "required": false,
+          "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique.",
+          "schema": {
+            "type": "integer",
+            "description": "Which match, top to bottom then left to right (0-based); without it a target must be unique."
+          }
+        },
+        {
+          "name": "context",
+          "required": false,
+          "description": "Right click (a context menu).",
+          "schema": {
+            "type": "boolean",
+            "description": "Right click (a context menu)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/InputResult"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "menuOpen",
+      "x-rest": "POST /api/v1/windows/{window}/menus"
+    },
+    {
+      "name": "actions.list",
+      "summary": "Every registered gpui action name.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Action"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "actionsList",
+      "x-rest": "GET /api/v1/actions"
+    },
+    {
+      "name": "actions.dispatch",
+      "summary": "Builds a gpui action by name (with JSON data) and dispatches it to the focused element.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "window",
+          "required": false,
+          "description": "Window id (`main` by default).",
+          "schema": {
+            "type": "string",
+            "description": "Window id (`main` by default)."
+          }
+        },
+        {
+          "name": "name",
+          "required": true,
+          "description": "Action name.",
+          "schema": {
+            "type": "string",
+            "description": "Action name."
+          }
+        },
+        {
+          "name": "data",
+          "required": false,
+          "description": "Action data.",
+          "schema": {
+            "description": "Action data."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "actionsDispatch",
+      "x-rest": "POST /api/v1/actions/{name}/dispatches"
+    },
+    {
+      "name": "state.summary",
+      "summary": "Counts of networks, posts, profiles and documents, and what is active.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/StateSummary"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "stateSummary",
+      "x-rest": "GET /api/v1/state"
+    },
+    {
+      "name": "posts.list",
+      "summary": "Posts of a network, newest first (the active network by default).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "network",
+          "required": false,
+          "description": "Network id.",
+          "schema": {
+            "type": "string",
+            "description": "Network id."
+          }
+        },
+        {
+          "name": "offset",
+          "required": false,
+          "description": "Skip this many.",
+          "schema": {
+            "type": "integer",
+            "description": "Skip this many."
+          }
+        },
+        {
+          "name": "limit",
+          "required": false,
+          "description": "At most this many (default 50, at most 500).",
+          "schema": {
+            "type": "integer",
+            "description": "At most this many (default 50, at most 500)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Post"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "postsList",
+      "x-rest": "GET /api/v1/posts"
+    },
+    {
+      "name": "posts.get",
+      "summary": "One post.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "Post id.",
+          "schema": {
+            "type": "string",
+            "description": "Post id."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Post"
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "postsGet",
+      "x-rest": "GET /api/v1/posts/{id}"
+    },
+    {
+      "name": "networks.list",
+      "summary": "Every network.",
+      "paramStructure": "either",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Network"
+          }
+        }
+      },
+      "x-kind": "query",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "networksList",
+      "x-rest": "GET /api/v1/networks"
+    },
+    {
+      "name": "networks.select",
+      "summary": "Makes a network the active one.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "description": "Network id.",
+          "schema": {
+            "type": "string",
+            "description": "Network id."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Network"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "networksSelect",
+      "x-rest": "PUT /api/v1/networks/active"
+    },
+    {
+      "name": "fixtures.load",
+      "summary": "Replaces the whole vault with a demo data set and shows it: demo, busy or empty. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH (what the vault held before is kept beside it).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "name",
+          "required": true,
+          "description": "Fixture name.",
+          "schema": {
+            "type": "string",
+            "description": "Fixture name."
+          }
+        },
+        {
+          "name": "now",
+          "required": false,
+          "description": "RFC 3339 moment the data is dated from; the app's clock stops there (by default the dates count from now and the clock runs).",
+          "schema": {
+            "type": "string",
+            "description": "RFC 3339 moment the data is dated from; the app's clock stops there (by default the dates count from now and the clock runs)."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "fixturesLoad",
+      "x-rest": "PUT /api/v1/fixtures/{name}"
+    },
+    {
+      "name": "files.import",
+      "summary": "Imports files as if they were dropped on the window: into the open composer as attachments, otherwise through the import sheet. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "paths",
+          "required": true,
+          "description": "Absolute paths of the files.",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Absolute paths of the files."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "filesImport",
+      "x-rest": "POST /api/v1/files/imports"
+    },
+    {
+      "name": "auth",
+      "summary": "Authenticates a TCP or WebSocket session with the bearer token (its first call).",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "token",
+          "required": true,
+          "description": "The bearer token.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "session"
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Ack": {
+        "type": "object",
+        "description": "Acknowledges a command.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "Whether it was done."
+          },
+          "message": {
+            "type": "string",
+            "description": "What happened."
+          }
+        }
+      },
+      "AppInfo": {
+        "type": "object",
+        "description": "The running app.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Product name."
+          },
+          "version": {
+            "type": "string",
+            "description": "App version."
+          },
+          "pid": {
+            "type": "integer",
+            "description": "Process id."
+          },
+          "os": {
+            "type": "string",
+            "description": "windows, macos or linux."
+          },
+          "debug": {
+            "type": "boolean",
+            "description": "A debug build."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Interface language code."
+          },
+          "activeNetwork": {
+            "type": "string",
+            "description": "Id of the active network."
+          },
+          "windowCount": {
+            "type": "integer",
+            "description": "Open windows."
+          },
+          "startedAt": {
+            "type": "string",
+            "description": "RFC 3339 start time."
+          }
+        }
+      },
+      "Version": {
+        "type": "object",
+        "description": "Versions of the app and of this API.",
+        "properties": {
+          "version": {
+            "type": "string",
+            "description": "App version."
+          },
+          "apiVersion": {
+            "type": "string",
+            "description": "API version (major.minor)."
+          }
+        }
+      },
+      "Capabilities": {
+        "type": "object",
+        "description": "What this build and platform can do.",
+        "properties": {
+          "apiVersion": {
+            "type": "string",
+            "description": "API version."
+          },
+          "transports": {
+            "description": "Endpoint URLs and ports."
+          },
+          "snapshots": {
+            "description": "Snapshot support and formats."
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every method name."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Event kinds."
+          },
+          "limits": {
+            "description": "Request limits."
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "description": "Liveness of the server and the UI thread.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "Healthy."
+          },
+          "uptimeMs": {
+            "type": "integer",
+            "description": "Server uptime."
+          },
+          "mainThreadMs": {
+            "type": "integer",
+            "description": "UI thread round trip."
+          }
+        }
+      },
+      "Bounds": {
+        "type": "object",
+        "description": "A rectangle in logical pixels (window coordinates).",
+        "properties": {
+          "x": {
+            "type": "number",
+            "description": "Left."
+          },
+          "y": {
+            "type": "number",
+            "description": "Top."
+          },
+          "width": {
+            "type": "number",
+            "description": "Width."
+          },
+          "height": {
+            "type": "number",
+            "description": "Height."
+          }
+        }
+      },
+      "Window": {
+        "type": "object",
+        "description": "An open window.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`main`, `splash` or `window-<n>`."
+          },
+          "kind": {
+            "type": "string",
+            "description": "main, splash or other."
+          },
+          "title": {
+            "type": "string",
+            "description": "Window title."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Has keyboard focus."
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/Bounds"
+          },
+          "viewport": {
+            "$ref": "#/components/schemas/Bounds"
+          },
+          "scaleFactor": {
+            "type": "number",
+            "description": "Device pixels per logical pixel."
+          },
+          "appearance": {
+            "type": "string",
+            "description": "light or dark (the system's)."
+          }
+        }
+      },
+      "Appearance": {
+        "type": "object",
+        "description": "Theme, density, language and motion.",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "description": "dark, light or system."
+          },
+          "palette": {
+            "type": "string",
+            "description": "Active palette id."
+          },
+          "density": {
+            "type": "string",
+            "description": "compact, comfortable or cozy."
+          },
+          "typeScale": {
+            "type": "string",
+            "description": "small, default or large."
+          },
+          "locale": {
+            "type": "string",
+            "description": "Interface language code."
+          },
+          "reducedMotion": {
+            "type": "boolean",
+            "description": "Reduced motion."
+          },
+          "palettes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Palette ids."
+          },
+          "modes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mode ids."
+          },
+          "densities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Density ids."
+          },
+          "locales": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Language codes."
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "description": "A PNG capture kept by the server.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Snapshot id."
+          },
+          "window": {
+            "type": "string",
+            "description": "Window id."
+          },
+          "target": {
+            "type": "string",
+            "description": "window, element:<path> or region."
+          },
+          "width": {
+            "type": "integer",
+            "description": "Width in device pixels."
+          },
+          "height": {
+            "type": "integer",
+            "description": "Height in device pixels."
+          },
+          "sha256": {
+            "type": "string",
+            "description": "SHA-256 of the PNG (the ETag)."
+          },
+          "bytes": {
+            "type": "integer",
+            "description": "PNG size."
+          },
+          "scaleFactor": {
+            "type": "number",
+            "description": "Device pixels per logical pixel."
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/Bounds"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 time."
+          },
+          "url": {
+            "type": "string",
+            "description": "REST location of the PNG."
+          },
+          "data": {
+            "type": "string",
+            "description": "Base64 PNG (when `inline`)."
+          }
+        }
+      },
+      "Element": {
+        "type": "object",
+        "description": "A registered UI element from the last frame.",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Element path (segments joined by `/`)."
+          },
+          "id": {
+            "type": "string",
+            "description": "Last path segment."
+          },
+          "role": {
+            "type": "string",
+            "description": "Accessibility role."
+          },
+          "label": {
+            "type": "string",
+            "description": "Accessibility label."
+          },
+          "value": {
+            "type": "string",
+            "description": "Accessibility value."
+          },
+          "description": {
+            "type": "string",
+            "description": "Accessibility description."
+          },
+          "placeholder": {
+            "type": "string",
+            "description": "Placeholder."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text painted inside."
+          },
+          "checked": {
+            "type": "boolean",
+            "description": "Checked."
+          },
+          "selected": {
+            "type": "boolean",
+            "description": "Selected."
+          },
+          "expanded": {
+            "type": "boolean",
+            "description": "Expanded."
+          },
+          "disabled": {
+            "type": "boolean",
+            "description": "Disabled."
+          },
+          "visible": {
+            "type": "boolean",
+            "description": "Painted inside the window."
+          },
+          "focused": {
+            "type": "boolean",
+            "description": "Holds (or contains) keyboard focus."
+          },
+          "bounds": {
+            "$ref": "#/components/schemas/Bounds"
+          },
+          "depth": {
+            "type": "integer",
+            "description": "Path length."
+          }
+        }
+      },
+      "Difference": {
+        "type": "object",
+        "description": "One difference between an expected and the actual UI dump.",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Stable element path."
+          },
+          "kind": {
+            "type": "string",
+            "description": "missing, unexpected or changed."
+          },
+          "field": {
+            "type": "string",
+            "description": "Changed field."
+          },
+          "expected": {
+            "description": "Expected value."
+          },
+          "actual": {
+            "description": "Actual value."
+          }
+        }
+      },
+      "Diff": {
+        "type": "object",
+        "description": "Expected versus actual UI.",
+        "properties": {
+          "equal": {
+            "type": "boolean",
+            "description": "No differences."
+          },
+          "differences": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Difference"
+            },
+            "description": "Differences, by path."
+          },
+          "summary": {
+            "description": "Counts per kind."
+          }
+        }
+      },
+      "InputResult": {
+        "type": "object",
+        "description": "A dispatched input.",
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Input kind."
+          },
+          "x": {
+            "type": "number",
+            "description": "Pointer x (logical)."
+          },
+          "y": {
+            "type": "number",
+            "description": "Pointer y (logical)."
+          },
+          "target": {
+            "type": "string",
+            "description": "Path of the targeted element."
+          }
+        }
+      },
+      "WaitResult": {
+        "type": "object",
+        "description": "The end of a wait.",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "The condition held."
+          },
+          "settled": {
+            "type": "boolean",
+            "description": "The UI stopped changing (idle)."
+          },
+          "waitedMs": {
+            "type": "integer",
+            "description": "Time waited."
+          },
+          "frames": {
+            "type": "integer",
+            "description": "Frames drawn."
+          },
+          "element": {
+            "$ref": "#/components/schemas/Element"
+          }
+        }
+      },
+      "Route": {
+        "type": "object",
+        "description": "Where the main window is.",
+        "properties": {
+          "tab": {
+            "type": "string",
+            "description": "Navigation tab."
+          },
+          "settingsOpen": {
+            "type": "boolean",
+            "description": "Settings open."
+          },
+          "settingsTab": {
+            "type": "string",
+            "description": "Settings category."
+          },
+          "composerOpen": {
+            "type": "boolean",
+            "description": "Composer open."
+          },
+          "paletteOpen": {
+            "type": "boolean",
+            "description": "Command palette open."
+          },
+          "shortcutsOpen": {
+            "type": "boolean",
+            "description": "Shortcut sheet open."
+          },
+          "forgeOpen": {
+            "type": "boolean",
+            "description": "Agent Forge open."
+          },
+          "onboardingOpen": {
+            "type": "boolean",
+            "description": "Welcome open."
+          },
+          "selectedPost": {
+            "type": "string",
+            "description": "Post open in the inspector."
+          },
+          "docsPage": {
+            "type": "string",
+            "description": "Page open in the docs (the home page is empty)."
+          }
+        }
+      },
+      "Command": {
+        "type": "object",
+        "description": "A palette command.",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Wire key."
+          },
+          "title": {
+            "type": "string",
+            "description": "Localized title."
+          },
+          "kind": {
+            "type": "string",
+            "description": "screen or action."
+          },
+          "runnable": {
+            "type": "boolean",
+            "description": "Does something."
+          },
+          "listed": {
+            "type": "boolean",
+            "description": "Offered by the palette."
+          }
+        }
+      },
+      "Action": {
+        "type": "object",
+        "description": "A gpui action.",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Action name (`namespace::Name`)."
+          }
+        }
+      },
+      "StateSummary": {
+        "type": "object",
+        "description": "Counts of the loaded store.",
+        "properties": {
+          "activeNetwork": {
+            "type": "string",
+            "description": "Active network id."
+          },
+          "activeProfile": {
+            "type": "string",
+            "description": "Active persona id."
+          },
+          "activeTab": {
+            "type": "string",
+            "description": "Navigation tab."
+          },
+          "networks": {
+            "type": "integer",
+            "description": "Networks."
+          },
+          "posts": {
+            "type": "integer",
+            "description": "Posts."
+          },
+          "profiles": {
+            "type": "integer",
+            "description": "Profiles."
+          },
+          "documents": {
+            "type": "integer",
+            "description": "Documents."
+          }
+        }
+      },
+      "Post": {
+        "type": "object",
+        "description": "A post.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Post id."
+          },
+          "networkId": {
+            "type": "string",
+            "description": "Network id."
+          },
+          "authorId": {
+            "type": "string",
+            "description": "Author profile id."
+          },
+          "authorName": {
+            "type": "string",
+            "description": "Author name."
+          },
+          "content": {
+            "type": "string",
+            "description": "Text."
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "RFC 3339 time."
+          },
+          "replyToId": {
+            "type": "string",
+            "description": "Parent post."
+          },
+          "quoteId": {
+            "type": "string",
+            "description": "Quoted post."
+          },
+          "likes": {
+            "type": "integer",
+            "description": "Likes."
+          },
+          "repliesCount": {
+            "type": "integer",
+            "description": "Replies."
+          }
+        }
+      },
+      "Network": {
+        "type": "object",
+        "description": "A network.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Network id."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "slug": {
+            "type": "string",
+            "description": "Slug."
+          },
+          "description": {
+            "type": "string",
+            "description": "Description."
+          },
+          "active": {
+            "type": "boolean",
+            "description": "The active network."
+          },
+          "docCount": {
+            "type": "integer",
+            "description": "Documents."
+          },
+          "agentCount": {
+            "type": "integer",
+            "description": "Agents."
+          }
+        }
+      },
+      "Event": {
+        "type": "object",
+        "description": "Something that happened in the app.",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "description": "Sequence number."
+          },
+          "kind": {
+            "type": "string",
+            "description": "navigation, command, appearance, toast…"
+          },
+          "at": {
+            "type": "string",
+            "description": "RFC 3339 time."
+          },
+          "data": {
+            "description": "Details."
+          }
+        }
+      },
+      "EventSubscription": {
+        "type": "object",
+        "description": "An event subscription of a streaming session.",
+        "properties": {
+          "subscription": {
+            "type": "string",
+            "description": "Subscription id."
+          },
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Kinds delivered (all when empty)."
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "description": "RFC 9457 problem details (application/problem+json).",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "Problem type URI."
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "code": {
+            "type": "integer",
+            "description": "The JSON-RPC error code of the same error."
+          },
+          "data": {
+            "description": "Extra details (candidates of an ambiguous target…)."
+          }
+        },
+        "required": [
+          "type",
+          "title",
+          "status"
+        ]
+      }
+    }
+  }
+}

@@ -4,10 +4,12 @@
 use super::super::events::ReviewEvent;
 use super::super::panel::ReviewPanel;
 use super::super::text::{kind_label, tr};
-use super::common::{caption, control_row, progress_bar, surface};
+use super::common::{caption, control_row, surface};
 use super::face::{render_face, FaceRole};
 use super::grades::render_grade_buttons;
 use crate::domain::review::{ReviewItem, Stage};
+use crate::theme::Gradient;
+use crate::ui::components::progress_line;
 use crate::ui::icons::LucideIcon;
 use crate::ui::keymap::render_key_cap;
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -17,6 +19,7 @@ use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
 
+const PROGRESS_ID: &str = "review-session-progress";
 const END_ID: &str = "review-session-end";
 const REVEAL_ID: &str = "review-session-reveal";
 const SOURCE_ID: &str = "review-item-source";
@@ -32,7 +35,7 @@ impl ReviewPanel {
             .items_center()
             .gap(theme.control_gap)
             .child(caption(t!("review.session.progress", done = done, total = planned, left = self.session.queue.len()).to_string(), theme).flex_none())
-            .child(div().flex_1().child(progress_bar(done as f64 / planned as f64, theme.accent_brand, theme)))
+            .child(div().flex_1().child(progress_line(PROGRESS_ID, done as f32 / planned as f32, Gradient::Brand, theme)))
             .child(end);
         let revealed = self.session.stage == Stage::Revealed;
         let body = match &self.drill {

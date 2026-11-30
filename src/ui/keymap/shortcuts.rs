@@ -97,7 +97,7 @@ pub const SHORTCUTS: &[Shortcut] = &[
     shell("secondary-k", C::OpenPalette),
     shell("secondary-shift-p", C::OpenCommands),
     shell("secondary-shift-k", C::SemanticSearch),
-    shell("secondary-/", C::ShowShortcuts),
+    shell("secondary-/", C::ShowShortcuts), shell("f1", C::ScreenGuide),
     shell("secondary-b", C::ToggleSidebar),
     shell("secondary-alt-b", C::ToggleRightSidebar),
     shell("secondary-,", C::OpenSettings),
@@ -112,8 +112,8 @@ pub const SHORTCUTS: &[Shortcut] = &[
     shell("secondary-6", C::GoReview),
     shell("secondary-7", C::GoInsights),
     shell("secondary-8", C::GoJournal),
-    shell("secondary-9", C::GoArena),
-    shell("f1", C::OpenDocs), // WS6
+    shell("secondary-9", C::GoArena), shell("secondary-0", C::GoJourney), shell("secondary-alt-p", C::PomodoroToggle), // WS4
+    shell("shift-f1", C::OpenDocs), // WS6
     scoped("secondary-enter", T::SubmitPost, KeyScope::Input),
     scoped("secondary-b", T::Format(F::Bold), KeyScope::Input), scoped("secondary-i", T::Format(F::Italic), KeyScope::Input),
     scoped("secondary-u", T::Format(F::Underline), KeyScope::Input), scoped("secondary-e", T::Format(F::Code), KeyScope::Input),

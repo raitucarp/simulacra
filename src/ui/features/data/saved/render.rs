@@ -8,9 +8,10 @@ use super::rows::item_row;
 use super::SavedView;
 use gpui_kit::component::menu::ContextMenuExt;
 use crate::theme::ThemeTokens;
-use crate::ui::components::{art_state, ArtState};
+use crate::ui::components::{art_state, observed, ArtState};
 use crate::ui::icons::LucideIcon;
-use crate::ui::illustration::{EmptyKey, Illustration};
+use crate::ui::illustration::{GuideKey, Illustration};
+use crate::ui::motion::MotionExt;
 use gpui_kit::base::Disableable;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::Input;
@@ -20,7 +21,7 @@ use gpui_kit::*;
 use rust_i18n::t;
 
 const PAGE_ID: &str = "saved-page";
-const CHIP_ID_PREFIX: &str = "saved-chip-";
+const CHIP_ID_PREFIX: &str = crate::ui::dev_ids::SAVED_CHIP;
 const CREATE_ID: &str = "saved-create";
 const LEARN_ID: &str = "saved-learn";
 
@@ -45,7 +46,7 @@ fn header(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
         .child(div().w(theme.saved_chip_max_width).child(Input::new(&view.new_collection).small()))
         .child(Button::new(CREATE_ID).outline().small().icon(Icon::new(LucideIcon::FolderPlus)).label(tr("data.saved.create")).on_click(send(on_event, DataEvent::CreateCollection)));
     let learn = Button::new(LEARN_ID).ghost().small().icon(Icon::new(LucideIcon::GraduationCap)).label(tr("data.saved.learn")).disabled(view.items.is_empty()).on_click(send(on_event, DataEvent::LearnShelf));
-    div().flex().flex_wrap().items_center().gap(theme.control_gap).child(titles).child(create).child(learn)
+    crate::ui::components::hero_band(theme).flex().flex_wrap().items_center().gap(theme.control_gap).child(titles).child(create).child(learn)
 }
 
 fn chips(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
@@ -53,7 +54,7 @@ fn chips(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
         let active = chip.target == view.target;
         let icon = if chip.target == SavedTarget::Bookmarks { LucideIcon::Bookmark } else { LucideIcon::Folder };
         let hover = theme.hover_bg;
-        div()
+        let chip_row = div()
             .id(ElementId::NamedInteger(CHIP_ID_PREFIX.into(), index as u64))
             .max_w(theme.saved_chip_max_width)
             .flex()
@@ -70,8 +71,8 @@ fn chips(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
             .on_click(send(on_event, DataEvent::SelectShelf(chip.target.clone())))
             .child(Icon::new(icon).size(theme.icon_size_xs))
             .child(div().min_w_0().truncate().child(chip.label.clone()))
-            .child(div().flex_none().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(chip.count.to_string()))
-            .context_menu(menus::builder(menus::shelf_menu(&chip.target, on_event))) // M1
+            .child(div().flex_none().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(chip.count.to_string()));
+        observed(chip_row).context_menu(menus::builder(menus::shelf_menu(&chip.target, on_event))) // M1
     });
     div().flex().flex_wrap().gap(theme.control_gap).children(chips)
 }
@@ -81,13 +82,14 @@ fn empty(view: &SavedView, theme: &ThemeTokens) -> Div {
         SavedTarget::Bookmarks => (tr("data.saved.no_bookmarks"), tr("data.saved.no_bookmarks_hint")),
         SavedTarget::Collection(_) => (tr("data.saved.empty_collection"), tr("data.saved.empty_collection_hint")),
     };
-    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width), title, hint), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Saved, theme)))
+    let art = Illustration::scene(GuideKey::Saved);
+    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, title, hint), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Saved, theme)))
 }
 
 /// The page.
 pub fn render_saved_page(view: &SavedView, on_event: DataAction, theme: &ThemeTokens) -> Stateful<Div> {
     let count = t!("data.saved.count", count = view.items.len()).to_string();
-    let rows = view.items.iter().enumerate().map(|(index, item)| item_row(view, index, item, &on_event, theme).context_menu(menus::builder(menus::item_menu(view, item, &on_event))));
+    let rows = view.items.iter().enumerate().map(|(index, item)| div().w_full().child(observed(item_row(view, index, item, &on_event, theme)).context_menu(menus::builder(menus::item_menu(view, item, &on_event)))).stagger_in(("saved-enter", index), index, theme));
     let list = if view.items.is_empty() { empty(view, theme) } else { div().flex().flex_col().gap(theme.spacing_xs).children(rows) };
     let hint = view.reorderable.then(|| div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(tr("data.saved.drag_hint")));
     let column = div()

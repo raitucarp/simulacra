@@ -22,7 +22,7 @@ const TAB_ORDER: isize = 0;
 fn space_after(row: &Row, theme: &ThemeTokens) -> Pixels {
     match &row.kind {
         RowKind::TableRow(table) if !table.last => Pixels::ZERO,
-        RowKind::TableRow(_) | RowKind::Block(Block::Screenshot(_) | Block::ScreenshotGrid { .. } | Block::Cards(_) | Block::Callout { .. }) => theme.spacing_xl,
+        RowKind::TableRow(_) | RowKind::Block(Block::Screenshot(_) | Block::ScreenshotGrid { .. } | Block::Cards { .. } | Block::Callout { .. }) => theme.spacing_xl,
         RowKind::Heading { .. } | RowKind::Accordion { .. } | RowKind::Tabs { .. } => theme.spacing_sm,
         RowKind::Header | RowKind::Contents | RowKind::Footer => Pixels::ZERO,
         RowKind::Block(_) => theme.spacing_md,
@@ -74,7 +74,7 @@ impl DocsPanel {
         let theme = &self.theme;
         let ctx = BlockCtx::new(theme, at, send, self.link_cursor, layout.compact);
         let content = match &row.kind {
-            RowKind::Header => self.render_header(&page.page, send),
+            RowKind::Header => self.render_header(&page.page, layout.compact, send),
             RowKind::Contents if layout.rail => div(),
             RowKind::Contents => self.render_contents_inline(send),
             RowKind::Block(block) => div().child(block_element(block, &ctx)),

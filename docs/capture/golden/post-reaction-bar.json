@@ -1,0 +1,9 @@
+{"elements": [
+{"bounds":[306.0,597.0,37.0,20.0],"description":"💡 from Baruch de Spinoza, Simone Weil","label":"💡 2","path":"gpui_base::button::Button/reaction-chip-demo_p36-0","role":"button"},
+{"bounds":[347.0,597.0,37.0,20.0],"description":"🤔 from Arya Wiratama (you)","label":"🤔 1","path":"gpui_base::button::Button/reaction-chip-demo_p36-1","role":"button"},
+{"bounds":[388.0,597.0,37.0,20.0],"description":"👍 from Arya Wiratama (you)","label":"👍 1","path":"gpui_base::button::Button/reaction-chip-demo_p36-2","role":"button"},
+{"bounds":[674.0,492.0,69.0,20.0],"label":"Previous","path":"gpui_base::button::Button/series-previous-demo_p36","role":"button"},
+{"bounds":[723.0,467.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-demo_p36","role":"button"},
+{"bounds":[484.0,626.0,20.0,20.0],"description":"References","path":"gpui_base::button::Button/refs-btn-demo_p36","role":"button"},
+{"bounds":[603.0,626.0,20.0,20.0],"description":"Add a reaction","path":"gpui_base::button::Button/reaction-add-demo_p36","role":"button"}
+], "version": 1}

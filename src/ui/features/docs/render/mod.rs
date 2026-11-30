@@ -11,6 +11,7 @@ mod figure;
 mod files;
 mod footer;
 mod header;
+mod level;
 mod reader;
 mod results;
 mod table;
@@ -18,6 +19,7 @@ mod text;
 mod toolbar;
 mod tree;
 mod tree_row;
+mod version;
 mod zoom;
 
 use super::actions::{DocsAction, Send};

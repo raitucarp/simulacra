@@ -12,6 +12,6 @@ pub(super) fn apply_docs_layout(t: &mut ThemeTokens) {
         docs_shot_medium_width: px(560.0), docs_shot_small_width: px(360.0),
         docs_grid_min_width: px(200.0), docs_card_min_width: px(232.0),
         docs_step_marker_size: px(24.0), docs_list_marker_width: px(22.0),
-        docs_tree_indent: px(14.0),
+        docs_tree_indent: px(14.0), docs_art_height: px(132.0), docs_card_art_height: px(56.0),
     });
 }

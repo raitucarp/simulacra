@@ -4,11 +4,15 @@ use super::jsx::{find_close, tag_at, Tag};
 use super::lines::dedent;
 use super::parts::{Node, PartKind};
 use super::Parser;
-use crate::docs::model::{Block, CalloutKind, Card, FileNode, Shot, ShotSize};
+use crate::docs::level::Level;
+use crate::docs::card::Card;
+use crate::docs::model::{Block, CalloutKind, FileNode, Shot, ShotSize};
 use crate::docs::rich::{Rich, RichLink};
 
 /// Columns of a grid of captures that names none.
 const DEFAULT_COLS: usize = 2;
+/// The title the site gives the cards at the end of a page.
+const NEXT_STEPS: &str = "Next steps";
 
 impl Parser {
     /// Reads the component whose `<` is at `at`; returns where it ends. A tag that cannot be
@@ -50,12 +54,15 @@ impl Parser {
                 out.push(Block::Steps(steps).into());
             }
             "Step" => out.push(Node::Part { kind: PartKind::Step, label: String::new(), blocks: self.blocks(inner) }),
-            "Cards" => out.push(Block::Cards(self.cards(inner)).into()),
-            "Card" => out.push(Node::Card(self.card(tag, inner))),
+            "Cards" | "FeatureCards" => out.push(Block::Cards { title: None, cards: self.cards(inner) }.into()),
+            "NextSteps" => out.push(Block::Cards { title: Some(title().unwrap_or_else(|| NEXT_STEPS.to_string())), cards: self.cards(inner) }.into()),
+            "Download" | "DownloadBand" | "DownloadTable" => out.push(Block::Version.into()),
+            "Card" | "FeatureCard" | "NextStep" => out.push(Node::Card(self.card(tag, inner))),
             "Tabs" => out.push(self.tabs(tag, inner)),
             "Tab" => out.push(Node::Part { kind: PartKind::Tab, label: tag.text("value").or_else(title).unwrap_or_default(), blocks: self.blocks(inner) }),
             "Accordions" => out.push(Block::Accordions(self.parts(inner, PartKind::Accordion)).into()),
             "Accordion" => out.push(Node::Part { kind: PartKind::Accordion, label: title().unwrap_or_default(), blocks: self.blocks(inner) }),
+            "LevelBadge" => out.push(Block::Paragraph(Rich::of(&[Level::badge(tag.text("level"))])).into()),
             "Files" => out.push(Block::Files(self.files(inner)).into()),
             "File" => out.push(Node::File(FileNode { name: tag.text("name").unwrap_or_default(), children: None })),
             "Folder" => out.push(Node::File(FileNode { name: tag.text("name").unwrap_or_default(), children: Some(self.files(inner)) })),
@@ -75,7 +82,7 @@ impl Parser {
     fn card(&mut self, tag: &Tag<'_>, inner: &str) -> Card {
         let description = tag.text("description").unwrap_or_else(|| inner.trim().to_string());
         let link = tag.text("href").map(|href| RichLink { range: 0..0, href, number: 0 });
-        Card { title: tag.text("title").unwrap_or_default(), description: self.rich(&description), link }
+        Card { title: tag.text("title").unwrap_or_default(), description: self.rich(&description), link, art: tag.text("illustration"), level: tag.text("level").and_then(|name| Level::of(&name)) }
     }
 
     /// Tabs, labelled by `items` where a tab names none.

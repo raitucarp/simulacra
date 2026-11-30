@@ -6,5 +6,5 @@ pub mod db;
 pub mod media;
 pub mod vault;
 
-pub use db::{Database, DocumentText, SettingKey};
+pub use db::{location::DB_PATH_ENV, Database, DocumentText, SettingKey};
 pub use vault::Vault;

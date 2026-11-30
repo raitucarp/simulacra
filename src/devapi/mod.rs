@@ -29,6 +29,8 @@ pub mod token;
 pub mod capture;
 #[cfg(feature = "dev-api")]
 pub mod catalogue;
+#[cfg(all(feature = "dev-api", feature = "codegen"))]
+pub mod client;
 #[cfg(feature = "dev-api")]
 pub mod dispatch;
 #[cfg(feature = "dev-api")]
@@ -38,6 +40,8 @@ pub mod error;
 #[cfg(feature = "dev-api")]
 pub mod events;
 #[cfg(feature = "dev-api")]
+pub mod fixtures;
+#[cfg(feature = "dev-api")]
 pub mod graphql;
 #[cfg(feature = "dev-api")]
 pub mod host;
@@ -45,6 +49,8 @@ pub mod host;
 pub mod http;
 #[cfg(feature = "dev-api")]
 pub mod limits;
+#[cfg(feature = "dev-api")]
+pub mod merge;
 #[cfg(feature = "dev-api")]
 pub mod params;
 #[cfg(feature = "dev-api")]

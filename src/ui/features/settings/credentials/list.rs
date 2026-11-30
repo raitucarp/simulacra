@@ -4,6 +4,7 @@ use super::super::panes::common::{card, field_title, muted_note, section, sectio
 use super::editor::render_editor;
 use super::props::{CredentialIdAction, CredentialRowView, CredentialsPaneProps};
 use crate::theme::ThemeTokens;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
@@ -33,7 +34,8 @@ pub fn render_credentials_section(theme: &ThemeTokens, props: CredentialsPanePro
     if let Some(editor) = &props.editor {
         body = body.child(render_editor(theme, editor, &props));
     }
-    section(spaced_row().child(section_label(theme, t!("settings.credentials_title"))).child(add), body, theme)
+    let title = div().flex().items_center().gap(theme.inline_gap).child(section_label(theme, t!("settings.credentials_title"))).children(coach_mark(CoachMark::ApiKeys, theme));
+    section(spaced_row().child(title).child(add), body, theme)
 }
 
 /// One credential: kind, name, masked key, endpoint and its actions.

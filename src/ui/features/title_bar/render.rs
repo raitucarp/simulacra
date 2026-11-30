@@ -37,9 +37,10 @@ impl RenderOnce for AppTitleBar {
             .justify_between()
             .px(theme.spacing_md)
             // 1. Left Section: Sidebar Toggle + Brand & Breadcrumbs
-            .child(render_brand_section(self.on_toggle_left_sidebar, self.app_menu, active_net_name, &theme))
+            .child(render_brand_section(self.on_toggle_left_sidebar, self.app_menu.map(|focus| (focus, self.journey)), active_net_name, &theme))
             // 2. Center Draggable Area
             .child(div().flex_1().h_full().window_control_area(WindowControlArea::Drag))
+            .children(self.mini_timer) // WS4
             .children(self.dev_badge.map(|text| super::dev_badge::render_dev_badge(text, &theme)))
             // 3. Right Section: PanelRight Toggle + Language + Settings + Window Controls
             .child(render_action_cluster(

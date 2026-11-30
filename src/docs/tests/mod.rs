@@ -3,6 +3,7 @@ mod bundle;
 mod components;
 mod inline;
 mod library;
+mod parity;
 mod search;
 mod text;
 

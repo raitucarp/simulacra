@@ -81,10 +81,14 @@ pub(super) fn grid(cols: usize, shots: &[Shot], ctx: &BlockCtx<'_>) -> Div {
     div().w_full().grid().grid_cols(columns).gap(ctx.theme.spacing_md).children(shots.iter().map(|shot| screenshot(shot, ctx)))
 }
 
+/// The picture called `key` in the active pack, `height` high.
+pub(super) fn art(key: &str, height: Pixels) -> Illustration {
+    Illustration::asset(format!("{ILLUSTRATION_ROOT}/{key}.{ILLUSTRATION_EXT}"), IllustrationKind::of_key(key)).height(height)
+}
+
 /// An illustration of the active pack.
 pub(super) fn illustration(key: &str, alt: &str, text: Option<&str>, ctx: &BlockCtx<'_>) -> Div {
     let theme = ctx.theme;
-    let art = Illustration::asset(format!("{ILLUSTRATION_ROOT}/{key}.{ILLUSTRATION_EXT}"), IllustrationKind::of_key(key)).width(theme.art_empty_width);
-    let frame = div().id(ctx.id(SHOT_ID)).role(Role::Image).aria_label(alt.to_string()).child(art);
+    let frame = div().id(ctx.id(SHOT_ID)).role(Role::Image).aria_label(alt.to_string()).child(art(key, theme.docs_art_height));
     div().w_full().flex().flex_col().items_center().gap(theme.spacing_xs).child(frame).children(text.map(|text| caption(text, theme)))
 }

@@ -10,10 +10,12 @@ pub mod composer;
 pub mod day_filter;
 pub mod feed;
 pub mod forge;
+pub mod guides; // visual guides: cards, coach marks
 pub mod image_prompt;
 pub mod import;
 pub mod insights;
 pub mod journal;
+pub mod journey; // WS4
 pub mod media;
 pub mod mind_graph;
 pub mod onboarding;

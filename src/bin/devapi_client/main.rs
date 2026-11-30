@@ -12,13 +12,12 @@
 //! Start the app first with the API on, e.g. in the background launch mode with a throwaway
 //! profile: `SIMULACRA_DB_PATH=<dir>/simulacra.db SIMULACRA_WINDOW=background SIMULACRA_DEV_API=1`.
 
-mod client;
 mod session;
 mod smoke;
 mod websocket;
 
-use client::{discovery_path, DevApi, Result};
 use serde_json::{json, Value};
+use simulacra::devapi::client::{discovery_path, DevApi, Result};
 use std::path::PathBuf;
 use std::time::Duration;
 

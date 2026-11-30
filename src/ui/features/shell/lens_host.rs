@@ -14,7 +14,6 @@ use crate::domain::insights::lenses::{review_source, LensInput, LensReport};
 use crate::domain::readability::ReadingLanguage;
 use crate::state::NavigationTab;
 use crate::ui::features::insights::PageState;
-use jiff::Timestamp;
 use gpui_kit::*;
 use std::collections::VecDeque;
 use std::rc::Rc;
@@ -67,7 +66,7 @@ impl AppView {
             vectors,
             language: self.reading_language(),
             offset: Some(crate::time::local_now().offset()),
-            ..LensInput::empty(state.active_network_id.clone(), Timestamp::now())
+            ..LensInput::empty(state.active_network_id.clone(), crate::time::now())
         }
     }
 

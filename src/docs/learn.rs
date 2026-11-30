@@ -25,13 +25,14 @@ macro_rules! learn_topics {
 
 learn_topics! {
     // Places (their menus and empty states).
-    Timeline => "guides/posts",
+    Timeline => "guides/posts/timeline",
     Vault => "guides/vault",
     Agents => "guides/agents",
     MindGraph => "guides/mind-graph",
     Review => "guides/review",
     Insights => "guides/insights",
     Journal => "guides/journal",
+    Journey => "guides/journey",
     Arena => "guides/arena",
     Tasks => "guides/tasks",
     Search => "guides/search",
@@ -51,6 +52,7 @@ learn_topics! {
     SettingsImages => "guides/settings/images",
     SettingsAgents => "guides/settings/agents-and-simulation",
     SettingsLearning => "guides/settings/learning",
+    SettingsJourney => "guides/settings/journey",
     SettingsImport => "guides/settings/import",
     SettingsPrivacy => "guides/settings/privacy-and-data",
     SettingsNotifications => "guides/settings/notifications",

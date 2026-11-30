@@ -3,13 +3,14 @@
 
 /// Components the app draws itself.
 pub const DRAWN: &[&str] = &[
-    "Accordion", "Accordions", "Callout", "Card", "Cards", "File", "Files", "Folder", "Illustration", "Kbd", "Screenshot",
-    "ScreenshotGrid", "Shortcut", "Step", "Steps", "Tab", "Tabs", "UiLabel",
+    "Accordion", "Accordions", "Callout", "Card", "Cards", "Download", "DownloadBand", "DownloadTable", "FeatureCard", "FeatureCards", "File", "Files",
+    "Folder", "Illustration", "Kbd", "LevelBadge", "NextStep", "NextSteps", "Screenshot", "ScreenshotGrid", "Shortcut", "Step", "Steps", "Tab", "Tabs", "UiLabel",
 ];
 
 /// Components drawn as what they hold, with the reason.
 pub const DEGRADES: &[(&str, &str)] = &[
     ("ImageZoom", "a capture already opens larger when clicked"),
+    ("Reveal", "the page enters with the app's own motion"),
     ("InlineTOC", "the table of contents is part of every page"),
 ];
 

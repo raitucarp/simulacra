@@ -7,6 +7,7 @@ use super::jsx::{find_close, tag_at};
 use super::lines::code_span;
 use super::run::{link_parts, Run};
 use super::Parser;
+use crate::docs::level::Level;
 use crate::docs::rich::Inline;
 
 /// The key of a chord that reads `⌘` on macOS.
@@ -97,6 +98,7 @@ impl Parser {
             "UiLabel" => run.push(Inline::Label(self.inline(inner))),
             "Kbd" | "kbd" => run.push(Inline::Keys(vec![super::plain(&self.inline(inner))])),
             "Shortcut" => run.push(Inline::Keys(self.chord(&tag.text("keys").unwrap_or_default(), tag.flag("mac").unwrap_or(true)))),
+            "LevelBadge" => run.push(Level::badge(tag.text("level"))),
             name => {
                 self.note_unknown(name);
                 run.extend(self.inline(inner));

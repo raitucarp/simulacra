@@ -2,7 +2,8 @@
 //! blocks while a component is read, and turned into blocks where they stand on their own.
 
 use super::Parser;
-use crate::docs::model::{Block, Card, FileNode};
+use crate::docs::card::Card;
+use crate::docs::model::{Block, FileNode};
 
 /// What a part belongs to.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -39,8 +40,8 @@ pub fn settle(nodes: Vec<Node>) -> Vec<Block> {
             },
             Node::Part { blocks, .. } => out.extend(blocks),
             Node::Card(card) => match out.last_mut() {
-                Some(Block::Cards(cards)) => cards.push(card),
-                _ => out.push(Block::Cards(vec![card])),
+                Some(Block::Cards { title: None, cards }) => cards.push(card),
+                _ => out.push(Block::Cards { title: None, cards: vec![card] }),
             },
             Node::File(file) => match out.last_mut() {
                 Some(Block::Files(files)) => files.push(file),

@@ -5,8 +5,9 @@ use super::super::panel::InsightsPanel;
 use super::super::view::InsightsView;
 use super::common::tr;
 use super::Room;
-use crate::ui::components::{segment_pill, segmented_track, Segment};
+use crate::ui::components::{hero_band, segment_pill, segmented_track, Segment};
 use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::features::guides::{coach_mark, CoachMark};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
@@ -42,7 +43,7 @@ impl InsightsPanel {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .child(div().flex().flex_wrap().items_center().gap(theme.control_gap).child(titles).when(updating, |row| row.child(badge)))
+            .child(hero_band(theme).flex().flex_wrap().items_center().gap(theme.control_gap).child(titles).when(updating, |row| row.child(badge)).children(coach_mark(CoachMark::InsightTabs, theme)))
             .child(self.render_tabs(room, cx))
     }
 

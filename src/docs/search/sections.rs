@@ -63,7 +63,7 @@ fn own_text(block: &Block, out: &mut String) {
         Block::Code { code, .. } => add(code, out),
         Block::Image { alt, .. } => add(alt, out),
         Block::Callout { title, .. } => add(title.as_deref().unwrap_or_default(), out),
-        Block::Cards(cards) => cards.iter().for_each(|card| {
+        Block::Cards { cards, .. } => cards.iter().for_each(|card| {
             add(&card.title, out);
             add(&card.description.plain(), out);
         }),
@@ -72,7 +72,7 @@ fn own_text(block: &Block, out: &mut String) {
         Block::Screenshot(shot) => add(shot.caption.as_deref().unwrap_or_default(), out),
         Block::ScreenshotGrid { shots, .. } => shots.iter().for_each(|shot| add(shot.caption.as_deref().unwrap_or_default(), out)),
         Block::Illustration { caption, .. } => add(caption.as_deref().unwrap_or_default(), out),
-        Block::Heading { .. } | Block::List { .. } | Block::Quote(_) | Block::Rule | Block::Steps(_) => {}
+        Block::Heading { .. } | Block::List { .. } | Block::Quote(_) | Block::Rule | Block::Version | Block::Steps(_) => {}
     }
 }
 

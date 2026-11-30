@@ -11,7 +11,7 @@ fn block_links(block: &Block, out: &mut Vec<usize>) {
     match block {
         Block::Heading { text, .. } | Block::Paragraph(text) => out.extend(numbers(text)),
         Block::Table(table) => table.header.iter().chain(table.rows.iter().flatten()).for_each(|cell| out.extend(numbers(cell))),
-        Block::Cards(cards) => cards.iter().for_each(|card| {
+        Block::Cards { cards, .. } => cards.iter().for_each(|card| {
             out.extend(card.link.iter().map(|link| link.number));
             out.extend(numbers(&card.description));
         }),

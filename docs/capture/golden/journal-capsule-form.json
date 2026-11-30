@@ -1,0 +1,19 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[441.0,492.0,108.0,24.0],"label":"Add images","path":"gpui_base::button::Button/journal-capsule-attach","role":"button"},
+{"bounds":[557.0,492.0,75.0,24.0],"label":"Cancel","path":"gpui_base::button::Button/journal-capsule-cancel","role":"button"},
+{"bounds":[1233.0,567.0,74.0,24.0],"label":"Delete","path":"gpui_base::button::Button/journal-capsule-delete-0","role":"button"},
+{"bounds":[1233.0,651.0,74.0,24.0],"label":"Delete","path":"gpui_base::button::Button/journal-capsule-delete-1","role":"button"},
+{"bounds":[1233.0,735.0,74.0,24.0],"label":"Delete","path":"gpui_base::button::Button/journal-capsule-delete-2","role":"button"},
+{"bounds":[1156.0,567.0,69.0,24.0],"label":"Open","path":"gpui_base::button::Button/journal-capsule-open-0","role":"button"},
+{"bounds":[1159.0,735.0,66.0,24.0],"label":"Read","path":"gpui_base::button::Button/journal-capsule-open-2","role":"button"},
+{"bounds":[373.0,492.0,60.0,24.0],"label":"Seal","path":"gpui_base::button::Button/journal-capsule-seal","role":"button"},
+{"bounds":[392.0,453.0,94.0,20.0],"label":"30","path":"input/input-state","placeholder":"30","role":"text_input","value":""},
+{"bounds":[382.0,313.0,916.0,116.0],"label":"Dear future me…","path":"input/input-state#2","placeholder":"Dear future me…","role":"multiline_text_input","value":"Dear me, I hope the Ethics is finished and the reading group still meets."},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

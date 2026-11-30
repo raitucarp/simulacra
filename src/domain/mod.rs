@@ -21,6 +21,7 @@ pub mod graph;
 pub mod insights;
 pub mod learning;
 pub mod journal;
+pub mod journey; // WS4
 pub mod image_prompt;
 pub mod media;
 pub mod ids;

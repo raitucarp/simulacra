@@ -19,6 +19,7 @@ pub(super) fn routes() -> Router<Http> {
         .route("/actions/{name}/dispatches", post(dispatch_action))
         .route("/settings", get(|State(h): State<Http>| list(h, "settings.get")).patch(patch_settings))
         .route("/fixtures/{name}", put(load_fixture))
+        .route("/files/imports", post(import_files))
         .route("/state", get(|State(h): State<Http>| list(h, "state.summary")))
         .route("/posts", get(posts))
         .route("/posts/{id}", get(post_by_id))
@@ -45,8 +46,14 @@ async fn patch_settings(State(http): State<Http>, JsonBody(patch): JsonBody) -> 
     Ok(ok(call(&http, "settings.set", json!({ "patch": patch })).await?))
 }
 
-async fn load_fixture(State(http): State<Http>, Path(name): Path<String>) -> Result<Response, ApiError> {
-    Ok(ok(call(&http, "fixtures.load", json!({ "name": name })).await?))
+/// `PUT /fixtures/{name}` (optionally `{now}`).
+async fn load_fixture(State(http): State<Http>, Path(name): Path<String>, JsonBody(body): JsonBody) -> Result<Response, ApiError> {
+    Ok(ok(call(&http, "fixtures.load", with(body, "name", name)).await?))
+}
+
+/// `POST /files/imports` with `{paths}`: files handed to the window as if dropped on it.
+async fn import_files(State(http): State<Http>, JsonBody(body): JsonBody) -> Result<Response, ApiError> {
+    Ok(ok(call(&http, "files.import", body).await?))
 }
 
 async fn post_by_id(State(http): State<Http>, Path(id): Path<String>) -> Result<Response, ApiError> {

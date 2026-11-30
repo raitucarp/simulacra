@@ -1,7 +1,7 @@
 //! `smoke`: every transport against a running app, a window and an element snapshot, the UI
 //! dump compared with itself, the security refusals, and optionally `app.quit`.
 
-use super::client::{DevApi, Result};
+use simulacra::devapi::client::{DevApi, Result};
 use super::session::Session;
 use serde_json::{json, Value};
 use std::path::Path;

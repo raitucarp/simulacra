@@ -3,15 +3,20 @@
 //! (`docs/capture/README.md`).
 //!
 //! - [`shot`] and [`step`]: the shot files and their actions; [`check`] validates them.
+//! - [`ai`]: the stand-in AI engine served to the shots that ask for it (`"ai": true`).
+//! - [`files`]: the sample files of `import` and `{files}`.
 //! - [`app`], [`runner`]: starting the app in the background and running the shots.
 //! - [`imaging`]: crops, WebP, contact sheets and pixel differences.
 //! - [`publish`], [`compare`], [`report`]: the site's images and manifest, and `--compare`.
 
 pub mod check;
+pub mod files;
 pub mod shot;
 pub mod step;
 mod targets;
 
+#[cfg(feature = "codegen")]
+pub mod ai;
 #[cfg(feature = "codegen")]
 pub mod app;
 #[cfg(feature = "codegen")]
@@ -37,6 +42,8 @@ mod tests;
 /// The shot lists, the published images and the manifest the site reads, from the repository root.
 pub const SHOTS_DIR: &str = "docs/capture/shots";
 pub const IMAGES_DIR: &str = "docs/public/screenshots";
+/// Sample files the shots import or type the path of.
+pub const FILES_DIR: &str = "docs/capture/files";
 pub const MANIFEST: &str = "docs/components/screenshots.json";
 /// `ui.dump` of every published picture, compared by `--compare`.
 pub const DUMPS_DIR: &str = "docs/capture/golden";

@@ -471,6 +471,62 @@
         ]
       }
     },
+    "/files/imports": {
+      "post": {
+        "operationId": "postfilesImport",
+        "summary": "Imports files as if they were dropped on the window: into the open composer as attachments, otherwise through the import sheet. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH.",
+        "x-rpc-methods": [
+          "files.import"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ack"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An RFC 9457 problem.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Imports files as if they were dropped on the window: into the open composer as attachments, otherwise through the import sheet. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH.",
+                "properties": {
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Absolute paths of the files."
+                  }
+                },
+                "required": [
+                  "paths"
+                ],
+                "title": "files.import"
+              }
+            }
+          }
+        },
+        "parameters": []
+      }
+    },
     "/fixtures/{name}": {
       "put": {
         "operationId": "putfixturesLoad",

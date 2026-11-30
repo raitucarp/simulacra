@@ -13,11 +13,17 @@ use gpui_kit::App;
 use jiff::Timestamp;
 use serde_json::{json, Value};
 
-pub fn load(params: &Params, cx: &mut App) -> DevResult<Value> {
+/// Refuses unless the app was started for automation on a database named for it.
+pub(super) fn require_throwaway(cx: &App, what: &str) -> DevResult<()> {
     let chosen = std::env::var(DB_PATH_ENV).is_ok_and(|path| !path.trim().is_empty());
-    if !is_automation(cx) || !chosen {
-        return Err(DevError::new(ErrorKind::Forbidden, "fixtures replace everything in the vault: start the app with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH naming a throwaway one"));
+    if is_automation(cx) && chosen {
+        return Ok(());
     }
+    Err(DevError::new(ErrorKind::Forbidden, format!("{what}: start the app with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH naming a throwaway one")))
+}
+
+pub fn load(params: &Params, cx: &mut App) -> DevResult<Value> {
+    require_throwaway(cx, "fixtures replace everything in the vault")?;
     let name = params.req_str("name")?;
     if !NAMES.contains(&name) {
         return Err(DevError::not_found(format!("no fixture `{name}`; one of {}", NAMES.join(", "))));

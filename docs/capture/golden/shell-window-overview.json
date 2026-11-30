@@ -1,5 +1,4 @@
 {"elements": [
-{"bounds":[1042.0,50.0,382.0,53.0],"path":"gpui_base::toast::Toast/notification","role":"alert"},
 {"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
 {"bounds":[306.0,94.0,437.0,36.0],"label":"What's on your mind? (Use [[ to link thoughts, # for topics)...","path":"input/input-state","placeholder":"What's on your mind? (Use [[ to link thoughts, # for topics)...","role":"multiline_text_input","value":""},
 {"bounds":[723.0,857.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-demo_p34","role":"button"},

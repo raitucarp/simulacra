@@ -1,0 +1,18 @@
+[
+  {"id": "docs-in-app", "page": "guides/shell/read-the-guide.mdx", "subject": "The in-app documentation with a page open.",
+    "actions": [
+      {"do": "nav", "tab": "docs"},
+      {"do": "click", "target": "docs-page:concepts"},
+      {"do": "hover", "x": 1400, "y": 880},
+      {"do": "wait", "ms": 900},
+      {"do": "snapshot", "id": "docs-in-app"}
+    ]},
+  {"id": "docs-in-app-search", "page": "guides/shell/read-the-guide.mdx", "subject": "The in-app documentation, searched.",
+    "actions": [
+      {"do": "nav", "tab": "docs"},
+      {"do": "click", "target": "docs-search"},
+      {"do": "type", "text": "backup"},
+      {"do": "wait", "ms": 900},
+      {"do": "snapshot", "id": "docs-in-app-search"}
+    ]}
+]

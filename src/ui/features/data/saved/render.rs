@@ -83,7 +83,7 @@ fn empty(view: &SavedView, theme: &ThemeTokens) -> Div {
         SavedTarget::Collection(_) => (tr("data.saved.empty_collection"), tr("data.saved.empty_collection_hint")),
     };
     let art = Illustration::scene(GuideKey::Saved);
-    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, title, hint), theme))
+    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, title, hint), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Saved, theme)))
 }
 
 /// The page.

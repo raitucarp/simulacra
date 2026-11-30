@@ -15,7 +15,7 @@ impl JournalPanel {
     fn empty_card(&self, key: EmptyKey, title: &str, hint: &str) -> Div {
         let theme = &self.theme;
         let art = Illustration::empty(key).width(theme.art_empty_width);
-        surface(theme).items_center().py(theme.section_gap).child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme))
+        surface(theme).items_center().py(theme.section_gap).child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Journal, theme)))
     }
 
     pub(super) fn journal_empty(&self, cx: &mut Context<Self>) -> Div {

@@ -52,11 +52,13 @@ jobs:
           fi
           changed=$(git diff --name-only "origin/$BASE_REF...HEAD")
           echo "$changed"
-          # The docs site (docs/) is built by the docs job below; its changes need no Rust build.
+          # The docs site (docs/) is built by the docs job below; its changes need no Rust build,
+          # except the pages and captures the app embeds (src/docs), whose tests keep both in step.
           if echo "$changed" | grep -qE '^docs/|^\.github/workflows/(ci|docs)\.yml$'; then
             echo "docs=true" >> "$GITHUB_OUTPUT"
           fi
-          if echo "$changed" | grep -qvE '(\.md$|^LICENSE|^docs/|^\.github/workflows/docs\.yml$)'; then
+          if echo "$changed" | grep -qE '^docs/(content/docs/|public/screenshots/|components/screenshots\.json$)' ||
+             echo "$changed" | grep -qvE '(\.md$|^LICENSE|^docs/|^\.github/workflows/docs\.yml$)'; then
             echo "code=true" >> "$GITHUB_OUTPUT"
           else
             echo "Only documentation changed; the build and tests are skipped."

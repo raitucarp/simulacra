@@ -36,6 +36,8 @@ impl AppView {
             self.tasks_page(bind) // D9
         } else if self.state.active_tab == NavigationTab::Search {
             self.search_page(bind) // Q4
+        } else if self.state.active_tab == NavigationTab::Docs {
+            self.docs_page() // WS6
         } else {
             self.filtered_feed(bind, class).into_any_element()
         }

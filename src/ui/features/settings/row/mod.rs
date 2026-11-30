@@ -12,6 +12,7 @@ use super::catalog::{is_enabled, SettingRow};
 use super::controls::render_control;
 use super::tabs::{DESCRIPTION, TITLE};
 use crate::theme::ThemeTokens;
+use crate::ui::features::docs::{learn_more, topic_of_row};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
@@ -64,6 +65,7 @@ pub(super) fn render_label(theme: &ThemeTokens, row: SettingRow, highlight: &Row
                 .text_color(theme.text_muted)
                 .child(highlighted(description, &highlight.description, theme)),
         )
+        .children(topic_of_row(row).map(|topic| div().flex().child(learn_more(topic, theme)))) // WS6
 }
 
 /// The small "reset to default" button of a modified row.

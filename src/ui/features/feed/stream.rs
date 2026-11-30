@@ -122,7 +122,7 @@ pub(crate) fn render_stream_list(
         .when(is_empty, |this| {
             let art = Illustration::empty(EmptyKey::NoPosts).width(theme.art_empty_width);
             let state = ArtState::titled(art, t!("feed.no_posts").to_string(), t!("art.feed_empty_hint").to_string());
-            this.p(theme.panel_padding).flex().items_center().justify_center().child(art_state(state, theme))
+            this.p(theme.panel_padding).flex().items_center().justify_center().child(art_state(state, theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Timeline, theme)))
         })
         .when(!is_empty, |this| this.child(body).vertical_scrollbar(&scrollbar_handle))
 }

@@ -59,7 +59,7 @@ async fn route(State(http): State<Http>, Path(window): Path<String>) -> Result<R
 /// `PUT /windows/{window}/route`: `{tab}`, `{settingsTab}` (null closes Settings) or `{post}`.
 async fn put_route(State(http): State<Http>, Path(window): Path<String>, JsonBody(body): JsonBody) -> Result<Response, ApiError> {
     let (method, params) = if let Some(tab) = body.get("tab") {
-        ("nav.go", json!({ "window": window, "tab": tab }))
+        ("nav.go", json!({ "window": window, "tab": tab, "page": body.get("page") }))
     } else if let Some(post) = body.get("post") {
         ("post.reveal", json!({ "window": window, "id": post }))
     } else if body.get("settingsTab").is_some_and(Value::is_null) {

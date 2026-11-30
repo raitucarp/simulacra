@@ -5,6 +5,9 @@ edition = "2021"
 # An application, never published to crates.io (lets cargo-deny skip licence checks on it).
 publish = false
 default-run = "simulacra"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/raitucarp/simulacra"
+homepage = "https://simulacra.raitucarp.name/"
 
 [features]
 # Builds the developer tools (the emoji table, R3: `cargo run --features codegen --bin emoji-table`);

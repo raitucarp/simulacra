@@ -5,6 +5,7 @@ mod app;
 mod appearance;
 mod collect;
 mod data;
+mod files;
 mod fixtures;
 mod input;
 mod nav;
@@ -56,6 +57,7 @@ fn call(name: &str, params: &Params, cx: &mut App) -> DevResult<Value> {
         "commands" if name == "commands.run" => nav::call(name, params, cx),
         "commands" | "actions" | "state" | "posts" | "networks" => data::call(name, params, cx),
         "fixtures" => fixtures::load(params, cx),
+        "files" => files::import(params, cx),
         _ => Err(DevError::internal(format!("{name} has no UI-thread handler"))),
     }
 }

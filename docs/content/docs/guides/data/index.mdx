@@ -1,40 +1,50 @@
 ---
 title: Your data
-description: "Where everything you make in Simulacra is kept, and the three ways to copy it out: a plain backup, a portable export bundle and an encrypted snapshot."
+description: "Where everything you make in Simulacra is kept, and the three ways to keep a copy: a backup, an export and a snapshot."
 icon: Database
+level: beginner
+illustration: settings/privacy_data
 ---
 
-Everything you write, import and configure lives in your **vault**: one SQLite database file on your computer, with a few folders of files beside it. Nothing is kept on a server. This section explains where those files are, how to copy them, and how earlier versions of your posts are kept.
+Everything you write, import and set up is kept on your own computer, in a folder called your **vault**. Nothing lives on a server. This section shows where things are, how to make copies, and how earlier versions of your posts are kept.
+
+<Screenshot id="data-storage-card" alt="The STORAGE card: the Database row with a path ending in simulacra.db and Open folder, the Media folder row with a path ending in media and Open folder" caption="Settings › Privacy & Data shows where your vault is." size="md" />
 
 ## What is where
 
 | What | Where |
 |---|---|
-| Posts, threads, profiles, agents, documents, review items, journal, settings, themes, API keys | The database, `simulacra.db` |
-| Generated images, attached photos, link-preview images, voice notes, drawings, kept originals of imports | The `media` folder beside the database |
-| Avatar photos you picked | The `avatars` folder beside the database |
-| Downloaded icon sets | The `symbols` folder beside the database |
-| Plain backups | The `backups` folder beside the database |
+| Posts, threads, profiles, agents, documents, review questions, journal, settings, themes and keys | One file, `simulacra.db` |
+| Generated images, attached photos, link-preview images, voice notes, drawings, kept originals of imports | The `media` folder beside it |
+| Avatar photos you picked | The `avatars` folder |
+| Downloaded icon sets | The `symbols` folder |
+| Plain backups | The `backups` folder |
 
-Find the folder from **Settings › Privacy & Data** (<UiLabel>Open folder</UiLabel>). The full layout and the location on each system are in [Data and files](/docs/reference/data-and-files).
+To find the folder, open **Settings › Privacy & Data** and click <UiLabel>Open folder</UiLabel>. [Data and files](/docs/reference/data-and-files) has the full layout and where it is on each system.
 
-## Three ways to copy your data
+## Three ways to keep a copy
 
-| | Back up now | Export bundle | Encrypted snapshot |
+Think of three different things you might do with a house full of papers.
+
+- A **backup** is a photocopy of the whole filing cabinet, made in one click and kept next to it.
+- An **export** is a set of ordinary pages you can read anywhere, in any other app.
+- A **snapshot** is a photo of everything, locked with a password, for keeping somewhere safe or moving to a new computer.
+
+| | Back up now | Export | Snapshot |
 |---|---|---|---|
-| **What it is** | A copy of the database file | A zip of Markdown, CSV and JSON files | The whole database, sealed with a passphrase |
-| **Covers** | Every network | The active network, all or part of it | Every network |
-| **Opens in** | Simulacra (or any SQLite tool) | Any app: a text editor, a notes app, a spreadsheet | Simulacra, with the passphrase |
-| **API keys** | Included, readable | Never included | Included, encrypted |
-| **Private journal** | Included | Only if you tick it | Included, encrypted |
-| **Media files** | Not included | The images, voice notes and drawings of exported posts; originals if ticked | Not included |
-| **Restore** | Replace the database file yourself | Not read back by Simulacra | <UiLabel>Restore snapshot</UiLabel> |
-| **Page** | [Storage and backups](/docs/guides/data/storage-and-backups) | [Export](/docs/guides/data/export) | [Encrypted snapshots](/docs/guides/data/snapshots) |
+| **What it is** | A copy of the vault file | A zip of ordinary text, table and data files | A photo of your whole vault, locked with a password |
+| **Covers** | Every network | The active network, all or part | Every network |
+| **Opens in** | Simulacra | Any app: a text editor, a notes app, a spreadsheet | Simulacra, with the password |
+| **Your keys** | Included, readable | Never included | Included, locked |
+| **Private journal** | Included | Only if you tick it | Included, locked |
+| **Media files** | Not included | The images, voice notes and drawings of exported posts | Not included |
+| **Putting it back** | You swap the file yourself | Simulacra does not read it back | <UiLabel>Restore snapshot</UiLabel> |
+| **Page** | [Storage and backups](/docs/guides/data/storage-and-backups) | [Export](/docs/guides/data/export) | [Snapshots](/docs/guides/data/snapshots) |
 
 A short rule: **back up** before a risky change, **export** to read your thinking elsewhere, **snapshot** to keep a safe copy away from this computer or to move your vault to another one.
 
 <Callout type="warn" title="Copy the media folder too">
-Neither a backup nor a snapshot holds the `media`, `avatars` or `symbols` folders. To keep images and voice notes, copy those folders along with the backup or snapshot.
+A backup or a snapshot holds only the main file. The `media`, `avatars` and `symbols` folders are not in it. To keep your images and voice notes, copy those folders along with it.
 </Callout>
 
 ## Versions of your posts
@@ -43,12 +53,10 @@ Editing one of your posts, or a vault document, keeps the version it replaces. S
 
 ## Saved items
 
-Bookmarks and collections are your own shelves of posts and documents. They are described in [Bookmarks and collections](/docs/guides/post-tools/bookmarks-and-collections); a collection can also be the scope of an [export](/docs/guides/data/export).
+Bookmarks and collections are your own shelves of posts and documents. See [Bookmarks and collections](/docs/guides/post-tools/bookmarks-and-collections). A collection can also be what an [export](/docs/guides/data/export) covers.
 
-## Related
-
-<Cards>
-  <Card title="Back up and restore" href="/docs/tutorials/back-up-and-restore" description="Seal a snapshot, then restore it, step by step." />
-  <Card title="Local-first" href="/docs/concepts/local-first" description="What stays on your computer and what is sent to AI services." />
-  <Card title="Data and files" href="/docs/reference/data-and-files" description="Every folder and file, per system, and the environment variables." />
-</Cards>
+<NextSteps>
+<NextStep href="/docs/guides/data/storage-and-backups" />
+<NextStep href="/docs/guides/data/snapshots" />
+<NextStep href="/docs/tutorials/back-up-and-restore" />
+</NextSteps>

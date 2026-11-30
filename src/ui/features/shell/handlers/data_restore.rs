@@ -44,6 +44,16 @@ impl AppView {
         .detach();
     }
 
+    /// A snapshot file dropped on the window while the restore sheet is open is the one chosen
+    /// (as if picked with Choose file…). Returns whether it was taken.
+    pub(in crate::ui::features::shell) fn drop_snapshot_file(&mut self, paths: &[PathBuf], cx: &mut Context<Self>) -> bool {
+        let is_snapshot = |path: &&PathBuf| path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case(SNAPSHOT_EXTENSION));
+        let (Some(_), Some(path)) = (self.data.restore.as_ref(), paths.iter().find(is_snapshot)) else { return false };
+        let path = path.clone();
+        self.with_restore(cx, |dialog| (dialog.file, dialog.problem, dialog.step) = (Some(path), None, RestoreStep::Choose));
+        true
+    }
+
     fn vault_path(&self) -> Option<PathBuf> {
         self.state.db.as_ref().map(|db| PathBuf::from(db.path())).filter(|path| !path.as_os_str().is_empty())
     }

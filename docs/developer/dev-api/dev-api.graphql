@@ -1112,6 +1112,15 @@ type Mutation {
 		"""
 		now: String
 	): Ack
+	"""
+	Imports files as if they were dropped on the window: into the open composer as attachments, otherwise through the import sheet. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH. (`files.import`)
+	"""
+	filesImport(
+		"""
+		Absolute paths of the files.
+		"""
+		paths: [String]!
+	): Ack
 }
 
 """

@@ -92,6 +92,12 @@ const features: Feature[] = [
     text: 'Set two thinkers to debate it, with a judge to weigh their arguments.',
   },
   {
+    title: 'Grow a forest',
+    href: '/docs/guides/journey',
+    illustration: 'garden/evergreen',
+    text: 'Work in calm stretches. Each one you finish plants a tree, and every step earns you experience.',
+  },
+  {
     title: 'Make it yours',
     href: '/docs/guides/appearance',
     illustration: 'settings/appearance',
@@ -176,10 +182,10 @@ const path: Stage[] = [
     title: 'Find your feet',
     illustration: 'guide/point',
     pages: [
-      { text: 'Install Simulacra', href: '/docs/getting-started' },
-      { text: 'Know the window', href: '/docs/getting-started/the-window' },
-      { text: 'Take the first steps', href: '/docs/getting-started/first-steps' },
-      { text: 'Capture your thinking', href: '/docs/tutorials/capture-your-thinking' },
+      { text: 'Get Simulacra', href: '/docs/getting-started' },
+      { text: 'Try it in five minutes', href: '/docs/getting-started/first-steps' },
+      { text: 'Your first day', href: '/docs/getting-started/first-day' },
+      { text: 'Your first week', href: '/docs/getting-started/first-week' },
     ],
   },
   {
@@ -187,10 +193,10 @@ const path: Stage[] = [
     title: 'Build your second brain',
     illustration: 'guide/read',
     pages: [
-      { text: 'Make your first agent', href: '/docs/tutorials/forge-your-first-agent' },
+      { text: 'Grow your second brain', href: '/docs/getting-started/second-brain' },
+      { text: 'Work with your agents', href: '/docs/getting-started/with-your-agents' },
       { text: 'Add a book to think with', href: '/docs/tutorials/ground-a-network-in-a-book' },
-      { text: 'Study from your posts', href: '/docs/tutorials/study-from-your-posts' },
-      { text: 'Back up and restore', href: '/docs/tutorials/back-up-and-restore' },
+      { text: 'Make it yours', href: '/docs/getting-started/make-it-yours' },
     ],
   },
   {
@@ -198,10 +204,10 @@ const path: Stage[] = [
     title: 'Master the craft',
     illustration: 'guide/think',
     pages: [
+      { text: 'Master it', href: '/docs/getting-started/master-it' },
       { text: 'Map an argument', href: '/docs/tutorials/map-an-argument' },
       { text: 'Keep your claims honest', href: '/docs/tutorials/keep-your-claims-honest' },
       { text: 'Run a debate', href: '/docs/tutorials/run-a-debate' },
-      { text: 'Read your thinking in charts', href: '/docs/guides/insights' },
     ],
   },
 ];
@@ -307,7 +313,7 @@ export default function HomePage() {
 
           <section>
             <SectionTitle title="What you can do with it">One place for what you read, think, feel and want to remember.</SectionTitle>
-            <FeatureCards cols={4}>
+            <FeatureCards cols={3}>
               {features.map((feature) => (
                 <Reveal key={feature.href} className="grid">
                   <FeatureCard title={feature.title} href={feature.href} illustration={feature.illustration} description={feature.text} />

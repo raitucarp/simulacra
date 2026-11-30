@@ -1,52 +1,56 @@
 ---
-title: Post syntax
-description: Every piece of syntax the composer and the post parser understand, with the exact rules for each.
+title: Writing marks
+description: "What you type in a post and what you get: bold, links, tags, to-dos and the rest."
 icon: Code
+level: comfortable
+illustration: spot/writing
 ---
 
-This page lists everything Simulacra reads in a post's text. Anything not listed here is shown as plain text. For how to use each piece, follow the links to the guides.
+A few small marks turn plain text into bold words, links, tags and to-dos. This page lists every one the app understands, with the exact rules. Anything not listed here is shown as you typed it. For how to use each mark, follow the links to the guides.
+
+<Screenshot id="composer-format-buttons" alt="The composer with its buttons for bold, italic, underline, code and spoiler" caption="The composer's buttons write these marks for you." size="md" />
 
 ## At a glance
 
-| Write | Get | Guide |
+| You type | You get | Guide |
 |---|---|---|
 | `**bold**` | Bold | [Formatting](/docs/guides/composer/formatting) |
 | `*italic*` | Italic | [Formatting](/docs/guides/composer/formatting) |
-| `***both***` | Bold italic | [Formatting](/docs/guides/composer/formatting) |
+| `***both***` | Bold and italic | [Formatting](/docs/guides/composer/formatting) |
 | `__underline__` | Underline | [Formatting](/docs/guides/composer/formatting) |
 | `\|\|spoiler\|\|` | Hidden until clicked | [Formatting](/docs/guides/composer/formatting#spoilers) |
-| `` `code` `` | Inline code | [Formatting](/docs/guides/composer/formatting) |
-| ```` ```lang ```` … ```` ``` ```` | Code block | [Formatting](/docs/guides/composer/formatting#code-blocks) |
-| `https://…` | Web link | [Attachments](/docs/guides/composer/attachments#links) |
-| `[[target]]` | Wikilink pill | [Links between posts](/docs/guides/posts/links#wikilinks) |
-| `((post_id))`, `((post_id@1.2.0))` | Embedded post | [Links between posts](/docs/guides/posts/links#embeds) |
-| `#Topic` | Hashtag | [Links between posts](/docs/guides/posts/links#hashtags) |
-| `[ ] text` | To-do | [Checklists and to-dos](/docs/guides/composer/checklists-and-todos) |
-| `\*` | A literal `*` | [Escapes](#escapes) |
+| `` `code` `` | Code in a line | [Formatting](/docs/guides/composer/formatting) |
+| ```` ```lang ```` … ```` ``` ```` | A block of code | [Formatting](/docs/guides/composer/formatting#code-blocks) |
+| `https://…` | A web link | [Attachments](/docs/guides/composer/attachments#links) |
+| `[[target]]` | A link to a post or document | [Links between posts](/docs/guides/posts/links#wikilinks) |
+| `((post_id))`, `((post_id@1.2.0))` | Another post shown inside this one | [Links between posts](/docs/guides/posts/links#embeds) |
+| `#Topic` | A tag | [Links between posts](/docs/guides/posts/links#hashtags) |
+| `[ ] text` | A to-do | [Checklists and to-dos](/docs/guides/composer/checklists-and-todos) |
+| `\*` | A plain `*` | [Escapes](#escapes) |
 
-## Marks
+## Bold, italic, underline and spoiler
 
-| Mark | Delimiter | Notes |
+| Mark | Write it with | Notes |
 |---|---|---|
 | Bold | `**` | |
 | Italic | `*` | |
-| Bold and italic | `***` | Opens bold and italic together. |
+| Bold and italic | `***` | Opens both together. |
 | Underline | `__` | Not inside a word. |
-| Spoiler | `\|\|` | Revealed per session; see [Spoilers](/docs/guides/composer/formatting#spoilers). |
+| Spoiler | `\|\|` | Hidden until you click it, for this session. See [Spoilers](/docs/guides/composer/formatting#spoilers). |
 
-Rules that apply to every mark:
+Rules for all of them:
 
-- **Flanking.** An opening delimiter must be followed by a non-space, a closing one preceded by a non-space. `2 * 3 * 4` and a `* ` at the start of a line stay literal.
-- **Underscores** also refuse to open or close inside a word: `snake__case__name` stays as written.
-- **Nesting** is allowed: `**bold *and italic***`. A closing delimiter pairs with the nearest open mark of its kind; marks crossing it fall back to text.
-- **Line breaks end marks.** A mark still open at the end of a line (or of the post) is shown as the characters you typed.
-- An empty pair (`****`) is shown as typed.
+- **No spaces inside the edges.** The opening mark must be followed by a letter or sign, and the closing mark preceded by one. So `2 * 3 * 4` and a `* ` at the start of a line stay as typed.
+- **Underscores stay out of words.** `snake__case__name` stays as written.
+- **Marks can nest.** `**bold *and italic***` works. If marks cross each other, the ones that cannot pair show as typed.
+- **A line break ends a mark.** A mark still open at the end of a line or of the post shows as the characters you typed.
+- **An empty pair** such as `****` shows as typed.
 
-## Inline code
+## Code in a line
 
-A run of backticks opens a code span, closed by the next run of **exactly as many** backticks on the same line. Use two backticks to show one inside: ``` `` a ` b `` ```. Without a closing run, the backticks are text. Nothing inside a code span is read as markup.
+A run of backticks opens it, and the next run of the **same number** of backticks on the same line closes it. To show one backtick inside, use two on each side: ``` `` a ` b `` ```. Without a closing run, the backticks stay as text. Nothing inside is read as a mark.
 
-## Code blocks
+## Blocks of code
 
 ````text
 ```python
@@ -54,13 +58,13 @@ print("hello")
 ```
 ````
 
-- A line of **three or more** backticks opens a block. The first word after them is the language tag: letters, digits and `+ # - _ .`, read in lower case. A malformed tag gives a plain block.
-- The block closes at the next line made only of at least as many backticks. An opening fence that is never closed is ordinary text.
-- The block's text is shown exactly as written, one row per line.
+- A line of **three or more** backticks opens a block. The first word after them is the language: letters, digits and `+ # - _ .`, in any case. A badly written one gives a plain block.
+- The block ends at the next line made only of at least as many backticks. An opening line that is never closed stays ordinary text.
+- The text is shown exactly as written, one row per line.
 
 ### Coloured languages
 
-| Language | Tags |
+| Language | Tags you can write |
 |---|---|
 | Rust | `rust`, `rs` |
 | Go | `go`, `golang` |
@@ -78,130 +82,130 @@ print("hello")
 | TOML | `toml` |
 | YAML | `yaml`, `yml` |
 
-Keywords, types, strings, numbers and comments are coloured from the theme. Any other tag shows plain monospace.
+Keywords, words in quotes, numbers and comments get colours from your theme. Any other tag shows plain, evenly spaced text.
 
-### Runnable languages
+### Languages that can run
 
-With running switched on in Settings › Code, these tags get a <UiLabel>Run</UiLabel> button: `python` `py` `python3` (Python), `javascript` `js` `node` `nodejs` (Node), `typescript` `ts` `deno` (Deno), `lua` (Lua), `go` `golang` (Go), `ruby` `rb` (Ruby), `php` (PHP). See [Attachments › Code blocks](/docs/guides/composer/attachments#code-blocks).
+With running switched on in **Settings › Code**, these tags give the block a <UiLabel>Run</UiLabel> button: `python` `py` `python3` (Python), `javascript` `js` `node` `nodejs` (Node), `typescript` `ts` `deno` (Deno), `lua` (Lua), `go` `golang` (Go), `ruby` `rb` (Ruby) and `php` (PHP). See [Attachments › Code blocks](/docs/guides/composer/attachments#code-blocks).
 
 ## Line breaks
 
-A line break in the text is a line break in the post. A blank line between two lines adds a taller paragraph gap.
+A line break in your text is a line break in the post. A blank line adds a taller gap between paragraphs.
 
 ## Web links
 
-- An address is read when `http://` or `https://` (any case) **starts a word**: it may not follow a letter or digit.
-- It runs to the next space or one of `<`, `>`, `"`, `` ` `` and `|`.
-- Trailing punctuation (`. , ; : ! ? ' " …` and their CJK forms), trailing `*` or `_`, and closing brackets that the address did not open are left out: `(see https://example.org/a).` links `https://example.org/a`.
-- Shown without its scheme, cut after 40 characters; the tooltip has the whole address.
-- A post takes at most eight addresses into account for previews; only the first gets a card.
+- An address counts when `http://` or `https://` **starts a word**. It may not follow a letter or digit.
+- It runs to the next space, or to one of `<`, `>`, `"`, `` ` `` and `|`.
+- Punctuation at the end is left out, and so are closing brackets the address did not open: `(see https://example.org/a).` links `https://example.org/a`.
+- It is shown without `https://` and cut after 40 characters. Rest the pointer on it to see the whole address.
+- A post looks at up to eight addresses for previews, and only the first gets a card.
 
-## Wikilinks
+## Links to posts and documents
 
-`[[target]]` links to a post or a vault document.
+`[[target]]` links to a post or a library document.
 
-- The target is trimmed of spaces. It is looked up as a **post id** first, then as a **document id or title** (any case).
-- Punctuation right after `]]` stays with the pill.
-- The pill shows the first three words of a known post followed by `...`.
+- Spaces around the target are ignored. The app looks for a post with that id first, then for a document with that id or title (in any case).
+- Punctuation right after `]]` stays with the link.
+- The link shows the first three words of a post it knows, followed by `...`.
 - A `[[` with no closing `]]` is text.
 
-## Embeds
+## Posts inside posts
 
-`((post_id))` shows another post inside this one; `((post_id@1.2.0))` shows it at that version.
+`((post_id))` shows another post inside this one. `((post_id@1.2.0))` shows it as it was at that version.
 
-- The id holds letters, digits, `_` and `-`. The version, after `@`, must be `major.minor.patch`. Anything else leaves the whole thing as text.
-- An embed written without a version is pinned, when you save the post, to the version the embedded post shows then.
-- Embeds inside an embedded post show as pills: embeds never nest.
-- Write `\(` for a literal parenthesis.
+- The id holds letters, digits, `_` and `-`. The version after `@` must have three numbers: `1.2.0`. Anything else leaves it all as text.
+- If you write no version, the post is pinned when you save to the version the other post has then.
+- A post inside an embedded post shows only as a small link. Embeds never nest.
+- Write `\(` for a plain bracket.
 
-## Hashtags
+## Tags
 
-`#Topic` is a hashtag when the `#` **starts a word**: at the start of the text, after a space, or right after a mark delimiter (`*`, `_`, `|`, `` ` ``, `\`).
+`#Topic` is a tag when the `#` **starts a word**: at the start of the text, after a space, or right after a mark such as `*`, `_`, `|`, `` ` `` or `\`.
 
-- It runs until a space, `[` or `]`, a mark character (`*`, `|`, `` ` ``, `\`), a doubled underscore `__`, or closing punctuation (`, . ! ? ; : …` and `，。！？；：`). A single `_` is part of the tag.
-- Closing punctuation right after it stays with it: `#Rust.` is the tag `#Rust` and a full stop.
+- It runs to a space, a square bracket, one of those mark signs, a double underscore `__`, or closing punctuation (`, . ! ? ; : …` and their Chinese and Japanese forms). A single `_` belongs to the tag.
+- Punctuation right after it stays outside: `#Rust.` is the tag `#Rust` and a full stop.
 - A lone `#` is text.
 
 ## Mentions
 
-`@handle` is shown as plain text in a post body: it does not link to a profile. On a [to-do line](#to-dos) a whole word `@name` is a delegate token.
+`@handle` shows as plain text in a post. It does not link to a profile. On a [to-do line](#to-dos), a whole word `@name` hands the task to someone.
 
 ## Emoji
 
-Type or paste emoji as they are. There are no shortcodes such as `:smile:`; those stay as text. Use the [reaction picker](/docs/guides/posts/reactions) to react with emoji, and the [feeling bar](/docs/guides/composer#post-a-feeling) to post a feeling.
+Type or paste emoji as they are. Short codes such as `:smile:` are not turned into emoji. To react with an emoji use the [reaction picker](/docs/guides/posts/reactions), and to post a feeling use the [feeling bar](/docs/guides/composer#post-a-feeling).
 
 ## Escapes
 
-A backslash before one of these characters shows the character itself and stops it from starting markup:
+A backslash before one of these signs shows the sign itself and stops it from starting a mark:
 
 `\\` `\*` `\_` `` \` `` `\|` `\#` `\[` `\]` `\(` `\)`
 
-A backslash before any other character is kept as typed.
+A backslash before anything else stays as typed.
 
 ## To-dos
 
-A line is a to-do when it is: optional indentation, an optional `- ` or `* ` bullet, a box, then a space or the end of the line.
+A line is a to-do when it has, in order: optional indent, an optional `- ` or `* `, a box, then a space or the end of the line.
 
-| Box | State |
+| Box | Meaning |
 |---|---|
 | `[ ]` | Open |
 | `[x]`, `[X]` | Done |
-| `[>]` | Migrated |
+| `[>]` | Moved to later |
 | `[<]` | Scheduled |
 | `[~]` | Dropped |
-| `[/]` | Delegated |
+| `[/]` | Handed to someone |
 
-Indent two spaces (or one tab) per level to nest. Lines inside code blocks are never to-dos.
+Indent two spaces (or one tab) to nest a to-do under another. Lines inside code blocks are never to-dos.
 
-### Tokens
+### Words you can add to a to-do
 
-Whole words on the line. Due, repeat, priority, estimate and delegate take the first occurrence; contexts collect.
+These are whole words on the line. If you write one twice, the first counts, except contexts, which all count.
 
-| Token | Form |
+| Word | Form |
 |---|---|
-| Due | `^phrase`: see below. Letters, digits and `- + / , :`. |
-| Repeat | `^^rule`: see below. |
+| Due day | `^phrase`, see below. Letters, digits and `- + / , :`. |
+| Repeat | `^^rule`, see below. |
 | Priority | `!`, `!!` or `!!!` |
-| Context | `&name`: starts with a letter or digit; letters, digits, `-`, `_`. |
-| Estimate | `~25m`, `~2h`, `~1h30m` (hours then minutes, not zero) |
-| Delegate | `@name`: same characters as a context. |
+| Context | `&name`: starts with a letter or digit, then letters, digits, `-` and `_`. |
+| Time needed | `~25m`, `~2h`, `~1h30m` (hours, then minutes, never zero) |
+| Handed to | `@name`, with the same characters as a context. |
 
-### Due phrases
+### Due days
 
-Read in English, any case, counted from the day the post was written. Words may be joined with `-` instead of a space.
+Written in English, in any case, counted from the day the post was written. Words may be joined with `-` instead of a space.
 
-| Phrase | Day |
+| You write | Day |
 |---|---|
 | `2026-12-01` | That day. |
 | `12-01` | The next 1 December on or after the day. |
 | `today`, `tod` | The day itself. |
 | `tomorrow`, `tom`, `tmr`, `tmrw` | The next day. |
-| `mon` … `sun`, `monday` … `sunday`, `tue`/`tues`, `wed`/`weds`, `thu`/`thur`/`thurs` | The next such weekday on or after the day. |
+| `mon` … `sun`, `monday` … `sunday`, `tue`/`tues`, `wed`/`weds`, `thu`/`thur`/`thurs` | The next such weekday, on or after the day. |
 | `next fri` | The next Friday after the day. |
 | `next week` | The Monday after. |
-| `next month` | The 1st of the next month. |
-| `next year` | 1 January of the next year. |
+| `next month` | The 1st of next month. |
+| `next year` | 1 January of next year. |
 | `eow`, `end-of-week` | The Sunday on or after the day. |
 | `eom`, `end-of-month` | The last day of the month. |
-| `1st`, `2nd`, `15th`, … | The next such day of a month on or after the day; a shorter month uses its last day. |
-| `+3d`, `+2w`, `+1m`, `+1y`, `+3` | That far after the day (a bare number is days). A month or year later keeps the day of the month, or uses the month's last day. |
+| `1st`, `2nd`, `15th`, … | The next such day of a month. A shorter month uses its last day. |
+| `+3d`, `+2w`, `+1m`, `+1y`, `+3` | That far after the day. A bare number is days. A month or year later keeps the day of the month, or uses the last day of that month. |
 
-### Repeat rules
+### Repeats
 
-| Rule | Repeats |
+| You write | It repeats |
 |---|---|
 | `daily` / `everyday`, `weekly`, `biweekly` / `fortnightly`, `monthly`, `quarterly`, `yearly` / `annually` | On that interval. |
 | `3d`, `2w`, `6m`, `1y` | Every so many days, weeks, months or years (1 to 999). |
-| `mon,wed`, `weekdays`, `weekends` | On those weekdays. |
-| `15th`, `1st,15th` | On those days of the month; a shorter month uses its last day. |
+| `mon,wed`, `weekdays`, `weekends` | On those days of the week. |
+| `15th`, `1st,15th` | On those days of the month. A shorter month uses its last day. |
 
-Intervals count from the item's first due day (or the day the post was written), so a monthly series on the 31st lands on the 30th in April and the 31st again in May.
+Repeats count from the first due day (or the day the post was written). A monthly to-do on the 31st lands on the 30th in April and on the 31st again in May.
 
 ## Symbol shorthand
 
-With <UiLabel>Symbol shorthand</UiLabel> on (Settings › Reading & Writing), markers at the very start of a post set its [symbols](/docs/guides/posts/symbols) and are removed from its text. Each marker is followed by a space; they stack.
+With <UiLabel>Symbol shorthand</UiLabel> on (Settings › Reading & Writing), a sign at the very start of a post gives it a [symbol](/docs/guides/posts/symbols) and is removed from the text. Each sign is followed by a space, and they can stack.
 
-| Marker | Symbol |
+| Sign | Symbol |
 |---|---|
 | `. ` | Task |
 | `o ` | Event |
@@ -213,32 +217,31 @@ With <UiLabel>Symbol shorthand</UiLabel> on (Settings › Reading & Writing), ma
 
 In the composer's [free compose](/docs/guides/composer#free-compose) mode:
 
-- Every non-empty line is one post; blank lines are skipped. `\r\n` line endings are fine.
+- Every line with text is one post. Blank lines are skipped.
 - A leading `-` or `*` followed by a space is a bullet and is removed. A bare `-` is an empty bullet and is skipped. `1. …`, `-5` and `**bold**` stay as text.
-- Each tab, or each two spaces, of indentation is one level; a leftover single space rounds down. A line replies to the closest line above it at a lower level. Lines at the left edge chain into the main thread.
+- Each tab, or each two spaces, of indent is one level down. A line replies to the closest line above it that is less indented. Lines at the left edge join the main thread.
 
 ## Character count
 
-A post holds at most **280 visible characters**, counted on what a reader sees:
+A post holds at most **280 visible characters**. Only what a reader sees is counted.
 
 | Counts | Does not count |
 |---|---|
-| Text, including inside marks | Mark delimiters and escape backslashes |
-| Inline code and code block text | Code fences and the language tag |
-| A wikilink's target, with trailing punctuation | The `[[` `]]` brackets |
-| A hashtag, with its `#` | |
+| Text, including inside marks | The marks themselves and escape backslashes |
+| Code in a line and in a block | The three backticks and the language word |
+| The target of a link to a post, with punctuation after it | The `[[` `]]` brackets |
+| A tag, with its `#` | |
 | A web address as written | |
-| | An embed (only punctuation after it counts) |
+| | A post inside a post (only punctuation after it counts) |
 
-Surrounding spaces are trimmed before counting.
+Spaces at the start and end are not counted.
 
-## Not supported
+## What is not supported
 
-Headings, numbered or bulleted lists (other than to-dos and free compose lines), tables, block quotes, images in the text and `[text](url)` links are shown as plain text. When an agent writes Markdown, it is reduced the same way: headings become their text, bullets become `-`, links keep their text and address, and blank-line runs collapse.
+Headings, numbered or bulleted lists (other than to-dos and free compose lines), tables, quotations, pictures inside the text and `[text](url)` links show as plain text. When an agent writes in Markdown, it is reduced the same way: headings become their text, bullets become `-`, links keep their text and address, and runs of blank lines shrink to one.
 
-## Related
-
-- [Composer](/docs/guides/composer)
-- [Formatting](/docs/guides/composer/formatting)
-- [Checklists and to-dos](/docs/guides/composer/checklists-and-todos)
-- [Links between posts](/docs/guides/posts/links)
+<NextSteps>
+<NextStep href="/docs/guides/composer/formatting" />
+<NextStep href="/docs/guides/composer/checklists-and-todos" />
+<NextStep href="/docs/guides/posts/links" />
+</NextSteps>

@@ -1,0 +1,169 @@
+[
+ {
+  "id": "composer-day",
+  "page": "tutorials/capture-your-thinking.mdx",
+  "subject": "The Timeline at the end of the tutorial: the scheduled-post toast, and a drawing, a voice note and a checklist at the top of the stream.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Afternoon reading plan\n[ ] Reread Ethics, part II ^today !! &desk ~1h\n  [ ] Note three definitions ^today\n[ ] Reply to Spinoza's post on substance ^tomorrow\n[ ] Water the plants ^^weekly &home"
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "command",
+    "key": "new_voice_note"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "import",
+    "paths": [
+     "voice-note.wav"
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "click",
+    "x": 715,
+    "y": 287
+   },
+   {
+    "do": "type",
+    "text": "First thoughts on the definitions"
+   },
+   {
+    "do": "click",
+    "label": "Post voice note"
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "command",
+    "key": "new_drawing"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "drag",
+    "x": 550,
+    "y": 330,
+    "toX": 600,
+    "toY": 300
+   },
+   {
+    "do": "drag",
+    "x": 600,
+    "y": 300,
+    "toX": 650,
+    "toY": 330
+   },
+   {
+    "do": "drag",
+    "x": 650,
+    "y": 330,
+    "toX": 600,
+    "toY": 380
+   },
+   {
+    "do": "drag",
+    "x": 600,
+    "y": 380,
+    "toX": 550,
+    "toY": 330
+   },
+   {
+    "do": "drag",
+    "x": 650,
+    "y": 330,
+    "toX": 780,
+    "toY": 290
+   },
+   {
+    "do": "drag",
+    "x": 600,
+    "y": 380,
+    "toX": 700,
+    "toY": 460
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 564
+   },
+   {
+    "do": "type",
+    "text": "One substance, two attributes"
+   },
+   {
+    "do": "click",
+    "label": "Post drawing"
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Can a prediction be wrong in the way a belief can? [[post_1]]"
+   },
+   {
+    "do": "click",
+    "label": "Schedule…"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "label": "Tomorrow at 9:00"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 956,
+    "y": 613
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-day-timeline",
+    "of": "window"
+   },
+   {
+    "do": "wait",
+    "target": "notification",
+    "state": "gone"
+   }
+  ]
+ }
+]

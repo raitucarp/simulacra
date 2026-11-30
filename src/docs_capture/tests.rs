@@ -56,3 +56,23 @@ fn waits_and_pictures_read_their_parameters() {
     assert!(matches!(&steps[4], Step::Picture(picture) if picture.frame == Frame::Region([1.0, 2.0, 3.0, 4.0]) && picture.crop == [0.0, 0.0, 5.0, 0.0]));
     assert!(matches!(&steps[5], Step::Picture(picture) if matches!(picture.frame, Frame::Element(_)) && picture.padding == 8.0));
 }
+
+#[test]
+fn an_import_names_sample_files_and_typed_text_may_name_their_folder() {
+    let list = shots(
+        r#"[ { "id": "i", "subject": "x", "ai": true, "actions": [ { "do": "import", "paths": ["no-such-sample.md"] },
+               { "do": "type", "text": "{files}/picture.png" }, { "do": "snapshot", "id": "i" } ] },
+             { "id": "plain", "subject": "x", "actions": [ { "do": "snapshot", "id": "p" } ] } ]"#,
+    );
+    assert!(list[0].ai && !list[1].ai);
+    assert!(problems(&list).join("\n").contains("no sample file no-such-sample.md"));
+    let (Step::Call(spec, imported), Step::Call(_, typed)) = (step(&list[0].actions[0]).expect("a step"), step(&list[0].actions[1]).expect("a step")) else { panic!("two calls") };
+    assert_eq!(spec.name, "files.import");
+    let (mut imported, mut typed) = (imported.0, typed.0);
+    super::files::resolve(spec.name, &mut imported);
+    super::files::resolve("input.type", &mut typed);
+    let path = imported["paths"][0].as_str().expect("a path");
+    assert!(std::path::Path::new(path).is_absolute() && path.ends_with("no-such-sample.md"), "{path}");
+    let text = typed["text"].as_str().expect("text");
+    assert!(text.ends_with("/docs/capture/files/picture.png") && !text.contains('{') && !text.contains('\\'), "{text}");
+}

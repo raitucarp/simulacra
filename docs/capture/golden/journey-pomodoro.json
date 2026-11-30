@@ -1,7 +1,6 @@
 {"elements": [
 {"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
-{"bounds":[320.0,883.0,152.0,24.0],"label":"Pomodoro settings","path":"gpui_base::button::Button/journey-open-settings","role":"button"},
-{"bounds":[808.0,521.0,63.0,24.0],"label":"Start","path":"gpui_base::button::Button/pomodoro-toggle","role":"button"},
+{"bounds":[808.0,547.0,63.0,24.0],"label":"Start","path":"gpui_base::button::Button/pomodoro-toggle","role":"button"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},

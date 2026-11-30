@@ -26,4 +26,12 @@ pub(super) const METHODS: &[MethodSpec] = &[
         Ty::Obj("Ack"),
         rest(Verb::Put, "/fixtures/{name}"),
     ),
+    mutation(
+        "files.import",
+        "Imports files as if they were dropped on the window: into the open composer as attachments, otherwise through the import sheet. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH.",
+        Side::Main,
+        &[req("paths", Ty::List(&Ty::Str), "Absolute paths of the files.")],
+        Ty::Obj("Ack"),
+        rest(Verb::Post, "/files/imports"),
+    ),
 ];

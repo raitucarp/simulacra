@@ -1,0 +1,133 @@
+[
+ {
+  "id": "calibration-tutorial",
+  "page": "guides/insights/calibration.mdx",
+  "subject": "Calibration with one open prediction, then with it resolved.",
+  "fixture": "empty",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Predicting the next word is not understanding."
+   },
+   {
+    "do": "click",
+    "label": "Post",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "click",
+    "x": 733,
+    "y": 197
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Study"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Terms and confidence"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Set a credence…"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 553,
+    "y": 384
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 370,
+    "y": 463
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 925,
+    "y": 161
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 850
+   },
+   {
+    "do": "wait",
+    "ms": 900
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-calibration-empty",
+    "of": "region",
+    "region": [
+     256,
+     196,
+     1168,
+     462
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1276,
+    "y": 532
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-tutorial-calibration",
+    "of": "region",
+    "region": [
+     256,
+     192,
+     1168,
+     660
+    ]
+   }
+  ]
+ }
+]

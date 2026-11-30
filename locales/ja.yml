@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "モデルはちょうどこのフィ
 forge.field.engine_max_tool_steps: "ツールラウンド"
 forge.explain.engine_max_tool_steps.what: "投稿を書く前に、エージェントがツール呼び出しを何ラウンドできるか。"
 forge.explain.engine_max_tool_steps.effect: "ラウンドが多いほど深く調べられますが、投稿ごとに時間がかかります。"
-forge.issue.engine_credential_missing: "このエンジン用の %{service} のキーがまだ保存されていません。"
+forge.issue.engine_credential_missing: "このエンジン用の %{value} のキーがまだ保存されていません。"
 forge.issue.engine_credential_gone: "このエンジンが使うキーが削除されました。"
 forge.issue.engine_url_empty: "カスタムリクエスト、画像サーバー、またはツールに URL がありません。"
 forge.issue.engine_body_invalid: "ボディのテンプレートが正しい JSON ではありません：%{value}"

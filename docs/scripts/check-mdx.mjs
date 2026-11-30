@@ -21,7 +21,10 @@ const shotsDir = join(root, 'capture/shots');
 if (existsSync(shotsDir)) {
   for (const name of readdirSync(shotsDir).filter((n) => n.endsWith('.json'))) {
     try {
-      for (const shot of JSON.parse(readFileSync(join(shotsDir, name), 'utf8'))) shotIds.add(shot.id);
+      for (const shot of JSON.parse(readFileSync(join(shotsDir, name), 'utf8'))) {
+        shotIds.add(shot.id);
+        for (const action of shot.actions ?? []) if (action.do === 'snapshot') shotIds.add(action.id);
+      }
     } catch (error) {
       console.error(`✗ capture/shots/${name}: ${error.message}`);
       process.exitCode = 1;

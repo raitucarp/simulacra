@@ -1,0 +1,11 @@
+{
+  "title": "Journey",
+  "icon": "Compass",
+  "pages": [
+    "levels-and-classes",
+    "quests",
+    "badges-and-trophies",
+    "pomodoro",
+    "forest-and-calendar"
+  ]
+}

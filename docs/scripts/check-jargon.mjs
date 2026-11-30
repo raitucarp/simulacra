@@ -1,5 +1,5 @@
 // Looks for words ordinary readers do not know (scripts/jargon.json) in the pages. The app's own
-// labels (<UiLabel>), keys, code blocks, addresses and file paths are left alone.
+// labels (<UiLabel>), the names of the example data, keys, code blocks, addresses and file paths are left alone.
 // Usage: node scripts/check-jargon.mjs [--list] [--strict]      Reports; fails only with --strict.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,10 +20,11 @@ function prose(text) {
   return text
     .replace(/^```[\s\S]*?^```/gm, blank)
     .replace(/<UiLabel>[\s\S]*?<\/UiLabel>/g, blank)
+    .replace(/Distributed Systems & Rust|Async Runtimes & Lockless Channels/g, blank)
     .replace(/<(?:Kbd|Shortcut)\b[^>]*?(?:\/>|>[^<]*<\/Kbd>)/g, blank)
     .replace(/`[^`\n]*`/g, blank)
     .replace(/\]\([^)]*\)/g, blank)
-    .replace(/\b(?:href|id|src|name|items|value|keys)=(?:"[^"]*"|\{[^}]*\})/g, blank)
+    .replace(/\b(?:alt|href|id|src|name|items|value|keys|illustration)=(?:"[^"]*"|\{[^}]*\})/g, blank)
     .replace(/https?:\/\/[^\s)"'<>]+/g, blank)
     .replace(/<\/?[A-Za-z][\w.]*/g, blank);
 }

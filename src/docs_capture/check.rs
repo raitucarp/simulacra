@@ -65,6 +65,7 @@ fn names(method: &str, params: &Params) -> Option<String> {
         "post.reveal" => unknown("id", is_post, "post"),
         "composer.open" => unknown("post", is_post, "post"),
         "input.type" | "input.key" => None, // any text, any chord
+        "files.import" => Some(super::files::missing(&params.0)).filter(|gone| !gone.is_empty()).map(|gone| format!("no sample file {} in docs/capture/files", gone.join(", "))),
         _ if method.starts_with("input.") || method == "menu.open" || method == "wait.element" => query_problem(&params.0),
         _ => None,
     }

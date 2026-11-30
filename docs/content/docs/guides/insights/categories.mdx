@@ -1,16 +1,20 @@
 ---
 title: Categories
-description: View the network as a category, with kinds of items as objects and typed relations as arrows, and see which two-step paths are common and which close into squares.
+description: See which kinds of items relate to which, by what relation, and which two-step paths are common or close into squares.
 icon: GitCompareArrows
+level: expert
+illustration: spot/ideas
 ---
 
-Categories draws the network's grammar rather than its items: which kinds of things relate to which, by what relation, and how relations chain. It is category theory made concrete: objects are the kinds of items, arrows are their typed relations, and following one relation after another composes them.
+Categories draws the grammar of your network rather than its items: which kinds of things relate to which, by what relation, and how relations chain. Think of a map of roads between four towns, where you read how the towns connect and not what is inside them.
 
-<Screenshot id="insights-categories" alt="The Categories tab with the schema diagram of four objects and labelled arrows, the composition list and squares" caption="The category of relations of a network." />
+<Screenshot id="insights-categories" alt="The Categories tab with a diagram of four kinds of item and labelled arrows, the composition list and squares" caption="The relations of a network, kind to kind." />
 
-## Category of relations
+## The relations
 
-The diagram has four objects, each sized and labelled with its count: <UiLabel>Thoughts</UiLabel> in the middle, <UiLabel>Documents</UiLabel> to the right, <UiLabel>Concepts</UiLabel> below and <UiLabel>People</UiLabel> to the left, in the Mind Graph's colours. Each arrow is one type of relation between two kinds, labelled with its name and how many such relations exist, for example `replies to · 12`. Relations from a kind to itself, such as a thought replying to a thought, are loops stacked above the object. Hover an object to highlight its arrows and fade the rest.
+The diagram has four kinds, each sized and labelled with its count: <UiLabel>Thoughts</UiLabel> in the middle, <UiLabel>Documents</UiLabel> to the right, <UiLabel>Concepts</UiLabel> below and <UiLabel>People</UiLabel> to the left, in the Mind Graph's colours.
+
+Each arrow is one type of relation between two kinds, labelled with its name and how many there are, for example `replies to · 12`. A relation from a kind to itself, such as a thought replying to a thought, is a loop above the kind. Hover a kind to highlight its arrows and fade the rest.
 
 | Arrow | From → to | Comes from |
 |---|---|---|
@@ -23,31 +27,32 @@ The diagram has four objects, each sized and labelled with its count: <UiLabel>T
 | <UiLabel>is about</UiLabel> | Thoughts → Concepts | A hashtag. |
 | <UiLabel>mentions</UiLabel> | Thoughts → People | An `@mention`. |
 
-The summary counts objects, relations and relation types; the card adds that every item also has its identity (the empty path), which is what makes this a category.
+The sentence counts the kinds, the relations and the types of relation. The card adds that every item also stands in relation to itself, which is what lets the picture be read as a complete system.
 
-## Composition of relations
+## Two steps in a row
 
-Two relations compose when the end of one is the start of the other: a person *writes* a thought that *is about* a concept gives the path "writes, then is about". The <UiLabel>Composition of relations</UiLabel> list ranks the ten most common two-step paths. Each row shows how many such paths there are and, after the dot, the share whose two ends are also related directly.
+Two relations chain when the end of one is the start of the next. A person *writes* a thought that *is about* a concept: "writes, then is about". The <UiLabel>Composition of relations</UiLabel> list ranks the ten most common two-step paths. Each row shows how many there are and, after the dot, the share whose two ends are also related directly.
 
-A high share says the shortcut is usually there already: the two ends are linked directly as well. A low share points at connections that exist only through the middle step, which are good places to add a direct link if it matters.
+A high share says the shortcut is usually there already. A low share points at connections that exist only through the middle step. These are good places to add a direct link, if it matters to you.
 
 ## Squares
 
-A square is two different two-step paths between the same pair of items, `x → y → z` and `x → y′ → z`. The <UiLabel>Squares</UiLabel> card lists up to eight examples:
+A square is two different two-step routes between the same pair of items, `x → y → z` and `x → y′ → z`. The <UiLabel>Squares</UiLabel> card lists up to eight examples.
 
 | Badge | Meaning |
 |---|---|
-| <UiLabel>Same relations</UiLabel> | Both routes carry the same relations (the square commutes in type). |
+| <UiLabel>Same relations</UiLabel> | Both routes use the same relations. |
 | <UiLabel>Different relations</UiLabel> | The routes use different relations to reach the same place. |
 
-Click a square to open the item it starts from. The summary counts both kinds.
+Click a square to open the item it starts from. The sentence counts both kinds.
 
-## Tips and limits
+## Good to know
 
-- Without any relation in the period, the tab shows <UiLabel>No relations yet</UiLabel>: replies, quotes, links and concepts become the arrows.
+- Without any relation in the period you see <UiLabel>No relations yet</UiLabel>. Replies, quotes, links and concepts become the arrows.
 - To keep large networks quick, at most two million two-step paths are counted.
 
-## Related
-
-- [Nodes and links](/docs/guides/mind-graph/nodes-and-links): the relations behind the arrows.
-- [Network](/docs/guides/insights/network): the same relations as one graph.
+<NextSteps>
+<NextStep href="/docs/guides/mind-graph/nodes-and-links" />
+<NextStep href="/docs/guides/insights/network" />
+<NextStep href="/docs/guides/insights/symmetry" />
+</NextSteps>

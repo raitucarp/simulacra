@@ -13,7 +13,6 @@ use gpui_kit::component::button::ButtonVariant;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::WindowExt;
 use gpui_kit::*;
-use jiff::Timestamp;
 use rust_i18n::t;
 
 impl AppView {
@@ -42,7 +41,7 @@ impl AppView {
 
     /// Sets post `id` to delete itself `after` from now (`None` keeps it).
     pub(in crate::ui::features::shell) fn set_auto_delete(&mut self, id: &PostId, after: Option<DeleteAfter>, window: &mut Window, cx: &mut Context<Self>) {
-        let at = after.map(|after| after.delete_at(Timestamp::now()));
+        let at = after.map(|after| after.delete_at(crate::time::now()));
         match self.state.set_auto_delete(id, at) {
             Ok(()) => {
                 let text = at.map_or_else(|| tr("data.auto_delete.cleared"), |at| t!("data.auto_delete.set", when = format_time(at)).to_string());

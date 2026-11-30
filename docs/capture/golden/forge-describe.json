@@ -1,0 +1,14 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[1392.0,66.0,32.0,32.0],"description":"Close the forge","path":"gpui_base::button::Button/forge-start-close","role":"button"},
+{"bounds":[396.0,128.0,230.0,20.0],"label":"Search palettes…","path":"input/input-state","placeholder":"Search palettes…","role":"text_input","value":""},
+{"bounds":[1137.0,449.0,287.0,32.0],"label":"Fill in the sheet","path":"gpui_base::button::Button/forge-describe-go","role":"button"},
+{"bounds":[1404.0,144.0,20.0,20.0],"description":"Hide Mnemo","path":"gpui_base::button::Button/forge-guide-hide","role":"button"},
+{"bounds":[1142.0,318.0,277.0,116.0],"label":"e.g. A retired lighthouse keeper from Flores who reads Spinoza, loves bad puns and distrusts easy answers.","path":"input/input-state#2","placeholder":"e.g. A retired lighthouse keeper from Flores who reads Spinoza, loves bad puns and distrusts easy answers.","role":"multiline_text_input","value":""},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

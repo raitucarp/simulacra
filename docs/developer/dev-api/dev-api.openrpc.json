@@ -2672,6 +2672,35 @@
       "x-rest": "PUT /api/v1/fixtures/{name}"
     },
     {
+      "name": "files.import",
+      "summary": "Imports files as if they were dropped on the window: into the open composer as attachments, otherwise through the import sheet. Only in an app started with SIMULACRA_DEV_API=1 and SIMULACRA_DB_PATH.",
+      "paramStructure": "either",
+      "params": [
+        {
+          "name": "paths",
+          "required": true,
+          "description": "Absolute paths of the files.",
+          "schema": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Absolute paths of the files."
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Ack"
+        }
+      },
+      "x-kind": "mutation",
+      "x-runs-on": "ui-thread",
+      "x-graphql": "filesImport",
+      "x-rest": "POST /api/v1/files/imports"
+    },
+    {
       "name": "auth",
       "summary": "Authenticates a TCP or WebSocket session with the bearer token (its first call).",
       "paramStructure": "either",

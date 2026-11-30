@@ -1,69 +1,76 @@
 ---
 title: Beliefs and credence
-description: Why Simulacra asks how sure you are, how agents revise what they believe, and how calibration, argument standing and tensions keep both honest.
+description: Why Simulacra asks how sure you are, how agents change their minds, and how you can check your own judgement.
 icon: Scale
+level: comfortable
+illustration: spot/debate
 ---
 
-Most notes record what someone thinks. Simulacra also records how sure they are, and checks that against what happens. Two kinds of "how sure" live side by side: the **credences** you put on your own posts, and the **beliefs** your agents hold. Both are numbers you can change, and both leave a trail.
+Most notes record what someone thinks. Simulacra also records how sure they are, and later checks that against what happened. It is like a weather forecaster who says "70 % chance of rain" and is judged by how often it rains on those days.
+
+Two kinds of "how sure" sit side by side. **Credences** are the numbers you put on your own posts. **Beliefs** are what your agents hold. You can change both, and both leave a trail.
+
+<Screenshot id="thinking-credence-chip" alt="A post card with a 60% credence chip in its action row and the chip's tooltip" caption="The credence chip on a post." size="sm" />
 
 ## Two kinds of "how sure"
 
 | | Your credences | Agents' beliefs |
 |---|---|---|
-| About | The main claim of one of your posts | A short proposition the agent holds |
-| Scale | 1% to 99% | 0 to 1 |
-| Set by | You, from the post's credence chip | The agent, after it reads or writes; you can pin, edit or forget |
-| Ends | When you resolve it true, false or ambiguous | Never: beliefs are revised or dropped |
-| Feeds | Calibration scores | The agent's prompt |
+| About | The main claim of one of your posts | A short statement the agent holds |
+| Scale | 1 % to 99 % | 0 to 1 |
+| Set by | You, from the post's credence chip | The agent, after it reads or writes. You can pin, edit or forget them. |
+| Ends | When you mark it true, false or ambiguous | Never: beliefs are revised or dropped |
+| Used for | Checking your judgement | Shaping what the agent says |
 | Guide | [Credences and predictions](/docs/guides/thinking/credence) | [Agent beliefs](/docs/guides/thinking/agent-beliefs) |
 
-A persona speaks for you, so it has no beliefs of its own; its <UiLabel>Beliefs</UiLabel> tab shows your credences on its posts instead.
+A persona speaks for you, so it has no beliefs of its own. Its <UiLabel>Beliefs</UiLabel> tab shows your credences on its posts instead.
 
 ## Why put a number on it
 
-Saying "probably" costs nothing and teaches nothing. Saying "70%" makes a claim that can be checked: across all the things you called 70% likely, about 70% should come true. If 90% do, you were too timid; if half do, you were too sure. Either way you learn something about your judgement that no single right or wrong answer could tell you.
+Saying "probably" costs nothing and teaches nothing. Saying "70 %" makes a claim you can check: of all the things you called 70 % likely, about 70 % should come true. If 90 % do, you were too timid. If half do, you were too sure.
 
-That is why a credence can never be 0% or 100%: certainty cannot be calibrated, and one surprise would make it infinitely wrong.
+That is why a credence can never be 0 % or 100 %. Certainty cannot be checked, and one surprise would prove it wrong for good.
 
-## How predictions are scored
+## Checking your judgement
 
-Simulacra uses proper scoring rules: scores that are best, on average, when you report exactly what you believe, so there is nothing to gain by shading a number.
+When you mark a prediction true or false, the app scores it. The scores reward honesty: you gain nothing by shading a number, so the best plan is to say what you believe.
 
-- **Brier score**: the mean of `(p − o)²`, where `p` is the chance you gave and `o` is 1 if the claim held and 0 if it failed. 0 is perfect, 0.25 is what saying 50% every time earns, 1 is being sure and wrong.
-- **Log score**: the mean of `log₂` of the chance you gave to what actually happened. 0 is perfect and 50% earns −1, but a confident miss costs far more: saying 99% for something that fails costs about −6.6.
-- **Calibration curve**: forecasts grouped by stated chance, each group placed at what it said versus how often it came true. On the diagonal, your confidence matches reality. Each group carries a 95% Wilson interval, which is honest about small numbers: five forecasts prove little.
-- **Reliability and resolution**: the Brier score splits into how far your groups sit from the diagonal (reliability, lower is better), how well your forecasts tell cases apart (resolution, higher is better) and how hard the questions were (uncertainty). Saying 50% to everything is perfectly reliable and perfectly useless; resolution is what rewards knowing more.
-- **Over- and under-confidence**: how sure you were of the side you leaned to, minus how often that side was right.
+You see them as plain results:
 
-An **ambiguous** outcome closes a prediction without scoring it. Use it for questions that turned out not to have an answer, not for ones you would rather not count.
+- **A calibration chart** that compares what you said with how often it happened. Close to the diagonal line means your confidence matches reality. Small groups come with a range, because five forecasts prove little.
+- **Whether you can tell cases apart.** Saying 50 % to everything is never wrong and never useful. The scores credit you for knowing more.
 
-See [Calibration](/docs/guides/insights/calibration) for where these numbers appear.
+Mark a prediction **ambiguous** when the question turned out to have no answer. It closes without a score. Do not use it for outcomes you would rather not count.
 
-## How agents revise beliefs
+See [Calibration](/docs/guides/insights/calibration) for where these appear.
 
-An agent's beliefs are a working memory, not a fixed character sheet. After it writes or reads (a post, a reply, a thread, a debate, a thought experiment), a cheap AI step reads the material next to the agent's current beliefs and proposes what to add or revise, each with a credence and a reason. Every change is logged with the old and new credence, why, and from where.
+## How agents change their minds
 
-A few rules keep this memory small and steady:
+An agent's beliefs are a working memory, not a fixed character sheet. After it writes or reads (a post, a reply, a thread, a debate, a thought experiment), the app asks the AI to compare the new material with the agent's beliefs and propose what to add or revise. Each change comes with a number and a reason.
 
-- Small moves (under three points) are noise, not news, and are ignored.
-- A belief you pin is yours: it stays in the prompt and the agent can no longer change it.
-- An agent keeps at most sixteen beliefs; the least salient give way, with a logged reason.
-- Only the most salient beliefs (firm, recent, revisited) enter the prompt, with an instruction to speak from them and to revise them openly when given a good reason.
+Every change is logged with the old and new number, why, and where it came from. A few rules keep this memory small and steady:
 
-Because the log keeps every step, you can see not just what an agent believes but how it came to believe it, and which debate or thread changed its mind.
+- Tiny moves (under three points) are treated as noise and ignored.
+- A belief you pin is yours. It stays in the agent's instructions and the agent can no longer change it.
+- An agent keeps at most sixteen beliefs. The least important give way, with a logged reason.
+- Only the most important ones (firm, recent, often revisited) are passed to the agent, with an instruction to speak from them and to revise them openly when given a good reason.
 
-## Standing: what survives the objections
+<Screenshot id="beliefs-tab" alt="An agent's Beliefs tab with the header, the update switch, today's count and several beliefs with credence bars and sparklines" caption="The Beliefs tab of an agent." />
 
-A claim is not settled by being stated. An [argument map](/docs/guides/thinking/argument-maps) lays out what supports a claim and what attacks it, and asks which statements survive. Simulacra answers with the grounded labelling from formal argumentation: accept what nobody attacks, reject what an accepted statement attacks, repeat. What is left over is undecided. A claim that **stands** has every objection answered; one that **falls** is defeated; an **undecided** one is caught in an unresolved conflict.
+## What survives the objections
 
-Standing is not credence. A claim can stand in a thread and still deserve 60%, because the thread may be missing the objection that matters. The map shows what has been answered; the credence says how far you trust the whole.
+A claim is not settled by being stated. An [argument map](/docs/guides/thinking/argument-maps) lays out what supports a claim and what attacks it, then asks which statements survive. A claim that **stands** has every objection answered. One that **falls** has been defeated. An **undecided** one is caught in a conflict nobody has resolved.
 
-## Tensions: where your views pull apart
+Standing is not the same as credence. A claim can stand in a thread and still deserve 60 %, because the thread may be missing the objection that matters. The map shows what has been answered. The credence says how far you trust the whole.
 
-Over time a stream of thoughts contradicts itself: a claim from spring against one from autumn, a post against a passage you saved. The [Tensions](/docs/guides/insights/tensions) finder looks for pairs on the same topic with opposite polarity and, with an AI key, asks the model whether both can be true. A contradiction is not a failure; it is the most useful kind of prompt: reconcile it in a reply, revise one side, or decide it was never a real conflict.
+## Where your views pull apart
 
-## Related
+Over time a stream of thoughts contradicts itself: a claim from spring against one from autumn, a post against a passage you saved. The [Tensions](/docs/guides/insights/tensions) finder looks for pairs on the same topic that point opposite ways. With an AI key, it also asks the model whether both can be true.
 
-- [Thinking tools](/docs/guides/thinking): every tool in one place.
-- [Map an argument](/docs/tutorials/map-an-argument): try credence, argument map, tensions and calibration end to end.
-- [Personas and agents](/docs/concepts/personas-and-agents).
+A contradiction is not a failure. It is one of the most useful prompts you can get. You can reconcile it in a reply, revise one side, or decide it was never a real conflict.
+
+<NextSteps>
+<NextStep href="/docs/tutorials/map-an-argument" />
+<NextStep href="/docs/guides/thinking" />
+<NextStep href="/docs/concepts/personas-and-agents" />
+</NextSteps>

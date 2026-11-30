@@ -1,10 +1,12 @@
 ---
 title: Appearance
-description: Switch between dark, light and your system's mode, pick the theme used in each, and set reading comfort; every change shows at once.
+description: Switch between dark, light and your computer's mode, choose themes, text, drawings and motion. Every change shows at once.
 icon: Palette
+level: beginner
+illustration: settings/appearance
 ---
 
-Appearance is the **Appearance** category of Settings. It changes how the whole app looks: the dark or light mode, the theme of each mode, colours, typography and spacing. Every change is applied and saved the moment you make it.
+Appearance is the place to make the app comfortable for your eyes: dark or light, the colours of each, the size of the text, the style of the drawings, and how much moves on screen. Every change is applied and saved the moment you make it.
 
 <Screenshot id="appearance-pane" alt="Settings › Appearance: the READING COMFORT card, then APPEARANCE MODE with Dark, Light and System chips and the Dark theme and Light theme menus, then the THEME GALLERY" caption="Settings › Appearance." />
 
@@ -14,20 +16,22 @@ Appearance is the **Appearance** category of Settings. It changes how the whole 
 |---|---|
 | Left sidebar | The palette icon in the sidebar footer, beside **Settings**. |
 | Command palette | <UiLabel>Appearance</UiLabel>. |
-| Settings | **Appearance** in the rail. |
+| Settings | **Appearance** in the list of categories. |
 
-## Anatomy
+## What is on the page
 
 From top to bottom:
 
-1. **READING COMFORT** — <UiLabel>Reading width</UiLabel> and <UiLabel>Reduce motion</UiLabel> (below).
-2. **APPEARANCE MODE** — Dark, Light or System, and the theme each mode uses (below).
-3. **THEME GALLERY** — every theme as a live preview card. See [Themes](/docs/guides/appearance/themes).
-4. **CUSTOM THEME** — the colour editor and the contrast checks. See [Custom themes](/docs/guides/appearance/custom-themes).
-5. **TYPOGRAPHY & LAYOUT** — font family, text size, density, corners and the panel layout. See [Typography and layout](/docs/guides/appearance/typography-and-layout).
-6. **IMPORT & EXPORT** — themes as JSON, through the clipboard or a file. See [Custom themes](/docs/guides/appearance/custom-themes#import-and-export).
+1. **READING COMFORT:** <UiLabel>Reading width</UiLabel> and <UiLabel>Reduce motion</UiLabel> (below).
+2. **APPEARANCE MODE:** Dark, Light or System, and the theme each mode uses (below).
+3. **THEME GALLERY:** every theme as a live preview card. See [Themes](/docs/guides/appearance/themes).
+4. **CUSTOM THEME:** the colour editor and the contrast checks. See [Custom themes](/docs/guides/appearance/custom-themes).
+5. **TYPOGRAPHY & LAYOUT:** font, text size, spacing, corners and panel sizes. See [Typography and layout](/docs/guides/appearance/typography-and-layout).
+6. **IMPORT & EXPORT:** themes as a file or through the clipboard. See [Custom themes](/docs/guides/appearance/custom-themes#import-and-export).
+7. **ILLUSTRATIONS:** the art style of the app's drawings. See [Illustration packs](/docs/guides/appearance/illustration-packs).
+8. **GUIDES:** the help cards and ? marks. See [Help inside the app](/docs/guides/shell/guides-and-tour).
 
-The pane draws itself with the theme you are editing, so it changes as you click.
+The page draws itself with the theme you are editing, so it changes as you click.
 
 ## Appearance mode
 
@@ -37,22 +41,22 @@ The pane draws itself with the theme you are editing, so it changes as you click
 |---|---|
 | <UiLabel>Dark</UiLabel> | The theme picked in <UiLabel>Dark theme</UiLabel>. The default. |
 | <UiLabel>Light</UiLabel> | The theme picked in <UiLabel>Light theme</UiLabel>. |
-| <UiLabel>System</UiLabel> | <UiLabel>System follows your computer's light or dark setting and switches with it.</UiLabel> When your system changes mode, Simulacra follows at once. |
+| <UiLabel>System</UiLabel> | <UiLabel>System follows your computer's light or dark setting and switches with it.</UiLabel> When your computer changes mode, Simulacra follows at once. |
 
 The two menus below the chips choose the theme of each mode:
 
 | Menu | Lists | Default |
 |---|---|---|
-| <UiLabel>Dark theme</UiLabel> | Every dark theme, bundled then your own | Simulacra Midnight |
-| <UiLabel>Light theme</UiLabel> | Every light theme, bundled then your own | Graphite Light |
+| <UiLabel>Dark theme</UiLabel> | Every dark theme, bundled ones first, then your own | Simulacra Midnight |
+| <UiLabel>Light theme</UiLabel> | Every light theme, bundled ones first, then your own | Graphite Light |
 
-Picking a theme in the gallery also makes it the theme of its mode. If you pick a light theme while in Dark mode (or the other way round), the mode switches to match, so your pick stays on screen. If a mode's theme no longer exists (a deleted custom theme), that mode falls back to its default.
+Picking a theme in the gallery also makes it the theme of its mode. If you pick a light theme while in Dark mode (or the other way round), the mode switches to match, so your pick stays on screen. If a mode's theme no longer exists (a deleted custom theme), that mode goes back to its default.
 
-### The title bar toggle
+### The title bar button
 
-<Screenshot id="appearance-title-bar-toggle" alt="The appearance button in the title bar, a moon icon, with its tooltip Appearance: Dark (click for Light)" caption="The title bar toggle." size="sm" />
+<Screenshot id="appearance-title-bar-toggle" alt="The appearance button in the title bar, a moon icon, with its tooltip Appearance: Dark (click for Light)" caption="The title bar button." size="sm" />
 
-The title bar has a one-click toggle. Its icon shows the current mode: a moon for Dark, a sun for Light, a sun and moon for System. Each click moves to the next mode: Dark, then Light, then System, then Dark again. The tooltip names both: <UiLabel>Appearance: Dark (click for Light)</UiLabel>.
+The title bar has a one-click button. Its icon shows the current mode: a moon for Dark, a sun for Light, a sun and moon for System. Each click moves to the next mode: Dark, then Light, then System, then Dark again. The tooltip names both, for example <UiLabel>Appearance: Dark (click for Light)</UiLabel>.
 
 ## Switch to a light theme
 
@@ -70,7 +74,7 @@ In <UiLabel>Light theme</UiLabel>, choose for example **Rosé Pine Dawn**.
 <Step>
 ### Switch the mode
 
-Click <UiLabel>Light</UiLabel>, or <UiLabel>System</UiLabel> to follow your computer. The title bar toggle does the same in one click.
+Click <UiLabel>Light</UiLabel>, or <UiLabel>System</UiLabel> to follow your computer. The title bar button does the same in one click.
 </Step>
 </Steps>
 
@@ -78,16 +82,18 @@ Click <UiLabel>Light</UiLabel>, or <UiLabel>System</UiLabel> to follow your comp
 
 <Screenshot id="appearance-reading-comfort" alt="The READING COMFORT card with Reading width chips Narrow, Comfortable and Wide, and the Reduce motion switch" caption="READING COMFORT." size="md" />
 
-| Setting | Control | Options | Default | What it does |
-|---|---|---|---|---|
-| <UiLabel>Reading width</UiLabel> | Chips | <UiLabel>Narrow</UiLabel>, <UiLabel>Comfortable</UiLabel>, <UiLabel>Wide</UiLabel> | Comfortable | The widest a column of prose may grow. In 0.2.0 it sets the width of the Knowledge Vault's reader. |
-| <UiLabel>Reduce motion</UiLabel> | Switch | | Off | Replace fades and animations with instant changes. In 0.2.0 it applies to the pages of the Knowledge Vault and the journal. |
+| Setting | Options | Default | What it does |
+|---|---|---|---|
+| <UiLabel>Reading width</UiLabel> | <UiLabel>Narrow</UiLabel>, <UiLabel>Comfortable</UiLabel>, <UiLabel>Wide</UiLabel> | Comfortable | The widest a column of text may grow. It sets the width of the Knowledge Vault's reader. |
+| <UiLabel>Reduce motion</UiLabel> | Switch | Off | Replaces fades and animations with instant changes, in the whole app. |
 
-These two are preferences like the rest of Settings: <UiLabel>Reset all settings</UiLabel> resets them. The theme, colours and typography below are not affected by that reset.
+With <UiLabel>Reduce motion</UiLabel> on, the app stops animating: screens, menus, cards, the Journey and its celebrations all change at once instead of moving. Switch it on if movement distracts you or makes you uneasy.
+
+These two behave like the rest of Settings: <UiLabel>Reset all settings</UiLabel> puts them back. The theme, colours and typography are not touched by that reset.
 
 ## Emoji
 
-Emoji in reactions, the emoji picker and the clap button are drawn as text with your system's colour emoji font; Simulacra bundles none.
+Emoji in reactions, the emoji picker and the clap button are drawn with your computer's own colour emoji font. Simulacra bundles none.
 
 | System | Colour emoji |
 |---|---|
@@ -95,17 +101,16 @@ Emoji in reactions, the emoji picker and the clap button are drawn as text with 
 | macOS 11 and later | Apple Color Emoji. |
 | Linux | Needs the **Noto Color Emoji** font (`fonts-noto-color-emoji` on Debian and Ubuntu). Without it emoji are one-colour shapes or empty boxes. |
 
-The picker offers emoji up to Emoji 15.0, the newest version every supported system's font covers.
+The picker offers emoji up to Emoji 15.0, the newest version that every supported system's font covers.
 
-## Tips and limits
+## Good to know
 
-- **Saved with the vault.** The theme settings live in your vault, so a backup or snapshot brings them back. An [export bundle](/docs/guides/data/export) includes them in `settings.json`.
-- **Tints follow the theme.** The six post tints (Amber, Rose, Sky, Mint, Violet, Slate) take their colours from the active theme, so they change with it.
-- **Illustrations follow the theme** too: they are redrawn in the new colours.
+- **Saved with the vault.** Theme settings live in your vault, so a backup or snapshot brings them back. An [export bundle](/docs/guides/data/export) includes them in `settings.json`.
+- **Tints follow the theme.** The six post tints (Amber, Rose, Sky, Mint, Violet, Slate) take their colours from the active theme.
+- **Drawings follow the theme** too: they are redrawn in the new colours.
 
-## Related
-
-- [Themes](/docs/guides/appearance/themes)
-- [Custom themes](/docs/guides/appearance/custom-themes)
-- [Typography and layout](/docs/guides/appearance/typography-and-layout)
-- [Icon sets](/docs/guides/appearance/icon-sets)
+<NextSteps>
+<NextStep href="/docs/guides/appearance/themes" />
+<NextStep href="/docs/guides/appearance/illustration-packs" />
+<NextStep href="/docs/guides/appearance/typography-and-layout" />
+</NextSteps>

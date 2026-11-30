@@ -1,0 +1,1785 @@
+[
+ {
+  "id": "graph-parts",
+  "page": "guides/mind-graph/index.mdx",
+  "subject": "The Mind Graph: its header, legend, a selected thought with its neighbours lit, and the details bar.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "mind_graph"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "graph-header",
+    "of": "region",
+    "region": [
+     256,
+     54,
+     1168,
+     80
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "graph-legend",
+    "of": "region",
+    "region": [
+     256,
+     150,
+     1168,
+     42
+    ]
+   },
+   {
+    "do": "click",
+    "x": 880,
+    "y": 430
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "graph-selected",
+    "of": "region",
+    "region": [
+     270,
+     193,
+     1141,
+     622
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "graph-details-bar",
+    "of": "region",
+    "region": [
+     256,
+     826,
+     1168,
+     58
+    ]
+   }
+  ]
+ },
+ {
+  "id": "graph-empty",
+  "page": "guides/mind-graph/index.mdx",
+  "subject": "The Mind Graph of an empty vault.",
+  "fixture": "empty",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "mind_graph"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "graph-empty",
+    "of": "region",
+    "region": [
+     256,
+     150,
+     1168,
+     736
+    ]
+   }
+  ]
+ },
+ {
+  "id": "graph-mini",
+  "page": "guides/mind-graph/index.mdx",
+  "subject": "The Mind Graph section of the right sidebar.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "click",
+    "target": "toggle-right-sidebar-btn"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "graph-mini",
+    "of": "region",
+    "region": [
+     1120,
+     94,
+     320,
+     242
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-header-filter",
+  "page": "guides/insights/index.mdx",
+  "subject": "The Insights header with its tabs, and the filter bar.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-header-tabs",
+    "of": "region",
+    "region": [
+     256,
+     50,
+     1168,
+     140
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-filter-bar",
+    "of": "region",
+    "region": [
+     256,
+     196,
+     1168,
+     100
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-empty",
+  "page": "guides/insights/index.mdx",
+  "subject": "Insights of an empty vault.",
+  "fixture": "empty",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-empty",
+    "of": "region",
+    "region": [
+     256,
+     196,
+     1168,
+     381
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-network",
+  "page": "guides/insights/network.mdx",
+  "subject": "The Network tab scrolled to its Network card.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 390,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -470
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-network",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "insights-network-tip",
+  "page": "guides/insights/network.mdx",
+  "subject": "The tooltip of a hovered network node.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 390,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "x": 823,
+    "y": 725
+   },
+   {
+    "do": "wait",
+    "ms": 900
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-network-tooltip",
+    "of": "region",
+    "region": [
+     772,
+     696,
+     350,
+     215
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-network-picked",
+  "page": "guides/insights/network.mdx",
+  "subject": "The ranking with its first row picked.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 390,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -3000
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "x": 715,
+    "y": 564
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -3000
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-network-picked",
+    "of": "region",
+    "region": [
+     256,
+     515,
+     1168,
+     360
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-sets",
+  "page": "guides/insights/sets.mdx",
+  "subject": "The Sets tab: Venn diagram with a tooltip, UpSet matrix and Jaccard table.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 462,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 523,
+    "y": 406
+   },
+   {
+    "do": "click",
+    "x": 869,
+    "y": 406
+   },
+   {
+    "do": "hover",
+    "x": 781,
+    "y": 574
+   },
+   {
+    "do": "wait",
+    "ms": 900
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-sets-venn",
+    "of": "region",
+    "region": [
+     256,
+     305,
+     1168,
+     500
+    ]
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "click",
+    "x": 692,
+    "y": 406
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-sets-upset",
+    "of": "region",
+    "region": [
+     256,
+     305,
+     1168,
+     500
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-sets-jaccard",
+    "of": "region",
+    "region": [
+     256,
+     750,
+     1168,
+     200
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-symmetry",
+  "page": "guides/insights/symmetry.mdx",
+  "subject": "The Symmetry tab.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 540,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -200
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-symmetry",
+    "of": "region",
+    "region": [
+     248,
+     115,
+     1192,
+     1085
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-categories",
+  "page": "guides/insights/categories.mdx",
+  "subject": "The Categories tab.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 632,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -200
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-categories",
+    "of": "region",
+    "region": [
+     248,
+     225,
+     1192,
+     865
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-activity",
+  "page": "guides/insights/activity.mdx",
+  "subject": "The Activity tab scrolled to its charts.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 843,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -280
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-activity",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "insights-activity-cards",
+  "page": "guides/insights/activity.mdx",
+  "subject": "The Weekly rhythm dial and the Agent traits radar.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 843,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "x": 479,
+    "y": 722
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-rhythm",
+    "of": "region",
+    "region": [
+     254,
+     636,
+     576,
+     455
+    ]
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-radar",
+    "of": "region",
+    "region": [
+     842,
+     636,
+     582,
+     455
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-calibration",
+  "page": "guides/insights/calibration.mdx",
+  "subject": "The Calibration tab.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 930,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-calibration",
+    "of": "region",
+    "region": [
+     248,
+     190,
+     1192,
+     790
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-tensions",
+  "page": "guides/insights/tensions.mdx",
+  "subject": "The Tensions tab and one pair card.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 1020,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 2500
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-tensions",
+    "of": "region",
+    "region": [
+     248,
+     200,
+     1192,
+     620
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-tension-card",
+    "of": "region",
+    "region": [
+     256,
+     384,
+     1168,
+     170
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-timeline",
+  "page": "guides/insights/timeline.mdx",
+  "subject": "The Concept timeline and the concept card of the first row.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 1126,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-timeline",
+    "of": "region",
+    "region": [
+     248,
+     300,
+     1192,
+     874
+    ]
+   },
+   {
+    "do": "click",
+    "x": 400,
+    "y": 849
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-timeline-detail",
+    "of": "region",
+    "region": [
+     830,
+     770,
+     594,
+     720
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-diversity",
+  "page": "guides/insights/diversity.mdx",
+  "subject": "The Viewpoint diversity tab.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 1257,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -200
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-diversity",
+    "of": "region",
+    "region": [
+     248,
+     285,
+     1192,
+     805
+    ]
+   }
+  ]
+ },
+ {
+  "id": "insights-readability",
+  "page": "guides/insights/readability.mdx",
+  "subject": "The Readability tab.",
+  "window": [
+   1440,
+   1500
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "insights"
+   },
+   {
+    "do": "click",
+    "x": 1375,
+    "y": 166
+   },
+   {
+    "do": "click",
+    "x": 564,
+    "y": 226
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 720,
+    "y": 450,
+    "deltaY": -200
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 8
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "insights-readability",
+    "of": "region",
+    "region": [
+     248,
+     115,
+     1192,
+     840
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thinking-menus",
+  "page": "guides/thinking/index.mdx",
+  "subject": "Think with AI > Understand.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p36",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Think with AI"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Understand"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-actions-menu",
+    "of": "menu",
+    "padding": 12
+   }
+  ]
+ },
+ {
+  "id": "thinking-menu-credence",
+  "page": "guides/thinking/credence.mdx",
+  "subject": "View submenu with credence.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p36",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Study"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-credence-menu",
+    "of": "menu",
+    "padding": 12
+   }
+  ]
+ },
+ {
+  "id": "beliefs-persona-shot",
+  "page": "guides/thinking/credence.mdx",
+  "subject": "Persona beliefs.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "personas"
+   },
+   {
+    "do": "click",
+    "x": 353,
+    "y": 142
+   },
+   {
+    "do": "click",
+    "x": 1036,
+    "y": 72
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "beliefs-persona",
+    "of": "region",
+    "region": [
+     620,
+     60,
+     740,
+     195
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beliefs-agent",
+  "page": "concepts/beliefs-and-credence.mdx",
+  "subject": "Agent beliefs.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 353,
+    "y": 142
+   },
+   {
+    "do": "click",
+    "x": 1036,
+    "y": 72
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "beliefs-tab",
+    "of": "region",
+    "region": [
+     620,
+     60,
+     740,
+     800
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beliefs-agent-empty",
+  "page": "guides/thinking/agent-beliefs.mdx",
+  "subject": "Agent beliefs empty.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 353,
+    "y": 260
+   },
+   {
+    "do": "click",
+    "x": 1036,
+    "y": 72
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "beliefs-empty",
+    "of": "region",
+    "region": [
+     620,
+     60,
+     740,
+     380
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thinking-chip",
+  "page": "concepts/beliefs-and-credence.mdx",
+  "subject": "Credence chip and tooltip.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p32"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 517,
+    "y": 560
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "role": "button",
+    "label": "60%",
+    "index": 0
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-credence-chip",
+    "of": "region",
+    "region": [
+     250,
+     640,
+     560,
+     175
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thinking-popover",
+  "page": "guides/thinking/credence.mdx",
+  "subject": "Credence popover.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p32"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 517,
+    "y": 560
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "60%",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-credence-popover-open",
+    "of": "region",
+    "region": [
+     338,
+     510,
+     342,
+     420
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thinking-hint",
+  "page": "guides/thinking/atomic-notes.mdx",
+  "subject": "Atomic hint.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "This changes everything. Studies show 70% of notes are never reread, and most links rot within a single year."
+   },
+   {
+    "do": "wait",
+    "ms": 3000
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-atomic-hint",
+    "of": "region",
+    "region": [
+     440,
+     372,
+     560,
+     148
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thinking-atomic",
+  "page": "guides/thinking/atomic-notes.mdx",
+  "subject": "Atomicity sheet.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p36",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Think with AI"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Understand"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Check atomicity"
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-atomic-sheet",
+    "of": "region",
+    "region": [
+     440,
+     86,
+     556,
+     478
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thinking-argument",
+  "page": "guides/thinking/argument-maps.mdx",
+  "subject": "Argument map built by hand.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "inspector-mode-menu"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as an argument map"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-argument-empty",
+    "of": "region",
+    "region": [
+     761,
+     38,
+     679,
+     265
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Add statement"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 812,
+    "y": 406
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Write the statement in a few words"
+   },
+   {
+    "do": "type",
+    "text": "Predicting words is not understanding them"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Save"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Add statement"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 867,
+    "y": 416
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Write the statement in a few words"
+   },
+   {
+    "do": "type",
+    "text": "A mirror reproduces light without feeling warmth"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Save"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Add statement"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1117,
+    "y": 495
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Write the statement in a few words"
+   },
+   {
+    "do": "type",
+    "text": "Understanding may just be very good prediction"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Save"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Add statement"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 867,
+    "y": 514
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Write the statement in a few words"
+   },
+   {
+    "do": "type",
+    "text": "A model of words is not a model of the world"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Save"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 914,
+    "y": 585
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1100,
+    "y": 303
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 873,
+    "y": 277
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 830,
+    "y": 566
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1100,
+    "y": 195
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 1100,
+    "y": 277
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "x": 914,
+    "y": 549
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 1100,
+    "y": 195
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-argument-editor",
+    "of": "region",
+    "region": [
+     776,
+     342,
+     648,
+     262
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1401,
+    "y": 379
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-argument-map",
+    "of": "region",
+    "region": [
+     761,
+     38,
+     679,
+     445
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-argument-list",
+    "of": "region",
+    "region": [
+     768,
+     355,
+     666,
+     115
+    ]
+   }
+  ]
+ },
+ {
+  "id": "beliefs-edit",
+  "page": "guides/thinking/agent-beliefs.mdx",
+  "subject": "Belief edit and log.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 353,
+    "y": 142
+   },
+   {
+    "do": "click",
+    "x": 1036,
+    "y": 72
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1213,
+    "y": 467
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 706,
+    "y": 524
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "snapshot",
+    "id": "beliefs-row-editing",
+    "of": "region",
+    "region": [
+     632,
+     383,
+     716,
+     195
+    ]
+   },
+   {
+    "do": "click",
+    "x": 666,
+    "y": 551
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 1277,
+    "y": 348
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "snapshot",
+    "id": "beliefs-history",
+    "of": "region",
+    "region": [
+     632,
+     262,
+     716,
+     320
+    ]
+   }
+  ]
+ },
+ {
+  "id": "thinking-resolved",
+  "page": "guides/thinking/credence.mdx",
+  "subject": "Resolved popover.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p32"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 517,
+    "y": 560
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "60%",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 497,
+    "y": 804
+   },
+   {
+    "do": "type",
+    "text": "The thread convinced me"
+   },
+   {
+    "do": "click",
+    "x": 372,
+    "y": 833
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "snapshot",
+    "id": "thinking-credence-popover-resolved",
+    "of": "region",
+    "region": [
+     338,
+     605,
+     342,
+     300
+    ]
+   }
+  ]
+ }
+]

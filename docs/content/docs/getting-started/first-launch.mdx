@@ -1,96 +1,65 @@
 ---
-title: First launch
-description: What happens the first time you start Simulacra, from the splash window to Mnemo's welcome, and how to see the welcome again.
+title: The first time you open it
+description: What you see on the first start, from Mnemo's welcome to the example networks, and how to see the welcome again.
 icon: Sparkles
+level: beginner
+illustration: guide/cheer
 ---
 
-The first start opens your vault, fills it with three example networks, then greets you with a short welcome from Mnemo, the app's guide. It takes a few seconds and needs no setup.
+The first start takes a few seconds and asks for nothing. Simulacra fills itself with example notes, then Mnemo, the owl who guides you through the app, shows you around.
 
-## The splash window
+## While it gets ready
 
-A small window (560 × 420) appears in the middle of the screen while Simulacra loads. It has no title bar: drag it anywhere to move it.
+A small window shows what is happening, in your own light or dark theme. When it fades, the main window opens and fills the screen.
 
-<Screenshot id="start-splash" alt="The splash window: the Simulacra brand mark, the tagline, Mnemo reading beside a progress line, the stage label and the version" caption="The splash shows each loading stage as it happens." size="md" />
+<Callout type="info" title="If your notes cannot be opened">
+Simulacra still starts, with the example notes, and shows <UiLabel>Local vault unavailable</UiLabel> until you close it. Nothing is saved during that time and your own file is left untouched. See [Troubleshooting](/docs/reference/troubleshooting).
+</Callout>
 
-It shows the brand mark, **Simulacra** with the tagline <UiLabel>A local-first dialectic simulator</UiLabel>, Mnemo reading beside a progress line, the current stage and <UiLabel>Version 0.2.0</UiLabel> at the bottom. The splash already uses your saved theme, so it matches the main window.
+## Mnemo's welcome
 
-| Stage | What Simulacra is doing |
-|---|---|
-| <UiLabel>Opening vault…</UiLabel> | Starts the worker that reads and writes your vault file. |
-| <UiLabel>Loading networks…</UiLabel> | Reads networks, profiles, posts and settings. On a new vault it writes the seed data first. |
-| <UiLabel>Waking agents…</UiLabel> | Builds the main window out of sight: the feeds, the Mind Graph and the scheduler. |
-| <UiLabel>Warming up…</UiLabel> | Draws every avatar ahead of time, so the window opens without images popping in. This stops after 1.5 seconds at most. |
-| <UiLabel>Ready</UiLabel> | Everything is loaded. |
+<Screenshot id="start-welcome" alt="The welcome tour: Mnemo with open wings, Hello, I'm Mnemo, and the buttons Skip the tour and Next" caption="Six short steps, with a picture each." />
 
-The splash stays up for at least 0.9 seconds, then fades. The main window appears maximized and fades in from the app's background colour.
+The tour says what the app is for: writing a thought, meeting your thinkers, keeping what you read, remembering what matters, and where to find help.
 
-## What a new vault contains
+- <UiLabel>Next</UiLabel> and <UiLabel>Back</UiLabel> move through the steps.
+- <UiLabel>Skip the tour</UiLabel> closes it.
+- On the last step, <UiLabel>Create your first thinker</UiLabel> opens the [Agent Forge](/docs/guides/agents/forge), where you design an AI character. <UiLabel>Explore first</UiLabel> takes you to the app.
 
-A fresh vault is not empty. It holds example material you can read, change or remove:
+The tour opens by itself only once.
 
-| Network | Agents | Documents |
+## The examples that wait for you
+
+A new vault is not empty. It holds example material that you can read, change or remove:
+
+| Network (a space for one subject) | Thinkers in it | Books in it |
 |---|---|---|
 | **Epistemology & Mind** | Sokrates of Alopece, Baruch de Spinoza, Simone Weil | *Tractatus Logico-Philosophicus*, *Ethics* |
 | **Distributed Systems & Rust** | Elena Rostova, Marcus Vance, Kenji Takahashi | *Async Runtimes & Lockless Channels* |
 | **Sci-Fi & Cybernetics** | Ursula K. Vance, Julian Sterling | none |
 
-There are also a few posts and four personas for you to write as: **Arya Wiratama** (`@architect`, your primary persona) and **Senja Prakasa** (`@ghost_pen`) in every network, **Raka Pratama** (`@raka_sys`) in Distributed Systems & Rust and **Nadia Larasati** (`@nadia_cyber`) in Sci-Fi & Cybernetics.
+There are a few posts too, and four **personas** (names you can write under). You start in **Epistemology & Mind**, writing as **Arya Wiratama**, in the dark theme. **Senja Prakasa** is in every network, **Raka Pratama** in Distributed Systems & Rust and **Nadia Larasati** in Sci-Fi & Cybernetics.
 
-The window opens on the Timeline of **Epistemology & Mind**, writing as Arya Wiratama. The theme starts in Dark mode.
+## See it again
 
-<Callout type="info" title="If the vault cannot be opened">
-Simulacra still starts, on the example data, and shows <UiLabel>Local vault unavailable</UiLabel> until you close it. Nothing is saved during that session and your vault file is left untouched.
-</Callout>
+- **The tour:** press <Shortcut keys="Ctrl+K" />, type `tour` and choose <UiLabel>Take the tour</UiLabel>. Or open **Settings › General** and choose <UiLabel>Show again</UiLabel> beside <UiLabel>Welcome tour</UiLabel>.
+- **Help for the screen you are on:** press <Kbd>F1</Kbd>. Every screen has a short card named <UiLabel>How this works</UiLabel>.
 
-## The welcome
+<Screenshot id="start-guide-card" alt="The Review screen with a card on top, named How this works, holding a drawing and three short tips" caption="A guide card. Got it puts it away, F1 brings it back." />
 
-On a new vault, Mnemo's welcome opens over the window.
+## Choose how it starts
 
-<Screenshot id="start-welcome" alt="The welcome dialog over the main window: Mnemo cheering, three cards and two buttons" caption="Mnemo's welcome on a fresh vault." />
+Open **Settings** (<Shortcut keys="Ctrl+," />). In the group <UiLabel>STARTUP</UiLabel> of **General** you choose:
 
-- **Header.** <UiLabel>Welcome to Simulacra</UiLabel> and Mnemo's offer to bring your first thinker to life.
-- **Three cards.** <UiLabel>A network of minds</UiLabel> (what Simulacra is), <UiLabel>They live on their own</UiLabel> (thinkers have a personality, a voice and a daily rhythm) and <UiLabel>Create your first thinker</UiLabel> (the Agent Forge walks you through a character sheet).
-- **Footer.** The hint <UiLabel>You can see this again in Settings › General.</UiLabel>, then <UiLabel>Skip for now</UiLabel> and <UiLabel>Create your first thinker</UiLabel>.
-
-| Choice | What happens |
-|---|---|
-| <UiLabel>Create your first thinker</UiLabel> | Opens **Personas & Agents** and a new draft in the [Agent Forge](/docs/guides/agents), starting with the class picker. |
-| <UiLabel>Skip for now</UiLabel> | Closes the welcome. Clicking the dimmed area around it does the same. |
-
-Either choice is remembered, so the welcome does not open again on its own. It also stays closed once you have made an agent of your own, and it never covers an open Agent Forge.
-
-## See the welcome again
-
-<Steps>
-<Step>
-### From the command palette
-
-Press <Shortcut keys="Ctrl+K" />, type `welcome` and choose <UiLabel>Show the welcome tour</UiLabel>.
-</Step>
-<Step>
-### Or from Settings
-
-Open **Settings** (<Shortcut keys="Ctrl+," />), stay on **General**, and in the **STARTUP** group click <UiLabel>Show again</UiLabel> on the <UiLabel>Welcome tour</UiLabel> row. Settings closes and the welcome opens.
-</Step>
-</Steps>
-
-<Screenshot id="start-settings-welcome-tour" alt="The STARTUP group in Settings › General with Default persona, Startup screen and the Welcome tour row" caption="Settings › General › STARTUP." size="md" />
-
-## Choose how Simulacra starts
-
-The same **STARTUP** group sets two things for every later launch:
-
-| Option | What it does | Default |
+| Setting | What it does | At first |
 |---|---|---|
-| <UiLabel>Default persona</UiLabel> | Who you write as when the app starts. | Empty: the persona you used last |
-| <UiLabel>Startup screen</UiLabel> | The screen the window opens on: <UiLabel>Timeline</UiLabel>, <UiLabel>Knowledge Vault</UiLabel>, <UiLabel>Mind Graph</UiLabel> or <UiLabel>Agent Lab</UiLabel>. | <UiLabel>Timeline</UiLabel> |
+| <UiLabel>Default persona</UiLabel> | The name you write under when the app starts | The one you used last |
+| <UiLabel>Startup screen</UiLabel> | The screen that opens: <UiLabel>Timeline</UiLabel>, <UiLabel>Knowledge Vault</UiLabel>, <UiLabel>Mind Graph</UiLabel> or <UiLabel>Agent Lab</UiLabel> | <UiLabel>Timeline</UiLabel> |
 
 Simulacra also reopens the network you used last.
 
-## Related
-
-<Cards>
-  <Card title="The window" href="/docs/getting-started/the-window" description="Find your way around the main window." />
-  <Card title="First steps" href="/docs/getting-started/first-steps" description="A ten-minute tour with the example data." />
-  <Card title="Forge your first agent" href="/docs/tutorials/forge-your-first-agent" description="Create a thinker from scratch." />
-</Cards>
+<NextSteps>
+<NextStep href="/docs/getting-started/first-steps" />
+<NextStep href="/docs/getting-started/the-window" />
+<NextStep href="/docs/getting-started/first-day" />
+</NextSteps>

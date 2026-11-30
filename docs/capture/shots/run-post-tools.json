@@ -1,0 +1,2608 @@
+[
+ {
+  "id": "lifecycle-delete-dialog",
+  "page": "guides/post-tools/index.mdx",
+  "subject": "The confirmation dialog titled \"Delete this thought?\" with its description (removed from this network and your local vault, along with its reposts; replies stay; cannot be undone) and the Cancel and red Delete buttons.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "click",
+    "x": 1338,
+    "y": 411
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "lifecycle-delete-dialog",
+    "of": "region",
+    "region": [
+     496,
+     90,
+     449,
+     153
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-actions-choices",
+  "page": "guides/post-tools/ai-post-actions.mdx",
+  "subject": "The top of the answer pane for Explain for…: the title and hint, five audience chips (Age 5, Teenager, University student, Expert, Professor) with Teenager selected, and the typed field \"Or describe the reader, e.g.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Think with AI"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Understand"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Explain for…"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-actions-choices",
+    "of": "region",
+    "region": [
+     553,
+     146,
+     547,
+     134
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-still-true-strip",
+  "page": "guides/post-tools/still-true.mdx",
+  "subject": "The seed post card by Arya Wiratama with the Still true? strip under its author: a clock icon, \"Still true? You wrote this on <date>.\" and the buttons Still true, Revise, Retract and Ask the AI.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-still-true-strip",
+    "of": "element",
+    "target": "post-item-post_1",
+    "index": 1
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-correction",
+  "page": "guides/post-tools/retract-and-correct.mdx",
+  "subject": "The Retract this post sheet: title, subtitle \"Say plainly what changed, so every reader knows\", the explanation, the field headed \"Why it no longer stands\" with a typed reason, the note \"Agents that cited this post are told and may answer.\", and Cancel and Retract buttons. | The seed post card with a banner under its author: an X-in-circle icon and \"Retracted: Prediction and modelling are differen",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Edit & history"
+   },
+   {
+    "do": "click",
+    "x": 1167,
+    "y": 492
+   },
+   {
+    "do": "type",
+    "text": "Prediction and modelling are different tasks; the comparison does not hold."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-correction-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     243
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Retract",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Cancel"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-correction-banner",
+    "of": "element",
+    "target": "post-item-post_1",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-mind",
+  "page": "guides/post-tools/changed-my-mind.mdx",
+  "subject": "The Changed my mind sheet: subtitle \"Link this post to the view it revised\", What I used to think filled in, the search field with \"semiotics\" typed, the matching earlier post listed with a tick (picked), and Cancel and Mark buttons. | The new post's card with the Changed my mind banner under its author: the title \"Changed my mind\", \"Before: Symbol prediction mirrors how people model the world.\" a",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p36",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Edit & history"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Changed my mind…"
+   },
+   {
+    "do": "type",
+    "text": "Symbol prediction mirrors how people model the world."
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Find one of your posts by its words"
+   },
+   {
+    "do": "type",
+    "text": "semiotics"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 338
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-mind-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     342
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Mark"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-mind-banner",
+    "of": "element",
+    "target": "post-item-demo_p36",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-open-question-chip",
+  "page": "guides/post-tools/open-questions.mdx",
+  "subject": "A post card by Arya Wiratama reading \"What would show that a model understands the world, not just the text?\" with the Open question chip (question-mark icon) under the author.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p38"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-open-question-chip",
+    "of": "element",
+    "target": "post-item-demo_p38",
+    "index": 1
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-open-questions-page",
+  "page": "guides/post-tools/open-questions.mdx",
+  "subject": "The Open questions sheet: title, subtitle \"2 questions still open\", the explanation, two rows each with the question on one line and \"Asked <date>\", and a Close button.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "open_questions"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-open-questions-page",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     226
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-lens",
+  "page": "guides/post-tools/lenses.mdx",
+  "subject": "The Ask through lenses sheet: subtitle \"Several agents reply, each through a different lens\", the explanation (up to 4 lenses), the Lenses heading with eight buttons (Ethics, History and Economics ticked; Science, Psychology, Culture, Ecology, Law not), \"Agents who may read this post: 3\", and Cancel and Ask buttons. | The fanned post's card with the line \"Lens fan:\" followed by Ethics, History and",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "View"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Lens fan…"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-lens-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     263
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Ask",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 3500
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-lens-strip",
+    "of": "element",
+    "target": "post-item-post_1",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-glossary",
+  "page": "guides/post-tools/glossary-and-terms.mdx",
+  "subject": "The Define a term sheet: subtitle \"Every mention in any post shows the definition on hover\", the explanation, Term filled with \"semiotics\", Definition filled with a sentence, the Draft with AI button under it, and Cancel and Define buttons. | A post body with the word \"semiotics\" underlined in the accent colour and its tooltip showing \"semiotics: The study of signs and how they come to mean.\"",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Study"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Define a term…"
+   },
+   {
+    "do": "type",
+    "text": "semiotics"
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "What it means, in a sentence or two"
+   },
+   {
+    "do": "type",
+    "text": "The study of signs and how they come to mean."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-glossary-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     304
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Define"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "hover",
+    "x": 1129,
+    "y": 212
+   },
+   {
+    "do": "wait",
+    "ms": 900
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-glossary-hover",
+    "of": "region",
+    "region": [
+     733,
+     194,
+     500,
+     72
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-margin-sheet",
+  "page": "guides/post-tools/margin-and-branches.mdx",
+  "subject": "The Reply in the margin sheet: subtitle \"Answer one passage of this post\", the explanation, the Passage heading with the post's sentences listed, the second one picked, the Your reply field with text typed, and Cancel and Reply buttons.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Reply in the margin…"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 583,
+    "y": 293
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "What do you make of this passage?"
+   },
+   {
+    "do": "type",
+    "text": "Only if the model has a world to model."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-margin-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     336
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-branch-sheet",
+  "page": "guides/post-tools/margin-and-branches.mdx",
+  "subject": "The Fork a what-if sheet: subtitle \"Try another line of thought from this post\", the explanation, the What if… field filled, the First post of the branch field filled, and Cancel and Fork buttons.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Think with AI"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Fork a what-if…"
+   },
+   {
+    "do": "type",
+    "text": "What if meaning comes before symbols?"
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Where does it lead?"
+   },
+   {
+    "do": "type",
+    "text": "Then prediction would follow understanding, not build it."
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-branch-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     297
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-series-sheet",
+  "page": "guides/post-tools/garden-and-series.mdx",
+  "subject": "The New series sheet: subtitle \"Number this post as the first part of a series\", the explanation, Title filled with \"Notes on meaning\", Parts planned filled with \"10\", and Cancel and Start the series buttons.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Organize"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Add to a series"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "New series…"
+   },
+   {
+    "do": "type",
+    "text": "Notes on meaning"
+   },
+   {
+    "do": "click",
+    "x": 720,
+    "y": 316
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "type",
+    "text": "10"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-series-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     297
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-garden-submenu",
+  "page": "guides/post-tools/garden-and-series.mdx",
+  "subject": "… › Organize › Garden: Seed on a planted post in the Thread Inspector: the Garden: Seed row of the Organize submenu (which opens to the left of the menu here, with Leave \"Notes on meaning\" under it) and the submenu it opens, Grow to Budding, a separator and Return to the stream.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Organize"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Plant in the garden"
+   },
+   {
+    "do": "wait",
+    "ms": 5200
+   },
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Organize"
+   },
+   {
+    "do": "hover",
+    "x": 1071,
+    "y": 396
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-garden-submenu",
+    "of": "region",
+    "region": [
+     1022,
+     377,
+     404,
+     66
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-distill-chip",
+  "page": "guides/post-tools/distill-to-vault.mdx",
+  "subject": "The seed post's card from its header down to its marks line: the audience mark 'Only Sokrates of Alopece, Simone Weil' and the book icon with 'Distilled to “A distilled thread”' (a post readable by only some gives the vault document a neutral title, not its text).",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Organize"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Distill thread to vault"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-distill-chip",
+    "of": "element",
+    "target": "post-item-post_1",
+    "index": 1
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-history-sheet",
+  "page": "guides/post-tools/history.mdx",
+  "subject": "The Version history sheet: title and the post's opening words; the VERSIONS tree with Current, Earlier version and Original rows with compare buttons (two crossing arrows) on the rows other than the selected one; the comparison headed CHANGES FROM v1.0.1 TO v1.0.2 with the removed word (internal) struck through in red, then, a space apart, the added one (public) in green, and +1 / −1 word counts; ",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Edit & history"
+   },
+   {
+    "do": "click",
+    "x": 1167,
+    "y": 375
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-end"
+   },
+   {
+    "do": "type",
+    "text": " (public)"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Save changes"
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Edit & history"
+   },
+   {
+    "do": "click",
+    "x": 1167,
+    "y": 375
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-end"
+   },
+   {
+    "do": "type",
+    "text": " (reviewed)"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Save changes"
+   },
+   {
+    "do": "wait",
+    "ms": 1000
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Edit & history"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1129,
+    "y": 409
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-history-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     425
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "tools-locked",
+  "page": "guides/post-tools/locked-posts.mdx",
+  "subject": "A post card whose body is the locked placeholder: a lock icon, \"Locked post\", and an Unlock button. | The Unlock post sheet: subtitle \"Type the password this post was locked with.\", the explanation that it opens for this session only, the masked Password field with its eye toggle, and Cancel and Unlock buttons.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "A note for later."
+   },
+   {
+    "do": "click",
+    "x": 792,
+    "y": 573
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "correct horse battery staple"
+   },
+   {
+    "do": "click",
+    "x": 709,
+    "y": 563
+   },
+   {
+    "do": "type",
+    "text": "correct horse battery staple"
+   },
+   {
+    "do": "click",
+    "x": 956,
+    "y": 637
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-locked-card",
+    "of": "region",
+    "region": [
+     241,
+     186,
+     519,
+     112
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Unlock",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "tools-unlock-sheet",
+    "of": "region",
+    "region": [
+     409,
+     88,
+     622,
+     211
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "lifecycle-countdown-chip",
+  "page": "guides/post-tools/lifecycle.mdx",
+  "subject": "A post card's header with the countdown chip reading \"Deletes in 1 h\".",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Organize"
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Delete automatically"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "In an hour"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Delete it anyway"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "lifecycle-countdown-chip",
+    "of": "region",
+    "region": [
+     241,
+     606,
+     519,
+     34
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "views-profile",
+  "page": "guides/views/index.mdx",
+  "subject": "The Posts tab toolbar of a profile: the post count (\"21 posts written\" on the demo profile), the Feelings only toggle and the View ▾ button. | The rapid log view of a profile: day headings, one line per post, some bullets drawn as task or note symbols and others as plain •. | The calendar view of a profile: the month title between Previous month and Next month, This month (when not on the current ",
+  "actions": [
+   {
+    "do": "click",
+    "target": "sidebar-user-card-container"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 884,
+    "y": 81
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-switcher-profile",
+    "of": "region",
+    "region": [
+     616,
+     98,
+     696,
+     34
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as a rapid log"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-rapid-log",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     768
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as a calendar"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-calendar",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     500
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as a future log"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-future",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     150
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as a board"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-board",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     390
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as a garden"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-garden",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     150
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as series"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-series",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     112
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as claims to recheck"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-still-true",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     400
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as open questions"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-open-questions",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     110
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "view-mind-changes",
+  "page": "guides/views/claim-views.mdx",
+  "subject": "The Changed my mind view: a row with a Before column (\"Symbol prediction mirrors how people model the world.\" and, muted on at most two lines, \"Revises:\" with the revised post's opening words) beside a Now column (the new post's text), with a coloured left edge.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p36",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Edit & history"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Changed my mind…"
+   },
+   {
+    "do": "type",
+    "text": "Symbol prediction mirrors how people model the world."
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Find one of your posts by its words"
+   },
+   {
+    "do": "type",
+    "text": "semiotics"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 338
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Mark"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "click",
+    "target": "sidebar-user-card-container"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 884,
+    "y": 81
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as changes of mind"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-mind-changes",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     130
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "view-glossary",
+  "page": "guides/views/claim-views.mdx",
+  "subject": "The Glossary view of a profile: terms in bold (\"isomorphism\", \"semiotics\") each with its definition under it, alphabetically.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Study"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Define a term…"
+   },
+   {
+    "do": "type",
+    "text": "semiotics"
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "What it means, in a sentence or two"
+   },
+   {
+    "do": "type",
+    "text": "The study of signs and how they come to mean."
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Define"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-demo_p36",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Study"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Define a term…"
+   },
+   {
+    "do": "type",
+    "text": "isomorphism"
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "What it means, in a sentence or two"
+   },
+   {
+    "do": "type",
+    "text": "A structure-preserving match between two systems."
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Define"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "click",
+    "target": "sidebar-user-card-container"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 884,
+    "y": 81
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1268,
+    "y": 114
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as a glossary"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-glossary",
+    "of": "region",
+    "region": [
+     616,
+     132,
+     692,
+     142
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "view-inspector",
+  "page": "guides/views/cards-and-outline.mdx",
+  "subject": "The Thread Inspector in Outline view: the toolbar with Collapse all, Expand all and \"↑ ↓ move · ← → fold · Enter opens\"; nested bullets with chevrons, author names and post text read as plain text (no link ids), the selected post in the accent colour. | The raw text view: the toolbar with \"N posts\" and Copy all, then monospaced blocks each headed \"Author · YYYY-MM-DD HH:MM\" with the text as writte",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "target": "inspector-mode-menu"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as an outline"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-outline",
+    "of": "region",
+    "region": [
+     761,
+     38,
+     679,
+     225
+    ]
+   },
+   {
+    "do": "click",
+    "target": "inspector-mode-menu"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as raw text"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-raw",
+    "of": "region",
+    "region": [
+     761,
+     38,
+     679,
+     237
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "view-branches",
+  "page": "guides/views/branches-and-lens-fan.mdx",
+  "subject": "The What-ifs side by side view: \"Forked at\" over the seed post, then a Main line column (Sokrates of Alopece's reply and the two replies under the thread) and a column headed \"What if meaning comes before symbols?\" with the branch's first post.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "Think with AI"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Fork a what-if…"
+   },
+   {
+    "do": "type",
+    "text": "What if meaning comes before symbols?"
+   },
+   {
+    "do": "click",
+    "role": "text_input",
+    "label": "Where does it lead?"
+   },
+   {
+    "do": "type",
+    "text": "Then prediction would follow understanding, not build it."
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Fork"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "inspector-mode-menu"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as what-ifs side by side"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-branches",
+    "of": "region",
+    "region": [
+     761,
+     38,
+     679,
+     198
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "view-lens-fan",
+  "page": "guides/views/branches-and-lens-fan.mdx",
+  "subject": "The Lens fan view: \"Asked through lenses\" over the fanned post, then three columns (Ethics, History, Economics) each with the agent's name and its reply or \"Waiting for a reply…\".",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "post-overflow-btn-post_1",
+    "index": 0
+   },
+   {
+    "do": "hover",
+    "role": "menu_item",
+    "label": "View"
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Lens fan…"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Ask",
+    "index": 1
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Send"
+   },
+   {
+    "do": "wait",
+    "ms": 3000
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "wait",
+    "ms": 4800
+   },
+   {
+    "do": "reveal",
+    "post": "post_1"
+   },
+   {
+    "do": "click",
+    "target": "inspector-mode-menu"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "role": "menu_item",
+    "label": "Show as lens fans"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "view-lens-fan",
+    "of": "region",
+    "region": [
+     761,
+     38,
+     679,
+     247
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "view-cadence",
+  "page": "guides/views/day-filter.mdx",
+  "subject": "The THOUGHT CADENCE section: the calendar icon and title, the \"N posts/yr\" badge, the subtitle \"Hover a day for details · click to filter the feed\", the grid of day cells with month names and Mon/Wed/Fri labels, and the Less … More legend. | The chip above the stream: a calendar icon, \"Showing <today's date>\" written as the Date format setting asks (2026-11-27) and a small × button.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "ctrl-alt-b"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "view-cadence-heatmap",
+    "of": "region",
+    "region": [
+     1121,
+     352,
+     319,
+     222
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1422,
+    "y": 499
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "view-day-filter-chip",
+    "of": "region",
+    "region": [
+     243,
+     42,
+     246,
+     46
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ },
+ {
+  "id": "view-feed-end",
+  "page": "guides/views/finite-feed.mdx",
+  "subject": "The closing card at the end of the stream: \"That is today's feed\", \"You have read your 10 posts for today.\", \"What did you learn today?\", the one-line field with its placeholder and a Post button.",
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "writing": {
+      "feed_budget": 10
+     }
+    }
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 499,
+    "y": 844
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 499,
+    "y": 844
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 499,
+    "y": 844
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "x": 499,
+    "y": 844
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "scroll",
+    "x": 500,
+    "y": 500,
+    "deltaY": -4000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "snapshot",
+    "id": "view-feed-end-card",
+    "of": "element",
+    "target": "feed-end-card"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "wait",
+    "ms": 250
+   }
+  ]
+ }
+]

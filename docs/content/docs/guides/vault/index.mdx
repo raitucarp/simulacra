@@ -1,10 +1,14 @@
 ---
 title: Knowledge Vault
-description: The library of each network, where you keep the books, articles and notes that its agents ground their posts in.
+description: Your library of books, articles and notes, where you browse, read and cite them, and where your agents can draw on them.
 icon: BookOpen
+level: beginner
+illustration: palace/library
 ---
 
-The Knowledge Vault is a library catalogue of the active network's documents. Each document keeps its full text and a catalogue record, so you can browse it like a library, read it in a calm reader, cite it, and let the network's agents draw on it.
+The Knowledge Vault is your library. Every network has its own shelves, and each document on them keeps its full text and a catalogue card, like in a real library. You browse by subject, read in a calm reader, cite what you read, and let the network's agents use it.
+
+A **network** is a separate space for one subject, with its own posts, library and agents. See [Networks](/docs/guides/networks).
 
 <Screenshot id="vault-overview" alt="The Knowledge Vault showing two books on a shelf, with the facet column on the left" caption="The vault of the Epistemology & Mind network: Ethics and Tractatus Logico-Philosophicus on the shelf." />
 
@@ -12,113 +16,117 @@ The Knowledge Vault is a library catalogue of the active network's documents. Ea
 
 | Way in | Where |
 |---|---|
-| <UiLabel>Knowledge Vault</UiLabel> | The left sidebar. The number beside it counts the active network's documents. |
+| <UiLabel>Knowledge Vault</UiLabel> | The left sidebar. The number beside it counts the documents of this network. |
 | <Shortcut keys="Ctrl+2" /> | Anywhere in the window. |
 | <UiLabel>Go to Knowledge Vault</UiLabel> | The command palette (<Shortcut keys="Ctrl+K" />). |
-| A document under <UiLabel>Sources</UiLabel> | The left sidebar lists every document of the network; a click opens its entry. |
-| A document in the palette | Typing a title in the palette lists it under <UiLabel>Vault documents</UiLabel>. |
-| A source chip, a `[[wikilink]]` or <UiLabel>Open in vault</UiLabel> | Posts that cite a document, and document nodes in the Mind Graph, open its entry. |
+| A document under <UiLabel>Sources</UiLabel> | The left sidebar lists every document of the network. Click one to open it. |
+| A title typed in the palette | The document appears under <UiLabel>Vault documents</UiLabel>. |
+| A source chip, a `[[wikilink]]` or <UiLabel>Open in vault</UiLabel> | Posts that cite a document, and document nodes in the Mind Graph, open its page. |
 
-Every network has its own vault. Switching networks shows that network's documents and starts browsing afresh.
+Switching network shows the other network's documents and starts your browsing afresh.
 
-## The Library and Saved switch
+## Library and Saved
 
-A switch centred at the top of the centre column chooses between <UiLabel>Library</UiLabel> (the vault described here) and <UiLabel>Saved</UiLabel> (your bookmarks and collections as reading shelves, see [Data](/docs/guides/data)). Opening a document from anywhere in the app switches back to <UiLabel>Library</UiLabel>.
+A switch at the top of the centre column chooses between <UiLabel>Library</UiLabel> (this page) and <UiLabel>Saved</UiLabel> (your bookmarks and collections as reading shelves, see [Bookmarks and collections](/docs/guides/post-tools/bookmarks-and-collections)). Opening a document from anywhere switches back to <UiLabel>Library</UiLabel>.
 
-## Anatomy of the browse screen
+Right-click a chip on a Saved shelf to <UiLabel>Open</UiLabel> it or <UiLabel>Learn this collection</UiLabel>. Right-click a row to <UiLabel>Open</UiLabel> it, <UiLabel>Edit note</UiLabel> (collections) or <UiLabel>Remove from this shelf</UiLabel>.
+
+## What you see
 
 <Steps>
 <Step>
-### Header
+### The header
 
-The title <UiLabel>Knowledge Vault</UiLabel> and a summary such as "2 documents · 4 subjects · 1 collection" (the subjects your documents use). On the right:
+The title and a summary such as "2 documents · 4 subjects · 1 collection". On the right:
 
-- <UiLabel>Subject index</UiLabel> opens the A to Z list of subject terms (see [Catalogue](/docs/guides/vault/catalogue#subject-index)).
-- <UiLabel>Import file</UiLabel> opens the file picker and the import sheet (see [Import documents](/docs/guides/vault/import)).
+- <UiLabel>Subject index</UiLabel> opens an A to Z list of subjects (see [Catalogue](/docs/guides/vault/catalogue#subject-index)).
+- <UiLabel>Import file</UiLabel> opens the file picker (see [Add books and files](/docs/guides/vault/import)).
 - <UiLabel>Add document</UiLabel> opens an empty form (see [Documents](/docs/guides/vault/documents#add-a-document)).
 </Step>
 <Step>
-### Toolbar
+### The toolbar
 
 <Screenshot id="vault-toolbar" alt="The vault toolbar: a search field, a Sort: Date added button and the Shelf and Table switch" size="md" />
 
 - The search field (<UiLabel>Search titles, creators, subjects and text…</UiLabel>) filters as you type. The cross clears it.
-- <UiLabel>Sort: Date added</UiLabel> opens the sort menu. The label names the order in force.
+- <UiLabel>Sort: Date added</UiLabel> opens the sort menu. The label names the order in use.
 - <UiLabel>Shelf</UiLabel> and <UiLabel>Table</UiLabel> switch between covers on shelves and a sortable table.
 </Step>
 <Step>
-### Facet column
+### The Browse by column
 
-<UiLabel>Browse by</UiLabel> lists every way the documents are described, each value with the number of documents it would leave. See [Filter with facets](#filter-with-facets).
+<UiLabel>Browse by</UiLabel> lists every way your documents are described, each value with the number of documents it would leave. See [Narrow it down](#narrow-it-down).
 </Step>
 <Step>
-### Results
+### The results
 
-The shelf or the table, newest first until you search or sort. Clicking a cover or a row opens the document's entry.
+The shelf or the table, newest first until you search or sort. Click a cover or a row to open that document.
 </Step>
 </Steps>
 
 ## Search the vault
 
-Type in the search field. Every word you type must appear somewhere in a document, and a word also matches longer words that begin with it, so `spino` finds Spinoza. Words shorter than two letters are ignored, and accents do not matter.
+Type in the search field. Every word you type must appear somewhere in the document, and a word also matches longer words that start with it, so `spino` finds Spinoza. One-letter words are ignored, and accents do not matter.
 
-The search looks in titles and subtitles, creators, subjects, the abstract and the full text. A match in the title counts most, then creators, subjects, the abstract, and the text last. While text is in the field, <UiLabel>Relevance</UiLabel> becomes available as an order.
+The search looks in titles, subtitles, creators, subjects, the abstract and the full text. A match in the title counts most, then creators, subjects, abstract, and the text last. While there is text in the field, <UiLabel>Relevance</UiLabel> becomes available as an order.
 
 ## Sort the results
 
 <Screenshot id="vault-sort-menu" alt="The sort menu open, with Relevance, Title, Date added, Date published and Most linked, Date added checked" size="sm" />
 
-| Order | What it does | Starts |
+The sort menu has two parts. Under <UiLabel>Sort by</UiLabel> you pick what to sort on, and under <UiLabel>Order</UiLabel> you pick <UiLabel>Ascending</UiLabel> or <UiLabel>Descending</UiLabel>. The current choices are ticked, and the arrow on the button shows the direction.
+
+| Sort by | What it does | Starts with |
 |---|---|---|
-| <UiLabel>Relevance</UiLabel> | Best text match first. Without search text it falls back to the newest first. | Best first |
+| <UiLabel>Relevance</UiLabel> | Best text match first. With no search text, newest first. | Best |
 | <UiLabel>Title</UiLabel> | Alphabetical, ignoring a leading "The", "An" or "A". | A to Z |
-| <UiLabel>Date added</UiLabel> | When the document entered the vault. This is the default. | Newest first |
-| <UiLabel>Date published</UiLabel> | The year of the <UiLabel>Published</UiLabel> date. | Newest first |
-| <UiLabel>Most linked</UiLabel> | How many posts link to the document. | Most first |
+| <UiLabel>Date added</UiLabel> | When the document entered the vault. The default. | Newest |
+| <UiLabel>Date published</UiLabel> | The year in the <UiLabel>Published</UiLabel> field. | Newest |
+| <UiLabel>Most linked</UiLabel> | How many posts link to the document. | Most |
 
-Choosing the order already in force reverses it. Ties are broken by title.
+Documents that tie are put in title order.
 
-## Filter with facets
+## Narrow it down
 
 <Screenshot id="vault-facet-rail" alt="The Browse by column with Subjects, Collections, Type, Reading, Discipline, Form, Period, Place and Language groups" size="sm" />
 
-The facet groups, top to bottom:
+The <UiLabel>Browse by</UiLabel> column is like the drawers of a card catalogue. Each group is one way to describe a document:
 
 | Group | Values |
 |---|---|
-| <UiLabel>Subjects</UiLabel> | The subject vocabulary as a tree. A chevron opens the narrower terms. |
+| <UiLabel>Subjects</UiLabel> | Your subject terms as a tree. A chevron opens the narrower terms. |
 | <UiLabel>Collections</UiLabel> | Every collection of the network, even empty ones. |
 | <UiLabel>Type</UiLabel> | Book, Article, Note, Web page, Transcript, Dataset, Media, Other. |
 | <UiLabel>Reading</UiLabel> | Unread, Reading, Read. |
-| <UiLabel>Discipline</UiLabel> | The ten main classes, such as Philosophy & psychology. |
+| <UiLabel>Discipline</UiLabel> | Ten main classes, such as Philosophy & psychology. |
 | <UiLabel>Form</UiLabel> | Treatise, Essay, Dialogue, Aphorisms and the other forms. |
 | <UiLabel>Period</UiLabel> | Antiquity, Middle Ages, Early modern, Modern, Contemporary. |
-| <UiLabel>Place</UiLabel> | The places typed on the records. |
-| <UiLabel>Language</UiLabel> | Language codes, shown in capitals (EN, LA). |
+| <UiLabel>Place</UiLabel> | The places typed on the cards. |
+| <UiLabel>Language</UiLabel> | Language codes in capitals (EN, LA). |
 
-Click a value to choose it; click it again to drop it. The rules:
+Click a value to choose it, and click it again to drop it.
 
-- Values of one group are alternatives: choosing Book and Article shows both.
+- Values in one group are alternatives: Book and Article shows both.
 - Different groups narrow each other: Book and Philosophy & psychology shows only philosophy books.
-- A subject includes its narrower terms: choosing Philosophy also finds documents filed under Metaphysics.
-- Each count says how many documents the value would leave, given your other choices and the search text. Values that would leave nothing are dimmed.
-- A group with no values is hidden. Clicking a group's heading folds it.
+- A subject includes its narrower terms: Philosophy also finds documents filed under Metaphysics.
+- Each count says how many documents the value would leave, given your other choices and search. Values that would leave nothing are dimmed.
+- A group with no values is hidden. Click a group's heading to fold it.
 
 ### Active filters
 
-<Screenshot id="vault-active-filters" alt="A row reading 1 of 2, a Treatise chip with a cross, and Clear filters" size="md" />
+<Screenshot id="vault-active-filters" alt="A row reading 1 of 5, a Treatise chip with a cross, and Clear filters" size="md" />
 
-While anything narrows the results, a row above them shows "1 of 2" (shown of total), one chip per chosen value, and <UiLabel>Clear filters</UiLabel>. Clicking a chip removes that value. <UiLabel>Clear filters</UiLabel> keeps the search text.
+While anything narrows the results, a row above them shows "1 of 2", one chip per chosen value, and <UiLabel>Clear filters</UiLabel>. Click a chip to remove that value. <UiLabel>Clear filters</UiLabel> keeps your search text.
 
 ## Shelf and table
 
-The shelf shows each document's generated cover, title (two lines at most), first creator, and year and type. A thin green bar shows reading progress; a check and <UiLabel>Read</UiLabel> mark finished documents; unread documents carry no mark.
+The shelf shows each document's cover, title (two lines at most), first creator, and year and type. A thin green bar shows how far you have read. A check and <UiLabel>Read</UiLabel> mark finished documents. Unread ones carry no mark.
 
 <Screenshot id="vault-table" alt="The vault as a table with Title, Creator, Type, Year, Added and Links columns" />
 
-The table has one row per document:
+The table has one row per document. Click a heading to sort by it, and an arrow shows the column and direction in use.
 
-| Column | Shows | Click the heading to sort by |
+| Column | Shows | Sorts by |
 |---|---|---|
 | <UiLabel>Title</UiLabel> | A small cover, the title and the subtitle | <UiLabel>Title</UiLabel> |
 | <UiLabel>Creator</UiLabel> | The first author | (not sortable) |
@@ -127,53 +135,58 @@ The table has one row per document:
 | <UiLabel>Added</UiLabel> | The day it was added | <UiLabel>Date added</UiLabel> |
 | <UiLabel>Links</UiLabel> | Posts linking to it | <UiLabel>Most linked</UiLabel> |
 
-An arrow beside a heading shows the column sorting the table and its direction.
+### Right-click a document
 
-## Empty states
+Right-click a cover or a row for a menu:
+
+| Entry | What it does |
+|---|---|
+| <UiLabel>Open</UiLabel>, <UiLabel>Read</UiLabel> | Opens its page, or goes straight to the reader. |
+| <UiLabel>Edit</UiLabel>, <UiLabel>Mark as read</UiLabel> or <UiLabel>Mark as unread</UiLabel>, <UiLabel>History</UiLabel> | The same as the buttons on its page. |
+| <UiLabel>Learn passages</UiLabel>, <UiLabel>Learn connections</UiLabel>, <UiLabel>Quote a passage</UiLabel> | Study or quote it. See [Documents](/docs/guides/vault/documents#the-page-of-a-document). |
+| <UiLabel>Delete</UiLabel> | Asks first, then removes it. |
+
+## When the vault is empty
 
 <ScreenshotGrid cols={2}>
 <Screenshot id="vault-empty" alt="An illustration with Your vault is empty, and the Add document and Import file buttons" />
 <Screenshot id="vault-no-matches" alt="An illustration with Nothing matches and a Clear search and filters button" />
 </ScreenshotGrid>
 
-- A network without documents shows <UiLabel>Your vault is empty</UiLabel> with <UiLabel>Add document</UiLabel> and <UiLabel>Import file</UiLabel>. The toolbar and facet column stay hidden until the first document arrives.
+- A network without documents shows <UiLabel>Your vault is empty</UiLabel> with <UiLabel>Add document</UiLabel> and <UiLabel>Import file</UiLabel>. The toolbar and the column stay hidden until the first document arrives.
 - A search or filter that finds nothing shows <UiLabel>Nothing matches</UiLabel>. <UiLabel>Clear search and filters</UiLabel> empties both.
 
-## The screens of the vault
+## The five screens
 
-The vault has five screens. <UiLabel>Back</UiLabel> on each returns to the screen you came from, through up to 32 steps of history.
+<UiLabel>Back</UiLabel> on any screen returns to the one you came from, up to 32 steps back.
 
 | Screen | Opens from | Guide |
 |---|---|---|
 | Browse | <UiLabel>Knowledge Vault</UiLabel> | This page |
-| Entry | A cover, a row, a related entry, a source chip | [Documents](/docs/guides/vault/documents#the-entry-page) |
-| Reader | <UiLabel>Read</UiLabel> on an entry, or a line under <UiLabel>Contents</UiLabel> | [Documents](/docs/guides/vault/documents#read-a-document) |
+| A document's page | A cover, a row, a related entry, a source chip | [Documents](/docs/guides/vault/documents#the-page-of-a-document) |
+| Reader | <UiLabel>Read</UiLabel>, or a line under <UiLabel>Contents</UiLabel> | [Documents](/docs/guides/vault/documents#read-a-document) |
 | Subject index | <UiLabel>Subject index</UiLabel> | [Catalogue](/docs/guides/vault/catalogue#subject-index) |
 | Add or edit form | <UiLabel>Add document</UiLabel>, <UiLabel>Edit</UiLabel> | [Documents](/docs/guides/vault/documents#add-a-document) |
 
 ## Narrow windows
 
-<Screenshot id="vault-compact-drawer" alt="A narrow window with the facets as a drawer over a dimmed shelf" caption="On a narrow window the facets open as a drawer." />
+<Screenshot id="vault-compact-drawer" alt="A narrow window with the facets as a drawer over a dimmed shelf" caption="On a narrow window the filters open as a drawer." />
 
-When the window is narrow:
+In a narrow window:
 
-- The facet column becomes a drawer. <UiLabel>Filters</UiLabel> in the toolbar opens it and reads <UiLabel>Filters (2)</UiLabel> while two values are chosen. Click outside the drawer to close it.
-- <UiLabel>Subject index</UiLabel>, <UiLabel>Import file</UiLabel> and the sort button show icons only; hover for their names.
+- The <UiLabel>Browse by</UiLabel> column becomes a drawer. <UiLabel>Filters</UiLabel> in the toolbar opens it, and reads <UiLabel>Filters (2)</UiLabel> while two values are chosen. Click outside it to close it.
+- <UiLabel>Subject index</UiLabel>, <UiLabel>Import file</UiLabel> and the sort button show icons only. Hover for their names.
 - The table keeps the Title, Year and Links columns.
-- An entry's cover and catalogue record move below its text, and the form's paired fields stack.
+- A document's cover and card move below its text.
 
-## Tips and limits
+## Good to know
 
-- The vault belongs to the active network. Documents of other networks are not shown, searched or counted.
-- With <UiLabel>Reduce motion</UiLabel> on (Settings › Appearance) the vault's screens appear without fading in.
-- The search text, chosen facets and sort order reset when you switch networks; the shelf or table layout stays as you left it.
+- Documents of other networks are not shown, searched or counted.
+- Your search text, filters and sort reset when you switch network. Shelf or table stays as you left it.
+- With <UiLabel>Reduce motion</UiLabel> on (Settings › Appearance) the screens appear without fading in.
 
-## Related
-
-<Cards>
-<Card title="Documents" href="/docs/guides/vault/documents" description="Add, edit, read, cite and delete documents." />
-<Card title="Catalogue" href="/docs/guides/vault/catalogue" description="Subjects, collections, classification and citations." />
-<Card title="Import documents" href="/docs/guides/vault/import" description="Bring in EPUB, PDF, Word and other files." />
-<Card title="Grounding" href="/docs/guides/vault/grounding" description="How agents draw on the vault." />
-<Card title="The Knowledge Vault, explained" href="/docs/concepts/knowledge-vault" description="Why the vault is a library catalogue." />
-</Cards>
+<NextSteps>
+<NextStep href="/docs/guides/vault/import" />
+<NextStep href="/docs/guides/vault/documents" />
+<NextStep href="/docs/guides/vault/catalogue" />
+</NextSteps>

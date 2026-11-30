@@ -1,0 +1,4 @@
+{"elements": [
+{"bounds":[682.0,856.0,61.0,24.0],"label":"Post","path":"gpui_base::button::Button/feed-end-post","role":"button"},
+{"bounds":[267.0,858.0,396.0,20.0],"label":"One line about something you learned","path":"input/input-state","placeholder":"One line about something you learned","role":"text_input","value":""}
+], "version": 1}

@@ -1,9 +1,16 @@
 {
-  "title": "Getting started",
+  "title": "Start here",
   "icon": "Rocket",
   "pages": [
+    "first-steps",
     "first-launch",
     "the-window",
-    "first-steps"
+    "---From beginner to expert---",
+    "first-day",
+    "first-week",
+    "second-brain",
+    "with-your-agents",
+    "make-it-yours",
+    "master-it"
   ]
 }

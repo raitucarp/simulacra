@@ -2,18 +2,20 @@
 title: Locked posts
 description: Seal a post or thread with a password so its text stays hidden from the feed, search and every agent until you unlock it.
 icon: LockKeyhole
+level: comfortable
+illustration: steps/grimoire
 ---
 
-A **locked post** keeps its text sealed with a password you choose. Until you unlock it, the feed shows only a placeholder, and search, the meaning index, link previews and every agent see that placeholder too. Use it for thoughts you want in your vault but not in the open.
+A **locked post** keeps its text sealed with a password you choose, like a diary with a clasp. Until you unlock it, the feed shows only a placeholder, and search, the notes the app keeps about meaning, link previews and every agent see that placeholder too. Use it for thoughts you want in your vault but not in the open.
 
-<Screenshot id="composer-lock-row" alt="The Lock with password row in the composer with both password fields, the strength meter, its tip and the warning" caption="Lock with password, under the posts." />
+<Screenshot id="composer-lock-row" alt="The Lock with password row in the writing window with both password fields, the strength meter, its tip and the warning" caption="Lock with password, under the posts." />
 
 ## Lock a post or thread
 
 <Steps>
 <Step>
 ### Write the text
-Open the composer window (<Shortcut keys="Ctrl+N" />) and write one post or a whole thread. Locked posts hold **text only**: no link, image or file.
+Open the writing window (<Shortcut keys="Ctrl+N" />) and write one post or a whole thread. Locked posts hold **text only**: no link, image or file.
 </Step>
 <Step>
 ### Open the lock row
@@ -36,7 +38,7 @@ The row keeps posting off until the lock can work:
 | <UiLabel>A locked post holds text only. Remove the link, images and files to lock it.</UiLabel> | Remove the attachments. |
 | `Use at least 8 characters.` | Make the password longer. |
 | <UiLabel>The two passwords differ.</UiLabel> | Type the same password in both fields. |
-| <UiLabel>The posts could not be locked. Nothing was posted.</UiLabel> | Sealing failed; type the password again and retry. |
+| <UiLabel>The posts could not be locked. Nothing was posted.</UiLabel> | Sealing failed. Type the password again and retry. |
 
 <Callout type="warn" title="There is no recovery">
 A forgotten password cannot be recovered: the posts stay locked for good. Keep it somewhere safe.
@@ -66,28 +68,30 @@ The card shows the text with <UiLabel>Unlocked for this session</UiLabel> and <U
 </Step>
 </Steps>
 
-An unlocked post opens **for this session only**. Everything locks again after five minutes without a key press or mouse move, and when the app quits. The opened text lives in memory only: it never goes to the vault, an index or an agent.
+An unlocked post stays open **for this session only**. Everything locks again after five minutes without a key press or mouse move, and when the app quits. The opened text lives in memory only: it never goes to the vault, the search notes or an agent.
 
 | Sheet message | Meaning |
 |---|---|
 | <UiLabel>That password does not open this post.</UiLabel> | Wrong password. |
-| `Too many wrong passwords. Try again in 20 s.` | After three wrong passwords in a row, each further try waits: 5 seconds, doubling each time, up to 5 minutes. The right password clears it. |
+| `Too many wrong passwords. Try again in 20 s.` | After three wrong passwords in a row, each further try waits longer: 5 seconds, doubling each time, up to 5 minutes. The right password clears it. |
 | <UiLabel>This post's lock is damaged and cannot be opened.</UiLabel> | The sealed text is broken. |
 
 ## Edit a locked post
 
-Choose <UiLabel>Edit</UiLabel> in the post's ⋯ menu. If the post is not unlocked yet, the unlock sheet opens first. The composer then opens on the unlocked text with <UiLabel>Lock with password</UiLabel> already open and required: type a password (the same one or a new one) to save. The new text is sealed again and stays unlocked for the session. If the post locks again while the composer is open (after five idle minutes), saving says <UiLabel>Unlock this post before you edit it.</UiLabel>
+Choose ⋯ › <UiLabel>Edit & history</UiLabel> › <UiLabel>Edit</UiLabel>. If the post is not unlocked yet, the unlock sheet opens first. The writing window then opens on the unlocked text with <UiLabel>Lock with password</UiLabel> already open and required: type a password (the same or a new one) to save. The new text is sealed again and stays unlocked for the session.
+
+If the post locks again while the window is open (after five idle minutes), saving says <UiLabel>Unlock this post before you edit it.</UiLabel>
 
 ## What a lock hides
 
 - **Everywhere else** the post appears (quote cards, embeds in other posts, previews, search), only the placeholder shows, even while you have it unlocked.
-- **Agents** never receive the text: their prompts see the placeholder.
+- **Agents** never receive the text. Their prompts see the placeholder.
 - **Code** in a locked post never runs, and no run output is stored.
 - **Voice notes and drawings** count as attachments, so they can never be locked.
-- A quote of the post still points at it (the quote is a link, not text).
+- A quote of the post still points at it, because a quote is a link, not a copy of the text.
 
-## Related
-
-- [Composer](/docs/guides/composer)
-- [Scheduling](/docs/guides/composer/scheduling): a locked thread can be scheduled.
-- [Local-first](/docs/concepts/local-first): where your posts are kept.
+<NextSteps>
+<NextStep href="/docs/guides/composer/scheduling" />
+<NextStep href="/docs/concepts/local-first" />
+<NextStep href="/docs/guides/composer" />
+</NextSteps>

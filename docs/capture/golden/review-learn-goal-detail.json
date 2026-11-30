@@ -1,0 +1,16 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[393.0,141.0,70.0,20.0],"label":"All goals","path":"gpui_base::button::Button/learning-goal-back","role":"button"},
+{"bounds":[1267.0,141.0,20.0,20.0],"description":"Delete this goal","path":"gpui_base::button::Button/learning-goal-delete","role":"button"},
+{"bounds":[1175.0,847.0,112.0,24.0],"label":"Link a post…","path":"gpui_base::button::Button/learning-goal-pick-post","role":"button"},
+{"bounds":[1077.0,141.0,77.0,20.0],"label":"Gap radar","path":"gpui_base::button::Button/learning-goal-radar","role":"button"},
+{"bounds":[1162.0,141.0,97.0,20.0],"label":"Mark reached","path":"gpui_base::button::Button/learning-goal-reached","role":"button"},
+{"bounds":[412.0,849.0,736.0,20.0],"label":"Add a concept and press Enter","path":"input/input-state","placeholder":"Add a concept and press Enter","role":"text_input","value":""},
+{"bounds":[412.0,675.0,856.0,20.0],"label":"Add a task and press Enter","path":"input/input-state#2","placeholder":"Add a task and press Enter","role":"text_input","value":""},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

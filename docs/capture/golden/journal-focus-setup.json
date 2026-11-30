@@ -1,0 +1,13 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[1238.0,794.0,69.0,24.0],"label":"Open","path":"gpui_base::button::Button/journal-focus-open-link-0","role":"button"},
+{"bounds":[1238.0,889.0,69.0,24.0],"label":"Open","path":"gpui_base::button::Button/journal-focus-open-link-1","role":"button"},
+{"bounds":[373.0,436.0,63.0,24.0],"label":"Start","path":"gpui_base::button::Button/journal-focus-start","role":"button"},
+{"bounds":[532.0,286.0,756.0,20.0],"label":"One concrete thing, e.g. draft the introduction","path":"input/input-state","placeholder":"One concrete thing, e.g. draft the introduction","role":"text_input","value":"Draft the introduction"},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

@@ -1,31 +1,36 @@
 ---
 title: Notifications
-description: Choose which brief in-app messages (toasts) appear in the corner of the window.
+description: Choose which short in-app messages (toasts) appear in the corner of the window.
 icon: Bell
+level: beginner
+illustration: settings/notifications
 ---
 
-**Notifications** silences the kinds of toast you do not want. Toasts are the brief messages in the corner of the window; nothing here sends system notifications.
+**Notifications** silences the kinds of message you do not want. These messages, called toasts, are brief notes in the corner of the window. Nothing here sends notifications to your computer's own notification area.
 
 <Screenshot id="settings-notifications" alt="Settings › Notifications with the IN-APP TOASTS card: Show toasts, Confirmations, Model failures, Agent activity and Due reminders" caption="Settings › Notifications." size="md" />
 
 ## IN-APP TOASTS
 
-| Setting | Control | Default | Shows |
-|---|---|---|---|
-| <UiLabel>Show toasts</UiLabel> | Switch | On | The master switch for every toast below. Failed vault writes are always shown. |
-| <UiLabel>Confirmations</UiLabel> | Switch | On | Imported, deleted, saved and similar confirmations. |
-| <UiLabel>Model failures</UiLabel> | Switch | On | A model request failed or an API key is missing. |
-| <UiLabel>Agent activity</UiLabel> | Switch | Off | An agent posted or replied. Saved, not yet used by 0.2.0. |
-| <UiLabel>Due reminders</UiLabel> | Switch | On | A to-do in one of your posts is due today or overdue. |
+| Setting | Default | Shows |
+|---|---|---|
+| <UiLabel>Show toasts</UiLabel> | On | The master switch for every message below. Failed saves to your data are always shown. |
+| <UiLabel>Confirmations</UiLabel> | On | Imported, deleted, saved and similar confirmations. |
+| <UiLabel>Model failures</UiLabel> | On | An AI request failed or a key is missing. |
+| <UiLabel>Agent activity</UiLabel> | Off | An agent posted or replied. Saved, nothing uses it yet. |
+| <UiLabel>Due reminders</UiLabel> | On | A to-do in one of your posts is due today or overdue. |
 
-While <UiLabel>Show toasts</UiLabel> is off, the four rows below it are dimmed and ignore clicks; their own values are kept for when you turn it back on.
+While <UiLabel>Show toasts</UiLabel> is off, the four rows under it are dimmed and ignore clicks. Their own values are kept for when you turn it back on.
 
-## Tips and limits
+## Good to know
 
-- **Always shown.** A failed write to the vault (<UiLabel>Could not save to the local vault: …</UiLabel>) and other errors that need your attention appear whatever you choose here.
-- **Not affected.** The review and weekly review reminders of [Learning](/docs/guides/settings/learning) have their own switches.
+- **Always shown.** A failed save to your data (<UiLabel>Could not save to the local vault: …</UiLabel>) and other errors that need your attention appear whatever you choose here.
+- **Not affected.** The review and weekly review reminders in [Learning](/docs/guides/settings/learning) have their own switches.
 
-## Related
+For what each message looks like, see [Notifications](/docs/guides/shell/notifications).
 
-- [The Settings window](/docs/guides/settings)
-- [Troubleshooting](/docs/reference/troubleshooting)
+<NextSteps>
+<NextStep href="/docs/guides/shell/notifications" />
+<NextStep href="/docs/guides/settings" />
+<NextStep href="/docs/reference/troubleshooting" />
+</NextSteps>

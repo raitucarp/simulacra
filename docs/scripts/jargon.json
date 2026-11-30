@@ -116,6 +116,12 @@
     { "match": "FSRS", "say": "the way Review chooses the day" }
   ],
   "allow": {
-    "getting-started/index.mdx": ["SHA-256", "checksum"]
+    "guides/post-tools/ai-post-actions.mdx": ["API"],
+    "guides/settings/code.mdx": ["runtime"],
+    "guides/settings/embeddings.mdx": ["embedding", "chunking"],
+    "reference/commands.mdx": ["embedding"],
+    "reference/import-formats.mdx": ["JSON"],
+    "reference/post-syntax.mdx": ["JSON", "SQL", "Rust", "YAML", "TOML"],
+    "reference/settings.mdx": ["embedding"]
   }
 }

@@ -1,136 +1,109 @@
 ---
-title: Install Simulacra
-description: Download Simulacra 0.2.0 for Windows, macOS or Linux, get past the first-start warning, and know where your vault is kept.
+title: Get Simulacra
+description: Download Simulacra for Windows, macOS or Linux, open it for the first time, and know where your notes are kept.
 icon: Download
+level: beginner
+illustration: import/drop
 ---
 
-Simulacra is one desktop program. The illustrations, themes, palettes, seed data and translations are built into it, so there is nothing else to download, no account to create and no server to run.
+Simulacra is one program for your computer. Download it, open it and start writing. There is no account to create and nothing else to install.
 
-## System requirements
+<Download />
 
-| Platform | Supported | Downloads |
-|---|---|---|
-| Windows | Windows 10 or 11, 64-bit (x64) | Setup program (`.exe`) or a `.zip` |
-| macOS | macOS 11 or later, Apple silicon or Intel | Disk image (`.dmg`) or a `.tar.gz` |
-| Linux | 64-bit (x64) | `.deb` for Debian and Ubuntu, `.AppImage` for any distribution, or a `.tar.gz` |
+## Open it for the first time
 
-The `.deb` package depends on `libxkbcommon0`, `libxkbcommon-x11-0`, `libwayland-client0`, `libfontconfig1`, `libgtk-3-0` and `libvulkan1`; `apt` installs them for you.
-
-The main window needs at least 720 × 520 pixels. It opens maximized.
-
-## Download
-
-Every file of a release is on the [Releases page](https://github.com/raitucarp/simulacra/releases). For 0.2.0:
-
-| Platform | Installer | Without installer |
-|---|---|---|
-| Windows 10/11 (x64) | [simulacra_0.2.0_x64-setup.exe](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/simulacra_0.2.0_x64-setup.exe) (14 MB) | [simulacra-0.2.0-windows-x64.zip](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/simulacra-0.2.0-windows-x64.zip) (19 MB) |
-| macOS 11+ (Apple silicon) | [Simulacra_0.2.0_aarch64.dmg](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/Simulacra_0.2.0_aarch64.dmg) (19 MB) | [simulacra-0.2.0-macos-arm64.tar.gz](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/simulacra-0.2.0-macos-arm64.tar.gz) (18 MB) |
-| macOS 11+ (Intel) | [Simulacra_0.2.0_x64.dmg](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/Simulacra_0.2.0_x64.dmg) (20 MB) | [simulacra-0.2.0-macos-x64.tar.gz](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/simulacra-0.2.0-macos-x64.tar.gz) (20 MB) |
-| Linux x64 (Debian, Ubuntu) | [simulacra_0.2.0_amd64.deb](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/simulacra_0.2.0_amd64.deb) (26 MB) | [simulacra-0.2.0-linux-x64.tar.gz](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/simulacra-0.2.0-linux-x64.tar.gz) (26 MB) |
-| Linux x64 (any distribution) | [simulacra_0.2.0_x86_64.AppImage](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/simulacra_0.2.0_x86_64.AppImage) (25 MB) | |
-
-Not sure which Mac you have? Open the Apple menu › **About This Mac**. "Chip: Apple M…" means Apple silicon; "Processor: Intel…" means Intel.
-
-The archives without an installer hold one folder with the `simulacra` program (`simulacra.exe` on Windows), `README.md` and `THIRD_PARTY.md`.
-
-## Install
-
-The installers are not code-signed yet, so your system asks you to confirm the first time you run Simulacra.
+Your system does not know Simulacra yet, so it asks once whether you trust it. This is what to choose:
 
 <Tabs items={['Windows', 'macOS', 'Linux']}>
 <Tab value="Windows">
 
 <Steps>
 <Step>
-### Run the setup program
+### Run the file you downloaded
 
-Double-click `simulacra_0.2.0_x64-setup.exe`.
+Double-click it in your **Downloads** folder.
 </Step>
 <Step>
-### Confirm SmartScreen
+### Say yes to Windows
 
-If Windows SmartScreen appears, choose **More info**, then **Run anyway**.
+If a blue box named SmartScreen appears, choose **More info**, then **Run anyway**.
 </Step>
 <Step>
 ### Start Simulacra
 
-When setup finishes, start **Simulacra**. A small splash window appears first; see [First launch](/docs/getting-started/first-launch).
+When setup is done, open **Simulacra** from the Start menu.
 </Step>
 </Steps>
 
-Prefer no installer? Unzip `simulacra-0.2.0-windows-x64.zip` anywhere and run `simulacra.exe`.
+Prefer not to install anything? Get the `.zip`, unpack it wherever you like and open `simulacra.exe` in it.
 
 </Tab>
 <Tab value="macOS">
 
 <Steps>
 <Step>
-### Open the disk image
+### Open the file you downloaded
 
-Open the `.dmg` that matches your Mac and drag **Simulacra** to **Applications**.
+Drag **Simulacra** onto **Applications**.
 </Step>
 <Step>
-### Open it the first time
+### Open it with a right-click
 
-In **Applications**, right-click **Simulacra** and choose **Open**, then confirm. After this, open it as usual.
+In **Applications**, right-click **Simulacra**, choose **Open** and confirm. From then on it opens like any other app.
 </Step>
 </Steps>
 
-Prefer no installer? Extract the `.tar.gz` and run the `simulacra` program inside the folder.
+Not sure which Mac you have? Open the Apple menu and choose **About This Mac**. "Chip: Apple M…" is Apple silicon. "Processor: Intel…" is Intel.
 
 </Tab>
 <Tab value="Linux">
 
-For the `.deb` package (Debian, Ubuntu):
-
-```bash
-sudo apt install ./simulacra_0.2.0_amd64.deb
-```
-
-For the AppImage (any distribution):
-
-```bash
-chmod +x simulacra_0.2.0_x86_64.AppImage
-./simulacra_0.2.0_x86_64.AppImage
-```
-
-Or extract `simulacra-0.2.0-linux-x64.tar.gz` and run the `simulacra` program inside the folder.
+- **Debian or Ubuntu:** open the `.deb` file with your software installer.
+- **Any other system:** right-click the `.AppImage`, allow it to run as a program in its properties, and open it.
+- **Without an installer:** unpack the `.tar.gz` and open `simulacra` in the folder.
 
 </Tab>
 </Tabs>
 
-## Check a download
+A small window appears while Simulacra gets ready. Then Mnemo the owl says hello.
 
-Each release lists a SHA-256 checksum for every file in [SHA256SUMS.txt](https://github.com/raitucarp/simulacra/releases/download/v0.2.0/SHA256SUMS.txt). Compare it with the checksum of the file you downloaded.
+<Screenshot id="start-welcome" alt="Mnemo the owl with open wings in the welcome tour, over the main window" caption="The first thing you see." />
 
-Every file also carries signed build provenance. With the GitHub CLI installed, this proves a file was built by the project's release workflow from its own source:
+## What your computer needs
 
-```bash
-gh attestation verify <file> --repo raitucarp/simulacra
-```
+| Computer | Works on |
+|---|---|
+| Windows | Windows 10 or 11 (64-bit) |
+| Mac | macOS 11 or newer, Apple silicon or Intel |
+| Linux | A 64-bit system |
 
-## Where your vault is kept
+The window needs at least 720 × 520 pixels, so a small laptop is fine.
 
-Everything you make (posts, documents, agents, settings) lives in one local database file, your **vault**. It is kept in your user data folder, apart from the program, so replacing or removing the program does not touch it.
+## Every file
 
-| Platform | Vault file |
+<DownloadTable />
+
+The fingerprint tells you whether a download arrived whole. Most people skip it.
+
+## Where your notes are kept
+
+Everything you make lives in one file on your computer, your **vault file**. It sits apart from the program, so updating or removing Simulacra never touches your notes.
+
+| Computer | Where it is |
 |---|---|
 | Windows | `%APPDATA%\simulacra\simulacra.db` |
-| macOS | `~/Library/Application Support/simulacra/simulacra.db` |
-| Linux | `$XDG_DATA_HOME/simulacra/simulacra.db`, or `~/.local/share/simulacra/simulacra.db` when `XDG_DATA_HOME` is not set |
+| Mac | `~/Library/Application Support/simulacra/simulacra.db` |
+| Linux | `~/.local/share/simulacra/simulacra.db` |
 
-To use another file, set the environment variable `SIMULACRA_DB_PATH` to its full path before you start Simulacra. See [Data and files](/docs/reference/data-and-files) for everything stored beside it.
+[Data and files](/docs/reference/data-and-files) lists everything that is stored beside it.
 
-## Tips and limits
+## Update or remove it
 
-- **Open files at launch.** Start Simulacra with file paths as arguments (for example `simulacra notes.md`) and it imports those files once the window is up.
-- **Build from source.** Install [Rust](https://rustup.rs) (stable) and run `cargo run --release` in a clone of the repository.
+- **Update:** [make a snapshot](/docs/tutorials/back-up-and-restore) (a safe copy of everything), close Simulacra, then install the new version over the old one. Your notes are there when you open it.
+- **Remove:** uninstall it the way you remove other programs. Your vault file stays until you delete it yourself.
 
-## Related
-
-<Cards>
-  <Card title="First launch" href="/docs/getting-started/first-launch" description="The splash window, the seed networks and Mnemo's welcome." />
-  <Card title="The window" href="/docs/getting-started/the-window" description="Every region of the main window, and how it adapts to its width." />
-  <Card title="Local-first" href="/docs/concepts/local-first" description="Why everything stays on your computer." />
-</Cards>
+<NextSteps>
+<NextStep href="/docs/getting-started/first-steps" />
+<NextStep href="/docs/getting-started/first-launch" />
+<NextStep href="/docs/concepts/local-first" />
+</NextSteps>

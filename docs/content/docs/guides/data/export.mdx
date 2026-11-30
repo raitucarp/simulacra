@@ -1,10 +1,12 @@
 ---
 title: Export
-description: Save the active network, a collection, a date range or one persona as a zip of Markdown, CSV and JSON files that any other app can open.
+description: Save a network, a collection, a date range or one persona as a zip of ordinary files that any other app can open.
 icon: Package
+level: comfortable
+illustration: import/archive
 ---
 
-An **export bundle** turns your thinking into ordinary files: one Markdown file per thread, your vault documents as Markdown, review items as CSV, and agent configurations as JSON. Use it to read your notes in another app, to archive them, or to hand them to someone.
+An **export** turns your thinking into ordinary files, like printing your notebooks so anyone can read them: one text file for each thread, your documents as text, review questions as a table, and agent settings as data files. Use it to read your notes in another app, to archive them or to hand them to someone.
 
 <Screenshot id="data-export-sheet" alt="The Export bundle dialog: WHAT TO EXPORT with Everything chosen, ALSO INCLUDE with two tick boxes, and WILL BE WRITTEN with counts of threads, posts, documents and the other kinds, then Cancel and Export…" caption="The export dialog, exporting everything." />
 
@@ -13,59 +15,59 @@ An **export bundle** turns your thinking into ordinary files: one Markdown file 
 - **Settings › Privacy & Data** › <UiLabel>Export data</UiLabel> › <UiLabel>Export</UiLabel>.
 - The command palette: <UiLabel>Export bundle…</UiLabel>.
 
-The dialog is titled <UiLabel>Export bundle</UiLabel>: <UiLabel>A zip of Markdown, CSV and JSON files you can open anywhere.</UiLabel> It always exports from the **active network**; switch network first to export another.
+The dialog is titled <UiLabel>Export bundle</UiLabel>: <UiLabel>A zip of Markdown, CSV and JSON files you can open anywhere.</UiLabel> It always exports the **active network**. Switch network first to export another.
 
 ## WHAT TO EXPORT
 
-| Scope | What goes in |
+| Choice | What goes in |
 |---|---|
-| <UiLabel>Everything</UiLabel> | Every post and vault document of the network, every review item, every agent and persona, and your appearance and preference settings. |
-| <UiLabel>A collection</UiLabel> | The posts and documents of one collection (pick it from the chips), the review items made from them, and the profiles of their authors. Without collections: <UiLabel>No collections yet. Create one in the Saved view of the Knowledge page.</UiLabel> |
-| <UiLabel>Date range</UiLabel> | Posts and documents created between <UiLabel>From</UiLabel> and <UiLabel>To</UiLabel> (both days included, your local calendar), written `YYYY-MM-DD`. The chips <UiLabel>Last 7 days</UiLabel>, <UiLabel>Last 30 days</UiLabel>, <UiLabel>Last 90 days</UiLabel> and <UiLabel>Last 365 days</UiLabel> fill both fields. A new dialog proposes the last 30 days. |
-| <UiLabel>One persona</UiLabel> | One of your personas' posts (pick it from the chips) and the documents it added. |
+| <UiLabel>Everything</UiLabel> | Every post and document of the network, every review question, every agent and persona, and your appearance and preference settings. |
+| <UiLabel>A collection</UiLabel> | The posts and documents of one collection (pick it from the chips), the review questions made from them, and the profiles of their authors. With no collections: <UiLabel>No collections yet. Create one in the Saved view of the Knowledge page.</UiLabel> |
+| <UiLabel>Date range</UiLabel> | Posts and documents made between <UiLabel>From</UiLabel> and <UiLabel>To</UiLabel> (both days included, by your local calendar), written `YYYY-MM-DD`. The chips <UiLabel>Last 7 days</UiLabel>, <UiLabel>Last 30 days</UiLabel>, <UiLabel>Last 90 days</UiLabel> and <UiLabel>Last 365 days</UiLabel> fill both fields. A new dialog suggests the last 30 days. |
+| <UiLabel>One persona</UiLabel> | The posts of one of your personas (pick it from the chips) and the documents it added. |
 
-<Screenshot id="data-export-date-range" alt="The Date range scope: From and To fields with dates and the Last 7, 30, 90 and 365 days chips" caption="The date range scope." size="md" />
+<Screenshot id="data-export-date-range" alt="The Date range scope: From and To fields with dates and the Last 7, 30, 90 and 365 days chips" caption="The date range choice." size="md" />
 
-Review items always follow what was picked: only <UiLabel>Everything</UiLabel> exports all of them. Settings go along only with <UiLabel>Everything</UiLabel>.
+Review questions follow what you picked, and only <UiLabel>Everything</UiLabel> exports all of them. Settings go along only with <UiLabel>Everything</UiLabel>.
 
 ## ALSO INCLUDE
 
 | Tick | Adds |
 |---|---|
 | <UiLabel>Original files of imported documents</UiLabel> | The files you imported, as they were, when they were kept. |
-| <UiLabel>Include private journal</UiLabel> | Your journal entries, mood check-ins, focus sessions and time capsules (only those of the range, for a date range). |
+| <UiLabel>Include private journal</UiLabel> | Your journal entries, mood check-ins, focus sessions and time capsules (only those in the range, for a date range). |
 
 <Screenshot id="data-export-journal-warning" alt="The ALSO INCLUDE section with Include private journal ticked and an amber warning that the journal is written unencrypted" caption="The journal warning." size="md" />
 
-Ticking the journal shows: <UiLabel>Your journal, mood log, focus sessions and time capsules will be written into the bundle unencrypted. Anyone who gets the file can read them.</UiLabel> Both ticks start off.
+Ticking the journal shows: <UiLabel>Your journal, mood log, focus sessions and time capsules will be written into the bundle unencrypted. Anyone who gets the file can read them.</UiLabel> Both boxes start unticked.
 
 ## WILL BE WRITTEN
 
-The preview counts exactly what the zip will hold, and updates with every choice: threads (one Markdown file each), posts, vault documents, original files, images, review items, agent and persona configurations, settings and private journal records. Below it, in green: <UiLabel>Never included: credentials, API keys and AI provider settings.</UiLabel>
+The preview counts exactly what the zip will hold and updates with every choice: threads (one file each), posts, documents, original files, images, review questions, agent and persona settings, settings and private journal records. Below it, in green: <UiLabel>Never included: credentials, API keys and AI provider settings.</UiLabel>
 
-While the choice is incomplete, the preview says why and <UiLabel>Export…</UiLabel> stays disabled: <UiLabel>Write both dates as YYYY-MM-DD.</UiLabel>, <UiLabel>The start date comes after the end date.</UiLabel>, <UiLabel>Pick a collection to export.</UiLabel> or <UiLabel>Pick a persona to export.</UiLabel>
+While your choice is incomplete, the preview says why and <UiLabel>Export…</UiLabel> stays off: <UiLabel>Write both dates as YYYY-MM-DD.</UiLabel>, <UiLabel>The start date comes after the end date.</UiLabel>, <UiLabel>Pick a collection to export.</UiLabel> or <UiLabel>Pick a persona to export.</UiLabel>
 
-## Export
+## Make the export
 
 <Steps>
 <Step>
-### Choose the scope and extras
+### Choose what to export and the extras
 
-Pick a scope and tick what to include. Check the counts.
+Pick what to export, tick what to include and check the counts.
 </Step>
 <Step>
 ### Click Export…
 
-A save dialog proposes `simulacra-export-YYYYMMDD-HHMMSS.zip`. Choose where.
+A save dialog suggests `simulacra-export-YYYYMMDD-HHMMSS.zip`. Choose where.
 </Step>
 <Step>
-### Wait for the toast
+### Wait for the notice
 
-The button reads <UiLabel>Writing…</UiLabel> while the zip is written in the background. Then a toast says <UiLabel>Export saved to … (N files).</UiLabel> and the dialog closes.
+The button reads <UiLabel>Writing…</UiLabel> while the zip is made in the background. Then a notice says <UiLabel>Export saved to … (N files).</UiLabel> and the dialog closes.
 </Step>
 </Steps>
 
-The zip is written under a temporary name and only renamed when complete, so a failed export (<UiLabel>Export failed: …</UiLabel>) never leaves half a bundle under your chosen name. A media file that no longer exists is skipped, not fatal.
+The zip is made under a temporary name and renamed only when complete, so a failed export (<UiLabel>Export failed: …</UiLabel>) never leaves half a zip under your name. A media file that no longer exists is skipped, and the export carries on.
 
 ## What is in the zip
 
@@ -101,32 +103,32 @@ The zip is written under a temporary name and only renamed when complete, so a f
 
 | File | Holds |
 |---|---|
-| `manifest.json` | The format (`simulacra-export`, version 1), the app version, when and from which network it was exported, the scope, whether originals and the journal are included, the counts, and what a bundle never holds. |
-| `threads/*.md` | One file per thread, named by its first day, its first words and the end of its id. Front matter: `title`, `thread`, `network`, `created`, `updated`, `posts`, `authors`, `tags`. Then each post under `### Name (@handle) · date time UTC`, its text kept verbatim, so `[[wikilinks]]`, `#tags` and the post marks survive. Posts are separated by `---`. |
-| `threads/media/` | The images, voice notes and drawings the exported posts show, each once, named after its post. |
-| `documents/*.md` | Each vault document: its catalogue record as front matter (`title`, `subtitle`, `kind`, `creators`, `date`, `publisher`, `language`, `identifier`, `subjects`, `collections`, `added`, `source`, `rights`, `original`), its abstract as a quote, then its text. |
+| `manifest.json` | A cover note: the app version, when and from which network it was exported, what it covers, the counts, and what an export never holds. |
+| `threads/*.md` | One text file per thread, named by its first day, its first words and a short code. It begins with the title, network, dates, authors and tags. Then comes each post under its author and time, with the text exactly as written, so `[[wikilinks]]`, `#tags` and post marks survive. Posts are separated by `---`. |
+| `threads/media/` | The images, voice notes and drawings the exported posts show, each once. |
+| `documents/*.md` | Each vault document: its catalogue card at the top, its abstract as a quote, then its text. |
 | `documents/originals/` | The kept original files, when ticked. |
-| `review/items.csv`, `review/items.json` | The review items. The CSV columns are `id`, `type`, `anchor`, `written`, `tags`, `created`, `due`, `interval_days`, `reps`, `lapses`, `suspended`. |
-| `agents/*.json` | Each agent or persona configuration, with secrets redacted (below). |
+| `review/items.csv`, `review/items.json` | The review questions, as a table (opens in a spreadsheet) and as a data file. |
+| `agents/*.json` | The settings of each agent or persona, with secrets removed (below). |
 | `reactions/reactions.json` | The reactions and claps given to the exported posts. |
-| `journal/journal.json` | Your journal records, only when ticked. |
-| `settings.json` | Your theme and preference settings, only for <UiLabel>Everything</UiLabel>. |
+| `journal/journal.json` | Your journal, only when ticked. |
+| `settings.json` | Your theme and preferences, only for <UiLabel>Everything</UiLabel>. |
 
-A post's extras are written in Markdown too: a retraction or correction with its reason, its series and pinned quote, a voice note as a link with its transcript quoted, a drawing as an image, and its lens, definition, open question, change of mind or translation. A [locked post](/docs/guides/composer/locked-posts) travels as its seal only: its text stays unreadable in the bundle.
+A post's extras are written as text too: a retraction or correction with its reason, its series and pinned quote, a voice note as a link with its transcript quoted, a drawing as an image, and its lens, definition, open question, change of mind or translation. A [locked post](/docs/guides/composer/locked-posts) travels sealed: its text stays unreadable in the zip.
 
 ## Secrets stay out
 
-- **Settings** are an allow-list: only the theme rows and the preference categories go in. Credentials, the AI provider's key, endpoint and model, usage counters and the code-running switches never do.
-- **Agent configurations** have every field whose name suggests a secret (key, token, secret, password, passphrase, credential, authorization) written as `[redacted]`, the values of custom request headers blanked, and query strings cut from URLs.
+- **Settings** go in from a short list: only the theme and your preferences. Credentials, the AI service's key, address and model, usage counters and the switches for running code never do.
+- **Agent settings** have every field that looks like a secret (key, token, secret, password, passphrase, credential, authorization) replaced by `[redacted]`. The values of custom request headers are blanked, and the parts after the address are cut.
 
-## Tips and limits
+## Good to know
 
-- **One network per bundle.** Export each network separately.
-- **Not a backup to restore.** Simulacra does not read a bundle back in; to move a whole vault, use an [encrypted snapshot](/docs/guides/data/snapshots).
-- **Plain files.** Everything in the zip is readable by anyone who has it, including the journal when you include it.
+- **One network per export.** Export each network separately.
+- **Not a backup you can restore.** Simulacra does not read an export back in. To move a whole vault, use a [snapshot](/docs/guides/data/snapshots).
+- **Plain files.** Anyone who has the zip can read everything in it, including the journal when you include it.
 
-## Related
-
-- [Your data](/docs/guides/data)
-- [Bookmarks and collections](/docs/guides/post-tools/bookmarks-and-collections)
-- [Local-first](/docs/concepts/local-first)
+<NextSteps>
+<NextStep href="/docs/guides/data/snapshots" />
+<NextStep href="/docs/guides/data/storage-and-backups" />
+<NextStep href="/docs/guides/post-tools/bookmarks-and-collections" />
+</NextSteps>

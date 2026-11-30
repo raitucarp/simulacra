@@ -1,0 +1,994 @@
+[
+ {
+  "id": "settings-window",
+  "page": "guides/settings/index.mdx",
+  "subject": "Settings over the main window on General, and its category rail.",
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "appearance": {
+      "reduced_motion": null
+     }
+    }
+   },
+   {
+    "do": "settings",
+    "tab": "general"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-window",
+    "of": "window"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-rail",
+    "of": "region",
+    "region": [
+     181,
+     70,
+     221,
+     760
+    ]
+   }
+  ]
+ },
+ {
+  "id": "settings-row-modified",
+  "page": "guides/settings/index.mdx",
+  "subject": "The Autosave drafts row at 45 s with the reset arrow.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "reading_writing"
+   },
+   {
+    "do": "click",
+    "x": 1217,
+    "y": 641
+   },
+   {
+    "do": "click",
+    "x": 1217,
+    "y": 641
+   },
+   {
+    "do": "click",
+    "x": 1217,
+    "y": 641
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-row-modified",
+    "of": "region",
+    "region": [
+     417,
+     612,
+     825,
+     58
+    ]
+   }
+  ]
+ },
+ {
+  "id": "settings-control-menu",
+  "page": "guides/settings/index.mdx",
+  "subject": "The Startup screen menu open.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "general"
+   },
+   {
+    "do": "click",
+    "x": 1185,
+    "y": 624
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-control-menu",
+    "of": "region",
+    "region": [
+     1070,
+     604,
+     170,
+     160
+    ]
+   }
+  ]
+ },
+ {
+  "id": "settings-privacy",
+  "page": "guides/settings/index.mdx",
+  "subject": "The Telemetry row with Always off, and the Storage card.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "privacy_data"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "data-storage-card",
+    "of": "region",
+    "region": [
+     409,
+     170,
+     842,
+     155
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -20000
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-control-locked",
+    "of": "region",
+    "region": [
+     417,
+     700,
+     825,
+     58
+    ]
+   }
+  ]
+ },
+ {
+  "id": "settings-footer-unsaved",
+  "page": "guides/settings/index.mdx",
+  "subject": "The footer with Unsaved provider changes.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "ai_models"
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 217
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-footer-unsaved",
+    "of": "region",
+    "region": [
+     402,
+     776,
+     858,
+     53
+    ]
+   }
+  ]
+ },
+ {
+  "id": "settings-search",
+  "page": "guides/settings/index.mdx",
+  "subject": "Settings searching for key.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "general"
+   },
+   {
+    "do": "click",
+    "x": 290,
+    "y": 95
+   },
+   {
+    "do": "type",
+    "text": "key"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-search",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "settings-compact",
+  "page": "guides/settings/index.mdx",
+  "subject": "Settings in a narrow window.",
+  "window": [
+   860,
+   900
+  ],
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "general"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-compact",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "settings-ai-credentials",
+  "page": "guides/settings/credentials.mdx",
+  "subject": "The credential form, then the list with the new credential, then the requests and budget cards.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "ai_models"
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -20000
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-ai-requests-budget",
+    "of": "region",
+    "region": [
+     409,
+     385,
+     842,
+     393
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Add credential"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": 20000
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -350
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 547,
+    "y": 411
+   },
+   {
+    "do": "click",
+    "x": 800,
+    "y": 475
+   },
+   {
+    "do": "type",
+    "text": "Personal OpenAI key"
+   },
+   {
+    "do": "click",
+    "label": "Paste the API key"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "type",
+    "text": "test-0000"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-credentials-editor",
+    "of": "region",
+    "region": [
+     409,
+     210,
+     842,
+     466
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Save credential"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-credentials-list",
+    "of": "region",
+    "region": [
+     409,
+     210,
+     842,
+     224
+    ]
+   }
+  ]
+ },
+ {
+  "id": "appearance-top",
+  "page": "guides/appearance/index.mdx",
+  "subject": "Reading comfort, appearance mode and the gallery.",
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "appearance": {
+      "reduced_motion": null
+     }
+    }
+   },
+   {
+    "do": "settings",
+    "tab": "appearance"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-reading-comfort",
+    "of": "region",
+    "region": [
+     409,
+     170,
+     842,
+     164
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-mode",
+    "of": "region",
+    "region": [
+     409,
+     503,
+     842,
+     200
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -450
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-gallery",
+    "of": "region",
+    "region": [
+     409,
+     252,
+     842,
+     490
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-theme-card",
+    "of": "region",
+    "region": [
+     413,
+     378,
+     200,
+     172
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -20000
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-transfer",
+    "of": "region",
+    "region": [
+     409,
+     331,
+     842,
+     98
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": 20000
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -1900
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-editor-locked",
+    "of": "region",
+    "region": [
+     409,
+     182,
+     842,
+     338
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -300
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-typography",
+    "of": "region",
+    "region": [
+     409,
+     224,
+     842,
+     290
+    ]
+   }
+  ]
+ },
+ {
+  "id": "appearance-title-bar-toggle",
+  "page": "guides/appearance/index.mdx",
+  "subject": "The appearance button with its tooltip.",
+  "actions": [
+   {
+    "do": "close_settings"
+   },
+   {
+    "do": "hover",
+    "target": "appearance-mode-toggle-btn"
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-title-bar-toggle",
+    "of": "region",
+    "region": [
+     1040,
+     0,
+     400,
+     80
+    ]
+   }
+  ]
+ },
+ {
+  "id": "settings-symbols",
+  "page": "guides/appearance/icon-sets.mdx",
+  "subject": "One icon set row with Download.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "symbols"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-icon-download",
+    "of": "region",
+    "region": [
+     417,
+     705,
+     825,
+     52
+    ]
+   }
+  ]
+ },
+ {
+  "id": "data-export-sheets",
+  "page": "guides/data/export.mdx",
+  "subject": "The export sheet, its date range and the journal warning.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "command",
+    "key": "export_bundle"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "data-export-sheet",
+    "of": "region",
+    "region": [
+     410,
+     88,
+     620,
+     572
+    ]
+   },
+   {
+    "do": "click",
+    "x": 800,
+    "y": 206
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "data-export-date-range",
+    "of": "region",
+    "region": [
+     410,
+     150,
+     620,
+     158
+    ]
+   },
+   {
+    "do": "click",
+    "x": 426,
+    "y": 206
+   },
+   {
+    "do": "click",
+    "x": 431,
+    "y": 308
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "data-export-journal-warning",
+    "of": "region",
+    "region": [
+     410,
+     238,
+     620,
+     148
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "data-snapshot-sheet",
+  "page": "guides/data/snapshots.mdx",
+  "subject": "The encrypted snapshot sheet.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "command",
+    "key": "encrypted_snapshot"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "type",
+    "text": "lantern orbit pickle granite meadow quiver"
+   },
+   {
+    "do": "key",
+    "keys": "tab"
+   },
+   {
+    "do": "type",
+    "text": "lantern orbit pickle granite meadow quiver"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "data-snapshot-sheet",
+    "of": "region",
+    "region": [
+     410,
+     86,
+     620,
+     449
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "data-backup",
+  "page": "guides/data/storage-and-backups.mdx",
+  "subject": "The toast after Back up now.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "settings",
+    "tab": "privacy_data"
+   },
+   {
+    "do": "click",
+    "label": "Back up now"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "data-backup-toast",
+    "of": "region",
+    "region": [
+     1040,
+     52,
+     398,
+     92
+    ]
+   },
+   {
+    "do": "wait",
+    "ms": 4000
+   }
+  ]
+ },
+ {
+  "id": "settings-agents-scheduler-status",
+  "page": "guides/settings/agents-and-simulation.mdx",
+  "subject": "The scheduler status block.",
+  "actions": [
+   {
+    "do": "settings",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 1212,
+    "y": 230
+   },
+   {
+    "do": "snapshot",
+    "id": "settings-agents-scheduler-status",
+    "of": "region",
+    "region": [
+     417,
+     258,
+     825,
+     104
+    ]
+   },
+   {
+    "do": "click",
+    "x": 1212,
+    "y": 230
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   }
+  ]
+ },
+ {
+  "id": "data-history-sheet",
+  "page": "guides/data/version-history.mdx",
+  "subject": "The Version history sheet of a vault document edited twice.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-card-doc_tractatus"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "target": "vault-entry-edit"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 1100,
+    "y": 225
+   },
+   {
+    "do": "key",
+    "keys": "end"
+   },
+   {
+    "do": "type",
+    "text": " (Ogden translation)"
+   },
+   {
+    "do": "scroll",
+    "x": 900,
+    "y": 150,
+    "deltaY": -3000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "target": "vault-editor-save"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "target": "vault-entry-edit"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 800,
+    "y": 600
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-end"
+   },
+   {
+    "do": "type",
+    "text": " Whereof one cannot speak, thereof one must be silent."
+   },
+   {
+    "do": "scroll",
+    "x": 900,
+    "y": 150,
+    "deltaY": -3000
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "click",
+    "target": "vault-editor-save"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "click",
+    "target": "vault-entry-history"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 545,
+    "y": 288
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "data-history-sheet",
+    "of": "region",
+    "region": [
+     410,
+     88,
+     620,
+     680
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "appearance-custom-theme",
+  "page": "guides/appearance/custom-themes.mdx",
+  "subject": "A duplicate of Nord: the editor, then its contrast list with the muted text set close to the background.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "set",
+    "patch": {
+     "appearance": {
+      "reduced_motion": null
+     }
+    }
+   },
+   {
+    "do": "settings",
+    "tab": "appearance"
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -1100
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 880,
+    "y": 420
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": 20000
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -1900
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "label": "Duplicate"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 830,
+    "y": 400,
+    "deltaY": -240
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-editor-custom",
+    "of": "region",
+    "region": [
+     409,
+     152,
+     842,
+     530
+    ]
+   },
+   {
+    "do": "click",
+    "x": 846,
+    "y": 305
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 995,
+    "y": 666
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "type",
+    "text": "#4c566a"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "appearance-contrast",
+    "of": "region",
+    "region": [
+     417,
+     456,
+     825,
+     228
+    ]
+   }
+  ]
+ }
+]

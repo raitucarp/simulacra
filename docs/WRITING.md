@@ -160,26 +160,13 @@ module. Write `<Download />` or `<DownloadTable />` instead of a file name or a 
 
 ## Screenshots
 
-Every image comes from a **shot list** in `capture/shots/<area>.json`, an array of:
+Every image is taken from the real app by `docs-capture`, in dark and light, from a list of shots
+in `capture/shots/run-*.json`. A page names a picture by its id (`<Screenshot id="vault-import-sheet" …/>`);
+an id must be taken by exactly one shot, and `check-mdx.mjs` fails when a page uses an id no list takes.
+Ids are kebab-case, prefixed by area (`vault-`, `forge-`, `review-`…) and unique across all lists.
 
-```json
-{
-  "id": "vault-import-sheet",
-  "page": "guides/vault/import.mdx",
-  "kind": "window | region | element",
-  "subject": "What the image must show, precisely enough to verify it.",
-  "region": "For region/element shots: what to crop to (e.g. 'the import sheet only').",
-  "setup": "State to prepare first (data to create, settings to change), or empty.",
-  "steps": ["Press Ctrl+2", "Click Import file", "…"]
-}
-```
-
-- `window`: the whole app window. `region`: one panel, sheet or column. `element`: a single control,
-  card, chip or menu (the most granular, atomic level).
-- Ids are kebab-case, prefixed by area (`vault-`, `forge-`, `review-`…), unique across all lists.
-- Steps use exact labels and shortcuts so a person (or a script) can reproduce the image.
-- Captures are taken from the seeded first-run data of a fresh profile unless `setup` says otherwise.
-
-`npm run shots` (see `capture/README.md`) converts raw captures into `public/screenshots/` and
-regenerates `components/screenshots.json`. A light twin of a capture is `public/screenshots/light/<id>.webp`, marked
-`"light": true` in that list. The build makes smaller copies of wide captures for phones by itself.
+A shot says what its picture must show (`subject`) and the steps that get there; the runner does the
+rest, so nobody drives the app by hand. `capture/README.md` describes the actions and how to run them.
+A picture shows the demo data of the runner, so alt text and captions name what that data holds.
+The published images are `public/screenshots/<id>.webp` and `light/<id>.webp`, listed in
+`components/screenshots.json`; the build makes smaller copies of wide ones for phones by itself.

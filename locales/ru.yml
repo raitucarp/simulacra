@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "Модель заполняет ро
 forge.field.engine_max_tool_steps: "Раунды инструментов"
 forge.explain.engine_max_tool_steps.what: "Сколько раундов вызовов инструментов есть у агента, прежде чем он должен написать пост."
 forge.explain.engine_max_tool_steps.effect: "Больше раундов — глубже поиск, но каждый пост пишется дольше."
-forge.issue.engine_credential_missing: "Для этого движка ещё не сохранён ключ %{service}."
+forge.issue.engine_credential_missing: "Для этого движка ещё не сохранён ключ %{value}."
 forge.issue.engine_credential_gone: "Ключ, который использует этот движок, удалён."
 forge.issue.engine_url_empty: "У своего запроса, сервера изображений или инструмента нет URL."
 forge.issue.engine_body_invalid: "Шаблон тела — некорректный JSON: %{value}"

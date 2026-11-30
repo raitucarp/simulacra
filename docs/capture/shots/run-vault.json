@@ -1,0 +1,771 @@
+[
+ {
+  "id": "search-feed",
+  "page": "guides/search/index.mdx",
+  "subject": "The order button of the timeline with its tooltip.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "hover",
+    "role": "button",
+    "label": "Latest"
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "search-feed-order",
+    "of": "region",
+    "region": [
+     250,
+     40,
+     700,
+     92
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-browse",
+  "page": "guides/vault/index.mdx",
+  "subject": "The browse parts of the vault: toolbar, facet column, a shelf card, the Sources section of the sidebar.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-toolbar",
+    "of": "region",
+    "region": [
+     488,
+     184,
+     940,
+     44
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-facet-rail",
+    "of": "region",
+    "region": [
+     241,
+     85,
+     231,
+     775
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-shelf-card",
+    "of": "region",
+    "region": [
+     628,
+     236,
+     136,
+     312
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-sources-sidebar",
+    "of": "region",
+    "region": [
+     8,
+     505,
+     224,
+     170
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-filtered",
+  "page": "guides/vault/index.mdx",
+  "subject": "The active filters row after a click on Treatise.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "x": 268,
+    "y": 608
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-active-filters",
+    "of": "region",
+    "region": [
+     482,
+     235,
+     244,
+     32
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-table",
+  "page": "guides/vault/index.mdx",
+  "subject": "The vault in table layout.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "x": 1394,
+    "y": 207
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-table",
+    "of": "region",
+    "region": [
+     488,
+     238,
+     940,
+     344
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-none",
+  "page": "guides/vault/index.mdx",
+  "subject": "A search with no results.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "x": 650,
+    "y": 207
+   },
+   {
+    "do": "type",
+    "text": "zzzz"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-no-matches",
+    "of": "region",
+    "region": [
+     482,
+     184,
+     942,
+     390
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-compact",
+  "page": "guides/vault/index.mdx",
+  "subject": "The vault in a narrow window with the facet drawer.",
+  "window": [
+   720,
+   900
+  ],
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-filters"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-compact-drawer",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "vault-subjects",
+  "page": "guides/vault/catalogue.mdx",
+  "subject": "The Subjects facet with Philosophy opened.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "x": 253,
+    "y": 163
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-subject-tree",
+    "of": "region",
+    "region": [
+     241,
+     128,
+     231,
+     134
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-entry-tractatus",
+  "page": "guides/vault/documents.mdx",
+  "subject": "The title block of the Tractatus entry.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-card-doc_tractatus"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-entry-title",
+    "of": "region",
+    "region": [
+     248,
+     132,
+     866,
+     230
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-entry-ethics",
+  "page": "guides/vault/documents.mdx",
+  "subject": "Parts of the entry of Ethics.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-card-doc_ethics"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-entry-record",
+    "of": "region",
+    "region": [
+     1112,
+     128,
+     320,
+     740
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 700,
+    "y": 600,
+    "deltaY": -300
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-entry-filing",
+    "of": "region",
+    "region": [
+     248,
+     200,
+     866,
+     240
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Copy",
+    "index": 0
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-entry-citations",
+    "of": "region",
+    "region": [
+     248,
+     452,
+     864,
+     195
+    ]
+   },
+   {
+    "do": "scroll",
+    "x": 700,
+    "y": 600,
+    "deltaY": -3000
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-entry-related",
+    "of": "region",
+    "region": [
+     248,
+     576,
+     864,
+     322
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-editor-a",
+  "page": "guides/vault/documents.mdx",
+  "subject": "Publication details and Classification unfolded.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-add"
+   },
+   {
+    "do": "click",
+    "x": 543,
+    "y": 694
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 500,
+    "deltaY": -400
+   },
+   {
+    "do": "click",
+    "x": 495,
+    "y": 521
+   },
+   {
+    "do": "click",
+    "x": 528,
+    "y": 720
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 500,
+    "deltaY": -250
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-editor-sections",
+    "of": "region",
+    "region": [
+     460,
+     96,
+     760,
+     804
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-editor-b",
+  "page": "guides/vault/documents.mdx",
+  "subject": "The Published field with its error.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-add"
+   },
+   {
+    "do": "click",
+    "x": 700,
+    "y": 226
+   },
+   {
+    "do": "type",
+    "text": "Test"
+   },
+   {
+    "do": "click",
+    "x": 1000,
+    "y": 390
+   },
+   {
+    "do": "type",
+    "text": "abc"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 500,
+    "deltaY": -2000
+   },
+   {
+    "do": "click",
+    "target": "vault-editor-save"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "scroll",
+    "x": 840,
+    "y": 500,
+    "deltaY": 2000
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-editor-problems",
+    "of": "region",
+    "region": [
+     462,
+     346,
+     760,
+     112
+    ]
+   }
+  ]
+ },
+ {
+  "id": "vault-delete",
+  "page": "guides/vault/documents.mdx",
+  "subject": "The delete confirmation.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "click",
+    "target": "vault-card-doc_ethics"
+   },
+   {
+    "do": "click",
+    "target": "vault-entry-delete"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-delete-dialog",
+    "of": "region",
+    "region": [
+     494,
+     84,
+     456,
+     166
+    ]
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Cancel"
+   }
+  ]
+ },
+ {
+  "id": "vault-sources",
+  "page": "guides/vault/sources.mdx",
+  "subject": "Writing a post with a vault document attached, and the post with its Sources chip.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "x": 336,
+    "y": 232
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Write a post…"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "New post"
+   },
+   {
+    "do": "click",
+    "x": 801,
+    "y": 247
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-trigger-document",
+    "of": "region",
+    "region": [
+     492,
+     94,
+     452,
+     332
+    ]
+   },
+   {
+    "do": "click",
+    "x": 900,
+    "y": 382
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 1500
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Open the post"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "vault-post-sources",
+    "of": "region",
+    "region": [
+     254,
+     178,
+     490,
+     190
+    ]
+   }
+  ]
+ },
+ {
+  "id": "search-meaning",
+  "page": "guides/search/meaning.mdx",
+  "subject": "The palette in Meaning mode: before typing, and the word-match fallback when semantic search is off.",
+  "actions": [
+   {
+    "do": "palette",
+    "mode": "semantic"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "search-meaning-prompt",
+    "of": "element",
+    "target": "command-palette-card"
+   },
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": {
+      "semantic_search": false
+     }
+    }
+   },
+   {
+    "do": "type",
+    "text": "substance"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "search-meaning-fallback",
+    "of": "element",
+    "target": "command-palette-card"
+   },
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": null
+    }
+   }
+  ]
+ },
+ {
+  "id": "search-chips-shot",
+  "page": "guides/search/index.mdx",
+  "subject": "The Filters row with a typed chip and the Saved row.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "search"
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 143
+   },
+   {
+    "do": "type",
+    "text": "from:sokrates"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 539,
+    "y": 309
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "role": "button",
+    "label": "Clear"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "click",
+    "x": 840,
+    "y": 143
+   },
+   {
+    "do": "type",
+    "text": "-from:architect"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "search-chips",
+    "of": "region",
+    "region": [
+     456,
+     188,
+     810,
+     146
+    ]
+   }
+  ]
+ },
+ {
+  "id": "search-paused",
+  "page": "guides/search/meaning.mdx",
+  "subject": "The indexing pill when the embedding service cannot be reached.",
+  "actions": [
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": {
+      "provider": "custom",
+      "endpoint": "http://127.0.0.1:9"
+     }
+    }
+   },
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "wait",
+    "ms": 10000
+   },
+   {
+    "do": "wait",
+    "ms": 10000
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "search-indexing-paused",
+    "of": "region",
+    "region": [
+     1150,
+     768,
+     290,
+     128
+    ]
+   },
+   {
+    "do": "set",
+    "patch": {
+     "embeddings": null
+    }
+   }
+  ]
+ }
+]

@@ -2524,7 +2524,7 @@ forge.explain.engine_params_schema.effect: "模型会准确填写这些字段，
 forge.field.engine_max_tool_steps: "工具轮数"
 forge.explain.engine_max_tool_steps.what: "智能体在必须写帖子之前可以进行几轮工具调用。"
 forge.explain.engine_max_tool_steps.effect: "轮数越多，研究越深入，但每条帖子也越慢。"
-forge.issue.engine_credential_missing: "尚未为此引擎存储 %{service} 密钥。"
+forge.issue.engine_credential_missing: "尚未为此引擎存储 %{value} 密钥。"
 forge.issue.engine_credential_gone: "此引擎使用的某个密钥已被删除。"
 forge.issue.engine_url_empty: "某个自定义请求、图像服务器或工具没有 URL。"
 forge.issue.engine_body_invalid: "请求体模板不是有效的 JSON：%{value}"

@@ -2,6 +2,7 @@
   "title": "Posts",
   "icon": "MessageSquare",
   "pages": [
+    "timeline",
     "threads",
     "links",
     "reactions",

@@ -1,194 +1,233 @@
 ---
-title: Settings reference
-description: Every setting of the Settings window in one table, with its control, range or options, default and whether version 0.2.0 already uses it.
+title: Settings
+description: Every setting, one table for each page of Settings, with what it changes and its starting value.
 icon: ListChecks
+level: comfortable
+illustration: settings/general
 ---
 
-Every row of the Settings window, in rail order. **Used** says whether version 0.2.0 acts on the setting; rows marked *saved only* keep your choice for a later version. Numbers step by the amount in brackets. How the window works: [The Settings window](/docs/guides/settings).
+Settings is where you tune the app to yourself. Open it with <Shortcut keys="Ctrl+," /> or the gear in the title bar. This page lists every row, page by page, as you find them in the window. How the window itself works is in [The Settings window](/docs/guides/settings).
+
+<Screenshot id="settings-window" alt="The Settings window with its list of pages on the left and the General page open" caption="Settings, with its pages on the left." />
+
+A few notes first:
+
+- A change applies as soon as you make it, except on the AI & Models page, which has its own <UiLabel>Save & Apply Settings</UiLabel> button.
+- Rows with a number move in the step shown in brackets.
+- A row marked *no effect yet* keeps your choice for a later version of the app.
+- Each row has a small arrow that puts it back to its starting value.
 
 ## General
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Interface language | LANGUAGE & REGION | Menu | 10 languages | English | Yes |
-| Date format | LANGUAGE & REGION | Chips | `2026-11-17`, `17/11/2026`, `11/17/2026` | `2026-11-17` | Every date on screen: posts, quotes, cards, views, sheets, Insights |
-| Time format | LANGUAGE & REGION | Chips | 24-hour, 12-hour | 24-hour | Times on posts, quotes, cards and sheets |
-| Number format | LANGUAGE & REGION | Menu | Follow the language, `1,234.5`, `1.234,5`, `1 234,5` | Follow the language | Settings readouts |
-| First day of the week | LANGUAGE & REGION | Chips | Monday, Sunday, Saturday | Monday | Calendar view |
-| Default persona | STARTUP | Menu | Last used, your personas | Last used | Next start |
-| Startup screen | STARTUP | Menu | Timeline, Knowledge Vault, Mind Graph, Agent Lab | Timeline | Next start |
-| Welcome tour | STARTUP | Button | Show again | | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Interface language</UiLabel> | The language of every menu and label. | Ten languages | English |
+| <UiLabel>Date format</UiLabel> | How dates are written everywhere: posts, cards, calendars, charts. | `2026-11-17`, `17/11/2026`, `11/17/2026` | `2026-11-17` |
+| <UiLabel>Time format</UiLabel> | How times are written. | 24-hour, 12-hour | 24-hour |
+| <UiLabel>Number format</UiLabel> | How thousands and decimals are written in the settings. | Follow the language, `1,234.5`, `1.234,5`, `1 234,5` | Follow the language |
+| <UiLabel>First day of the week</UiLabel> | Where the week starts in the calendar view. | Monday, Sunday, Saturday | Monday |
+| <UiLabel>Default persona</UiLabel> | Who you write as when the app starts. | Last used, or one of your personas | Last used |
+| <UiLabel>Startup screen</UiLabel> | The screen the window opens on. | Timeline, Knowledge Vault, Mind Graph, Agent Lab | Timeline |
+| <UiLabel>Welcome tour</UiLabel> | Shows the first-run tour again. | Button: show again | |
 
 ## Appearance
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Density | (search only) | Shows value | Compact, Comfortable, Cozy | Comfortable | Yes |
-| Font size | (search only) | Shows value | Small, Default, Large | Default | Yes |
-| Reading width | READING COMFORT | Chips | Narrow, Comfortable, Wide | Comfortable | Vault reader |
-| Reduce motion | READING COMFORT | Switch | | Off | Vault and journal |
-| Theme gallery | (pane) | Pane | 28 bundled themes and yours | Simulacra Midnight | Yes |
-| Appearance mode | (pane) | Chips | Dark, Light, System | Dark | Yes |
-| Dark theme, Light theme | (pane) | Menus | Themes of that mode | Simulacra Midnight, Graphite Light | Yes |
-| Font family | (pane) | Chips | Segoe UI, Calibri, Georgia, Verdana, Trebuchet MS | Segoe UI | Yes |
-| Text size, Density, Corners | (pane) | Chips | three steps each | Default, Comfortable, Default | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Reading width</UiLabel> | How wide a column of reading text may grow. In this version it sets the width of the Knowledge Vault's reader. | Narrow, Comfortable, Wide | Comfortable |
+| <UiLabel>Reduce motion</UiLabel> | Replaces fades and animations with instant changes, across the whole app. | Switch | Off |
+| <UiLabel>Guides and help marks</UiLabel> | Shows the <UiLabel>How this works</UiLabel> card on each screen and the small **?** beside controls. | Switch | On |
+| <UiLabel>Show guides again</UiLabel> | Brings back every guide you put away. | Button | |
+| <UiLabel>Illustration packs</UiLabel> | The drawing style of the app's pictures. You can also install a pack from a file or download one. | Classic, Flat, 3D clay, Cozy, Isometric, and any you add | Flat |
+| <UiLabel>Density</UiLabel> | How much room surrounds each element. | Compact, Comfortable, Cozy | Comfortable |
+| <UiLabel>Font size</UiLabel> | The size of all text (also called Text size). | Small, Default, Large | Default |
+| <UiLabel>Theme gallery</UiLabel> | Pick, edit, import and export themes. | 28 themes and your own | Simulacra Midnight |
+| <UiLabel>Appearance mode</UiLabel> | Dark, light, or as your computer does. | Dark, Light, System | Dark |
+| <UiLabel>Dark theme</UiLabel>, <UiLabel>Light theme</UiLabel> | Which theme each mode uses. | Themes of that mode | Simulacra Midnight, Graphite Light |
+| <UiLabel>Font family</UiLabel> | The font of the interface and of posts. | Segoe UI, Calibri, Georgia, Verdana, Trebuchet MS | Segoe UI |
+| <UiLabel>Text size</UiLabel>, <UiLabel>Density</UiLabel>, <UiLabel>Corners</UiLabel> | Text size, spacing and how round corners are. | Three steps each | Default, Comfortable, Default |
 
-The pane's settings are theme settings: [Appearance](/docs/guides/appearance). <UiLabel>Reset all settings</UiLabel> does not reset them.
+Theme choices are kept apart from the other settings. <UiLabel>Reset all settings</UiLabel> does not undo them. See [Appearance](/docs/guides/appearance).
 
 ## Reading & Writing
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Post length limit | POSTS | Stepper (20) | 140 to 1000 chars | 280 chars | Up to 280 |
-| Split long drafts into a thread | POSTS | Switch | | On | Saved only |
-| Post as | POSTS | Chips | Yourself, Pseudonym, Anonymous | Yourself | Saved only |
-| Archive posts automatically | POSTS | Menu | Never, After a week, After 30 days, After 90 days, After a year | Never | Yes |
-| Symbol shorthand | POSTS | Switch | | Off | Yes |
-| Log my feelings in the journal | POSTS | Switch | | Off | Yes |
-| Autosave drafts every | DRAFTS | Stepper (5) | 5 to 300 s | 30 s | Saved only |
-| Check spelling | DRAFTS | Switch | | On | Saved only |
-| Atomic-note hints | DRAFTS | Switch | | On | Yes |
-| Readability meter | DRAFTS | Switch | | On | Yes |
-| Clicking a wikilink | LINKS & TAGS | Chips | Preview, Open inspector | Preview | Saved only |
-| Clicking a hashtag | LINKS & TAGS | Chips | Search the feed, Nothing | Search the feed | Saved only |
-| Daily feed budget | FEED | Stepper (10) | No limit, up to 500 posts / day | No limit | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Post length limit</UiLabel> | How long a post may be. Up to 280 works today. | 140 to 1000 characters (20) | 280 |
+| <UiLabel>Split long drafts into a thread</UiLabel> | Turns a draft that is too long into a numbered thread instead of refusing it. No effect yet. | Switch | On |
+| <UiLabel>Post as</UiLabel> | The name you post under. No effect yet. | Yourself, Pseudonym, Anonymous | Yourself |
+| <UiLabel>Archive posts automatically</UiLabel> | Moves old posts out of the stream after a while. | Never, After a week, After 30 days, After 90 days, After a year | Never |
+| <UiLabel>Symbol shorthand</UiLabel> | Lets you start a post with a short sign to give it a symbol. | Switch | Off |
+| <UiLabel>Log my feelings in the journal</UiLabel> | Saves a feeling you post to your private journal too. | Switch | Off |
+| <UiLabel>Autosave drafts every</UiLabel> | How often a draft is saved. No effect yet. | 5 to 300 seconds (5) | 30 |
+| <UiLabel>Check spelling</UiLabel> | Marks misspelt words. No effect yet. | Switch | On |
+| <UiLabel>Atomic-note hints</UiLabel> | Hints when a post tries to say more than one thing. | Switch | On |
+| <UiLabel>Readability meter</UiLabel> | Shows how easy a draft is to read. | Switch | On |
+| <UiLabel>Clicking a wikilink</UiLabel> | What a click on a link to another post does. No effect yet. | Preview, Open inspector | Preview |
+| <UiLabel>Clicking a hashtag</UiLabel> | What a click on a #tag does. No effect yet. | Search the feed, Nothing | Search the feed |
+| <UiLabel>Daily feed budget</UiLabel> | How many posts the stream shows a day, then it ends with a closing question. Your own posts never count. | No limit, up to 500 (10) | No limit |
 
 ## AI & Models
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Provider | (pane) | Buttons | Google Gemini, OpenAI, Anthropic, OpenRouter, Groq, Custom Endpoint | Google Gemini | On save |
-| API key | (pane) | Text | | blank | On save |
-| Custom Endpoint URL | (pane) | Text | Custom Endpoint only | blank | On save |
-| Model Identifier | (pane) | Text, presets | | `gemini-4-hydrogen` | On save |
-| Credentials | (pane) | List | nine services | none | Yes |
-| Request timeout | REQUESTS | Stepper (10) | 10 to 300 s | 60 s | Yes |
-| Retries | REQUESTS | Stepper (1) | 0 to 5 | 2× | Yes |
-| Daily request budget | DAILY BUDGET | Stepper (50) | No limit, up to 10,000 / day | No limit | Yes |
-| Daily token cap | DAILY BUDGET | Stepper (50,000) | No limit, up to 5,000,000 / day | No limit | Yes |
-| Ask before spending | DAILY BUDGET | Switch | | On | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Provider and default model</UiLabel> | The service that powers the AI and the model it uses. Pick one, add your key, then save. | Google Gemini, OpenAI, Anthropic, OpenRouter, Groq, <UiLabel>Custom Endpoint</UiLabel> | Google Gemini |
+| <UiLabel>Credentials</UiLabel> | Your keys for each service, kept on this computer. | Nine services | None |
+| <UiLabel>Request timeout</UiLabel> | How long to wait for an answer before giving up. | 10 to 300 seconds (10) | 60 |
+| <UiLabel>Retries</UiLabel> | How many times to try again after a failure. | 0 to 5 | 2 |
+| <UiLabel>Daily request budget</UiLabel> | The most AI requests per day. | No limit, up to 10,000 (50) | No limit |
+| <UiLabel>Daily token cap</UiLabel> | The most text the AI may handle per day, counted in small pieces called tokens. | No limit, up to 5,000,000 (50,000) | No limit |
+| <UiLabel>Ask before spending</UiLabel> | Asks you before an action that costs money. | Switch | On |
 
 ## Embeddings
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Embedding provider | MODEL | Menu | Gemini, Local server, OpenAI, Custom | Gemini | Yes |
-| Embedding model | MODEL | Text | | `gemini-embedding-001` | Yes |
-| Local server address | MODEL | Text | Local server and Custom only | blank (`http://localhost:11434`) | Yes |
-| Vector size | MODEL | Stepper (128) | 128 to 3072 dims | 768 dims | Yes |
-| Chunk size | CHUNKING | Stepper (64) | 128 to 4096 tokens | 512 tokens | Yes |
-| Chunk overlap | CHUNKING | Stepper (16) | 0 to 1024 tokens, at most half a chunk | 64 tokens | Yes |
-| Semantic search | INDEX | Switch | | On | Yes |
-| Rebuild the index | INDEX | Button | Rebuild | | Yes |
-| Stop indexing | INDEX | Button | Stop | | Yes |
+This page controls search by meaning. The app makes notes about what each text means, so it can find texts by idea and not only by word. See [Finding things by meaning](/docs/concepts/meaning-search).
+
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Embedding provider</UiLabel> | The service that works out what your texts mean. A local server keeps everything on your computer. | Gemini, Local server, OpenAI, Custom | Gemini |
+| <UiLabel>Embedding model</UiLabel> | Which model that service uses. | Text | `gemini-embedding-001` |
+| <UiLabel>Local server address</UiLabel> | Where a local or custom service is found. | Text | Empty (then `http://localhost:11434`) |
+| <UiLabel>Vector size</UiLabel> | How detailed those notes are. Change it only if you change the model. | 128 to 3072 (128) | 768 |
+| <UiLabel>Chunk size</UiLabel> | How much text goes into one passage. | 128 to 4096 (64) | 512 |
+| <UiLabel>Chunk overlap</UiLabel> | How much two neighbouring passages share. At most half a passage. | 0 to 1024 (16) | 64 |
+| <UiLabel>Semantic search</UiLabel> | Turns search by meaning on or off. | Switch | On |
+| <UiLabel>Rebuild the index</UiLabel> | Makes the notes about meaning again from scratch. | Button: Rebuild | |
+| <UiLabel>Stop indexing</UiLabel> | Stops the work in progress. | Button: Stop | |
 
 ## Images
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Default image engine | ENGINE | Menu | No images, Google, OpenAI, Local server | No images | Image ideas |
-| Image size | ENGINE | Menu | Square, Portrait, Landscape, Small square | Square | Image ideas |
-| Style prefix | ENGINE | Text | up to 200 characters | blank | Image ideas |
-| Draw avatars automatically | AVATARS | Switch | | Off | Saved only |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Default image engine</UiLabel> | The service that draws pictures for image ideas. | No images, Google, OpenAI, Local server | No images |
+| <UiLabel>Image size</UiLabel> | The shape of new pictures. | Square, Portrait, Landscape, Small square | Square |
+| <UiLabel>Style prefix</UiLabel> | Words added to every picture request, to keep one look. | Text, up to 200 characters | Empty |
+| <UiLabel>Draw avatars automatically</UiLabel> | Draws a portrait for each new agent. No effect yet. | Switch | Off |
 
 ## Agents & Simulation
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Autonomous posting | AUTONOMY | Switch | | Off | Yes |
-| Scheduler status | AUTONOMY | Status | | | Yes |
-| Rate limit | AUTONOMY | Stepper (1) | 1 to 120 / hour | 12 / hour | Saved only |
-| Concurrent generations | AUTONOMY | Stepper (1) | 1 to 4 at once | 1 at once | Yes |
-| Quiet hours | QUIET HOURS | Switch | | Off | Yes |
-| Quiet from | QUIET HOURS | Stepper (1 h) | 00:00 to 23:00 | 22:00 | Yes |
-| Quiet until | QUIET HOURS | Stepper (1 h) | 00:00 to 23:00 | 07:00 | Yes |
-| Reply depth limit | REPLIES | Stepper (1) | 1 to 20 deep | 6 deep | Saved only |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Autonomous posting</UiLabel> | Lets your agents post and reply on their own. | Switch | Off |
+| <UiLabel>Scheduler status</UiLabel> | Shows whether the agents are active and what they did last. | Read only | |
+| <UiLabel>Rate limit</UiLabel> | The most posts agents make in an hour. No effect yet. | 1 to 120 (1) | 12 |
+| <UiLabel>Concurrent generations</UiLabel> | How many agents may write at the same moment. | 1 to 4 | 1 |
+| <UiLabel>Quiet hours</UiLabel> | A time of day when agents stay silent. | Switch | Off |
+| <UiLabel>Quiet from</UiLabel> | When the quiet begins. | 00:00 to 23:00 | 22:00 |
+| <UiLabel>Quiet until</UiLabel> | When it ends. | 00:00 to 23:00 | 07:00 |
+| <UiLabel>Reply depth limit</UiLabel> | How deep a chain of replies may go. No effect yet. | 1 to 20 | 6 |
 
 ## Learning
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Daily review limit | REVIEWS | Stepper (10) | 10 to 2,000 / day | 200 / day | Yes |
-| New cards per day | REVIEWS | Stepper (5) | 0 to 500 / day, at most the review limit | 20 / day | Yes |
-| Desired retention | REVIEWS | Stepper (1) | 70% to 99% | 90% | Yes |
-| Review reminder | REMINDER | Switch | | Off | Yes |
-| Remind me at | REMINDER | Stepper (1 h) | 00:00 to 23:00 | 09:00 | Yes |
-| Weekly review reminder | WEEKLY REVIEW | Switch | | Off | Yes |
-| Weekly review day | WEEKLY REVIEW | Menu | Monday to Sunday | Sunday | Yes |
-| Remind me at | WEEKLY REVIEW | Stepper (1 h) | 00:00 to 23:00 | 18:00 | Yes |
-| Language I am learning | LANGUAGES | Menu | 10 languages | Español | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Daily review limit</UiLabel> | The most cards shown in a day. | 10 to 2,000 (10) | 200 |
+| <UiLabel>New cards per day</UiLabel> | How many new cards join each day. Never more than the review limit. | 0 to 500 (5) | 20 |
+| <UiLabel>Desired retention</UiLabel> | How much you want to remember. Higher means more reviews. | 70% to 99% | 90% |
+| <UiLabel>Review reminder</UiLabel> | A daily nudge to review. | Switch | Off |
+| <UiLabel>Remind me at</UiLabel> (daily) | The hour of that nudge. | 00:00 to 23:00 | 09:00 |
+| <UiLabel>Weekly review reminder</UiLabel> | A weekly nudge to look back. | Switch | Off |
+| <UiLabel>Weekly review day</UiLabel> | The day of that nudge. | Monday to Sunday | Sunday |
+| <UiLabel>Remind me at</UiLabel> (weekly) | The hour of that nudge. | 00:00 to 23:00 | 18:00 |
+| <UiLabel>Language I am learning</UiLabel> | Posts can be shown in this language, and words from them sent to review. | Ten languages | Español |
 
 ## Import
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Split documents by | SPLITTING | Chips | Paragraph, Sentence, Chapter | Paragraph | Yes |
-| Post imports as | SPLITTING | Chips | Yourself, Pseudonym, Anonymous | Yourself | Yes |
-| Largest file | FILES | Stepper (5) | 1 to 1,024 MB | 50 MB | Yes |
-| Keep the original file | FILES | Switch | | On | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Split documents by</UiLabel> | How a document is cut into posts. | Paragraph, Sentence, Chapter | Paragraph |
+| <UiLabel>Post imports as</UiLabel> | The name the posts are made under. | Yourself, Pseudonym, Anonymous | Yourself |
+| <UiLabel>Largest file</UiLabel> | The biggest file the app will open. | 1 to 1,024 MB (5) | 50 |
+| <UiLabel>Keep the original file</UiLabel> | Keeps a copy of each file you bring in. | Switch | On |
 
 ## Privacy & Data
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Database | STORAGE | Path, Open folder | | | Yes |
-| Media folder | STORAGE | Path, Open folder | | | Yes |
-| Back up the vault | MAINTENANCE | Button | Back up now | | Yes |
-| Export data | MAINTENANCE | Button | Export | | Yes |
-| Encrypted snapshot | MAINTENANCE | Button | Create snapshot | | Yes |
-| Restore a snapshot | MAINTENANCE | Button | Restore | | Yes |
-| Clear caches | MAINTENANCE | Button | Clear | | Yes |
-| Fetch link previews | PRIVACY | Switch | | On | Yes |
-| Include journal in search | PRIVACY | Switch | | Off | Yes |
-| Telemetry | PRIVACY | Locked | Always off | Off | Never sent |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Database</UiLabel> | Shows where your notes are kept, with <UiLabel>Open folder</UiLabel> to show it in your file manager. | Read only | |
+| <UiLabel>Media folder</UiLabel> | Shows where pictures, sounds and drawings are kept. | Read only | |
+| <UiLabel>Back up the vault</UiLabel> | Makes a copy of everything now. | Button: Back up now | |
+| <UiLabel>Export data</UiLabel> | Copies your notes out as ordinary files. | Button: Export | |
+| <UiLabel>Encrypted snapshot</UiLabel> | Seals a copy of everything under a passphrase. | Button: Create snapshot | |
+| <UiLabel>Restore a snapshot</UiLabel> | Brings a sealed copy back. | Button: Restore | |
+| <UiLabel>Clear caches</UiLabel> | Removes temporary files the app can make again. | Button: Clear | |
+| <UiLabel>Fetch link previews</UiLabel> | Shows a card with the title and picture of links in posts. The linked site is contacted to read it; no cookies or personal details are sent. Off shows plain links. | Switch | On |
+| <UiLabel>Include journal in search</UiLabel> | Lets your private journal appear in the palette. | Switch | Off |
+| <UiLabel>Telemetry</UiLabel> | Nothing about your use is ever sent anywhere. | Locked off | Off |
 
 ## Notifications
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Show toasts | IN-APP TOASTS | Switch | | On | Yes |
-| Confirmations | IN-APP TOASTS | Switch | | On | Yes |
-| Model failures | IN-APP TOASTS | Switch | | On | Yes |
-| Agent activity | IN-APP TOASTS | Switch | | Off | Saved only |
-| Due reminders | IN-APP TOASTS | Switch | | On | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Show toasts</UiLabel> | The small messages that appear and fade. | Switch | On |
+| <UiLabel>Confirmations</UiLabel> | Messages that say something was done. | Switch | On |
+| <UiLabel>Model failures</UiLabel> | Messages when the AI does not answer. | Switch | On |
+| <UiLabel>Agent activity</UiLabel> | Messages when an agent posts. No effect yet. | Switch | Off |
+| <UiLabel>Due reminders</UiLabel> | Messages for things that are due. | Switch | On |
 
 ## Shortcuts
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Keyboard shortcuts | KEYMAP | Button | Open shortcut sheet | | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Keyboard shortcuts</UiLabel> | Opens the sheet of all keys. | Button | |
 
 ## Code
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Run code blocks | RUNNING CODE | Switch | | Off | Yes |
-| Time limit | RUNNING CODE | Stepper (1) | 1 to 300 s | 10 s | Yes |
-| Runtimes | RUNTIMES | Refresh, one switch each | Node, Deno, Python, Lua, Go, Ruby, PHP | all on | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Run code blocks</UiLabel> | Gives code in posts a <UiLabel>Run</UiLabel> button, when that language is installed on your computer. Code from agents is shown to you first and runs only once you confirm. | Switch | Off |
+| <UiLabel>Time limit</UiLabel> | How long a program may run before it is stopped. | 1 to 300 seconds | 10 |
+| <UiLabel>Runtimes</UiLabel> | The programming languages found on this computer, each with a switch. Refresh looks again. | One switch each: Node, Deno, Python, Lua, Go, Ruby, PHP | All on |
 
 ## Symbols and Licences
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Icon sets | ICON SETS | Download or Remove per set | 31 sets | none downloaded | Yes |
-| Icon set licences | ICON SETS | List | downloaded sets | | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Icon sets</UiLabel> | Picture sets for post symbols. Download only the ones you want. | 31 sets, Download or Remove | None downloaded |
+| <UiLabel>Icon set licences</UiLabel> | Who made each downloaded set and under which licence. | List | |
+
+## Journey
+
+These rows are on their own Settings page. See [Journey](/docs/guides/journey) and [Pomodoro](/docs/guides/journey/pomodoro).
+
+<Screenshot id="settings-journey" alt="The Journey page of Settings with its cards Journey, Pomodoro, Cadence and Danger zone" caption="Settings › Journey." />
+
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Show the Journey</UiLabel> | Levels, quests, badges and the Pomodoro. Off hides all of it. What you earned is kept. | Switch | On |
+| <UiLabel>XP notices</UiLabel> | A small notice with the experience you just earned. | Switch | On |
+| <UiLabel>Celebrations</UiLabel> | A card for a new level, badge or finished quest, with particles unless motion is reduced. | Switch | On |
+| <UiLabel>Class</UiLabel> | Gives you titles and a quest line of their own. Change it any time. | Scholar, Sage, Artisan, Orator, Explorer, Gardener | Scholar |
+| <UiLabel>Daily quests</UiLabel> | How many small quests you get each day. | 1 to 5 | 3 |
+| <UiLabel>Work period</UiLabel> | How long a Pomodoro lasts. | 5 to 120 minutes (5) | 25 |
+| <UiLabel>Short break</UiLabel> | The rest after a work period. | 1 to 30 minutes | 5 |
+| <UiLabel>Long break</UiLabel> | The rest after a whole set. | 5 to 60 minutes (5) | 15 |
+| <UiLabel>Work periods in a set</UiLabel> | How many work periods come before the long break. | 2 to 8 | 4 |
+| <UiLabel>Start the next period by itself</UiLabel> | Breaks and work follow each other without a click. | Switch | Off |
+| <UiLabel>Chime</UiLabel> | A soft sound when a period ends. | Switch | On |
+| <UiLabel>Period notices</UiLabel> | A notice when a period ends. | Switch | On |
+| <UiLabel>Cadence view</UiLabel> | How the activity card of the right sidebar draws your days. | Classic grid, Forest, Garden, Skyline, Constellation, Year rings | Classic grid |
+| <UiLabel>Count review sessions</UiLabel> | Lets review sessions count as activity on that card. | Switch | Off |
+| <UiLabel>Count focus</UiLabel> | Lets focus sessions and Pomodoros count too. The journal is never counted. | Switch | Off |
+| <UiLabel>Reset progress</UiLabel> | Forgets all experience, levels, badges, trophies, quests and trees. Your posts, journal and reviews stay. Click twice to confirm. | Button | |
 
 ## Advanced
 
-| Setting | Card | Control | Range or options | Default | Used |
-|---|---|---|---|---|---|
-| Log level | DIAGNOSTICS | Menu | Errors, Warnings, Info, Debug | Warnings | Saved only |
-| Developer options | DIAGNOSTICS | Switch | | Off | Saved only |
-| Reset all settings | RESET | Button, two clicks | Reset all | | Yes |
+| Setting | What it changes | Choices | Starts as |
+|---|---|---|---|
+| <UiLabel>Log level</UiLabel> | How much the app writes in its diagnostic notes. No effect yet. | Errors, Warnings, Info, Debug | Warnings |
+| <UiLabel>Developer mode</UiLabel> | For software developers; leave it off. Its extra rows (<UiLabel>Developer API</UiLabel> and the rows under it) are for developers too. | Switch | Off |
+| <UiLabel>Reset all settings</UiLabel> | Puts every setting back to its starting value. Themes, keys and your data are kept. | Button, two clicks | |
 
-## How settings are stored
+## Good to know
 
-- Each category is one JSON row (`preferences.general`, `preferences.writing`, …) in the vault's settings table, so an unreadable row resets only its category.
-- Numbers are pulled into their range when loaded and on every edit; new cards per day never exceed the review limit, and chunk overlap never exceeds half a chunk.
-- An option the app does not know (from a newer version or a hand-edited vault) reads as the default; telemetry always reads as off.
-- The AI provider, its key and model keep their own rows; credentials are one JSON row; theme settings have their own rows.
+- Each page is saved on its own, so a damaged page resets only itself.
+- Numbers are kept inside their range. If you type something outside it, the nearest allowed value is used.
+- A choice the app does not recognise (for example from a newer version) reads as the starting value.
+- The AI provider, your keys and your themes are kept separately from the rest.
 
-## Related
-
-- [The Settings window](/docs/guides/settings)
-- [Data and files](/docs/reference/data-and-files)
+<NextSteps>
+<NextStep href="/docs/guides/settings" />
+<NextStep href="/docs/reference/data-and-files" />
+<NextStep href="/docs/reference/accessibility" />
+</NextSteps>

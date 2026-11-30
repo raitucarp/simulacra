@@ -10,7 +10,7 @@
     "start": "npx serve out",
     "postinstall": "fumadocs-mdx",
     "typecheck": "fumadocs-mdx && tsc --noEmit",
-    "check": "node scripts/check-mdx.mjs && node scripts/check-links.mjs && node scripts/check-downloads.mjs && node scripts/check-pictures.mjs && node scripts/check-jargon.mjs && node scripts/check-coverage.mjs"
+    "check": "node scripts/check-mdx.mjs && node scripts/check-links.mjs && node scripts/check-downloads.mjs && node scripts/check-pictures.mjs --strict && node scripts/check-jargon.mjs --strict && node scripts/check-labels.mjs --strict && node scripts/check-coverage.mjs --strict"
   },
   "dependencies": {
     "fumadocs-core": "16.19.7",

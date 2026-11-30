@@ -1,0 +1,697 @@
+[
+ {
+  "id": "shell-title-bar-actions",
+  "page": "getting-started/the-window.mdx",
+  "subject": "The right end of the title bar: the panel, language, appearance and gear buttons and the window buttons.",
+  "actions": [
+   {
+    "do": "snapshot",
+    "id": "shell-title-bar-actions",
+    "of": "region",
+    "region": [
+     1140,
+     0,
+     300,
+     38
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shell-appearance-tooltip",
+  "page": "getting-started/the-window.mdx",
+  "subject": "The tooltip of the title bar's appearance button.",
+  "actions": [
+   {
+    "do": "hover",
+    "target": "appearance-mode-toggle-btn"
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-appearance-tooltip",
+    "of": "region",
+    "region": [
+     1040,
+     0,
+     400,
+     80
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shell-sidebar-expanded",
+  "page": "getting-started/the-window.mdx",
+  "subject": "The open left sidebar from the network switcher to the user card.",
+  "window": [
+   1440,
+   1064
+  ],
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-sidebar-expanded",
+    "of": "element",
+    "target": "left-sidebar"
+   }
+  ]
+ },
+ {
+  "id": "shell-sidebar-rail",
+  "page": "getting-started/the-window.mdx",
+  "subject": "The left sidebar folded to an icon rail, and a tooltip on one icon.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "click",
+    "target": "toggle-left-sidebar-btn"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-sidebar-rail",
+    "of": "element",
+    "target": "left-sidebar"
+   },
+   {
+    "do": "hover",
+    "x": 32,
+    "y": 225
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-rail-tooltip",
+    "of": "region",
+    "region": [
+     0,
+     38,
+     220,
+     292
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shell-sidebar-sections",
+  "page": "guides/shell/sidebars.mdx",
+  "subject": "The Pinned, Recent, Sources and Members sections with content.",
+  "window": [
+   1440,
+   1092
+  ],
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "hover",
+    "target": "sidebar-row-recent-0"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "x": 217,
+    "y": 541
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "reveal",
+    "post": "demo_p37"
+   },
+   {
+    "do": "reveal",
+    "post": "demo_p27"
+   },
+   {
+    "do": "reveal",
+    "post": "demo_p05"
+   },
+   {
+    "do": "hover",
+    "x": 900,
+    "y": 300
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-sidebar-sections",
+    "of": "element",
+    "target": "sidebar-sections-scroll"
+   }
+  ]
+ },
+ {
+  "id": "shell-sidebar-pin-toggle",
+  "page": "guides/shell/sidebars.mdx",
+  "subject": "A Recent row under the pointer with the pin icon and its tooltip.",
+  "actions": [
+   {
+    "do": "reveal",
+    "post": "demo_p36"
+   },
+   {
+    "do": "hover",
+    "target": "sidebar-row-recent-0"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "hover",
+    "x": 217,
+    "y": 541
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-sidebar-pin-toggle",
+    "of": "region",
+    "region": [
+     0,
+     500,
+     282,
+     110
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shell-right-mind-cadence",
+  "page": "getting-started/the-window.mdx",
+  "subject": "The right sidebar on Mind & Cadence: the Mind Graph, the cadence and the sparks.",
+  "window": [
+   1440,
+   1092
+  ],
+  "actions": [
+   {
+    "do": "click",
+    "target": "toggle-right-sidebar-btn"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-right-mind-cadence",
+    "of": "region",
+    "region": [
+     1120,
+     38,
+     320,
+     862
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-mini-graph",
+    "of": "region",
+    "region": [
+     1120,
+     96,
+     320,
+     248
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-cadence-heatmap",
+    "of": "region",
+    "region": [
+     1120,
+     345,
+     320,
+     226
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-sparks",
+    "of": "region",
+    "region": [
+     1120,
+     758,
+     320,
+     225
+    ]
+   }
+  ]
+ },
+ {
+  "id": "shell-right-vault-telemetry",
+  "page": "guides/shell/sidebars.mdx",
+  "subject": "The right sidebar on Vault & Telemetry.",
+  "actions": [
+   {
+    "do": "click",
+    "target": "toggle-right-sidebar-btn"
+   },
+   {
+    "do": "click",
+    "x": 1360,
+    "y": 68
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-right-vault-telemetry",
+    "of": "region",
+    "region": [
+     1120,
+     38,
+     320,
+     862
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-knowledge-card",
+    "of": "region",
+    "region": [
+     1120,
+     145,
+     320,
+     128
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-trending-topics",
+    "of": "region",
+    "region": [
+     1120,
+     285,
+     320,
+     195
+    ]
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-telemetry-roster",
+    "of": "region",
+    "region": [
+     1120,
+     490,
+     320,
+     190
+    ]
+   }
+  ]
+ },
+ {
+  "id": "palette-footer",
+  "page": "guides/shell/command-palette.mdx",
+  "subject": "The key hints at the bottom of the palette, and the palette with graph typed.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "palette"
+   },
+   {
+    "do": "snapshot",
+    "id": "palette-footer",
+    "of": "region",
+    "region": [
+     401,
+     558,
+     640,
+     38
+    ]
+   },
+   {
+    "do": "type",
+    "text": "graph"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "palette-mixed-groups",
+    "of": "element",
+    "target": "command-palette-card"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "palette-semantic-mode",
+  "page": "guides/shell/command-palette.mdx",
+  "subject": "The palette in meaning mode.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "palette"
+   },
+   {
+    "do": "type",
+    "text": "?"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "palette-semantic-mode",
+    "of": "element",
+    "target": "command-palette-card"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "palette-empty",
+  "page": "guides/shell/command-palette.mdx",
+  "subject": "The palette's empty result.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "palette"
+   },
+   {
+    "do": "type",
+    "text": "zzqx"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "palette-empty",
+    "of": "element",
+    "target": "command-palette-card"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "shell-user-card",
+  "page": "guides/shell/personas-switching.mdx",
+  "subject": "The user card, then after one switch.",
+  "actions": [
+   {
+    "do": "snapshot",
+    "id": "shell-user-card",
+    "of": "element",
+    "target": "sidebar-user-card-container"
+   },
+   {
+    "do": "click",
+    "x": 214,
+    "y": 869
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "hover",
+    "x": 700,
+    "y": 400
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-user-card-switched",
+    "of": "element",
+    "target": "sidebar-user-card-container"
+   }
+  ]
+ },
+ {
+  "id": "shell-toast-confirmation",
+  "page": "guides/shell/notifications.mdx",
+  "subject": "The toast after saving a note to the Inbox.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "command",
+    "key": "new_note"
+   },
+   {
+    "do": "type",
+    "text": "Read Ethics, Part II"
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "snapshot",
+    "id": "shell-toast-confirmation",
+    "of": "region",
+    "region": [
+     1048,
+     52,
+     388,
+     50
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "network-switcher",
+  "page": "concepts/networks.mdx",
+  "subject": "The network switcher at the top of the left sidebar.",
+  "actions": [
+   {
+    "do": "snapshot",
+    "id": "network-switcher",
+    "of": "region",
+    "region": [
+     0,
+     44,
+     241,
+     40
+    ]
+   }
+  ]
+ },
+ {
+  "id": "network-create-dialog",
+  "page": "guides/networks.mdx",
+  "subject": "The Create network dialog with Stoa typed.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "command",
+    "key": "create_network"
+   },
+   {
+    "do": "type",
+    "text": "Stoa"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "network-create-dialog",
+    "of": "region",
+    "region": [
+     500,
+     100,
+     444,
+     172
+    ]
+   },
+   {
+    "do": "click",
+    "label": "Create"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "snapshot",
+    "id": "network-created",
+    "of": "window"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "network-name-error",
+  "page": "guides/networks.mdx",
+  "subject": "The Create network dialog refusing an existing name.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "command",
+    "key": "create_network"
+   },
+   {
+    "do": "type",
+    "text": "Epistemology & Mind"
+   },
+   {
+    "do": "click",
+    "label": "Create"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "snapshot",
+    "id": "network-name-error",
+    "of": "region",
+    "region": [
+     500,
+     100,
+     444,
+     198
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
+  "id": "start-tour-first-post",
+  "page": "getting-started/first-steps.mdx",
+  "subject": "The Timeline with the new post open in the Thread Inspector.",
+  "actions": [
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "click",
+    "x": 420,
+    "y": 112
+   },
+   {
+    "do": "type",
+    "text": "Is a mirror's image a sign of the sun, or the sun itself? #Semiotics"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-enter"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "start-tour-first-post",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "start-tour-vault",
+  "page": "getting-started/first-steps.mdx",
+  "subject": "The Knowledge Vault.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "knowledge"
+   },
+   {
+    "do": "snapshot",
+    "id": "start-tour-vault"
+   }
+  ]
+ },
+ {
+  "id": "start-tour-agent",
+  "page": "getting-started/first-steps.mdx",
+  "subject": "Personas & Agents with Baruch de Spinoza selected.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "agents"
+   },
+   {
+    "do": "click",
+    "target": "contact-row-1-agent_spinoza"
+   },
+   {
+    "do": "wait"
+   },
+   {
+    "do": "snapshot",
+    "id": "start-tour-agent"
+   }
+  ]
+ }
+]

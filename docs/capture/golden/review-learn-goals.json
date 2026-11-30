@@ -1,0 +1,13 @@
+{"elements": [
+{"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
+{"bounds":[1117.0,83.0,166.0,24.0],"label":"New connection map","path":"gpui_base::button::Button/review-new-map","role":"button"},
+{"bounds":[962.0,83.0,147.0,24.0],"label":"Pick posts to learn","path":"gpui_base::button::Button/review-pick-posts","role":"button"},
+{"bounds":[1207.0,248.0,93.0,24.0],"label":"New goal","path":"gpui_base::button::Button/learning-goals-new","role":"button"},
+{"bounds":[1076.0,248.0,123.0,24.0],"label":"Weekly review","path":"gpui_base::button::Button/learning-goals-weekly","role":"button"},
+{"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
+{"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
+{"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
+{"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
+{"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+], "version": 1}

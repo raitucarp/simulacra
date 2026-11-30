@@ -62,6 +62,9 @@ pub struct Shot {
     pub fixture: Option<String>,
     #[serde(default)]
     pub window: Option<(f64, f64)>,
+    /// Whether the shot needs the stand-in AI (`docs-capture` serves it on 127.0.0.1 while the shot runs).
+    #[serde(default)]
+    pub ai: bool,
     pub actions: Vec<Action>,
 }
 

@@ -1,0 +1,23 @@
+{
+  "about": "Texts in <UiLabel> that are not in locales/en.yml: names the app does not translate, and labels it puts together from a name and a number.",
+  "allow": [
+    "5 of 15",
+    "12 Aug",
+    "AA",
+    "Agents (n)",
+    "B",
+    "Bold (Ctrl+B)",
+    "Colour by › Measure",
+    "First seen …, busiest around …, last mentioned …",
+    "HTTP",
+    "Last LLM error",
+    "MBTI · OCEAN · Enneagram",
+    "P1 · author",
+    "P2",
+    "Palettes for this step (n)",
+    "Personas (n)",
+    "Settings → AI & Models",
+    "Tuesday, 21:00–22:00",
+    "does not match the checksum in its pack.json, so nothing was installed"
+  ]
+}

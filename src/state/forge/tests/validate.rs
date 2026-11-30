@@ -50,6 +50,18 @@ fn name_issues_carry_their_bounds() {
     assert_eq!(issue.message_key(), "forge.issue.name_too_short");
 }
 
+/// A text must not name an argument no issue carries: it would be shown as written.
+#[test]
+fn issue_texts_name_only_arguments_issues_carry() {
+    for kind in IssueKind::ALL {
+        let key = kind.message_key();
+        let text = rust_i18n::t!(&key, locale = "en").to_string();
+        for name in text.split("%{").skip(1).filter_map(|rest| rest.split('}').next()) {
+            assert!([ARG_MIN, ARG_MAX, ARG_VALUE].contains(&name), "{key}: %{{{name}}}");
+        }
+    }
+}
+
 const NAME_MIN: usize = crate::state::forge::validate::NAME_MIN_CHARS;
 
 #[test]

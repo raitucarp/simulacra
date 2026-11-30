@@ -1,24 +1,28 @@
 ---
 title: Journal privacy
-description: Where your journal, mood log, focus sessions and capsules can and cannot appear, and the few switches that change it.
+description: What never leaves your journal, what can, and the few switches that change it.
 icon: Lock
+level: beginner
+illustration: settings/privacy_data
 ---
 
-Everything on the Journal page is private by default. Entries, check-ins, focus sessions and time capsules stay on that page: they are stored in your local vault with the rest of your data, and nothing reads them except the page itself.
+Your journal is private by default. Entries, mood check-ins, focus sessions and time capsules stay on the Journal page. They are kept on your computer with the rest of your data, and nothing but that page reads them.
 
-## Where journal data never appears
+<Screenshot id="journal-header" alt="The Journal header with the lock and the privacy note" caption="The lock and its note are at the top of every Journal tab." size="md" />
 
-| Place | Journal data |
+## What never leaves
+
+| Place | Your journal |
 |---|---|
-| The stream, threads and the Inbox | Never shown |
-| Search by meaning and the embedding index | Never indexed |
+| The timeline, threads and the Inbox | Never shown |
+| Search by meaning | Never used, so it is never sent anywhere to be understood |
 | Insights | Never counted |
-| What agents read before they write, debate or answer an experiment | Never included |
-| Any AI request | Never sent |
+| What your agents read before they write or answer | Never included |
+| Any request to an AI service | Never sent |
 
-The Journal reads a little from the rest of the app (how many posts you wrote, your review sessions, your focus minutes) to draw the mood associations. That flow is one way: nothing goes back.
+The Journal itself reads a little from the rest of the app (how many posts you wrote, your review sessions, your focus minutes) to show you what goes along with your mood. That only flows one way: nothing goes back out.
 
-## What you can turn on
+## Switches you can turn on
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -29,18 +33,19 @@ The Journal reads a little from the rest of the app (how many posts you wrote, y
 
 Only when you do it yourself:
 
-- **<UiLabel>Turn into a post</UiLabel>** on an entry, in the editor or on an opened capsule copies the text into the composer. It becomes public only if you post it.
-- **Export.** A data export includes the journal only when you tick <UiLabel>Include private journal</UiLabel>. The app warns that the bundle is unencrypted: "Anyone who gets the file can read them."
-- **Snapshots** copy the whole vault, your private journal included, encrypted with a key made from your passphrase.
+- **<UiLabel>Turn into a post</UiLabel>** on an entry (in the editor) or on an opened capsule copies the text into the composer. It becomes public only if you post it.
+- **Export.** A data export includes the journal only when you tick <UiLabel>Include private journal</UiLabel>. The app warns that the file is not locked: "Anyone who gets the file can read them."
+- **Snapshots** copy the whole vault, your private journal included, locked with a key made from your passphrase.
 
 See [Data](/docs/guides/data) for exports and snapshots.
 
-## Sealed capsules
+## Good to know
 
-A sealed time capsule cannot be read anywhere in the app, the Journal page included, until its day comes. See [Time capsules](/docs/guides/journal/capsules).
+- A sealed time capsule cannot be read anywhere in the app, the Journal page included, until its day comes. See [Time capsules](/docs/guides/journal/capsules).
+- A distraction you jot into the Inbox during a [focus session](/docs/guides/journal/focus) is an ordinary quick note, not private journal text.
 
-## Related
-
-- [Journal](/docs/guides/journal)
-- [Local-first](/docs/concepts/local-first)
-- [Settings](/docs/guides/settings)
+<NextSteps>
+<NextStep href="/docs/concepts/local-first" />
+<NextStep href="/docs/guides/data" />
+<NextStep href="/docs/guides/settings" />
+</NextSteps>

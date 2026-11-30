@@ -32,6 +32,7 @@ const CALLS: &[(&str, &str, Option<(&str, &str)>)] = &[
     ("open_menu", "menu.open", None),
     ("type", "input.type", None),
     ("key", "input.key", None),
+    ("import", "files.import", None),
 ];
 
 /// What a picture shows.

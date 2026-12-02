@@ -5,6 +5,28 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- **Flat drawings for the Journey:** every badge, trophy and class emblem, the trees of your forest
+  in all four seasons, the garden's flowers, the skyline's buildings, the Pomodoro scenes and the
+  quest map.
+- **Flat drawings for the "How this works" cards** on every screen.
+- **More Flat avatar parts:** 59 more eyes, mouths, accessories, finishes and other pieces for the
+  people and forms you create. The Flat style now covers 898 of the app's 975 drawings; the rest
+  still use the Classic style.
+
+### Changed
+
+- **Smaller downloads:** the guide's pictures inside the app are stored more compactly, with every
+  pixel the same, so each download is about 5 MB smaller.
+
+### Updating from 0.3.0
+
+Install the new version over the old one. Nothing in your vault or settings changes, and going back
+to 0.3.0 works the same way. Coming from 0.2.0? Read the steps under 0.3.0 below first.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added
@@ -68,5 +90,6 @@ new in 0.3.0 are lost when 0.2.0 saves settings.
 
 See the [release notes](https://github.com/raitucarp/simulacra/releases/tag/v0.2.0).
 
+[0.4.0]: https://github.com/raitucarp/simulacra/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/raitucarp/simulacra/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/raitucarp/simulacra/releases/tag/v0.2.0

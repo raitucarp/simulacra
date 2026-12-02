@@ -2970,6 +2970,30 @@
       "sha256": "938e7d8b2a6084283d2cee37a0e893f63fd646fd5e3810ff1cc4174fa12cb92f",
       "width": 256
     },
+    "journey/flowers/daisy_1": {
+      "file": "journey/flowers/daisy_1.webp",
+      "height": 256,
+      "sha256": "9fdf0f8d2c5c45ede14f5d080ad9eb6f83d8336a16730f48701c4accc5cf6c55",
+      "width": 256
+    },
+    "journey/flowers/daisy_2": {
+      "file": "journey/flowers/daisy_2.webp",
+      "height": 256,
+      "sha256": "c63ae9ee90209c0b32ed18a8bbc8316282b928f72953af22f5c1a6aea81d8b0e",
+      "width": 256
+    },
+    "journey/flowers/daisy_3": {
+      "file": "journey/flowers/daisy_3.webp",
+      "height": 256,
+      "sha256": "da226c7c1834df52fa9c440b2d5af2548cc7daace38d5b108e67295f16c387aa",
+      "width": 256
+    },
+    "journey/flowers/daisy_4": {
+      "file": "journey/flowers/daisy_4.webp",
+      "height": 256,
+      "sha256": "f8c1372c22f2ca14710c0051c45ed19c91e780b87edefadbedbd7c61b96fe7b1",
+      "width": 256
+    },
     "journey/flowers/rose_1": {
       "file": "journey/flowers/rose_1.webp",
       "height": 256,
@@ -3041,6 +3065,54 @@
       "height": 320,
       "sha256": "f9552d7b9620f1e72de180efad00cc65280ce376189d0fe1e287cb6e99fc51ae",
       "width": 480
+    },
+    "journey/scenes/atlas": {
+      "file": "journey/scenes/atlas.webp",
+      "height": 240,
+      "sha256": "c69aba2bb5f5594ac491b7f4f5ad821dde0371a5d9e56edf1c4c70578c33966a",
+      "width": 640
+    },
+    "journey/scenes/blank_page": {
+      "file": "journey/scenes/blank_page.webp",
+      "height": 240,
+      "sha256": "21e951f72e88d7fa8cafba7dd5ef7482ca3ae0c1467018c0eef573a9aaa210c4",
+      "width": 640
+    },
+    "journey/scenes/city": {
+      "file": "journey/scenes/city.webp",
+      "height": 240,
+      "sha256": "71a219fde398c35a82378473ee751b9e4c6bfecbf9a23cf44ba66a3cef5847b5",
+      "width": 640
+    },
+    "journey/scenes/compass": {
+      "file": "journey/scenes/compass.webp",
+      "height": 240,
+      "sha256": "eb1f0de80255d47bd8f81a487cd456fa669216394f3fbc431fb37fd101b0f881",
+      "width": 640
+    },
+    "journey/scenes/crossing": {
+      "file": "journey/scenes/crossing.webp",
+      "height": 240,
+      "sha256": "9016a985596279174dee82044521595ede81a190dc9be6ae54585822f41e9281",
+      "width": 640
+    },
+    "journey/scenes/forest": {
+      "file": "journey/scenes/forest.webp",
+      "height": 240,
+      "sha256": "580959e02e2c7282ff6339837531634581489110fd49772ec2ba7706d8d0b7c7",
+      "width": 640
+    },
+    "journey/scenes/mountain": {
+      "file": "journey/scenes/mountain.webp",
+      "height": 240,
+      "sha256": "a43fb16afb13362e5955e60a1bc1b15334d7ddaff549e9c3f1abe5ad89e14db0",
+      "width": 640
+    },
+    "journey/scenes/river": {
+      "file": "journey/scenes/river.webp",
+      "height": 240,
+      "sha256": "a8579eb2f4f0e7c9f1deec1e78a3fcfb20a1da9ac919cd2df5a2b964b08f13ac",
+      "width": 640
     },
     "journey/skyline/roof_0": {
       "file": "journey/skyline/roof_0.webp",
@@ -3136,6 +3208,60 @@
       "file": "journey/trees/summer_0.webp",
       "height": 256,
       "sha256": "91fc77864ed98154c8e427c7f7b6cedef702a01e551139ae121da3f87ac5ad77",
+      "width": 256
+    },
+    "journey/trees/summer_1": {
+      "file": "journey/trees/summer_1.webp",
+      "height": 256,
+      "sha256": "28a0d401b360615bf8d4b831b8d88464c689b4938e9870dbf0f5e41365fe4820",
+      "width": 256
+    },
+    "journey/trees/summer_2": {
+      "file": "journey/trees/summer_2.webp",
+      "height": 256,
+      "sha256": "9b4f0cb999b852736d9598f0a67239ad1129fd00230e43fa325501d5b2ef64b5",
+      "width": 256
+    },
+    "journey/trees/summer_3": {
+      "file": "journey/trees/summer_3.webp",
+      "height": 256,
+      "sha256": "db000e2834e62fd4945df0af506460f0f7b10b5c50ef70a6767d870c78a6313b",
+      "width": 256
+    },
+    "journey/trees/summer_4": {
+      "file": "journey/trees/summer_4.webp",
+      "height": 256,
+      "sha256": "3cb8c5efbae9b3e0ae4e7a2ae3b9680f8ebad973a3d3300b6b0004577a4d6983",
+      "width": 256
+    },
+    "journey/trees/winter_0": {
+      "file": "journey/trees/winter_0.webp",
+      "height": 256,
+      "sha256": "c6b4d89d1cee95165c38a4a5efad229de12b8dbf3cd5dc07b7e4a8ac088c3425",
+      "width": 256
+    },
+    "journey/trees/winter_1": {
+      "file": "journey/trees/winter_1.webp",
+      "height": 256,
+      "sha256": "21cfd9d3cc14e6b7e88acea124c42488e8a1dbf2a403fd0e2da6215d05b5b36e",
+      "width": 256
+    },
+    "journey/trees/winter_2": {
+      "file": "journey/trees/winter_2.webp",
+      "height": 256,
+      "sha256": "a2d9c183aa68d2abe39259d346e16e1ca0a5df92923ac7ea4ef7dee4f764ea45",
+      "width": 256
+    },
+    "journey/trees/winter_3": {
+      "file": "journey/trees/winter_3.webp",
+      "height": 256,
+      "sha256": "7a3d2bad09947f0408e3cd3159e1c472109994dfd470b5e6377f3ea9368a4bf4",
+      "width": 256
+    },
+    "journey/trees/winter_4": {
+      "file": "journey/trees/winter_4.webp",
+      "height": 256,
+      "sha256": "d5fa8cfd8eb8fd670e5e86991f05310902e7b6350276a01be19e47d1041385ba",
       "width": 256
     },
     "journey/trophies/cartographer": {

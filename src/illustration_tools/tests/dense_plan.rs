@@ -51,15 +51,15 @@ fn sample() -> Vec<Entry> {
 }
 
 #[test]
-fn keys_pack_into_4x4_and_3x3_sheets_across_groups() {
+fn keys_pack_into_5x5_4x4_and_3x3_sheets_across_groups() {
     let entries = sample();
     let refs: Vec<&Entry> = entries.iter().collect();
-    assert_eq!((dense_grid(&entries[1]), dense_grid(&entries[7]), dense_grid(&entries[33])), (3, 4, 3), "240x160: 3x3; 160x120: 4x4; layers: 3x3");
+    assert_eq!((dense_grid(&entries[1]), dense_grid(&entries[7]), dense_grid(&entries[31]), dense_grid(&entries[33])), (3, 4, 5, 3), "240x160: 3x3; 160x120: 4x4; 64x64: 5x5; layers: 3x3");
     let jobs = plan_dense(&refs);
     let summary: Vec<(&str, usize, usize)> = jobs.iter().map(|j| (j.id.as_str(), j.grid, j.keys.len())).collect();
     assert_eq!(
         summary,
-        [("splash/brand", 0, 1), ("empty-d3-01", 3, 5), ("palace/hall", 0, 1), ("mbti-d4-01", 4, 16), ("mbti-d4-02", 4, 8), ("symbols-d4-01", 4, 2), ("portrait-d3-01", 3, 9), ("portrait/face/f9", 0, 1)],
+        [("splash/brand", 0, 1), ("empty-d3-01", 3, 5), ("palace/hall", 0, 1), ("mbti-d4-01", 4, 16), ("mbti-d4-02", 4, 8), ("symbols-d5-01", 5, 2), ("portrait-d3-01", 3, 9), ("portrait/face/f9", 0, 1)],
         "catalog order; singles stay singles; a lone remainder becomes a single"
     );
     let mixed = &jobs[4];

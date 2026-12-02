@@ -3,21 +3,28 @@
 
 use super::{find_inbox, Context, ItemResult, Status};
 use crate::domain::packs::sha256_hex;
-use crate::illustration_tools::imaging::{alpha_iou, encode_webp, fit, key_background, open_image};
+use crate::illustration_tools::imaging::{alpha_box_iou, alpha_iou, encode_webp, fit, key_background, open_image};
 use crate::illustration_tools::keys::layer_of;
 use crate::illustration_tools::paths::join_key;
 use image::RgbaImage;
 use std::path::Path;
 
-/// Alignment of a layered raster with its reference render (alpha-mask IoU).
+/// Alignment of a layered raster with its reference render: the alpha masks' IoU for the main
+/// layers, whose outline stacks with the others, and their boxes' IoU for the details (a
+/// redrawn moustache or pair of glasses in the right place and size, however its strokes differ).
 const IOU_MAIN: f64 = 0.80;
 const IOU_DETAIL: f64 = 0.60;
 /// Layers held to the lower bar (the main ones: back, face, hair, outfit, body, aura).
 const DETAIL_LAYERS: [&str; 6] = ["eyes", "mouth", "brows", "accessory", "finish", "markings"];
 
+/// Whether `key` is a detail layer (checked by its box).
+fn is_detail(key: &str) -> bool {
+    layer_of(key).is_some_and(|layer| DETAIL_LAYERS.contains(&layer))
+}
+
 /// The IoU a layer needs.
 pub fn iou_threshold(key: &str) -> f64 {
-    if layer_of(key).is_some_and(|layer| DETAIL_LAYERS.contains(&layer)) {
+    if is_detail(key) {
         IOU_DETAIL
     } else {
         IOU_MAIN
@@ -36,6 +43,7 @@ fn alignment_problems(ctx: &Context, key: &str, shaped: &RgbaImage) -> Vec<Strin
         return vec![format!("no reference render {} to check the layer's alignment", ref_path.display())];
     }
     let iou = match open_image(&ref_path) {
+        Ok(reference) if is_detail(key) => alpha_box_iou(shaped, &reference.to_rgba8()),
         Ok(reference) => alpha_iou(shaped, &reference.to_rgba8()),
         Err(err) => return vec![err],
     };
@@ -43,7 +51,7 @@ fn alignment_problems(ctx: &Context, key: &str, shaped: &RgbaImage) -> Vec<Strin
     if iou >= limit {
         Vec::new()
     } else {
-        vec![format!("layer misaligned: alpha IoU {iou:.2} < {limit:.2} against the reference")]
+        vec![format!("layer misaligned: {} IoU {iou:.2} < {limit:.2} against the reference", if is_detail(key) { "box" } else { "alpha" })]
     }
 }
 

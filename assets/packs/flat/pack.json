@@ -1326,6 +1326,30 @@
       "sha256": "ee52fa11122bf981cfb7c09bae84a0697a79fdc873c3dacee9e1d4f1d24f1867",
       "width": 512
     },
+    "forms/abstraction/finish/gilded": {
+      "file": "forms/abstraction/finish/gilded.webp",
+      "height": 512,
+      "sha256": "29d0eed79a2730d513e85b8917dd41485828778372410125e8d4cdf6a4b75068",
+      "width": 512
+    },
+    "forms/abstraction/markings/constellation": {
+      "file": "forms/abstraction/markings/constellation.webp",
+      "height": 512,
+      "sha256": "f204691649c0f55096da0eb78e0fc2e6343c74b0b71ac27ff4e480fb3a7d2dc5",
+      "width": 512
+    },
+    "forms/abstraction/markings/fractal": {
+      "file": "forms/abstraction/markings/fractal.webp",
+      "height": 512,
+      "sha256": "8dcdf90a7ac9b6afb54f25e23bfdff67054542a5649bfec2a4b83db66ab16cfb",
+      "width": 512
+    },
+    "forms/abstraction/markings/runes": {
+      "file": "forms/abstraction/markings/runes.webp",
+      "height": 512,
+      "sha256": "c209f434dc5cfd83ba577962dd2bad1ecdc6a4a5d4743cc4eeb842ff371a31c6",
+      "width": 512
+    },
     "forms/abstraction/markings/spirals": {
       "file": "forms/abstraction/markings/spirals.webp",
       "height": 512,
@@ -1350,10 +1374,22 @@
       "sha256": "0300e6d5d090fc6dbcefb1172116955672ae1a072e98b33cdfc7b91626ed1371",
       "width": 512
     },
+    "forms/creature/aura/hearts": {
+      "file": "forms/creature/aura/hearts.webp",
+      "height": 512,
+      "sha256": "070cb599fc8fc19771a21e716542bc2f14bee91208747cbebaa4042ff8a440b1",
+      "width": 512
+    },
     "forms/creature/aura/notes": {
       "file": "forms/creature/aura/notes.webp",
       "height": 512,
       "sha256": "398e15dc78eac3068054ee6adf8b39e4fd192ab3b5629e2cdba01b037a6c49ed",
+      "width": 512
+    },
+    "forms/creature/body/bee": {
+      "file": "forms/creature/body/bee.webp",
+      "height": 512,
+      "sha256": "fb8e5d9757089d60a07d6eb0bccd5a904565d5e63de6b79ce2234ead07a877fb",
       "width": 512
     },
     "forms/creature/body/cat": {
@@ -1398,10 +1434,46 @@
       "sha256": "4ecde554258e6ca7e450d5a6cd77e6b05ee68a1c283047d8ae9b6da92b9db357",
       "width": 512
     },
+    "forms/creature/finish/feathery": {
+      "file": "forms/creature/finish/feathery.webp",
+      "height": 512,
+      "sha256": "bd5bfb53770a0bb8bf9b7081565257db7fded2f6501c0c1511100bd0c4f94983",
+      "width": 512
+    },
+    "forms/creature/finish/fluffy": {
+      "file": "forms/creature/finish/fluffy.webp",
+      "height": 512,
+      "sha256": "d833ef775a899b49a62f1897a5d91b132014d0a95a4ac91d7c62beba1ed0de1e",
+      "width": 512
+    },
+    "forms/creature/finish/scaly": {
+      "file": "forms/creature/finish/scaly.webp",
+      "height": 512,
+      "sha256": "c00e927064799ed85eae8e2698319f7508d944ab0c9da6aa773f512b942ed89d",
+      "width": 512
+    },
+    "forms/creature/finish/sleek": {
+      "file": "forms/creature/finish/sleek.webp",
+      "height": 512,
+      "sha256": "03f7b5a8210a2da0c2559046807a9dd425428ab3807f4c1edbe12ef78dda8782",
+      "width": 512
+    },
+    "forms/creature/markings/belly": {
+      "file": "forms/creature/markings/belly.webp",
+      "height": 512,
+      "sha256": "00e44ad7ccba4c658582de88aa76d6db4836675c0b7bfa79cdc8a1e7df277755",
+      "width": 512
+    },
     "forms/creature/markings/patches": {
       "file": "forms/creature/markings/patches.webp",
       "height": 512,
       "sha256": "cbec456a882f770a0dcebab777ed477040db4fbabc078e53fba7c36852fd27c7",
+      "width": 512
+    },
+    "forms/creature/markings/spots": {
+      "file": "forms/creature/markings/spots.webp",
+      "height": 512,
+      "sha256": "f51db8d16b36cbccb95ca5d097fcfa55ecf3b88a642f3d95cf668205e700934c",
       "width": 512
     },
     "forms/creature/markings/stripes": {
@@ -1416,10 +1488,28 @@
       "sha256": "cd345401cce6e6f7641b2fa08e40fee43d2085b84279c6df0d0cddf98717e993",
       "width": 512
     },
+    "forms/element/accessory/scarf": {
+      "file": "forms/element/accessory/scarf.webp",
+      "height": 512,
+      "sha256": "f8544db57d92236bb11cf0926b27a02100ce6b87538b163f54430e393f7149d8",
+      "width": 512
+    },
+    "forms/element/accessory/shades": {
+      "file": "forms/element/accessory/shades.webp",
+      "height": 512,
+      "sha256": "4e94576164f9efafa713dc68318fcbbeaff2be48528e8078506bdcd16cd67e4e",
+      "width": 512
+    },
     "forms/element/aura/glow": {
       "file": "forms/element/aura/glow.webp",
       "height": 512,
       "sha256": "d86162d0f4d02e96183a4d0dac1e2c69071a6d184cacc7aeabf1bd6e58819b27",
+      "width": 512
+    },
+    "forms/element/aura/rainbow": {
+      "file": "forms/element/aura/rainbow.webp",
+      "height": 512,
+      "sha256": "55823efef1820ff887d534a83021c989bb8321435cf3a848e6a8069d7cb36ce6",
       "width": 512
     },
     "forms/element/body/cloud": {
@@ -1470,6 +1560,36 @@
       "sha256": "6ec0cc4bc1ad02ef8a78d483ef050e304959e4fc15fa0ab1aafa1ac5013a9199",
       "width": 512
     },
+    "forms/element/finish/crystalline": {
+      "file": "forms/element/finish/crystalline.webp",
+      "height": 512,
+      "sha256": "25ada9f57563d203100ac01c19967665da4875014fcfdff3750b2d21f96bcd82",
+      "width": 512
+    },
+    "forms/element/finish/radiant": {
+      "file": "forms/element/finish/radiant.webp",
+      "height": 512,
+      "sha256": "50f74cabd3ca152cbab90cd77a535d9c9f7177ef82f96b7d9e75ccc80ddf3648",
+      "width": 512
+    },
+    "forms/element/finish/turbulent": {
+      "file": "forms/element/finish/turbulent.webp",
+      "height": 512,
+      "sha256": "93e38cde1b68ff14ca05d7d5ec8f9480a855f5b6a0b8ac7c651fb41cba11d324",
+      "width": 512
+    },
+    "forms/element/markings/cracks": {
+      "file": "forms/element/markings/cracks.webp",
+      "height": 512,
+      "sha256": "7b28fb739471a07db88bcbb6ade29a535c39f47167bbc92400cdb865f595cf0c",
+      "width": 512
+    },
+    "forms/element/markings/ripples": {
+      "file": "forms/element/markings/ripples.webp",
+      "height": 512,
+      "sha256": "88bb60f0cc5ef95737e855e82e3a2418991ecfb69ca97ef087b9d0e7f86ca35b",
+      "width": 512
+    },
     "forms/element/markings/sparks": {
       "file": "forms/element/markings/sparks.webp",
       "height": 512,
@@ -1482,10 +1602,28 @@
       "sha256": "ca959f971a5c145b3f7100da64c2985eddb1a527c5aa47dc1f2176009f6dbd86",
       "width": 512
     },
+    "forms/machine/accessory/headset": {
+      "file": "forms/machine/accessory/headset.webp",
+      "height": 512,
+      "sha256": "72d7e64ad6cf765d6e4ae7f7100f34fdc1577861274c75c995978876a1f75af5",
+      "width": 512
+    },
+    "forms/machine/accessory/tie": {
+      "file": "forms/machine/accessory/tie.webp",
+      "height": 512,
+      "sha256": "46439cfca2a4e7354e23d3315978102c0e81d4b3fad5fb6603f801dfe9aa604f",
+      "width": 512
+    },
     "forms/machine/accessory/visor": {
       "file": "forms/machine/accessory/visor.webp",
       "height": 512,
       "sha256": "05b23151627dee40cb88fb920b6220f04b6950b7dfdb0cc5a239d5fee3e9fc79",
+      "width": 512
+    },
+    "forms/machine/aura/sparks": {
+      "file": "forms/machine/aura/sparks.webp",
+      "height": 512,
+      "sha256": "da76ffb1524bfa468f81fa8e8d982d7db536ed4be24326fe81ac269caea5c45d",
       "width": 512
     },
     "forms/machine/body/calculator": {
@@ -1528,6 +1666,60 @@
       "file": "forms/machine/body/typewriter.webp",
       "height": 512,
       "sha256": "35222e715903076690520314f0680e417c084b3f56718c5c2333bd5708503179",
+      "width": 512
+    },
+    "forms/machine/finish/matte": {
+      "file": "forms/machine/finish/matte.webp",
+      "height": 512,
+      "sha256": "0e8898f206ba1fdd92d8bd99915bbf5353196c8ea11bd3e69f1a42d6e7eb55b2",
+      "width": 512
+    },
+    "forms/machine/finish/neon": {
+      "file": "forms/machine/finish/neon.webp",
+      "height": 512,
+      "sha256": "5d28fb79eb383839907ac472b9c851412cfd6f2f38a7faa078f3dfa95b9765b5",
+      "width": 512
+    },
+    "forms/machine/markings/hazard": {
+      "file": "forms/machine/markings/hazard.webp",
+      "height": 512,
+      "sha256": "3f2a4f3c22dabd08671b04c5b702f91cf5bd99f64a66dd47e78dd104a148eb48",
+      "width": 512
+    },
+    "forms/machine/markings/rivets": {
+      "file": "forms/machine/markings/rivets.webp",
+      "height": 512,
+      "sha256": "6a02dc325251e82be6623ce3434e4431d654e731e47efc9a7271541094df690a",
+      "width": 512
+    },
+    "forms/object/accessory/bow_tie": {
+      "file": "forms/object/accessory/bow_tie.webp",
+      "height": 512,
+      "sha256": "055e7e7f0ceb877bb45dcd761d65329819fdbba5df4d7622db6ee745dc43a485",
+      "width": 512
+    },
+    "forms/object/accessory/glasses": {
+      "file": "forms/object/accessory/glasses.webp",
+      "height": 512,
+      "sha256": "273d7fce00986d0c46e3e532ce27f98603b23af596c0e37e322703dcb4bbd91f",
+      "width": 512
+    },
+    "forms/object/accessory/monocle": {
+      "file": "forms/object/accessory/monocle.webp",
+      "height": 512,
+      "sha256": "c8995d78a6f366e10c6d79c0e41a8cae4dcfb6259549053c6b0d3a53bded1f95",
+      "width": 512
+    },
+    "forms/object/aura/glow": {
+      "file": "forms/object/aura/glow.webp",
+      "height": 512,
+      "sha256": "a33d3e7ed6fd67e723161c26415a51a516a971c302629d2bcae5b17a176a2dfd",
+      "width": 512
+    },
+    "forms/object/aura/shine": {
+      "file": "forms/object/aura/shine.webp",
+      "height": 512,
+      "sha256": "156b3b7223e2465251e33a4bb2db07c3764d98ab24343795bd82482a643a80b4",
       "width": 512
     },
     "forms/object/body/book": {
@@ -1584,6 +1776,12 @@
       "sha256": "fe277c42c57500a10a1750982ba45f68973a2a7cc0572287e127ad06d450f782",
       "width": 512
     },
+    "forms/object/finish/worn": {
+      "file": "forms/object/finish/worn.webp",
+      "height": 512,
+      "sha256": "7d3d3ecc2fc80271dd0222d097c725b93254f1ebb3ef14ae862a830e19f042bc",
+      "width": 512
+    },
     "forms/object/markings/label": {
       "file": "forms/object/markings/label.webp",
       "height": 512,
@@ -1602,10 +1800,40 @@
       "sha256": "7e0db00c7a5a53b2918efe9a391063ab2183e0ff7d8b0e9ddc6e7252b5823e1b",
       "width": 512
     },
+    "forms/object/markings/stripes": {
+      "file": "forms/object/markings/stripes.webp",
+      "height": 512,
+      "sha256": "9059617265d64868df07d614b1aa33de71a6b26c6811bf4fa6926c0017b22a1e",
+      "width": 512
+    },
     "forms/place/accessory/balloon": {
       "file": "forms/place/accessory/balloon.webp",
       "height": 512,
       "sha256": "e419fda97aeb4aea1e4c245e0b4dc1a58b77aa7624064e57199bd8d4450e146d",
+      "width": 512
+    },
+    "forms/place/accessory/birds": {
+      "file": "forms/place/accessory/birds.webp",
+      "height": 512,
+      "sha256": "52815cc1ad77776a0666eb13b71828988e64193486e22ceb2ad9abeaaba6d514",
+      "width": 512
+    },
+    "forms/place/accessory/flag": {
+      "file": "forms/place/accessory/flag.webp",
+      "height": 512,
+      "sha256": "5171aff9a873e0ea79353442d3b6b8f755e76da5b10cb3adb8528c53ed71a979",
+      "width": 512
+    },
+    "forms/place/accessory/kite": {
+      "file": "forms/place/accessory/kite.webp",
+      "height": 512,
+      "sha256": "34789d7eade00f4b671ae0e1532531ebd89929a47b44736ea198a31fb66371aa",
+      "width": 512
+    },
+    "forms/place/aura/fog": {
+      "file": "forms/place/aura/fog.webp",
+      "height": 512,
+      "sha256": "cc912aa23a9cb4e619cdb522781d02b45d20f1147aefa06eb9d02af34019e3cb",
       "width": 512
     },
     "forms/place/body/cathedral": {
@@ -1644,6 +1872,18 @@
       "sha256": "60592d08f123162ecafedbc0aafc9d5458704e0e645e9f28e6b692c15444dd7b",
       "width": 512
     },
+    "forms/place/finish/dusk": {
+      "file": "forms/place/finish/dusk.webp",
+      "height": 512,
+      "sha256": "ff54e70ca17255672f1b3a683a84e11464ba21c0d31db4320f9ecaee936958b1",
+      "width": 512
+    },
+    "forms/place/finish/overgrown": {
+      "file": "forms/place/finish/overgrown.webp",
+      "height": 512,
+      "sha256": "e208b3bfdcdddf3b90f8ccd4c1dab702d8b9137a90d5a9aa150d190c72ced36c",
+      "width": 512
+    },
     "forms/place/finish/snow": {
       "file": "forms/place/finish/snow.webp",
       "height": 512,
@@ -1654,6 +1894,18 @@
       "file": "forms/place/markings/banners.webp",
       "height": 512,
       "sha256": "aa5f6d7d9f99d313de0681053e64bae947585808e4c2983072676080f6ab6800",
+      "width": 512
+    },
+    "forms/place/markings/lanterns": {
+      "file": "forms/place/markings/lanterns.webp",
+      "height": 512,
+      "sha256": "9e50200d161b265ea87f93d829ad37a099bccb6bd4b646ab972411f6c90d6347",
+      "width": 512
+    },
+    "forms/place/markings/mosaic": {
+      "file": "forms/place/markings/mosaic.webp",
+      "height": 512,
+      "sha256": "00dcb210712be8ab37c864284e7d5a35efb449e7a4c113833d7200a219c6c54f",
       "width": 512
     },
     "forms/place/markings/windows": {
@@ -1684,6 +1936,12 @@
       "file": "forms/plant/accessory/ribbon.webp",
       "height": 512,
       "sha256": "172dec6a454c3e8117da0c5f82cc5f2d94022141b5a5f2cb7366bbf64edd2030",
+      "width": 512
+    },
+    "forms/plant/aura/sunbeam": {
+      "file": "forms/plant/aura/sunbeam.webp",
+      "height": 512,
+      "sha256": "cd20192ba9559f3c05a70c30ffc236491ff9787cf145aca45995246f8bcf1520",
       "width": 512
     },
     "forms/plant/body/bamboo": {
@@ -1734,10 +1992,40 @@
       "sha256": "72f7d023f84b4b7c8ca117bb38cd436e21f32942862c1dd0ce92eb7f0f27d9a4",
       "width": 512
     },
+    "forms/plant/finish/dewy": {
+      "file": "forms/plant/finish/dewy.webp",
+      "height": 512,
+      "sha256": "69221650db7bc62a159603a380ba01a5455c046d5f8dc3fb01dce22c806458b1",
+      "width": 512
+    },
+    "forms/plant/finish/frost": {
+      "file": "forms/plant/finish/frost.webp",
+      "height": 512,
+      "sha256": "6511cd66efae1bfb175a6d0b2750f4202ec57c92af07ea69e8d7f1adf58af283",
+      "width": 512
+    },
+    "forms/plant/markings/blossoms": {
+      "file": "forms/plant/markings/blossoms.webp",
+      "height": 512,
+      "sha256": "425429a2fd5542b9de0d576565447f8e4677ec8aa7b8cdd9e0c23c04e7b47e9d",
+      "width": 512
+    },
+    "forms/plant/markings/rings": {
+      "file": "forms/plant/markings/rings.webp",
+      "height": 512,
+      "sha256": "1a46f079fccbfcf09ae305b6f01ed2491c0624d0dd971893d0ecc4e9663566c4",
+      "width": 512
+    },
     "forms/plant/markings/spots": {
       "file": "forms/plant/markings/spots.webp",
       "height": 512,
       "sha256": "657ac6f636136f9a24ceee471a186bac90086e34141dba6917da5d0ea63730d1",
+      "width": 512
+    },
+    "forms/plant/markings/veins": {
+      "file": "forms/plant/markings/veins.webp",
+      "height": 512,
+      "sha256": "d6ed534340efa840a5923719cff28053ad90b3bea80e4aa7ad07c30dd39d8433",
       "width": 512
     },
     "forms/shared/back/dawn": {
@@ -1919,6 +2207,90 @@
       "height": 256,
       "sha256": "03c63597deb2217f527e85fca680674a248421ca792ea6a9698851f754f9c077",
       "width": 256
+    },
+    "guides/compose": {
+      "file": "guides/compose.webp",
+      "height": 240,
+      "sha256": "136ac21e7669bc0b5cb670256d96df6e6a91e15ba1db73aa17591dcefd23ae22",
+      "width": 320
+    },
+    "guides/filters": {
+      "file": "guides/filters.webp",
+      "height": 240,
+      "sha256": "66d18ce7eb1b4e19fea8ac16cd2e55f31d7881276e85ae74f25f0f869d1422f0",
+      "width": 320
+    },
+    "guides/forge": {
+      "file": "guides/forge.webp",
+      "height": 240,
+      "sha256": "7d3221712ec0c57fb94027cbfd28b7ab0a34206debb73a7bcfb87daf1e318b2f",
+      "width": 320
+    },
+    "guides/grades": {
+      "file": "guides/grades.webp",
+      "height": 240,
+      "sha256": "6c699cc7e24b8216240b7bf7755ea522afae56f0607cd00bd632b1a97c6d7a24",
+      "width": 320
+    },
+    "guides/heatmap": {
+      "file": "guides/heatmap.webp",
+      "height": 240,
+      "sha256": "6ec87bfadc711ec6bee23b66b4eae063ecea8cd6a2e4577168384914a84b2493",
+      "width": 320
+    },
+    "guides/insights": {
+      "file": "guides/insights.webp",
+      "height": 240,
+      "sha256": "5349a746c13b37185b683af03b32a0b263574266b9b952df74c24dc0aee2c7e0",
+      "width": 320
+    },
+    "guides/mood": {
+      "file": "guides/mood.webp",
+      "height": 240,
+      "sha256": "71e632281ddc08a0dc840ba8f173d46e32344622a959946f9e494568cbd12d44",
+      "width": 320
+    },
+    "guides/saved": {
+      "file": "guides/saved.webp",
+      "height": 240,
+      "sha256": "8cbf0ee37bbab654a7e151b3bb81b3fd8a770012c0ab741d75003aeca93cecb2",
+      "width": 320
+    },
+    "guides/schedule": {
+      "file": "guides/schedule.webp",
+      "height": 240,
+      "sha256": "acbe3359c8c06f47f3319f075be16b7898bd2305e272e4702eb7461549433a21",
+      "width": 320
+    },
+    "guides/search": {
+      "file": "guides/search.webp",
+      "height": 240,
+      "sha256": "a24d946a9fb982f5d313893873b0dc5d1d125c254c984d6c310087106110814e",
+      "width": 320
+    },
+    "guides/tasks": {
+      "file": "guides/tasks.webp",
+      "height": 240,
+      "sha256": "2cda4ad18091fb8b6bf210e48c275d8f139af288d19260ccb95202ab1816c47e",
+      "width": 320
+    },
+    "guides/timeline": {
+      "file": "guides/timeline.webp",
+      "height": 240,
+      "sha256": "c543bb2964bb616f8ef19b56fc234a71bcafc5c19e040ae5d7aec38e26abddff",
+      "width": 320
+    },
+    "guides/timer": {
+      "file": "guides/timer.webp",
+      "height": 240,
+      "sha256": "b514a8638b73c989c9808dfc923d5293a4330b7659e577146c99e0bc98d9e4e1",
+      "width": 320
+    },
+    "guides/views": {
+      "file": "guides/views.webp",
+      "height": 240,
+      "sha256": "5aad652596dffe1cbabb55e24ed447040c9d6985cd20e6ed67c9dbdb56ed8677",
+      "width": 320
     },
     "humor_style/absurdist_surreal": {
       "file": "humor_style/absurdist_surreal.webp",
@@ -2309,6 +2681,552 @@
       "height": 240,
       "sha256": "5a9be2eb9f5127d460602e0b71c060e230b4925b33fdd0d5354e1fb343124571",
       "width": 320
+    },
+    "journey/badges/conversation_bronze": {
+      "file": "journey/badges/conversation_bronze.webp",
+      "height": 256,
+      "sha256": "8a6edb3dbad97d543af4528467d664e3d9bb0b547786b6ae21f31b1612ff17aa",
+      "width": 256
+    },
+    "journey/badges/conversation_gold": {
+      "file": "journey/badges/conversation_gold.webp",
+      "height": 256,
+      "sha256": "eb26273be61b6f94e626306380a1d171640d2e5044c60a5fc0bf56dad8a88373",
+      "width": 256
+    },
+    "journey/badges/conversation_platinum": {
+      "file": "journey/badges/conversation_platinum.webp",
+      "height": 256,
+      "sha256": "6463ac66e3cb4a5eaad178847c7b05f508794c4c755d5f8a43c743b7dd5f935b",
+      "width": 256
+    },
+    "journey/badges/conversation_silver": {
+      "file": "journey/badges/conversation_silver.webp",
+      "height": 256,
+      "sha256": "08c1fff1135c9c95f1fbf34003ddeb7b0b3a514b287748f7e05d8c43faecbfa6",
+      "width": 256
+    },
+    "journey/badges/debater_bronze": {
+      "file": "journey/badges/debater_bronze.webp",
+      "height": 256,
+      "sha256": "ee7188079093355b755f6e1c9c32131542ae45846ccce95d657b995933e40f2f",
+      "width": 256
+    },
+    "journey/badges/debater_gold": {
+      "file": "journey/badges/debater_gold.webp",
+      "height": 256,
+      "sha256": "3c84ebbd02bc3239decd07c191a6b8584b13048ac80e29ed7b87fa3d48d56aab",
+      "width": 256
+    },
+    "journey/badges/deep_work_bronze": {
+      "file": "journey/badges/deep_work_bronze.webp",
+      "height": 256,
+      "sha256": "59ab273eac42a1683f3e48e2803e1bea1bba11f46223d70773dfbca530a34911",
+      "width": 256
+    },
+    "journey/badges/deep_work_gold": {
+      "file": "journey/badges/deep_work_gold.webp",
+      "height": 256,
+      "sha256": "d66bcb40b152235947f349c9e70f7cf8ced1b701bc6e735af9c8fa14788be1c1",
+      "width": 256
+    },
+    "journey/badges/deep_work_platinum": {
+      "file": "journey/badges/deep_work_platinum.webp",
+      "height": 256,
+      "sha256": "f86f615132c4aa452a7f3384626e49a2d6ec11266641b4e25ba36e432d218841",
+      "width": 256
+    },
+    "journey/badges/deep_work_silver": {
+      "file": "journey/badges/deep_work_silver.webp",
+      "height": 256,
+      "sha256": "afe0a94b5e365b9462969c8a62410bf559dbd172c9ce85e5b89047f145260b40",
+      "width": 256
+    },
+    "journey/badges/diarist_bronze": {
+      "file": "journey/badges/diarist_bronze.webp",
+      "height": 256,
+      "sha256": "6a2c39af76d0916f301ef6c3e4551076262d1603ed37b64cf5005a4dcb37d8f7",
+      "width": 256
+    },
+    "journey/badges/diarist_gold": {
+      "file": "journey/badges/diarist_gold.webp",
+      "height": 256,
+      "sha256": "618d844b2a4df798e499c739e11531ac4dc4a3a8a6e5e7d0fd58866d560fdb00",
+      "width": 256
+    },
+    "journey/badges/diarist_platinum": {
+      "file": "journey/badges/diarist_platinum.webp",
+      "height": 256,
+      "sha256": "4b5e1762e9df7be0b8b6118a61bef35ee1a4300132883b406d7b1ad6551ef378",
+      "width": 256
+    },
+    "journey/badges/diarist_silver": {
+      "file": "journey/badges/diarist_silver.webp",
+      "height": 256,
+      "sha256": "f91bbf274668604174f0380623954e11cb9d11e483112c9aaa0ec70f675f1f2c",
+      "width": 256
+    },
+    "journey/badges/forecaster_bronze": {
+      "file": "journey/badges/forecaster_bronze.webp",
+      "height": 256,
+      "sha256": "571eeb3ea4cb2c0daaa91efbc315b4ec7ea6507077bb77deb5d89d640b226fb5",
+      "width": 256
+    },
+    "journey/badges/forecaster_gold": {
+      "file": "journey/badges/forecaster_gold.webp",
+      "height": 256,
+      "sha256": "092d624ef4357ccaba1dd77723e4e93827892b8191cfe32ecea025c82f5753f2",
+      "width": 256
+    },
+    "journey/badges/gardener_bronze": {
+      "file": "journey/badges/gardener_bronze.webp",
+      "height": 256,
+      "sha256": "94dffb0a4bf7ae6b9146e4e640e462b757c022d12255c9d817c058590d5ddcb5",
+      "width": 256
+    },
+    "journey/badges/gardener_gold": {
+      "file": "journey/badges/gardener_gold.webp",
+      "height": 256,
+      "sha256": "a71c16ebad8aa750021c77c8c2f43b98f49c44d8f6f16537a0a0ba6ea035755c",
+      "width": 256
+    },
+    "journey/badges/grove_bronze": {
+      "file": "journey/badges/grove_bronze.webp",
+      "height": 256,
+      "sha256": "760533b6969c3b2a914481b2e969e8548669a105597175c2e601aa7612d16a56",
+      "width": 256
+    },
+    "journey/badges/grove_gold": {
+      "file": "journey/badges/grove_gold.webp",
+      "height": 256,
+      "sha256": "fb2e5d808d3b07f8189f3c45c9cfbb70569c25f178d4504a50cc10ba5f6fdd0a",
+      "width": 256
+    },
+    "journey/badges/grove_platinum": {
+      "file": "journey/badges/grove_platinum.webp",
+      "height": 256,
+      "sha256": "025670638c76c17f5ed5d684e25d9b0ab35205bf0e1f9157c81ebf684099b6ae",
+      "width": 256
+    },
+    "journey/badges/grove_silver": {
+      "file": "journey/badges/grove_silver.webp",
+      "height": 256,
+      "sha256": "c3b55878ef4287eb28a1e258f90a1538420429a9ec151a4965638b382d959195",
+      "width": 256
+    },
+    "journey/badges/librarian_bronze": {
+      "file": "journey/badges/librarian_bronze.webp",
+      "height": 256,
+      "sha256": "dfd0f2cc46caebd6b096ca2a4dd636e8a3a971bd612874bb114da89860d1172b",
+      "width": 256
+    },
+    "journey/badges/librarian_gold": {
+      "file": "journey/badges/librarian_gold.webp",
+      "height": 256,
+      "sha256": "05e0e4c94e53d2763c77cc0cecb875fcb32425ad28d8942bc3f0ed2ce725611e",
+      "width": 256
+    },
+    "journey/badges/open_mind_bronze": {
+      "file": "journey/badges/open_mind_bronze.webp",
+      "height": 256,
+      "sha256": "a6044bf44d73cd2c486fbc097e7460e576a8f390b846ac8e247a211258376b0b",
+      "width": 256
+    },
+    "journey/badges/open_mind_gold": {
+      "file": "journey/badges/open_mind_gold.webp",
+      "height": 256,
+      "sha256": "144cf81de26fa411b42b85811817805dee3d0c47bcc8127c29b3de063e505f5b",
+      "width": 256
+    },
+    "journey/badges/questioner_bronze": {
+      "file": "journey/badges/questioner_bronze.webp",
+      "height": 256,
+      "sha256": "2906334f9b5fa4906e0b6e7cee1ecf72e8efea2034950842888d97cc3da89d03",
+      "width": 256
+    },
+    "journey/badges/questioner_gold": {
+      "file": "journey/badges/questioner_gold.webp",
+      "height": 256,
+      "sha256": "39a759f92abf2391dde5f56623298992c3a4fae9d7062258223b620aaec25e4d",
+      "width": 256
+    },
+    "journey/badges/recall_bronze": {
+      "file": "journey/badges/recall_bronze.webp",
+      "height": 256,
+      "sha256": "a514cd42580e298ad3c25babb9073db03057a33abe38c3998dad50aee7391670",
+      "width": 256
+    },
+    "journey/badges/recall_gold": {
+      "file": "journey/badges/recall_gold.webp",
+      "height": 256,
+      "sha256": "b864b777be95b326cd884aedc2487b3423961bf6c995fe5fde1e7573e47a7e47",
+      "width": 256
+    },
+    "journey/badges/recall_platinum": {
+      "file": "journey/badges/recall_platinum.webp",
+      "height": 256,
+      "sha256": "86d70d60f3fd2e54ea2923794014506c57a04ab0e5f43db3d55e5222378f52bc",
+      "width": 256
+    },
+    "journey/badges/recall_silver": {
+      "file": "journey/badges/recall_silver.webp",
+      "height": 256,
+      "sha256": "c1b8335da19cdefa5b1857e1e1da62752a5cc7f01f8b39ca3e790bc3cd5f31ea",
+      "width": 256
+    },
+    "journey/badges/rooted_bronze": {
+      "file": "journey/badges/rooted_bronze.webp",
+      "height": 256,
+      "sha256": "981df8e81a0eedda5a5f052ab803b6db6f589af2971cac703076eb3dead5f894",
+      "width": 256
+    },
+    "journey/badges/rooted_gold": {
+      "file": "journey/badges/rooted_gold.webp",
+      "height": 256,
+      "sha256": "cad335191bf85c9359145ecd2fbdf669bdc772d1a65013e9fb1c84f74ee72f69",
+      "width": 256
+    },
+    "journey/badges/steady_bronze": {
+      "file": "journey/badges/steady_bronze.webp",
+      "height": 256,
+      "sha256": "ceea2e4173aea5fbbe90891b2f5c734ee4be7bc8324fc295e0d26101833a2328",
+      "width": 256
+    },
+    "journey/badges/steady_gold": {
+      "file": "journey/badges/steady_gold.webp",
+      "height": 256,
+      "sha256": "1173140f805c96e433ae8266711cb355344bc3cfadf47bf56bef1472b4e01544",
+      "width": 256
+    },
+    "journey/badges/steady_platinum": {
+      "file": "journey/badges/steady_platinum.webp",
+      "height": 256,
+      "sha256": "1726c9eeda69c12c53e26c5d13add4c8bde73e9d8d5dbcb9489c50405832c165",
+      "width": 256
+    },
+    "journey/badges/steady_silver": {
+      "file": "journey/badges/steady_silver.webp",
+      "height": 256,
+      "sha256": "058e891c8c2cd258bdf0965fd645a8646cae4cb0f5a7bf6797df53820a70a3be",
+      "width": 256
+    },
+    "journey/badges/wordsmith_bronze": {
+      "file": "journey/badges/wordsmith_bronze.webp",
+      "height": 256,
+      "sha256": "a070625bedb722f352121e8285c2d9ab36aad71cb0debb75e16b07f0241323ad",
+      "width": 256
+    },
+    "journey/badges/wordsmith_gold": {
+      "file": "journey/badges/wordsmith_gold.webp",
+      "height": 256,
+      "sha256": "54b5a932b464be6857c4e68277ab50b24698c6c5856aef1fca6a98defaf71d79",
+      "width": 256
+    },
+    "journey/badges/wordsmith_platinum": {
+      "file": "journey/badges/wordsmith_platinum.webp",
+      "height": 256,
+      "sha256": "aa1d0bd142590bee8a56229653920b5cef3c2a3700afcc9c3ac610e3f164e2fc",
+      "width": 256
+    },
+    "journey/badges/wordsmith_silver": {
+      "file": "journey/badges/wordsmith_silver.webp",
+      "height": 256,
+      "sha256": "6cfe9cdfcf45368c8764ae5065d070619776197c5d169a86bc52caa1abb3f81c",
+      "width": 256
+    },
+    "journey/emblems/artisan": {
+      "file": "journey/emblems/artisan.webp",
+      "height": 256,
+      "sha256": "a8b2914c514f2c7b154e7496ea53f6df76788501f040ac807bf3057c5fbe85f3",
+      "width": 256
+    },
+    "journey/emblems/explorer": {
+      "file": "journey/emblems/explorer.webp",
+      "height": 256,
+      "sha256": "1b6bf12d84117366a73138c94c1baf979728560200df5b18367d2d885c649acc",
+      "width": 256
+    },
+    "journey/emblems/gardener": {
+      "file": "journey/emblems/gardener.webp",
+      "height": 256,
+      "sha256": "ad4a5c9b1b1b6643dbacd31b5ea571c9797535b42b9032f734f2199b12e3d95e",
+      "width": 256
+    },
+    "journey/emblems/orator": {
+      "file": "journey/emblems/orator.webp",
+      "height": 256,
+      "sha256": "38aea531fcc74de1ded105b2f14c0ccc32dc9b5a4475530d65906d3cfd8b8a08",
+      "width": 256
+    },
+    "journey/emblems/sage": {
+      "file": "journey/emblems/sage.webp",
+      "height": 256,
+      "sha256": "9c1bb112eb72f25aa7b45daec0480520f7d59a1a636e70892172184b955c88d5",
+      "width": 256
+    },
+    "journey/emblems/scholar": {
+      "file": "journey/emblems/scholar.webp",
+      "height": 256,
+      "sha256": "938e7d8b2a6084283d2cee37a0e893f63fd646fd5e3810ff1cc4174fa12cb92f",
+      "width": 256
+    },
+    "journey/flowers/rose_1": {
+      "file": "journey/flowers/rose_1.webp",
+      "height": 256,
+      "sha256": "918093224de0c75af8f53379626122dc6697da85696e84fc0ef24850c38964f5",
+      "width": 256
+    },
+    "journey/flowers/rose_2": {
+      "file": "journey/flowers/rose_2.webp",
+      "height": 256,
+      "sha256": "bb9a4bdf976d61a05c3702bf88aa51d3a7a8891467e77557571f1b3e4e88dd10",
+      "width": 256
+    },
+    "journey/flowers/rose_3": {
+      "file": "journey/flowers/rose_3.webp",
+      "height": 256,
+      "sha256": "08cbf23413c58e619782fae941b68ec60499fa1bf11e08ecbb2e38bd9ff74eac",
+      "width": 256
+    },
+    "journey/flowers/rose_4": {
+      "file": "journey/flowers/rose_4.webp",
+      "height": 256,
+      "sha256": "c7916b423c6477fc7fe25009f7e573074d13005b0c46911daef7a1963d6c2bc1",
+      "width": 256
+    },
+    "journey/flowers/soil": {
+      "file": "journey/flowers/soil.webp",
+      "height": 256,
+      "sha256": "b42e2f3daa75ad6c4ae50273af9a7dcf050550177bfced1e65574c19832ab548",
+      "width": 256
+    },
+    "journey/flowers/tulip_1": {
+      "file": "journey/flowers/tulip_1.webp",
+      "height": 256,
+      "sha256": "5634e66a5288b6d12002927866364577f1c416fda6e593138e8d8f70713af45e",
+      "width": 256
+    },
+    "journey/flowers/tulip_2": {
+      "file": "journey/flowers/tulip_2.webp",
+      "height": 256,
+      "sha256": "a0189fb404d6fc7de6839d45e4921ce77de85f229cc8d1b77b239862eb3db4b4",
+      "width": 256
+    },
+    "journey/flowers/tulip_3": {
+      "file": "journey/flowers/tulip_3.webp",
+      "height": 256,
+      "sha256": "9fd994ff42e1b2c3d527579e03b8a9981d51c5703287e61720e2acd9b547ee1d",
+      "width": 256
+    },
+    "journey/flowers/tulip_4": {
+      "file": "journey/flowers/tulip_4.webp",
+      "height": 256,
+      "sha256": "4288ed2dadc2263fe1b5af9a13671ae72533900898006c240573cffbcaa5997f",
+      "width": 256
+    },
+    "journey/pomodoro/long_break": {
+      "file": "journey/pomodoro/long_break.webp",
+      "height": 320,
+      "sha256": "d9cb22c3c1d25f0c232bbb90d0889afbdf56f372171c7cccc9aca59abff76311",
+      "width": 480
+    },
+    "journey/pomodoro/short_break": {
+      "file": "journey/pomodoro/short_break.webp",
+      "height": 320,
+      "sha256": "cd3d48f85ff19aab1160c48e7cbe90fa1f895aa865df80d6a7aef1fd8e482805",
+      "width": 480
+    },
+    "journey/pomodoro/work": {
+      "file": "journey/pomodoro/work.webp",
+      "height": 320,
+      "sha256": "f9552d7b9620f1e72de180efad00cc65280ce376189d0fe1e287cb6e99fc51ae",
+      "width": 480
+    },
+    "journey/skyline/roof_0": {
+      "file": "journey/skyline/roof_0.webp",
+      "height": 256,
+      "sha256": "6c18a990bcc143b85c1146ae26f81df7b481ebcfcc55719f7fc81790f1f67060",
+      "width": 256
+    },
+    "journey/skyline/roof_1": {
+      "file": "journey/skyline/roof_1.webp",
+      "height": 256,
+      "sha256": "1f3a7113156de434902f9e0ae11f008c3c493810078d12626cdbaa510d04415d",
+      "width": 256
+    },
+    "journey/skyline/roof_2": {
+      "file": "journey/skyline/roof_2.webp",
+      "height": 256,
+      "sha256": "4509d2c92c2dd2572aca3be28dc2c24f5d8cab907ace4aa8b1bb50092d2cb999",
+      "width": 256
+    },
+    "journey/skyline/roof_3": {
+      "file": "journey/skyline/roof_3.webp",
+      "height": 256,
+      "sha256": "3d25e7e5226f97b423499ec586bff9a6983a31010a42c8347341b13563c6b7fe",
+      "width": 256
+    },
+    "journey/skyline/roof_4": {
+      "file": "journey/skyline/roof_4.webp",
+      "height": 256,
+      "sha256": "53620483dc0e0b2169d6bac6690c4a48c70631281e1e3ef9c0da30d59a4706b8",
+      "width": 256
+    },
+    "journey/trees/autumn_0": {
+      "file": "journey/trees/autumn_0.webp",
+      "height": 256,
+      "sha256": "d427bb24ca0708853dac20860b786a28330422efc3e40288371fc25448f98614",
+      "width": 256
+    },
+    "journey/trees/autumn_1": {
+      "file": "journey/trees/autumn_1.webp",
+      "height": 256,
+      "sha256": "e0083c4ab9687b9e2b613b5892489bc65159d4be7f4d3f2f8afc16608cd6cbf9",
+      "width": 256
+    },
+    "journey/trees/autumn_2": {
+      "file": "journey/trees/autumn_2.webp",
+      "height": 256,
+      "sha256": "1be969b49c0fbef5057f2b8eee8211bfea4a8bd4eff8c628699e4cb7d6891b95",
+      "width": 256
+    },
+    "journey/trees/autumn_3": {
+      "file": "journey/trees/autumn_3.webp",
+      "height": 256,
+      "sha256": "07387733bc3773796bed243da099638702388f5bf7171f100751822757517386",
+      "width": 256
+    },
+    "journey/trees/autumn_4": {
+      "file": "journey/trees/autumn_4.webp",
+      "height": 256,
+      "sha256": "add7b473051793b98357be8d7a90fe70fe640f9912be5643f826c9266523bf00",
+      "width": 256
+    },
+    "journey/trees/spring_0": {
+      "file": "journey/trees/spring_0.webp",
+      "height": 256,
+      "sha256": "6424908e152e93828bd7a7c9de340ba438ee36bf38ffba6304fa04192ac3eebb",
+      "width": 256
+    },
+    "journey/trees/spring_1": {
+      "file": "journey/trees/spring_1.webp",
+      "height": 256,
+      "sha256": "8779cd1dd93ff92dc76daf6914f05ea44e82dbdd391cc58bfe8e1e5390f4111d",
+      "width": 256
+    },
+    "journey/trees/spring_2": {
+      "file": "journey/trees/spring_2.webp",
+      "height": 256,
+      "sha256": "e64c27681664b2e97189e0a365772e566ef446fee80e9ce68d36caab45ee1e59",
+      "width": 256
+    },
+    "journey/trees/spring_3": {
+      "file": "journey/trees/spring_3.webp",
+      "height": 256,
+      "sha256": "96452ea4b63d486f194267e0605cfbb6b476c0c512998052c261a4f928423751",
+      "width": 256
+    },
+    "journey/trees/spring_4": {
+      "file": "journey/trees/spring_4.webp",
+      "height": 256,
+      "sha256": "089d715a2d49e46b56b2a90e7d764efbf4650fcb15a867f5f7e05eeeadbbd37d",
+      "width": 256
+    },
+    "journey/trees/summer_0": {
+      "file": "journey/trees/summer_0.webp",
+      "height": 256,
+      "sha256": "91fc77864ed98154c8e427c7f7b6cedef702a01e551139ae121da3f87ac5ad77",
+      "width": 256
+    },
+    "journey/trophies/cartographer": {
+      "file": "journey/trophies/cartographer.webp",
+      "height": 256,
+      "sha256": "6009f4b41176818aa505d9313fec8245de9c64473fe03b65717806989bc6ccbe",
+      "width": 256
+    },
+    "journey/trophies/changed_mind": {
+      "file": "journey/trophies/changed_mind.webp",
+      "height": 256,
+      "sha256": "627152896d3059df3f15399214894102b190f6f4340886dbc433dc75a5a64a74",
+      "width": 256
+    },
+    "journey/trophies/crossroads": {
+      "file": "journey/trophies/crossroads.webp",
+      "height": 256,
+      "sha256": "0e1337f741804961baea57c42ba1c24cb4e43e34407026872f4c122833231f9b",
+      "width": 256
+    },
+    "journey/trophies/evergreen_keeper": {
+      "file": "journey/trophies/evergreen_keeper.webp",
+      "height": 256,
+      "sha256": "711307e773cab5b8ac65824769cfae38f50acb13fa4ee4ab935fa9c88521181d",
+      "width": 256
+    },
+    "journey/trophies/four_seasons": {
+      "file": "journey/trophies/four_seasons.webp",
+      "height": 256,
+      "sha256": "7f51d1ad1fa07aa656c6e70bf3558656f7cc6d10c1898a7d7bc2238f30ef95b5",
+      "width": 256
+    },
+    "journey/trophies/full_circle": {
+      "file": "journey/trophies/full_circle.webp",
+      "height": 256,
+      "sha256": "6b872387a9cd07e2658b504dc535a6918b51ba92528297ededb7de30e4af2029",
+      "width": 256
+    },
+    "journey/trophies/homecoming": {
+      "file": "journey/trophies/homecoming.webp",
+      "height": 256,
+      "sha256": "7cb3da71a9c477b35b01a7687f321a27481f5e2ce5e14775ad10f3cd67f206fd",
+      "width": 256
+    },
+    "journey/trophies/many_masks": {
+      "file": "journey/trophies/many_masks.webp",
+      "height": 256,
+      "sha256": "aba6b00f0ccb60651c1cb56e73073f3ac902769fc47073e50f8c3bff478ece6b",
+      "width": 256
+    },
+    "journey/trophies/memory_palace": {
+      "file": "journey/trophies/memory_palace.webp",
+      "height": 256,
+      "sha256": "09e3eeab6d0974b168aebd0ff1c782eb3e5e6a2cbd7f3938356855657306aa40",
+      "width": 256
+    },
+    "journey/trophies/old_growth": {
+      "file": "journey/trophies/old_growth.webp",
+      "height": 256,
+      "sha256": "c780cee0baa1a9bfc627fef9809f1cc4b396b949b63ba4d733d29bea19e60b34",
+      "width": 256
+    },
+    "journey/trophies/oracle": {
+      "file": "journey/trophies/oracle.webp",
+      "height": 256,
+      "sha256": "b17938b85b145992ba3d6da01a9e94703cff4a166ae26527f01d08e27f666adf",
+      "width": 256
+    },
+    "journey/trophies/renaissance": {
+      "file": "journey/trophies/renaissance.webp",
+      "height": 256,
+      "sha256": "ca595b3e74ffd92a876a207326c46b527fda6d1d58639cbdb28c294c17053108",
+      "width": 256
+    },
+    "journey/trophies/summit": {
+      "file": "journey/trophies/summit.webp",
+      "height": 256,
+      "sha256": "92078e281fc0a8769d0d3ad0ba8aed5318771f896a484c9999ae2d2b6e3e86da",
+      "width": 256
+    },
+    "journey/trophies/thousand_thoughts": {
+      "file": "journey/trophies/thousand_thoughts.webp",
+      "height": 256,
+      "sha256": "14bbc666cea84cbec3e64ee57a4a6f7b9a70009765c231093802d61236a86151",
+      "width": 256
+    },
+    "journey/trophies/unhurried": {
+      "file": "journey/trophies/unhurried.webp",
+      "height": 256,
+      "sha256": "9e1c3b6e47233142117b1915f91dd42cbc3276ce25ce19d79ccd4562e9782346",
+      "width": 256
     },
     "lexical_field/astronomy": {
       "file": "lexical_field/astronomy.webp",
@@ -3276,10 +4194,76 @@
       "sha256": "03411d9758ce3ebf3b0e5f62771c9a0bfe6000865d28cb096735eff612be05be",
       "width": 512
     },
+    "portrait/mouth/laugh": {
+      "file": "portrait/mouth/laugh.webp",
+      "height": 512,
+      "sha256": "3e4dcc7605121d4827d0a10472eae24130390dafaf8391bc5435e14b81ef75a7",
+      "width": 512
+    },
     "portrait/mouth/open": {
       "file": "portrait/mouth/open.webp",
       "height": 512,
       "sha256": "5fcda1f6f6f8910a31f7c872b315d2e9f1f3e032e7ade2a5aaeb81cddd7716b7",
+      "width": 512
+    },
+    "portrait/mouth/smile": {
+      "file": "portrait/mouth/smile.webp",
+      "height": 512,
+      "sha256": "680bf093e59e827f6baff3d8d7880daa4ffe6f3e50f9254757ad6f6009b3e158",
+      "width": 512
+    },
+    "portrait/mouth/smirk": {
+      "file": "portrait/mouth/smirk.webp",
+      "height": 512,
+      "sha256": "7ba1bb2a23bb0e8af82a466947a44df58b188188165df2828f61a41931de5db9",
+      "width": 512
+    },
+    "portrait/outfit/cardigan": {
+      "file": "portrait/outfit/cardigan.webp",
+      "height": 512,
+      "sha256": "3f802a5ffcf91ec612c88b6401720de3a29663cdc887d84dc08d7151fd181fc1",
+      "width": 512
+    },
+    "portrait/outfit/hoodie": {
+      "file": "portrait/outfit/hoodie.webp",
+      "height": 512,
+      "sha256": "7fad2b8cd82aebe1544c5195062b48e119d34fda5aa95b24e107de230405e69b",
+      "width": 512
+    },
+    "portrait/outfit/lab_coat": {
+      "file": "portrait/outfit/lab_coat.webp",
+      "height": 512,
+      "sha256": "6fe85e49797cfaaecfeb66dcfe90231ac50e11c9e91a427689712051adba46e9",
+      "width": 512
+    },
+    "portrait/outfit/robe": {
+      "file": "portrait/outfit/robe.webp",
+      "height": 512,
+      "sha256": "778b8d81922be792a24759118d6dadb03be00bd224ea285eb612d358c943d975",
+      "width": 512
+    },
+    "portrait/outfit/scholar_gown": {
+      "file": "portrait/outfit/scholar_gown.webp",
+      "height": 512,
+      "sha256": "1cdde28775011d7a1d402bf9f9996becaffb5d963848387d784ec608f691b78a",
+      "width": 512
+    },
+    "portrait/outfit/suit": {
+      "file": "portrait/outfit/suit.webp",
+      "height": 512,
+      "sha256": "4f9acfc95dfe30897eb8cbdd29c8faa94b898ddd2b65e1d957a6d4b7305b5a42",
+      "width": 512
+    },
+    "portrait/outfit/toga": {
+      "file": "portrait/outfit/toga.webp",
+      "height": 512,
+      "sha256": "62ca02f7b67690bbd6af976da507dfa7553b4c584d06623865eebd9dab0b8b05",
+      "width": 512
+    },
+    "portrait/outfit/tunic": {
+      "file": "portrait/outfit/tunic.webp",
+      "height": 512,
+      "sha256": "8edbcdef43609c52249860bdca7891085b0f417244dc158b45a6efdbbd703944",
       "width": 512
     },
     "post_format/aphorism": {
@@ -3792,6 +4776,12 @@
       "sha256": "a06a4abe4b1dbb9e73ca481b36736a693da4e937a8b0d8e214e6c1fc5a3b8fea",
       "width": 320
     },
+    "settings/journey": {
+      "file": "settings/journey.webp",
+      "height": 240,
+      "sha256": "95542929252a8970996bbef1600733f09d0e8ce1f6d64407a772f52ed00d6348",
+      "width": 320
+    },
     "settings/learning": {
       "file": "settings/learning.webp",
       "height": 240,
@@ -3838,6 +4828,12 @@
       "file": "splash/brand.webp",
       "height": 240,
       "sha256": "2f22eee0499c5574cc566760193985621d891f2131f8519f0705644bde053fac",
+      "width": 320
+    },
+    "spot/atlas": {
+      "file": "spot/atlas.webp",
+      "height": 240,
+      "sha256": "246b856747f49b9209b3cf397d158939945ed8623be2336ef30dcb7da11126ab",
       "width": 320
     },
     "spot/calm": {

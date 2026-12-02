@@ -798,6 +798,342 @@
         "Wide 8:3 banner: cabinet on the left half, index card on the right half.",
         "Tabs and drawers are blank."
       ]
+    },
+    "journey/badges/conversation_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows two overlapping speech bubbles"
+    },
+    "journey/badges/conversation_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows two overlapping speech bubbles"
+    },
+    "journey/badges/conversation_platinum": {
+      "subject": "a platinum medal (pale lilac-white rim with a small star) badge whose centre shows two overlapping speech bubbles"
+    },
+    "journey/badges/conversation_silver": {
+      "subject": "a silver medal (cool grey rim) badge whose centre shows two overlapping speech bubbles"
+    },
+    "journey/badges/debater_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows two speech bubbles facing each other with a small lightning spark between"
+    },
+    "journey/badges/debater_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows two speech bubbles facing each other with a small lightning spark between"
+    },
+    "journey/badges/deep_work_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a tomato-red timer with a focused crescent of light"
+    },
+    "journey/badges/deep_work_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a tomato-red timer with a focused crescent of light"
+    },
+    "journey/badges/deep_work_platinum": {
+      "subject": "a platinum medal (pale lilac-white rim with a small star) badge whose centre shows a tomato-red timer with a focused crescent of light"
+    },
+    "journey/badges/deep_work_silver": {
+      "subject": "a silver medal (cool grey rim) badge whose centre shows a tomato-red timer with a focused crescent of light"
+    },
+    "journey/badges/diarist_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows an open diary with a ribbon bookmark and a pen"
+    },
+    "journey/badges/diarist_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows an open diary with a ribbon bookmark and a pen"
+    },
+    "journey/badges/diarist_platinum": {
+      "subject": "a platinum medal (pale lilac-white rim with a small star) badge whose centre shows an open diary with a ribbon bookmark and a pen"
+    },
+    "journey/badges/diarist_silver": {
+      "subject": "a silver medal (cool grey rim) badge whose centre shows an open diary with a ribbon bookmark and a pen"
+    },
+    "journey/badges/forecaster_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a crystal ball showing a small rising chart"
+    },
+    "journey/badges/forecaster_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a crystal ball showing a small rising chart"
+    },
+    "journey/badges/gardener_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a watering can over a small sprouting plant"
+    },
+    "journey/badges/gardener_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a watering can over a small sprouting plant"
+    },
+    "journey/badges/grove_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows three small trees standing together"
+    },
+    "journey/badges/grove_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows three small trees standing together"
+    },
+    "journey/badges/grove_platinum": {
+      "subject": "a platinum medal (pale lilac-white rim with a small star) badge whose centre shows three small trees standing together"
+    },
+    "journey/badges/grove_silver": {
+      "subject": "a silver medal (cool grey rim) badge whose centre shows three small trees standing together"
+    },
+    "journey/badges/librarian_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a short stack of books with one leaning"
+    },
+    "journey/badges/librarian_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a short stack of books with one leaning"
+    },
+    "journey/badges/open_mind_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows an open head silhouette with a small window and a sun inside"
+    },
+    "journey/badges/open_mind_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows an open head silhouette with a small window and a sun inside"
+    },
+    "journey/badges/questioner_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a large question mark with a lit spark"
+    },
+    "journey/badges/questioner_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a large question mark with a lit spark"
+    },
+    "journey/badges/recall_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a flash card with a looping arrow around it"
+    },
+    "journey/badges/recall_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a flash card with a looping arrow around it"
+    },
+    "journey/badges/recall_platinum": {
+      "subject": "a platinum medal (pale lilac-white rim with a small star) badge whose centre shows a flash card with a looping arrow around it"
+    },
+    "journey/badges/recall_silver": {
+      "subject": "a silver medal (cool grey rim) badge whose centre shows a flash card with a looping arrow around it"
+    },
+    "journey/badges/rooted_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a tree with deep visible roots"
+    },
+    "journey/badges/rooted_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a tree with deep visible roots"
+    },
+    "journey/badges/steady_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a calm flame on a candle with even rings"
+    },
+    "journey/badges/steady_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a calm flame on a candle with even rings"
+    },
+    "journey/badges/steady_platinum": {
+      "subject": "a platinum medal (pale lilac-white rim with a small star) badge whose centre shows a calm flame on a candle with even rings"
+    },
+    "journey/badges/steady_silver": {
+      "subject": "a silver medal (cool grey rim) badge whose centre shows a calm flame on a candle with even rings"
+    },
+    "journey/badges/wordsmith_bronze": {
+      "subject": "a bronze medal (warm brown-orange rim) badge whose centre shows a quill crossing an anvil"
+    },
+    "journey/badges/wordsmith_gold": {
+      "subject": "a gold medal (bright yellow rim) badge whose centre shows a quill crossing an anvil"
+    },
+    "journey/badges/wordsmith_platinum": {
+      "subject": "a platinum medal (pale lilac-white rim with a small star) badge whose centre shows a quill crossing an anvil"
+    },
+    "journey/badges/wordsmith_silver": {
+      "subject": "a silver medal (cool grey rim) badge whose centre shows a quill crossing an anvil"
+    },
+    "journey/emblems/artisan": {
+      "subject": "a round class emblem showing a hammer crossing a paintbrush"
+    },
+    "journey/emblems/explorer": {
+      "subject": "a round class emblem showing a compass rose over a folded map"
+    },
+    "journey/emblems/gardener": {
+      "subject": "a round class emblem showing a leafy sprout in cupped hands"
+    },
+    "journey/emblems/orator": {
+      "subject": "a round class emblem showing a speech bubble with sound waves"
+    },
+    "journey/emblems/sage": {
+      "subject": "a round class emblem showing an owl perched on a closed book"
+    },
+    "journey/emblems/scholar": {
+      "subject": "a round class emblem showing a mortarboard over an open book"
+    },
+    "journey/flowers/daisy_1": {
+      "subject": "growth stage 1 of 4 of a white daisy with a yellow centre, on a small mound of soil: a tight green bud on a short stem, no petals showing"
+    },
+    "journey/flowers/daisy_2": {
+      "subject": "growth stage 2 of 4 of a white daisy with a yellow centre, on a small mound of soil: a small opening bud with a few white petal tips"
+    },
+    "journey/flowers/daisy_3": {
+      "subject": "growth stage 3 of 4 of a white daisy with a yellow centre, on a small mound of soil: a half-open daisy"
+    },
+    "journey/flowers/daisy_4": {
+      "subject": "growth stage 4 of 4 of a white daisy with a yellow centre, on a small mound of soil: a daisy in full bloom"
+    },
+    "journey/flowers/rose_1": {
+      "subject": "a tight green bud on a short stem of a red rose, on a small mound of soil"
+    },
+    "journey/flowers/rose_2": {
+      "subject": "a small opening bud showing colour of a red rose, on a small mound of soil"
+    },
+    "journey/flowers/rose_3": {
+      "subject": "a half-open flower of a red rose, on a small mound of soil"
+    },
+    "journey/flowers/rose_4": {
+      "subject": "a flower in full bloom of a red rose, on a small mound of soil"
+    },
+    "journey/flowers/soil": {
+      "subject": "a small round mound of dark soil with a few pebbles, nothing growing yet"
+    },
+    "journey/flowers/tulip_1": {
+      "subject": "a tight green bud on a short stem of a violet tulip, on a small mound of soil"
+    },
+    "journey/flowers/tulip_2": {
+      "subject": "a small opening bud showing colour of a violet tulip, on a small mound of soil"
+    },
+    "journey/flowers/tulip_3": {
+      "subject": "a half-open flower of a violet tulip, on a small mound of soil"
+    },
+    "journey/flowers/tulip_4": {
+      "subject": "a flower in full bloom of a violet tulip, on a small mound of soil"
+    },
+    "journey/pomodoro/long_break": {
+      "subject": "an armchair by a window with a plant and the tomato timer resting"
+    },
+    "journey/pomodoro/short_break": {
+      "subject": "a steaming cup of tea beside the paused tomato timer"
+    },
+    "journey/pomodoro/work": {
+      "subject": "a desk with an open notebook and a tomato-shaped timer ticking, a lamp glowing"
+    },
+    "journey/scenes/atlas": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: an open atlas with a winding dotted path across hills"
+    },
+    "journey/scenes/blank_page": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: a single blank page with a pencil, waiting to begin"
+    },
+    "journey/scenes/city": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: a small city of thoughts with towers of books under a dusk sky"
+    },
+    "journey/scenes/compass": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: a large compass on a map, its needle pointing to a glowing marker"
+    },
+    "journey/scenes/crossing": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: a fork in a path with two signposts pointing different ways"
+    },
+    "journey/scenes/forest": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: a quiet forest path with light falling between trees"
+    },
+    "journey/scenes/mountain": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: a mountain with a winding trail to a flag at the summit"
+    },
+    "journey/scenes/river": {
+      "subject": "a wide landscape scene that fills the frame from side to side with a small even margin, not a small object: a river with stepping stones leading to the far bank"
+    },
+    "journey/skyline/roof_0": {
+      "subject": "a tiny one-storey house, seen from the front, standing alone"
+    },
+    "journey/skyline/roof_1": {
+      "subject": "a small two-storey building, seen from the front, standing alone"
+    },
+    "journey/skyline/roof_2": {
+      "subject": "a mid-rise building with a few lit windows, seen from the front, standing alone"
+    },
+    "journey/skyline/roof_3": {
+      "subject": "a tall building with many lit windows, seen from the front, standing alone"
+    },
+    "journey/skyline/roof_4": {
+      "subject": "a slender skyscraper with a spire, seen from the front, standing alone"
+    },
+    "journey/trees/autumn_0": {
+      "subject": "a seed with a first tiny sprout in a small mound of soil, in autumn (orange, red and golden leaves), on a small round patch of ground"
+    },
+    "journey/trees/autumn_1": {
+      "subject": "a small sapling with a few leaves, in autumn (orange, red and golden leaves), on a small round patch of ground"
+    },
+    "journey/trees/autumn_2": {
+      "subject": "a young tree with a thin trunk and a modest crown, in autumn (orange, red and golden leaves), on a small round patch of ground"
+    },
+    "journey/trees/autumn_3": {
+      "subject": "a full healthy tree with a round crown, in autumn (orange, red and golden leaves), on a small round patch of ground"
+    },
+    "journey/trees/autumn_4": {
+      "subject": "a grand old tree with a wide crown and thick trunk, in autumn (orange, red and golden leaves), on a small round patch of ground"
+    },
+    "journey/trees/spring_0": {
+      "subject": "a seed with a first tiny sprout in a small mound of soil, in spring (fresh light-green leaves with a few pink blossoms), on a small round patch of ground"
+    },
+    "journey/trees/spring_1": {
+      "subject": "a small sapling with a few leaves, in spring (fresh light-green leaves with a few pink blossoms), on a small round patch of ground"
+    },
+    "journey/trees/spring_2": {
+      "subject": "a young tree with a thin trunk and a modest crown, in spring (fresh light-green leaves with a few pink blossoms), on a small round patch of ground"
+    },
+    "journey/trees/spring_3": {
+      "subject": "a full healthy tree with a round crown, in spring (fresh light-green leaves with a few pink blossoms), on a small round patch of ground"
+    },
+    "journey/trees/spring_4": {
+      "subject": "a grand old tree with a wide crown and thick trunk, in spring (fresh light-green leaves with a few pink blossoms), on a small round patch of ground"
+    },
+    "journey/trees/summer_0": {
+      "subject": "a seed with a first tiny sprout in a small mound of soil, in summer (deep green full leaves), on a small round patch of ground"
+    },
+    "journey/trees/summer_1": {
+      "subject": "a small sapling with a few leaves, in summer (deep green full leaves), on a small round patch of ground"
+    },
+    "journey/trees/summer_2": {
+      "subject": "a young tree with a thin trunk and a modest crown, in summer (deep green full leaves), on a small round patch of ground"
+    },
+    "journey/trees/summer_3": {
+      "subject": "a full healthy tree with a round crown, in summer (deep green full leaves), on a small round patch of ground"
+    },
+    "journey/trees/summer_4": {
+      "subject": "a grand old tree with a wide crown and thick trunk, in summer (deep green full leaves), on a small round patch of ground"
+    },
+    "journey/trees/winter_0": {
+      "subject": "a seed with a first tiny sprout in a small mound of soil, in winter (bare branches with soft snow on them), on a small round patch of ground"
+    },
+    "journey/trees/winter_1": {
+      "subject": "a small sapling with a few leaves, in winter (bare branches with soft snow on them), on a small round patch of ground"
+    },
+    "journey/trees/winter_2": {
+      "subject": "a young tree with a thin trunk and a modest crown, in winter (bare branches with soft snow on them), on a small round patch of ground"
+    },
+    "journey/trees/winter_3": {
+      "subject": "a full healthy tree with a round crown, in winter (bare branches with soft snow on them), on a small round patch of ground"
+    },
+    "journey/trees/winter_4": {
+      "subject": "a grand old tree with a wide crown and thick trunk, in winter (bare branches with soft snow on them), on a small round patch of ground"
+    },
+    "journey/trophies/cartographer": {
+      "subject": "a trophy: a rolled map with a quill on a trophy base"
+    },
+    "journey/trophies/changed_mind": {
+      "subject": "a trophy: a lightbulb flipping between two colours on a pedestal"
+    },
+    "journey/trophies/crossroads": {
+      "subject": "a trophy: a signpost with many arms on a trophy base"
+    },
+    "journey/trophies/evergreen_keeper": {
+      "subject": "a trophy: a small evergreen tree in a golden pot"
+    },
+    "journey/trophies/four_seasons": {
+      "subject": "a trophy: a disc split into four seasonal quarters (blossom, sun, leaf, snowflake)"
+    },
+    "journey/trophies/full_circle": {
+      "subject": "a trophy: a golden ring with an arrow running all around it"
+    },
+    "journey/trophies/homecoming": {
+      "subject": "a trophy: a small house with a glowing window and a winding path to it"
+    },
+    "journey/trophies/many_masks": {
+      "subject": "a trophy: three small theatre masks fanned out on a pedestal"
+    },
+    "journey/trophies/memory_palace": {
+      "subject": "a trophy: a small columned palace with a glowing doorway"
+    },
+    "journey/trophies/old_growth": {
+      "subject": "a trophy: a huge ancient tree on a golden stand"
+    },
+    "journey/trophies/oracle": {
+      "subject": "a trophy: a glowing crystal orb on a tripod"
+    },
+    "journey/trophies/renaissance": {
+      "subject": "a trophy: a laurel wreath around a quill and a compass"
+    },
+    "journey/trophies/summit": {
+      "subject": "a trophy: a mountain peak with a planted flag on a trophy base"
+    },
+    "journey/trophies/thousand_thoughts": {
+      "subject": "a trophy: a burst of many small speech bubbles rising from a cup"
+    },
+    "journey/trophies/unhurried": {
+      "subject": "a trophy: a snail carrying a tiny hourglass"
     }
   }
 }

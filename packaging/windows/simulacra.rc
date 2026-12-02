@@ -1,0 +1,3 @@
+// The app icon, as icon resource 1: gpui loads that one for every window, so it is what the
+// taskbar, Alt+Tab and the title bar show. Explorer shows the same icon for simulacra.exe.
+1 ICON "icon.ico"

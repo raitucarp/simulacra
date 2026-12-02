@@ -6,6 +6,10 @@ use crate::theme::ThemeTokens;
 use gpui_kit::component::TitleBar;
 use gpui_kit::*;
 
+/// The windows' app id: on Linux the taskbar and dock find the app's icon by it, in the installed
+/// `simulacra.desktop`.
+const APP_ID: &str = "simulacra";
+
 /// A small, centred, fixed-size window without title bar chrome (the splash paints its own
 /// drag area). In the background launch mode it opens hidden and unfocused, to be parked.
 pub fn splash_window_options(theme: &ThemeTokens, cx: &App) -> WindowOptions {
@@ -17,6 +21,7 @@ pub fn splash_window_options(theme: &ThemeTokens, cx: &App) -> WindowOptions {
         is_minimizable: false,
         show: !background,
         focus: !background,
+        app_id: Some(APP_ID.to_string()),
         ..TitleBar::window_options()
     }
 }
@@ -35,6 +40,7 @@ pub fn main_window_options(theme: &ThemeTokens, cx: &App) -> WindowOptions {
         window_min_size: Some(size(theme.window_min_width, theme.window_min_height)),
         show: false,
         focus: !LaunchMode::current().is_background(),
+        app_id: Some(APP_ID.to_string()),
         ..TitleBar::window_options()
     }
 }

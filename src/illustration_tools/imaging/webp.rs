@@ -11,9 +11,10 @@ pub const WEBP_QUALITY: f32 = 85.0;
 /// Encoder effort, 0 (fast) to 6 (smallest; Pillow's `method=6`).
 pub const WEBP_METHOD: i32 = 6;
 
-/// Effort of lossless files: the method (0 to 6) and how hard it tries (0 to 100).
-const LOSSLESS_METHOD: i32 = 4;
-const LOSSLESS_EFFORT: f32 = 75.0;
+/// Effort of lossless files: the method (0 to 6) and how hard it tries (0 to 100). The most
+/// effort: the screenshots are built into the app, and this makes them about a fifth smaller.
+const LOSSLESS_METHOD: i32 = 6;
+const LOSSLESS_EFFORT: f32 = 100.0;
 
 /// A libwebp picture, freed when dropped.
 struct Picture(WebPPicture);

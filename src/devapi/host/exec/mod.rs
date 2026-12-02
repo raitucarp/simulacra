@@ -1,5 +1,6 @@
 //! Main-side methods, run on the UI thread against the windows and the main shell. Waits and
-//! captures are asynchronous (they yield to the UI between steps); the rest run in one update.
+//! captures are asynchronous (they yield to the UI between steps), and so are keystrokes (one update
+//! each); the rest run in one update.
 
 mod app;
 mod appearance;
@@ -8,6 +9,7 @@ mod data;
 mod files;
 mod fixtures;
 mod input;
+mod keys;
 mod nav;
 mod snapshot;
 mod tree;
@@ -33,6 +35,8 @@ pub(super) async fn run(spec: &'static MethodSpec, params: Params, cx: &mut Asyn
         "wait.idle" => wait::idle(&params, cx).await?,
         "wait.element" => wait::element(&params, cx).await?,
         "windows.resize" => app::resize(&params, cx).await?,
+        "input.key" => keys::keys(&params, cx).await?,
+        "input.type" => keys::type_text(&params, cx).await?,
         "app.health" => {
             let asked = Instant::now();
             cx.update(|_| ());

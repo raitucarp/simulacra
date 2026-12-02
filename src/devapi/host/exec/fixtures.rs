@@ -9,6 +9,7 @@ use crate::devapi::host::{is_automation, main_window};
 use crate::devapi::params::Params;
 use crate::state::AppState;
 use crate::storage::DB_PATH_ENV;
+use gpui_kit::component::WindowExt;
 use gpui_kit::App;
 use jiff::Timestamp;
 use serde_json::{json, Value};
@@ -46,10 +47,15 @@ fn parse_now(text: &str) -> DevResult<Timestamp> {
     text.parse().map_err(|err| DevError::invalid_params(format!("`now` is not an RFC 3339 time: {err}")))
 }
 
-/// Builds the shell around `state` in the main window.
+/// Builds the shell around `state` in the main window. Toasts the last data set raised are
+/// cleared too, so none shows up in the next screenshot.
 fn show(state: AppState, cx: &mut App) -> DevResult<()> {
     let closed = || DevError::new(ErrorKind::Unavailable, "the main window is closed");
     let main = main_window(cx).ok_or_else(closed)?;
     let root = main.root.upgrade().ok_or_else(closed)?;
-    main.handle.update(cx, |_, window, cx| root.update(cx, |root, cx| root.replace(state, window, cx))).map_err(|_| closed())
+    let replace = |_, window: &mut gpui_kit::Window, cx: &mut App| {
+        window.clear_notifications(cx);
+        root.update(cx, |root, cx| root.replace(state, window, cx))
+    };
+    main.handle.update(cx, replace).map_err(|_| closed())
 }

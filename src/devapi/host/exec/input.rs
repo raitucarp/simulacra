@@ -1,4 +1,4 @@
-//! `input.*` and `menu.open`: pointer, wheel and key events dispatched into the window, the way
+//! `input.*` pointer methods and `menu.open`: pointer and wheel events dispatched into the window, the way
 //! gpui-kit's test helpers do (move, down, up, each followed by a frame), but answering a missing
 //! or ambiguous target with an error instead of a panic. The real pointer and keyboard are never
 //! touched.
@@ -8,18 +8,14 @@ use super::window::{render_frame, with_window};
 use crate::devapi::error::{DevError, DevResult};
 use crate::devapi::params::Params;
 use crate::devapi::uitree::{resolve_one, split_path, ElementQuery};
-use gpui_kit::{point, px, App, InputEvent, KeyDownEvent, KeyUpEvent, Keystroke, Modifiers, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollDelta, ScrollEvent, Window};
+use gpui_kit::{point, px, App, InputEvent, Modifiers, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, Pixels, Point, ScrollDelta, ScrollEvent, Window};
 use serde_json::{json, Value};
 
 /// Pointer steps of a drag.
 const DRAG_STEPS: u32 = 8;
 
 pub fn call(name: &str, params: &Params, cx: &mut App) -> DevResult<Value> {
-    with_window(params.window(), cx, |window, cx| match name {
-        "input.key" => keys(params.req_str("keys")?, window, cx),
-        "input.type" => type_text(params.req_str("text")?, window, cx),
-        _ => pointer(name, params, window, cx),
-    })
+    with_window(params.window(), cx, |window, cx| pointer(name, params, window, cx))
 }
 
 fn pointer(name: &str, params: &Params, window: &mut Window, cx: &mut App) -> DevResult<Value> {
@@ -109,42 +105,4 @@ fn drag(window: &mut Window, cx: &mut App, from: Point<Pixels>, to: Point<Pixels
     }
     window.dispatch_event(MouseUpEvent { button: MouseButton::Left, position: to, modifiers, click_count: 1 }.to_platform_input(), cx);
     render_frame(window, cx);
-}
-
-/// `input.key`: space-separated chords, pressed in turn.
-fn keys(chords: &str, window: &mut Window, cx: &mut App) -> DevResult<Value> {
-    let os = cx.platform_info().os;
-    for chord in chords.split_whitespace() {
-        let key = Keystroke::parse_with_os(chord, os).map_err(|err| DevError::invalid_params(format!("`{chord}` is not a key chord: {err}")))?;
-        render_frame(window, cx);
-        if matches!(key.key.as_str(), "enter" | "tab") {
-            window.dispatch_event(KeyDownEvent { keystroke: key.clone(), is_held: false, prefer_character_input: false }.to_platform_input(), cx);
-        } else {
-            window.dispatch_keystroke(key.clone(), cx);
-        }
-        window.dispatch_event(KeyUpEvent { keystroke: key }.to_platform_input(), cx);
-        render_frame(window, cx);
-    }
-    Ok(json!({ "action": "key", "target": Value::Null }))
-}
-
-/// `input.type`: one keystroke per character into the focused element.
-fn type_text(text: &str, window: &mut Window, cx: &mut App) -> DevResult<Value> {
-    let os = cx.platform_info().os;
-    render_frame(window, cx);
-    for character in text.chars() {
-        let typed = character.to_string();
-        let named = match character {
-            ' ' => "space",
-            '\n' => "enter",
-            '\t' => "tab",
-            _ => typed.as_str(),
-        };
-        let parsed = Keystroke::parse_with_os(&typed, os).or_else(|_| Keystroke::parse_with_os(named, os));
-        let mut key = parsed.map_err(|err| DevError::invalid_params(format!("cannot type {character:?}: {err}")))?;
-        key.key_char = Some(typed);
-        window.dispatch_keystroke(key, cx);
-        render_frame(window, cx);
-    }
-    Ok(json!({ "action": "type", "target": Value::Null }))
 }

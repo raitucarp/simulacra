@@ -1429,6 +1429,27 @@
     "do": "wait"
    },
    {
+    "do": "click",
+    "x": 1230,
+    "y": 300
+   },
+   {
+    "do": "type",
+    "text": "Hypatia"
+   },
+   {
+    "do": "click",
+    "x": 1185,
+    "y": 430
+   },
+   {
+    "do": "type",
+    "text": "hypatia"
+   },
+   {
+    "do": "wait"
+   },
+   {
     "do": "snapshot",
     "id": "forge-origin",
     "of": "region",

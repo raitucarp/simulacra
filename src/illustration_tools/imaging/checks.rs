@@ -15,7 +15,11 @@ fn mask(image: &RgbaImage, (width, height): (u32, u32)) -> Vec<bool> {
     if alpha.dimensions() != (width, height) {
         alpha = resize_gray(&alpha, width, height, Filter::Bilinear);
     }
-    alpha.as_raw().iter().map(|&a| a >= 128).collect()
+    // A translucent layer (a finish, a soft glow) never reaches half opacity: its shape is
+    // where it reaches half its own strongest alpha, or its mask would always be empty.
+    let strongest = alpha.as_raw().iter().copied().max().unwrap_or(0);
+    let cut = if strongest >= 255 / 2 { 128 } else { (strongest / 2).max(1) };
+    alpha.as_raw().iter().map(|&a| a >= cut).collect()
 }
 
 /// Intersection over union of the two alpha masks, at `image`'s size.
@@ -28,6 +32,28 @@ pub fn alpha_iou(image: &RgbaImage, reference: &RgbaImage) -> f64 {
     } else {
         both as f64 / union as f64
     }
+}
+
+/// Intersection over union of the boxes around the two alpha masks, at `image`'s size: where a
+/// part sits and how big it is, whatever its outline (filled or open, thick or thin).
+pub fn alpha_box_iou(image: &RgbaImage, reference: &RgbaImage) -> f64 {
+    let size = image.dimensions();
+    let (Some(a), Some(b)) = (mask_box(&mask(image, size), size.0), mask_box(&mask(reference, size), size.0)) else {
+        return 0.0;
+    };
+    let side = |lo: u32, hi: u32| f64::from(hi.saturating_sub(lo));
+    let both = side(a[0].max(b[0]), a[2].min(b[2])) * side(a[1].max(b[1]), a[3].min(b[3]));
+    let area = |r: [u32; 4]| side(r[0], r[2]) * side(r[1], r[3]);
+    both / (area(a) + area(b) - both).max(1.0)
+}
+
+/// `[left, top, right, bottom)` around the set cells of `mask` (rows of `width`).
+fn mask_box(mask: &[bool], width: u32) -> Option<[u32; 4]> {
+    let at = |i: usize| (i as u32 % width, i as u32 / width);
+    let set: Vec<(u32, u32)> = mask.iter().enumerate().filter(|(_, on)| **on).map(|(i, _)| at(i)).collect();
+    let xs = set.iter().map(|p| p.0);
+    let ys = set.iter().map(|p| p.1);
+    Some([xs.clone().min()?, ys.clone().min()?, xs.max()? + 1, ys.max()? + 1])
 }
 
 /// Mean alpha, 0–1.

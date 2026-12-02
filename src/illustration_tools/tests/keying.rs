@@ -4,7 +4,7 @@ use super::helpers::{as_jpeg, cream_and_coral, reference_disc, subject_on, CREAM
 use crate::illustration_tools::imaging::edges::SPILL_ALLOWANCE;
 use crate::illustration_tools::imaging::fit::TRIM_FILL;
 use crate::illustration_tools::imaging::pixels::filled;
-use crate::illustration_tools::imaging::{alpha_coverage, alpha_iou, components, corners_clear, estimate_background, fit, key_rgb, magenta_share, significant, subject_bbox};
+use crate::illustration_tools::imaging::{alpha_box_iou, alpha_coverage, alpha_iou, components, corners_clear, estimate_background, fit, key_rgb, magenta_share, significant, subject_bbox};
 use image::{RgbImage, RgbaImage};
 
 fn magentaness(p: &image::Rgba<u8>) -> i32 {
@@ -132,6 +132,27 @@ fn iou_of_aligned_and_moved_layers() {
     assert!(alpha_iou(&reference, &reference) > 0.99);
     let moved = reference_disc((512, 512), (0.62, 0.45), 0.28);
     assert!(alpha_iou(&moved, &reference) < 0.7);
+}
+
+#[test]
+fn box_iou_keeps_a_redrawn_detail_in_place_and_rejects_a_moved_one() {
+    let filled = reference_disc((512, 512), (0.5, 0.45), 0.10);
+    let mut ring = filled.clone();
+    let inner = reference_disc((512, 512), (0.5, 0.45), 0.08);
+    ring.pixels_mut().zip(inner.pixels()).filter(|(_, hole)| hole[3] > 0).for_each(|(p, _)| p[3] = 0);
+    assert!(alpha_iou(&ring, &filled) < 0.6, "a thin outline overlaps the filled shape little");
+    assert!(alpha_box_iou(&ring, &filled) > 0.9, "but sits in the same box");
+    let moved = reference_disc((512, 512), (0.62, 0.45), 0.10);
+    assert!(alpha_box_iou(&moved, &filled) < 0.6);
+    assert_eq!(alpha_box_iou(&image::RgbaImage::new(8, 8), &filled), 0.0, "an empty layer never passes");
+}
+
+#[test]
+fn a_translucent_layer_is_measured_by_its_own_strength() {
+    let mut faint = reference_disc((256, 256), (0.5, 0.5), 0.3);
+    faint.pixels_mut().for_each(|p| p[3] = p[3].min(90));
+    let solid = reference_disc((256, 256), (0.5, 0.5), 0.3);
+    assert!(alpha_iou(&solid, &faint) > 0.9, "a finish at 35 % opacity still has its shape");
 }
 
 #[test]

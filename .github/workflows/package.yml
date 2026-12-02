@@ -75,7 +75,17 @@ jobs:
           FORMATS: ${{ inputs.formats }}
           # linuxdeploy is itself an AppImage; run it without FUSE on the CI runner.
           APPIMAGE_EXTRACT_AND_RUN: "1"
-        run: cargo packager --release --target "$TARGET" --formats "$FORMATS"
+        # appimagetool, which linuxdeploy fetches as a continuous build, refuses an AppRun that other
+        # users cannot execute, and cargo-packager 0.11.8 keeps its cached AppRun at mode 0744. When
+        # packaging fails with that file in the cache, widen it to 0755 and package again.
+        run: |
+          if cargo packager --release --target "$TARGET" --formats "$FORMATS"; then exit 0; fi
+          shopt -s nullglob
+          apprun=("$HOME"/.cache/.cargo-packager/AppImage/AppRun-*)
+          if [ ${#apprun[@]} -eq 0 ]; then exit 1; fi
+          chmod 0755 "${apprun[@]}"
+          echo "::warning::AppRun was mode 0744; widened to 0755 and packaging again."
+          cargo packager --release --target "$TARGET" --formats "$FORMATS"
 
       - name: Collect release files
         env:

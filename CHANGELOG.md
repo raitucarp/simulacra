@@ -22,6 +22,11 @@ second number and fixes alone raise the third.
 - **Smaller downloads:** the guide's pictures inside the app are stored more compactly, with every
   pixel the same, so each download is about 5 MB smaller.
 
+### Fixed
+
+- **Simulacra's own icon in the taskbar.** On Windows the taskbar, Alt+Tab and the program file
+  showed a blank default icon; on Linux the dock could not match the window to its icon.
+
 ### Updating from 0.3.0
 
 Install the new version over the old one. Nothing in your vault or settings changes, and going back

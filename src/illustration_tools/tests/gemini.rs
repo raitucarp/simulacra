@@ -83,13 +83,13 @@ fn the_ledger_records_each_request_and_the_running_total() {
     assert!(path.ends_with("_api/ledger.jsonl") || path.ends_with("_api\\ledger.jsonl"));
     assert_eq!(total(&path), 0.0);
     let usage = json!({"promptTokenCount": 3000});
-    append(&path, &record("pilot-g4-01", "gemini-nano-banana-2.1", "2K", &usage, 0.0549)).expect("appended");
-    append(&path, &record("pilot-g4-02", "gemini-nano-banana-2.1", "2K", &usage, 0.05)).expect("appended");
+    append(&path, &record("pilot-g4-01", "gemini-nano-banana-2.1", "2K", &usage, 0.0549, false)).expect("appended");
+    append(&path, &record("pilot-g4-02", "gemini-nano-banana-2.1", "2K", &usage, 0.05, true)).expect("appended");
     assert!((total(&path) - 0.1049).abs() < 1e-9);
     let first: Value = serde_json::from_str(std::fs::read_to_string(&path).expect("ledger").lines().next().unwrap_or_default()).expect("json line");
     let mut fields: Vec<&str> = first.as_object().expect("object").keys().map(String::as_str).collect();
     fields.sort_unstable();
-    assert_eq!(fields, ["at", "cost_usd", "job", "model", "size", "usageMetadata"]);
+    assert_eq!(fields, ["at", "batch", "cost_usd", "job", "model", "size", "usageMetadata"]);
 }
 
 #[test]

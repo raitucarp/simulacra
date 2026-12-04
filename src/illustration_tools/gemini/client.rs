@@ -14,10 +14,10 @@ const TIMEOUT: Duration = Duration::from_secs(300);
 
 /// A client for one model (deliberately without `Debug`: it holds the key).
 pub struct Gemini {
-    key: String,
+    pub(super) key: String,
     model: String,
-    http: reqwest::Client,
-    runtime: tokio::runtime::Runtime,
+    pub(super) http: reqwest::Client,
+    pub(super) runtime: tokio::runtime::Runtime,
     /// The response modalities that work with this model (image only, until it is rejected).
     modalities: &'static [&'static str],
 }
@@ -35,8 +35,13 @@ fn rejects_image_only(status: u16, body: &str) -> bool {
 impl Gemini {
     /// A client with the key from [`KEY_ENV`].
     pub fn from_env(model: &str) -> Result<Gemini, String> {
+        Gemini::with_timeout(model, TIMEOUT)
+    }
+
+    /// A client with the key from [`KEY_ENV`] whose every request may take up to `timeout`.
+    pub fn with_timeout(model: &str, timeout: Duration) -> Result<Gemini, String> {
         let key = std::env::var(KEY_ENV).ok().map(|k| k.trim().to_string()).filter(|k| !k.is_empty()).ok_or_else(|| format!("set {KEY_ENV} to your Gemini API key"))?;
-        let http = reqwest::Client::builder().timeout(TIMEOUT).build().map_err(|e| redact(&e.to_string(), &key))?;
+        let http = reqwest::Client::builder().timeout(timeout).build().map_err(|e| redact(&e.to_string(), &key))?;
         let runtime = tokio::runtime::Builder::new_current_thread().enable_all().build().map_err(|e| e.to_string())?;
         Ok(Gemini { key, model: model.to_string(), http, runtime, modalities: &IMAGE_ONLY })
     }

@@ -10,9 +10,9 @@ pub fn ledger_path(pack_inbox: &Path) -> PathBuf {
     pack_inbox.join("_api").join("ledger.jsonl")
 }
 
-/// The ledger line of one request.
-pub fn record(job: &str, model: &str, size: &str, usage: &Value, cost_usd: f64) -> Value {
-    json!({ "job": job, "model": model, "size": size, "usageMetadata": usage, "cost_usd": cost_usd, "at": jiff::Timestamp::now().to_string() })
+/// The ledger line of one request (`batch` when it went through batch mode).
+pub fn record(job: &str, model: &str, size: &str, usage: &Value, cost_usd: f64, batch: bool) -> Value {
+    json!({ "job": job, "model": model, "size": size, "batch": batch, "usageMetadata": usage, "cost_usd": cost_usd, "at": jiff::Timestamp::now().to_string() })
 }
 
 /// Appends `line` to the ledger at `path`.

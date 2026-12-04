@@ -5,7 +5,7 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
-## [Unreleased]
+## [0.4.1] - 2026-12-04
 
 ### Fixed
 
@@ -109,7 +109,7 @@ new in 0.3.0 are lost when 0.2.0 saves settings.
 
 See the [release notes](https://github.com/raitucarp/simulacra/releases/tag/v0.2.0).
 
-[Unreleased]: https://github.com/raitucarp/simulacra/compare/v0.4.0...HEAD
+[0.4.1]: https://github.com/raitucarp/simulacra/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/raitucarp/simulacra/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/raitucarp/simulacra/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/raitucarp/simulacra/releases/tag/v0.2.0

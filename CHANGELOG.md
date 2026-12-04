@@ -5,6 +5,20 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
+## [Unreleased]
+
+### Fixed
+
+- **Forms keep their own drawing under a finish:** in the Flat style, finishes such as Matte,
+  Dusk or Autumn painted over the whole form, so a robot or a cathedral became a flat shape. They
+  are see-through again.
+
+### Changed
+
+- **More of every avatar in Flat:** eyes, brows, mouths, glasses, crowns, glows and more now line
+  up with the rest of the face, so 959 of 975 drawings have a Flat version (was 898). The few
+  parts still missing keep the Classic style.
+
 ## [0.4.0] - 2026-12-02
 
 ### Added
@@ -95,6 +109,7 @@ new in 0.3.0 are lost when 0.2.0 saves settings.
 
 See the [release notes](https://github.com/raitucarp/simulacra/releases/tag/v0.2.0).
 
+[Unreleased]: https://github.com/raitucarp/simulacra/compare/v0.4.0...HEAD
 [0.4.0]: https://github.com/raitucarp/simulacra/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/raitucarp/simulacra/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/raitucarp/simulacra/releases/tag/v0.2.0

@@ -7,7 +7,7 @@ use super::publish::{Publisher, DARK, LIGHT};
 use super::runner::{run, Output, Run, Summary};
 use super::shot::{load, Purpose, Shot};
 use super::{DUMPS_DIR, IMAGES_DIR, MANIFEST, REVIEW_DIR, SHOTS_DIR};
-use crate::illustration_tools::args::Args;
+use super::args::Args;
 use std::path::PathBuf;
 use std::process::ExitCode;
 

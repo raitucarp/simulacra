@@ -16,6 +16,8 @@ pub mod step;
 mod targets;
 
 #[cfg(feature = "codegen")]
+pub mod args;
+#[cfg(feature = "codegen")]
 pub mod ai;
 #[cfg(feature = "codegen")]
 pub mod app;

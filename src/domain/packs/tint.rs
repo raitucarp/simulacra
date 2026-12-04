@@ -1,4 +1,4 @@
-//! Runtime colouring of layered raster art. Portrait and form layers are generated in key
+//! Runtime colouring of layered raster art. Portrait and form layers are drawn in key
 //! colours: a neutral grey ([`PRIMARY_KEY`]) where the persona's main colour goes (skin, hair,
 //! a form's body) and cyan ([`SECONDARY_KEY`]) where its second colour goes. Each key pixel
 //! takes the target's hue and saturation while its lightness is remapped around the key's,

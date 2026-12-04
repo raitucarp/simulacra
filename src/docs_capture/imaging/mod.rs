@@ -2,7 +2,9 @@
 
 mod crop;
 mod diff;
+mod label;
 mod sheet;
+mod webp;
 
 #[cfg(test)]
 mod tests;
@@ -11,7 +13,7 @@ pub use crop::{changed_area, Area};
 pub use diff::{difference, Difference};
 pub use sheet::SheetWriter;
 
-use crate::illustration_tools::imaging::encode_webp_lossless;
+use self::webp::encode_webp_lossless;
 use image::RgbaImage;
 use std::path::Path;
 

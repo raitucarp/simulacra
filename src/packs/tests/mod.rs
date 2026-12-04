@@ -8,7 +8,7 @@ mod store;
 
 use std::path::PathBuf;
 
-/// The sample pack built by `tools/illustrations` (`process.py` + `make_simpack.py`).
+/// The sample pack archive (`tests/fixtures/packs/sample`, archived).
 pub(super) const SAMPLE_SIMPACK: &[u8] = include_bytes!("../../../tests/fixtures/packs/sample.simpack");
 
 /// A fresh, empty folder under the system temp dir.

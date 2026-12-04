@@ -1,21 +1,12 @@
-//! Pack files as lossy WebP with alpha through libwebp, with the settings the original tooling
-//! used through Pillow (`save(…, "WEBP", quality=85, method=6)`): colour at quality 85, alpha
-//! compressed losslessly (`alpha_quality` 100), the colour of fully transparent pixels free for
-//! the encoder (`exact` off). Deterministic: the same pixels give the same bytes.
+//! Lossless WebP through libwebp, at the most effort: the screenshots are built into the app,
+//! and this makes them about a fifth smaller. Deterministic: the same pixels give the same bytes.
 
 use image::RgbaImage;
 use libwebp_sys::{WebPConfig, WebPEncode, WebPMemoryWrite, WebPMemoryWriter, WebPMemoryWriterClear, WebPMemoryWriterInit, WebPPicture, WebPPictureFree, WebPPictureImportRGBA, WebPValidateConfig};
 
-/// Lossy quality (Pillow's `quality=85`).
-pub const WEBP_QUALITY: f32 = 85.0;
-/// Encoder effort, 0 (fast) to 6 (smallest; Pillow's `method=6`).
-pub const WEBP_METHOD: i32 = 6;
-
-/// Effort of lossless files: the method (0 to 6) and how hard it tries (0 to 100). The most
-/// effort: the screenshots are built into the app, and this makes them about a fifth smaller.
+/// Effort: the method (0 to 6) and how hard it tries (0 to 100).
 const LOSSLESS_METHOD: i32 = 6;
 const LOSSLESS_EFFORT: f32 = 100.0;
-
 /// A libwebp picture, freed when dropped.
 struct Picture(WebPPicture);
 
@@ -36,12 +27,12 @@ impl Drop for Writer {
     }
 }
 
-/// The encoder settings (lossless: the quality is an effort then).
-fn config(lossless: bool) -> Result<WebPConfig, String> {
+/// The lossless encoder settings.
+fn config() -> Result<WebPConfig, String> {
     let mut config = WebPConfig::new().map_err(|()| "libwebp: no default encoder configuration".to_string())?;
-    config.lossless = i32::from(lossless);
-    config.quality = if lossless { LOSSLESS_EFFORT } else { WEBP_QUALITY };
-    config.method = if lossless { LOSSLESS_METHOD } else { WEBP_METHOD };
+    config.lossless = 1;
+    config.quality = LOSSLESS_EFFORT;
+    config.method = LOSSLESS_METHOD;
     config.alpha_compression = 1;
     config.alpha_quality = 100;
     config.exact = 0;
@@ -52,14 +43,9 @@ fn config(lossless: bool) -> Result<WebPConfig, String> {
     Ok(config)
 }
 
-/// `image` as a lossy WebP with alpha.
-pub fn encode_webp(image: &RgbaImage) -> Result<Vec<u8>, String> {
-    encode(image, &config(false)?)
-}
-
-/// `image` as a lossless WebP (the documentation's screenshots).
+/// `image` as a lossless WebP.
 pub fn encode_webp_lossless(image: &RgbaImage) -> Result<Vec<u8>, String> {
-    encode(image, &config(true)?)
+    encode(image, &config()?)
 }
 
 fn encode(image: &RgbaImage, config: &WebPConfig) -> Result<Vec<u8>, String> {

@@ -1,5 +1,5 @@
-//! A small command-line parser for the bins: positional arguments, `--switch`es and
-//! `--flag value` (or `--flag=value`) options, which may repeat.
+//! A small command-line parser: positional arguments, `--switch`es and `--flag value` (or
+//! `--flag=value`) options, which may repeat.
 
 use std::path::PathBuf;
 
@@ -57,5 +57,17 @@ impl Args {
     /// The last value of `--name` parsed as a number.
     pub fn number(&self, name: &str) -> Result<Option<usize>, String> {
         self.value(name).map(|value| value.parse().map_err(|_| format!("--{name} takes a number, not {value:?}"))).transpose()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Args;
+
+    #[test]
+    fn switches_options_and_positionals() {
+        let args = Args::parse(["dark", "--only", "a/b", "--only=c/d", "--compare"].map(String::from), &["compare"], &["only"]).expect("args");
+        assert_eq!((args.positional.clone(), args.values("only"), args.has("compare")), (vec!["dark".to_string()], vec!["a/b".to_string(), "c/d".to_string()], true));
+        assert!(Args::parse(["--nope".to_string()], &[], &[]).is_err());
     }
 }

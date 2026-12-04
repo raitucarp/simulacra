@@ -6,11 +6,8 @@
 mod layered;
 mod loader;
 mod raster;
-mod refs;
 mod registry;
 mod source;
-
-pub use refs::{key_colour_extras, reference_palette, reference_svg};
 
 pub use layered::{compose, covers_all, is_blank_layer, LayerPlan};
 pub use loader::{classic_keys, coverage, layer_plan, layer_tint, load_illustration, raster_avatar};

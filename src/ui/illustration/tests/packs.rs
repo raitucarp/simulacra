@@ -121,13 +121,3 @@ fn raster_layers_compose_only_when_every_drawable_layer_is_covered() {
     let spec = crate::domain::portrait::PortraitSpec::random(3);
     assert_eq!(portrait::portrait_image(&spec, Some(128)).format, ImageFormat::Svg, "the sample pack lacks most layers");
 }
-
-#[test]
-fn reference_svgs_fill_every_placeholder_with_key_colours_for_layers() {
-    for key in classic_keys() {
-        let svg = reference_svg(&crate::domain::packs::asset_path_of_key(key)).unwrap_or_else(|| panic!("{key}"));
-        assert!(!svg.contains("{{"), "{key}");
-    }
-    let face = reference_svg("illustrations/portrait/face/round.svg").expect("face");
-    assert!(face.contains("#808080"), "skin is drawn in the grey key");
-}

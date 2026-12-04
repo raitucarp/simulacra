@@ -1,7 +1,7 @@
 //! Contact sheets: pictures tiled under their ids, to review a whole run at a glance.
 
 use super::save_png;
-use crate::illustration_tools::qa::label::draw_label;
+use super::label::draw_label;
 use image::imageops::{overlay, resize, FilterType};
 use image::{Rgba, RgbaImage};
 use std::path::{Path, PathBuf};

@@ -1,5 +1,5 @@
 use super::{changed_area, cropped, decode, difference, Area};
-use crate::illustration_tools::imaging::encode_webp_lossless;
+use super::webp::encode_webp_lossless;
 use image::{Rgba, RgbaImage};
 
 const GREY: Rgba<u8> = Rgba([120, 120, 120, 255]);

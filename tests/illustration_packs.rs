@@ -1,6 +1,5 @@
 //! Illustration pack guard (WS5): every pack shipped under `assets/packs/` has a valid
-//! `pack.json` whose keys are Classic keys (or new art under an allowed prefix, see
-//! `tools/illustrations/README.md`), whose files exist and match their pinned SHA-256, and
+//! `pack.json` whose keys are Classic keys (or new art under an allowed prefix), whose files exist and match their pinned SHA-256, and
 //! whose images have the size the manifest states; the downloadable list only holds safe
 //! entries.
 

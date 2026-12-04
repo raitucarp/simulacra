@@ -133,8 +133,9 @@ group sentences), `packs.json` (name, version, description, style and samples of
    ```
 
    Keys that share a canvas, fit and layering (the `--compose` rule) go together in catalog
-   order, across groups (each cell keeps its own subject): 4×4 for non-layered canvases of
-   160×120 or smaller, 3×3 for the others and for layers; catalog singles stay singles, and a
+   order, across groups (each cell keeps its own subject): 5×5 for non-layered canvases of
+   160×120 or smaller (a 2K cell is about 380 px wide; the pilots of every style sliced all 25
+   cards cleanly), 3×3 for the others and for layers (they keep their 512 px); catalog singles stay singles, and a
    lone key left at the end of its run becomes one. Sheets are named `<group>-d<N>-<NN>` after
    their first key's group. The plan, `sheets/<pack>/plan-dense.json`, lists the jobs in
    generation order for `illustration-gemini <pack> --plan dense`.

@@ -51,19 +51,19 @@ fn sample() -> Vec<Entry> {
 }
 
 #[test]
-fn keys_pack_into_5x5_4x4_and_3x3_sheets_across_groups() {
+fn keys_pack_into_5x5_and_3x3_sheets_across_groups() {
     let entries = sample();
     let refs: Vec<&Entry> = entries.iter().collect();
-    assert_eq!((dense_grid(&entries[1]), dense_grid(&entries[7]), dense_grid(&entries[31]), dense_grid(&entries[33])), (3, 4, 5, 3), "240x160: 3x3; 160x120: 4x4; 64x64: 5x5; layers: 3x3");
+    assert_eq!((dense_grid(&entries[1]), dense_grid(&entries[7]), dense_grid(&entries[31]), dense_grid(&entries[33])), (3, 5, 5, 3), "240x160: 3x3; 160x120: 5x5; 64x64: 5x5; layers: 3x3");
     let jobs = plan_dense(&refs);
     let summary: Vec<(&str, usize, usize)> = jobs.iter().map(|j| (j.id.as_str(), j.grid, j.keys.len())).collect();
     assert_eq!(
         summary,
-        [("splash/brand", 0, 1), ("empty-d3-01", 3, 5), ("palace/hall", 0, 1), ("mbti-d4-01", 4, 16), ("mbti-d4-02", 4, 8), ("symbols-d5-01", 5, 2), ("portrait-d3-01", 3, 9), ("portrait/face/f9", 0, 1)],
+        [("splash/brand", 0, 1), ("empty-d3-01", 3, 5), ("palace/hall", 0, 1), ("mbti-d5-01", 5, 24), ("symbols-d5-01", 5, 2), ("portrait-d3-01", 3, 9), ("portrait/face/f9", 0, 1)],
         "catalog order; singles stay singles; a lone remainder becomes a single"
     );
-    let mixed = &jobs[4];
-    assert_eq!((mixed.group.as_str(), mixed.keys.first().map(String::as_str), mixed.keys.last().map(String::as_str)), ("mbti", Some("mbti/m16"), Some("enneagram/n3")), "groups mix when canvas, fit and layering match");
+    let mixed = &jobs[3];
+    assert_eq!((mixed.group.as_str(), mixed.keys.first().map(String::as_str), mixed.keys.last().map(String::as_str)), ("mbti", Some("mbti/m00"), Some("enneagram/n3")), "groups mix when canvas, fit and layering match");
     assert!(!jobs.iter().any(|j| j.keys.contains(&"palace/hall".to_string()) && !j.is_single()), "a canvas-fit room never joins trimmed cards");
     let all: Vec<&String> = jobs.iter().flat_map(|j| &j.keys).collect();
     assert_eq!(all.len(), entries.len());

@@ -11,6 +11,9 @@ pub const CENTRED: &str = "centred in its cell";
 /// Where a layer goes. The Flat run lost 135 layers to "centred in its cell", which the model
 /// obeyed over the note at the end: a centred layer misses its reference.
 pub const LAYER_PLACE: &str = "exactly where its reference cell has it, never re-centred or rescaled";
+/// A style's request to draw each cell's subject large, which a sheet of layers drops (a layer
+/// keeps its reference size).
+pub const FILL: &str = " Draw each subject large, filling about four fifths of its cell.";
 /// Added to a sheet of layers.
 pub const LAYER_NOTE: &str = "Every cell is one layer of a stacked avatar: keep every shape exactly where the reference cell has it, same size and outline; paint the recolourable parts in neutral grey #808080 and second colours in pure cyan #00FFFF.";
 
@@ -31,7 +34,7 @@ pub fn prompt(template: &str, entries: &[Entry], plan: &Plan) -> String {
     let values = [("rows", plan.grid[0].to_string()), ("cols", plan.grid[1].to_string()), ("aspect", plan.aspect.clone()), ("cells", lines.join("\n"))];
     let filled = crate::illustration_tools::catalog::templates::fill(template, &values);
     if layered {
-        filled.replace(CENTRED, LAYER_PLACE)
+        filled.replace(CENTRED, LAYER_PLACE).replace(FILL, "")
     } else {
         filled
     }

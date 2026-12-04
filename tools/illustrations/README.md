@@ -165,6 +165,22 @@ group sentences), `packs.json` (name, version, description, style and samples of
    `inbox/<pack>/_api/ledger.jsonl`, with the running total printed. Then run
    `illustration-process` (step 7).
 
+   **Batch mode, at half price.** Add `--batch` and every job goes as one line of a JSONL file
+   (its id as `key`, the same request) that is uploaded through the Files API and run as one
+   batch, which Google finishes within 24 hours (usually much sooner). The batch is kept in
+   `inbox/<pack>/_api/batch.json`; a pack has one at a time. Collect it with
+
+   ```
+   cargo run --locked --features codegen --bin illustration-gemini -- clay3d --plan dense --size 2K --batch
+   cargo run --locked --features codegen --bin illustration-gemini -- clay3d --collect [--wait]
+   ```
+
+   `--collect` prints where the batch stands (`--wait` looks again every two minutes until it
+   is done). Once it has succeeded, the responses file is kept as
+   `_api/batches-<id>-results.jsonl`, each image is saved as above, its cost goes to the ledger
+   at half price (`"batch": true`), and `batch.json` is set aside as `_api/batches-<id>.json`.
+   A batch that failed or expired keeps `batch.json`; delete it to submit again.
+
 6. **Or generate in Flow** by hand, with the kit:
 
    ```

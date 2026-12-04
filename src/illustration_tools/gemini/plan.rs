@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 
 /// The model used unless `--model` says otherwise.
 pub const DEFAULT_MODEL: &str = "gemini-nano-banana-2.1";
-pub const USAGE: &str = "usage: illustration-gemini <pack> (<sheet-id|key>... | --plan dense [--group G] [--limit N]) [--size 1K|2K|4K] [--model M] [--dry-run] [--yes]";
+pub const USAGE: &str = "usage: illustration-gemini <pack> (<sheet-id|key>... | --plan dense [--group G] [--limit N]) [--size 1K|2K|4K] [--model M] [--batch] [--dry-run] [--yes] | illustration-gemini <pack> --collect [--wait]";
 
 /// What to run.
 pub struct Plan {

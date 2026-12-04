@@ -5,6 +5,7 @@ mod catalog;
 mod dense;
 mod dense_plan;
 mod gemini;
+mod gemini_batch;
 mod grid;
 mod helpers;
 mod keying;

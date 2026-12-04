@@ -14,6 +14,9 @@ pub const TOKENS_PER_INPUT_IMAGE: u64 = 1_120;
 /// Images sent with each request (the anchor and the reference).
 pub const INPUT_IMAGES: u64 = 2;
 
+/// The share of the price a batch request costs (Batch mode is half price).
+pub const BATCH_SHARE: f64 = 0.5;
+
 /// US dollars per output image of `size` (`1K`, `2K` or `4K`).
 pub fn image_price(size: &str) -> Option<f64> {
     match size {

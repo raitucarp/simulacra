@@ -5,7 +5,14 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
-## [0.4.1] - 2026-12-04
+## [0.4.1] - 2026-12-05
+
+### Added
+
+- **Two new styles to download:** 3D clay (soft modelling clay with rounded forms) and Cozy
+  (hand-painted, warm and muted). Find them under Settings > Appearance > Illustrations, in the
+  list of downloads. Each is about 12 MB; drawings a style does not have yet keep the Classic
+  style.
 
 ### Fixed
 

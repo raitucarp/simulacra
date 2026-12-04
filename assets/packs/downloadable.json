@@ -1,4 +1,23 @@
 {
-  "about": "Illustration packs offered in Settings > Appearance > Illustrations. Each entry: id, name, description, version, url (https, a .simpack release asset), sha256 (lowercase hex of the .simpack) and bytes. tools/illustrations/make_simpack.py prints the entry for a built pack.",
-  "packs": []
+  "about": "Illustration packs offered in Settings > Appearance > Illustrations. Each entry: id, name, description, version, url (https, a .simpack release asset), sha256 (lowercase hex of the .simpack) and bytes. illustration-simpack <pack> (cargo run --features codegen) prints the entry for a built pack.",
+  "packs": [
+    {
+      "id": "clay3d",
+      "name": "3D clay",
+      "description": "Matte modeling clay with chunky rounded forms and soft studio light.",
+      "version": "1.0.0",
+      "url": "https://github.com/raitucarp/simulacra/releases/download/v0.4.1/clay3d-1.0.0.simpack",
+      "sha256": "9d8ee1833787d3a97a2dd0642a2fe110cce65f350d9107dc11240d1c2b1819e6",
+      "bytes": 11282824
+    },
+    {
+      "id": "cozy",
+      "name": "Cozy",
+      "description": "Hand-painted gouache with soft brush grain and warm, muted colors.",
+      "version": "1.0.0",
+      "url": "https://github.com/raitucarp/simulacra/releases/download/v0.4.1/cozy-1.0.0.simpack",
+      "sha256": "ade327b96e0a26f9946c006e71bf5030738a126c850a033a0ad1295e3b7d60a0",
+      "bytes": 11988772
+    }
+  ]
 }

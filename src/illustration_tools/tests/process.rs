@@ -5,7 +5,7 @@ use super::catalog::build_tree;
 use super::helpers::{as_jpeg, cream_and_coral, disc_layer, reference_disc, save, subject_on, Scratch, MAGENTA};
 use crate::illustration_tools::catalog::cli::write_catalog;
 use crate::illustration_tools::catalog::Subjects;
-use crate::illustration_tools::imaging::{magenta_share, open_image};
+use crate::illustration_tools::imaging::{alpha_iou, magenta_share, opaque_share, open_image};
 use crate::illustration_tools::jsonio::{read_json, write_json};
 use crate::illustration_tools::paths::join_key;
 use crate::illustration_tools::process::cli::execute;
@@ -120,7 +120,9 @@ fn layers_must_line_up_with_their_reference() {
     let tree = Tree::new("layers", &KEYS);
     with_layer_refs(&tree);
     tree.drop_image("portrait/face/round", &DynamicImage::ImageRgb8(disc_layer((1024, 1024), (0.5, 0.45), 0.28)), "png");
-    tree.drop_image("portrait/face/oval", &DynamicImage::ImageRgb8(disc_layer((1024, 1024), (0.7, 0.45), 0.28)), "png");
+    // Drawn in another place or size, a layer is moved onto its reference; a dot far too small
+    // to be the face is another drawing, and fails.
+    tree.drop_image("portrait/face/oval", &DynamicImage::ImageRgb8(disc_layer((1024, 1024), (0.7, 0.45), 0.05)), "png");
     assert!(tree.run(|o| o.all = true), "a misaligned layer is a failure");
     let coverage = tree.manifest()["coverage"].clone();
     assert_eq!((coverage["portrait/face/round"]["width"].as_u64(), coverage["portrait/face/round"]["height"].as_u64()), (Some(512), Some(512)));
@@ -162,4 +164,18 @@ fn check_passes_good_files_and_flags_bad_ones() {
     let report: Value = read_json(&tree.dir("work").join("qa").join(format!("{PACK}.json"))).expect("qa").expect("qa");
     let reasons = report["spot/ideas"]["reasons"].to_string();
     assert!(reasons.contains("corners") && reasons.contains("magenta"), "{reasons}");
+}
+
+#[test]
+fn a_solid_finish_gives_way_to_its_classic_overlay() {
+    const FINISH: &str = "forms/object/finish/rust";
+    let tree = Tree::new("finish", &[(FINISH, Some((256, 256)))]);
+    let mut overlay = reference_disc((512, 512), (0.5, 0.5), 0.35);
+    overlay.pixels_mut().for_each(|p| p[3] = p[3].min(90));
+    save(&DynamicImage::ImageRgba8(overlay), &join_key(&tree.dir("refs"), &format!("{FINISH}.png")));
+    tree.drop_image(FINISH, &DynamicImage::ImageRgb8(disc_layer((1024, 1024), (0.5, 0.5), 0.35)), "png");
+    assert!(!tree.run(|o| o.all = true), "the finish is kept");
+    let stored = open_image(&join_key(&tree.dir("packs").join(PACK), &format!("{FINISH}.webp"))).expect("webp").to_rgba8();
+    assert!(opaque_share(&stored) < 0.01, "a solid finish would hide the body; the see-through Classic overlay is stored");
+    assert!(alpha_iou(&stored, &reference_disc((512, 512), (0.5, 0.5), 0.35)) > 0.9);
 }

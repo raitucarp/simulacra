@@ -483,7 +483,7 @@
     "chronotype/early_bird_lark": {
       "file": "chronotype/early_bird_lark.webp",
       "height": 240,
-      "sha256": "d6f57313f5fa8e87860bbf8f303fa15bce9d1f1ffb9d90df3f2d8b595a87572f",
+      "sha256": "5c391a8cf5bf7d7eb3cfd3c73dbe4e8797519e80e9ebc9b9a7cda5d004eaaf39",
       "width": 320
     },
     "chronotype/night_owl_insomniac": {
@@ -1284,6 +1284,42 @@
       "sha256": "77e0b4e17af3011ccf2f08fcb67ee9f690ba2cd803e910769289f0305d521f4f",
       "width": 320
     },
+    "forms/abstraction/accessory/crown": {
+      "file": "forms/abstraction/accessory/crown.webp",
+      "height": 512,
+      "sha256": "0a413aa1463a42cb1496b1e70ed03132e35bc7472eb2478297d8412566b44208",
+      "width": 512
+    },
+    "forms/abstraction/accessory/laurel": {
+      "file": "forms/abstraction/accessory/laurel.webp",
+      "height": 512,
+      "sha256": "fbcf10c091c3c3e7134af15f9944a40d39e23e11587ac6c8042e453b843bcd5b",
+      "width": 512
+    },
+    "forms/abstraction/accessory/quill": {
+      "file": "forms/abstraction/accessory/quill.webp",
+      "height": 512,
+      "sha256": "5a887b99eae6a0e5882bf4418ca8377ffd78f49708c0344491d68d3755d5b912",
+      "width": 512
+    },
+    "forms/abstraction/aura/orbit": {
+      "file": "forms/abstraction/aura/orbit.webp",
+      "height": 512,
+      "sha256": "f9ffc541b08c31f388766458a18ab5942d3e4705e2e1fa17c9dc381b11c39285",
+      "width": 512
+    },
+    "forms/abstraction/aura/ripple": {
+      "file": "forms/abstraction/aura/ripple.webp",
+      "height": 512,
+      "sha256": "a9a59cf4ee714a4c0f9e56b1a8c7d5f5f42d31b5b8887ac8097c4c0321f4f005",
+      "width": 512
+    },
+    "forms/abstraction/aura/sparkles": {
+      "file": "forms/abstraction/aura/sparkles.webp",
+      "height": 512,
+      "sha256": "5f92dcdcbf6a21d682246aafd836ee9dad9505370ba91551692b562fd9517146",
+      "width": 512
+    },
     "forms/abstraction/body/chance": {
       "file": "forms/abstraction/body/chance.webp",
       "height": 512,
@@ -1326,10 +1362,28 @@
       "sha256": "ee52fa11122bf981cfb7c09bae84a0697a79fdc873c3dacee9e1d4f1d24f1867",
       "width": 512
     },
+    "forms/abstraction/finish/ethereal": {
+      "file": "forms/abstraction/finish/ethereal.webp",
+      "height": 512,
+      "sha256": "710aefa07c1323812ccdf299207df7e7e4dc2ed5d966ae2c11a65153f6e0cf47",
+      "width": 512
+    },
     "forms/abstraction/finish/gilded": {
       "file": "forms/abstraction/finish/gilded.webp",
       "height": 512,
-      "sha256": "29d0eed79a2730d513e85b8917dd41485828778372410125e8d4cdf6a4b75068",
+      "sha256": "7790a98aff5b69688a0f43f1be050d9980f1177c6a779901d2fac91698021459",
+      "width": 512
+    },
+    "forms/abstraction/finish/ink": {
+      "file": "forms/abstraction/finish/ink.webp",
+      "height": 512,
+      "sha256": "f5f3a790b936b35a2dab1c437a0510cc87e6a2724fa340f2baecd7081e4e10e9",
+      "width": 512
+    },
+    "forms/abstraction/finish/marble": {
+      "file": "forms/abstraction/finish/marble.webp",
+      "height": 512,
+      "sha256": "b11b7a05dffbcbe0ab819e162ebd8fafdb627bcd92bf9fdffb16b79a309952e1",
       "width": 512
     },
     "forms/abstraction/markings/constellation": {
@@ -1341,7 +1395,7 @@
     "forms/abstraction/markings/fractal": {
       "file": "forms/abstraction/markings/fractal.webp",
       "height": 512,
-      "sha256": "8dcdf90a7ac9b6afb54f25e23bfdff67054542a5649bfec2a4b83db66ab16cfb",
+      "sha256": "5cfde44d9345447c3cc6da285f6a30efec85a18c90b3a542929b4d10861efecc",
       "width": 512
     },
     "forms/abstraction/markings/runes": {
@@ -1368,10 +1422,22 @@
       "sha256": "9b026d7b5e1b150703298690dcee1aac82e64a5c1eafb0f41a251e212f212231",
       "width": 512
     },
+    "forms/creature/accessory/glasses": {
+      "file": "forms/creature/accessory/glasses.webp",
+      "height": 512,
+      "sha256": "c8d6e208f36a8c6d7fb2068ac20ed5ddc78544e97a10a2ac8c601448fdf78af6",
+      "width": 512
+    },
     "forms/creature/accessory/scarf": {
       "file": "forms/creature/accessory/scarf.webp",
       "height": 512,
       "sha256": "0300e6d5d090fc6dbcefb1172116955672ae1a072e98b33cdfc7b91626ed1371",
+      "width": 512
+    },
+    "forms/creature/aura/glow": {
+      "file": "forms/creature/aura/glow.webp",
+      "height": 512,
+      "sha256": "210d51abfe501cafc4d67564980bfda440dd2044f8ec0ee51f81deacbdba99e7",
       "width": 512
     },
     "forms/creature/aura/hearts": {
@@ -1384,6 +1450,12 @@
       "file": "forms/creature/aura/notes.webp",
       "height": 512,
       "sha256": "398e15dc78eac3068054ee6adf8b39e4fd192ab3b5629e2cdba01b037a6c49ed",
+      "width": 512
+    },
+    "forms/creature/aura/sparkles": {
+      "file": "forms/creature/aura/sparkles.webp",
+      "height": 512,
+      "sha256": "579206047984da3f4bbf6790580ddf4c0855b1c2aab57b00779dd6638fd379aa",
       "width": 512
     },
     "forms/creature/body/bee": {
@@ -1437,7 +1509,7 @@
     "forms/creature/finish/feathery": {
       "file": "forms/creature/finish/feathery.webp",
       "height": 512,
-      "sha256": "bd5bfb53770a0bb8bf9b7081565257db7fded2f6501c0c1511100bd0c4f94983",
+      "sha256": "c04d9691e16808139971f03e236a20604eec6d4b25a206c20b6f6a9e481c2734",
       "width": 512
     },
     "forms/creature/finish/fluffy": {
@@ -1449,7 +1521,7 @@
     "forms/creature/finish/scaly": {
       "file": "forms/creature/finish/scaly.webp",
       "height": 512,
-      "sha256": "c00e927064799ed85eae8e2698319f7508d944ab0c9da6aa773f512b942ed89d",
+      "sha256": "68646ab8e412fc8ab720a8b91e7eb8db234cfec8a2c0379644cfce9b2f9baf4b",
       "width": 512
     },
     "forms/creature/finish/sleek": {
@@ -1488,6 +1560,12 @@
       "sha256": "cd345401cce6e6f7641b2fa08e40fee43d2085b84279c6df0d0cddf98717e993",
       "width": 512
     },
+    "forms/element/accessory/leaf": {
+      "file": "forms/element/accessory/leaf.webp",
+      "height": 512,
+      "sha256": "46edf59bb959000038434047c39b1aecebd01b4b11b668473b4098354490acda",
+      "width": 512
+    },
     "forms/element/accessory/scarf": {
       "file": "forms/element/accessory/scarf.webp",
       "height": 512,
@@ -1500,6 +1578,12 @@
       "sha256": "4e94576164f9efafa713dc68318fcbbeaff2be48528e8078506bdcd16cd67e4e",
       "width": 512
     },
+    "forms/element/aura/embers": {
+      "file": "forms/element/aura/embers.webp",
+      "height": 512,
+      "sha256": "2f2f53e8dce973a991a61fcfa885c0660f8dd622125ce285c4ad9bc0cb544bf5",
+      "width": 512
+    },
     "forms/element/aura/glow": {
       "file": "forms/element/aura/glow.webp",
       "height": 512,
@@ -1510,6 +1594,12 @@
       "file": "forms/element/aura/rainbow.webp",
       "height": 512,
       "sha256": "55823efef1820ff887d534a83021c989bb8321435cf3a848e6a8069d7cb36ce6",
+      "width": 512
+    },
+    "forms/element/aura/swirl": {
+      "file": "forms/element/aura/swirl.webp",
+      "height": 512,
+      "sha256": "231f223ffe5d62a9df3a20b0e61f6b8ea771c1526e0c6de80732c0c71ce181a8",
       "width": 512
     },
     "forms/element/body/cloud": {
@@ -1563,19 +1653,25 @@
     "forms/element/finish/crystalline": {
       "file": "forms/element/finish/crystalline.webp",
       "height": 512,
-      "sha256": "25ada9f57563d203100ac01c19967665da4875014fcfdff3750b2d21f96bcd82",
+      "sha256": "af0e7609840e41115338f8d8ba5e4a12841d733d6b3fa8be26eb420d82c93cdc",
       "width": 512
     },
     "forms/element/finish/radiant": {
       "file": "forms/element/finish/radiant.webp",
       "height": 512,
-      "sha256": "50f74cabd3ca152cbab90cd77a535d9c9f7177ef82f96b7d9e75ccc80ddf3648",
+      "sha256": "0153c090dd7c2250e7562787f2fb0ec1f83cb7dd61da703f1d85569936c524a2",
+      "width": 512
+    },
+    "forms/element/finish/shimmer": {
+      "file": "forms/element/finish/shimmer.webp",
+      "height": 512,
+      "sha256": "16666e07d318a50c5793ad5295d1088f9f85bc247115a1b1b2dc0ce305c8aa41",
       "width": 512
     },
     "forms/element/finish/turbulent": {
       "file": "forms/element/finish/turbulent.webp",
       "height": 512,
-      "sha256": "93e38cde1b68ff14ca05d7d5ec8f9480a855f5b6a0b8ac7c651fb41cba11d324",
+      "sha256": "436d97830ec879a75c77de04be8383de1e6b121bc2fc8aa793256f11c3742a24",
       "width": 512
     },
     "forms/element/markings/cracks": {
@@ -1602,6 +1698,12 @@
       "sha256": "ca959f971a5c145b3f7100da64c2985eddb1a527c5aa47dc1f2176009f6dbd86",
       "width": 512
     },
+    "forms/machine/accessory/gear": {
+      "file": "forms/machine/accessory/gear.webp",
+      "height": 512,
+      "sha256": "66d28923426bc8b8550655c27fa0eb92a17908645bde9bc3322162645ffe4cbc",
+      "width": 512
+    },
     "forms/machine/accessory/headset": {
       "file": "forms/machine/accessory/headset.webp",
       "height": 512,
@@ -1620,6 +1722,24 @@
       "sha256": "05b23151627dee40cb88fb920b6220f04b6950b7dfdb0cc5a239d5fee3e9fc79",
       "width": 512
     },
+    "forms/machine/aura/data": {
+      "file": "forms/machine/aura/data.webp",
+      "height": 512,
+      "sha256": "ea6afc33c799c7b83f67388ee377f5404a8d93249925b97163e2880189f35581",
+      "width": 512
+    },
+    "forms/machine/aura/glow": {
+      "file": "forms/machine/aura/glow.webp",
+      "height": 512,
+      "sha256": "ab3477ea3bce29b9c361ef98a9aad2ec9bcfd7684c953a0e9f0cbb6c0c62a1e1",
+      "width": 512
+    },
+    "forms/machine/aura/signal": {
+      "file": "forms/machine/aura/signal.webp",
+      "height": 512,
+      "sha256": "103f494e050b9f613170b24158e7ffb2c59401247a10fe3fc660578b957ecf38",
+      "width": 512
+    },
     "forms/machine/aura/sparks": {
       "file": "forms/machine/aura/sparks.webp",
       "height": 512,
@@ -1630,6 +1750,12 @@
       "file": "forms/machine/body/calculator.webp",
       "height": 512,
       "sha256": "a31a83186953c217fa5aff6494fb8234f8b2ad3dcd75e31bcc7b397bd5b87d31",
+      "width": 512
+    },
+    "forms/machine/body/drone": {
+      "file": "forms/machine/body/drone.webp",
+      "height": 512,
+      "sha256": "50ee0bbbce178ef573b866b5bde5491cd9143a8cb425bdda9379614f942162c4",
       "width": 512
     },
     "forms/machine/body/radio": {
@@ -1668,10 +1794,16 @@
       "sha256": "35222e715903076690520314f0680e417c084b3f56718c5c2333bd5708503179",
       "width": 512
     },
+    "forms/machine/finish/chrome": {
+      "file": "forms/machine/finish/chrome.webp",
+      "height": 512,
+      "sha256": "11fdd9226ff73b2b75781a7c7aa990731e926db00ecec28f1ae61b1a093c937f",
+      "width": 512
+    },
     "forms/machine/finish/matte": {
       "file": "forms/machine/finish/matte.webp",
       "height": 512,
-      "sha256": "0e8898f206ba1fdd92d8bd99915bbf5353196c8ea11bd3e69f1a42d6e7eb55b2",
+      "sha256": "007b111aa4df90ba0391d9e165d022440a43925fc4fb9b52a850750fd8b153ac",
       "width": 512
     },
     "forms/machine/finish/neon": {
@@ -1680,10 +1812,28 @@
       "sha256": "5d28fb79eb383839907ac472b9c851412cfd6f2f38a7faa078f3dfa95b9765b5",
       "width": 512
     },
+    "forms/machine/finish/rust": {
+      "file": "forms/machine/finish/rust.webp",
+      "height": 512,
+      "sha256": "b2189512d723f49fbb455b9cb8d31054eda65b577c8180a41c0c89e519f1dc6f",
+      "width": 512
+    },
+    "forms/machine/markings/barcode": {
+      "file": "forms/machine/markings/barcode.webp",
+      "height": 512,
+      "sha256": "4ca1e838e2238fa3ce8028493e59007554f5f9960307ed21ad4e8f0b18439582",
+      "width": 512
+    },
     "forms/machine/markings/hazard": {
       "file": "forms/machine/markings/hazard.webp",
       "height": 512,
       "sha256": "3f2a4f3c22dabd08671b04c5b702f91cf5bd99f64a66dd47e78dd104a148eb48",
+      "width": 512
+    },
+    "forms/machine/markings/panels": {
+      "file": "forms/machine/markings/panels.webp",
+      "height": 512,
+      "sha256": "0fe10525a783f3702dfe3f796d32424ed531ee1262a9bfc2d5fe07a217f09623",
       "width": 512
     },
     "forms/machine/markings/rivets": {
@@ -1710,16 +1860,34 @@
       "sha256": "c8995d78a6f366e10c6d79c0e41a8cae4dcfb6259549053c6b0d3a53bded1f95",
       "width": 512
     },
+    "forms/object/accessory/mustache": {
+      "file": "forms/object/accessory/mustache.webp",
+      "height": 512,
+      "sha256": "7bdb193508ad7db2453fc2c8e888871e649baa26a9700f46ad97caaa6121d7fc",
+      "width": 512
+    },
     "forms/object/aura/glow": {
       "file": "forms/object/aura/glow.webp",
       "height": 512,
-      "sha256": "a33d3e7ed6fd67e723161c26415a51a516a971c302629d2bcae5b17a176a2dfd",
+      "sha256": "55285a80ca0558c1ca5835b3f62b9ed6cb3af7bbc184edeffcbef291cbf8ca8c",
       "width": 512
     },
     "forms/object/aura/shine": {
       "file": "forms/object/aura/shine.webp",
       "height": 512,
       "sha256": "156b3b7223e2465251e33a4bb2db07c3764d98ab24343795bd82482a643a80b4",
+      "width": 512
+    },
+    "forms/object/aura/sparkles": {
+      "file": "forms/object/aura/sparkles.webp",
+      "height": 512,
+      "sha256": "8e6f7b8026fa3bfa04eef4c6a34342c609c3ddaa862bd445bfa563aad4194688",
+      "width": 512
+    },
+    "forms/object/aura/steam": {
+      "file": "forms/object/aura/steam.webp",
+      "height": 512,
+      "sha256": "d2c0b05269c23cdf230e18271d937085a59ccf6b177ec5aa79391ca70d06ca07",
       "width": 512
     },
     "forms/object/body/book": {
@@ -1776,6 +1944,18 @@
       "sha256": "fe277c42c57500a10a1750982ba45f68973a2a7cc0572287e127ad06d450f782",
       "width": 512
     },
+    "forms/object/finish/patina": {
+      "file": "forms/object/finish/patina.webp",
+      "height": 512,
+      "sha256": "26924874bc2d9c9562e66f41b7dfb82aa3fb90222589f823c1e4aefcab043095",
+      "width": 512
+    },
+    "forms/object/finish/rust": {
+      "file": "forms/object/finish/rust.webp",
+      "height": 512,
+      "sha256": "acfe74c860f817d96e4b0e06d1e28c52a72be73e8011d89776d4498d9c8e94e0",
+      "width": 512
+    },
     "forms/object/finish/worn": {
       "file": "forms/object/finish/worn.webp",
       "height": 512,
@@ -1803,7 +1983,7 @@
     "forms/object/markings/stripes": {
       "file": "forms/object/markings/stripes.webp",
       "height": 512,
-      "sha256": "9059617265d64868df07d614b1aa33de71a6b26c6811bf4fa6926c0017b22a1e",
+      "sha256": "df90788577f2ac8a18e991afb7221fbb18684798d221262d70a8304c7b8467fe",
       "width": 512
     },
     "forms/place/accessory/balloon": {
@@ -1830,10 +2010,22 @@
       "sha256": "34789d7eade00f4b671ae0e1532531ebd89929a47b44736ea198a31fb66371aa",
       "width": 512
     },
+    "forms/place/aura/clouds": {
+      "file": "forms/place/aura/clouds.webp",
+      "height": 512,
+      "sha256": "e14750e662462799ec56e3967035233d88107a54731e7eae5bd1ad9298e5a180",
+      "width": 512
+    },
     "forms/place/aura/fog": {
       "file": "forms/place/aura/fog.webp",
       "height": 512,
       "sha256": "cc912aa23a9cb4e619cdb522781d02b45d20f1147aefa06eb9d02af34019e3cb",
+      "width": 512
+    },
+    "forms/place/aura/stars": {
+      "file": "forms/place/aura/stars.webp",
+      "height": 512,
+      "sha256": "3aefb680b5bcb3a1af166e3166b49875618222243863f8d2d3bdf11b46d6fe30",
       "width": 512
     },
     "forms/place/body/cathedral": {
@@ -1875,19 +2067,25 @@
     "forms/place/finish/dusk": {
       "file": "forms/place/finish/dusk.webp",
       "height": 512,
-      "sha256": "ff54e70ca17255672f1b3a683a84e11464ba21c0d31db4320f9ecaee936958b1",
+      "sha256": "10ab29bda9faa0091349fe483ee1c891d13d28ae9533716fd28d423587dae996",
+      "width": 512
+    },
+    "forms/place/finish/night": {
+      "file": "forms/place/finish/night.webp",
+      "height": 512,
+      "sha256": "690c5bedfc2b0adc7038176dc770ae23b344e6cc8d0ccf745bd833c1a28ccdb6",
       "width": 512
     },
     "forms/place/finish/overgrown": {
       "file": "forms/place/finish/overgrown.webp",
       "height": 512,
-      "sha256": "e208b3bfdcdddf3b90f8ccd4c1dab702d8b9137a90d5a9aa150d190c72ced36c",
+      "sha256": "17a36a625c13f1eba277ca5542d1348cbaf039a57083ba4215461866ee78cf94",
       "width": 512
     },
     "forms/place/finish/snow": {
       "file": "forms/place/finish/snow.webp",
       "height": 512,
-      "sha256": "d28694059840c4afc730a7567d7f68876705603882f879ce272fb29cfad6b939",
+      "sha256": "42960958190ad12d5bbe96464f1268770c54a3d2cc6bea56bd2e5759fe19ce37",
       "width": 512
     },
     "forms/place/markings/banners": {
@@ -1936,6 +2134,24 @@
       "file": "forms/plant/accessory/ribbon.webp",
       "height": 512,
       "sha256": "172dec6a454c3e8117da0c5f82cc5f2d94022141b5a5f2cb7366bbf64edd2030",
+      "width": 512
+    },
+    "forms/plant/aura/falling_leaves": {
+      "file": "forms/plant/aura/falling_leaves.webp",
+      "height": 512,
+      "sha256": "88dd1ba1bf167777343e16b4106e9d032d40581cdf37df20946816dacdd4b74e",
+      "width": 512
+    },
+    "forms/plant/aura/fireflies": {
+      "file": "forms/plant/aura/fireflies.webp",
+      "height": 512,
+      "sha256": "f85ad83946d6f471309f6b654cd0679a3bc68da7b78fe7aca8241fc40954ed8e",
+      "width": 512
+    },
+    "forms/plant/aura/pollen": {
+      "file": "forms/plant/aura/pollen.webp",
+      "height": 512,
+      "sha256": "d2a2f829dcb7aba8586636c67ccd8a21ab68c1f71fd9a4a85fdaa56be26aa257",
       "width": 512
     },
     "forms/plant/aura/sunbeam": {
@@ -1992,6 +2208,12 @@
       "sha256": "72f7d023f84b4b7c8ca117bb38cd436e21f32942862c1dd0ce92eb7f0f27d9a4",
       "width": 512
     },
+    "forms/plant/finish/autumn": {
+      "file": "forms/plant/finish/autumn.webp",
+      "height": 512,
+      "sha256": "4a904c9290339b7c25992a1c37dbc0675ff4538082e03cf9b10727ac66d9647e",
+      "width": 512
+    },
     "forms/plant/finish/dewy": {
       "file": "forms/plant/finish/dewy.webp",
       "height": 512,
@@ -2001,7 +2223,13 @@
     "forms/plant/finish/frost": {
       "file": "forms/plant/finish/frost.webp",
       "height": 512,
-      "sha256": "6511cd66efae1bfb175a6d0b2750f4202ec57c92af07ea69e8d7f1adf58af283",
+      "sha256": "4d46e00230c4b061e430bf5f35fefc82c9565c31a313cf1af5538c94392855e1",
+      "width": 512
+    },
+    "forms/plant/finish/sunlit": {
+      "file": "forms/plant/finish/sunlit.webp",
+      "height": 512,
+      "sha256": "5f082f4188945588f21e1e0ba86c0f7227fc3a20ad41f7ade47d7b3f4146d344",
       "width": 512
     },
     "forms/plant/markings/blossoms": {
@@ -2013,7 +2241,7 @@
     "forms/plant/markings/rings": {
       "file": "forms/plant/markings/rings.webp",
       "height": 512,
-      "sha256": "1a46f079fccbfcf09ae305b6f01ed2491c0624d0dd971893d0ecc4e9663566c4",
+      "sha256": "5cbe6b009f8dd8ef67d74ee2d32f78ae989852e9390e51bb199c19cc15fb4aed",
       "width": 512
     },
     "forms/plant/markings/spots": {
@@ -2070,16 +2298,46 @@
       "sha256": "a43ece7d0884932a23f0c59cdb6301dd38beafba8ae576a2801f1e2ebb336181",
       "width": 512
     },
+    "forms/shared/eyes/glow": {
+      "file": "forms/shared/eyes/glow.webp",
+      "height": 512,
+      "sha256": "ff670a0b61baf17a2373cf7cac1a6ee12afa0b8fb9485a01ea816f9735ca7e72",
+      "width": 512
+    },
     "forms/shared/eyes/round": {
       "file": "forms/shared/eyes/round.webp",
       "height": 512,
       "sha256": "269fc60e26ff8837723645dd4ff1364df5f7cff70a4531c031ad1a3b47b982b3",
       "width": 512
     },
+    "forms/shared/eyes/wide": {
+      "file": "forms/shared/eyes/wide.webp",
+      "height": 512,
+      "sha256": "3e387f7545e25e71c35dc629d68083464e03c6876d32e47c45c5fd0ed15cf002",
+      "width": 512
+    },
     "forms/shared/eyes/wink": {
       "file": "forms/shared/eyes/wink.webp",
       "height": 512,
       "sha256": "2b07ea83baaa2c6074688fcd3e658d59eb4b39977fb1fae502332b43ccc3caba",
+      "width": 512
+    },
+    "forms/shared/mouth/flat": {
+      "file": "forms/shared/mouth/flat.webp",
+      "height": 512,
+      "sha256": "b53bfc1fb300788bbe3c3af03731b6272f65c48a50f49a28efb1101efd5a7126",
+      "width": 512
+    },
+    "forms/shared/mouth/grin": {
+      "file": "forms/shared/mouth/grin.webp",
+      "height": 512,
+      "sha256": "d1607966bae5be30633e6830d9d06f34e1a018d0b1273eec71466c040c847681",
+      "width": 512
+    },
+    "forms/shared/mouth/ooh": {
+      "file": "forms/shared/mouth/ooh.webp",
+      "height": 512,
+      "sha256": "b70ab36468994ac45f152da5e5aca39f70094023749d99d39a91d7c974ea3adb",
       "width": 512
     },
     "forms/shared/mouth/open": {
@@ -3099,19 +3357,19 @@
     "journey/scenes/forest": {
       "file": "journey/scenes/forest.webp",
       "height": 240,
-      "sha256": "580959e02e2c7282ff6339837531634581489110fd49772ec2ba7706d8d0b7c7",
+      "sha256": "a74dc9161341042c8fd97049095853af32cac34581c2a9972ec4c88934e38fb4",
       "width": 640
     },
     "journey/scenes/mountain": {
       "file": "journey/scenes/mountain.webp",
       "height": 240,
-      "sha256": "a43fb16afb13362e5955e60a1bc1b15334d7ddaff549e9c3f1abe5ad89e14db0",
+      "sha256": "644e9ade2478b5db97aa14201b8cbfd8628baabfda9bc187312103fc874a9da6",
       "width": 640
     },
     "journey/scenes/river": {
       "file": "journey/scenes/river.webp",
       "height": 240,
-      "sha256": "a8579eb2f4f0e7c9f1deec1e78a3fcfb20a1da9ac919cd2df5a2b964b08f13ac",
+      "sha256": "52989b84b152ad0724344b1e7b9fa674f548f5b3623dfaeec6308a59c1de2c0b",
       "width": 640
     },
     "journey/skyline/roof_0": {
@@ -4188,6 +4446,30 @@
       "sha256": "bcc9da47e5d8df03ee6011b3087e8f0a8a65a6cc6ad69eb446cabcd4599231b9",
       "width": 320
     },
+    "portrait/accessory/glasses": {
+      "file": "portrait/accessory/glasses.webp",
+      "height": 512,
+      "sha256": "64380d325f255a84096c1f5840ca5dbcf4cac49238eaa041e7d107ee9211ce63",
+      "width": 512
+    },
+    "portrait/accessory/headphones": {
+      "file": "portrait/accessory/headphones.webp",
+      "height": 512,
+      "sha256": "8c89e4a862a1f013f02d59544525b481fad0e8d2b3395a36581684b1a0eeb8ee",
+      "width": 512
+    },
+    "portrait/accessory/monocle": {
+      "file": "portrait/accessory/monocle.webp",
+      "height": 512,
+      "sha256": "dc9dbd1b919531dadd8a3d6981e42b4cd079bbc4d364fbb036fed482d0c70bf5",
+      "width": 512
+    },
+    "portrait/accessory/scarf": {
+      "file": "portrait/accessory/scarf.webp",
+      "height": 512,
+      "sha256": "97b19dbaa2aa7526f80f89421a08c77dfeb362b7df8bb7f59684fc8a97cb3eb2",
+      "width": 512
+    },
     "portrait/back/geometric": {
       "file": "portrait/back/geometric.webp",
       "height": 512,
@@ -4224,10 +4506,70 @@
       "sha256": "a16344290c456cb6e93684fc5192a1e0479c81defe8ebcf468c8d0d22689cdcc",
       "width": 512
     },
+    "portrait/brows/arched": {
+      "file": "portrait/brows/arched.webp",
+      "height": 512,
+      "sha256": "c932dec87b451390c121e1b212ab40905e18fb7701bf2bf3c84d8f15a9a1e4a1",
+      "width": 512
+    },
+    "portrait/brows/furrowed": {
+      "file": "portrait/brows/furrowed.webp",
+      "height": 512,
+      "sha256": "9e86e0398deb088cd93708f58e390eb09420609fd6b989be8b40e0d883ecdbd4",
+      "width": 512
+    },
+    "portrait/brows/raised": {
+      "file": "portrait/brows/raised.webp",
+      "height": 512,
+      "sha256": "e277b54886d30af71f7560f83fae4f4af486be91efa6a22c517e03f1d1e4aa88",
+      "width": 512
+    },
+    "portrait/brows/straight": {
+      "file": "portrait/brows/straight.webp",
+      "height": 512,
+      "sha256": "01296849f82b14da29584004032a5fd50bbba50488e646e260f6be1c6b4a70a6",
+      "width": 512
+    },
+    "portrait/brows/thin": {
+      "file": "portrait/brows/thin.webp",
+      "height": 512,
+      "sha256": "8f7dac444c9f2cd2c261f6467eb91b76e6e830e2ae07f8fc51e7edc38ae51658",
+      "width": 512
+    },
+    "portrait/eyes/almond": {
+      "file": "portrait/eyes/almond.webp",
+      "height": 512,
+      "sha256": "7b88d099bef37e5d8e4f52331bb5d457b9496327cac484cadcac8d8d85f154ee",
+      "width": 512
+    },
     "portrait/eyes/dot": {
       "file": "portrait/eyes/dot.webp",
       "height": 512,
       "sha256": "776d29e2dfa455a122e7b7f0e7084ddbf57ed2006aa1c4edaeb0009747bf0ec8",
+      "width": 512
+    },
+    "portrait/eyes/happy": {
+      "file": "portrait/eyes/happy.webp",
+      "height": 512,
+      "sha256": "f61a90022d31a541568f3d0cfe4c6ceb91915db01cc211f804eadd1629a1094d",
+      "width": 512
+    },
+    "portrait/eyes/round": {
+      "file": "portrait/eyes/round.webp",
+      "height": 512,
+      "sha256": "fcd3dc6fee5d631455a7f5a7b5ab3d84786adc0d3fddbddc8438a9d332ad8602",
+      "width": 512
+    },
+    "portrait/eyes/wide": {
+      "file": "portrait/eyes/wide.webp",
+      "height": 512,
+      "sha256": "1d7bc0128cd8f036f51dceb3a8e3a0262713f463aab4662060040bc78564c9b7",
+      "width": 512
+    },
+    "portrait/eyes/wink": {
+      "file": "portrait/eyes/wink.webp",
+      "height": 512,
+      "sha256": "8c83b053791c3403e8927511bcaf89effc3bebcf1c3d440744c3dee2776b331d",
       "width": 512
     },
     "portrait/face/diamond": {
@@ -4264,6 +4606,12 @@
       "file": "portrait/face/square.webp",
       "height": 512,
       "sha256": "c680a4f545a1af0644e688648dce23efdd24d5967950c5ef6c25f02b539eb091",
+      "width": 512
+    },
+    "portrait/hair/bald": {
+      "file": "portrait/hair/bald.webp",
+      "height": 512,
+      "sha256": "7ad750ee8122af2a2f070599de18570a12c5ac933ccd1e5c2619d955846200f5",
       "width": 512
     },
     "portrait/hair/braids": {
@@ -4320,10 +4668,28 @@
       "sha256": "03411d9758ce3ebf3b0e5f62771c9a0bfe6000865d28cb096735eff612be05be",
       "width": 512
     },
+    "portrait/mouth/frown": {
+      "file": "portrait/mouth/frown.webp",
+      "height": 512,
+      "sha256": "eafe4440747b6154307663c338e54f568e1773e7eaf3416f24a2ad5b116f81dc",
+      "width": 512
+    },
+    "portrait/mouth/grin": {
+      "file": "portrait/mouth/grin.webp",
+      "height": 512,
+      "sha256": "5d40d283bc2e11ae6b850179a8bf6b0d69ffce594fa9049a14bc334be696b1c5",
+      "width": 512
+    },
     "portrait/mouth/laugh": {
       "file": "portrait/mouth/laugh.webp",
       "height": 512,
       "sha256": "3e4dcc7605121d4827d0a10472eae24130390dafaf8391bc5435e14b81ef75a7",
+      "width": 512
+    },
+    "portrait/mouth/neutral": {
+      "file": "portrait/mouth/neutral.webp",
+      "height": 512,
+      "sha256": "646c59a28f0b026f132f0064bd97a08812670a3b1f30e5a129d39c218e8144f7",
       "width": 512
     },
     "portrait/mouth/open": {

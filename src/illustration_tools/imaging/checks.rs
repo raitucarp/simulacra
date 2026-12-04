@@ -47,6 +47,13 @@ pub fn alpha_box_iou(image: &RgbaImage, reference: &RgbaImage) -> f64 {
     both / (area(a) + area(b) - both).max(1.0)
 }
 
+/// `[left, top, right, bottom)` around where `image` is at least half its strongest alpha (the
+/// shape the IoU checks compare), or `None` for an empty image.
+pub fn alpha_box(image: &RgbaImage) -> Option<[u32; 4]> {
+    let size = image.dimensions();
+    mask_box(&mask(image, size), size.0)
+}
+
 /// `[left, top, right, bottom)` around the set cells of `mask` (rows of `width`).
 fn mask_box(mask: &[bool], width: u32) -> Option<[u32; 4]> {
     let at = |i: usize| (i as u32 % width, i as u32 / width);
@@ -54,6 +61,15 @@ fn mask_box(mask: &[bool], width: u32) -> Option<[u32; 4]> {
     let xs = set.iter().map(|p| p.0);
     let ys = set.iter().map(|p| p.1);
     Some([xs.clone().min()?, ys.clone().min()?, xs.max()? + 1, ys.max()? + 1])
+}
+
+/// Alpha above this counts as solid (it hides what is under it).
+pub const ALPHA_OPAQUE: u8 = 230;
+
+/// The share of `image` that is solid, 0–1.
+pub fn opaque_share(image: &RgbaImage) -> f64 {
+    let solid = image.pixels().filter(|p| p[3] > ALPHA_OPAQUE).count();
+    solid as f64 / (f64::from(image.width()) * f64::from(image.height())).max(1.0)
 }
 
 /// Mean alpha, 0–1.

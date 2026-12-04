@@ -56,10 +56,15 @@ group sentences), `packs.json` (name, version, description, style and samples of
   `src/domain/learning/palace/rooms.rs` (the contact sheet marks them); layers keep the exact
   position of their reference layer.
 - **Layered families** (portraits and forms) are stacked at runtime, so each layer must line up
-  with its Classic layer: processing compares its alpha with the reference render (IoU at least
-  0.80 for back, face, hair, outfit, body, aura; 0.60 for eyes, mouth, brows, accessory, finish,
-  markings). A failing layer is left out of `pack.json`, and the app then draws the whole
-  avatar in Classic. Layers are generated in **key colours** that the app recolours with the
+  with its Classic layer: processing compares its alpha with the reference render (alpha IoU at
+  least 0.80 for back, face, hair, outfit, body; box IoU at least 0.60 for eyes, mouth, brows,
+  accessory, finish, markings and aura). The model often draws a layer in place but at another
+  size, so a layer that fails is first scaled uniformly about its own box onto the reference box
+  (at most 4x either way) and checked again. Finish and markings are clipped to the body and
+  drawn over it, so they must stay see-through: one that is solid (alpha above 230) over more
+  than a quarter of the canvas beyond its Classic overlay, or that still does not line up, is
+  replaced by the reference render (the Classic overlay). Any other failing layer is left out of
+  `pack.json`, and the app then draws the whole avatar in Classic. Layers are generated in **key colours** that the app recolours with the
   persona's choices: neutral grey **`#808080`** for skin (`portrait/face`), hair
   (`portrait/hair`, `portrait/brows`) and a form body's main colour, pure cyan **`#00FFFF`** for a
   form's second colour (`forms/*/body`, `forms/*/markings`). Whites and blacks stay as they are.

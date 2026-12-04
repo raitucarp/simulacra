@@ -3,8 +3,9 @@
 use super::helpers::{as_jpeg, cream_and_coral, reference_disc, subject_on, CREAM, MAGENTA, OFF_MAGENTA};
 use crate::illustration_tools::imaging::edges::SPILL_ALLOWANCE;
 use crate::illustration_tools::imaging::fit::TRIM_FILL;
+use crate::illustration_tools::imaging::register::MAX_SCALE;
 use crate::illustration_tools::imaging::pixels::filled;
-use crate::illustration_tools::imaging::{alpha_box_iou, alpha_coverage, alpha_iou, components, corners_clear, estimate_background, fit, key_rgb, magenta_share, significant, subject_bbox};
+use crate::illustration_tools::imaging::{alpha_box_iou, alpha_coverage, alpha_iou, components, corners_clear, estimate_background, fit, key_rgb, magenta_share, register, significant, subject_bbox};
 use image::{RgbImage, RgbaImage};
 
 fn magentaness(p: &image::Rgba<u8>) -> i32 {
@@ -160,4 +161,24 @@ fn coverage_and_magenta_share() {
     let image = filled(10, 10, [255, 0, 255, 255]);
     assert_eq!(magenta_share(&image), 1.0);
     assert_eq!(alpha_coverage(&image), 1.0);
+}
+
+#[test]
+fn a_layer_drawn_too_big_or_off_centre_is_moved_onto_its_reference() {
+    let reference = reference_disc((512, 512), (0.5, 0.40), 0.06);
+    let drawn = reference_disc((512, 512), (0.48, 0.42), 0.15);
+    assert!(alpha_box_iou(&drawn, &reference) < 0.3, "as drawn, it fails the check");
+    let moved = register(&drawn, &reference).expect("both have a shape");
+    assert_eq!(moved.dimensions(), (512, 512));
+    assert!(alpha_box_iou(&moved, &reference) > 0.9, "moved, it sits in the reference's box");
+    assert!(alpha_iou(&moved, &reference) > 0.8, "and keeps its own shape");
+}
+
+#[test]
+fn a_different_drawing_or_an_empty_layer_is_not_moved() {
+    let reference = reference_disc((512, 512), (0.5, 0.5), 0.02);
+    let huge = reference_disc((512, 512), (0.5, 0.5), 0.45);
+    assert!(register(&huge, &reference).is_none(), "scaled more than {MAX_SCALE}x is another drawing");
+    assert!(register(&RgbaImage::new(512, 512), &reference).is_none());
+    assert!(register(&reference, &RgbaImage::new(512, 512)).is_none());
 }

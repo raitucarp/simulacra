@@ -76,8 +76,10 @@ fn checksums_are_hex_in_manifests_and_sri_for_downloads() {
 }
 
 #[test]
-fn the_downloadable_list_ships_empty_and_keeps_only_safe_entries() {
-    assert!(builtin_downloadable_packs().is_empty(), "packs are listed once a release is published");
+fn the_downloadable_list_offers_release_packs_and_keeps_only_safe_entries() {
+    let offered = builtin_downloadable_packs();
+    assert_eq!(offered.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), ["clay3d", "cozy"]);
+    assert!(offered.iter().all(|p| p.url.starts_with("https://github.com/raitucarp/simulacra/releases/download/")));
     let entry = |id: &str, url: &str, sha: &str, bytes: u64| {
         format!(r#"{{"id":"{id}","name":"N","version":"1.0.0","url":"{url}","sha256":"{sha}","bytes":{bytes}}}"#)
     };

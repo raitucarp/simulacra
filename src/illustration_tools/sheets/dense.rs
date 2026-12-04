@@ -1,7 +1,7 @@
 //! The dense batch plan (`illustration-sheets <pack> --plan dense`): every key still to make,
 //! packed into as few generations as fit. Keys that share a canvas, fit and layering (the
-//! `--compose` rule) go together in catalog order, across groups: up to 4×4 for non-layered
-//! canvases of 160×120 or smaller (5×5 for square ones of 128 or less), 3×3 for everything else; catalog singles stay singles.
+//! `--compose` rule) go together in catalog order, across groups: 5×5 for non-layered
+//! canvases of 160×120 or smaller (and square ones of 128 or less), 3×3 for everything else; catalog singles stay singles.
 
 use super::SheetLayout;
 use crate::illustration_tools::catalog::{Catalog, Entry};
@@ -38,14 +38,13 @@ pub struct DensePlan {
     pub jobs: Vec<DenseJob>,
 }
 
-/// The densest grid an entry may share: 5 for small square non-layered canvases (128 or less,
-/// stored at 256: a 5×5 cell of a 2K sheet is about 380 px, as the dense pilot chose for small
-/// cards), 4 for other small non-layered canvases, else 3.
+/// The densest grid an entry may share: 5 for small non-layered canvases (160×120 or less, stored
+/// at 320×240 at most: a 5×5 cell of a 2K sheet is about 380 px wide, and the pilots of every
+/// style sliced all 25 cards of such sheets cleanly), else 3 (layers keep their 512 px).
 pub fn dense_grid(entry: &Entry) -> usize {
     let [width, height] = entry.canvas;
     match entry.layered {
-        false if width <= 128 && height <= 128 => 5,
-        false if width <= 160 && height <= 120 => 4,
+        false if width <= 160 && height <= 128 => 5,
         _ => 3,
     }
 }

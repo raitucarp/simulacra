@@ -26,6 +26,8 @@ allow = [
     "MIT",
     "MIT-0",
     "MPL-2.0",
+    # libfuzzer-sys, through image's AVIF encoder (rav1e) in gpui-base: permissive, BSD-style.
+    "NCSA",
     "Unicode-3.0",
     "Unlicense",
     "Zlib",

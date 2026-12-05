@@ -840,6 +840,18 @@
       "sha256": "cf727467fd13c63fa23cd61357f9cc0ff62a7d44f79f10cf63ed64294333875b",
       "width": 480
     },
+    "empty/no_rule_runs": {
+      "file": "empty/no_rule_runs.webp",
+      "height": 320,
+      "sha256": "0f423b1974d5852dfb1474b05580181da65a2b0431619b56bc27e030ebe2552a",
+      "width": 480
+    },
+    "empty/no_rules": {
+      "file": "empty/no_rules.webp",
+      "height": 320,
+      "sha256": "7e9f9b38ce935336535668e6a1bd7a08995259db6ed7e1dba76b63deb9a93883",
+      "width": 480
+    },
     "empty/review_done": {
       "file": "empty/review_done.webp",
       "height": 320,
@@ -2548,6 +2560,12 @@
       "file": "guides/mood.webp",
       "height": 240,
       "sha256": "71e632281ddc08a0dc840ba8f173d46e32344622a959946f9e494568cbd12d44",
+      "width": 320
+    },
+    "guides/rules": {
+      "file": "guides/rules.webp",
+      "height": 240,
+      "sha256": "072464b7c43d290600451c23f50d3e303efe7aecb27dda94c1c17339fd4330cb",
       "width": 320
     },
     "guides/saved": {
@@ -5130,6 +5148,54 @@
       "sha256": "43afbd30c8cadcc74d476b6ebbf5a75b959277d6c0c4a395d8074fcc243ab69c",
       "width": 320
     },
+    "rules/answered_done": {
+      "file": "rules/answered_done.webp",
+      "height": 240,
+      "sha256": "9ac3479b4793db60f71e431a93fdd1dfdb303157eb2987b3a2da2b5bd0ad7e63",
+      "width": 320
+    },
+    "rules/ask_on_question": {
+      "file": "rules/ask_on_question.webp",
+      "height": 240,
+      "sha256": "21477358299f1c4dde6e7b7459036e7da184efb676930ef23ef39cc6961ce203",
+      "width": 320
+    },
+    "rules/drafts_shelf": {
+      "file": "rules/drafts_shelf.webp",
+      "height": 240,
+      "sha256": "699172c07db797043a7e96c70b67d6c6e81a084b0d0c25588b1bad9d8571cdcb",
+      "width": 320
+    },
+    "rules/evergreen_series": {
+      "file": "rules/evergreen_series.webp",
+      "height": 240,
+      "sha256": "266ab81b5eebcb168ce34393efdbf873e10f3f252b6949de7d4bfdf1c7f304b8",
+      "width": 320
+    },
+    "rules/quiet_nudge": {
+      "file": "rules/quiet_nudge.webp",
+      "height": 240,
+      "sha256": "12e32ea8abab443f7d4ea0f2869ea66bf57b3416528890f4da6bfac63d8a4ec2",
+      "width": 320
+    },
+    "rules/quoted_notify": {
+      "file": "rules/quoted_notify.webp",
+      "height": 240,
+      "sha256": "17c1bfd7ae8c9dc0cb546bdc597de59c60ad8f40a42c471b18991dab630e5f9f",
+      "width": 320
+    },
+    "rules/temp_archive": {
+      "file": "rules/temp_archive.webp",
+      "height": 240,
+      "sha256": "ade7f68f30d1aec138f84258bc60a8e3d6d75133fae26d4cd4158983b720eee7",
+      "width": 320
+    },
+    "rules/weekly_review": {
+      "file": "rules/weekly_review.webp",
+      "height": 240,
+      "sha256": "c809b6a66f12e3dcc839aa7f060af93225e1f79ef3e027d9502c6b79d83edbbc",
+      "width": 320
+    },
     "scale/building": {
       "file": "scale/building.webp",
       "height": 240,
@@ -5446,6 +5512,12 @@
       "file": "spot/reading.webp",
       "height": 240,
       "sha256": "2819cd85006e79d97a493f004854275896901f68da42b8ec37ecafe110001158",
+      "width": 320
+    },
+    "spot/rule_ran": {
+      "file": "spot/rule_ran.webp",
+      "height": 240,
+      "sha256": "0cc8a2cadd43c1960658cae1f76f2898e05f1a96321241163d63615be8688766",
       "width": 320
     },
     "spot/writing": {

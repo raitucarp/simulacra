@@ -179,22 +179,22 @@ function assetUrl(tag: string, name: string): string {
   return `https://github.com/${repository}/releases/download/${tag}/${name}`;
 }
 
-// The files of v0.4.0 exactly as published, used when GitHub cannot be asked during a build.
-const pinnedVersion = '0.4.0';
+// The files of v0.4.1 exactly as published, used when GitHub cannot be asked during a build.
+const pinnedVersion = '0.4.1';
 const pinnedFacts: Record<FileKey, [bytes: number, sha256: string]> = {
-  'windows-setup': [48849812, 'dfd216f7523619e1c31b094211fdc12cd467fc88f5c674005b2e94c6b851791a'],
-  'windows-zip': [54200808, 'cb5866661b33a97275fea4f8f9f386ae1a095fccb39f5ac83d2e5c841d762660'],
-  'mac-apple': [53677721, '81c6913503ffe019905ad5750e87464166b2429e8c97cd9890daeeafdaa4a0e7'],
-  'mac-intel': [55188028, 'e841a9ef542cbad872f8d291def2519ef6befe7f61be5570057b24d861816e56'],
-  'linux-appimage': [60279288, '210d244e7ca468454ffc2c6985013d2e20c0cb7beb3479a79aad96551a8b5802'],
-  'linux-deb': [61790194, '591ef847fb39d7a7ee32a1b6db5ec3834917543b758db5233c247282d1de0739'],
-  'linux-archive': [61780248, 'd9e044f1c546bf93ed5bcc15e655050b739c617b8c6068bab4a8dffbdd545278'],
+  'windows-setup': [49126231, 'b632f7d7283b4ef54ad49e2bfb0ca50fd196f19fb6aa3bb2a4a899d24f36ffd7'],
+  'windows-zip': [54484561, '5c9d102fa050fc0ff0fa27549fd934eb6b7f22df2903c04bdeaf32305b4aa085'],
+  'mac-apple': [53997240, '1a76345882e32cb71f4eb9c005589a8754ddc8baed96c63522117ec36e7e9327'],
+  'mac-intel': [55511551, '13007083d5f5bd3cf9a3618c12f2f9a77d40fe62d80a9e561a4b8609e5ddd5ca'],
+  'linux-appimage': [60533240, '2cc8cc34f7a461c0e6067bad5270d0b1adbf5d3d0ff3097581dea38adfb00748'],
+  'linux-deb': [62070698, '5b47779888ca0db08b44ea2dc15c47c958a9ef5b95c34868fae91265adb626ba'],
+  'linux-archive': [62057260, 'df5d290508579228fd70348630d11229388680b95f8833560dad58b47d8474c6'],
 };
 
 export const pinnedRelease: Release = {
   tag: `v${pinnedVersion}`,
   version: pinnedVersion,
-  date: '2026-12-02',
+  date: '2026-12-05',
   from: 'pinned',
   checksumsUrl: assetUrl(`v${pinnedVersion}`, 'SHA256SUMS.txt'),
   files: fileSpecs.map((spec) => {

@@ -61,7 +61,8 @@ impl ForgeView {
         let art = Illustration::step(step_key(self.draft.step())).width(size * BACKDROP_SPAN);
         div()
             .relative()
-            .w(size * BACKDROP_SPAN)
+            .w_full()
+            .max_w(size * BACKDROP_SPAN)
             .flex()
             .justify_center()
             .pt(theme.spacing_lg)

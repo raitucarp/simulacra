@@ -5,6 +5,7 @@ use super::controls::{render_learn_badge, render_overflow_menu, PostCardHandlers
 use crate::domain::{Post, Profile, ProfileRole};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::render_role_badge;
+use crate::ui::components::profile_name_link;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
@@ -72,7 +73,7 @@ fn render_author_meta(post: &Post, author: &Profile, is_instant_repost: bool, th
         .items_center()
         .gap_x(theme.spacing_sm)
         .gap_y(theme.spacing_2xs)
-        .child(identity_text(author.name.clone(), theme).font_family(theme.font_family_display.clone()).text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary))
+        .child(profile_name_link(post.id.as_str(), author, identity_text(author.name.clone(), theme).font_family(theme.font_family_display.clone()).text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary)))
         .child(identity_text(author.handle.clone(), theme).text_size(theme.font_size_xs).font_weight(FontWeight::NORMAL).text_color(theme.text_muted))
         .child(meta_text(theme, theme.font_size_xs).child(format!("{META_SEPARATOR} {time_str}")))
         .children(edited.map(|mark| div().flex_none().flex().items_center().gap(theme.spacing_sm).child(meta_text(theme, theme.font_size_xs).child(META_SEPARATOR)).child(mark)))

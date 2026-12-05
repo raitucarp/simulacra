@@ -46,7 +46,7 @@ impl ForgeView {
     fn occupation_presets(&self, handle: &ForgeHandle) -> Div {
         let theme = &self.theme;
         let cells = OccupationPreset::ALL.iter().map(|&preset| self.occupation_card(preset, handle)).collect();
-        let grid = CardGrid::new(OCCUPATION_GRID_ID, cells, PRESET_COLUMNS, theme.spacing_xs);
+        let grid = CardGrid::new(OCCUPATION_GRID_ID, cells, PRESET_COLUMNS, theme.spacing_xs).auto_columns(theme.forge_preset_card_width);
         labeled(TextField::Occupation.path(), grid, theme)
             .child(div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(tr(PRESETS_KEY)))
     }

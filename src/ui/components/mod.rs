@@ -16,6 +16,7 @@ pub mod image_picker;
 pub mod ink_figure; // N12: painting a drawing
 pub mod measured_width;
 pub mod persisted_split;
+pub mod profile_avatar; // hover card and click on every avatar of another profile
 pub mod progress_line;
 pub mod segmented;
 pub mod status_dot;
@@ -33,6 +34,7 @@ pub use hover_row::selectable_row;
 pub use image_picker::{pick_image_path, pick_image_paths};
 pub use measured_width::measured_width;
 pub use persisted_split::{persisted_h_resizable, persisted_v_resizable, PersistedSplit, SplitPane};
+pub use profile_avatar::{profile_avatar, profile_name_link, OpenProfile};
 pub use progress_line::progress_line;
 pub use segmented::{segment_pill, segmented_track, Segment};
 pub use status_dot::{status_dot, status_glyph};

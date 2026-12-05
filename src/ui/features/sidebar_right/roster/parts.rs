@@ -2,7 +2,7 @@
 
 use crate::domain::Profile;
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_profile_avatar;
+use crate::ui::components::profile_avatar;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::base::StyledExt;
 use gpui_kit::component::Icon;
@@ -70,6 +70,6 @@ pub(super) fn render_agent_pill(agent: &Profile, theme: &ThemeTokens) -> Div {
         .text_size(theme.font_size_2xs)
         .font_medium()
         .text_color(theme.accent_agent)
-        .child(render_profile_avatar(agent, theme.avatar_size_sm, theme))
+        .child(profile_avatar("roster-pill", agent, theme.avatar_size_sm, theme))
         .child(format!("{}{COUNT_SEPARATOR}{}", agent.name, agent.config.mbti_full_code()))
 }

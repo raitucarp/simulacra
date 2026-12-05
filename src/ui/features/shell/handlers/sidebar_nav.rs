@@ -4,6 +4,7 @@
 use super::super::view::AppView;
 use crate::domain::post::{SourceKind, SourceRef};
 use crate::domain::ProfileId;
+use crate::ui::components::OpenProfile;
 use crate::ui::features::sidebar_left::{toggled_preference, NavRef, SidebarMode, SidebarSection};
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::*;
@@ -72,6 +73,11 @@ impl AppView {
     pub(crate) fn open_profile(&mut self, id: ProfileId, window: &mut Window, cx: &mut Context<Self>) {
         self.note_recent(NavRef::Profile(id.clone()));
         self.open_source(SourceRef::new(SourceKind::Profile, id.to_string(), String::new()), window, cx);
+    }
+
+    /// An avatar or author name anywhere asked to open its profile.
+    pub(in crate::ui::features::shell) fn on_open_profile_action(&mut self, action: &OpenProfile, window: &mut Window, cx: &mut Context<Self>) {
+        self.open_profile(action.0.clone(), window, cx);
     }
 
     /// Remembers `item` in the sidebar's Recent section.

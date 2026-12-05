@@ -2,7 +2,7 @@
 
 use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_profile_avatar;
+use crate::ui::components::profile_avatar;
 use crate::ui::icons::LucideIcon;
 use crate::ui::molecules::post_item::{render_body_tokens, BodyLinks, PostLookup};
 use gpui_kit::base::StyledExt;
@@ -12,13 +12,13 @@ use gpui_kit::*;
 
 const SPARK_ITEM_ID_PREFIX: &str = "spark-item";
 
-fn render_author(author: &Profile, theme: &ThemeTokens) -> Div {
+fn render_author(post: &Post, author: &Profile, theme: &ThemeTokens) -> Div {
     div()
         .flex()
         .min_w_0()
         .items_center()
         .gap(theme.spacing_xs_plus)
-        .child(div().flex_none().child(render_profile_avatar(author, theme.avatar_size_sm, theme)))
+        .child(div().flex_none().child(profile_avatar(format_args!("spark-{}", post.id), author, theme.avatar_size_sm, theme)))
         .child(
             div()
                 .min_w_0()
@@ -46,7 +46,7 @@ fn render_item_header(post: &Post, author: &Profile, theme: &ThemeTokens) -> Div
         .items_center()
         .justify_between()
         .gap(theme.inline_gap)
-        .child(render_author(author, theme))
+        .child(render_author(post, author, theme))
         .child(
             div()
                 .flex_none()

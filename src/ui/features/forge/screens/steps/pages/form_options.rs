@@ -45,7 +45,7 @@ impl ForgeView {
             card_spec.selected = at == chosen;
             GridCell::card(card_spec, theme, self.form_pick(spec, at, handle))
         });
-        CardGrid::new((PART_GRID_ID, slot_ordinal(slot)), cells.collect(), PART_COLUMNS, theme.spacing_xs)
+        CardGrid::new((PART_GRID_ID, slot_ordinal(slot)), cells.collect(), PART_COLUMNS, theme.spacing_xs).auto_columns(width)
     }
 
     fn form_swatch_grid(&self, spec: &FormSpec, color: FormColor, handle: &ForgeHandle) -> CardGrid {
@@ -56,6 +56,6 @@ impl ForgeView {
             let build = move |focused, click| swatch(at, &hex, (at == chosen, focused), &swatch_theme, click);
             GridCell::new(at == chosen, build, self.form_pick(spec, at, handle))
         });
-        CardGrid::new((SWATCH_GRID_ID, slot_ordinal(self.form_slot)), cells.collect(), SWATCH_COLUMNS, theme.spacing_sm)
+        CardGrid::new((SWATCH_GRID_ID, slot_ordinal(self.form_slot)), cells.collect(), SWATCH_COLUMNS, theme.spacing_sm).auto_columns(theme.forge_swatch_size)
     }
 }

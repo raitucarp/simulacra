@@ -78,12 +78,18 @@ pub fn option_card(
                 .on_click(move |_, window, cx| on_click(window, cx))
         })
         .child(div().relative().w_full().flex().justify_center().bg(theme.bg_elevated).child(spec.art).children(spec.suggested.then(|| suggested_badge(theme, spec.width < theme.forge_option_card_width))))
-        .child(caption(spec.label, spec.description, selected, theme))
+        .child(caption(spec.label, spec.description, (selected, spec.width < theme.forge_option_card_width), theme))
 }
 
-fn caption(label: String, description: Option<String>, selected: bool, theme: &ThemeTokens) -> Div {
+/// Lines a card's name may take before it ends in "…".
+const LABEL_LINES: usize = 2;
+
+fn caption(label: String, description: Option<String>, (selected, compact): (bool, bool), theme: &ThemeTokens) -> Div {
     let title = div()
-        .text_size(theme.font_size_sm)
+        .min_w_0()
+        .line_clamp(LABEL_LINES)
+        .text_ellipsis()
+        .text_size(if compact { theme.font_size_xs } else { theme.font_size_sm })
         .font_weight(if selected { FontWeight::BOLD } else { FontWeight::SEMIBOLD })
         .text_color(if selected { theme.accent_brand_text } else { theme.text_primary })
         .child(label);
@@ -94,5 +100,5 @@ fn caption(label: String, description: Option<String>, selected: bool, theme: &T
             .line_height(relative(theme.line_height_body))
             .child(text)
     });
-    div().p(theme.spacing_sm).flex().flex_col().gap(theme.spacing_2xs).child(title).children(body)
+    div().min_w_0().p(theme.spacing_sm).flex().flex_col().gap(theme.spacing_2xs).child(title).children(body)
 }

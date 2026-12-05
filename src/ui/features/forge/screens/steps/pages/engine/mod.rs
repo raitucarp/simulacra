@@ -69,7 +69,7 @@ impl ForgeView {
     /// One tab per section; a dot marks sections with errors (red) or warnings (yellow).
     fn section_tabs(&self, handle: &ForgeHandle) -> CardGrid {
         let cells = EngineSection::ALL.iter().map(|&section| self.section_tab(section, handle)).collect();
-        CardGrid::new(engine_id(TABS_ID), cells, EngineSection::ALL.len(), self.theme.spacing_xs)
+        CardGrid::new(engine_id(TABS_ID), cells, EngineSection::ALL.len(), self.theme.spacing_xs).auto_columns(self.theme.forge_compact_card_width)
     }
 
     fn section_tab(&self, section: EngineSection, handle: &ForgeHandle) -> GridCell {

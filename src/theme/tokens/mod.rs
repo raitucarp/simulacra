@@ -73,7 +73,7 @@ theme_tokens! {
         right_sidebar_width, right_sidebar_min, right_sidebar_max, stream_pane_width,
         stream_pane_min_width, stream_pane_max_width, feed_tab_indicator_width, nav_icon_slot_width,
         nav_active_dot_size, workspace_dot_size, workspace_badge_size, workspace_trigger_height,
-        workspace_popover_width, language_popover_right, language_popover_width, win_control_radius,
+        workspace_popover_width, language_popover_right, language_popover_width, profile_card_width, win_control_radius,
         avatar_initial_small_max, avatar_initial_medium_max,
         window_default_width, window_default_height, splitter_hit_padding, split_flex_min, // Window restore size, resizable panel ranges, splitter hit band and the splash screen
         forge_rail_min, forge_rail_max, forge_options_min, forge_options_max, forge_preview_min,

@@ -66,7 +66,8 @@ impl ForgeView {
         let cfg = &self.draft.profile().config;
         let bars: Vec<Div> = intelligence_radar(cfg).iter().map(|point| skill_bar(point, cfg, theme)).collect();
         div()
-            .w(theme.forge_portrait_size * SHEET_SPAN)
+            .w_full()
+            .max_w(theme.forge_portrait_size * SHEET_SPAN)
             .flex()
             .flex_col()
             .gap(theme.spacing_md)

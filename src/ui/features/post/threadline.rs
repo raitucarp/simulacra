@@ -2,7 +2,7 @@
 
 use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_profile_avatar;
+use crate::ui::components::profile_avatar;
 use crate::ui::features::symbols::render_symbol_face;
 use gpui_kit::{div, Div, IntoElement, ParentElement, Rgba, Styled};
 
@@ -86,6 +86,6 @@ pub(crate) fn render_avatar_column(
 fn render_face(post: &Post, author: &Profile, theme: &ThemeTokens) -> gpui_kit::AnyElement {
     match post.extras.symbols.face() {
         Some(face) => render_symbol_face(post.id.as_str(), &face, theme.avatar_size_lg, theme).into_any_element(),
-        None => render_profile_avatar(author, theme.avatar_size_lg, theme).into_any_element(),
+        None => profile_avatar(post.id.as_str(), author, theme.avatar_size_lg, theme),
     }
 }

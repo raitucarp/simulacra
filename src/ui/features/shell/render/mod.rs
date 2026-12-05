@@ -42,7 +42,7 @@ impl Render for AppView {
             // Global shortcuts (the central keymap's `RunCommand`) reach the shell from anywhere
             .key_context(SHELL_KEY_CONTEXT)
             .track_focus(&self.palette.shell_focus)
-            .on_action(cx.listener(Self::on_run_command)).on_action(cx.listener(Self::on_open_docs_page)) // WS6
+            .on_action(cx.listener(Self::on_run_command)).on_action(cx.listener(Self::on_open_docs_page)).on_action(cx.listener(Self::on_open_profile_action)) // WS6; avatars
             .on_key_down(cx.listener(Self::on_shell_key))
             .flex()
             .flex_col();

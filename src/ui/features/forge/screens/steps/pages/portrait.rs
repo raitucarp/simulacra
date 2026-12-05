@@ -103,7 +103,7 @@ impl ForgeView {
                 let swatch_theme = theme.clone();
                 GridCell::new(at == chosen, move |focused, click| swatch(at, hex, (at == chosen, focused), &swatch_theme, click), pick(at))
             });
-            return CardGrid::new((SWATCH_GRID_ID, slot as usize), cells.collect(), SWATCH_COLUMNS, theme.spacing_sm);
+            return CardGrid::new((SWATCH_GRID_ID, slot as usize), cells.collect(), SWATCH_COLUMNS, theme.spacing_sm).auto_columns(theme.forge_swatch_size);
         }
         let width = theme.forge_compact_card_width;
         let keys = slot_option_keys(slot);
@@ -113,7 +113,7 @@ impl ForgeView {
             card_spec.selected = at == chosen;
             GridCell::card(card_spec, theme, pick(at))
         });
-        CardGrid::new((PART_GRID_ID, slot as usize), cells.collect(), PART_COLUMNS, theme.spacing_xs)
+        CardGrid::new((PART_GRID_ID, slot as usize), cells.collect(), PART_COLUMNS, theme.spacing_xs).auto_columns(width)
     }
 
     /// Replaces the generated portrait (one undo step).

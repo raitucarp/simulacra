@@ -7,7 +7,7 @@ use crate::domain::post::SourceLocator;
 use crate::domain::review::item::{Anchor, Face};
 use crate::domain::Post;
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_profile_avatar;
+use crate::ui::components::profile_avatar;
 use crate::ui::features::post::render_post_body;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -39,7 +39,7 @@ pub fn render_post_face(view: &PostView, theme: &ThemeTokens) -> Div {
         .flex()
         .items_start()
         .gap(theme.spacing_md)
-        .child(render_profile_avatar(author, theme.avatar_size_lg, theme))
+        .child(profile_avatar(format_args!("review-{}", post.id), author, theme.avatar_size_lg, theme))
         .child(div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_xs).child(meta).child(div().w_full().child(render_post_body(&post.content, linked, theme))))
 }
 

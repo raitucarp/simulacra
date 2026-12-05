@@ -125,6 +125,7 @@ art_keys! {
         // sb E3
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
+        NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
     }
 }
 
@@ -135,6 +136,7 @@ art_keys! {
         Writing => "writing", Debate => "debate", Calm => "calm",
         Journal => "journal", // sb E3: the Journal page header
         Atlas => "atlas", // WS4: the Journey page header
+        RuleRan => "rule_ran", // if-then posts: a rule ran
     }
 }
 

@@ -55,6 +55,9 @@ coach_marks! {
     SearchFilters => "search_filters", GuideArt::Guide(GuideKey::Search);
     AgentTabs => "agent_tabs", GuideArt::Settings("agents");
     ApiKeys => "api_keys", GuideArt::Empty(EmptyKey::CredentialsNone);
+    RuleRecipes => "rule_recipes", GuideArt::Guide(GuideKey::Rules); // if-then posts
+    RuleSentence => "rule_sentence", GuideArt::Spot(SpotKey::Ideas);
+    RuleTry => "rule_try", GuideArt::Spot(SpotKey::RuleRan);
 }
 
 impl CoachMark {

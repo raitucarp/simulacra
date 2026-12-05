@@ -35,6 +35,8 @@ pub struct PostFacts {
     pub changed_mind: bool,
     /// It keeps a translation (N20).
     pub translation: bool,
+    /// If-then posts: the rules that watch it, by id with their sentence.
+    pub rules: Vec<(PostId, String)>,
 }
 
 impl PostFacts {
@@ -53,6 +55,7 @@ impl PostFacts {
             feeling: post.kind.is_feeling(),
             changed_mind: post.extras.mind_change.is_some(),
             translation: !post.is_locked() && post.extras.translation.is_some(),
+            rules: state.rules.watching(&post.id).map(|rule| (rule.id.clone(), crate::domain::rules::title_of(&rule.content))).collect(),
             answers: post.reply_to_id.as_ref().and_then(|parent| state.get_post(parent)).filter(|parent| !parent.is_locked() && crate::domain::post::open_question::is_open(parent) && state.author_of(parent).is_human_persona()).map(|parent| parent.id.clone()),
         }
     }

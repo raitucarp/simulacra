@@ -7,6 +7,15 @@ art_keys! {
     GuideKey in "guides" as TraitCard {
         Timeline => "timeline", Saved => "saved", Forge => "forge", Insights => "insights", Tasks => "tasks",
         Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood",
-        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule",
+        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules",
+    }
+}
+
+art_keys! {
+    /// The picture of a rule recipe (if-then posts), one per recipe.
+    RecipeArt in "rules" as TraitCard {
+        AnsweredDone => "answered_done", DraftsShelf => "drafts_shelf", QuietNudge => "quiet_nudge",
+        EvergreenSeries => "evergreen_series", AskOnQuestion => "ask_on_question", QuotedNotify => "quoted_notify",
+        WeeklyReview => "weekly_review", TempArchive => "temp_archive",
     }
 }

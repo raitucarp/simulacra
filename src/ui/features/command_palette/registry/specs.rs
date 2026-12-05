@@ -68,6 +68,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoJourney, I::Compass), // WS4
     screen(C::GoArena, I::Swords),
     screen(C::GoTasks, I::ListChecks), // D9
+    screen(C::GoRules, I::Zap), action(C::NewRule, I::Plus, Ready), action(C::PauseRules, I::Pause, Ready), // if-then posts
     screen(C::GoSearch, I::Search), // Q4
     action(C::NewThread, I::MessageSquarePlus, Ready),
     action(C::NewNote, I::StickyNote, Ready),

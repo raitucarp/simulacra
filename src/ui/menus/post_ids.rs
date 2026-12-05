@@ -41,6 +41,10 @@ pub const SERIES: &str = "post.series";
 pub const SERIES_ADD: &str = "post.series.add";
 pub const SERIES_NEW: &str = "post.series.new";
 pub const SERIES_LEAVE: &str = "post.series.leave";
+/// If-then posts: "When…then…", a new rule for the post, and `post.rules.edit:<rule>`.
+pub const RULES: &str = "post.rules";
+pub const RULE_NEW: &str = "post.rules.new";
+pub const RULE_EDIT_PREFIX: &str = "post.rules.edit:";
 pub const GARDEN: &str = "post.garden";
 pub const GARDEN_PLANT: &str = "post.garden.plant";
 pub const GARDEN_GROW: &str = "post.garden.grow";

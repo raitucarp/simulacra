@@ -21,6 +21,7 @@ pub(super) fn jump_list(open: CommandId) -> &'static [CommandId] {
         C::GoJourney => &[C::JourneyQuests, C::JourneyCabinet, C::JourneyForest, C::PomodoroToggle], // WS4
         C::GoArena => &[C::NewDebate, C::NewThoughtExperiment],
         C::GoTasks => &[C::MigrationReview],
+        C::GoRules => &[C::NewRule, C::PauseRules], // if-then posts
         C::GoSearch => &[C::SemanticSearch],
         _ => &[],
     }

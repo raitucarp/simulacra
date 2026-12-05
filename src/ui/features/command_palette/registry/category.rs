@@ -57,9 +57,9 @@ impl CommandId {
     /// The heading this command is listed under.
     pub const fn category(self) -> CommandCategory {
         match self {
-            C::GoTimeline | C::GoKnowledge | C::GoAgents | C::GoPersonas | C::GoMindGraph | C::GoReview | C::GoInsights | C::GoJournal | C::GoArena | C::GoTasks | C::GoSearch | C::GoJourney => K::Navigate,
+            C::GoTimeline | C::GoKnowledge | C::GoAgents | C::GoPersonas | C::GoMindGraph | C::GoReview | C::GoInsights | C::GoJournal | C::GoArena | C::GoTasks | C::GoRules | C::GoSearch | C::GoJourney => K::Navigate,
             C::OpenInbox | C::OpenCollection | C::ScheduledPosts | C::SwitchNetwork | C::SwitchPersona | C::ToggleSidebar | C::ToggleRightSidebar | C::OpenPalette | C::OpenCommands | C::SemanticSearch => K::Navigate,
-            C::NewThread | C::NewNote | C::NewVoiceNote | C::NewDrawing | C::ImportFile | C::NewAgent | C::CreateNetwork | C::NewJournalEntry | C::NewTimeCapsule => K::Create,
+            C::NewThread | C::NewNote | C::NewVoiceNote | C::NewDrawing | C::ImportFile | C::NewAgent | C::CreateNetwork | C::NewJournalEntry | C::NewTimeCapsule | C::NewRule => K::Create,
             C::NewDebate | C::NewThoughtExperiment | C::NewConnectionMap | C::ImageIdeas => K::Create,
             C::PinThread | C::BookmarkPost | C::FindSimilar | C::LearnPost | C::PostActions | C::ToggleOutline | C::ShowArgumentMap | C::DebateOpenThought | C::ExperimentOpenThought => K::Post,
             C::ResolveDuePredictions | C::OpenQuestions | C::SymbolKey => K::Thinking,
@@ -68,7 +68,7 @@ impl CommandId {
             C::InsightsOverview | C::InsightsNetwork | C::InsightsSets | C::InsightsSymmetry | C::InsightsCategories | C::InsightsEmbedding | C::InsightsActivity => K::Insights,
             C::InsightsCalibration | C::InsightsTensions | C::InsightsTimeline | C::InsightsDiversity | C::InsightsReadability => K::Insights,
             C::OpenDocs | C::SearchDocs => K::Docs, // WS6
-            C::OpenSettings | C::OpenAppearance | C::ShowShortcuts | C::ReplayWelcome | C::ScreenGuide | C::ShowGuides | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot => K::Settings,
+            C::OpenSettings | C::OpenAppearance | C::ShowShortcuts | C::ReplayWelcome | C::ScreenGuide | C::ShowGuides | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot | C::PauseRules => K::Settings,
         }
     }
 }

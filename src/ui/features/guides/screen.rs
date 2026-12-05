@@ -59,6 +59,7 @@ guide_screens! {
     Tasks => "tasks", GuideArt::Guide(GuideKey::Tasks), [I::ListChecks, I::Calendar, I::Check];
     MindGraph => "mind_graph", GuideArt::Spot(SpotKey::Connections), [I::Share2, I::Maximize2, I::ExternalLink];
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
+    Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 
@@ -84,6 +85,7 @@ impl GuideScreen {
             NavigationTab::Arena => Self::Arena,
             NavigationTab::Tasks => Self::Tasks,
             NavigationTab::Search => Self::Search,
+            NavigationTab::Rules => Self::Rules,
             _ => return None,
         })
     }

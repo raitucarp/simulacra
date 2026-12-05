@@ -32,6 +32,7 @@ pub mod sidebar_left;
 pub mod sidebar_right;
 pub mod symbols; // epic S
 pub mod tasks; // D9: the Tasks page
+pub mod rules; // if-then posts: the Rules screen
 pub mod search; // Q4: the Search page
 pub mod splash;
 pub mod thinking;

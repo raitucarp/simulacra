@@ -67,6 +67,7 @@ fn keep_entries(controls: &DataControls) -> Vec<MenuEntry> {
     keep.extend(super::state_menu::entry_submenu(controls).map(MenuEntry::from));
     keep.extend(super::idea_menu::repin_item(controls).map(MenuEntry::from));
     keep.extend(super::care_menu::distill_items(controls).map(MenuEntry::from));
+    keep.extend(super::rules_menu::rules_submenu(controls).map(MenuEntry::from)); // if-then posts
     keep
 }
 

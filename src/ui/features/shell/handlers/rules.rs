@@ -18,7 +18,7 @@ use std::collections::HashMap;
 
 impl AppView {
     /// The names of the collections each filed post is in.
-    fn filed_names(&self) -> HashMap<PostId, Vec<String>> {
+    pub(in crate::ui::features::shell) fn filed_names(&self) -> HashMap<PostId, Vec<String>> {
         let mut filed: HashMap<PostId, Vec<String>> = HashMap::new();
         for entry in &self.data.shelf.entries {
             let (ItemRef::Post(post), Some(collection)) = (&entry.item, self.state.library.collection(&entry.collection)) else { continue };
@@ -29,6 +29,10 @@ impl AppView {
 
     /// Runs the rules the latest changes set off (on render, once something was noted).
     pub(in crate::ui::features::shell) fn sync_rules(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let paused = self.state.preferences().agents.rules_paused;
+        if paused != self.state.rules.is_paused() {
+            self.state.rules.set_paused(paused);
+        }
         if !self.state.rules.has_pending() {
             return;
         }
@@ -80,6 +84,12 @@ impl AppView {
         self.data.shelf.entries.push(entry);
         self.state.note_filed(post, name);
         self.state.add_rule_undo(run, UndoStep::Unfile { post: post.clone(), collection: name.to_string() });
+    }
+
+    /// Takes `post` back out of the collection named `name` (a rule run being undone).
+    pub(in crate::ui::features::shell) fn unfile_for_rule(&mut self, post: &PostId, name: &str, cx: &mut Context<Self>) {
+        let Some(collection) = self.state.library.collection_by_name(&self.state.active_network_id, name).map(|c| c.id.clone()) else { return };
+        self.remove_entry(&collection, ItemRef::Post(post.clone()), cx);
     }
 
     /// The agents that may answer `ask`: the one it names, or every agent of the post's

@@ -66,6 +66,7 @@ const AGENTS: &[SettingsGroup] = &[
     group("autonomy", &[Field(F::Agents(Agt::AutonomousPosting)), Embedded(Pane::SchedulerStatus), Field(F::Agents(Agt::PostsPerHour)), Field(F::Agents(Agt::MaxConcurrent))]),
     group("quiet", &[Field(F::Agents(Agt::QuietHours)), Field(F::Agents(Agt::QuietStart)), Field(F::Agents(Agt::QuietEnd))]),
     group("replies", &[Field(F::Agents(Agt::ReplyDepthLimit))]),
+    group("rules", &[Field(F::Agents(Agt::RulesPaused))]), // if-then posts
 ];
 const SYMBOLS: &[SettingsGroup] = &[group("sets", &[Embedded(Pane::SymbolSets)])]; // S13
 const LICENCES: &[SettingsGroup] = &[group("icons", &[Embedded(Pane::Licences)])];

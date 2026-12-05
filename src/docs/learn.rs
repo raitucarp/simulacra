@@ -35,6 +35,7 @@ learn_topics! {
     Journey => "guides/journey",
     Arena => "guides/arena",
     Tasks => "guides/tasks",
+    Rules => "guides/rules",
     Search => "guides/search",
     // Empty states.
     Beliefs => "guides/thinking/agent-beliefs",

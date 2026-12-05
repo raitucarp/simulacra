@@ -12,3 +12,8 @@ pub const RULE_RUN: &str = "rule-run";
 pub const RULE_EDITOR: &str = "rule-editor";
 pub const RULE_TRY: &str = "rule-try";
 pub const RULE_SAVE: &str = "rule-save";
+pub const RULE_CANCEL: &str = "rule-cancel";
+/// The When chip; the editor's other chips are `rule-if-<n>-kind` and `rule-then-<n>-kind`.
+pub const RULE_WHEN: &str = "rule-when-kind";
+/// "Rules on this post" in the inspector.
+pub const RULE_INSPECTOR: &str = "inspector-rules";

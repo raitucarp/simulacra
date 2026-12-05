@@ -53,6 +53,7 @@ const sections: Record<string, Section> = {
   'guides/views': { illustration: 'empty/no_posts', level: 'comfortable' },
   'guides/views/finite-feed': { illustration: 'spot/calm', level: 'comfortable' },
   'guides/tasks': { illustration: 'settings/symbols', level: 'comfortable' },
+  'guides/rules': { illustration: 'guides/rules', level: 'beginner' },
   'guides/vault': { illustration: 'empty/vault_empty', level: 'comfortable' },
   'guides/vault/import': { illustration: 'import/drop', level: 'comfortable' },
   'guides/search': { illustration: 'empty/no_results', level: 'comfortable' },

@@ -70,7 +70,7 @@ pub(super) fn paused_note(theme: &ThemeTokens) -> Div {
 pub(super) fn render_list(view: &RulesView<'_>, theme: &ThemeTokens) -> Div {
     if view.rules.is_empty() {
         let empty = ArtState::titled(Illustration::empty(EmptyKey::NoRules), t!("rules.empty.title").to_string(), t!("rules.empty.hint").to_string());
-        return art_state(empty, theme).py(theme.section_gap);
+        return art_state(empty, theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Rules, theme)).py(theme.section_gap);
     }
     div().flex().flex_col().gap(theme.stack_gap).children(view.rules.iter().map(|row| rule_card(row, &view.on_event, theme)))
 }

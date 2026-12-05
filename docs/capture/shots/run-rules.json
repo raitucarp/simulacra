@@ -1,0 +1,309 @@
+[
+  {
+    "id": "rules-page",
+    "page": "guides/rules/index.mdx",
+    "subject": "The Rules screen on My rules: the title with \"6 rules\", Pause all and New rule, the My rules, Recipes and History tabs, and the rules as sentences, each with its switch (one off) and when it last ran.",
+    "actions": [
+      {
+        "do": "nav",
+        "tab": "rules"
+      },
+      {
+        "do": "wait"
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-page",
+        "of": "element",
+        "target": "rules-root",
+        "padding": 0
+      }
+    ],
+    "fixture": "rules"
+  },
+  {
+    "id": "rules-recipes",
+    "page": "guides/rules/recipes.mdx",
+    "subject": "The Recipes tab: the hint, then recipe cards with their picture, name, sentence and Use this.",
+    "actions": [
+      {
+        "do": "nav",
+        "tab": "rules"
+      },
+      {
+        "do": "click",
+        "role": "tab",
+        "label": "Recipes"
+      },
+      {
+        "do": "wait"
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-recipes",
+        "of": "element",
+        "target": "rules-root",
+        "padding": 0
+      }
+    ],
+    "fixture": "rules"
+  },
+  {
+    "id": "rules-editor",
+    "page": "guides/rules/write-a-rule.mdx",
+    "subject": "The editor filled from Answered questions get done: When Gets a reply from any agent, two conditions, Then Mark the question answered, the sentence it reads as, and Try it, Cancel and Save rule; then the When menu open in its three groups; then Try it naming the post and what it would do.",
+    "actions": [
+      {
+        "do": "nav",
+        "tab": "rules"
+      },
+      {
+        "do": "click",
+        "role": "tab",
+        "label": "Recipes"
+      },
+      {
+        "do": "click",
+        "role": "button",
+        "label": "Use this",
+        "index": 0
+      },
+      {
+        "do": "wait"
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-editor",
+        "of": "element",
+        "target": "rule-editor",
+        "padding": 8
+      },
+      {
+        "do": "click",
+        "target": "rule-when-kind"
+      },
+      {
+        "do": "wait",
+        "ms": 300
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-when-menu",
+        "of": "menu",
+        "padding": 12
+      },
+      {
+        "do": "key",
+        "keys": "escape"
+      },
+      {
+        "do": "wait",
+        "ms": 250
+      },
+      {
+        "do": "click",
+        "target": "rule-try"
+      },
+      {
+        "do": "wait",
+        "ms": 400
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-try",
+        "of": "element",
+        "target": "rule-editor",
+        "padding": 8
+      },
+      {
+        "do": "click",
+        "target": "rule-cancel"
+      },
+      {
+        "do": "wait",
+        "ms": 250
+      }
+    ],
+    "fixture": "rules"
+  },
+  {
+    "id": "rules-history",
+    "page": "guides/rules/history-and-undo.mdx",
+    "subject": "The History tab: three runs, newest first, each with its time, the rule, what it did, the post it ran on, and Undo.",
+    "actions": [
+      {
+        "do": "nav",
+        "tab": "rules"
+      },
+      {
+        "do": "click",
+        "role": "tab",
+        "label": "History"
+      },
+      {
+        "do": "wait"
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-history",
+        "of": "element",
+        "target": "rules-root",
+        "padding": 0
+      }
+    ],
+    "fixture": "rules"
+  },
+  {
+    "id": "rules-post-menu",
+    "page": "guides/rules/rules-on-one-post.mdx",
+    "subject": "The … menu of a post at Organize › When…then…: New rule for this post and, under Rules on this post, the rule that watches it.",
+    "actions": [
+      {
+        "do": "reveal",
+        "post": "demo_p36"
+      },
+      {
+        "do": "click",
+        "target": "post-overflow-btn-demo_p36",
+        "index": 0
+      },
+      {
+        "do": "hover",
+        "role": "menu_item",
+        "label": "Organize"
+      },
+      {
+        "do": "hover",
+        "role": "menu_item",
+        "label": "When…then…"
+      },
+      {
+        "do": "wait",
+        "ms": 300
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-post-menu",
+        "of": "menu",
+        "padding": 12
+      },
+      {
+        "do": "key",
+        "keys": "escape"
+      },
+      {
+        "do": "wait",
+        "ms": 250
+      },
+      {
+        "do": "key",
+        "keys": "escape"
+      },
+      {
+        "do": "wait",
+        "ms": 250
+      },
+      {
+        "do": "key",
+        "keys": "escape"
+      },
+      {
+        "do": "wait",
+        "ms": 250
+      }
+    ],
+    "fixture": "rules"
+  },
+  {
+    "id": "rules-inspector",
+    "page": "guides/rules/rules-on-one-post.mdx",
+    "subject": "Rules on this post in the inspector, under the focused post: the rule that watches it.",
+    "actions": [
+      {
+        "do": "reveal",
+        "post": "demo_p36"
+      },
+      {
+        "do": "wait"
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-inspector",
+        "of": "element",
+        "target": "inspector-rules",
+        "padding": 12
+      }
+    ],
+    "fixture": "rules"
+  },
+  {
+    "id": "rules-paused",
+    "page": "guides/rules/limits-and-safety.mdx",
+    "subject": "The Rules screen while paused: Resume all in place of Pause all, and the note that every rule is paused.",
+    "actions": [
+      {
+        "do": "nav",
+        "tab": "rules"
+      },
+      {
+        "do": "click",
+        "target": "rules-pause"
+      },
+      {
+        "do": "wait",
+        "ms": 600
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-paused",
+        "of": "element",
+        "target": "rules-root",
+        "padding": 0
+      },
+      {
+        "do": "click",
+        "target": "rules-pause"
+      },
+      {
+        "do": "wait",
+        "ms": 600
+      }
+    ],
+    "fixture": "rules"
+  },
+  {
+    "id": "rules-toast",
+    "page": "guides/rules/history-and-undo.mdx",
+    "subject": "The notice after a like set off a rule: Rule ran, the rule as a sentence, and Undo.",
+    "actions": [
+      {
+        "do": "reveal",
+        "post": "demo_p36"
+      },
+      {
+        "do": "click",
+        "target": "like-btn-demo_p36",
+        "index": 0
+      },
+      {
+        "do": "wait",
+        "ms": 900
+      },
+      {
+        "do": "snapshot",
+        "id": "rules-toast",
+        "of": "window"
+      },
+      {
+        "do": "click",
+        "target": "like-btn-demo_p36",
+        "index": 0
+      },
+      {
+        "do": "wait",
+        "ms": 400
+      }
+    ],
+    "fixture": "rules"
+  }
+]

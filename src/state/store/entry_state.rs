@@ -30,6 +30,8 @@ impl AppState {
         let mut edited = self.posts[position].clone();
         edited.extras.symbols = after;
         let revisions = self.post_revisions(id);
-        self.commit_version(edited, VersionStep { bump: Bump::Patch, note: String::new(), base: None }, &revisions, now)
+        let kept = self.commit_version(edited, VersionStep { bump: Bump::Patch, note: String::new(), base: None }, &revisions, now)?;
+        self.note_change(crate::domain::rules::Happening::StateChanged(to), id); // if-then posts
+        Ok(kept)
     }
 }

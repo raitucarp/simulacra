@@ -38,6 +38,17 @@ pub(super) struct VersionStep<'a> {
     pub base: Option<&'a Revision>,
 }
 
+/// Makes `edited` show the version after `step` from `current` (numbered among `revisions`)
+/// and returns the revision that keeps the version `current` showed.
+pub(super) fn next_version(current: &Post, edited: &mut Post, step: VersionStep<'_>, revisions: &[Revision], now: Timestamp) -> Revision {
+    let head = VersionHead::of(current.extras.head.as_ref(), revisions, current.created_at);
+    let taken: Vec<SemVer> = revisions.iter().filter_map(|r| r.version).chain([head.version]).collect();
+    let from = step.base.map_or_else(|| head.clone(), VersionHead::from_revision);
+    let next = VersionHead { id: RevisionId::generate(), version: from.next(step.bump, &taken), parent: Some(from.id), bump: Some(step.bump), note: step.note.trim().to_string(), edited_at: Some(now) };
+    edited.extras.head = Some(next);
+    Revision { record_json: PostRecord::of(current).to_json(), ..head.into_revision(RevisionSubject::Post(edited.id.clone()), &current.content, now) }
+}
+
 fn missing(id: &PostId) -> AppError {
     AppError::DatabaseError(format!("post '{id}' not found"))
 }
@@ -83,7 +94,9 @@ impl AppState {
         let step = VersionStep { bump: edit.bump.unwrap_or_else(|| Bump::between(from, &edit.content)), note: edit.note.clone(), base };
         let mut edited = edited_post(&post, &edit.content);
         look.apply(&mut edited);
-        self.commit_version(edited, step, &revisions, now).map(Some)
+        let kept = self.commit_version(edited, step, &revisions, now)?;
+        self.note_edit(id, &post.content); // if-then posts
+        Ok(Some(kept))
     }
 
     /// Replaces the text of the user's own post `id` as a new version with the suggested bump.
@@ -96,12 +109,7 @@ impl AppState {
     /// version it showed (numbered among `revisions`, every earlier version of the post).
     pub(super) fn commit_version(&mut self, mut edited: Post, step: VersionStep<'_>, revisions: &[Revision], now: Timestamp) -> Result<Revision> {
         let current = self.get_post(&edited.id).ok_or_else(|| missing(&edited.id))?;
-        let head = VersionHead::of(current.extras.head.as_ref(), revisions, current.created_at);
-        let taken: Vec<SemVer> = revisions.iter().filter_map(|r| r.version).chain([head.version]).collect();
-        let from = step.base.map_or_else(|| head.clone(), VersionHead::from_revision);
-        let next = VersionHead { id: RevisionId::generate(), version: from.next(step.bump, &taken), parent: Some(from.id), bump: Some(step.bump), note: step.note.trim().to_string(), edited_at: Some(now) };
-        let kept = Revision { record_json: PostRecord::of(current).to_json(), ..head.into_revision(RevisionSubject::Post(edited.id.clone()), &current.content, now) };
-        edited.extras.head = Some(next);
+        let kept = next_version(current, &mut edited, step, revisions, now);
         edited.extras.todo_state = current.extras.todo_state.carried(&current.content, &edited.content); // D6: ticks follow their items
         if let Some(ref db) = self.db {
             db.commit_post_version(edited.clone(), kept.clone(), None)?;

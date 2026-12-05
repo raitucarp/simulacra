@@ -84,6 +84,7 @@ mod post_actions_output;
 mod post_actions_run;
 mod post_expiry; // Y7
 mod post_lifecycle;
+mod rules; mod rules_report; // if-then posts
 mod post_menu;
 mod posts;
 mod preferences;

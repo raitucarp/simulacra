@@ -16,6 +16,7 @@ mod media;
 mod ops;
 mod search; // Q3
 mod reactions; // R1
+mod rules; // if-then posts
 mod review;
 mod thinking;
 #[cfg(test)]

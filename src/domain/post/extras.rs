@@ -108,6 +108,9 @@ pub struct PostExtras {
     /// N20: its text in the language the user is learning.
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "lenient::lenient")]
     pub translation: Option<Box<super::translation::Translation>>,
+    /// The rule that wrote this post (if-then posts).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub by_rule: Option<crate::domain::PostId>,
 }
 
 impl PostExtras {

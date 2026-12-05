@@ -46,7 +46,9 @@ impl AppState {
             return Err(AppError::EmptyContent);
         }
         self.posts[position].extras.answered = Some(Box::new(Answered { at: now, answer: answer.cloned() }));
-        self.save_question(position)
+        self.save_question(position)?;
+        self.note_change(crate::domain::rules::Happening::Answered, id); // if-then posts
+        Ok(())
     }
 
     /// Opens the user's answered question `id` again.

@@ -33,7 +33,7 @@ mod posts;
 mod posts_fts; mod revisions_fts; // Q1, Q6
 mod preferences;
 mod profiles;
-mod reactions; // R1
+mod reactions; mod rules_schema; // R1; if-then posts
 mod review;
 mod review_migration;
 mod review_schema;

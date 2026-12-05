@@ -45,7 +45,11 @@ impl AppState {
         if let Some(parent_id) = post.reply_to_id.clone() {
             self.increment_replies_count(&parent_id);
         }
+        let noted = self.rules.listening().then(|| post.clone()); // if-then posts
         self.insert_post_at_head(post);
+        if let Some(post) = noted {
+            self.note_new_post(&post, None);
+        }
         Ok(())
     }
 
@@ -79,7 +83,7 @@ impl AppState {
     /// Persists an agent reply, bumps its parent's reply counter and inserts it right after
     /// the parent (or at the head when the parent is unknown).
     pub fn insert_reply_after_parent(&mut self, reply: Post) -> Result<()> {
-        let reply = self.with_replied_version(self.without_agent_symbols(reply)); // S2: agents never carry symbols; V12
+        let (reply, cause) = self.claim_rule_reply(self.with_replied_version(self.without_agent_symbols(reply))); // S2: agents never carry symbols; V12; if-then posts
         if let Some(ref db) = self.db {
             db.save_post(&reply)?;
         }
@@ -87,7 +91,11 @@ impl AppState {
         if let Some(parent_id) = reply.reply_to_id.clone().filter(|_| parent_position.is_some()) {
             self.increment_replies_count(&parent_id);
         }
+        let noted = self.rules.listening().then(|| reply.clone());
         self.insert_post_at(parent_position.map_or(0, |idx| idx + 1), reply);
+        if let Some(reply) = noted {
+            self.note_new_post(&reply, cause);
+        }
         Ok(())
     }
 

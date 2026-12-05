@@ -24,6 +24,8 @@ pub(super) struct StoreData {
     pub trending: Vec<TrendingTopic>,
     /// Emoji reactions and claps (epic R).
     pub reactions: ReactionBook,
+    /// What rules did (if-then posts).
+    pub rule_runs: Vec<crate::domain::rules::RuleRun>,
 }
 
 impl StoreData {
@@ -38,6 +40,7 @@ impl StoreData {
             library: db.load_library().unwrap_or_default(),
             trending: db.load_trending()?,
             reactions: db.load_reactions().map(ReactionBook::from_rows).unwrap_or_default(),
+            rule_runs: db.load_rule_runs().unwrap_or_default(),
         })
     }
 
@@ -54,6 +57,7 @@ impl StoreData {
             library: seed_library(),
             trending: seed_trending(),
             reactions: ReactionBook::default(),
+            rule_runs: Vec::new(),
         }
     }
 
@@ -83,7 +87,8 @@ impl AppState {
         settings: StoredSettings,
         db: Option<Vault>,
     ) -> Self {
-        let (scheduled, posts) = data.posts.into_iter().partition(|post| post.lifecycle.is_scheduled());
+        let (rules, posts): (Vec<Post>, Vec<Post>) = data.posts.into_iter().partition(|post| post.kind.rule().is_some());
+        let (scheduled, posts) = posts.into_iter().partition(|post| post.lifecycle.is_scheduled());
         Self {
             networks: data.networks,
             active_network_id,
@@ -109,6 +114,7 @@ impl AppState {
             media: Default::default(),
             engagement: 0,
             reactions: data.reactions,
+            rules: super::RuleBook::new(rules, data.rule_runs),
         }
     }
 }

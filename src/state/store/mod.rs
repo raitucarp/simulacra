@@ -34,7 +34,7 @@ mod forge_autosave;
 mod identities;
 mod profile_create;
 mod profiles;
-mod reactions; // epic R
+mod reactions; mod rules; // epic R; if-then posts
 mod reposts;
 mod revisions; // sb F2
 mod post_versions; mod post_heads; // V3, V4, V9
@@ -64,7 +64,7 @@ pub use post_versions::PostEdit;
 pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS};
 pub use threads::{ThreadAnchor, ThreadDraft}; pub use locked::seal_thread;
 pub use todos::toggled; pub use reminders::DueReminder; pub use delegations::DelegationJob;
-pub use wikilinks::WikilinkTarget;
+pub use wikilinks::WikilinkTarget; pub use rules::{DueRule, RuleAsk, RuleBook, RuleOutcome, ShellStep};
 
 use crate::domain::{GroundingDocument, Network, NetworkId, Post, Profile, ProfileId, TrendingTopic};
 use crate::storage::Vault;
@@ -140,7 +140,7 @@ pub struct AppState {
     /// post index revision does not change for them).
     pub engagement: u64,
     /// Emoji reactions and claps of every post (epic R), saved as they change.
-    pub reactions: crate::domain::reaction::ReactionBook,
+    pub reactions: crate::domain::reaction::ReactionBook, pub rules: RuleBook, // if-then posts: the rule posts (off the timeline) and their runs
 }
 
 impl Default for AppState {

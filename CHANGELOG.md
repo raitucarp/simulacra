@@ -9,10 +9,10 @@ second number and fixes alone raise the third.
 
 ### Added
 
-- **Two new styles to download:** 3D clay (soft modelling clay with rounded forms) and Cozy
-  (hand-painted, warm and muted). Find them under Settings > Appearance > Illustrations, in the
-  list of downloads. Each is about 12 MB; drawings a style does not have yet keep the Classic
-  style.
+- **Three new styles to download:** 3D clay (soft modelling clay with rounded forms), Cozy
+  (hand-painted, warm and muted) and Isometric (small 3D objects seen from above at an angle, in
+  clean flat colours). Find them under Settings > Appearance > Illustrations, in the list of
+  downloads. Each is about 12 MB; drawings a style does not have yet keep the Classic style.
 
 ### Fixed
 
@@ -23,7 +23,7 @@ second number and fixes alone raise the third.
 ### Changed
 
 - **More of every avatar in Flat:** eyes, brows, mouths, glasses, crowns, glows and more now line
-  up with the rest of the face, so 959 of 975 drawings have a Flat version (was 898). The few
+  up with the rest of the face, so 972 of 975 drawings have a Flat version (was 898). The few
   parts still missing keep the Classic style.
 
 ## [0.4.0] - 2026-12-02

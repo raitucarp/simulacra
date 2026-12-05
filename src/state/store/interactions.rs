@@ -59,12 +59,17 @@ impl AppState {
         let post_id = &self.action_target(post_id);
         let post = self.post_position(post_id).and_then(|idx| self.posts.get_mut(idx));
 
+        let mut liked = false;
         if let Some(post) = post {
             post.toggle_like();
+            liked = post.is_liked;
             self.engagement += 1;
             if let Some(ref db) = self.db {
                 let _ = db.update_post_like(post_id, post.likes, post.is_liked);
             }
+        }
+        if liked {
+            self.note_change(crate::domain::rules::Happening::Liked, post_id); // if-then posts
         }
     }
 }

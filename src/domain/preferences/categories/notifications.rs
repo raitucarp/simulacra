@@ -14,6 +14,8 @@ pub enum ToastKind {
     AgentActivity,
     /// A to-do came due (D10).
     DueReminder,
+    /// A rule ran (if-then posts).
+    RuleRan,
 }
 
 /// Toast preferences.
@@ -28,11 +30,13 @@ pub struct NotificationPrefs {
     pub agent_activity: bool,
     /// To-dos due today or overdue (D10).
     pub due_reminders: bool,
+    /// A rule ran (if-then posts).
+    pub rule_runs: bool,
 }
 
 impl Default for NotificationPrefs {
     fn default() -> Self {
-        Self { toasts: true, confirmations: true, ai_failures: true, agent_activity: false, due_reminders: true }
+        Self { toasts: true, confirmations: true, ai_failures: true, agent_activity: false, due_reminders: true, rule_runs: true }
     }
 }
 
@@ -50,6 +54,7 @@ impl NotificationPrefs {
                 ToastKind::AiFailure => self.ai_failures,
                 ToastKind::AgentActivity => self.agent_activity,
                 ToastKind::DueReminder => self.due_reminders,
+                ToastKind::RuleRan => self.rule_runs,
             }
     }
 }

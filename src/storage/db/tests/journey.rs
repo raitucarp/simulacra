@@ -80,6 +80,6 @@ fn an_older_vault_gains_the_tables() {
     db.conn.execute_batch("DROP TABLE journey_events; DROP TABLE journey_badges; DROP TABLE journey_quests; DROP TABLE journey_profile; DROP TABLE pomodoro_cycles; PRAGMA user_version = 10;").expect("an old vault");
     db.init_schema().expect("migrates");
     assert_eq!(db.schema_version().expect("version"), LATEST_VERSION);
-    assert_eq!(LATEST_VERSION, JOURNEY_VERSION);
+    assert!(LATEST_VERSION >= JOURNEY_VERSION);
     assert_eq!(db.load_journey().expect("load"), JourneyRows::default());
 }

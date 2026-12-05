@@ -112,6 +112,7 @@ impl AppView {
         }
         self.data.shelf.entries.push(entry);
         let name = self.state.library.collection(collection).map(|c| c.name.clone()).unwrap_or_default();
+        self.state.note_filed(id, &name); // if-then posts
         let note = Notification::success(rust_i18n::t!("data.saved.added", name = name).to_string());
         self.toast(ToastKind::Confirmation, note, window, cx);
     }

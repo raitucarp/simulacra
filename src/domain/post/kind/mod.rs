@@ -21,6 +21,8 @@ keyed_enum! {
         Feeling => "feeling",
         /// A question put to the network.
         Question => "question",
+        /// An if-then rule (kept off the timeline).
+        Rule => "rule",
     }
 }
 
@@ -35,6 +37,8 @@ pub enum PostKind {
     Feeling { emojis: Vec<String>, intensity: Intensity, note: String },
     /// A question put to the network.
     Question,
+    /// An if-then rule: when something happens to posts, do something with posts.
+    Rule(Box<crate::domain::rules::RuleSpec>),
 }
 
 impl PostKind {
@@ -44,6 +48,7 @@ impl PostKind {
             Self::Standard => KindKey::Standard,
             Self::Feeling { .. } => KindKey::Feeling,
             Self::Question => KindKey::Question,
+            Self::Rule(_) => KindKey::Rule,
         }
     }
 
@@ -82,10 +87,19 @@ impl PostKind {
             KindKey::Standard => Self::Standard,
             KindKey::Question => Self::Question,
             KindKey::Feeling => wire::feeling_from_json(payload),
+            KindKey::Rule => wire::rule_from_json(payload),
         }
     }
 
-    /// What `posts.kind_json` stores: a feeling's emojis, intensity and note; empty otherwise.
+    /// The rule a rule post says.
+    pub fn rule(&self) -> Option<&crate::domain::rules::RuleSpec> {
+        match self {
+            Self::Rule(spec) => Some(spec),
+            _ => None,
+        }
+    }
+
+    /// What `posts.kind_json` stores: a feeling's emojis, intensity and note, or a rule; empty otherwise.
     pub fn payload_json(&self) -> String {
         wire::payload_json(self)
     }

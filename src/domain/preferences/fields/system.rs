@@ -39,7 +39,7 @@ impl PrivacyField {
 category_fields! {
     /// A Notifications preference.
     NotificationField {
-        Toasts => "toasts", Confirmations => "confirmations", AiFailures => "ai_failures", AgentActivity => "agent_activity", DueReminders => "due_reminders",
+        Toasts => "toasts", Confirmations => "confirmations", AiFailures => "ai_failures", AgentActivity => "agent_activity", DueReminders => "due_reminders", RuleRuns => "rule_runs",
     }
 }
 
@@ -55,6 +55,7 @@ impl NotificationField {
             Self::AiFailures => prefs.ai_failures,
             Self::AgentActivity => prefs.agent_activity,
             Self::DueReminders => prefs.due_reminders,
+            Self::RuleRuns => prefs.rule_runs,
         })
     }
 
@@ -65,6 +66,7 @@ impl NotificationField {
             Self::AiFailures => NotificationPrefs { ai_failures: toggle(value, prefs.ai_failures), ..prefs },
             Self::AgentActivity => NotificationPrefs { agent_activity: toggle(value, prefs.agent_activity), ..prefs },
             Self::DueReminders => NotificationPrefs { due_reminders: toggle(value, prefs.due_reminders), ..prefs },
+            Self::RuleRuns => NotificationPrefs { rule_runs: toggle(value, prefs.rule_runs), ..prefs },
         }
     }
 }

@@ -32,6 +32,9 @@ impl AppState {
             db.save_post(&self.posts[position])?;
         }
         self.index.listing_changed();
+        if let Some(stage) = maturity {
+            self.note_change(crate::domain::rules::Happening::GardenReached(stage), id); // if-then posts
+        }
         Ok(true)
     }
 

@@ -15,6 +15,7 @@ mod posts_fts;
 mod revisions_fts; // Q6
 mod preferences;
 mod reactions;
+mod rules; // if-then posts
 mod review;
 mod revision_chain;
 mod revision_heads; // V3

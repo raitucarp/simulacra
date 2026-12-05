@@ -9,6 +9,7 @@ use super::journey_schema::JOURNEY_VERSION;
 use super::review_migration::REVIEW_ITEMS_VERSION;
 use super::posts_fts::POSTS_FTS_VERSION;
 use super::reactions::REACTIONS_VERSION;
+use super::rules_schema::RULES_VERSION;
 use super::revision_chain::REVISION_CHAIN_VERSION;
 use super::revision_heads::REVISION_HEADS_VERSION;
 use super::revisions_fts::REVISIONS_FTS_VERSION;
@@ -26,7 +27,7 @@ pub(super) const CATALOGUE_VERSION: i64 = 2;
 type MigrationStep = fn(&Database) -> Result<()>;
 
 /// Every versioned migration, in ascending version order.
-const MIGRATIONS: [(i64, MigrationStep); 10] = [
+const MIGRATIONS: [(i64, MigrationStep); 11] = [
     (AUTHOR_ID_VERSION, Database::migrate_author_ids),
     (CATALOGUE_VERSION, Database::migrate_catalogue_records),
     (EMBEDDING_MODEL_VERSION, Database::migrate_embedding_model),
@@ -37,6 +38,7 @@ const MIGRATIONS: [(i64, MigrationStep); 10] = [
     (REVISION_HEADS_VERSION, Database::migrate_revision_heads),
     (REVISIONS_FTS_VERSION, Database::migrate_revisions_index), // Q6
     (JOURNEY_VERSION, Database::migrate_journey_tables), // WS4
+    (RULES_VERSION, Database::migrate_rules_tables), // if-then posts
 ];
 
 /// The version a fully migrated vault is at.

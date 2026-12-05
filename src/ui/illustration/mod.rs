@@ -38,7 +38,7 @@ pub mod template;
 pub use active::{active_palette, forget_illustrations, set_active_palette, with_active_cache};
 pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
-pub use guide_keys::GuideKey;
+pub use guide_keys::{GuideKey, RecipeArt};
 pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 pub use pack::{active_pack_id, configure_packs, set_active_pack, RasterPack};

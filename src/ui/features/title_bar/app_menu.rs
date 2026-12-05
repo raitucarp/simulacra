@@ -43,7 +43,7 @@ fn shown(ids: &[CommandId], journey: bool) -> Vec<CommandId> {
 }
 
 fn go(journey: bool) -> Submenu {
-    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks];
+    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks, C::GoRules];
     let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
         .section(named("menus.app.places", &places))
@@ -60,6 +60,7 @@ fn tools(journey: bool) -> Submenu {
         .section(search)
         .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas]))
         .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]))
+        .section(section(Some("nav.rules"), &[C::NewRule, C::PauseRules]))
         .section(section(Some("palette.category.journey"), &journey_tools)); // WS4
     submenu("app.tools", "menus.app.tools", LucideIcon::Puzzle, spec)
 }

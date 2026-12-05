@@ -10,14 +10,14 @@ category_fields! {
     AgentField {
         AutonomousPosting => "autonomous_posting", PostsPerHour => "posts_per_hour", QuietHours => "quiet_hours",
         QuietStart => "quiet_start", QuietEnd => "quiet_end", MaxConcurrent => "max_concurrent",
-        ReplyDepthLimit => "reply_depth_limit",
+        ReplyDepthLimit => "reply_depth_limit", RulesPaused => "rules_paused",
     }
 }
 
 impl AgentField {
     pub fn kind(self) -> FieldKind {
         match self {
-            Self::AutonomousPosting | Self::QuietHours => FieldKind::Toggle,
+            Self::AutonomousPosting | Self::QuietHours | Self::RulesPaused => FieldKind::Toggle,
             Self::PostsPerHour => number(POSTS_PER_HOUR, NumberUnit::Posts),
             Self::QuietStart | Self::QuietEnd => number(HOUR_OF_DAY, NumberUnit::Hour),
             Self::MaxConcurrent => number(MAX_CONCURRENT, NumberUnit::Generations),
@@ -34,6 +34,7 @@ impl AgentField {
             Self::QuietEnd => number_value(prefs.quiet_end),
             Self::MaxConcurrent => number_value(prefs.max_concurrent),
             Self::ReplyDepthLimit => number_value(prefs.reply_depth_limit),
+            Self::RulesPaused => SettingValue::Toggle(prefs.rules_paused),
         }
     }
 
@@ -46,6 +47,7 @@ impl AgentField {
             Self::QuietEnd => AgentPrefs { quiet_end: count(value, prefs.quiet_end), ..prefs },
             Self::MaxConcurrent => AgentPrefs { max_concurrent: count(value, prefs.max_concurrent), ..prefs },
             Self::ReplyDepthLimit => AgentPrefs { reply_depth_limit: count(value, prefs.reply_depth_limit), ..prefs },
+            Self::RulesPaused => AgentPrefs { rules_paused: toggle(value, prefs.rules_paused), ..prefs },
         }
     }
 }

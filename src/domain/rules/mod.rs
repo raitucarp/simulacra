@@ -30,5 +30,6 @@ pub use evaluate::Rule;
 pub use event::{ActorKind, Happening, PostEvent, RuleCause, MAX_CHAIN};
 pub use facts::{plain_tag, PostFacts};
 pub use recipes::RecipeKey;
+pub use template::title_of;
 pub use run::{RuleRun, RunLog, UndoStep};
 pub use spec::{Actor, Condition, KindIs, Repeat, RuleAction, RuleLimits, RuleScope, RuleSpec, Trigger};

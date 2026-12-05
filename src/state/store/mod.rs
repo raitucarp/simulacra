@@ -93,7 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
-    Docs, // The in-app documentation (WS6).
+    Docs, Rules, // The in-app documentation (WS6); if-then posts.
 }
 
 /// Application state container.

@@ -25,6 +25,7 @@ impl AppView {
             CommandId::GoPersonas => self.select_nav(NavigationTab::PersonaLab, window, cx),
             CommandId::GoMindGraph => self.select_nav(NavigationTab::MindGraph, window, cx),
             CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), // D9, Q4
+            CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), // if-then posts
             CommandId::NewThread => self.new_thread(window, cx),
             CommandId::NewNote => self.open_quick_capture(window, cx),
             CommandId::ImportFile => self.pick_import_files(window, cx),
@@ -35,8 +36,7 @@ impl AppView {
             CommandId::SwitchPersona => self.switch_persona(window, cx),
             CommandId::PinThread => self.pin_open_thread(window, cx),
             CommandId::OpenSettings => self.open_settings_tab(SettingsTab::General, window, cx), CommandId::OpenAppearance => self.open_settings_tab(SettingsTab::Appearance, window, cx),
-            CommandId::ToggleSidebar => self.toggle_left_sidebar(window, cx),
-            CommandId::ToggleRightSidebar => self.toggle_right_sidebar(window, cx),
+            CommandId::ToggleSidebar => self.toggle_left_sidebar(window, cx), CommandId::ToggleRightSidebar => self.toggle_right_sidebar(window, cx),
             CommandId::ShowShortcuts => self.toggle_shortcut_sheet(window, cx),
             CommandId::OpenPalette => self.open_palette(PaletteMode::Everything, window, cx),
             CommandId::OpenCommands => self.open_palette(PaletteMode::Commands, window, cx),
@@ -53,6 +53,15 @@ impl AppView {
             CommandId::GoJourney | CommandId::JourneyQuests | CommandId::JourneyCabinet | CommandId::JourneyForest | CommandId::PomodoroToggle | CommandId::PomodoroSkip | CommandId::PomodoroVoid => self.run_journey_command(id, window, cx), // WS4
             CommandId::GoJournal | CommandId::NewJournalEntry | CommandId::LogMood | CommandId::StartFocus | CommandId::NewTimeCapsule => self.open_journal(id, window, cx),
             CommandId::InsightsCalibration | CommandId::InsightsTensions | CommandId::ResolveDuePredictions | CommandId::ShowArgumentMap => self.run_thinking_command(id, window, cx), CommandId::GoArena | CommandId::NewDebate | CommandId::NewThoughtExperiment | CommandId::DebateOpenThought | CommandId::ExperimentOpenThought => self.open_arena(id, window, cx), // sb F1
+        }
+    }
+
+    /// The Rules screen's commands (if-then posts).
+    fn run_rules_command(&mut self, id: CommandId, window: &mut Window, cx: &mut Context<Self>) {
+        match id {
+            CommandId::NewRule => self.new_rule(None, window, cx),
+            CommandId::PauseRules => self.toggle_rules_pause(window, cx),
+            _ => self.select_nav(NavigationTab::Rules, window, cx),
         }
     }
 

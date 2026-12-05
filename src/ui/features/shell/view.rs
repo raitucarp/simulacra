@@ -93,6 +93,8 @@ pub struct AppView {
     pub spend: super::spend_host::SpendHost,
     /// D9: what the Tasks page is narrowed to.
     pub tasks: super::tasks_host::TasksHost,
+    /// If-then posts: the Rules screen's tab and the rule being written.
+    pub rules: super::rules_host::RulesHost,
     /// Q4: the Search page, made when it first opens.
     pub search: Option<super::search_host::SearchHost>,
     /// WS6: the docs screen, made when it first opens.

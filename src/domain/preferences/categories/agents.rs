@@ -33,6 +33,8 @@ pub struct AgentPrefs {
     pub max_concurrent: u32,
     /// Consumed by a later wave.
     pub reply_depth_limit: u32,
+    /// If-then posts: every rule waits while this is on.
+    pub rules_paused: bool,
 }
 
 impl Default for AgentPrefs {
@@ -45,6 +47,7 @@ impl Default for AgentPrefs {
             quiet_end: DEFAULT_QUIET_END,
             max_concurrent: DEFAULT_MAX_CONCURRENT,
             reply_depth_limit: DEFAULT_REPLY_DEPTH,
+            rules_paused: false,
         }
     }
 }

@@ -269,9 +269,23 @@ jobs:
           The installers are not code-signed yet. On Windows, SmartScreen may ask you to confirm ("More info" → "Run anyway").
           On macOS, right-click the app and choose Open the first time.
           NOTES
-          gh release create "$RELEASE_TAG" dist/* \
-            --repo "$GITHUB_REPOSITORY" \
-            --verify-tag \
-            --title "Simulacra $RELEASE_TAG" \
-            --notes-file "$RUNNER_TEMP/notes.md" \
-            --generate-notes
+          # A published release cannot take more files, so extra ones (such as illustration
+          # packs) go on a draft for the tag first; the draft is then filled and published.
+          draft=$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null || echo none)
+          if [ "$draft" = true ]; then
+            gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$RELEASE_TAG" --jq .body >> "$RUNNER_TEMP/notes.md"
+            gh release upload "$RELEASE_TAG" dist/* --repo "$GITHUB_REPOSITORY"
+            gh release edit "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "Simulacra $RELEASE_TAG" \
+              --notes-file "$RUNNER_TEMP/notes.md" \
+              --draft=false --latest
+          elif [ "$draft" = none ]; then
+            gh release create "$RELEASE_TAG" dist/* \
+              --repo "$GITHUB_REPOSITORY" \
+              --verify-tag \
+              --title "Simulacra $RELEASE_TAG" \
+              --notes-file "$RUNNER_TEMP/notes.md" \
+              --generate-notes
+          else
+            echo "::error::$RELEASE_TAG is already published"; exit 1
+          fi

@@ -489,7 +489,7 @@
     "chronotype/night_owl_insomniac": {
       "file": "chronotype/night_owl_insomniac.webp",
       "height": 240,
-      "sha256": "23905d4ce373bca377967bce590c842b331ef35e8ae755bd2c4da19079f44cd7",
+      "sha256": "6abc4a6c8ab723d864599b5a0c323d9e74b672dd15b52b997b2db80150501f09",
       "width": 320
     },
     "chronotype/twilight_contemplative": {
@@ -1290,6 +1290,12 @@
       "sha256": "0a413aa1463a42cb1496b1e70ed03132e35bc7472eb2478297d8412566b44208",
       "width": 512
     },
+    "forms/abstraction/accessory/glasses": {
+      "file": "forms/abstraction/accessory/glasses.webp",
+      "height": 512,
+      "sha256": "0521c7ad599ebb81e297ecf283061f5029fe43d0d637f7a69a4b84224c99d278",
+      "width": 512
+    },
     "forms/abstraction/accessory/laurel": {
       "file": "forms/abstraction/accessory/laurel.webp",
       "height": 512,
@@ -1300,6 +1306,12 @@
       "file": "forms/abstraction/accessory/quill.webp",
       "height": 512,
       "sha256": "5a887b99eae6a0e5882bf4418ca8377ffd78f49708c0344491d68d3755d5b912",
+      "width": 512
+    },
+    "forms/abstraction/aura/halo": {
+      "file": "forms/abstraction/aura/halo.webp",
+      "height": 512,
+      "sha256": "bd747cd8ef1711ebf64998ff8022d810465ccd2ce83364502872efe8b7975cdc",
       "width": 512
     },
     "forms/abstraction/aura/orbit": {
@@ -1348,6 +1360,12 @@
       "file": "forms/abstraction/body/memory.webp",
       "height": 512,
       "sha256": "d4a8af2fff1db846cd530db09df89b6bbee3860f1cd0b6efd066fb8eeceeac70",
+      "width": 512
+    },
+    "forms/abstraction/body/number": {
+      "file": "forms/abstraction/body/number.webp",
+      "height": 512,
+      "sha256": "2b3ee72e794beffbcf4040a2eabb36abb12f9a50c9c98021b3ad7acccec97ef4",
       "width": 512
     },
     "forms/abstraction/body/silence": {
@@ -2052,6 +2070,18 @@
       "sha256": "cb8cdb46c681ac272f627f52f722a05bde2223f3e617616e75569a6e153e82db",
       "width": 512
     },
+    "forms/place/body/harbor": {
+      "file": "forms/place/body/harbor.webp",
+      "height": 512,
+      "sha256": "9d69099ef8565e314020869145e9f4409dd6c9ec07a5bdbbc59cc5b618acda82",
+      "width": 512
+    },
+    "forms/place/body/island": {
+      "file": "forms/place/body/island.webp",
+      "height": 512,
+      "sha256": "9a9506d79756720c494db8e56344fe6f960e6ef96197082440a5d7eb02b3737d",
+      "width": 512
+    },
     "forms/place/body/library": {
       "file": "forms/place/body/library.webp",
       "height": 512,
@@ -2304,10 +2334,22 @@
       "sha256": "ff670a0b61baf17a2373cf7cac1a6ee12afa0b8fb9485a01ea816f9735ca7e72",
       "width": 512
     },
+    "forms/shared/eyes/happy": {
+      "file": "forms/shared/eyes/happy.webp",
+      "height": 512,
+      "sha256": "d3695adf964f7812dd3df9a8c3aa5ed4cdd7a1a9398797ae4a7736d14d41a042",
+      "width": 512
+    },
     "forms/shared/eyes/round": {
       "file": "forms/shared/eyes/round.webp",
       "height": 512,
       "sha256": "269fc60e26ff8837723645dd4ff1364df5f7cff70a4531c031ad1a3b47b982b3",
+      "width": 512
+    },
+    "forms/shared/eyes/sleepy": {
+      "file": "forms/shared/eyes/sleepy.webp",
+      "height": 512,
+      "sha256": "6931bda758f0f1d94a9ef1daa3fab4ec2659dbd65d3e410015b93ce181546c76",
       "width": 512
     },
     "forms/shared/eyes/wide": {
@@ -3525,7 +3567,7 @@
     "journey/trophies/cartographer": {
       "file": "journey/trophies/cartographer.webp",
       "height": 256,
-      "sha256": "6009f4b41176818aa505d9313fec8245de9c64473fe03b65717806989bc6ccbe",
+      "sha256": "349fac43da645e43cad0076ec0f7a10ae7c8d6348a1924103689cd912b2fbbe7",
       "width": 256
     },
     "journey/trophies/changed_mind": {
@@ -3537,7 +3579,7 @@
     "journey/trophies/crossroads": {
       "file": "journey/trophies/crossroads.webp",
       "height": 256,
-      "sha256": "0e1337f741804961baea57c42ba1c24cb4e43e34407026872f4c122833231f9b",
+      "sha256": "b3ac3ffffc55b2da1f39c0cdafd9611a867f29cd21c75d938eeb22f775d0b08b",
       "width": 256
     },
     "journey/trophies/evergreen_keeper": {
@@ -4458,6 +4500,12 @@
       "sha256": "8c89e4a862a1f013f02d59544525b481fad0e8d2b3395a36581684b1a0eeb8ee",
       "width": 512
     },
+    "portrait/accessory/laurel": {
+      "file": "portrait/accessory/laurel.webp",
+      "height": 512,
+      "sha256": "8af2145c75ba0d05085f5e389c840e58a3bbdeeaeebe883df18cee0b8f0043cd",
+      "width": 512
+    },
     "portrait/accessory/monocle": {
       "file": "portrait/accessory/monocle.webp",
       "height": 512,
@@ -4512,6 +4560,12 @@
       "sha256": "c932dec87b451390c121e1b212ab40905e18fb7701bf2bf3c84d8f15a9a1e4a1",
       "width": 512
     },
+    "portrait/brows/bushy": {
+      "file": "portrait/brows/bushy.webp",
+      "height": 512,
+      "sha256": "c5ab6fd2e2de00ec9f577c8b56ddab60166f0c52627e8ad14d8ccec8b2be8a8f",
+      "width": 512
+    },
     "portrait/brows/furrowed": {
       "file": "portrait/brows/furrowed.webp",
       "height": 512,
@@ -4554,10 +4608,22 @@
       "sha256": "f61a90022d31a541568f3d0cfe4c6ceb91915db01cc211f804eadd1629a1094d",
       "width": 512
     },
+    "portrait/eyes/narrow": {
+      "file": "portrait/eyes/narrow.webp",
+      "height": 512,
+      "sha256": "f6d9ddd9d9f2d86af41224e9cd331b15478224f58ad9ceadbb863670ec83466a",
+      "width": 512
+    },
     "portrait/eyes/round": {
       "file": "portrait/eyes/round.webp",
       "height": 512,
       "sha256": "fcd3dc6fee5d631455a7f5a7b5ab3d84786adc0d3fddbddc8438a9d332ad8602",
+      "width": 512
+    },
+    "portrait/eyes/sleepy": {
+      "file": "portrait/eyes/sleepy.webp",
+      "height": 512,
+      "sha256": "38057e7d08ecdf106bc7bec6a92e3a094387813dcec4d6e5c60ad8125a2e5240",
       "width": 512
     },
     "portrait/eyes/wide": {
@@ -4644,6 +4710,12 @@
       "sha256": "64edf74df52acae295a303ccf3e278952d99126ae6e5b12d1bff7541a2007891",
       "width": 512
     },
+    "portrait/hair/long": {
+      "file": "portrait/hair/long.webp",
+      "height": 512,
+      "sha256": "4b01a051001f8046400dbb576024ddfb911e7f1471ff1547a99d91b98a33f6aa",
+      "width": 512
+    },
     "portrait/hair/ponytail": {
       "file": "portrait/hair/ponytail.webp",
       "height": 512,
@@ -4666,6 +4738,12 @@
       "file": "portrait/hair/wavy.webp",
       "height": 512,
       "sha256": "03411d9758ce3ebf3b0e5f62771c9a0bfe6000865d28cb096735eff612be05be",
+      "width": 512
+    },
+    "portrait/mouth/cat": {
+      "file": "portrait/mouth/cat.webp",
+      "height": 512,
+      "sha256": "7326a624ffc23f07db21f2e3d3401a3e8ef0414aa595735eed785728befc4168",
       "width": 512
     },
     "portrait/mouth/frown": {

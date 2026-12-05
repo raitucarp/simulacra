@@ -7,8 +7,8 @@
       "description": "Matte modeling clay with chunky rounded forms and soft studio light.",
       "version": "1.0.0",
       "url": "https://github.com/raitucarp/simulacra/releases/download/v0.4.1/clay3d-1.0.0.simpack",
-      "sha256": "9d8ee1833787d3a97a2dd0642a2fe110cce65f350d9107dc11240d1c2b1819e6",
-      "bytes": 11282824
+      "sha256": "1e105a832c63e1db7cfea100d183a7534e0106b667c271859d39315f1cf2b931",
+      "bytes": 11499604
     },
     {
       "id": "cozy",
@@ -16,8 +16,17 @@
       "description": "Hand-painted gouache with soft brush grain and warm, muted colors.",
       "version": "1.0.0",
       "url": "https://github.com/raitucarp/simulacra/releases/download/v0.4.1/cozy-1.0.0.simpack",
-      "sha256": "ade327b96e0a26f9946c006e71bf5030738a126c850a033a0ad1295e3b7d60a0",
-      "bytes": 11988772
+      "sha256": "aec43eadd42f85bb69916a1cd0ffe6bbfe90a223aed44303f93b59fb4b758db4",
+      "bytes": 12255595
+    },
+    {
+      "id": "isometric",
+      "name": "Isometric",
+      "description": "Small solid objects seen from above at an angle, in clean flat colors with crisp outlines.",
+      "version": "1.0.0",
+      "url": "https://github.com/raitucarp/simulacra/releases/download/v0.4.1/isometric-1.0.0.simpack",
+      "sha256": "31565ce3eafdd700822d385e7930529bf666fee4c836e46de407fcc171ce90b1",
+      "bytes": 12877643
     }
   ]
 }

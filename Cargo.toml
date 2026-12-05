@@ -71,7 +71,7 @@ encoding_rs = "0.8"
 # already in the graph through reqwest and gpui, with the same features).
 url = "2"
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
-resvg = { version = "0.49.0", optional = true } # codegen only: contact-sheet labels of docs-capture (the same resvg the tests use)
+resvg = { version = "0.50.0", optional = true } # codegen only: contact-sheet labels of docs-capture (the same resvg the tests use)
 # codegen only: the screenshots as lossless WebP at the most effort (libwebp, statically linked;
 # about a fifth smaller than the `image` crate's encoder). Used directly rather than through the `webp` crate, whose dependency turns on the default
 # `parallel` feature, i.e. `cc/parallel`, and so rebuilds every C-backed crate for codegen builds.
@@ -108,7 +108,7 @@ raw-window-handle = "0.6"
 libc = "0.2"
 
 [dev-dependencies]
-resvg = "0.49.0"
+resvg = "0.50.0"
 # The developer API's router is driven with `ServiceExt::oneshot` in tests (in the graph via reqwest).
 tower = { version = "0.5", features = ["util"] }
 

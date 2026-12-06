@@ -46,7 +46,9 @@ mod packs_host; // WS5
 mod tasks_host; // D9
 mod rules_host; mod rules_rows; mod rules_draft; mod rules_editing; mod rules_actions; // if-then posts
 mod frames_host; // frames
+mod publish_host; mod publish_rows; mod publish_events; mod publish_run; mod publish_entry; // publications
 mod search_host; // Q4
+mod workspaces_host; // the title bar's workspaces
 mod code_host; // P1
 mod recommend_host;
 mod semantic_state;

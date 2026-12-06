@@ -87,6 +87,8 @@ pub struct IdeaSource {
     pub study_language: String,
     /// Post properties: the recent keys and the open backlink groups.
     pub properties: crate::ui::features::properties::PropertySource,
+    /// Publications: the network's latest ones (id, title), offered to add a post to.
+    pub publications: Vec<(PostId, String)>,
     /// Frames: the frame opened last this session (its tool and question), for "Add to".
     pub last_frame: Option<(PostId, crate::domain::frames::ToolKey, String)>,
 }

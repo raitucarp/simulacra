@@ -211,3 +211,15 @@ fn rule_posts_are_found_by_their_sentence_and_by_kind() {
         assert!(state.get_post(&rule).is_none() && state.post_or_rule(&rule).is_some(), "found, yet still off the timeline");
     });
 }
+
+#[test]
+fn publications_are_found_by_their_title_and_by_kind() {
+    use crate::domain::publish::PublicationSpec;
+    both_ways(|state| {
+        let publication = state.create_publication(PublicationSpec::titled("The zeppelin almanac", "en")).expect("made");
+        let note = text(state, "A zeppelin over the bay");
+        assert_eq!(sorted(run(state, "zeppelin", &[])), sorted(vec![publication.clone(), note.clone()]));
+        assert_eq!(run(state, "zeppelin kind:publication", &[]), vec![publication.clone()]);
+        assert!(state.get_post(&publication).is_none() && state.post_or_rule(&publication).is_some(), "found, yet still off the timeline");
+    });
+}

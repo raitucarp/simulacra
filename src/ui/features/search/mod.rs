@@ -65,6 +65,8 @@ pub struct SearchRow {
     pub earlier: bool,
     /// If-then posts: it is a rule (opening it shows the rule).
     pub rule: bool,
+    /// Publications: it is a publication (opening it shows its Arrange screen).
+    pub publication: bool,
 }
 
 /// What the page shows.

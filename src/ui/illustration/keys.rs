@@ -31,7 +31,7 @@ impl IllustrationKind {
             "steps" | "vault" => Self::Step,
             "classes" | "palettes" => Self::Class,
             "guide" => Self::Guide,
-            "empty" => Self::Empty,
+            "empty" | "workspaces" => Self::Empty,
             "portrait" | "forms" => Self::Portrait,
             "symbols" | "garden" => Self::Symbol,
             _ => Self::TraitCard,
@@ -126,7 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
-        NoFrames => "no_frames", NoProperties => "no_properties", NoPropertyBacklinks => "no_property_backlinks", NoPropertyTable => "no_property_table", // frames; post properties
+        NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", NoProperties => "no_properties", NoPropertyBacklinks => "no_property_backlinks", NoPropertyTable => "no_property_table", // publications; frames; post properties
     }
 }
 

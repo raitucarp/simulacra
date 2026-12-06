@@ -1,0 +1,166 @@
+{
+  "format": "simulacra-publication",
+  "version": "1.2.0",
+  "id": "pub_1",
+  "meta": {
+    "title": "Small Rooms",
+    "subtitle": "Notes on writing",
+    "author": "Ada",
+    "language": "en",
+    "licence": "CC BY 4.0"
+  },
+  "template": "book",
+  "at": "2026-12-01T09:00:00Z",
+  "pieces": [
+    {
+      "kind": "post",
+      "role": "epigraph",
+      "depth": 0,
+      "number": null,
+      "title": "What is kept is ||loved||.",
+      "author": "Old saying",
+      "at": "2026-10-01T08:00:00Z",
+      "post": "p3",
+      "version": "1.0.0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "What is kept is ||loved||."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "note",
+      "role": "part",
+      "depth": 0,
+      "number": "1",
+      "title": "Part one",
+      "author": "",
+      "at": null,
+      "post": null,
+      "version": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Part one"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "post",
+      "role": "chapter",
+      "depth": 1,
+      "number": "1.1",
+      "title": "Beginnings",
+      "author": "Ada",
+      "at": "2026-11-01T08:00:00Z",
+      "post": "p1",
+      "version": "1.0.0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Beginnings"
+        },
+        {
+          "type": "paragraph",
+          "text": "We write in *small rooms* & <quiet> places."
+        },
+        {
+          "type": "quote",
+          "text": "A quote kept\non two lines",
+          "by": null
+        },
+        {
+          "type": "quote",
+          "text": "Every word is a door.",
+          "by": "Mara"
+        }
+      ],
+      "notes": [
+        {
+          "number": 1,
+          "quote": "small rooms",
+          "text": "Like the **attic**.",
+          "author": "Jun"
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "role": "chapter",
+      "depth": 1,
+      "number": "1.2",
+      "title": "Walks",
+      "author": "Ada",
+      "at": "2026-11-03T08:00:00Z",
+      "post": "p2",
+      "version": "1.1.0",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Walks"
+        },
+        {
+          "type": "paragraph",
+          "text": "We walked:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "slowly",
+            "far"
+          ]
+        },
+        {
+          "type": "code",
+          "lang": "rust",
+          "text": "let x = 1;"
+        },
+        {
+          "type": "image",
+          "src": "C:/pics/path.png",
+          "alt": "A path in the woods"
+        },
+        {
+          "type": "embed",
+          "url": "https://example.com/walks"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "kind": "separator",
+      "role": "interlude",
+      "depth": 0,
+      "number": null,
+      "title": "",
+      "author": "",
+      "at": null,
+      "post": null,
+      "version": null,
+      "blocks": [],
+      "notes": []
+    },
+    {
+      "kind": "note",
+      "role": "interlude",
+      "depth": 0,
+      "number": null,
+      "title": "A pause, then *more*.",
+      "author": "",
+      "at": null,
+      "post": null,
+      "version": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A pause, then *more*."
+        }
+      ],
+      "notes": []
+    }
+  ]
+}

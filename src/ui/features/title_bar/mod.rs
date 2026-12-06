@@ -11,6 +11,7 @@ mod window_controls;
 use crate::domain::Network;
 use crate::i18n::Language;
 use crate::theme::{AppearanceMode, ThemeTokens};
+use crate::ui::features::workspaces::{WorkspaceHandler, WorkspacePrefs};
 use gpui_kit::{App, IntoElement, Window};
 
 pub use appearance_toggle::{mode_label, mode_label_key};
@@ -38,6 +39,8 @@ pub struct AppTitleBar {
     dev_badge: Option<String>,
     /// The Pomodoro's small timer (WS4).
     mini_timer: Option<gpui_kit::Entity<crate::ui::features::journey::PomodoroClock>>,
+    /// The workspace tabs and their handler.
+    workspaces: Option<(WorkspacePrefs, WorkspaceHandler)>,
 }
 
 impl AppTitleBar {
@@ -64,6 +67,7 @@ impl AppTitleBar {
             journey: false,
             dev_badge: None,
             mini_timer: None,
+            workspaces: None,
         }
     }
 
@@ -82,6 +86,12 @@ impl AppTitleBar {
     /// Shows the Pomodoro's small timer (nothing for `None`, WS4).
     pub fn mini_timer(mut self, timer: Option<gpui_kit::Entity<crate::ui::features::journey::PomodoroClock>>) -> Self {
         self.mini_timer = timer;
+        self
+    }
+
+    /// Shows the workspace tabs of `prefs` between two drag zones.
+    pub fn workspaces(mut self, prefs: WorkspacePrefs, on: WorkspaceHandler) -> Self {
+        self.workspaces = Some((prefs, on));
         self
     }
 

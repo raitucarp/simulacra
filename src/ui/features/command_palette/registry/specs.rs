@@ -69,6 +69,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoArena, I::Swords),
     screen(C::GoTasks, I::ListChecks), // D9
     screen(C::GoRules, I::Zap), action(C::NewRule, I::Plus, Ready), action(C::PauseRules, I::Pause, Ready), // if-then posts
+    screen(C::GoPublications, I::Library), action(C::NewPublication, I::BookOpen, Ready), // publications
     action(C::ThinkItThrough, I::LayoutGrid, Ready), action(C::FrameEisenhower, I::LayoutGrid, Ready), // frames
     screen(C::GoSearch, I::Search), // Q4
     action(C::NewThread, I::MessageSquarePlus, Ready),
@@ -108,6 +109,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::OpenDocs, I::BookOpenText, Ready), action(C::SearchDocs, I::Search, Ready), // WS6
     action(C::JourneyQuests, I::Waypoints, Ready), action(C::JourneyCabinet, I::Trophy, Ready), action(C::JourneyForest, I::Sprout, Ready), // WS4
     action(C::PomodoroToggle, I::Timer, Ready), action(C::PomodoroSkip, I::ArrowRight, Ready), action(C::PomodoroVoid, I::CircleStop, Ready),
+    action(C::WorkspaceWrite, I::PenLine, Ready), action(C::WorkspaceThink, I::Lightbulb, Ready), action(C::WorkspaceShape, I::Shapes, Ready), action(C::WorkspaceMap, I::Map, Ready), action(C::WorkspaceKnow, I::BookOpen, Ready), action(C::WorkspaceAgents, I::Bot, Ready), action(C::WorkspacePublish, I::Send, Ready), action(C::WorkspaceAutomate, I::Zap, Ready), action(C::NewWorkspace, I::Plus, Ready), // workspaces
 ];
 
 /// The registry row of `id`.

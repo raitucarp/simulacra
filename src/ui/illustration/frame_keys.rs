@@ -1,0 +1,51 @@
+//! The pictures of Frames, all in `illustrations/frames/` on the card canvas: one card per
+//! thinking tool ([`FrameArt`], keyed like the tool), and the pictures of places and states
+//! ([`FramePartArt`]): the six hats, the Cynefin domains, the quadrants of the Eisenhower,
+//! impact–effort and hard-choice grids, and the empty slot.
+
+use super::keys::{IllustrationKind, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
+
+art_keys! {
+    /// The card of one thinking tool (keys match `ToolKey`).
+    FrameArt in "frames" as TraitCard {
+        SixHats => "six_hats", Ishikawa => "ishikawa", Eisenhower => "eisenhower", SecondOrder => "second_order",
+        Iceberg => "iceberg", AbstractionLadder => "abstraction_ladder", DecisionMatrix => "decision_matrix",
+        ImpactEffort => "impact_effort", ConnectionCircles => "connection_circles", LadderOfInference => "ladder_of_inference",
+        ConflictResolution => "conflict_resolution", Sbi => "sbi", HardChoice => "hard_choice", ZwickyBox => "zwicky_box",
+        OodaLoop => "ooda_loop", MintoPyramid => "minto_pyramid", ConceptMap => "concept_map", Cynefin => "cynefin",
+        ProductiveThinking => "productive_thinking", Inversion => "inversion", IssueTree => "issue_tree",
+        SpeedOrQuality => "speed_or_quality", FirstPrinciples => "first_principles", BalancingLoop => "balancing_loop",
+        ReinforcingLoop => "reinforcing_loop",
+    }
+}
+
+art_keys! {
+    /// The picture of a place or state on a board (keys are `<tool>_<region>` for quadrants).
+    FramePartArt in "frames" as TraitCard {
+        HatWhite => "hat_white", HatRed => "hat_red", HatBlack => "hat_black", HatYellow => "hat_yellow",
+        HatGreen => "hat_green", HatBlue => "hat_blue",
+        CynefinClear => "cynefin_clear", CynefinComplicated => "cynefin_complicated", CynefinComplex => "cynefin_complex",
+        CynefinChaotic => "cynefin_chaotic", CynefinConfusion => "cynefin_confusion",
+        EisenhowerDo => "eisenhower_do", EisenhowerSchedule => "eisenhower_schedule", EisenhowerDelegate => "eisenhower_delegate",
+        EisenhowerDrop => "eisenhower_drop",
+        ImpactEffortQuickWins => "impact_effort_quick_wins", ImpactEffortBigBets => "impact_effort_big_bets",
+        ImpactEffortFillIns => "impact_effort_fill_ins", ImpactEffortMoneyPits => "impact_effort_money_pits",
+        HardChoiceNoBrainer => "hard_choice_no_brainer", HardChoiceApplesOranges => "hard_choice_apples_oranges",
+        HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
+        SlotEmpty => "slot_empty",
+    }
+}
+
+impl FrameArt {
+    /// The card of the tool with key `key`.
+    pub fn of_tool(key: &str) -> Option<Self> {
+        Self::ALL.iter().copied().find(|art| art.key() == key)
+    }
+}
+
+impl FramePartArt {
+    /// The picture with key `key` (`eisenhower_do`, `hat_red`), if there is one.
+    pub fn from_key(key: &str) -> Option<Self> {
+        Self::ALL.iter().copied().find(|art| art.key() == key)
+    }
+}

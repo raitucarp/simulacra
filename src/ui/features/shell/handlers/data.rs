@@ -31,7 +31,7 @@ impl AppView {
             E::Quote(event) => self.on_quote_event(event, window, cx), // N7
             E::SetAudience(id, audience) => self.set_audience(&id, audience, window, cx), // N8
             E::Question(event) => self.on_question_event(event, window, cx), // N9
-            E::Series(event) => self.on_series_event(event, window, cx), E::Rule(post, rule) => self.rule_for_post(post, rule, window, cx), // N10; if-then posts
+            E::Series(event) => self.on_series_event(event, window, cx), E::Rule(post, rule) => self.rule_for_post(post, rule, window, cx), E::Frame(event) => self.on_frame_event(event, window, cx), // N10; if-then posts; frames
             E::Voice(event) => self.on_voice_event(event, window, cx), E::Ink(event) => self.on_ink_event(event, window, cx), E::Correction(event) => self.on_correction_event(event, window, cx), E::Check(event) => self.on_check_event(event, window, cx), E::Distill(event) => self.on_distill_event(event, cx), E::Thought(event) => self.on_thought_event(event, window, cx), // N11–N20
             E::OpenScheduled | E::EditScheduled(_) | E::PublishScheduledNow(_) | E::CancelScheduled(_) | E::CloseScheduled => self.on_scheduled_event(event, window, cx),
             _ => self.on_saved_event(event, window, cx),
@@ -41,7 +41,7 @@ impl AppView {
     }
 
     fn data_sheet_open(&self) -> bool {
-        self.data.history.is_some() || self.data.export.is_some() || self.data.snapshot.is_some() || self.data.restore.is_some() || self.data.scheduled_open || self.data.legend_open || self.data.review.is_some() || self.data.margin.is_some() || self.data.ideas.any_open()
+        self.data.history.is_some() || self.data.export.is_some() || self.data.snapshot.is_some() || self.data.restore.is_some() || self.data.scheduled_open || self.data.legend_open || self.data.review.is_some() || self.data.margin.is_some() || self.data.ideas.any_open() || self.frames.gallery.is_some()
     }
 
     /// A sheet that just opened takes the keyboard (unless one of its fields already did), so

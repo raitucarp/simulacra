@@ -100,6 +100,7 @@ fn render_content_column<L: PostLookup>(
                     None => super::translation_line::render_translated_body(effective, lookup, theme, &handlers).unwrap_or_else(|| render_post_content(effective, lookup, theme, &handlers.links.scoped(effective.id.to_string()), super::checklist::todo_toggle(handlers.data.as_ref()))), // D5, D6; N20: or its translation
                 }),
         )
+        .children(crate::ui::features::frames::frame_card(effective, lookup.store().map_or(0, |store| store.frame_pieces(&effective.id).len()), handlers.data.as_ref().map(|data| &data.on_event), theme)) // frames
         .children(super::pinned_card::render_pinned_quote(effective, lookup, theme)) // N7
         .children(super::media_lines::media_lines(effective, theme, &handlers)) // N11, N12
         .children(render_post_extras(&effective.extras, theme, handlers.links.on_source.as_ref()))

@@ -1016,7 +1016,7 @@
  {
   "id": "thinking-menus",
   "page": "guides/thinking/index.mdx",
-  "subject": "Think with AI > Understand.",
+  "subject": "Think > Understand.",
   "actions": [
    {
     "do": "reveal",
@@ -1033,7 +1033,7 @@
    {
     "do": "hover",
     "role": "menu_item",
-    "label": "Think with AI"
+    "label": "Think"
    },
    {
     "do": "wait"
@@ -1329,7 +1329,7 @@
    {
     "do": "hover",
     "role": "menu_item",
-    "label": "Think with AI"
+    "label": "Think"
    },
    {
     "do": "wait"

@@ -84,7 +84,7 @@
    {
     "do": "hover",
     "role": "menu_item",
-    "label": "Think with AI"
+    "label": "Think"
    },
    {
     "do": "hover",
@@ -783,7 +783,7 @@
    {
     "do": "hover",
     "role": "menu_item",
-    "label": "Think with AI"
+    "label": "Think"
    },
    {
     "do": "click",
@@ -2112,7 +2112,7 @@
    {
     "do": "hover",
     "role": "menu_item",
-    "label": "Think with AI"
+    "label": "Think"
    },
    {
     "do": "click",

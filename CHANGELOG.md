@@ -5,6 +5,16 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
+## [Unreleased]
+
+### Added
+
+- **Think it through with Frames:** pick a thinking tool from New > Think it through…, the
+  palette, or a post's menu (Think > Decide > Prioritise > Eisenhower matrix), and work the question
+  on a board where every piece is a short post. Write a piece in any box, add a post you already
+  have, move pieces between boxes, turn a "Do it" piece into a to-do, or ask agents to fill a box
+  in. The Eisenhower matrix comes first; more tools follow.
+
 ## [0.4.1] - 2026-12-05
 
 ### Added

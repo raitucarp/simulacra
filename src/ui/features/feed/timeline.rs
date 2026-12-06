@@ -1,7 +1,7 @@
 //! Resizable timeline split: main dialectic stream + focus thread inspector.
 
 use super::callbacks::PostCallbacks;
-use super::consts::{TIMELINE_RESIZABLE_ID, TIMELINE_STACKED_ID};
+use super::consts::{TIMELINE_BOARD_ID, TIMELINE_BOARD_STACKED_ID, TIMELINE_RESIZABLE_ID, TIMELINE_STACKED_ID};
 use super::inputs::TimelineInputs;
 use super::inspector::{render_inspector_pane, InspectorContext};
 use super::stream::render_stream_list;
@@ -43,6 +43,9 @@ pub(crate) fn render_timeline<C: IntoElement>(
         related: &inputs.discovery.related,
     };
     let inspector = render_inspector_pane(&ctx, focused_post);
+    if let Some(board) = inputs.board {
+        return board_panes(board, inspector, inputs.layout.stacks_inspector(), theme); // frames
+    }
     let header = render_stream_header(theme, inputs.feed_tab, Rc::new(inputs.on_select_feed_tab), inputs.on_run_command, &inputs.discovery);
     let stream = render_stream_list(inputs.stream, callbacks.clone(), on_load_more, theme);
     let stacked = inputs.layout.stacks_inspector();
@@ -68,6 +71,17 @@ fn split_panes(stream_pane: Div, inspector: Div, stacked: bool, theme: &ThemeTok
         // PANE 2: Focus Thread & Epistemic Inspector
         .pane(SplitPane::flex(theme.split_flex_min).child(inspector))
         .into_any_element()
+}
+
+/// An open frame board beside (or above) the inspector showing its selected piece.
+fn board_panes(board: AnyElement, inspector: Div, stacked: bool, theme: &ThemeTokens) -> AnyElement {
+    let board = div().size_full().child(board);
+    if stacked {
+        let range = theme.inspector_stacked_min..theme.inspector_stacked_max;
+        return persisted_v_resizable(TIMELINE_BOARD_STACKED_ID, theme).pane(SplitPane::flex(theme.split_flex_min).child(board)).pane(SplitPane::sized(theme.inspector_stacked_height, range).child(inspector)).into_any_element();
+    }
+    let range = theme.frame_inspector_min_width..theme.frame_inspector_max_width;
+    persisted_h_resizable(TIMELINE_BOARD_ID, theme).pane(SplitPane::flex(theme.split_flex_min).child(board)).pane(SplitPane::sized(theme.frame_inspector_width, range).child(inspector)).into_any_element()
 }
 
 /// Stream pane: header, composer, and scrollable stream, edged toward the inspector.

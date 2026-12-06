@@ -30,6 +30,7 @@ mod journey; // WS4
 mod keys;
 mod guide_keys; // after `keys`, whose macro it uses
 mod alchemy_keys; // alchemy
+mod frame_keys; // frames
 pub mod pack; // WS5
 pub mod photo;
 pub mod portrait;
@@ -41,6 +42,7 @@ pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
 pub use guide_keys::{GuideKey, RecipeArt};
 pub use alchemy_keys::AlchemyArt;
+pub use frame_keys::{FrameArt, FramePartArt};
 pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 pub use pack::{active_pack_id, configure_packs, set_active_pack, RasterPack};

@@ -85,6 +85,7 @@ mod post_actions_run;
 mod post_expiry; // Y7
 mod post_lifecycle;
 mod rules; mod rules_report; // if-then posts
+mod frames; mod frames_gallery; mod frames_agents; // frames
 mod post_menu;
 mod posts;
 mod preferences;

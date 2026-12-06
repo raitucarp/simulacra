@@ -1,6 +1,6 @@
 //! The post menu (M1): one spec for the card's "…" dropdown and its right-click menu.
 //!
-//! Reply · Quote · Reply in the margin… | Think with AI ▸ · Study ▸ · Organize ▸ · View ▸ |
+//! Reply · Quote · Reply in the margin… | Think ▸ · Study ▸ · Organize ▸ · View ▸ |
 //! Share & copy ▸ · Edit & history ▸ | Delete. Every entry keeps the condition it had in the
 //! old menu; `docs/decisions/M1-menu-architecture.md` maps each old path to its new one.
 
@@ -23,7 +23,7 @@ pub(crate) struct PostMenuSource {
     pub on_reply: PostAction,
     pub on_quote: PostAction,
     pub on_find_similar: PostAction,
-    /// Think with AI (sb C2); `None` on a locked post.
+    /// Think ▸ Understand, Challenge, Explore (sb C2); `None` on a locked post.
     pub on_post_action: Option<PickPostAction>,
     pub learn: LearnControls,
     /// "Set a credence…" on the user's post without one (sb E1).
@@ -57,14 +57,14 @@ pub(super) fn action_item(id: &'static str, icon: LucideIcon, key: &'static str,
 
 /// The whole post menu of `source`.
 pub(crate) fn post_menu_spec(source: &PostMenuSource) -> MenuSpec {
-    let DataMenu { respond, think, review, questions, terms, keep, lifecycle, expiry, view, audience, edit, retract } = source.data.as_ref().map(data_menu).unwrap_or_default();
+    let DataMenu { respond, think, frames, review, questions, terms, keep, lifecycle, expiry, view, audience, edit, retract } = source.data.as_ref().map(data_menu).unwrap_or_default();
     let respond = MenuSection::new()
         .entry(action_item(ids::REPLY, LucideIcon::MessageSquare, "post.menu_reply", &source.on_reply))
         .entry(action_item(ids::QUOTE, LucideIcon::Quote, "post.menu_quote", &source.on_quote))
         .entries(respond);
     let study = sections::study(source, review, questions, terms);
     let thinking = MenuSection::new()
-        .entry(sections::think(source, think))
+        .entry(sections::think(source, think, frames))
         .entry(study)
         .entry(sections::organize(keep, lifecycle, expiry))
         .entry(sections::view(view));

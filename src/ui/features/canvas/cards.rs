@@ -7,7 +7,6 @@ use super::events::CardInfo;
 use super::panel::CanvasPanel;
 use crate::domain::canvas::{CanvasItem, Detail};
 use crate::theme::{tint_colors, ThemeTokens};
-use crate::ui::components::DevId;
 use crate::ui::dev_ids;
 use crate::ui::features::mind_graph::viewport::Frame;
 use gpui_kit::prelude::FluentBuilder;
@@ -58,7 +57,7 @@ fn card(look: CardLook<'_>, theme: &ThemeTokens) -> Stateful<Div> {
     let ring = if look.selected { theme.border_width_threadline } else { theme.border_width_hairline };
     let handle = look.handle.then(|| {
         let size = theme.canvas_handle_size;
-        div().absolute().right(-size / 2.0).top(px(h / 2.0) - size / 2.0).size(size).rounded_full().bg(theme.accent_brand).border(theme.border_width_hairline).border_color(theme.bg_card)
+        div().absolute().right(-size / 2.0).top(px(h / 2.0) - size / 2.0).size(size).rounded(theme.radius_full).bg(theme.accent_brand).border(theme.border_width_hairline).border_color(theme.bg_card)
     });
     div()
         .id(dev_ids::item(dev_ids::CANVAS_CARD, look.item.post.as_str()))

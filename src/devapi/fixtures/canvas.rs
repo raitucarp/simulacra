@@ -40,7 +40,7 @@ fn board() -> CanvasSpec {
 
 /// Publishes the canvas, made two days before `now`.
 pub(super) fn add(state: &mut AppState, now: Timestamp) -> Result<()> {
-    let post = Post::create_with_attachments(CANVAS.into(), NETWORK.into(), AUTHOR.into(), NAME, None, None, None, None, None)?;
+    let post = Post::create_with_attachments(CANVAS, NETWORK, AUTHOR, NAME, None, None, None, None, None)?;
     let made = now.checked_sub(48.hours()).unwrap_or(now);
     state.publish_batch(vec![Post { created_at: made, kind: PostKind::Canvas(Box::new(board())), ..post }]).map(|_| ())
 }

@@ -61,6 +61,9 @@ coach_marks! {
     CanvasShelf => "canvas_shelf", GuideArt::Guide(GuideKey::CanvasShelf); // research canvases
     CanvasConnect => "canvas_connect", GuideArt::Guide(GuideKey::CanvasConnect);
     CanvasArrange => "canvas_arrange", GuideArt::Guide(GuideKey::CanvasArrange);
+    FrameGallery => "frame_gallery", GuideArt::Empty(EmptyKey::NoFrames); // frames
+    FrameBoard => "frame_board", GuideArt::Guide(GuideKey::Frames);
+    FrameAsk => "frame_ask", GuideArt::Spot(SpotKey::FrameDone);
 }
 
 impl CoachMark {

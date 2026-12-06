@@ -23,7 +23,10 @@ impl AppView {
                 self.select_post(post, window, cx);
                 Ok(())
             }
-            CanvasEvent::Switch(id) => Ok(self.show_canvas(Some(id))),
+            CanvasEvent::Switch(id) => {
+                self.show_canvas(Some(id));
+                Ok(())
+            }
             CanvasEvent::New(template) => self.new_canvas(template),
             CanvasEvent::Rename(id) => {
                 self.open_post_editor_from(&id, None, window, cx);

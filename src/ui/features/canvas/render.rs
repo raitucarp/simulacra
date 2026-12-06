@@ -81,7 +81,7 @@ impl CanvasPanel {
             .on_mouse_move(cx.listener(Self::on_move))
             .on_mouse_up(MouseButton::Left, cx.listener(Self::on_release))
             .on_mouse_up_out(MouseButton::Left, cx.listener(Self::on_release_out))
-            .on_scroll_wheel(cx.listener(Self::on_scroll))
+            .on_scroll(cx.listener(Self::on_scroll))
             .on_key_down(cx.listener(Self::on_key))
             .on_drop(cx.listener(Self::drop_from_shelf))
             .child(self.surface())

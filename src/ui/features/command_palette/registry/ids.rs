@@ -101,6 +101,7 @@ command_ids! {
     GoTasks => "go_tasks",
     GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", // if-then posts
     GoCanvas => "go_canvas", // research canvases
+    ThinkItThrough => "think_it_through", FrameEisenhower => "frame_eisenhower", // frames: the gallery, then one command per ready tool
     /// Q4: the Search page.
     GoSearch => "go_search",
     NewDebate => "new_debate",

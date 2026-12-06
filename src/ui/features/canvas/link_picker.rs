@@ -47,7 +47,7 @@ impl CanvasPanel {
             .flex()
             .items_center()
             .justify_center()
-            .rounded_full()
+            .rounded(theme.radius_full)
             .bg(theme.bg_card)
             .border(theme.border_width_hairline)
             .border_color(theme.border)
@@ -79,7 +79,7 @@ impl CanvasPanel {
             .left(px(pending.at.0 - frame.x) - diameter / HALF)
             .top(px(pending.at.1 - frame.y) - diameter / HALF)
             .size(diameter)
-            .rounded_full()
+            .rounded(theme.radius_full)
             .bg(super::paint::faded(theme.bg_app, theme.canvas_group_fill_opacity))
             .children(ring)
             .child(middle);

@@ -83,7 +83,7 @@ impl CanvasPanel {
             let fill = tint.map_or(theme.text_muted, |tint| crate::theme::tint_colors(tint, theme).border);
             let ring = if current == tint { theme.text_primary } else { theme.border };
             let key = tint.map_or("none", Tint::key);
-            div().id(dev_ids::item(dev_ids::CANVAS_INSPECTOR, &format!("tint-{key}"))).size(theme.dot_size_sm * 2.0).rounded_full().bg(fill).border(theme.border_width_threadline).border_color(ring).cursor_pointer().on_click(cx.listener(move |this, _: &ClickEvent, _, cx| this.restyle(cx, |link| link.style.tint = tint)))
+            div().id(dev_ids::item(dev_ids::CANVAS_INSPECTOR, &format!("tint-{key}"))).size(theme.dot_size_sm * 2.0).rounded(theme.radius_full).bg(fill).border(theme.border_width_threadline).border_color(ring).cursor_pointer().on_click(cx.listener(move |this, _: &ClickEvent, _, cx| this.restyle(cx, |link| link.style.tint = tint)))
         });
         div().flex().flex_wrap().gap(theme.inline_gap).children(dots)
     }

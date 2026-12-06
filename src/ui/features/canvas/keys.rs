@@ -25,7 +25,7 @@ fn arrow(key: &str, step: i32) -> Option<(i32, i32)> {
 impl CanvasPanel {
     pub(super) fn on_key(&mut self, event: &KeyDownEvent, _: &mut Window, cx: &mut Context<Self>) {
         let keys = &event.keystroke;
-        let (key, shift, command) = (keys.key.as_str(), keys.modifiers.shift, keys.modifiers.secondary());
+        let (key, shift, command) = (keys.key.as_str(), keys.modifiers.shift, keys.modifiers.control || (cfg!(target_os = "macos") && keys.modifiers.platform));
         let step = if shift { GRID } else { NUDGE };
         if let Some(by) = arrow(key, step).filter(|_| !self.selection.is_empty()) {
             let posts = self.selection.clone();

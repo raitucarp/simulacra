@@ -4,8 +4,10 @@
 //! same post can sit on any number of canvases. Everything here is pure:
 //!
 //! - [`spec`]: what a canvas holds (items, groups, connections), stored as JSON;
-//! - [`link`]: a connection's type, direction, style, anchors and routing;
+//! - [`link`]: a connection's type, direction, anchors and why post;
+//! - [`style`]: how a connection is drawn (pattern, thickness, colour, routing);
 //! - [`validate`]: which connections can be drawn, and tidying after removals;
+//! - [`groups`]: labelled regions that nest;
 //! - [`geometry`]: rectangles in board units, item sizes, anchor points;
 //! - [`layout`]: snap to grid, alignment guides, arrange (grid, tidy, radial), expand;
 //! - [`lod`]: how much of a card shows at a zoom;
@@ -15,11 +17,13 @@
 pub mod arrange;
 pub mod derived;
 pub mod geometry;
+pub mod groups;
 pub mod layout;
 pub mod link;
 pub mod lod;
 pub mod paste;
 pub mod spec;
+pub mod style;
 pub mod templates;
 pub mod validate;
 

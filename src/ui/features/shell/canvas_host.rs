@@ -35,6 +35,7 @@ pub(super) fn badge(kind: &PostKind) -> Option<&'static str> {
         PostKind::Question => "canvas.badge.question",
         PostKind::Rule(_) => "canvas.badge.rule",
         PostKind::Canvas(_) => "canvas.badge.canvas",
+        PostKind::Frame(_) => "canvas.badge.frame",
     })
 }
 

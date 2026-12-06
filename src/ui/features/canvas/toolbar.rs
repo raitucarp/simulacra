@@ -18,7 +18,7 @@ use rust_i18n::t;
 use std::rc::Rc;
 
 /// A small ghost button opening `menu`.
-fn menu_button(id: &'static str, icon: LucideIcon, label: String, menu: MenuSpec) -> Button {
+fn menu_button(id: &'static str, icon: LucideIcon, label: String, menu: MenuSpec) -> impl IntoElement {
     let menu = Rc::new(menu);
     Button::new(id).ghost().small().icon(Icon::new(icon)).label(label).dropdown_caret(true).dropdown_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
 }

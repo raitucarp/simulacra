@@ -53,7 +53,7 @@ pub(super) fn canvases_menu(this: &CanvasPanel, panel: &Panel) -> MenuSpec {
             let _ = panel.update(cx, |_, cx| cx.emit(CanvasEvent::Switch(target.clone())));
         })
     });
-    let rename = open.map(|_| act("canvas.rename", "canvas.rename", LucideIcon::PenLine, panel, |this, cx| this.ask(cx, CanvasEvent::Rename)));
+    let rename = open.is_some().then(|| act("canvas.rename", "canvas.rename", LucideIcon::PenLine, panel, |this, cx| this.ask(cx, CanvasEvent::Rename)));
     MenuSpec::new().section(MenuSection::labelled("canvas.menu.recent").entries(recent)).section(MenuSection::new().entry(new_submenu(panel)).entry_opt(rename))
 }
 

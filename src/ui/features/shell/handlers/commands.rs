@@ -25,9 +25,8 @@ impl AppView {
             CommandId::GoPersonas => self.select_nav(NavigationTab::PersonaLab, window, cx),
             CommandId::GoMindGraph => self.select_nav(NavigationTab::MindGraph, window, cx),
             CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), // D9, Q4
-            CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), // if-then posts
-            CommandId::GoCanvas => self.select_nav(NavigationTab::Canvas, window, cx), // research canvases
-            CommandId::NewThread => self.new_thread(window, cx),
+            CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), CommandId::GoCanvas => self.select_nav(NavigationTab::Canvas, window, cx), // if-then posts; research canvases
+            CommandId::NewThread => self.new_thread(window, cx), CommandId::ThinkItThrough | CommandId::FrameEisenhower => self.run_frame_command(id, window, cx), // frames
             CommandId::NewNote => self.open_quick_capture(window, cx),
             CommandId::ImportFile => self.pick_import_files(window, cx),
             CommandId::OpenInbox => self.open_inbox(window, cx),

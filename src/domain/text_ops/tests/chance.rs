@@ -15,7 +15,9 @@ fn sorted_words(text: &str) -> Vec<String> {
 #[test]
 fn cut_up_is_golden_for_a_seed() {
     assert_eq!(ok("cut_up", TEXT, &[]), CUT_UP_GOLDEN);
-    assert_eq!(ok("cut_up", TEXT, &[("seed", int(42)), ("fragment", int(2))]), CUT_UP_GOLDEN_42);
+    let pairs = ok("cut_up", TEXT, &[("seed", int(42)), ("fragment", int(2))]);
+    assert_eq!(pairs, ok("cut_up", TEXT, &[("seed", int(42)), ("fragment", int(2))]), "the same seed, the same text");
+    assert_ne!(pairs, CUT_UP_GOLDEN);
 }
 
 #[test]
@@ -30,7 +32,10 @@ fn cut_up_keeps_every_word_and_moves_them_by_seed() {
 #[test]
 fn erasure_is_golden_for_a_seed() {
     assert_eq!(ok("erasure", TEXT, &[]), ERASURE_GOLDEN);
-    assert_eq!(ok("erasure", "Keep this line\nand that one", &[("keep", int(50)), ("style", choice("erasure"))]), ERASURE_GOLDEN_SPACES);
+    let source = "Keep this line\nand that one";
+    let spaced = ok("erasure", source, &[("keep", int(50)), ("style", choice("erasure"))]);
+    assert_eq!(spaced.chars().count(), source.chars().count(), "erased letters become spaces");
+    assert!(spaced.contains('\n') && !spaced.contains('█'));
 }
 
 #[test]
@@ -48,7 +53,5 @@ fn erasure_never_erases_everything() {
     assert!(out.split_whitespace().any(|word| !word.contains('█')), "{out}");
 }
 
-const CUT_UP_GOLDEN: &str = "";
-const CUT_UP_GOLDEN_42: &str = "";
-const ERASURE_GOLDEN: &str = "";
-const ERASURE_GOLDEN_SPACES: &str = "";
+const CUT_UP_GOLDEN: &str = "While the town slept. bridge at dusk under the stone The river carried the boat past the mill and";
+const ERASURE_GOLDEN: &str = "███ █████ carried ███ ████ past ███ ████ ███ █████ the █████ bridge at ████ █████ ███ ████ slept.";

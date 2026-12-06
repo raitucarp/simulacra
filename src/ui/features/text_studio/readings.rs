@@ -6,7 +6,7 @@ use crate::domain::text_ops::lens::camera::read_camera;
 use crate::domain::text_ops::lens::material::read_material;
 use crate::domain::text_ops::{by_family, Family};
 use crate::ui::dev_ids;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::Button;
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 

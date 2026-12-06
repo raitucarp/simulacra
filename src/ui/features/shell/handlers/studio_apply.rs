@@ -7,7 +7,7 @@ use super::super::binder::Binder;
 use super::super::view::AppView;
 use crate::domain::text_ops::StageStatus;
 use crate::domain::PostId;
-use crate::state::Baked;
+use crate::state::store::Baked;
 use crate::ui::features::composer::publish_error_message;
 use crate::ui::features::data::tr;
 use crate::ui::features::guides::{guides_visible, GuideScreen};

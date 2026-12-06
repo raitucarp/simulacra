@@ -11,6 +11,7 @@ use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::prelude::FluentBuilder;
+use gpui_kit::base::Disableable;
 use gpui_kit::*;
 
 fn id_of(modifier: &Modifier, part: &str) -> ElementId {

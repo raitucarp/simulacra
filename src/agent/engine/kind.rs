@@ -51,7 +51,7 @@ impl JobKind {
     /// The offline text used when no model could be reached.
     pub(super) fn heuristic_text(&self, agent: &Profile) -> String {
         match self {
-            Self::Reply(parent) | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::TextOp { source: parent, .. } => DialecticEngine::generate_heuristic_text(parent, agent),
+            Self::Reply(parent) | Self::Lens { parent, .. } | Self::Frame { parent, .. } => DialecticEngine::generate_heuristic_text(parent, agent),
             Self::NewPost(seed) => DialecticEngine::generate_heuristic_root_text(agent, seed),
             Self::Progress { item, .. } => DialecticEngine::generate_progress_text(agent, item),
             Self::TextOp { .. } => String::new(), // never cached: a failed run asks again

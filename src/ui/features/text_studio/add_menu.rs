@@ -7,7 +7,7 @@ use crate::ui::dev_ids;
 use crate::ui::features::data::{DataAction, DataEvent};
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{render_menu, MenuItem, MenuSpec, MenuText, Submenu};
-use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::button::Button;
 use gpui_kit::component::menu::DropdownMenu;
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::IntoElement;

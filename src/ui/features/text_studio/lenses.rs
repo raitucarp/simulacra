@@ -87,7 +87,7 @@ pub(super) fn overlays_tab(view: &StudioView) -> Div {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::{lighting_kinds, overlay_kinds, Lighting, Overlay};
 
     #[test]
     fn every_lens_names_the_kinds_it_marks() {

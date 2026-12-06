@@ -6,8 +6,9 @@ use super::world_extract::{builders, propositions};
 use serde::{Deserialize, Serialize};
 
 /// What a world-builder builds.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum WorldKind {
+    #[default]
     Time,
     Place,
     Enactor,

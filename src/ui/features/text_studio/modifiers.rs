@@ -13,6 +13,7 @@ use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
+use gpui_kit::base::Disableable;
 use gpui_kit::*;
 
 /// An empty stack: its picture, what a stack does, and the families to start from.

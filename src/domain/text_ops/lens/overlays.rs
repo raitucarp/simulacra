@@ -18,8 +18,9 @@ const MIN_REPEAT_LETTERS: usize = 3;
 const PER_REPEAT: u8 = 30;
 
 /// A lens over the text.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum Overlay {
+    #[default]
     Readability,
     Rhythm,
     Sound,

@@ -13,8 +13,9 @@ const STRONG: u8 = 80;
 const GROUND_LEVEL: u8 = 30;
 
 /// A light the studio can shine on the text.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 pub enum Lighting {
+    #[default]
     Foregrounding,
     FigureGround,
     Salience,

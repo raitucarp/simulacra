@@ -7,6 +7,7 @@ use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Selectable, Sizable};
+use gpui_kit::base::Disableable;
 use gpui_kit::*;
 
 /// The key of the seed parameter, which also gets a dice.

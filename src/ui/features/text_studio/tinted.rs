@@ -66,7 +66,7 @@ pub(super) fn tinted_text(id: impl Into<ElementId>, text: &str, marks: &[Mark], 
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::{alpha, highlights, Mark, MarkKind, Range, ThemeTokens};
 
     #[test]
     fn overlapping_and_outside_marks_are_dropped() {

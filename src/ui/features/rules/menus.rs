@@ -25,7 +25,7 @@ fn trigger_section(when: &Trigger) -> usize {
 
 fn action_section(action: &RuleAction) -> usize {
     match action {
-        RuleAction::AskAgent { .. } | RuleAction::Reply { .. } | RuleAction::NewPost { .. } | RuleAction::Notify { .. } => 0,
+        RuleAction::AskAgent { .. } | RuleAction::Reply { .. } | RuleAction::NewPost { .. } | RuleAction::Notify { .. } | RuleAction::SetReminder { .. } => 0,
         _ => 1,
     }
 }

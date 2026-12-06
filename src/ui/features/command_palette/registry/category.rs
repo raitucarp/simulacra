@@ -68,6 +68,8 @@ impl CommandId {
             C::InsightsOverview | C::InsightsNetwork | C::InsightsSets | C::InsightsSymmetry | C::InsightsCategories | C::InsightsEmbedding | C::InsightsActivity => K::Insights,
             C::InsightsCalibration | C::InsightsTensions | C::InsightsTimeline | C::InsightsDiversity | C::InsightsReadability => K::Insights,
             C::OpenDocs | C::SearchDocs => K::Docs, // WS6
+            C::WorkspaceWrite | C::WorkspaceThink | C::WorkspaceShape | C::WorkspaceMap | C::WorkspaceKnow | C::WorkspaceAgents | C::WorkspacePublish | C::WorkspaceAutomate => K::Navigate,
+            C::NewWorkspace => K::Create,
             C::OpenSettings | C::OpenAppearance | C::ShowShortcuts | C::ReplayWelcome | C::ScreenGuide | C::ShowGuides | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot | C::PauseRules => K::Settings,
         }
     }

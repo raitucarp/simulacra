@@ -144,4 +144,7 @@ command_ids! {
     PomodoroToggle => "pomodoro_toggle",
     PomodoroSkip => "pomodoro_skip",
     PomodoroVoid => "pomodoro_void",
+    /// Workspaces: switch to each built-in workspace (Ctrl+Alt+1…8), and add one of your own.
+    WorkspaceWrite => "workspace_write", WorkspaceThink => "workspace_think", WorkspaceShape => "workspace_shape", WorkspaceMap => "workspace_map",
+    WorkspaceKnow => "workspace_know", WorkspaceAgents => "workspace_agents", WorkspacePublish => "workspace_publish", WorkspaceAutomate => "workspace_automate", NewWorkspace => "new_workspace",
 }

@@ -40,7 +40,7 @@ pub mod template;
 pub use active::{active_palette, forget_illustrations, set_active_palette, with_active_cache};
 pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
-pub use guide_keys::{GuideKey, RecipeArt};
+pub use guide_keys::{GuideKey, RecipeArt, WorkspaceArt};
 pub use frame_keys::{FrameArt, FramePartArt}; pub use publish_keys::{FormatArt, PublishArt};
 pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};

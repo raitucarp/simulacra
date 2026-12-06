@@ -103,6 +103,8 @@ pub struct AppView {
     pub docs: super::docs_host::DocsHost,
     /// Visual guides: the cards showing, the tour's step and focus.
     pub guides: super::guides_host::GuidesHost,
+    /// The title bar's workspaces: what each remembers, the welcome, the rename dialog.
+    pub workspaces: super::workspaces_host::WorkspacesHost,
     /// Epic P: Settings › Code (the runtime detection).
     pub code: super::code_host::CodeHost,
     /// Cached views of the sidebars and the center column.

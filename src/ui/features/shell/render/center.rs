@@ -16,6 +16,8 @@ impl AppView {
     pub(super) fn center_screen(&self, bind: &Binder, class: LayoutClass) -> AnyElement {
         if let Some(session) = &self.forge {
             session.view.clone().into_any_element()
+        } else if self.workspaces.welcome {
+            self.workspace_welcome(bind) // workspaces: the first visit, or no place yet
         } else if self.is_lab_tab() {
             self.agent_workspace(bind).into_any_element()
         } else if self.state.active_tab == NavigationTab::MindGraph {

@@ -2,6 +2,7 @@
 //! the user unfolded with "Show all".
 
 use super::mode::{sidebar_mode, SidebarMode};
+use super::mode::SidebarPreference;
 use super::prefs::{load_prefs, save_prefs, NavRef, SidebarPrefs, SidebarSection};
 use crate::storage::Vault;
 use crate::theme::ThemeTokens;
@@ -15,17 +16,26 @@ pub struct SidebarState {
     pub window_width: Pixels,
     /// Sections showing every item instead of the first few (this session only).
     pub showing_all: Vec<SidebarSection>,
+    /// The active workspace's own width choice, over the stored one while it has one.
+    pub workspace_preference: Option<SidebarPreference>,
+    /// The keys of the places the active workspace lists (`None`: every place).
+    pub workspace_places: Option<Vec<&'static str>>,
 }
 
 impl SidebarState {
     /// The stored prefs for a window `window_width` wide.
     pub fn load(vault: Option<&Vault>, window_width: Pixels) -> Self {
-        Self { prefs: load_prefs(vault), window_width, showing_all: Vec::new() }
+        Self { prefs: load_prefs(vault), window_width, showing_all: Vec::new(), workspace_preference: None, workspace_places: None }
     }
 
     /// The width to render at, given the theme's layout breakpoints.
     pub fn mode(&self, theme: &ThemeTokens) -> SidebarMode {
-        sidebar_mode(self.window_width, self.prefs.preference, theme)
+        sidebar_mode(self.window_width, self.preference(), theme)
+    }
+
+    /// The width choice in effect: the active workspace's, else the stored one.
+    pub fn preference(&self) -> SidebarPreference {
+        self.workspace_preference.unwrap_or(self.prefs.preference)
     }
 
     pub fn is_showing_all(&self, section: SidebarSection) -> bool {

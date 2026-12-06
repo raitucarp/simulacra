@@ -5,7 +5,7 @@ use super::view::AppView;
 use crate::domain::portrait::AvatarMode;
 use crate::domain::post::TriggerMode;
 use crate::domain::ProfileId;
-use crate::state::forge::ForgeKind;
+use crate::state::forge::{AgentDraft, ForgeKind};
 use crate::state::NavigationTab;
 use crate::ui::features::forge::view::{ForgeContext, ForgeEvent, ForgeOpen, ForgeView, Notice};
 use crate::ui::features::roster::LabMode;
@@ -50,6 +50,11 @@ impl AppView {
         };
         let autosave = self.state.load_forge_autosave().map(Box::new);
         self.open_forge(ForgeOpen::New { kind, autosave }, window, cx);
+    }
+
+    /// "Open in Forge" from Agent from a description: the generated draft at its steps.
+    pub(super) fn open_forge_draft(&mut self, draft: AgentDraft, window: &mut Window, cx: &mut Context<Self>) {
+        self.open_forge(ForgeOpen::Draft(Box::new(draft)), window, cx);
     }
 
     /// "Edit in Forge": opens `profile_id` at Origin.
@@ -135,7 +140,7 @@ impl AppView {
     }
 
     /// Opens the settings modal on its AI tab (credentials), keeping the forge underneath.
-    fn open_ai_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn open_ai_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.revert_settings_draft(window, cx);
         self.chrome.is_settings_open = true;
         self.chrome.active_settings_tab = SettingsTab::AiIntelligence;

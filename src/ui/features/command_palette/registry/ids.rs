@@ -48,6 +48,8 @@ command_ids! {
     /// The timeline filtered to captured posts.
     OpenInbox => "open_inbox",
     NewAgent => "new_agent",
+    /// Agent from a description: a prompt becomes a previewed agent or panel.
+    NewAgentFromDescription => "new_agent_from_description",
     CreateNetwork => "create_network",
     /// Identity and network.
     SwitchNetwork => "switch_network",

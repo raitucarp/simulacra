@@ -51,7 +51,7 @@ fn command_group(id: CommandId) -> ShortcutGroup {
         | CommandId::GoMindGraph | CommandId::GoReview | CommandId::GoInsights | CommandId::GoJournal | CommandId::GoJourney | CommandId::GoArena | CommandId::GoTasks | CommandId::GoRules | CommandId::OpenInbox | CommandId::ToggleSidebar | CommandId::ToggleRightSidebar => {
             ShortcutGroup::Navigation
         }
-        CommandId::NewThread | CommandId::NewNote | CommandId::ImportFile | CommandId::NewAgent | CommandId::NewJournalEntry => ShortcutGroup::Writing,
+        CommandId::NewThread | CommandId::NewNote | CommandId::ImportFile | CommandId::NewAgent | CommandId::NewAgentFromDescription | CommandId::NewJournalEntry => ShortcutGroup::Writing,
         _ => ShortcutGroup::General,
     }
 }

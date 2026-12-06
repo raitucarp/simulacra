@@ -1,5 +1,5 @@
 use super::super::keys::*;
-use super::super::{GuideKey, RecipeArt};
+use super::super::{ConjureArt, GuideKey, RecipeArt};
 use crate::ui::assets::{template_text, EmbeddedAssets};
 use std::collections::HashSet;
 
@@ -25,6 +25,7 @@ fn every_typed_key_maps_to_an_existing_asset_and_back() {
     check(NoticeKey::ALL, NoticeKey::path, "notice");
     check(GuideKey::ALL, GuideKey::path, "guides");
     check(RecipeArt::ALL, RecipeArt::path, "rules");
+    check(ConjureArt::ALL, ConjureArt::path, "conjure");
 }
 
 #[test]

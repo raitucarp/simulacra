@@ -120,6 +120,7 @@ theme_tokens! {
         cadence_tree, cadence_flower, cadence_building_min, cadence_building_max, cadence_window, cadence_star_min, cadence_star_max, cadence_sky_height, cadence_ring_max, cadence_skyline_height, // WS4: cadence views
         view_gutter_width, calendar_cell_min_height, board_column_width, ink_canvas_width, ink_canvas_height, ink_card_height, // epic W: the bullet gutter of the rapid log, a calendar day, a board column; N12: the drawing pad, a drawing on its card
         docs_tree_width, docs_toc_width, docs_drawer_width, docs_search_width, docs_shot_medium_width, docs_shot_small_width, docs_grid_min_width, docs_card_min_width, docs_step_marker_size, docs_list_marker_width, docs_tree_indent, docs_art_height, docs_card_art_height, // WS6: the in-app documentation
+        conjure_sheet_width, conjure_sheet_height, conjure_prompt_width, conjure_tabs_width, conjure_hero_art_width, conjure_chip_width, conjure_chip_art_width, conjure_state_art_width, conjure_avatar_size, conjure_card_width, conjure_card_avatar_size, conjure_bar_height, conjure_bar_label_width, conjure_bar_value_width, // agent from a description: the sheet, its prompt column, example chips, preview card, panel cards and trait bars
     ],
     // Typography Hierarchy & Line Height; heatmap level opacities; graph dimming & curvature
     floats: [

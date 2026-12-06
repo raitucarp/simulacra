@@ -42,6 +42,7 @@ fn fixed_leaves() -> Vec<Leaf> {
         leaf("Think it over › Reopen the question", ids::QUESTION_REOPEN, || question(QuestionState::Answered)), leaf("Think it over › Changed my mind…", ids::CHANGED_MIND, own),
         leaf("Think it over › Not a change of mind", ids::UNMARK_MIND, changed_mind), leaf("Think it over › Ask the room", ids::ASK_ROOM, own),
         leaf("Think it over › Reply in the margin…", ids::MARGIN, others), leaf("Think it over › Fork a what-if…", ids::BRANCH, others),
+        leaf("Think it over › Design an agent who would answer this…", ids::DESIGN_AGENT, others),
         leaf("Delete", ids::DELETE, own),
     ]
 }
@@ -73,7 +74,7 @@ fn every_action_of_the_old_menu_is_reachable_where_it_was() {
 #[test]
 fn what_the_old_menu_hid_on_a_locked_post_stays_hidden() {
     let spec = post_menu_spec(&locked());
-    let hidden = [ids::MARGIN, ids::BRANCH, ids::LENS_FAN, ids::TRANSLATE_SHOW, ids::RETRACT, ids::MARK_CORRECTED, ids::DEFINE_TERM, ids::QUESTION_ASK, ids::CHANGED_MIND, ids::ASK_ROOM];
+    let hidden = [ids::MARGIN, ids::BRANCH, ids::DESIGN_AGENT, ids::LENS_FAN, ids::TRANSLATE_SHOW, ids::RETRACT, ids::MARK_CORRECTED, ids::DEFINE_TERM, ids::QUESTION_ASK, ids::CHANGED_MIND, ids::ASK_ROOM];
     for id in hidden {
         assert!(!spec.reaches(id), "{id} is offered on a locked post");
     }

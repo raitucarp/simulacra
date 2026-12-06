@@ -13,6 +13,7 @@ mod guides;
 mod journey; // WS4
 mod rows; // WS2
 mod rules; // if-then posts
+mod conjure; pub use conjure::*; // agent from a description
 pub use buttons::*;
 pub use guides::*;
 pub use journey::*;

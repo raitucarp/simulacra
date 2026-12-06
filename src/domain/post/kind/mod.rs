@@ -23,6 +23,8 @@ keyed_enum! {
         Question => "question",
         /// An if-then rule (kept off the timeline).
         Rule => "rule",
+        /// A graph on the alchemist's bench (a node editor for text).
+        Alchemy => "alchemy",
     }
 }
 
@@ -39,6 +41,8 @@ pub enum PostKind {
     Question,
     /// An if-then rule: when something happens to posts, do something with posts.
     Rule(Box<crate::domain::rules::RuleSpec>),
+    /// A graph of the node editor for text: its text is the title, its spec the nodes and links.
+    Alchemy(Box<crate::domain::alchemy::AlchemySpec>),
 }
 
 impl PostKind {
@@ -49,6 +53,7 @@ impl PostKind {
             Self::Feeling { .. } => KindKey::Feeling,
             Self::Question => KindKey::Question,
             Self::Rule(_) => KindKey::Rule,
+            Self::Alchemy(_) => KindKey::Alchemy,
         }
     }
 
@@ -88,6 +93,7 @@ impl PostKind {
             KindKey::Question => Self::Question,
             KindKey::Feeling => wire::feeling_from_json(payload),
             KindKey::Rule => wire::rule_from_json(payload),
+            KindKey::Alchemy => Self::Alchemy(Box::new(crate::domain::alchemy::spec_from_json(payload))),
         }
     }
 
@@ -102,5 +108,15 @@ impl PostKind {
     /// What `posts.kind_json` stores: a feeling's emojis, intensity and note, or a rule; empty otherwise.
     pub fn payload_json(&self) -> String {
         wire::payload_json(self)
+    }
+}
+
+impl PostKind {
+    /// The graph an alchemy post holds.
+    pub fn alchemy(&self) -> Option<&crate::domain::alchemy::AlchemySpec> {
+        match self {
+            Self::Alchemy(spec) => Some(spec),
+            _ => None,
+        }
     }
 }

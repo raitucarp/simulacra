@@ -111,6 +111,9 @@ pub struct PostExtras {
     /// The rule that wrote this post (if-then posts).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub by_rule: Option<crate::domain::PostId>,
+    /// Alchemy: the graph (and its output node) that wrote this post.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alchemy: Option<Box<crate::domain::alchemy::AlchemyMark>>,
 }
 
 impl PostExtras {

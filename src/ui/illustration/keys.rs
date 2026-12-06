@@ -126,6 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
+        AlchemyEmpty => "alchemy_empty", // alchemy: the empty bench
     }
 }
 
@@ -137,6 +138,7 @@ art_keys! {
         Journal => "journal", // sb E3: the Journal page header
         Atlas => "atlas", // WS4: the Journey page header
         RuleRan => "rule_ran", // if-then posts: a rule ran
+        AlchemyWritten => "alchemy_written", // alchemy: a graph wrote new posts
     }
 }
 

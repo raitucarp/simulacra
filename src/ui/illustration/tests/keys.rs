@@ -25,6 +25,7 @@ fn every_typed_key_maps_to_an_existing_asset_and_back() {
     check(NoticeKey::ALL, NoticeKey::path, "notice");
     check(GuideKey::ALL, GuideKey::path, "guides");
     check(RecipeArt::ALL, RecipeArt::path, "rules");
+    check(super::super::AlchemyArt::ALL, super::super::AlchemyArt::path, "alchemy");
 }
 
 #[test]

@@ -4,7 +4,7 @@
 mod details;
 mod geometry;
 mod header;
-mod input;
+pub(crate) mod input; // alchemy reuses the pointer helpers
 mod labels;
 mod legend;
 mod menu; // M1

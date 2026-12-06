@@ -23,6 +23,7 @@ enum Wire {
     Key(String),
     Feeling { feeling: FeelingPayload },
     Rule { rule: Box<RuleSpec> },
+    Alchemy { alchemy: Box<crate::domain::alchemy::AlchemySpec> },
 }
 
 /// The feeling stored as `json` (no emojis when it cannot be read).
@@ -45,6 +46,7 @@ fn unreadable_rule() -> RuleSpec {
 pub(super) fn payload_json(kind: &PostKind) -> String {
     match kind {
         PostKind::Rule(spec) => serde_json::to_string(spec).unwrap_or_default(),
+        PostKind::Alchemy(spec) => serde_json::to_string(spec).unwrap_or_default(),
         PostKind::Feeling { emojis, intensity, note } => serde_json::to_string(&FeelingPayload { emojis: emojis.clone(), intensity: *intensity, note: note.clone() }).unwrap_or_default(),
         _ => String::new(),
     }
@@ -55,6 +57,7 @@ impl Serialize for PostKind {
         match self {
             Self::Feeling { emojis, intensity, note } => Wire::Feeling { feeling: FeelingPayload { emojis: emojis.clone(), intensity: *intensity, note: note.clone() } }.serialize(serializer),
             Self::Rule(spec) => Wire::Rule { rule: spec.clone() }.serialize(serializer),
+            Self::Alchemy(spec) => Wire::Alchemy { alchemy: spec.clone() }.serialize(serializer),
             other => Wire::Key(other.key().to_string()).serialize(serializer),
         }
     }
@@ -66,6 +69,7 @@ impl<'de> Deserialize<'de> for PostKind {
             Wire::Key(key) => PostKind::from_stored(&key, ""),
             Wire::Feeling { feeling } => PostKind::Feeling { emojis: feeling.emojis, intensity: feeling.intensity, note: feeling.note },
             Wire::Rule { rule } => PostKind::Rule(rule),
+            Wire::Alchemy { alchemy } => PostKind::Alchemy(alchemy),
         })
     }
 }

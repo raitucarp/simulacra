@@ -55,7 +55,7 @@ impl Render for AppView {
             .children(self.right_drawer(&bind, class))
             .children(self.settings_modal(&bind, class, cx))
             .children(self.workspace_popover(&bind)).children(self.workspace_rename(&bind))
-            .children(self.composer_modal_view(cx))
+            .children(self.composer_modal_view(cx)).children(self.text_studio_panel(&bind, cx)) // the Text studio docks right, over the editor too
             .children(self.welcome_overlay(&bind))
             .children(self.indexing_indicator(&bind))
             .children(self.similar_sheet(&bind))

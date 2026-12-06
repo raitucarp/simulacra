@@ -32,7 +32,7 @@ fn the_top_level_follows_the_section_order() {
     assert_eq!(top, [ids::REPLY, ids::QUOTE, ids::MARGIN, ids::THINK, ids::STUDY, ids::ORGANIZE, ids::VIEW, ids::SHARE, ids::EDIT_HISTORY, ids::DELETE]);
     assert!(spec.entries().last().is_some_and(|entry| entry.is_destructive()), "Delete is last and red");
     let others = post_menu_spec(&super::others());
-    assert!(others.entries().count() <= 8, "someone else's post shows about eight entries");
+    assert!(others.entries().count() <= 9, "someone else's post shows about eight entries (Edit & history holds the Text studio)");
 }
 
 #[test]

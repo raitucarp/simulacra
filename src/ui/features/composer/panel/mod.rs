@@ -7,7 +7,7 @@
 mod actions;
 mod atomic;
 mod drafts;
-mod edit; // sb F2: edit mode
+mod edit; mod studio; // sb F2: edit mode; the Text studio beside it
 mod files; mod format; mod host; mod media; mod preview; mod readability; pub mod readability_meter; mod render; mod schedule; mod symbols; mod version; mod free; mod todo; mod style; mod lock; mod feeling; #[cfg(test)] mod tests; // T2: free compose; sb F3: the readability meter; posts B: formatting; D1: to-do help; L12: file chips
 
 use super::consts::MODAL_LINK_PLACEHOLDER;
@@ -47,7 +47,7 @@ pub struct ComposerSubmission {
 pub enum ComposerModalEvent {
     Submit(ComposerSubmission),
     /// sb D3: open image ideas for this draft text.
-    ImageIdeas(String),
+    ImageIdeas(String), TextStudio(crate::domain::PostId), // the Text studio beside the editor, on the edited post
 }
 
 /// An attached image and the field holding its description (sb C3).

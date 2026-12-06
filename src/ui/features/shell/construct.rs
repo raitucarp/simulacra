@@ -71,7 +71,7 @@ impl AppView {
             state, chrome: ChromeState { is_onboarding_open: onboarding, ..ChromeState::new(initial_lang) },
             feed, composer_modal, appearance, llm_inputs, settings_ui,
             lab, scheduler, graph, vault, import, review, insights, journal, journey, thinking, arena, data, semantic: SemanticState::new(cx), recommend: Default::default(), media: MediaHost::new(cx), spend: super::spend_host::SpendHost::new(window.window_handle()),
-            reactions, symbols, packs: Default::default(), tasks: Default::default(), rules: Default::default(), frames: Default::default(), publish: Default::default(), search: None, docs: Default::default(), forge: None, sidebar, palette, workspaces,
+            reactions, symbols, packs: Default::default(), tasks: Default::default(), rules: Default::default(), frames: Default::default(), publish: Default::default(), studio: Default::default(), search: None, docs: Default::default(), forge: None, sidebar, palette, workspaces,
             panels: ShellPanels::new(cx), _subscriptions: subscriptions,
         };
         view.start_background_work(window, cx);

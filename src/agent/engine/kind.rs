@@ -19,6 +19,9 @@ pub enum JobKind {
     Progress { parent: AuthoredPost, item: String },
     /// N16: reply to `parent` through `lens`; the reply keeps its lens.
     Lens { parent: AuthoredPost, lens: Lens },
+    /// The Text studio: run an AI operator's `prompt` on `source`'s text; the answer is cached on
+    /// the post, never posted.
+    TextOp { source: AuthoredPost, prompt: String },
     /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there; the
     /// reply holds that slot.
     Frame { parent: AuthoredPost, tool: ToolKey, place: Place },
@@ -28,7 +31,7 @@ impl JobKind {
     /// The post the job answers (`None` for a new post).
     pub fn parent(&self) -> Option<&AuthoredPost> {
         match self {
-            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } => Some(parent),
+            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::TextOp { source: parent, .. } => Some(parent),
             Self::NewPost(_) => None,
         }
     }
@@ -40,6 +43,7 @@ impl JobKind {
             Self::NewPost(seed) => DialecticEngine::root_user_prompt(agent, seed),
             Self::Progress { parent, item } => DialecticEngine::progress_user_prompt(parent, agent, item),
             Self::Lens { parent, lens } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), lens.prompt_line()),
+            Self::TextOp { prompt, .. } => prompt.clone(),
             Self::Frame { parent, tool, place } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), fill_in_line(*tool, &parent.post.content, place).unwrap_or_default()),
         }
     }
@@ -50,13 +54,14 @@ impl JobKind {
             Self::Reply(parent) | Self::Lens { parent, .. } | Self::Frame { parent, .. } => DialecticEngine::generate_heuristic_text(parent, agent),
             Self::NewPost(seed) => DialecticEngine::generate_heuristic_root_text(agent, seed),
             Self::Progress { item, .. } => DialecticEngine::generate_progress_text(agent, item),
+            Self::TextOp { .. } => String::new(), // never cached: a failed run asks again
         }
     }
 
     /// The post carrying `content` and `extras`; a new post also cites its seed document.
     pub(super) fn post(&self, agent: Profile, network: NetworkId, content: String, extras: PostExtras) -> Post {
         let mut post = match self {
-            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } => build_reply(parent, agent, network, content),
+            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::TextOp { source: parent, .. } => build_reply(parent, agent, network, content),
             Self::NewPost(_) => build_root_post(agent, network, content),
         };
         post.extras = extras;

@@ -49,6 +49,7 @@ pub const PLACES: &[Place] = &[
     place(T::AgentLab, "agents", "nav.agent_lab", I::Users, C::GoAgents, K::Agents),
     place(T::Rules, "rules", "nav.rules", I::Zap, C::GoRules, K::Automate), // if-then posts
     place(T::Publications, "publications", "nav.publications", I::Library, C::GoPublications, K::Publish), // publications
+    place(T::TextStudio, "text_studio", "nav.text_studio", I::Layers, C::GoTextStudio, K::Shape), // the Text studio
 ];
 
 /// The place with `key`.

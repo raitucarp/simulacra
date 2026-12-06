@@ -19,3 +19,7 @@ pub const STUDIO_GUIDE: &str = "text-studio-guide";
 pub const STUDIO_LENS: &str = "text-studio-lens";
 pub const STUDIO_LENS_TEXT: &str = "text-studio-lens-text";
 pub const STUDIO_WORLD_ADD: &str = "text-studio-world-add";
+/// The Text studio place (the Shape workspace) and each post it offers
+/// (`text-studio-place-row:<post id>`).
+pub const STUDIO_PLACE: &str = "text-studio-place";
+pub const STUDIO_PLACE_ROW: &str = "text-studio-place-row";

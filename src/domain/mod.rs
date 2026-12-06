@@ -36,6 +36,7 @@ pub mod profile;
 pub mod reaction; // R: emoji reactions and claps
 pub mod rules; // if-then posts
 pub mod text_ops; // the Text studio's operators
+pub mod frames; // thinking tools, pieces as posts
 pub mod readability; // sb F3
 pub mod recommend;
 pub mod review;

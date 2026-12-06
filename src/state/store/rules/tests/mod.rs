@@ -2,6 +2,8 @@
 //! hourly limits hold, waiting rules run once, undo takes a run back, agent replies a rule
 //! asked for are marked as the rule's, and pausing stops everything.
 
+mod gaps;
+
 use super::ShellStep;
 use crate::domain::rules::{Actor, Condition, RuleAction, RuleCause, RuleLimits, RuleScope, RuleSpec, Trigger, UndoStep, MAX_CHAIN};
 use crate::domain::{Post, PostId};
@@ -12,11 +14,11 @@ fn none(_: &PostId) -> Vec<String> {
     Vec::new()
 }
 
-fn rule(when: Trigger, conditions: Vec<Condition>, then: Vec<RuleAction>) -> RuleSpec {
+pub(super) fn rule(when: Trigger, conditions: Vec<Condition>, then: Vec<RuleAction>) -> RuleSpec {
     RuleSpec { scope: RuleScope::Matching, when, conditions, then, enabled: true, limits: RuleLimits::default(), recipe: None }
 }
 
-fn settle(state: &mut AppState) -> Vec<super::RuleOutcome> {
+pub(super) fn settle(state: &mut AppState) -> Vec<super::RuleOutcome> {
     state.settle_rules(Timestamp::now(), &none)
 }
 

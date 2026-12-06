@@ -13,6 +13,9 @@ pub const MAX_INSPECTOR_NESTED_REPLIES: usize = 1;
 pub(crate) const TIMELINE_RESIZABLE_ID: &str = "timeline-stream-inspector-resizable";
 /// Element id of the stream / inspector stack of the compact layout (sizes persist apart).
 pub(crate) const TIMELINE_STACKED_ID: &str = "timeline-stream-inspector-stacked";
+/// Element ids of the frame board / inspector split, side by side and stacked (frames).
+pub(crate) const TIMELINE_BOARD_ID: &str = "timeline-board-inspector-resizable";
+pub(crate) const TIMELINE_BOARD_STACKED_ID: &str = "timeline-board-inspector-stacked";
 /// Element id of the scrollable focus thread body.
 pub(crate) const INSPECTOR_SCROLL_ID: &str = "focus-thread-scroll-stream";
 /// Element id of the load-more container.

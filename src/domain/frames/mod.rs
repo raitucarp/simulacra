@@ -1,0 +1,29 @@
+//! Frames: the untools.co thinking tools, rebuilt so posts are the building block. A frame is
+//! a post (of the frame kind) whose text is the question; every piece is a short reply post
+//! holding a [`Slot`], or an existing post linked in. Agents can fill pieces in, and pieces
+//! can turn into posts (to-dos). Everything here is pure:
+//!
+//! - [`tool`]: the 25 tools, each with its [`Family`] and [`Shape`], and which are [`READY`];
+//! - [`place`]: where a piece sits; [`regions`]: each tool's fixed places;
+//! - [`spec`]: what a frame post stores; [`prompts`]: what agents are told;
+//! - [`outputs`]: what a piece can become.
+//!
+//! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
+//! any) in `outputs.rs`, then add it to [`READY`]. The UI side is in `ui/features/frames`.
+
+pub mod outputs;
+pub mod place;
+pub mod prompts;
+pub mod regions;
+pub mod spec;
+pub mod tool;
+
+#[cfg(test)]
+mod tests;
+
+pub use outputs::{output_of, todo_line, PieceOutput};
+pub use place::{Place, Quadrant, Region, Slot};
+pub use prompts::{fill_in_line, tool_prompt, ToolPrompt, PIECE_WORDS};
+pub use regions::{move_targets, region_at, regions};
+pub use spec::{spec_from_json, FrameLink, FrameSpec};
+pub use tool::{Family, Shape, ToolKey, READY};

@@ -61,6 +61,9 @@ coach_marks! {
     StudioStack => "studio_stack", GuideArt::Empty(EmptyKey::StudioEmpty); // the Text studio
     StudioLenses => "studio_lenses", GuideArt::Guide(GuideKey::TextStudio);
     StudioApply => "studio_apply", GuideArt::Guide(GuideKey::TextStudio);
+    FrameGallery => "frame_gallery", GuideArt::Empty(EmptyKey::NoFrames); // frames
+    FrameBoard => "frame_board", GuideArt::Guide(GuideKey::Frames);
+    FrameAsk => "frame_ask", GuideArt::Spot(SpotKey::FrameDone);
 }
 
 impl CoachMark {

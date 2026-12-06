@@ -126,7 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
-        StudioEmpty => "studio_empty", // the Text studio: an empty stack
+        StudioEmpty => "studio_empty", NoFrames => "no_frames", // the Text studio: an empty stack; frames
     }
 }
 
@@ -138,6 +138,7 @@ art_keys! {
         Journal => "journal", // sb E3: the Journal page header
         Atlas => "atlas", // WS4: the Journey page header
         RuleRan => "rule_ran", // if-then posts: a rule ran
+        FrameDone => "frame_done", // frames: a piece became a post
     }
 }
 

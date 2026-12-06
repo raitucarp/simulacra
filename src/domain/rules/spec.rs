@@ -28,9 +28,7 @@ pub struct RuleSpec {
     pub recipe: Option<String>,
 }
 
-fn enabled() -> bool {
-    true
-}
+fn enabled() -> bool { true }
 
 /// Which posts a rule looks at.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -133,6 +131,8 @@ pub enum RuleAction {
     AddToSeries { series: String },
     Archive,
     Notify { text: String },
+    /// A to-do replying to the post, due in `days` days, so the user is reminded of it.
+    SetReminder { days: u32 },
 }
 
 /// How often a rule may run.

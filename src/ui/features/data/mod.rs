@@ -48,7 +48,7 @@ pub use legend::{render_legend_sheet, LegendView};
 pub use margin::{render_margin_sheet, MarginDialog};
 pub use branch_sheet::{render_branch_sheet, BranchDialog, BranchEvent};
 pub use quote_sheet::{listed_passages, render_quote_sheet, QuoteDialog, QuoteEvent};
-pub use post_facts::{IdeaSource, PostFacts};
+pub use post_facts::{IdeaSource, PostFacts, WatchingRule};
 pub use question::{render_answers, AnswerRow, OpenAnswer, QuestionEvent};
 pub use series_sheet::{render_series_sheet, SeriesDialog, SeriesEvent};
 pub use voice_sheet::{render_voice_sheet, VoiceDialog, VoiceEvent};

@@ -10,10 +10,15 @@ second number and fixes alone raise the third.
 ### Added
 
 - **Think it through with Frames:** pick a thinking tool from New > Think it through…, the
-  palette, or a post's menu (Think > Decide > Prioritise > Eisenhower matrix), and work the question
+  palette, or a post's menu (Think with AI > Decide > Prioritise > Eisenhower matrix), and work the question
   on a board where every piece is a short post. Write a piece in any box, add a post you already
   have, move pieces between boxes, turn a "Do it" piece into a to-do, or ask agents to fill a box
   in. The Eisenhower matrix comes first; more tools follow.
+- **More from rules (When…then…):** a rule can set you a reminder a few days later; rules now
+  turn up in Search and can be quoted or filed in a collection; open a rule's run count to see
+  just its own runs under it, each with Undo; "Pause all on this post" stops every rule watching
+  a post at once; and resting the pointer on ⚡ lists the rules watching that post, each one
+  click away.
 
 ## [0.4.1] - 2026-12-05
 

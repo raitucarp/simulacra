@@ -84,7 +84,7 @@ impl AppState {
             super::symbols::check_symbols(&author, &draft.symbols)?;
         }
         for (kind, id) in [("Parent", &anchor.reply_to), ("Target", &anchor.quote_of)] {
-            if let Some(id) = id.as_ref().filter(|id| !self.post_exists(id)) {
+            if let Some(id) = id.as_ref().filter(|id| !self.post_exists(id) && !(kind == "Target" && self.rules.get(id).is_some())) { // a rule may be quoted
                 return Err(missing(kind, id));
             }
         }

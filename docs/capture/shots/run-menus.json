@@ -5,11 +5,11 @@
       {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
       {"do": "snapshot", "id": "tools-post-menu", "of": "menu", "padding": 12}
     ]},
-  {"id": "tools-actions-submenu", "page": "guides/post-tools/ai-post-actions.mdx", "subject": "Think and its Understand submenu.",
+  {"id": "tools-actions-submenu", "page": "guides/post-tools/ai-post-actions.mdx", "subject": "Think with AI and its Understand submenu.",
     "actions": [
       {"do": "reveal", "post": "demo_p36"},
       {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
-      {"do": "hover", "role": "menu_item", "label": "Think"},
+      {"do": "hover", "role": "menu_item", "label": "Think with AI"},
       {"do": "snapshot", "id": "tools-actions-submenu", "of": "menu", "padding": 12},
       {"do": "hover", "role": "menu_item", "label": "Understand"},
       {"do": "snapshot", "id": "menu-post-understand", "of": "menu", "padding": 12},

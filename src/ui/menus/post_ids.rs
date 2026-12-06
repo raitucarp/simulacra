@@ -45,6 +45,9 @@ pub const SERIES_LEAVE: &str = "post.series.leave";
 pub const RULES: &str = "post.rules";
 pub const RULE_NEW: &str = "post.rules.new";
 pub const RULE_EDIT_PREFIX: &str = "post.rules.edit:";
+/// Pausing every rule on the post, or turning them all back on.
+pub const RULE_PAUSE_ALL: &str = "post.rules.pause_all";
+pub const RULE_RESUME_ALL: &str = "post.rules.resume_all";
 pub const GARDEN: &str = "post.garden";
 pub const GARDEN_PLANT: &str = "post.garden.plant";
 pub const GARDEN_GROW: &str = "post.garden.grow";

@@ -58,6 +58,7 @@ pub fn action_key(action: &RuleAction) -> &'static str {
         RuleAction::AddToSeries { .. } => "series",
         RuleAction::Archive => "archive",
         RuleAction::Notify { .. } => "notify",
+        RuleAction::SetReminder { .. } => "remind",
     }
 }
 

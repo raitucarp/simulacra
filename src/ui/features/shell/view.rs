@@ -94,7 +94,7 @@ pub struct AppView {
     /// D9: what the Tasks page is narrowed to.
     pub tasks: super::tasks_host::TasksHost,
     /// If-then posts: the Rules screen's tab and the rule being written.
-    pub rules: super::rules_host::RulesHost, pub publish: super::publish_host::PublishHost, // publications
+    pub rules: super::rules_host::RulesHost, pub publish: super::publish_host::PublishHost, pub studio: super::studio_host::StudioHost, // publications; the Text studio panel
     /// Frames: the open board and the gallery.
     pub frames: super::frames_host::FramesHost,
     pub versions: super::versions_host::VersionsHost, // immutable posts

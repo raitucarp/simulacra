@@ -76,6 +76,7 @@ fn keep_entries(controls: &DataControls) -> Vec<MenuEntry> {
 pub fn data_menu(controls: &DataControls) -> DataMenu {
     let post = &controls.post_id;
     let mut edit = edit_items(controls);
+    edit.extend(crate::ui::features::text_studio::studio_submenu(controls).map(MenuEntry::from)); // the Text studio
     edit.extend(super::care_menu::correction_item(controls).map(MenuEntry::from));
     edit.extend(super::thought_menu::mind_items(controls).into_iter().map(MenuEntry::from));
     edit.extend(super::versions_menu::revise_submenu(controls).map(MenuEntry::from));

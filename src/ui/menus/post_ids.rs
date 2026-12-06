@@ -91,6 +91,9 @@ pub const AUDIENCE_AGENT: &str = "post.audience.agent";
 pub const EDIT_HISTORY: &str = "post.edit_history";
 pub const EDIT: &str = "post.edit";
 pub const HISTORY: &str = "post.history";
+/// The Text studio; `post.text_studio.<tab>` opens it at a tab.
+pub const TEXT_STUDIO: &str = "post.text_studio";
+pub const TEXT_STUDIO_PREFIX: &str = "post.text_studio.";
 pub const MARK_CORRECTED: &str = "post.correction.corrected";
 pub const WITHDRAW_CORRECTION: &str = "post.correction.withdraw";
 pub const CHANGED_MIND: &str = "post.mind.open";

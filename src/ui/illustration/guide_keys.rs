@@ -7,7 +7,7 @@ art_keys! {
     GuideKey in "guides" as TraitCard {
         Timeline => "timeline", Saved => "saved", Forge => "forge", Insights => "insights", Tasks => "tasks",
         Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood", Publish => "publish",
-        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames", Workspaces => "workspaces", Versions => "versions",
+        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames", Workspaces => "workspaces", TextStudio => "text_studio", Versions => "versions",
     }
 }
 
@@ -17,6 +17,15 @@ art_keys! {
         AnsweredDone => "answered_done", DraftsShelf => "drafts_shelf", QuietNudge => "quiet_nudge",
         EvergreenSeries => "evergreen_series", AskOnQuestion => "ask_on_question", QuotedNotify => "quoted_notify",
         WeeklyReview => "weekly_review", TempArchive => "temp_archive",
+    }
+}
+
+art_keys! {
+    /// The Text studio's pictures: one per operator family, then the Lighting, Overlays and
+    /// World tabs.
+    StudioArt in "studio" as TraitCard {
+        Shape => "shape", Grammar => "grammar", Figure => "figure", Constraint => "constraint", Chance => "chance",
+        Material => "material", Camera => "camera", Lighting => "lighting", Overlays => "overlays", World => "world",
     }
 }
 

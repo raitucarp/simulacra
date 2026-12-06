@@ -77,10 +77,8 @@ pub struct AppView {
     /// sb C2: the post actions sheet and the inspector's cards / outline view.
     pub post_actions: PostActionsUi,
     pub inspector: InspectorState,
-    /// sb D3: the image ideas sheet.
-    pub image_ideas: ImageIdeasUi,
-    /// Agent from a description: the sheet, its prompt box and request.
-    pub conjure: super::conjure_state::ConjureUi,
+    /// sb D3: the image ideas sheet; then the agent-from-a-description sheet, its prompt box and request.
+    pub image_ideas: ImageIdeasUi, pub conjure: super::conjure_state::ConjureUi,
     /// sb E1: argument maps, credences, tensions and the atomicity sheet.
     pub thinking: ThinkingHost,
     /// Epic R: the emoji picker and what it remembers.
@@ -96,7 +94,7 @@ pub struct AppView {
     /// D9: what the Tasks page is narrowed to.
     pub tasks: super::tasks_host::TasksHost,
     /// If-then posts: the Rules screen's tab and the rule being written.
-    pub rules: super::rules_host::RulesHost,
+    pub rules: super::rules_host::RulesHost, pub publish: super::publish_host::PublishHost, // publications
     /// Frames: the open board and the gallery.
     pub frames: super::frames_host::FramesHost,
     /// Q4: the Search page, made when it first opens.
@@ -105,6 +103,8 @@ pub struct AppView {
     pub docs: super::docs_host::DocsHost,
     /// Visual guides: the cards showing, the tour's step and focus.
     pub guides: super::guides_host::GuidesHost,
+    /// The title bar's workspaces: what each remembers, the welcome, the rename dialog.
+    pub workspaces: super::workspaces_host::WorkspacesHost,
     /// Epic P: Settings › Code (the runtime detection).
     pub code: super::code_host::CodeHost,
     /// Cached views of the sidebars and the center column.

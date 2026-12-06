@@ -26,6 +26,7 @@ impl AppView {
         .app_menu(self.palette.shell_focus.clone(), self.journey_enabled()) // M1
         .dev_api_badge(self.dev_api_badge(cx)) // WS1
         .mini_timer(self.mini_timer(cx)) // WS4
+        .workspaces(self.workspaces.prefs.clone(), self.workspace_handler(bind)) // the mode tabs
     }
 
     /// The Pomodoro's small timer, while a period is under way or a break waits (WS4).

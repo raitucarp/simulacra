@@ -36,7 +36,7 @@ mod saved;
 mod scheduled; // Y4
 mod sheet;
 mod state_menu; // S7
-mod rules_menu; mod rule_marks; // if-then posts
+mod rules_menu; mod rule_marks; mod publish_menu; // if-then posts; publications
 pub use rule_marks::render_rule_marks;
 mod snapshot;
 mod text;

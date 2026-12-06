@@ -23,7 +23,7 @@ use CommandId as C;
 const WRITE: [CommandId; 1] = [C::NewThread];
 const CAPTURE: [CommandId; 3] = [C::NewNote, C::NewVoiceNote, C::NewDrawing];
 const IMPORT: [CommandId; 1] = [C::ImportFile];
-const CREATE: [CommandId; 1] = [C::NewAgent];
+const CREATE: [CommandId; 2] = [C::NewAgent, C::NewPublication];
 /// Creation commands that were only in the palette, gathered under Create › More.
 const MORE: [CommandId; 7] = [C::NewJournalEntry, C::LogMood, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap, C::CreateNetwork];
 

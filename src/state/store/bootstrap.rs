@@ -52,7 +52,7 @@ impl StoreData {
             networks,
             user_profiles,
             archived_authors: HashMap::new(),
-            posts: seed_posts(),
+            posts: with_publication(seed_posts()),
             documents,
             library: seed_library(),
             trending: seed_trending(),
@@ -88,6 +88,7 @@ impl AppState {
         db: Option<Vault>,
     ) -> Self {
         let (rules, posts): (Vec<Post>, Vec<Post>) = data.posts.into_iter().partition(|post| post.kind.rule().is_some());
+        let (publications, posts): (Vec<Post>, Vec<Post>) = posts.into_iter().partition(|post| post.kind.publication().is_some());
         let (scheduled, posts) = posts.into_iter().partition(|post| post.lifecycle.is_scheduled());
         Self {
             networks: data.networks,
@@ -115,6 +116,13 @@ impl AppState {
             engagement: 0,
             reactions: data.reactions,
             rules: super::RuleBook::new(rules, data.rule_runs),
+            publications: super::PublicationShelf::new(publications),
         }
     }
+}
+
+/// The seed posts and the demo publication arranged from them (publications).
+fn with_publication(mut posts: Vec<Post>) -> Vec<Post> {
+    posts.extend(crate::state::seed::seed_publication(&posts));
+    posts
 }

@@ -23,6 +23,8 @@ keyed_enum! {
         Question => "question",
         /// An if-then rule (kept off the timeline).
         Rule => "rule",
+        /// A chain of posts published as one text (kept off the timeline).
+        Publication => "publication",
     }
 }
 
@@ -39,6 +41,8 @@ pub enum PostKind {
     Question,
     /// An if-then rule: when something happens to posts, do something with posts.
     Rule(Box<crate::domain::rules::RuleSpec>),
+    /// A publication: a chain of posts with its metadata, template and releases.
+    Publication(Box<crate::domain::publish::PublicationSpec>),
 }
 
 impl PostKind {
@@ -49,6 +53,7 @@ impl PostKind {
             Self::Feeling { .. } => KindKey::Feeling,
             Self::Question => KindKey::Question,
             Self::Rule(_) => KindKey::Rule,
+            Self::Publication(_) => KindKey::Publication,
         }
     }
 
@@ -88,6 +93,7 @@ impl PostKind {
             KindKey::Question => Self::Question,
             KindKey::Feeling => wire::feeling_from_json(payload),
             KindKey::Rule => wire::rule_from_json(payload),
+            KindKey::Publication => wire::publication_from_json(payload),
         }
     }
 
@@ -95,6 +101,14 @@ impl PostKind {
     pub fn rule(&self) -> Option<&crate::domain::rules::RuleSpec> {
         match self {
             Self::Rule(spec) => Some(spec),
+            _ => None,
+        }
+    }
+
+    /// The publication a publication post holds.
+    pub fn publication(&self) -> Option<&crate::domain::publish::PublicationSpec> {
+        match self {
+            Self::Publication(spec) => Some(spec),
             _ => None,
         }
     }

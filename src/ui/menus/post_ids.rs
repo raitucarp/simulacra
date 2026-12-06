@@ -37,6 +37,10 @@ pub const UNBOOKMARK: &str = "post.unbookmark";
 pub const COLLECTIONS: &str = "post.collections";
 pub const COLLECTION_TOGGLE: &str = "post.collection.toggle";
 pub const COLLECTION_NEW: &str = "post.collection.new";
+/// Share & copy › Add to publication › a recent publication, or a new one (publications).
+pub const PUBLICATIONS: &str = "post.publications";
+pub const PUBLICATION_ADD: &str = "post.publication.add";
+pub const PUBLICATION_NEW: &str = "post.publication.new";
 pub const SERIES: &str = "post.series";
 pub const SERIES_ADD: &str = "post.series.add";
 pub const SERIES_NEW: &str = "post.series.new";

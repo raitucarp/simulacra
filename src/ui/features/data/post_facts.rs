@@ -82,4 +82,6 @@ pub struct IdeaSource {
     pub translated: Vec<PostId>,
     pub translating: Option<PostId>,
     pub study_language: String,
+    /// Publications: the network's latest ones (id, title), offered to add a post to.
+    pub publications: Vec<(PostId, String)>,
 }

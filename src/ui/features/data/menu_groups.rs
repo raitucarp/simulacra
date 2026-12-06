@@ -26,8 +26,9 @@ pub struct DataMenu {
     pub expiry: Option<Submenu>,
     /// View: translation, lens fan, transcript.
     pub view: Vec<MenuItem>,
-    /// Share & copy: who can read it.
+    /// Share & copy: who can read it; adding it to a publication.
     pub audience: Option<Submenu>,
+    pub publish: Option<Submenu>,
     /// Edit & history: edit, versions, corrections, change of mind; retracting (destructive).
     pub edit: Vec<MenuItem>,
     pub retract: Option<MenuItem>,
@@ -91,6 +92,7 @@ pub fn data_menu(controls: &DataControls) -> DataMenu {
         expiry: super::lifecycle_menu::auto_delete_submenu(controls),
         view: [super::thought_menu::translation_item(controls), super::thought_menu::lens_item(controls), super::care_menu::transcribe_item(controls)].into_iter().flatten().collect(),
         audience: super::idea_menu::audience_submenu(controls),
+        publish: super::publish_menu::publish_submenu(controls),
         edit,
         retract: super::care_menu::retract_item(controls),
     }

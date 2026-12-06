@@ -57,7 +57,7 @@ pub(super) fn action_item(id: &'static str, icon: LucideIcon, key: &'static str,
 
 /// The whole post menu of `source`.
 pub(crate) fn post_menu_spec(source: &PostMenuSource) -> MenuSpec {
-    let DataMenu { respond, think, review, questions, terms, keep, lifecycle, expiry, view, audience, edit, retract } = source.data.as_ref().map(data_menu).unwrap_or_default();
+    let DataMenu { respond, think, review, questions, terms, keep, lifecycle, expiry, view, audience, publish, edit, retract } = source.data.as_ref().map(data_menu).unwrap_or_default();
     let respond = MenuSection::new()
         .entry(action_item(ids::REPLY, LucideIcon::MessageSquare, "post.menu_reply", &source.on_reply))
         .entry(action_item(ids::QUOTE, LucideIcon::Quote, "post.menu_quote", &source.on_quote))
@@ -68,7 +68,7 @@ pub(crate) fn post_menu_spec(source: &PostMenuSource) -> MenuSpec {
         .entry(study)
         .entry(sections::organize(keep, lifecycle, expiry))
         .entry(sections::view(view));
-    let keeping = MenuSection::new().entry(sections::share(source, audience)).entry(sections::edit_history(edit, retract));
+    let keeping = MenuSection::new().entry(sections::share(source, audience, publish)).entry(sections::edit_history(edit, retract));
     let danger = MenuSection::new().entry_opt(source.on_delete.clone().map(super::menu::delete_item));
     MenuSpec::new().section(respond).section(thinking).section(keeping).section(danger)
 }

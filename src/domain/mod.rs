@@ -35,6 +35,7 @@ pub mod post_actions;
 pub mod profile;
 pub mod reaction; // R: emoji reactions and claps
 pub mod rules; // if-then posts
+pub mod publish; // a chain of posts published as one text
 pub mod readability; // sb F3
 pub mod recommend;
 pub mod review;

@@ -38,6 +38,7 @@ pub mod publish; // publications: the Publications place
 pub mod frames; // the thinking tools: boards, gallery, menus
 pub mod search; // Q4: the Search page
 pub mod splash;
+pub mod text_studio; // the Text studio panel
 pub mod thinking;
 pub mod title_bar;
 pub mod vault;

@@ -37,7 +37,7 @@ mod profiles;
 mod reactions; mod rules; mod frames; mod publications; mod properties; // epic R; if-then posts; frames; publications; post properties
 mod reposts;
 mod revisions; // sb F2
-mod post_versions; mod post_heads; // V3, V4, V9
+mod post_versions; mod post_heads; mod text_studio; // V3, V4, V9; the Text studio
 mod scheduled; mod locked; mod locked_edit; mod feelings; // X2: locked threads; X5: editing them; M1: feelings
 mod scheduled_queue; // Y4
 mod search;
@@ -60,7 +60,7 @@ pub use post_index::PostIndex;
 pub use posts_by::Page;
 pub use scheduled_queue::ScheduledEdit;
 pub use post_meta::PostMeta; pub use margin::MarginNote; pub use questions::agent_knowledge; pub use series::{SeriesListing, SeriesNav}; pub use branches::{branch_label, BranchLine};
-pub use post_versions::PostEdit; pub use properties::{PropertyBacklinks, PropertySave};
+pub use post_versions::PostEdit; pub use text_studio::Baked; pub use properties::{PropertyBacklinks, PropertySave};
 pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS};
 pub use threads::{ThreadAnchor, ThreadDraft}; pub use locked::seal_thread;
 pub use todos::toggled; pub use reminders::DueReminder; pub use delegations::DelegationJob;

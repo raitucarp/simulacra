@@ -55,7 +55,7 @@ joins **Respond**; "Send words to review…" joins **Study › Review**.
 - At most about eight top-level entries: someone else's post shows eight; a post the user
   wrote, with every feature on, shows ten (the hard limit, `rules::MAX_TOP_LEVEL`).
 - A submenu holds at most ten entries, or labelled sections of at most ten each
-  (`rules::MAX_SUBMENU`); at most four levels (`rules::MAX_DEPTH`: Think ▸ Decide ▸ Prioritise ▸ a thinking tool). A picker whose whole
+  (`rules::MAX_SUBMENU`); at most three levels (`rules::MAX_DEPTH`). A picker whose whole
   top level is labelled sections (the view menu: Layouts, Lenses, Collections) may list more
   than the top-level budget the same way.
 - No concept twice: an action id lives in exactly one menu.

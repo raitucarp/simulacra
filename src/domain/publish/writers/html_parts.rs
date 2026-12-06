@@ -73,8 +73,8 @@ pub(super) fn piece(piece: &Piece, at: usize, style: Style, src: Src<'_>) -> Str
     let role = piece.role.key();
     match piece.kind {
         PieceKind::Separator => "<hr class=\"separator\" />\n".to_string(),
-        PieceKind::Note => format!("<aside class=\"interlude role-{role}\" id=\"piece-{at}\">\n{}</aside>\n", blocks(&piece.blocks, src)),
-        PieceKind::Post => {
+        PieceKind::Note if !shows_title(piece) => format!("<aside class=\"interlude role-{role}\" id=\"piece-{at}\">\n{}</aside>\n", blocks(&piece.blocks, src)),
+        PieceKind::Note | PieceKind::Post => {
             let title = if shows_title(piece) { format!("<h{0}>{1}</h{0}>\n{2}", level(piece), escape(&heading(piece)), byline(piece, style)) } else { String::new() };
             format!("<section class=\"piece role-{role} depth-{}\" id=\"piece-{at}\">\n{title}{}{}</section>\n", piece.depth, blocks(body(piece), src), notes(&piece.notes))
         }

@@ -48,11 +48,12 @@ impl StoreData {
     pub fn seeded() -> Self {
         let (mut networks, user_profiles, documents) = (seed_networks(), seed_profiles(), seed_documents());
         recount_networks(&mut networks, &user_profiles, &documents);
+        let posts = with_publication(seed_posts(), networks.first().map(|network| network.id.clone()));
         Self {
             networks,
             user_profiles,
             archived_authors: HashMap::new(),
-            posts: with_publication(seed_posts()),
+            posts,
             documents,
             library: seed_library(),
             trending: seed_trending(),
@@ -122,7 +123,7 @@ impl AppState {
 }
 
 /// The seed posts and the demo publication arranged from them (publications).
-fn with_publication(mut posts: Vec<Post>) -> Vec<Post> {
-    posts.extend(crate::state::seed::seed_publication(&posts));
+fn with_publication(mut posts: Vec<Post>, network: Option<NetworkId>) -> Vec<Post> {
+    posts.extend(network.and_then(|network| crate::state::seed::seed_publication(&posts, &network)));
     posts
 }

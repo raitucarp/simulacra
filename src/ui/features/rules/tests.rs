@@ -47,3 +47,13 @@ fn listed_values_keep_the_rest_of_the_choice() {
     assert_eq!(action_values(&RuleAction::AskAgent { agent: None }, std::slice::from_ref(&agent)).len(), 2);
     assert!(trigger_values(&Trigger::Quoted, &[agent]).is_empty());
 }
+
+#[test]
+fn a_reminder_reads_its_days_from_the_field() {
+    let remind = RuleAction::SetReminder { days: 3 };
+    assert!(actions().contains(&remind), "offered with three days");
+    assert_eq!(action_text(&remind).as_deref(), Some("3"));
+    assert_eq!(with_action_text(&remind, " 7 "), Some(RuleAction::SetReminder { days: 7 }));
+    assert_eq!(with_action_text(&remind, "0"), None, "a reminder in no days makes no sense");
+    assert_eq!(action_key(&remind), "remind");
+}

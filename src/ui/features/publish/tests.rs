@@ -27,7 +27,7 @@ fn the_publish_menu_keeps_the_menu_rules() {
 
 #[test]
 fn every_format_template_and_role_has_words_and_a_picture() {
-    let missing = |key: String| rust_i18n::t!(key.as_str()).to_string() == key;
+    let missing = |key: String| rust_i18n::t!(key.as_str()) == key.as_str();
     for format in FormatKey::ALL {
         assert!(!missing(format!("publish.format.{}", format.key())), "{format:?}");
         assert_eq!(FormatArt::of(*format).key(), format.key());

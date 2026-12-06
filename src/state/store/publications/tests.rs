@@ -19,7 +19,7 @@ fn a_publication_post_is_kept_off_the_timeline() {
     let id = state.create_publication(PublicationSpec::titled("Field notes", "en")).expect("created");
     assert_eq!(state.posts.len(), before);
     assert!(state.get_post(&id).is_none());
-    assert_eq!(state.post_or_publication(&id).map(|post| post.content.as_str()), Some("Field notes"));
+    assert_eq!(state.post_or_rule(&id).map(|post| post.content.as_str()), Some("Field notes"));
     assert!(matches!(state.publications.get(&id).map(|post| &post.kind), Some(PostKind::Publication(_))));
 }
 
@@ -61,5 +61,5 @@ fn the_demo_publication_is_on_the_shelf_not_the_timeline() {
     let spec = state.publications.spec(&id).expect("the demo publication");
     assert!(spec.post_ids().iter().all(|post| state.get_post(post).is_some()));
     let book = state.publication_book(&id, SemVer::ORIGINAL, Timestamp::UNIX_EPOCH).expect("its book");
-    assert!(book.pieces.len() >= 6, "five posts, an interlude and a separator");
+    assert_eq!(book.pieces.len(), spec.post_ids().len() + 2, "its posts, an interlude and a separator");
 }

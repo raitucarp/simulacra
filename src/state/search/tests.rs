@@ -197,3 +197,29 @@ fn sealed_versions_of_a_locked_post_are_never_searched() {
         assert!(state.db.as_ref().expect("vault").score_revisions(&expression, 10).expect("read").is_empty(), "{query} is not indexed");
     }
 }
+
+#[test]
+fn rule_posts_are_found_by_their_sentence_and_by_kind() {
+    use crate::domain::rules::{RuleAction, RuleLimits, RuleScope, RuleSpec, Trigger};
+    both_ways(|state| {
+        let spec = RuleSpec { scope: RuleScope::Matching, when: Trigger::Liked, conditions: vec![], then: vec![RuleAction::Archive], enabled: true, limits: RuleLimits::default(), recipe: None };
+        let rule = state.save_rule(spec, "When a post is liked, archive the zeppelin").expect("saved");
+        let note = text(state, "A zeppelin over the bay");
+        assert_eq!(sorted(run(state, "zeppelin", &[])), sorted(vec![rule.clone(), note.clone()]));
+        assert_eq!(run(state, "zeppelin kind:rule", &[]), vec![rule.clone()]);
+        assert_eq!(run(state, "zeppelin -kind:rule", &[]), vec![note]);
+        assert!(state.get_post(&rule).is_none() && state.post_or_rule(&rule).is_some(), "found, yet still off the timeline");
+    });
+}
+
+#[test]
+fn publications_are_found_by_their_title_and_by_kind() {
+    use crate::domain::publish::PublicationSpec;
+    both_ways(|state| {
+        let publication = state.create_publication(PublicationSpec::titled("The zeppelin almanac", "en")).expect("made");
+        let note = text(state, "A zeppelin over the bay");
+        assert_eq!(sorted(run(state, "zeppelin", &[])), sorted(vec![publication.clone(), note.clone()]));
+        assert_eq!(run(state, "zeppelin kind:publication", &[]), vec![publication.clone()]);
+        assert!(state.get_post(&publication).is_none() && state.post_or_rule(&publication).is_some(), "found, yet still off the timeline");
+    });
+}

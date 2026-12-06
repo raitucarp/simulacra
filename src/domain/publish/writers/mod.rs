@@ -19,6 +19,7 @@ mod text;
 
 pub use csv::CSV_HEADER;
 pub use json::JSON_FORMAT;
+pub use common::body; // the blocks under a piece's heading, for the preview
 
 use super::book::Book;
 use super::format::FormatKey;

@@ -34,7 +34,7 @@ mod forge_autosave;
 mod identities;
 mod profile_create;
 mod profiles;
-mod reactions; mod rules; mod publications; // epic R; if-then posts; publications
+mod reactions; mod rules; mod frames; mod publications; // epic R; if-then posts; frames; publications
 mod reposts;
 mod revisions; // sb F2
 mod post_versions; mod post_heads; // V3, V4, V9

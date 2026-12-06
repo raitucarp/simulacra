@@ -34,9 +34,14 @@ pub(super) fn pages(book: &Book) -> Vec<(usize, String)> {
     book.pieces.iter().enumerate().filter(|(_, piece)| is_page(piece)).enumerate().map(|(n, (at, piece))| (at, stem(n, piece))).collect()
 }
 
-/// Whether a piece shows its title as a heading (posts that are not epigraphs or interludes).
+/// Whether a piece shows its title as a heading: posts that are not epigraphs or interludes,
+/// and notes standing as a part, chapter or section.
 pub(super) fn shows_title(piece: &Piece) -> bool {
-    piece.kind == PieceKind::Post && !matches!(piece.role, EntryRole::Epigraph | EntryRole::Interlude)
+    match piece.kind {
+        PieceKind::Post => !matches!(piece.role, EntryRole::Epigraph | EntryRole::Interlude),
+        PieceKind::Note => piece.role.is_heading(),
+        PieceKind::Separator => false,
+    }
 }
 
 /// The heading of a piece: its outline number, then its title.
@@ -49,7 +54,7 @@ pub(super) fn heading(piece: &Piece) -> String {
 
 /// The blocks shown under a piece's heading: the first is left out when it only repeats the
 /// title.
-pub(super) fn body(piece: &Piece) -> &[Block] {
+pub fn body(piece: &Piece) -> &[Block] {
     let repeats = |block: &Block| match block {
         Block::Heading(text) => text.trim() == piece.title,
         Block::Paragraph(text) => !text.contains('\n') && plain(text.trim().trim_start_matches('#').trim()) == plain(&piece.title),

@@ -52,7 +52,7 @@ fn quotation(lines: &mut Lines<'_>, first: &str) -> Block {
 /// A list starting with `first`, with the items right after it.
 fn list(lines: &mut Lines<'_>, ordered: bool, first: &str) -> Block {
     let mut items = vec![first.to_string()];
-    while let Some((_, more)) = lines.peek().and_then(|l| list_item(l.trim())) {
+    while let Some((_, more)) = lines.peek().and_then(|l| list_item(l.trim())).filter(|(kind, _)| *kind == ordered) {
         items.push(more.to_string());
         lines.next();
     }

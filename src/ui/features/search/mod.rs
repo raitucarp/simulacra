@@ -61,6 +61,10 @@ pub struct SearchRow {
     pub by_meaning: bool,
     /// Q6: found in an earlier version (the snippet is from that version).
     pub earlier: bool,
+    /// If-then posts: it is a rule (opening it shows the rule).
+    pub rule: bool,
+    /// Publications: it is a publication (opening it shows its Arrange screen).
+    pub publication: bool,
 }
 
 /// What the page shows.

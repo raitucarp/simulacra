@@ -116,4 +116,6 @@ pub struct FeedParams<'a, C> {
     pub inspector: super::inspector_outline::InspectorView,
     pub on_inspector: super::inspector_outline::InspectorCallback,
     pub discovery: FeedDiscovery,
+    /// Frames: an open board takes the stream pane's place.
+    pub board: Option<gpui_kit::AnyElement>,
 }

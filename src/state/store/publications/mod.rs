@@ -1,6 +1,6 @@
 //! Publications in the store: publication posts are kept here, off the timeline (so out of
 //! the feed, the post index, Insights and the agents' context), like rules. A search and a
-//! collection still find them ([`AppState::post_or_publication`]).
+//! collection still find them ([`AppState::post_or_rule`]).
 //!
 //! - [`write`]: creating, arranging, renaming and deleting publications;
 //! - [`source`]: the posts a publication's book reads, at their pinned versions.
@@ -56,11 +56,5 @@ impl AppState {
     /// The active network's publications, newest first.
     pub fn network_publications(&self) -> impl Iterator<Item = (&Post, &PublicationSpec)> {
         self.publications.all().filter(|(post, _)| post.network_id == self.active_network_id)
-    }
-
-    /// A post of the timeline, else a publication post: for what may name either, such as a
-    /// search hit or a collection entry.
-    pub fn post_or_publication(&self, id: &PostId) -> Option<&Post> {
-        self.get_post(id).or_else(|| self.publications.get(id))
     }
 }

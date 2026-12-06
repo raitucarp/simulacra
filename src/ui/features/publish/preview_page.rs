@@ -57,7 +57,7 @@ pub(super) fn piece(piece: &Piece, book: &Book, theme: &ThemeTokens) -> Div {
     }
     let number = piece.number.as_ref().map(|n| format!("{n} ")).unwrap_or_default();
     let title = div().text_size(heading_size(piece.depth, theme)).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(format!("{number}{}", piece.title));
-    let blocks = piece.blocks.iter().map(|b| block(b, theme));
+    let blocks = crate::domain::publish::writers::body(piece).iter().map(|b| block(b, theme));
     let column = div().flex().flex_col().gap(theme.spacing_xs);
     let column = if piece.role.is_heading() { column.child(title).children(byline(piece, book, theme)) } else { column.italic() };
     column.children(blocks).children(footnotes(piece, theme))

@@ -122,7 +122,7 @@ impl Book {
 
     /// The pieces that are headings of the contents, with their place in the list.
     pub fn contents(&self) -> impl Iterator<Item = (usize, &Piece)> {
-        self.pieces.iter().enumerate().filter(|(_, piece)| piece.kind == PieceKind::Post && piece.role.is_heading())
+        self.pieces.iter().enumerate().filter(|(_, piece)| piece.kind != PieceKind::Separator && piece.role.is_heading())
     }
 
     /// Every footnote of the book, in order.

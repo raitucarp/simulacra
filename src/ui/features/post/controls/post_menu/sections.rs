@@ -1,4 +1,4 @@
-//! The post menu's submenus, in the architecture's section order: Think with AI, Study,
+//! The post menu's submenus, in the architecture's section order: Think, Study,
 //! Organize, View, Share & copy, Edit & history. Each leaves out what does not apply.
 
 use super::{action_item, PostMenuSource};
@@ -12,10 +12,12 @@ use rust_i18n::t;
 /// The heading of the destructive section closing a submenu.
 const DANGER_ZONE_KEY: &str = "menus.section.danger";
 
-/// Understand ▸ · Challenge ▸ · Explore ▸, then Find similar and Fork a what-if….
-pub(super) fn think(source: &PostMenuSource, branch: Vec<MenuItem>) -> Submenu {
+/// Understand ▸ · Challenge ▸ · Explore ▸, then the thinking tools (Decide ▸ · Solve ▸ · See the
+/// system ▸ · Say it clearly ▸, frames), then Find similar and Fork a what-if….
+pub(super) fn think(source: &PostMenuSource, branch: Vec<MenuItem>, frames: Vec<Submenu>) -> Submenu {
     let explore = MenuSection::new().entry(action_item(ids::FIND_SIMILAR, LucideIcon::Compass, "post.menu_find_similar", &source.on_find_similar)).entries(branch);
-    let spec = MenuSpec::new().section(MenuSection::new().entries(action_group_submenus(source.on_post_action.as_ref()))).section(explore);
+    let tools = MenuSection::labelled("frames.menu.section").entries(frames);
+    let spec = MenuSpec::new().section(MenuSection::new().entries(action_group_submenus(source.on_post_action.as_ref()))).section(tools).section(explore);
     Submenu::new(ids::THINK, MenuText::key("menus.post.think"), spec).icon(LucideIcon::Brain)
 }
 

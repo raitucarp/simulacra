@@ -19,6 +19,9 @@ impl AppView {
 
     /// The open N16–N20 sheet and the event closing it, if one is open.
     pub(in crate::ui::features::shell) fn thought_overlay(&self, on_event: DataAction) -> Option<(Stateful<Div>, DataEvent)> {
+        if let Some(found) = self.frame_gallery_overlay(on_event.clone()) {
+            return Some(found); // frames
+        }
         if let Some(found) = self.questions_page(on_event.clone()) {
             return Some(found); // N18
         }

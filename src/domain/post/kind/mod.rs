@@ -25,6 +25,8 @@ keyed_enum! {
         Rule => "rule",
         /// A chain of posts published as one text (kept off the timeline).
         Publication => "publication",
+        /// A frame: a question worked through with a thinking tool.
+        Frame => "frame",
     }
 }
 
@@ -43,6 +45,8 @@ pub enum PostKind {
     Rule(Box<crate::domain::rules::RuleSpec>),
     /// A publication: a chain of posts with its metadata, template and releases.
     Publication(Box<crate::domain::publish::PublicationSpec>),
+    /// A frame: its text is the question; its pieces are replies holding a slot.
+    Frame(Box<crate::domain::frames::FrameSpec>),
 }
 
 impl PostKind {
@@ -54,6 +58,7 @@ impl PostKind {
             Self::Question => KindKey::Question,
             Self::Rule(_) => KindKey::Rule,
             Self::Publication(_) => KindKey::Publication,
+            Self::Frame(_) => KindKey::Frame,
         }
     }
 
@@ -94,6 +99,15 @@ impl PostKind {
             KindKey::Feeling => wire::feeling_from_json(payload),
             KindKey::Rule => wire::rule_from_json(payload),
             KindKey::Publication => wire::publication_from_json(payload),
+            KindKey::Frame => Self::Frame(Box::new(crate::domain::frames::spec_from_json(payload))),
+        }
+    }
+
+    /// The frame a frame post holds.
+    pub fn frame(&self) -> Option<&crate::domain::frames::FrameSpec> {
+        match self {
+            Self::Frame(spec) => Some(spec),
+            _ => None,
         }
     }
 

@@ -1,0 +1,33 @@
+//! The fixed places of each ready tool's board. Shapes whose places grow with the pieces
+//! (tree branches, table cells, loop nodes) list only their fixed ones here (or none).
+//!
+//! To add a tool's places: write a `static` list below and return it from [`regions`].
+
+use super::place::{Place, Quadrant, Region};
+use super::tool::ToolKey;
+
+/// Eisenhower: urgent on the left, important on top.
+static EISENHOWER: [Region; 4] = [
+    Region::new(Place::Quadrant(Quadrant::TopLeft), "do"),
+    Region::new(Place::Quadrant(Quadrant::TopRight), "schedule"),
+    Region::new(Place::Quadrant(Quadrant::BottomLeft), "delegate"),
+    Region::new(Place::Quadrant(Quadrant::BottomRight), "drop"),
+];
+
+/// The fixed places of `tool`'s board, in reading order (none for a tool not built yet).
+pub fn regions(tool: ToolKey) -> &'static [Region] {
+    match tool {
+        ToolKey::Eisenhower => &EISENHOWER,
+        _ => &[],
+    }
+}
+
+/// The region of `tool` at `place`, if it is one of its fixed places.
+pub fn region_at(tool: ToolKey, place: &Place) -> Option<&'static Region> {
+    regions(tool).iter().find(|region| &region.place == place)
+}
+
+/// The places a piece of `tool` may be moved to, in reading order.
+pub fn move_targets(tool: ToolKey) -> impl Iterator<Item = &'static Region> {
+    regions(tool).iter()
+}

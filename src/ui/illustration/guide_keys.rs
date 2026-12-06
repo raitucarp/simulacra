@@ -7,7 +7,7 @@ art_keys! {
     GuideKey in "guides" as TraitCard {
         Timeline => "timeline", Saved => "saved", Forge => "forge", Insights => "insights", Tasks => "tasks",
         Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood", Publish => "publish",
-        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules",
+        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames",
     }
 }
 

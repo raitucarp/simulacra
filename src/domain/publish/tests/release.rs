@@ -90,6 +90,6 @@ fn online_steps_use_the_users_git() {
 fn the_book_keeps_footnotes_numbered_and_pieces_in_order() {
     let book = book();
     assert_eq!(book.footnotes().map(|n| n.number).collect::<Vec<_>>(), [1]);
-    assert_eq!(book.contents().map(|(_, p)| p.title.as_str()).collect::<Vec<_>>(), ["Beginnings", "Walks"]);
+    assert_eq!(book.contents().map(|(_, p)| p.title.as_str()).collect::<Vec<_>>(), ["Part one", "Beginnings", "Walks"], "a part made of a note heads the contents too");
     assert!(matches!(spec().entries[4].item, EntryItem::Separator));
 }

@@ -14,10 +14,10 @@ use std::rc::Rc;
 const ESCAPE_KEY: &str = "escape";
 
 /// A no-argument sheet callback.
-pub(super) type SheetCallback = Rc<dyn Fn(&mut Window, &mut App) + 'static>;
+pub(crate) type SheetCallback = Rc<dyn Fn(&mut Window, &mut App) + 'static>;
 
 /// What one sheet puts in the frame.
-pub(super) struct SheetParts {
+pub(crate) struct SheetParts {
     /// Element id stem (`<id>-backdrop`, `<id>-card`, `<id>-scroll`).
     pub id: &'static str,
     pub icon: LucideIcon,
@@ -29,17 +29,17 @@ pub(super) struct SheetParts {
 }
 
 /// A small upper-case heading inside a sheet.
-pub(super) fn heading(text: String, theme: &ThemeTokens) -> Div {
+pub(crate) fn heading(text: String, theme: &ThemeTokens) -> Div {
     div().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_muted).child(text)
 }
 
 /// A muted explanatory line.
-pub(super) fn hint(text: String, theme: &ThemeTokens) -> Div {
+pub(crate) fn hint(text: String, theme: &ThemeTokens) -> Div {
     div().text_size(theme.font_size_xs).line_height(relative(theme.line_height_body)).text_color(theme.text_muted).child(text)
 }
 
 /// A tinted notice box (warnings and errors).
-pub(super) fn notice(icon: LucideIcon, text: String, colour: Rgba, theme: &ThemeTokens) -> Div {
+pub(crate) fn notice(icon: LucideIcon, text: String, colour: Rgba, theme: &ThemeTokens) -> Div {
     div()
         .flex()
         .items_start()
@@ -67,7 +67,7 @@ pub(super) fn tick_row(id: &'static str, label: String, checked: bool, on_click:
 }
 
 /// The footer row (buttons right-aligned).
-pub(super) fn footer(theme: &ThemeTokens) -> Div {
+pub(crate) fn footer(theme: &ThemeTokens) -> Div {
     div().flex().flex_wrap().items_center().justify_end().gap(theme.control_gap).px(theme.card_padding).py(theme.spacing_sm).border_t(theme.border_width_hairline).border_color(theme.border_subtle)
 }
 
@@ -93,7 +93,7 @@ fn header(parts: &SheetParts, theme: &ThemeTokens) -> Div {
 }
 
 /// The sheet over its scrim.
-pub(super) fn sheet_frame(parts: SheetParts, theme: &ThemeTokens) -> Stateful<Div> {
+pub(crate) fn sheet_frame(parts: SheetParts, theme: &ThemeTokens) -> Stateful<Div> {
     let id = parts.id;
     let dismiss = parts.on_close.clone();
     let head = header(&parts, theme);

@@ -23,6 +23,8 @@ keyed_enum! {
         Question => "question",
         /// An if-then rule (kept off the timeline).
         Rule => "rule",
+        /// A frame: a question worked through with a thinking tool.
+        Frame => "frame",
     }
 }
 
@@ -39,6 +41,8 @@ pub enum PostKind {
     Question,
     /// An if-then rule: when something happens to posts, do something with posts.
     Rule(Box<crate::domain::rules::RuleSpec>),
+    /// A frame: its text is the question; its pieces are replies holding a slot.
+    Frame(Box<crate::domain::frames::FrameSpec>),
 }
 
 impl PostKind {
@@ -49,6 +53,7 @@ impl PostKind {
             Self::Feeling { .. } => KindKey::Feeling,
             Self::Question => KindKey::Question,
             Self::Rule(_) => KindKey::Rule,
+            Self::Frame(_) => KindKey::Frame,
         }
     }
 
@@ -88,6 +93,15 @@ impl PostKind {
             KindKey::Question => Self::Question,
             KindKey::Feeling => wire::feeling_from_json(payload),
             KindKey::Rule => wire::rule_from_json(payload),
+            KindKey::Frame => Self::Frame(Box::new(crate::domain::frames::spec_from_json(payload))),
+        }
+    }
+
+    /// The frame a frame post holds.
+    pub fn frame(&self) -> Option<&crate::domain::frames::FrameSpec> {
+        match self {
+            Self::Frame(spec) => Some(spec),
+            _ => None,
         }
     }
 

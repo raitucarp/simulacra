@@ -3,12 +3,14 @@
 //! holds the words, read back into the rule when it is previewed, tried or saved.
 
 use crate::domain::post::garden::Maturity;
-use crate::domain::rules::{Actor, Condition, KindIs, RuleAction, Trigger};
+use crate::domain::rules::{Actor, Condition, KindIs, Trigger};
 use crate::domain::symbols::EntryState;
 use jiff::Timestamp;
 
+pub use super::then_choices::{action_text, actions, with_action_text};
+
 /// The days a new "no reply in" or "older than" choice starts with.
-const DEFAULT_DAYS: u32 = 3;
+pub(super) const DEFAULT_DAYS: u32 = 3;
 /// How a date and time is typed: "2026-12-07 09:00".
 const MOMENT_FORMAT: &str = "%Y-%m-%d %H:%M";
 
@@ -42,22 +44,6 @@ pub fn conditions() -> Vec<Condition> {
     ]
 }
 
-/// One choice per action kind, in menu order.
-pub fn actions() -> Vec<RuleAction> {
-    vec![
-        RuleAction::AskAgent { agent: None },
-        RuleAction::Reply { text: String::new() },
-        RuleAction::NewPost { text: String::new() },
-        RuleAction::AddTag { tag: String::new() },
-        RuleAction::File { collection: String::new() },
-        RuleAction::SetState { state: EntryState::Done },
-        RuleAction::MarkAnswered, RuleAction::SetGarden { stage: Maturity::Evergreen },
-        RuleAction::AddToSeries { series: String::new() },
-        RuleAction::Archive,
-        RuleAction::Notify { text: String::new() },
-    ]
-}
-
 /// Whether two choices are the same kind (whatever their values).
 pub fn same_kind<T>(a: &T, b: &T) -> bool {
     std::mem::discriminant(a) == std::mem::discriminant(b)
@@ -73,7 +59,7 @@ pub fn parse_moment(text: &str) -> Option<Timestamp> {
     civil.to_zoned_datetime(jiff::tz::TimeZone::system()).ok().map(|zoned| zoned.timestamp())
 }
 
-fn days_of(text: &str) -> Option<u32> {
+pub(super) fn days_of(text: &str) -> Option<u32> {
     text.trim().parse::<u32>().ok().filter(|days| *days > 0)
 }
 
@@ -119,31 +105,6 @@ pub fn with_condition_text(condition: &Condition, text: &str) -> Option<Conditio
         Condition::InCollection(_) => Condition::InCollection(words?),
         Condition::OlderThan(_) => Condition::OlderThan(days_of(text)?),
         Condition::NewerThan(_) => Condition::NewerThan(days_of(text)?),
-        other => other.clone(),
-    })
-}
-
-/// The words an action's field shows, when it has one.
-pub fn action_text(action: &RuleAction) -> Option<String> {
-    match action {
-        RuleAction::Reply { text } | RuleAction::NewPost { text } | RuleAction::Notify { text } => Some(text.clone()),
-        RuleAction::AddTag { tag } => Some(tag.clone()),
-        RuleAction::File { collection } => Some(collection.clone()),
-        RuleAction::AddToSeries { series } => Some(series.clone()),
-        _ => None,
-    }
-}
-
-/// `action` with its field's words read in; `None` when they are missing.
-pub fn with_action_text(action: &RuleAction, text: &str) -> Option<RuleAction> {
-    let words = Some(text.trim().to_string()).filter(|w| !w.is_empty());
-    Some(match action {
-        RuleAction::Reply { .. } => RuleAction::Reply { text: words? },
-        RuleAction::NewPost { .. } => RuleAction::NewPost { text: words? },
-        RuleAction::Notify { .. } => RuleAction::Notify { text: words? },
-        RuleAction::AddTag { .. } => RuleAction::AddTag { tag: words? },
-        RuleAction::File { .. } => RuleAction::File { collection: words? },
-        RuleAction::AddToSeries { .. } => RuleAction::AddToSeries { series: words? },
         other => other.clone(),
     })
 }

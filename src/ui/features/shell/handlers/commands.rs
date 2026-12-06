@@ -27,6 +27,7 @@ impl AppView {
             CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), // D9, Q4
             CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), // if-then posts
             CommandId::NewThread => self.new_thread(window, cx),
+            CommandId::WorkspaceWrite | CommandId::WorkspaceThink | CommandId::WorkspaceShape | CommandId::WorkspaceMap | CommandId::WorkspaceKnow | CommandId::WorkspaceAgents | CommandId::WorkspacePublish | CommandId::WorkspaceAutomate | CommandId::NewWorkspace => self.run_workspace_command(id, window, cx),
             CommandId::NewNote => self.open_quick_capture(window, cx),
             CommandId::ImportFile => self.pick_import_files(window, cx),
             CommandId::OpenInbox => self.open_inbox(window, cx),

@@ -60,6 +60,7 @@ guide_screens! {
     MindGraph => "mind_graph", GuideArt::Spot(SpotKey::Connections), [I::Share2, I::Maximize2, I::ExternalLink];
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
     Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
+    Workspaces => "workspaces", GuideArt::Guide(GuideKey::Workspaces), [I::LayoutGrid, I::Pencil, I::Plus]; // the title bar's workspaces
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 

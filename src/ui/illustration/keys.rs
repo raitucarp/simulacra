@@ -31,7 +31,7 @@ impl IllustrationKind {
             "steps" | "vault" => Self::Step,
             "classes" | "palettes" => Self::Class,
             "guide" => Self::Guide,
-            "empty" => Self::Empty,
+            "empty" | "workspaces" => Self::Empty,
             "portrait" | "forms" => Self::Portrait,
             "symbols" | "garden" => Self::Symbol,
             _ => Self::TraitCard,

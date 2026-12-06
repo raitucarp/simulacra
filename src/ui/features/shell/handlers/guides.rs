@@ -17,6 +17,9 @@ impl AppView {
         if self.forge.is_some() {
             return Some(GuideScreen::Forge);
         }
+        if self.workspaces.welcome {
+            return Some(GuideScreen::Workspaces);
+        }
         if self.state.active_tab == NavigationTab::Knowledge && self.data.showing_saved {
             return Some(GuideScreen::Saved);
         }

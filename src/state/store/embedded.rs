@@ -47,3 +47,16 @@ impl AppState {
         }
     }
 }
+
+impl AppState {
+    /// Publications: every version of post `id` that can be pinned (the kept ones and the one
+    /// it shows), oldest first; read once and cached like [`Self::version_text`].
+    pub fn kept_versions(&self, id: &PostId) -> Vec<SemVer> {
+        let Some(post) = self.get_post(id) else { return Vec::new() };
+        let kept = self.index.versions.of(&post.id, || self.post_revisions(&post.id).into_iter().filter_map(|r| Some((r.version?, Rc::from(r.content.as_str())))).collect());
+        let mut versions: Vec<SemVer> = kept.keys().copied().chain(std::iter::once(self.shown_version(id))).collect();
+        versions.sort();
+        versions.dedup();
+        versions
+    }
+}

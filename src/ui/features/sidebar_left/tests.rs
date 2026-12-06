@@ -55,7 +55,7 @@ fn sections_preview_a_few_rows_until_show_all() {
 
 #[test]
 fn show_all_is_toggled_per_section() {
-    let state = SidebarState { prefs: SidebarPrefs::default(), window_width: px(0.0), showing_all: Vec::new() };
+    let state = SidebarState { prefs: SidebarPrefs::default(), window_width: px(0.0), showing_all: Vec::new(), workspace_preference: None, workspace_places: None };
     let shown = state.with_show_all_toggled(SidebarSection::Members);
     assert!(shown.is_showing_all(SidebarSection::Members));
     assert!(!shown.is_showing_all(SidebarSection::Sources));

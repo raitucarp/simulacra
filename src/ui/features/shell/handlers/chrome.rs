@@ -25,6 +25,11 @@ impl AppView {
             self.chrome.is_right_drawer_open = !self.chrome.is_right_drawer_open;
         } else {
             let shown = self.is_right_panel_shown(window.viewport_size().width);
+            if self.workspaces.current().layout.right_panel.is_some() {
+                let active = self.workspaces.prefs.active.clone(); // the workspace keeps its own choice
+                let next = self.workspaces.prefs.with(&active, |ws| ws.layout.right_panel = Some(!shown));
+                return self.set_workspaces(next, cx);
+            }
             let tab = self.state.active_tab;
             self.chrome.right_panel_choices.retain(|(place, _)| *place != tab);
             self.chrome.right_panel_choices.push((tab, !shown));

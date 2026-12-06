@@ -3,6 +3,7 @@
 //! `{"feeling": {…}}`). Field names are persisted: never rename one.
 
 use super::{Intensity, PostKind};
+use crate::domain::publish::PublicationSpec;
 use crate::domain::frames::FrameSpec;
 use crate::domain::rules::RuleSpec;
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
@@ -25,6 +26,7 @@ enum Wire {
     Feeling { feeling: FeelingPayload },
     Rule { rule: Box<RuleSpec> },
     Alchemy { alchemy: Box<crate::domain::alchemy::AlchemySpec> },
+    Publication { publication: Box<PublicationSpec> },
     Frame { frame: Box<FrameSpec> },
 }
 
@@ -40,6 +42,11 @@ pub(super) fn rule_from_json(json: &str) -> PostKind {
     PostKind::Rule(Box::new(serde_json::from_str(json).unwrap_or_else(|_| unreadable_rule())))
 }
 
+/// The publication stored as `json` (an empty one when it cannot be read).
+pub(super) fn publication_from_json(json: &str) -> PostKind {
+    PostKind::Publication(Box::new(serde_json::from_str(json).unwrap_or_default()))
+}
+
 fn unreadable_rule() -> RuleSpec {
     use crate::domain::rules::{RuleLimits, RuleScope, Trigger};
     RuleSpec { scope: RuleScope::Matching, when: Trigger::Edited, conditions: Vec::new(), then: Vec::new(), enabled: false, limits: RuleLimits::default(), recipe: None }
@@ -49,6 +56,7 @@ pub(super) fn payload_json(kind: &PostKind) -> String {
     match kind {
         PostKind::Rule(spec) => serde_json::to_string(spec).unwrap_or_default(),
         PostKind::Alchemy(spec) => serde_json::to_string(spec).unwrap_or_default(),
+        PostKind::Publication(spec) => serde_json::to_string(spec).unwrap_or_default(),
         PostKind::Frame(spec) => serde_json::to_string(spec).unwrap_or_default(),
         PostKind::Feeling { emojis, intensity, note } => serde_json::to_string(&FeelingPayload { emojis: emojis.clone(), intensity: *intensity, note: note.clone() }).unwrap_or_default(),
         _ => String::new(),
@@ -61,6 +69,7 @@ impl Serialize for PostKind {
             Self::Feeling { emojis, intensity, note } => Wire::Feeling { feeling: FeelingPayload { emojis: emojis.clone(), intensity: *intensity, note: note.clone() } }.serialize(serializer),
             Self::Rule(spec) => Wire::Rule { rule: spec.clone() }.serialize(serializer),
             Self::Alchemy(spec) => Wire::Alchemy { alchemy: spec.clone() }.serialize(serializer),
+            Self::Publication(spec) => Wire::Publication { publication: spec.clone() }.serialize(serializer),
             Self::Frame(spec) => Wire::Frame { frame: spec.clone() }.serialize(serializer),
             other => Wire::Key(other.key().to_string()).serialize(serializer),
         }
@@ -74,6 +83,7 @@ impl<'de> Deserialize<'de> for PostKind {
             Wire::Feeling { feeling } => PostKind::Feeling { emojis: feeling.emojis, intensity: feeling.intensity, note: feeling.note },
             Wire::Rule { rule } => PostKind::Rule(rule),
             Wire::Alchemy { alchemy } => PostKind::Alchemy(alchemy),
+            Wire::Publication { publication } => PostKind::Publication(publication),
             Wire::Frame { frame } => PostKind::Frame(frame),
         })
     }

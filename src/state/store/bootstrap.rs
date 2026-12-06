@@ -48,11 +48,12 @@ impl StoreData {
     pub fn seeded() -> Self {
         let (mut networks, user_profiles, documents) = (seed_networks(), seed_profiles(), seed_documents());
         recount_networks(&mut networks, &user_profiles, &documents);
+        let posts = with_publication(seed_posts(), networks.first().map(|network| network.id.clone()));
         Self {
             networks,
             user_profiles,
             archived_authors: HashMap::new(),
-            posts: seed_posts(),
+            posts,
             documents,
             library: seed_library(),
             trending: seed_trending(),
@@ -88,6 +89,7 @@ impl AppState {
         db: Option<Vault>,
     ) -> Self {
         let (rules, posts): (Vec<Post>, Vec<Post>) = data.posts.into_iter().partition(|post| post.kind.rule().is_some());
+        let (publications, posts): (Vec<Post>, Vec<Post>) = posts.into_iter().partition(|post| post.kind.publication().is_some());
         let (scheduled, posts) = posts.into_iter().partition(|post| post.lifecycle.is_scheduled());
         Self {
             networks: data.networks,
@@ -115,6 +117,13 @@ impl AppState {
             engagement: 0,
             reactions: data.reactions,
             rules: super::RuleBook::new(rules, data.rule_runs),
+            publications: super::PublicationShelf::new(publications),
         }
     }
+}
+
+/// The seed posts and the demo publication arranged from them (publications).
+fn with_publication(mut posts: Vec<Post>, network: Option<NetworkId>) -> Vec<Post> {
+    posts.extend(network.and_then(|network| crate::state::seed::seed_publication(&posts, &network)));
+    posts
 }

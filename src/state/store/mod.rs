@@ -34,7 +34,7 @@ mod forge_autosave;
 mod identities;
 mod profile_create;
 mod profiles;
-mod reactions; mod rules; // epic R; if-then posts
+mod reactions; mod rules; mod canvas; // epic R; if-then posts; research canvases
 mod reposts;
 mod revisions; // sb F2
 mod post_versions; mod post_heads; // V3, V4, V9
@@ -93,7 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
-    Docs, Rules, // The in-app documentation (WS6); if-then posts.
+    Docs, Rules, Canvas, // The in-app documentation (WS6); if-then posts; research canvases.
 }
 
 /// Application state container.

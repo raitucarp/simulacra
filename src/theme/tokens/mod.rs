@@ -120,6 +120,7 @@ theme_tokens! {
         cadence_tree, cadence_flower, cadence_building_min, cadence_building_max, cadence_window, cadence_star_min, cadence_star_max, cadence_sky_height, cadence_ring_max, cadence_skyline_height, // WS4: cadence views
         view_gutter_width, calendar_cell_min_height, board_column_width, ink_canvas_width, ink_canvas_height, ink_card_height, // epic W: the bullet gutter of the rapid log, a calendar day, a board column; N12: the drawing pad, a drawing on its card
         docs_tree_width, docs_toc_width, docs_drawer_width, docs_search_width, docs_shot_medium_width, docs_shot_small_width, docs_grid_min_width, docs_card_min_width, docs_step_marker_size, docs_list_marker_width, docs_tree_indent, docs_art_height, docs_card_art_height, // WS6: the in-app documentation
+        canvas_shelf_width, canvas_minimap_width, canvas_minimap_height, canvas_handle_size, canvas_link_thin, canvas_link_regular, canvas_link_bold, canvas_arrow_size, canvas_dash_length, canvas_radial_size, canvas_radial_button, canvas_link_icon_size, canvas_outline_width, canvas_inspector_width, canvas_grid_dot, canvas_template_card_width, canvas_template_art_height, canvas_snap_reach, canvas_hit_slop, // research canvases: shelf, minimap, handles, strokes, radial picker, outline, inspector, grid, templates, snapping
     ],
     // Typography Hierarchy & Line Height; heatmap level opacities; graph dimming & curvature
     floats: [
@@ -134,6 +135,7 @@ theme_tokens! {
         journey_locked_opacity, journey_celebration_ms, journey_bar_ms, // WS4: a locked badge, the celebration and the experience bar (ms)
         file_missing_opacity, // L11: the dimmed art of a missing file
         clap_idle_opacity, // Q6: the colour clap emoji, quiet until the persona claps
+        canvas_group_fill_opacity, // research canvases: the wash of a group
     ],
 }
 

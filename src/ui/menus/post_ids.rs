@@ -45,6 +45,10 @@ pub const SERIES_LEAVE: &str = "post.series.leave";
 pub const RULES: &str = "post.rules";
 pub const RULE_NEW: &str = "post.rules.new";
 pub const RULE_EDIT_PREFIX: &str = "post.rules.edit:";
+/// Research canvases: "Place on canvas ▸", a canvas in it (`post.canvas.place:<canvas>`) and a new one.
+pub const CANVAS: &str = "post.canvas";
+pub const CANVAS_PLACE_PREFIX: &str = "post.canvas.place:";
+pub const CANVAS_NEW: &str = "post.canvas.new";
 pub const GARDEN: &str = "post.garden";
 pub const GARDEN_PLANT: &str = "post.garden.plant";
 pub const GARDEN_GROW: &str = "post.garden.grow";

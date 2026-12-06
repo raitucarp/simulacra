@@ -29,6 +29,7 @@ mod journey; // WS4
 #[macro_use]
 mod keys;
 mod guide_keys; // after `keys`, whose macro it uses
+mod canvas_keys; // research canvases
 pub mod pack; // WS5
 pub mod photo;
 pub mod portrait;
@@ -39,6 +40,7 @@ pub use active::{active_palette, forget_illustrations, set_active_palette, with_
 pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
 pub use guide_keys::{GuideKey, RecipeArt};
+pub use canvas_keys::{CanvasArt, LinkArt};
 pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 pub use pack::{active_pack_id, configure_packs, set_active_pack, RasterPack};

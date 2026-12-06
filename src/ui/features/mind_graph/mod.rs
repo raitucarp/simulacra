@@ -4,7 +4,7 @@
 mod details;
 mod geometry;
 mod header;
-mod input;
+pub(crate) mod input; // shared with research canvases
 mod labels;
 mod legend;
 mod menu; // M1

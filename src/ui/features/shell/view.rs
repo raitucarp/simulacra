@@ -97,6 +97,8 @@ pub struct AppView {
     pub rules: super::rules_host::RulesHost,
     /// Q4: the Search page, made when it first opens.
     pub search: Option<super::search_host::SearchHost>,
+    /// Research canvases: the screen, made when it first opens.
+    pub canvas: Option<super::canvas_host::CanvasHost>,
     /// WS6: the docs screen, made when it first opens.
     pub docs: super::docs_host::DocsHost,
     /// Visual guides: the cards showing, the tour's step and focus.

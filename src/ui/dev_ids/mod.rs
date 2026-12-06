@@ -8,12 +8,12 @@
 
 use gpui_kit::ElementId;
 
-mod buttons;
+mod buttons; mod canvas; // research canvases
 mod guides;
 mod journey; // WS4
 mod rows; // WS2
 mod rules; // if-then posts
-pub use buttons::*;
+pub use buttons::*; pub use canvas::*;
 pub use guides::*;
 pub use journey::*;
 pub use rows::*;

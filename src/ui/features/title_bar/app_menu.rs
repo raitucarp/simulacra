@@ -43,7 +43,7 @@ fn shown(ids: &[CommandId], journey: bool) -> Vec<CommandId> {
 }
 
 fn go(journey: bool) -> Submenu {
-    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks, C::GoRules];
+    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks, C::GoRules, C::GoCanvas];
     let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
         .section(named("menus.app.places", &places))

@@ -100,6 +100,7 @@ command_ids! {
     /// D9: the Tasks page.
     GoTasks => "go_tasks",
     GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", // if-then posts
+    GoCanvas => "go_canvas", // research canvases
     /// Q4: the Search page.
     GoSearch => "go_search",
     NewDebate => "new_debate",

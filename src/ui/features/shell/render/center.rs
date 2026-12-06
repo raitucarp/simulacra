@@ -36,6 +36,8 @@ impl AppView {
             self.tasks_page(bind) // D9
         } else if self.state.active_tab == NavigationTab::Rules {
             self.rules_page(bind) // if-then posts
+        } else if self.state.active_tab == NavigationTab::Canvas {
+            self.canvas_page() // research canvases
         } else if self.state.active_tab == NavigationTab::Search {
             self.search_page(bind) // Q4
         } else if self.state.active_tab == NavigationTab::Docs {

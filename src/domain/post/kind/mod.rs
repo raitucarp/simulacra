@@ -23,6 +23,8 @@ keyed_enum! {
         Question => "question",
         /// An if-then rule (kept off the timeline).
         Rule => "rule",
+        /// A research canvas (its board in `kind_json`).
+        Canvas => "canvas",
     }
 }
 
@@ -39,6 +41,8 @@ pub enum PostKind {
     Question,
     /// An if-then rule: when something happens to posts, do something with posts.
     Rule(Box<crate::domain::rules::RuleSpec>),
+    /// A research canvas: posts placed on a board, grouped and connected.
+    Canvas(Box<crate::domain::canvas::CanvasSpec>),
 }
 
 impl PostKind {
@@ -49,6 +53,7 @@ impl PostKind {
             Self::Feeling { .. } => KindKey::Feeling,
             Self::Question => KindKey::Question,
             Self::Rule(_) => KindKey::Rule,
+            Self::Canvas(_) => KindKey::Canvas,
         }
     }
 
@@ -88,6 +93,7 @@ impl PostKind {
             KindKey::Question => Self::Question,
             KindKey::Feeling => wire::feeling_from_json(payload),
             KindKey::Rule => wire::rule_from_json(payload),
+            KindKey::Canvas => wire::canvas_from_json(payload),
         }
     }
 
@@ -95,6 +101,14 @@ impl PostKind {
     pub fn rule(&self) -> Option<&crate::domain::rules::RuleSpec> {
         match self {
             Self::Rule(spec) => Some(spec),
+            _ => None,
+        }
+    }
+
+    /// The board a canvas post holds.
+    pub fn canvas(&self) -> Option<&crate::domain::canvas::CanvasSpec> {
+        match self {
+            Self::Canvas(spec) => Some(spec),
             _ => None,
         }
     }

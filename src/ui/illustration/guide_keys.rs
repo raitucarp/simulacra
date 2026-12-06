@@ -8,6 +8,7 @@ art_keys! {
         Timeline => "timeline", Saved => "saved", Forge => "forge", Insights => "insights", Tasks => "tasks",
         Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood",
         Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules",
+        Canvas => "canvas", CanvasShelf => "canvas_shelf", CanvasConnect => "canvas_connect", CanvasArrange => "canvas_arrange", // research canvases
     }
 }
 

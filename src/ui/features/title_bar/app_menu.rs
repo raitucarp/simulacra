@@ -50,7 +50,6 @@ fn go(journey: bool) -> Submenu {
         .section(named("palette.category.practice", &practice))
         .section(section(Some("menus.app.lists"), &[C::OpenInbox, C::OpenCollection, C::ScheduledPosts, C::OpenQuestions]))
         .section(section(Some("menus.app.switch"), &[C::SwitchNetwork, C::SwitchPersona]))
-        .section(named("workspaces.menu.title", &[C::WorkspaceWrite, C::WorkspaceThink, C::WorkspaceShape, C::WorkspaceMap, C::WorkspaceKnow, C::WorkspaceAgents, C::WorkspacePublish, C::WorkspaceAutomate]))
         .section(named("workspaces.menu.title", &[C::WorkspaceWrite, C::WorkspaceThink, C::WorkspaceShape, C::WorkspaceMap, C::WorkspaceKnow, C::WorkspaceAgents, C::WorkspacePublish, C::WorkspaceAutomate]));
     submenu("app.go", "menus.app.go", LucideIcon::Compass, spec)
 }

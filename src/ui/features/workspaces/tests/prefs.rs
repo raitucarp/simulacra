@@ -62,7 +62,7 @@ fn parsing_is_lenient() {
     let custom = prefs.get("custom-2").unwrap();
     assert_eq!((custom.place_keys(), custom.layout.right_panel), (vec!["timeline"], Some(true)));
     assert_eq!(prefs.get("write").map(|ws| ws.kind), Some(WorkspaceKind::Write), "a mislabelled built-in comes back as it was");
-    assert_eq!(prefs.active, "think", "an unknown active workspace falls back to the first shown");
+    assert_eq!(prefs.active, "write", "an unknown active workspace falls back to the first shown (write, put back in its place)");
 }
 
 #[test]

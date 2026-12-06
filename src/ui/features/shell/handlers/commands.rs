@@ -28,8 +28,7 @@ impl AppView {
             CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), // if-then posts
             CommandId::NewThread => self.new_thread(window, cx), CommandId::ThinkItThrough | CommandId::FrameEisenhower => self.run_frame_command(id, window, cx), // frames
             CommandId::WorkspaceWrite | CommandId::WorkspaceThink | CommandId::WorkspaceShape | CommandId::WorkspaceMap | CommandId::WorkspaceKnow | CommandId::WorkspaceAgents | CommandId::WorkspacePublish | CommandId::WorkspaceAutomate | CommandId::NewWorkspace => self.run_workspace_command(id, window, cx),
-            CommandId::NewNote => self.open_quick_capture(window, cx),
-            CommandId::ImportFile => self.pick_import_files(window, cx),
+            CommandId::NewNote => self.open_quick_capture(window, cx), CommandId::ImportFile => self.pick_import_files(window, cx),
             CommandId::OpenInbox => self.open_inbox(window, cx),
             CommandId::NewAgent => self.open_forge_new(window, cx),
             CommandId::CreateNetwork => self.open_create_network(window, cx),

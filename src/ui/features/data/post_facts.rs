@@ -87,6 +87,8 @@ pub struct IdeaSource {
     pub study_language: String,
     /// Research canvases: the network's newest canvases (id, name), for "Place on canvas ▸".
     pub canvases: Vec<(PostId, String)>,
+    /// Publications: the network's latest ones (id, title), offered to add a post to.
+    pub publications: Vec<(PostId, String)>,
     /// Frames: the frame opened last this session (its tool and question), for "Add to".
     pub last_frame: Option<(PostId, crate::domain::frames::ToolKey, String)>,
 }

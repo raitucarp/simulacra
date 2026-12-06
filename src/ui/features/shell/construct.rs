@@ -65,18 +65,18 @@ impl AppView {
         let (lab, onboarding, data, reactions, symbols) = (LabState::new(&state), state.should_offer_onboarding(), DataHost::new(&state, window, cx), super::reactions_host::ReactionsHost::new(&state, window, cx), super::symbols_host::SymbolsHost::new(&state, &composer_modal, cx)); // sb F2: data; epic R: reactions; epic S: symbols
         let scheduler = SchedulerState::new(state.scheduler_enabled(), state.preferences().agents.max_concurrent as usize);
         let (sidebar, palette) = (SidebarState::load(state.db.as_ref(), window.viewport_size().width), PaletteHost::new(state.db.as_ref(), cx));
+        let (workspaces, workspaces_subscription) = super::workspaces_host::WorkspacesHost::new(&state, window, cx); subscriptions.push(workspaces_subscription);
         let mut view = Self {
             guides: super::guides_host::GuidesHost::load(&state, cx), code: super::code_host::CodeHost::new(&state), theme: state.theme_tokens.clone(), post_actions: PostActionsUi::new(window, cx), image_ideas: ImageIdeasUi::new(window, cx), inspector: InspectorState::load(state.db.as_ref(), cx),
-            state,
-            chrome: ChromeState { is_onboarding_open: onboarding, ..ChromeState::new(initial_lang) },
+            state, chrome: ChromeState { is_onboarding_open: onboarding, ..ChromeState::new(initial_lang) },
             feed, composer_modal, appearance, llm_inputs, settings_ui,
             lab, scheduler, graph, vault, import, review, insights, journal, journey, thinking, arena, data, semantic: SemanticState::new(cx), recommend: Default::default(), media: MediaHost::new(cx), spend: super::spend_host::SpendHost::new(window.window_handle()),
-            reactions, symbols, packs: Default::default(), tasks: Default::default(), rules: Default::default(), frames: Default::default(), search: None, canvas: None, docs: Default::default(), forge: None, sidebar, palette,
-            panels: ShellPanels::new(cx),
-            _subscriptions: subscriptions,
+            reactions, symbols, packs: Default::default(), tasks: Default::default(), rules: Default::default(), frames: Default::default(), publish: Default::default(), search: None, canvas: None, docs: Default::default(), forge: None, sidebar, palette, workspaces,
+            panels: ShellPanels::new(cx), _subscriptions: subscriptions,
         };
         view.start_background_work(window, cx);
         view.open_startup_screen(window, cx);
+        view.follow_place(view.state.active_tab, cx); // the startup screen's workspace, and its columns
         view
     }
 

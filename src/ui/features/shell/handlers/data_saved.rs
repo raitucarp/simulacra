@@ -64,6 +64,7 @@ impl AppView {
             new_collection: self.data.inputs.collection_name.clone(),
             note: self.data.inputs.note.clone(),
             editing_note: self.data.editing_note.clone(),
+            publications: self.recent_publications(),
         }
     }
 

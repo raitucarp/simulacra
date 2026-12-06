@@ -104,14 +104,10 @@ pub const SHORTCUTS: &[Shortcut] = &[
     shell("secondary-n", C::NewThread),
     shell("secondary-shift-space", C::NewNote),
     shell("secondary-o", C::ImportFile),
-    shell("secondary-1", C::GoTimeline),
-    shell("secondary-2", C::GoKnowledge),
-    shell("secondary-3", C::GoAgents),
-    shell("secondary-4", C::GoPersonas),
-    shell("secondary-5", C::GoMindGraph),
-    shell("secondary-6", C::GoReview),
-    shell("secondary-7", C::GoInsights),
-    shell("secondary-8", C::GoJournal),
+    shell("secondary-1", C::GoTimeline), shell("secondary-2", C::GoKnowledge), shell("secondary-3", C::GoAgents), shell("secondary-4", C::GoPersonas),
+    shell("secondary-5", C::GoMindGraph), shell("secondary-6", C::GoReview), shell("secondary-7", C::GoInsights), shell("secondary-8", C::GoJournal),
+    shell("secondary-alt-1", C::WorkspaceWrite), shell("secondary-alt-2", C::WorkspaceThink), shell("secondary-alt-3", C::WorkspaceShape), shell("secondary-alt-4", C::WorkspaceMap), // workspaces
+    shell("secondary-alt-5", C::WorkspaceKnow), shell("secondary-alt-6", C::WorkspaceAgents), shell("secondary-alt-7", C::WorkspacePublish), shell("secondary-alt-8", C::WorkspaceAutomate),
     shell("secondary-9", C::GoArena), shell("secondary-0", C::GoJourney), shell("secondary-alt-p", C::PomodoroToggle), // WS4
     shell("shift-f1", C::OpenDocs), // WS6
     scoped("secondary-enter", T::SubmitPost, KeyScope::Input),

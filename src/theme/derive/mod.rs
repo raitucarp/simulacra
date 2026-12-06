@@ -41,6 +41,7 @@ mod thinking;
 mod tints;
 mod vault;
 mod views; // epic W
+mod publish; // publications
 
 pub use metrics::{DEFAULT_FONT_FAMILY, DEFAULT_MONO_FONT_FAMILY};
 pub use scales::{Density, RadiusScale, TypeScale};
@@ -76,7 +77,7 @@ pub fn derive_tokens(
     learning::apply_learning_layout(&mut t);
     journal::apply_journal_layout(&mut t); journey::apply_journey_layout(&mut t); arena::apply_arena_layout(&mut t); // sb F1: Arena and Beliefs sizes
     responsive::apply_responsive_layout(&mut t);
-    vault::apply_vault_layout(&mut t);
+    vault::apply_vault_layout(&mut t); publish::apply_publish_layout(&mut t); // publications
     actions::apply_actions_layout(&mut t);
     suggestions::apply_suggestions_layout(&mut t);
     image_prompt::apply_image_prompt_layout(&mut t);

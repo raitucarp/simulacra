@@ -38,6 +38,7 @@ impl AppView {
         self.close_forge(window, cx);
         self.thinking.atomic_sheet = None;
         self.state.active_tab = tab;
+        self.follow_place(tab, cx); // workspaces: the welcome closes, a place elsewhere switches
         if tab == NavigationTab::AgentLab {
             self.ensure_valid_lab_selection(LabMode::NetworkAgents, window, cx);
         } else if tab == NavigationTab::PersonaLab {
@@ -65,6 +66,7 @@ impl AppView {
     pub(crate) fn select_sidebar_agent(&mut self, agent_id: ProfileId, window: &mut Window, cx: &mut Context<Self>) {
         self.close_forge(window, cx);
         self.state.active_tab = NavigationTab::AgentLab;
+        self.follow_place(NavigationTab::AgentLab, cx);
         self.select_lab_profile(agent_id, window, cx);
     }
 

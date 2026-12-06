@@ -6,8 +6,8 @@ art_keys! {
     /// Scene of a visual guide ("How this works" cards, the tour, coach marks).
     GuideKey in "guides" as TraitCard {
         Timeline => "timeline", Saved => "saved", Forge => "forge", Insights => "insights", Tasks => "tasks",
-        Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood",
-        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames",
+        Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood", Publish => "publish",
+        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames", Workspaces => "workspaces",
         Canvas => "canvas", CanvasShelf => "canvas_shelf", CanvasConnect => "canvas_connect", CanvasArrange => "canvas_arrange", // research canvases
     }
 }
@@ -18,5 +18,13 @@ art_keys! {
         AnsweredDone => "answered_done", DraftsShelf => "drafts_shelf", QuietNudge => "quiet_nudge",
         EvergreenSeries => "evergreen_series", AskOnQuestion => "ask_on_question", QuotedNotify => "quoted_notify",
         WeeklyReview => "weekly_review", TempArchive => "temp_archive",
+    }
+}
+
+art_keys! {
+    /// The welcome picture of a workspace, one per built-in.
+    WorkspaceArt in "workspaces" as Empty {
+        Write => "write", Think => "think", Shape => "shape", Map => "map",
+        Know => "know", Agents => "agents", Publish => "publish", Automate => "automate",
     }
 }

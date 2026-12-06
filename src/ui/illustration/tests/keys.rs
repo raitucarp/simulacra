@@ -1,5 +1,5 @@
 use super::super::keys::*;
-use super::super::{CanvasArt, FrameArt, FramePartArt, GuideKey, LinkArt, RecipeArt};
+use super::super::{CanvasArt, FormatArt, FrameArt, FramePartArt, GuideKey, LinkArt, PublishArt, RecipeArt, WorkspaceArt};
 use crate::ui::assets::{template_text, EmbeddedAssets};
 use std::collections::HashSet;
 
@@ -27,6 +27,9 @@ fn every_typed_key_maps_to_an_existing_asset_and_back() {
     check(RecipeArt::ALL, RecipeArt::path, "rules");
     check(CanvasArt::ALL, CanvasArt::path, "canvas");
     check(LinkArt::ALL, LinkArt::path, "canvas_links");
+    check(WorkspaceArt::ALL, WorkspaceArt::path, "workspaces");
+    check(PublishArt::ALL, PublishArt::path, "publish");
+    check(FormatArt::ALL, FormatArt::path, "publish_formats");
 }
 
 #[test]
@@ -55,6 +58,9 @@ fn canvases_match_the_templates() {
         (NoticeKey::NoKey.path(), NoticeKey::KIND),
         (GuideKey::Timeline.path(), GuideKey::KIND),
         (RecipeArt::WeeklyReview.path(), RecipeArt::KIND),
+        (WorkspaceArt::Write.path(), WorkspaceArt::KIND),
+        (PublishArt::Book.path(), PublishArt::KIND),
+        (FormatArt::Epub.path(), FormatArt::KIND),
         (FrameArt::Eisenhower.path(), FrameArt::KIND),
         (FramePartArt::SlotEmpty.path(), FramePartArt::KIND),
         (CanvasArt::ArgumentWeb.path(), CanvasArt::KIND),

@@ -25,6 +25,8 @@ keyed_enum! {
         Rule => "rule",
         /// A research canvas (its board in `kind_json`).
         Canvas => "canvas",
+        /// A chain of posts published as one text (kept off the timeline).
+        Publication => "publication",
         /// A frame: a question worked through with a thinking tool.
         Frame => "frame",
     }
@@ -45,6 +47,8 @@ pub enum PostKind {
     Rule(Box<crate::domain::rules::RuleSpec>),
     /// A research canvas: posts placed on a board, grouped and connected.
     Canvas(Box<crate::domain::canvas::CanvasSpec>),
+    /// A publication: a chain of posts with its metadata, template and releases.
+    Publication(Box<crate::domain::publish::PublicationSpec>),
     /// A frame: its text is the question; its pieces are replies holding a slot.
     Frame(Box<crate::domain::frames::FrameSpec>),
 }
@@ -58,6 +62,7 @@ impl PostKind {
             Self::Question => KindKey::Question,
             Self::Rule(_) => KindKey::Rule,
             Self::Canvas(_) => KindKey::Canvas,
+            Self::Publication(_) => KindKey::Publication,
             Self::Frame(_) => KindKey::Frame,
         }
     }
@@ -99,6 +104,7 @@ impl PostKind {
             KindKey::Feeling => wire::feeling_from_json(payload),
             KindKey::Rule => wire::rule_from_json(payload),
             KindKey::Canvas => wire::canvas_from_json(payload),
+            KindKey::Publication => wire::publication_from_json(payload),
             KindKey::Frame => Self::Frame(Box::new(crate::domain::frames::spec_from_json(payload))),
         }
     }
@@ -123,6 +129,14 @@ impl PostKind {
     pub fn canvas(&self) -> Option<&crate::domain::canvas::CanvasSpec> {
         match self {
             Self::Canvas(spec) => Some(spec),
+            _ => None,
+        }
+    }
+
+    /// The publication a publication post holds.
+    pub fn publication(&self) -> Option<&crate::domain::publish::PublicationSpec> {
+        match self {
+            Self::Publication(spec) => Some(spec),
             _ => None,
         }
     }

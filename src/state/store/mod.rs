@@ -34,7 +34,7 @@ mod forge_autosave;
 mod identities;
 mod profile_create;
 mod profiles;
-mod reactions; mod rules; mod frames; mod canvas; // epic R; if-then posts; frames; research canvases
+mod reactions; mod rules; mod frames; mod publications; mod canvas; // epic R; if-then posts; frames; publications; research canvases
 mod reposts;
 mod revisions; // sb F2
 mod post_versions; mod post_heads; // V3, V4, V9
@@ -64,7 +64,7 @@ pub use post_versions::PostEdit;
 pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS};
 pub use threads::{ThreadAnchor, ThreadDraft}; pub use locked::seal_thread;
 pub use todos::toggled; pub use reminders::DueReminder; pub use delegations::DelegationJob;
-pub use wikilinks::WikilinkTarget; pub use rules::{DueRule, RuleAsk, RuleBook, RuleOutcome, ShellStep};
+pub use wikilinks::WikilinkTarget; pub use rules::{DueRule, RuleAsk, RuleBook, RuleOutcome, ShellStep}; pub use publications::PublicationShelf;
 
 use crate::domain::{GroundingDocument, Network, NetworkId, Post, Profile, ProfileId, TrendingTopic};
 use crate::storage::Vault;
@@ -93,7 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
-    Docs, Rules, Canvas, // The in-app documentation (WS6); if-then posts; research canvases.
+    Docs, Rules, Publications, Canvas, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; research canvases.
 }
 
 /// Application state container.
@@ -140,7 +140,7 @@ pub struct AppState {
     /// post index revision does not change for them).
     pub engagement: u64,
     /// Emoji reactions and claps of every post (epic R), saved as they change.
-    pub reactions: crate::domain::reaction::ReactionBook, pub rules: RuleBook, // if-then posts: the rule posts (off the timeline) and their runs
+    pub reactions: crate::domain::reaction::ReactionBook, pub rules: RuleBook, pub publications: PublicationShelf, // if-then posts: the rule posts (off the timeline) and their runs; publication posts (off it too)
 }
 
 impl Default for AppState {

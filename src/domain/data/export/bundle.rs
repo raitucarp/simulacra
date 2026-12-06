@@ -52,7 +52,7 @@ fn tail(id: &str) -> String {
 }
 
 /// The images `post` shows: (path, description).
-pub(super) fn post_images(post: &Post) -> Vec<(String, String)> {
+pub fn post_images(post: &Post) -> Vec<(String, String)> {
     let attached = post.extras.images.iter().map(|image| (image.path.clone(), image.alt.clone()));
     let legacy = post.image_path.iter().filter(|path| !post.extras.images.iter().any(|i| &i.path == *path)).map(|path| (path.clone(), String::new()));
     attached.chain(legacy).collect()

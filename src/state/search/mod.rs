@@ -9,7 +9,7 @@
 //! - **Filters** — `from:` `kind:` `symbol:` `tint:` `has:` `is:` `before:` `after:` and every
 //!   negated part narrow the list; a filter-only query lists the matching posts newest first.
 //!
-//! Rule posts (if-then posts) are searched by their sentence too, in memory.
+//! Rule posts (if-then posts) and publications are searched by their text too, in memory.
 //!
 //! Only the active network's published and archived posts are searched; scheduled posts stay
 //! out until due. A locked post (X2) is never found by its text or meaning (its text is sealed,
@@ -103,8 +103,9 @@ fn meaning_ranked(scored: &[ScoredOwner]) -> Vec<PostId> {
 }
 
 impl AppState {
-    /// If-then posts: the active network's rule posts, which a search finds too.
-    fn network_rules(&self) -> impl Iterator<Item = &crate::domain::Post> {
-        self.rules.posts().iter().filter(|post| post.network_id == self.active_network_id)
+    /// If-then posts and publications: the active network's rule and publication posts, kept
+    /// off the timeline, which a search finds too.
+    pub(super) fn network_rules(&self) -> impl Iterator<Item = &crate::domain::Post> {
+        self.rules.posts().iter().chain(self.publications.posts()).filter(|post| post.network_id == self.active_network_id)
     }
 }

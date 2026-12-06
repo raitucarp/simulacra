@@ -25,7 +25,7 @@ const WIDE_KINDS: [&str; 4] = ["classes", "steps", "palettes", "vault"];
 const FORBIDDEN_TAGS: [&str; 4] = ["<style", "<image", "<text", "<script"];
 
 /// Expected `viewBox` per folder (the first that matches); anything else is a trait option card.
-const CANVASES: [(&str, &str); 14] = [
+const CANVASES: [(&str, &str); 15] = [
     ("journey/scenes", "0 0 320 120"), // WS4: quest scenes, Pomodoro scenes, every other piece
     ("journey/pomodoro", "0 0 240 160"),
     ("journey", "0 0 128 128"),
@@ -37,6 +37,7 @@ const CANVASES: [(&str, &str); 14] = [
     ("palettes", "0 0 200 240"),
     ("guide", "0 0 128 128"),
     ("empty", "0 0 240 160"),
+    ("workspaces", "0 0 240 160"), // workspace welcomes
     ("portrait", "0 0 256 256"),
     ("forms", "0 0 256 256"),
     ("", "0 0 160 120"),

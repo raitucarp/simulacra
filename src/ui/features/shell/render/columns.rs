@@ -1,7 +1,7 @@
 //! The three resizable columns: left navigation, center content, right intelligence panel.
 //! While the Agent Forge is open, or in the compact layout class (where the right panel is a
 //! drawer), the right column is dropped; the forge and the medium class use their own layout
-//! ids so each arrangement keeps its own column sizes. Sizes persist per layout id (see
+//! ids so each arrangement keeps its own column sizes, per workspace. Sizes persist per layout id (see
 //! `persisted_split`).
 
 use super::super::consts::{
@@ -50,7 +50,7 @@ impl AppView {
     pub(super) fn render_columns(&self, class: LayoutClass, window_width: Pixels) -> impl IntoElement {
         let (layout_id, width, min, max) = self.left_column(class);
         let t = &self.theme;
-        let columns = persisted_h_resizable(layout_id, t)
+        let columns = persisted_h_resizable(self.active_layout_id(layout_id), t) // each workspace keeps its widths
             // Panel 1: Left Navigation Sidebar
             .pane(SplitPane::sized(width, min..max).child(self.region(dev_ids::LEFT_SIDEBAR, ShellSection::LeftSidebar)))
             // Panel 2: Center: feed, roster, Mind Graph or the Agent Forge

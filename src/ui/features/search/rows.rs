@@ -15,7 +15,8 @@ fn byline(row: &SearchRow, theme: &ThemeTokens) -> Div {
     let meaning = row.by_meaning.then(|| muted(t!("search.page.by_meaning").to_string()));
     let earlier = row.earlier.then(|| muted(t!("search.page.earlier_version").to_string())); // Q6
     let rule = row.rule.then(|| muted(t!("search.page.rule").to_string())); // if-then posts
-    div().flex().items_baseline().gap(theme.control_gap).child(author).child(muted(row.handle.clone())).child(muted(row.day.clone())).children(meaning).children(earlier).children(rule)
+    let publication = row.publication.then(|| muted(t!("search.page.publication").to_string())); // publications
+    div().flex().items_baseline().gap(theme.control_gap).child(author).child(muted(row.handle.clone())).child(muted(row.day.clone())).children(meaning).children(earlier).children(rule).children(publication)
 }
 
 fn passage(row: &SearchRow, theme: &ThemeTokens) -> Div {

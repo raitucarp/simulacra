@@ -15,12 +15,12 @@ impl AppView {
         div().size_full().flex().flex_col().children(card).child(screen.slide_up(self.center_key(), &self.theme)).into_any_element()
     }
 
-    /// Changes with the screen shown, so each comes in with its entrance.
+    /// Changes with the screen shown and the workspace, so each comes in with its entrance.
     fn center_key(&self) -> SharedString {
         match (self.forge.is_some(), self.center_guide()) {
             (true, _) => "center-forge".into(),
-            (false, Some(screen)) => format!("center-{}", screen.key()).into(),
-            (false, None) => format!("center-{:?}", self.state.active_tab).into(),
+            (false, Some(screen)) => format!("center-{}-{}", screen.key(), self.workspaces.prefs.active).into(),
+            (false, None) => format!("center-{:?}-{}", self.state.active_tab, self.workspaces.prefs.active).into(),
         }
     }
 }

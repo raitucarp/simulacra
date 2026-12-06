@@ -73,6 +73,7 @@ pub const fn topic_of_place(open: CommandId) -> Option<LearnTopic> {
         CommandId::GoRules => T::SettingsAgents, // the Rules guide replaces this with its docs
         CommandId::GoVersions => T::SettingsWriting, // immutable posts: their settings, until the Versions docs
         CommandId::GoSearch => T::Search,
+        CommandId::GoPublications => T::Saved, // publications are arranged from collections; their own docs replace this
         _ => return None,
     })
 }

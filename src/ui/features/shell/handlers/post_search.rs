@@ -123,6 +123,9 @@ impl AppView {
         if self.state.rules.get(&id).is_some() {
             return self.show_rule(id, window, cx); // if-then posts
         }
+        if self.state.publications.get(&id).is_some() {
+            return self.open_publication(id, window, cx); // publications
+        }
         self.select_nav(NavigationTab::Timeline, window, cx);
         self.select_post(id, window, cx);
     }
@@ -135,5 +138,5 @@ fn search_row(state: &AppState, hit: &SearchHit, query: &PostQuery) -> Option<Se
     let day = crate::time::local_date(post.created_at).to_string();
     let by_meaning = hit.by_meaning && !hit.by_text;
     let shown = hit.earlier.as_deref().unwrap_or(&post.content); // Q6: the version that matched
-    Some(SearchRow { post_id: post.id.clone(), author: author.name.clone(), handle: author.display_handle(), day, snippet: snippet(shown, query), by_meaning, earlier: hit.earlier.is_some(), rule: post.kind.rule().is_some() })
+    Some(SearchRow { post_id: post.id.clone(), author: author.name.clone(), handle: author.display_handle(), day, snippet: snippet(shown, query), by_meaning, earlier: hit.earlier.is_some(), rule: post.kind.rule().is_some(), publication: post.kind.publication().is_some() })
 }

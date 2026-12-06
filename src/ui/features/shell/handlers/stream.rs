@@ -26,6 +26,9 @@ impl AppView {
         if self.state.rules.get(&post_id).is_some() {
             return self.show_rule(post_id, window, cx); // if-then posts: a filed rule opens on the Rules screen
         }
+        if self.state.publications.get(&post_id).is_some() {
+            return self.open_publication(post_id, window, cx); // publications open on their Arrange screen
+        }
         if self.state.active_tab != NavigationTab::Timeline {
             self.select_nav(NavigationTab::Timeline, window, cx);
         }

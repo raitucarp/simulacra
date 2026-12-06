@@ -45,6 +45,9 @@ impl AppView {
         if self.state.rules.get(&post_id).is_some() {
             return self.show_rule(post_id, window, cx); // if-then posts: a quoted rule opens on the Rules screen
         }
+        if self.state.publications.get(&post_id).is_some() {
+            return self.open_publication(post_id, window, cx); // publications open on their Arrange screen
+        }
         let post_id = self.state.action_target(&post_id);
         if self.feed.selected_thread_post_id.as_ref() != Some(&post_id) {
             self.feed.inspector_expanded = false;

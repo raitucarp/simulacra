@@ -25,10 +25,10 @@ impl AppView {
             CommandId::GoPersonas => self.select_nav(NavigationTab::PersonaLab, window, cx),
             CommandId::GoMindGraph => self.select_nav(NavigationTab::MindGraph, window, cx),
             CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), CommandId::GoVersions => self.select_nav(NavigationTab::Versions, window, cx), // D9, Q4; immutable posts
-            CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), // if-then posts
+            CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), CommandId::GoPublications => self.go_publications(window, cx), CommandId::NewPublication => self.new_publication(Vec::new(), window, cx), // if-then posts; publications
             CommandId::NewThread => self.new_thread(window, cx), CommandId::ThinkItThrough | CommandId::FrameEisenhower => self.run_frame_command(id, window, cx), // frames
-            CommandId::NewNote => self.open_quick_capture(window, cx),
-            CommandId::ImportFile => self.pick_import_files(window, cx),
+            CommandId::WorkspaceWrite | CommandId::WorkspaceThink | CommandId::WorkspaceShape | CommandId::WorkspaceMap | CommandId::WorkspaceKnow | CommandId::WorkspaceAgents | CommandId::WorkspacePublish | CommandId::WorkspaceAutomate | CommandId::NewWorkspace => self.run_workspace_command(id, window, cx),
+            CommandId::NewNote => self.open_quick_capture(window, cx), CommandId::ImportFile => self.pick_import_files(window, cx),
             CommandId::OpenInbox => self.open_inbox(window, cx),
             CommandId::NewAgent => self.open_forge_new(window, cx),
             CommandId::CreateNetwork => self.open_create_network(window, cx),

@@ -126,7 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
-        NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", CanvasEmpty => "canvas_empty", // publications; frames; research canvases
+        StudioEmpty => "studio_empty", NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", CanvasEmpty => "canvas_empty", // the Text studio; publications; frames; research canvases
     }
 }
 

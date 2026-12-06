@@ -61,6 +61,7 @@ guide_screens! {
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
     Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
     Canvas => "canvas", GuideArt::Guide(GuideKey::Canvas), [I::PanelLeft, I::Waypoints, I::LayoutGrid]; // research canvases
+    TextStudio => "text_studio", GuideArt::Guide(GuideKey::TextStudio), [I::Layers, I::Sun, I::Check]; // the Text studio
     Workspaces => "workspaces", GuideArt::Guide(GuideKey::Workspaces), [I::LayoutGrid, I::Pencil, I::Plus]; // the title bar's workspaces
     Publish => "publish", GuideArt::Guide(GuideKey::Publish), [I::Library, I::ListOrdered, I::Rocket]; // publications
     Frames => "frames", GuideArt::Guide(GuideKey::Frames), [I::LayoutGrid, I::PenLine, I::Sparkles]; // frames

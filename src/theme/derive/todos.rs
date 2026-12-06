@@ -10,5 +10,6 @@ pub(super) fn apply_todos_layout(t: &mut ThemeTokens) {
         todo_help_sample_width: px(188.0), todo_indent: px(22.0), todo_box_size: px(18.0),
         tasks_page_max_width: px(760.0), tasks_filter_label_width: px(96.0),
         rule_recipe_art_width: px(128.0), rule_run_time_width: px(120.0), rule_field_width: px(180.0), // if-then posts
+        text_studio_width: px(400.0), // the Text studio panel
     });
 }

@@ -5,6 +5,16 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
+## [Unreleased]
+
+### Added
+
+- **More from rules (When…then…):** a rule can set you a reminder a few days later; rules now
+  turn up in Search and can be quoted or filed in a collection; open a rule's run count to see
+  just its own runs under it, each with Undo; "Pause all on this post" stops every rule watching
+  a post at once; and resting the pointer on ⚡ lists the rules watching that post, each one
+  click away.
+
 ## [0.4.1] - 2026-12-05
 
 ### Added

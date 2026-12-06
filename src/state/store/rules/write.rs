@@ -57,6 +57,15 @@ impl AppState {
         }
     }
 
+    /// Switches every rule watching `post` on or off (no new versions); how many changed.
+    pub fn set_rules_on_post(&mut self, post: &PostId, enabled: bool) -> Result<usize> {
+        let changing: Vec<PostId> = self.rules.rules().filter(|(_, spec)| spec.enabled != enabled && spec.scope == crate::domain::rules::RuleScope::Watch(post.clone())).map(|(rule, _)| rule.id.clone()).collect();
+        for rule in &changing {
+            self.set_rule_enabled(rule, enabled)?;
+        }
+        Ok(changing.len())
+    }
+
     /// Deletes rule `id` and its runs (what the runs wrote stays).
     pub fn delete_rule(&mut self, id: &PostId) -> Result<()> {
         let position = self.rules.posts.iter().position(|post| &post.id == id).ok_or_else(|| missing(id))?;

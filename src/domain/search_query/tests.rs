@@ -214,3 +214,16 @@ fn renaming_forgetting_and_storing() {
     assert!(!saved.remove("is:open has:todo"));
     assert!(saved.items.is_empty());
 }
+
+#[test]
+fn prop_filters_read_a_key_and_title_words() {
+    let prop = |key: &str, target: Option<&str>| QueryFilter::Prop(PropQuery { key: key.into(), target: target.map(str::to_string) });
+    assert_eq!(parse_query("prop:Source").filters, vec![prop("source", None)]);
+    assert_eq!(parse_query("prop:source=hard").filters, vec![prop("source", Some("hard"))]);
+    assert_eq!(parse_query(r#"prop:"inspired by=hard problem""#).filters, vec![prop("inspired by", Some("hard problem"))]);
+    assert_eq!(parse_query("prop:source= has:prop -prop:next").filters, vec![prop("source", None), QueryFilter::Has(HasFilter::Prop)]);
+    assert_eq!(parse_query("-prop:next").excluded_filters, vec![prop("next", None)]);
+    assert_eq!(parse_query("prop:=words").words, vec!["prop:=words".to_string()], "no key, no filter");
+    let query = parse_query(r#"prop:"see also=the hard problem" sleep"#);
+    assert_eq!(parse_query(&query.to_text()), query, "round-trips through text");
+}

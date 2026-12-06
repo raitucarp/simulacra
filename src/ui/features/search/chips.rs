@@ -5,11 +5,12 @@
 use crate::domain::search_query::{HasFilter, IsFilter, PostQuery, QueryFilter};
 
 /// Quick filters offered under the search field.
-pub const QUICK_FILTERS: [QueryFilter; 8] = [
+pub const QUICK_FILTERS: [QueryFilter; 9] = [
     QueryFilter::Has(HasFilter::Image),
     QueryFilter::Has(HasFilter::File),
     QueryFilter::Has(HasFilter::Code),
     QueryFilter::Has(HasFilter::Todo),
+    QueryFilter::Has(HasFilter::Prop), // post properties
     QueryFilter::Is(IsFilter::Open),
     QueryFilter::Is(IsFilter::Done),
     QueryFilter::Is(IsFilter::Archived),

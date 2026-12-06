@@ -4,7 +4,7 @@
 use super::{HasFilter, IsFilter, PostQuery, QueryDate, QueryFilter};
 
 impl HasFilter {
-    pub const ALL: [Self; 4] = [Self::Image, Self::File, Self::Code, Self::Todo];
+    pub const ALL: [Self; 5] = [Self::Image, Self::File, Self::Code, Self::Todo, Self::Prop];
 
     /// The value as typed after `has:`.
     pub fn key(self) -> &'static str {
@@ -13,6 +13,7 @@ impl HasFilter {
             Self::File => "file",
             Self::Code => "code",
             Self::Todo => "todo",
+            Self::Prop => "prop",
         }
     }
 }
@@ -54,6 +55,7 @@ impl QueryFilter {
             Self::Is(_) => "is",
             Self::Before(_) => "before",
             Self::After(_) => "after",
+            Self::Prop(_) => "prop",
         }
     }
 
@@ -64,6 +66,7 @@ impl QueryFilter {
             Self::Has(has) => has.key().to_string(),
             Self::Is(is) => is.key().to_string(),
             Self::Before(date) | Self::After(date) => date.text(),
+            Self::Prop(prop) => prop.target.as_ref().map_or_else(|| prop.key.clone(), |target| format!("{}={target}", prop.key)),
         }
     }
 

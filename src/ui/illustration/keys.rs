@@ -126,6 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
+        NoProperties => "no_properties", NoPropertyBacklinks => "no_property_backlinks", NoPropertyTable => "no_property_table", // post properties
     }
 }
 

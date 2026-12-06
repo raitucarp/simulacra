@@ -85,6 +85,7 @@ mod post_actions_run;
 mod post_expiry; // Y7
 mod post_lifecycle;
 mod rules; mod rules_report; // if-then posts
+mod properties; mod properties_picker; // post properties
 mod post_menu;
 mod posts;
 mod preferences;
@@ -106,6 +107,7 @@ mod semantic_index;
 mod semantic_pump;
 mod semantic_search;
 mod post_search; // Q4
+mod search_table; // post properties: the results as a table
 mod code_run; mod code_confirm; // P5
 mod semantic_similar;
 mod settings;

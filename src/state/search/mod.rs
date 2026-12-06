@@ -18,7 +18,9 @@ mod bench; // Q7: 100 000 posts, run with --ignored
 mod dates;
 mod filters;
 mod fuse;
-mod saved; // Q5
+mod props; mod saved; // post properties; Q5
+#[cfg(test)]
+mod prop_tests; // post properties
 mod text;
 #[cfg(test)]
 mod tests;

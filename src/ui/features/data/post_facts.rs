@@ -82,4 +82,6 @@ pub struct IdeaSource {
     pub translated: Vec<PostId>,
     pub translating: Option<PostId>,
     pub study_language: String,
+    /// Post properties: the recent keys and the open backlink groups.
+    pub properties: crate::ui::features::properties::PropertySource,
 }

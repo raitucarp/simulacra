@@ -78,6 +78,7 @@ impl AppState {
         let shown = PostRecord::of(&post);
         let mut look = edit.look.clone().unwrap_or_else(|| shown.clone());
         look.attachments = look.attachments.or_else(|| shown.attachments.clone()); // V11: kept unless the edit sends them
+        look.properties = look.properties.or_else(|| shown.properties.clone()); // properties: kept unless the edit sends them
         super::symbols::check_symbols(self.author_of(&post), &look.symbols)?;
         if let Some(problem) = first_thread_problem(&[&edit.content], look.attachments.as_ref().is_some_and(Attachments::any)) {
             return Err(AppError::DatabaseError(format!("{:?}", problem.issue)));

@@ -44,6 +44,8 @@ pub enum SearchEvent {
     ForgetSaved(String),
     /// Q6: includes earlier versions of posts, or stops including them.
     ToggleVersions,
+    /// Post properties: the table view of the results.
+    Table(crate::ui::features::properties::table::TableEvent),
 }
 
 pub type SearchAction = Rc<dyn Fn(SearchEvent, &mut Window, &mut App) + 'static>;
@@ -75,5 +77,7 @@ pub struct SearchView<'a> {
     pub saved: &'a SavedSearches,
     /// Q6: earlier versions are searched too.
     pub include_versions: bool,
+    /// Post properties: the results as a table, when the page shows them so.
+    pub table: Option<&'a crate::ui::features::properties::table::TableView>,
     pub on_event: SearchAction,
 }

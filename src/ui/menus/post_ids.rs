@@ -90,4 +90,10 @@ pub const CHANGED_MIND: &str = "post.mind.open";
 pub const UNMARK_MIND: &str = "post.mind.unmark";
 pub const RETRACT: &str = "post.correction.retract";
 
+/// Post properties: the submenu, Add property…, `post.property.key.<n>` per recent key, Manage….
+pub const PROPERTIES: &str = "post.properties";
+pub const PROPERTY_ADD: &str = "post.property.add";
+pub const PROPERTY_KEY_PREFIX: &str = "post.property.key.";
+pub const PROPERTY_MANAGE: &str = "post.property.manage";
+
 pub const DELETE: &str = "post.delete";

@@ -94,6 +94,7 @@ impl AppView {
                 host.include_versions = !host.include_versions;
                 return self.on_search_changed(window, cx);
             }
+            SearchEvent::Table(event) => return self.on_search_table(event, window, cx), // post properties
             saved @ (SearchEvent::SaveQuery | SearchEvent::OpenSaved(_) | SearchEvent::ForgetSaved(_)) => return self.on_saved_search(saved, window, cx),
         };
         if let Some(query) = rewrite {
@@ -119,7 +120,7 @@ impl AppView {
         cx.notify();
     }
 
-    fn open_search_hit(&mut self, id: crate::domain::PostId, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn open_search_hit(&mut self, id: crate::domain::PostId, window: &mut Window, cx: &mut Context<Self>) {
         self.select_nav(NavigationTab::Timeline, window, cx);
         self.select_post(id, window, cx);
     }

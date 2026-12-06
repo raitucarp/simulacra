@@ -95,6 +95,7 @@ pub struct AppView {
     pub tasks: super::tasks_host::TasksHost,
     /// If-then posts: the Rules screen's tab and the rule being written.
     pub rules: super::rules_host::RulesHost,
+    pub versions: super::versions_host::VersionsHost, // immutable posts
     /// Q4: the Search page, made when it first opens.
     pub search: Option<super::search_host::SearchHost>,
     /// WS6: the docs screen, made when it first opens.

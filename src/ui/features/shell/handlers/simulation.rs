@@ -101,6 +101,9 @@ impl AppView {
         if let Some(err) = image_error {
             eprintln!("simulacra: image generation failed: {err}");
         }
+        if self.finish_version_ask(agent_id, &reply, window, cx) {
+            return; // immutable posts: a version the agent was asked for, not a reply
+        }
         if generated {
             self.update_beliefs_from_reply(&reply, cx);
         }

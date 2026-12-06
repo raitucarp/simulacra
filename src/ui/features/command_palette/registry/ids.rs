@@ -99,7 +99,7 @@ command_ids! {
     GoArena => "go_arena",
     /// D9: the Tasks page.
     GoTasks => "go_tasks",
-    GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", // if-then posts
+    GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", GoVersions => "go_versions", // if-then posts; immutable posts
     /// Q4: the Search page.
     GoSearch => "go_search",
     NewDebate => "new_debate",

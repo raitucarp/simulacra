@@ -85,6 +85,7 @@ mod post_actions_run;
 mod post_expiry; // Y7
 mod post_lifecycle;
 mod rules; mod rules_report; // if-then posts
+mod versions; mod versions_agents; // immutable posts and the Versions place
 mod post_menu;
 mod posts;
 mod preferences;

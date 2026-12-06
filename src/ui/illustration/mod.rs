@@ -28,7 +28,7 @@ pub mod form;
 mod journey; // WS4
 #[macro_use]
 mod keys;
-mod guide_keys; // after `keys`, whose macro it uses
+mod guide_keys; mod version_art; // after `keys`, whose macro they use
 pub mod pack; // WS5
 pub mod photo;
 pub mod portrait;
@@ -38,7 +38,7 @@ pub mod template;
 pub use active::{active_palette, forget_illustrations, set_active_palette, with_active_cache};
 pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
-pub use guide_keys::{GuideKey, RecipeArt};
+pub use guide_keys::{GuideKey, RecipeArt}; pub use version_art::VersionArt;
 pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 pub use pack::{active_pack_id, configure_packs, set_active_pack, RasterPack};

@@ -26,7 +26,7 @@ struct Place {
     command: CommandId,
 }
 
-const PLACES: [Place; 12] = [
+const PLACES: [Place; 13] = [
     Place { tab: NavigationTab::Timeline, key: "timeline", label_key: "nav.home", icon: LucideIcon::Activity, command: CommandId::GoTimeline },
     Place { tab: NavigationTab::Knowledge, key: "knowledge", label_key: "nav.knowledge", icon: LucideIcon::BookOpen, command: CommandId::GoKnowledge },
     Place { tab: NavigationTab::AgentLab, key: "agents", label_key: "nav.agent_lab", icon: LucideIcon::Users, command: CommandId::GoAgents },
@@ -38,6 +38,7 @@ const PLACES: [Place; 12] = [
     Place { tab: NavigationTab::Arena, key: "arena", label_key: "nav.arena", icon: LucideIcon::Swords, command: CommandId::GoArena },
     Place { tab: NavigationTab::Tasks, key: "tasks", label_key: "nav.tasks", icon: LucideIcon::ListChecks, command: CommandId::GoTasks }, // D9
     Place { tab: NavigationTab::Rules, key: "rules", label_key: "nav.rules", icon: LucideIcon::Zap, command: CommandId::GoRules }, // if-then posts
+    Place { tab: NavigationTab::Versions, key: "versions", label_key: "nav.versions", icon: LucideIcon::RotateCcwClock, command: CommandId::GoVersions }, // immutable posts
     Place { tab: NavigationTab::Search, key: "search", label_key: "nav.search", icon: LucideIcon::Search, command: CommandId::GoSearch }, // Q4
 ];
 

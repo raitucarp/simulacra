@@ -60,6 +60,7 @@ guide_screens! {
     MindGraph => "mind_graph", GuideArt::Spot(SpotKey::Connections), [I::Share2, I::Maximize2, I::ExternalLink];
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
     Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
+    Versions => "versions", GuideArt::Guide(GuideKey::Versions), [I::Lock, I::GitCompareArrows, I::GitBranch]; // immutable posts
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 
@@ -86,6 +87,7 @@ impl GuideScreen {
             NavigationTab::Tasks => Self::Tasks,
             NavigationTab::Search => Self::Search,
             NavigationTab::Rules => Self::Rules,
+            NavigationTab::Versions => Self::Versions,
             _ => return None,
         })
     }

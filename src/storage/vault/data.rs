@@ -26,6 +26,11 @@ impl Vault {
         self.read(move |db| db.revisions_of(&subject))
     }
 
+    /// Every earlier version of every post (renderings left out), newest first.
+    pub fn all_post_revisions(&self) -> Result<Vec<Revision>> {
+        self.read(|db| db.revisions_of_kind(POST_SUBJECT))
+    }
+
     pub fn save_revision(&self, revision: Revision) -> Result<()> {
         self.write(move |db| db.save_revision(&revision))
     }

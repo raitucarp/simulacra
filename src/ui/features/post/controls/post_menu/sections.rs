@@ -61,7 +61,7 @@ pub(super) fn share(source: &PostMenuSource, audience: Option<Submenu>) -> Subme
 }
 
 /// Edit, History, corrections and changes of mind, then retracting.
-pub(super) fn edit_history(edit: Vec<MenuItem>, retract: Option<MenuItem>) -> Submenu {
+pub(super) fn edit_history(edit: Vec<MenuEntry>, retract: Option<MenuItem>) -> Submenu {
     let spec = MenuSpec::new().section(MenuSection::new().entries(edit)).section(MenuSection::labelled(DANGER_ZONE_KEY).entry_opt(retract));
     Submenu::new(ids::EDIT_HISTORY, MenuText::key("menus.post.edit_history"), spec).icon(LucideIcon::Pencil)
 }

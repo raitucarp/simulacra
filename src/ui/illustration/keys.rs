@@ -125,7 +125,7 @@ art_keys! {
         // sb E3
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
-        NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
+        NoRules => "no_rules", NoRuleRuns => "no_rule_runs", NoVersions => "no_versions", // if-then posts; immutable posts
     }
 }
 

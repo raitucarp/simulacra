@@ -57,7 +57,7 @@ impl CommandId {
     /// The heading this command is listed under.
     pub const fn category(self) -> CommandCategory {
         match self {
-            C::GoTimeline | C::GoKnowledge | C::GoAgents | C::GoPersonas | C::GoMindGraph | C::GoReview | C::GoInsights | C::GoJournal | C::GoArena | C::GoTasks | C::GoRules | C::GoSearch | C::GoJourney => K::Navigate,
+            C::GoTimeline | C::GoKnowledge | C::GoAgents | C::GoPersonas | C::GoMindGraph | C::GoReview | C::GoInsights | C::GoJournal | C::GoArena | C::GoTasks | C::GoRules | C::GoVersions | C::GoSearch | C::GoJourney => K::Navigate,
             C::OpenInbox | C::OpenCollection | C::ScheduledPosts | C::SwitchNetwork | C::SwitchPersona | C::ToggleSidebar | C::ToggleRightSidebar | C::OpenPalette | C::OpenCommands | C::SemanticSearch => K::Navigate,
             C::NewThread | C::NewNote | C::NewVoiceNote | C::NewDrawing | C::ImportFile | C::NewAgent | C::CreateNetwork | C::NewJournalEntry | C::NewTimeCapsule | C::NewRule => K::Create,
             C::NewDebate | C::NewThoughtExperiment | C::NewConnectionMap | C::ImageIdeas => K::Create,

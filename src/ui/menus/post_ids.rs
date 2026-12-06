@@ -91,3 +91,12 @@ pub const UNMARK_MIND: &str = "post.mind.unmark";
 pub const RETRACT: &str = "post.correction.retract";
 
 pub const DELETE: &str = "post.delete";
+
+// Immutable posts and the Versions place: Edit & history › Versions › …, Lock, Ask author to revise › ….
+pub const VERSIONS: &str = "post.versions";
+pub const VERSION_TIMELINE: &str = "post.versions.timeline";
+pub const VERSION_COMPARE: &str = "post.versions.compare";
+pub const VERSION_COMPARE_WITH: &str = "post.versions.compare_with";
+pub const LOCK_POST: &str = "post.versions.lock";
+pub const ASK_REVISE: &str = "post.versions.ask_revise";
+pub const REVISE_PREFIX: &str = "post.versions.revise.";

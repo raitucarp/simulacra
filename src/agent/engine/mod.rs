@@ -22,6 +22,7 @@ mod prompts;
 mod reply;
 mod run;
 mod voices;
+mod versions; // immutable posts: agents revise their own posts
 
 #[cfg(test)]
 mod tests;
@@ -36,6 +37,7 @@ pub use job::EngineJob;
 pub use kind::JobKind;
 pub use outcome::SimulationOutcome;
 pub use prompts::PromptContext;
+pub use versions::VersionTask;
 
 /// Heuristic and LLM-powered Dialectic Reasoner for human-like agent synthesis.
 pub struct DialecticEngine;

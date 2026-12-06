@@ -111,6 +111,9 @@ pub struct PostExtras {
     /// The rule that wrote this post (if-then posts).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub by_rule: Option<crate::domain::PostId>,
+    /// Immutable posts: the author locked it, so every change is a new version and it is retracted, never deleted.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub immutable: bool,
 }
 
 impl PostExtras {
@@ -122,7 +125,7 @@ impl PostExtras {
     /// Whether there is anything to show behind the post (the origin, images, files, symbols, tint,
     /// version, ticks, lock, code runs, margin anchor, garden note, branch pointer, pinned quote, audience, question, series, voice note, drawing, correction, check, distilled document, lens fan, definition, answer, change of mind and translation alone are not).
     pub fn has_details(&self) -> bool {
-        Self { origin: None, images: Vec::new(), files: Vec::new(), symbols: PostSymbols::default(), tint: None, head: None, replied_version: None, todo_state: Default::default(), lock: None, code_runs: Vec::new(), anchor: None, garden: None, branch: None, pinned: None, audience: None, question: None, series: None, voice: None, ink: None, correction: None, check: None, distilled: None, fan: None, lens: None, defines: None, answered: None, mind_change: None, translation: None, ..self.clone() } != Self::default()
+        Self { origin: None, images: Vec::new(), files: Vec::new(), symbols: PostSymbols::default(), tint: None, head: None, replied_version: None, todo_state: Default::default(), lock: None, code_runs: Vec::new(), anchor: None, garden: None, branch: None, pinned: None, audience: None, question: None, series: None, voice: None, ink: None, correction: None, check: None, distilled: None, fan: None, lens: None, defines: None, answered: None, mind_change: None, translation: None, immutable: false, ..self.clone() } != Self::default()
     }
 
     /// Adds `source` unless an identical reference is already listed.

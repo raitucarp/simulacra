@@ -24,7 +24,7 @@ pub(super) fn side_name(version: &Version) -> String {
 }
 
 /// The diff from A to B, or a hint while they are the same version.
-pub(super) fn comparison(sheet: &HistorySheet, theme: &ThemeTokens) -> Div {
+pub fn comparison(sheet: &HistorySheet, theme: &ThemeTokens) -> Div {
     let last = sheet.versions.len() - 1;
     let (a, b) = (&sheet.versions[sheet.selected.min(last)], &sheet.versions[sheet.compare.min(last)]);
     let Some(ops) = sheet.diff() else {

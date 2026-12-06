@@ -18,13 +18,16 @@ pub enum JobKind {
     Progress { parent: AuthoredPost, item: String },
     /// N16: reply to `parent` through `lens`; the reply keeps its lens.
     Lens { parent: AuthoredPost, lens: Lens },
+    /// Immutable posts: a version of `post` (the agent revising its own post, or writing the
+    /// note of the version it shows); the shell applies it as a version, never as a reply.
+    Version { post: AuthoredPost, task: super::VersionTask },
 }
 
 impl JobKind {
     /// The post the job answers (`None` for a new post).
     pub fn parent(&self) -> Option<&AuthoredPost> {
         match self {
-            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } => Some(parent),
+            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Version { post: parent, .. } => Some(parent),
             Self::NewPost(_) => None,
         }
     }
@@ -36,6 +39,7 @@ impl JobKind {
             Self::NewPost(seed) => DialecticEngine::root_user_prompt(agent, seed),
             Self::Progress { parent, item } => DialecticEngine::progress_user_prompt(parent, agent, item),
             Self::Lens { parent, lens } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), lens.prompt_line()),
+            Self::Version { post, task } => DialecticEngine::version_user_prompt(post, agent, task),
         }
     }
 
@@ -45,13 +49,14 @@ impl JobKind {
             Self::Reply(parent) | Self::Lens { parent, .. } => DialecticEngine::generate_heuristic_text(parent, agent),
             Self::NewPost(seed) => DialecticEngine::generate_heuristic_root_text(agent, seed),
             Self::Progress { item, .. } => DialecticEngine::generate_progress_text(agent, item),
+            Self::Version { post, task } => DialecticEngine::version_heuristic_text(post, agent, task),
         }
     }
 
     /// The post carrying `content` and `extras`; a new post also cites its seed document.
     pub(super) fn post(&self, agent: Profile, network: NetworkId, content: String, extras: PostExtras) -> Post {
         let mut post = match self {
-            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } => build_reply(parent, agent, network, content),
+            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Version { post: parent, .. } => build_reply(parent, agent, network, content),
             Self::NewPost(_) => build_root_post(agent, network, content),
         };
         post.extras = extras;

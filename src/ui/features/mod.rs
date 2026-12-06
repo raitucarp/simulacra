@@ -35,6 +35,7 @@ pub mod tasks; // D9: the Tasks page
 pub mod rules; // if-then posts: the Rules screen
 pub mod search; // Q4: the Search page
 pub mod splash;
+pub mod text_studio; // the Text studio panel
 pub mod thinking;
 pub mod title_bar;
 pub mod vault;

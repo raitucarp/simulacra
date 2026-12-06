@@ -1,5 +1,5 @@
 use super::super::keys::*;
-use super::super::{GuideKey, RecipeArt};
+use super::super::{GuideKey, RecipeArt, StudioArt};
 use crate::ui::assets::{template_text, EmbeddedAssets};
 use std::collections::HashSet;
 
@@ -25,6 +25,7 @@ fn every_typed_key_maps_to_an_existing_asset_and_back() {
     check(NoticeKey::ALL, NoticeKey::path, "notice");
     check(GuideKey::ALL, GuideKey::path, "guides");
     check(RecipeArt::ALL, RecipeArt::path, "rules");
+    check(StudioArt::ALL, StudioArt::path, "studio");
 }
 
 #[test]
@@ -38,6 +39,7 @@ fn canvases_match_the_templates() {
         (NoticeKey::NoKey.path(), NoticeKey::KIND),
         (GuideKey::Timeline.path(), GuideKey::KIND),
         (RecipeArt::WeeklyReview.path(), RecipeArt::KIND),
+        (StudioArt::Figure.path(), StudioArt::KIND),
     ];
     for (path, kind) in pairs {
         let text = template_text(&path).unwrap();

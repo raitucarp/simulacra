@@ -56,7 +56,7 @@ fn callbacks(entity: &Entity<ComposerModalPanel>) -> ModalCallbacks {
         on_toggle_symbol_search: act(entity, P::toggle_symbol_search),
         on_toggle_free: act(entity, P::toggle_free),
         on_toggle_todo_help: act(entity, P::toggle_todo_help), on_toggle_style: act(entity, P::toggle_style),
-        on_toggle_lock: act(entity, P::toggle_lock), // X3
+        on_toggle_lock: act(entity, P::toggle_lock), on_text_studio: act(entity, P::open_text_studio), // X3; the Text studio
         on_toggle_feeling: act(entity, P::toggle_feeling), // M2
         on_pick_feeling: pick_feeling(entity),
         on_feeling_step: feeling_step(entity),

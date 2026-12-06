@@ -29,7 +29,7 @@ pub struct DataMenu {
     /// Share & copy: who can read it.
     pub audience: Option<Submenu>,
     /// Edit & history: edit, versions, corrections, change of mind; retracting (destructive).
-    pub edit: Vec<MenuItem>,
+    pub edit: Vec<MenuEntry>,
     pub retract: Option<MenuItem>,
 }
 
@@ -74,9 +74,10 @@ fn keep_entries(controls: &DataControls) -> Vec<MenuEntry> {
 /// The data entries of the post `controls` describe.
 pub fn data_menu(controls: &DataControls) -> DataMenu {
     let post = &controls.post_id;
-    let mut edit = edit_items(controls);
-    edit.extend(super::care_menu::correction_item(controls));
-    edit.extend(super::thought_menu::mind_items(controls));
+    let mut edit: Vec<MenuEntry> = edit_items(controls).into_iter().map(MenuEntry::from).collect();
+    edit.extend(crate::ui::features::text_studio::studio_submenu(controls).map(MenuEntry::from)); // the Text studio
+    edit.extend(super::care_menu::correction_item(controls).map(MenuEntry::from));
+    edit.extend(super::thought_menu::mind_items(controls).into_iter().map(MenuEntry::from));
     let mut questions = super::thought_menu::question_items(controls);
     questions.extend(ask_room_item(controls));
     questions.extend(super::thought_menu::answers_item(controls));

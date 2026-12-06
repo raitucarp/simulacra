@@ -39,7 +39,7 @@ fn touching_change(before: &DiffOp, op: &DiffOp) -> bool {
 }
 
 /// The diff as wrapped prose.
-pub(super) fn render_diff(ops: &[DiffOp], theme: &ThemeTokens) -> Div {
+pub fn render_diff(ops: &[DiffOp], theme: &ThemeTokens) -> Div {
     let (text, runs) = styled_runs(ops, theme);
     div()
         .w_full()
@@ -56,7 +56,7 @@ pub(super) fn render_diff(ops: &[DiffOp], theme: &ThemeTokens) -> Div {
 }
 
 /// "+3 words · −1 word" style counts of `ops`.
-pub(super) fn render_stats(ops: &[DiffOp], theme: &ThemeTokens) -> Div {
+pub fn render_stats(ops: &[DiffOp], theme: &ThemeTokens) -> Div {
     let DiffStats { added, removed } = diff_stats(ops);
     let part = |text: String, colour: Rgba| div().text_color(colour).child(text);
     div()

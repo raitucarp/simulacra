@@ -58,6 +58,9 @@ coach_marks! {
     RuleRecipes => "rule_recipes", GuideArt::Guide(GuideKey::Rules); // if-then posts
     RuleSentence => "rule_sentence", GuideArt::Spot(SpotKey::Ideas);
     RuleTry => "rule_try", GuideArt::Spot(SpotKey::RuleRan);
+    StudioStack => "studio_stack", GuideArt::Empty(EmptyKey::StudioEmpty); // the Text studio
+    StudioLenses => "studio_lenses", GuideArt::Guide(GuideKey::TextStudio);
+    StudioApply => "studio_apply", GuideArt::Guide(GuideKey::TextStudio);
 }
 
 impl CoachMark {

@@ -8,12 +8,13 @@
 mod catalog;
 mod posts;
 mod profiles;
+mod publication; // publications: the demo one
 
 #[cfg(test)]
 mod tests;
 
 pub use catalog::{seed_documents, seed_library, seed_networks, seed_trending};
-pub use posts::seed_posts;
+pub use posts::seed_posts; pub use publication::{seed_publication, SEED_PUBLICATION_ID};
 pub use profiles::seed_profiles;
 
 use serde::de::DeserializeOwned;

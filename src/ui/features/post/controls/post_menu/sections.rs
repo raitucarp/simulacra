@@ -51,14 +51,14 @@ fn copy_item(id: &'static str, icon: LucideIcon, key: &'static str, payload: &st
     MenuItem::new(id, MenuText::key(key)).icon(icon).on_click(move |window, cx| copy_with_toast(payload.clone(), toast.clone(), window, cx))
 }
 
-/// The three copies, then who can read the post.
-pub(super) fn share(source: &PostMenuSource, audience: Option<Submenu>) -> Submenu {
+/// The three copies, then who can read the post and adding it to a publication.
+pub(super) fn share(source: &PostMenuSource, audience: Option<Submenu>, publish: Option<Submenu>) -> Submenu {
     let [text, link, embed] = &source.copies;
     let copies = MenuSection::new()
         .entry(copy_item(ids::COPY_TEXT, LucideIcon::Copy, "post.menu_copy_text", text, "post.copied_text"))
         .entry(copy_item(ids::COPY_LINK, LucideIcon::Link2, "post.menu_copy_link", link, "post.copied_link"))
         .entry(copy_item(ids::COPY_EMBED, LucideIcon::Layers, "post.menu_copy_embed", embed, "post.copied_embed"));
-    let spec = MenuSpec::new().section(copies).section(MenuSection::new().entry_opt(audience));
+    let spec = MenuSpec::new().section(copies).section(MenuSection::new().entry_opt(audience).entry_opt(publish));
     Submenu::new(ids::SHARE, MenuText::key("menus.post.share"), spec).icon(LucideIcon::Share2)
 }
 

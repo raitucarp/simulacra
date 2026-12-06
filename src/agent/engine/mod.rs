@@ -32,6 +32,8 @@ mod tests_root;
 mod tests_progress;
 #[cfg(test)]
 mod tests_files; // L13
+#[cfg(test)]
+mod tests_frame; // frames
 
 pub use job::EngineJob;
 pub use kind::JobKind;

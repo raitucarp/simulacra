@@ -34,7 +34,7 @@ mod forge_autosave;
 mod identities;
 mod profile_create;
 mod profiles;
-mod reactions; mod rules; // epic R; if-then posts
+mod reactions; mod rules; mod frames; // epic R; if-then posts; frames
 mod reposts;
 mod revisions; // sb F2
 mod post_versions; mod post_heads; mod immutable; mod version_marks; mod agent_revisions; mod version_stream; // V3, V4, V9; immutable posts, agents' revisions and the Versions place

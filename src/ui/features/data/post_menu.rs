@@ -58,7 +58,7 @@ impl DataSource {
             versions: self.versions.posts.get(post.as_str()).cloned(),
             immutable: self.versions.locked.contains(post.as_str()),
             immutable_by_setting: self.versions.by_setting,
-            by_agent: !own,
+            by_agent: false,
             on_event: self.on_event.clone(),
         }
     }

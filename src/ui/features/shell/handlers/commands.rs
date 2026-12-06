@@ -24,10 +24,9 @@ impl AppView {
             CommandId::GoAgents => self.select_nav(NavigationTab::AgentLab, window, cx),
             CommandId::GoPersonas => self.select_nav(NavigationTab::PersonaLab, window, cx),
             CommandId::GoMindGraph => self.select_nav(NavigationTab::MindGraph, window, cx),
-            CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), // D9, Q4
-            CommandId::GoVersions => self.select_nav(NavigationTab::Versions, window, cx), // immutable posts
+            CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), CommandId::GoVersions => self.select_nav(NavigationTab::Versions, window, cx), // D9, Q4; immutable posts
             CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), // if-then posts
-            CommandId::NewThread => self.new_thread(window, cx),
+            CommandId::NewThread => self.new_thread(window, cx), CommandId::ThinkItThrough | CommandId::FrameEisenhower => self.run_frame_command(id, window, cx), // frames
             CommandId::NewNote => self.open_quick_capture(window, cx),
             CommandId::ImportFile => self.pick_import_files(window, cx),
             CommandId::OpenInbox => self.open_inbox(window, cx),

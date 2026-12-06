@@ -87,7 +87,7 @@ impl AppView {
             }
         }
         let posts = posts.into_iter().map(|(id, mut versions)| {
-            versions.earlier.sort_by(|a, b| b.1.cmp(&a.1));
+            versions.earlier.sort_by_key(|(_, number)| std::cmp::Reverse(*number));
             (id, Rc::new(versions))
         });
         let locked = self.state.posts.iter().filter(|post| post.extras.immutable).map(|post| post.id.as_str().to_string()).collect();

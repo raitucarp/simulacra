@@ -1,0 +1,63 @@
+//! What agents are told when asked to fill a frame in: a brief of the tool, and what each of
+//! its places asks for. Agents write in English like every other prompt; the line asks for
+//! one short piece so a reply fits its slot.
+//!
+//! To add a tool's prompts: a `const` [`ToolPrompt`] below, returned from [`tool_prompt`],
+//! with one ask per region key of `regions.rs`.
+
+use super::regions::region_at;
+use super::place::Place;
+use super::tool::ToolKey;
+
+/// Most words a piece should have.
+pub const PIECE_WORDS: usize = 25;
+
+/// How agents are told to use one tool.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ToolPrompt {
+    /// The tool's name, in English.
+    pub name: &'static str,
+    /// What the tool is for, in one sentence.
+    pub brief: &'static str,
+    /// What each place asks for, by region key.
+    pub asks: &'static [(&'static str, &'static str)],
+}
+
+impl ToolPrompt {
+    /// What the place with region `key` asks for.
+    pub fn ask(&self, key: &str) -> Option<&'static str> {
+        self.asks.iter().find(|(region, _)| *region == key).map(|(_, ask)| *ask)
+    }
+}
+
+const EISENHOWER: ToolPrompt = ToolPrompt {
+    name: "Eisenhower matrix",
+    brief: "It sorts tasks by whether they are urgent and whether they are important, so the important work gets done first.",
+    asks: &[
+        ("do", "one task that is both urgent and important, to do today"),
+        ("schedule", "one task that is important but not urgent, to put in the calendar"),
+        ("delegate", "one task that is urgent but not important, that someone else could do"),
+        ("drop", "one task that is neither urgent nor important, that can be dropped"),
+    ],
+};
+
+/// The prompts of `tool` (`None` for a tool not built yet).
+pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
+    match tool {
+        ToolKey::Eisenhower => Some(&EISENHOWER),
+        _ => None,
+    }
+}
+
+/// The line added to an agent's prompt to fill `place` of a `tool` frame asking `question`
+/// (`None` when the tool has no prompts or the place is not one of its own).
+pub fn fill_in_line(tool: ToolKey, question: &str, place: &Place) -> Option<String> {
+    let prompt = tool_prompt(tool)?;
+    let ask = prompt.ask(region_at(tool, place)?.key)?;
+    let question = question.trim();
+    Some(format!(
+        "You are helping think through \"{question}\" with the {name}. {brief} Write exactly one short piece for it: {ask}. Reply with that piece only, in one sentence of at most {PIECE_WORDS} words, with no preamble, no list and no hashtags.",
+        name = prompt.name,
+        brief = prompt.brief,
+    ))
+}

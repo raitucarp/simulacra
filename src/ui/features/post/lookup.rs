@@ -87,7 +87,7 @@ impl_collection_lookup!(
 impl PostLookup for &crate::state::AppState {
     #[inline]
     fn find_post(&self, id: &str) -> Option<&Post> {
-        self.get_post_by_id(id)
+        self.get_post_by_id(id).or_else(|| self.rules.posts().iter().find(|rule| rule.id.as_str() == id)) // a quoted rule (if-then posts)
     }
     #[inline]
     fn resolve_wikilink(&self, target_id: &str) -> String {

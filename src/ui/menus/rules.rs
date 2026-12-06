@@ -10,7 +10,7 @@ use std::collections::{HashMap, HashSet};
 pub const MAX_TOP_LEVEL: usize = 10;
 /// Most entries of a submenu, or of one labelled section of a longer one.
 pub const MAX_SUBMENU: usize = 10;
-/// Most levels of nesting (the top level counts as one).
+/// Most levels of nesting (the top level counts as one): Think ▸ Decide ▸ Prioritise ▸ a tool.
 pub const MAX_DEPTH: usize = 4;
 
 /// Whether every section of `menu` is labelled and within [`MAX_SUBMENU`] (a picker such as

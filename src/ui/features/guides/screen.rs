@@ -61,6 +61,7 @@ guide_screens! {
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
     Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
     Versions => "versions", GuideArt::Guide(GuideKey::Versions), [I::Lock, I::GitCompareArrows, I::GitBranch]; // immutable posts
+    Frames => "frames", GuideArt::Guide(GuideKey::Frames), [I::LayoutGrid, I::PenLine, I::Sparkles]; // frames
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 

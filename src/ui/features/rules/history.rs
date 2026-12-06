@@ -1,7 +1,7 @@
 //! "History": every run of every rule, newest first: when, which rule, on which post, what it
 //! did, and Undo while there is something to take back.
 
-use super::{send, RulesEvent, RulesView};
+use super::{send, RulesAction, RulesEvent, RulesView};
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
 use crate::ui::components::{art_state, ArtState, DevId};
@@ -31,33 +31,38 @@ pub struct RunRow {
     pub undone: bool,
 }
 
-fn post_line(row: &RunRow, view: &RulesView<'_>, theme: &ThemeTokens) -> Option<Stateful<Div>> {
+pub(super) fn post_line(row: &RunRow, on_event: &RulesAction, theme: &ThemeTokens) -> Option<Stateful<Div>> {
     let (id, first) = row.post.clone()?;
-    let (open, hover) = (send(&view.on_event, RulesEvent::OpenPost(id)), theme.text_secondary);
+    let (open, hover) = (send(on_event, RulesEvent::OpenPost(id)), theme.text_secondary);
     let line = div().id(SharedString::from(format!("rule-run-post-{}", row.id))).truncate().cursor_pointer().text_size(theme.font_size_xs).text_color(theme.text_muted).hover(move |style| style.text_color(hover));
     Some(line.child(t!("rules.run_on", post = first).to_string()).on_click(move |_, window, cx| open(window, cx)))
 }
 
-fn undo_button(row: &RunRow, view: &RulesView<'_>, theme: &ThemeTokens) -> AnyElement {
+pub(super) fn undo_button(row: &RunRow, on_event: &RulesAction, theme: &ThemeTokens) -> AnyElement {
     if row.undone {
         return div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!("rules.undone").to_string()).into_any_element();
     }
     if !row.can_undo {
         return div().into_any_element();
     }
-    let undo = send(&view.on_event, RulesEvent::Undo(row.id.clone()));
+    let undo = send(on_event, RulesEvent::Undo(row.id.clone()));
     Button::new(SharedString::from(format!("rule-run-undo-{}", row.id))).ghost().small().icon(Icon::new(LucideIcon::Undo2)).label(t!("rules.undo").to_string()).on_click(move |_, window, cx| undo(window, cx)).into_any_element()
+}
+
+/// What a run did, in words, with how many actions could not be done.
+pub(super) fn did_words(row: &RunRow) -> String {
+    let did = row.done.join(&t!("rules.then_join"));
+    if row.skipped == 0 {
+        return did;
+    }
+    t!("rules.run_skipped", done = did, count = row.skipped).to_string()
 }
 
 fn run_row(row: &RunRow, view: &RulesView<'_>, theme: &ThemeTokens) -> impl IntoElement {
     let when = div().flex_none().w(theme.rule_run_time_width).text_size(theme.font_size_xs).text_color(theme.text_muted).child(crate::ui::format::date_time(row.at));
     let rule = div().text_size(theme.font_size_sm).text_color(theme.text_primary).child(row.rule.clone());
-    let mut did = row.done.join(&t!("rules.then_join"));
-    if row.skipped > 0 {
-        did = t!("rules.run_skipped", done = did, count = row.skipped).to_string();
-    }
-    let done = div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(did);
-    let text = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(rule).child(done).children(post_line(row, view, theme));
+    let done = div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(did_words(row));
+    let text = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(rule).child(done).children(post_line(row, &view.on_event, theme));
     div()
         .dev_id(dev_ids::item(dev_ids::RULE_RUN, &row.id))
         .w_full()
@@ -69,7 +74,7 @@ fn run_row(row: &RunRow, view: &RulesView<'_>, theme: &ThemeTokens) -> impl Into
         .gap(theme.control_gap)
         .child(when)
         .child(text)
-        .child(undo_button(row, view, theme))
+        .child(undo_button(row, &view.on_event, theme))
 }
 
 /// Every run, or a picture saying no rule has run yet.

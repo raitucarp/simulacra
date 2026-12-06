@@ -70,6 +70,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoTasks, I::ListChecks), // D9
     screen(C::GoRules, I::Zap), action(C::NewRule, I::Plus, Ready), action(C::PauseRules, I::Pause, Ready), // if-then posts
     screen(C::GoVersions, I::RotateCcwClock), // immutable posts
+    action(C::ThinkItThrough, I::LayoutGrid, Ready), action(C::FrameEisenhower, I::LayoutGrid, Ready), // frames
     screen(C::GoSearch, I::Search), // Q4
     action(C::NewThread, I::MessageSquarePlus, Ready),
     action(C::NewNote, I::StickyNote, Ready),

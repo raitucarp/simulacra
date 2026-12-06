@@ -23,6 +23,9 @@ impl AppView {
     /// Brings a just-published post into view: opens the Timeline, clears a search that
     /// could hide it, focuses it in the inspector and scrolls the stream to it.
     pub(crate) fn reveal_post(&mut self, post_id: PostId, window: &mut Window, cx: &mut Context<Self>) {
+        if self.state.rules.get(&post_id).is_some() {
+            return self.show_rule(post_id, window, cx); // if-then posts: a filed rule opens on the Rules screen
+        }
         if self.state.active_tab != NavigationTab::Timeline {
             self.select_nav(NavigationTab::Timeline, window, cx);
         }

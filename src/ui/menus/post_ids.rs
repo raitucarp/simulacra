@@ -45,6 +45,9 @@ pub const SERIES_LEAVE: &str = "post.series.leave";
 pub const RULES: &str = "post.rules";
 pub const RULE_NEW: &str = "post.rules.new";
 pub const RULE_EDIT_PREFIX: &str = "post.rules.edit:";
+/// Pausing every rule on the post, or turning them all back on.
+pub const RULE_PAUSE_ALL: &str = "post.rules.pause_all";
+pub const RULE_RESUME_ALL: &str = "post.rules.resume_all";
 pub const GARDEN: &str = "post.garden";
 pub const GARDEN_PLANT: &str = "post.garden.plant";
 pub const GARDEN_GROW: &str = "post.garden.grow";
@@ -92,6 +95,21 @@ pub const RETRACT: &str = "post.correction.retract";
 
 pub const DELETE: &str = "post.delete";
 
+/// Frames: Think ▸ `post.frame.family.<family>` ▸ `post.frame.group.<group>` ▸
+/// `post.frame.tool.<tool>`; a frame's or piece's Organize ▸ Frame ▸ (open, ask agents, Move to ▸
+/// `post.frame.move.<region>`, to-do, take off) and Add to ▸ `post.frame.add.<region>`.
+pub const FRAME: &str = "post.frame";
+pub const FRAME_FAMILY_PREFIX: &str = "post.frame.family.";
+pub const FRAME_GROUP_PREFIX: &str = "post.frame.group.";
+pub const FRAME_TOOL_PREFIX: &str = "post.frame.tool.";
+pub const FRAME_OPEN: &str = "post.frame.open";
+pub const FRAME_ASK: &str = "post.frame.ask";
+pub const FRAME_MOVE: &str = "post.frame.move";
+pub const FRAME_MOVE_PREFIX: &str = "post.frame.move.";
+pub const FRAME_TODO: &str = "post.frame.todo";
+pub const FRAME_REMOVE: &str = "post.frame.remove";
+pub const FRAME_ADD: &str = "post.frame.add";
+pub const FRAME_ADD_PREFIX: &str = "post.frame.add.";
 // Immutable posts and the Versions place: Edit & history › Versions › …, Lock, Ask author to revise › ….
 pub const VERSIONS: &str = "post.versions";
 pub const VERSION_TIMELINE: &str = "post.versions.timeline";

@@ -64,14 +64,17 @@ pub enum VersionsMenuEvent {
 
 /// Versions › Timeline, Compare with ›, Changelog; once the post has another version.
 pub(super) fn versions_submenu(controls: &DataControls) -> Option<Submenu> {
-    let versions = controls.versions.as_ref().filter(|_| controls.revisions > 0)?;
+    if controls.revisions == 0 {
+        return None;
+    }
+    let earlier = controls.versions.as_ref().map(|versions| versions.earlier.as_slice()).unwrap_or_default();
     let (post, on_event) = (&controls.post_id, &controls.on_event);
     let timeline = item(ids::VERSION_TIMELINE, MenuText::key("versions.menu.timeline"), LucideIcon::GitBranch, DataEvent::Versions(VersionsMenuEvent::Timeline(post.clone())), on_event);
-    let compare = versions.earlier.iter().take(COMPARE_LIMIT).map(|(id, number)| item(ids::VERSION_COMPARE_WITH, MenuText::plain(version_label(*number)), LucideIcon::GitCompareArrows, DataEvent::Versions(VersionsMenuEvent::Compare(post.clone(), id.clone())), on_event));
-    let compare = Submenu::new(ids::VERSION_COMPARE, MenuText::key("versions.menu.compare"), MenuSpec::new().section(MenuSection::new().entries(compare))).icon(LucideIcon::GitCompareArrows);
+    let compare = earlier.iter().take(COMPARE_LIMIT).map(|(id, number)| item(ids::VERSION_COMPARE_WITH, MenuText::plain(version_label(*number)), LucideIcon::GitCompareArrows, DataEvent::Versions(VersionsMenuEvent::Compare(post.clone(), id.clone())), on_event));
+    let compare = (!earlier.is_empty()).then(|| Submenu::new(ids::VERSION_COMPARE, MenuText::key("versions.menu.compare"), MenuSpec::new().section(MenuSection::new().entries(compare))).icon(LucideIcon::GitCompareArrows));
     let label = MenuText::keyed("versions.menu.changelog", t!("versions.menu.changelog", count = controls.revisions).to_string());
     let changelog = item(ids::HISTORY, label, LucideIcon::RotateCcwClock, DataEvent::OpenPostHistory(post.clone()), on_event);
-    let spec = MenuSpec::new().section(MenuSection::new().entry(timeline).entry(compare).entry(changelog));
+    let spec = MenuSpec::new().section(MenuSection::new().entry(timeline).entry_opt(compare).entry(changelog));
     Some(Submenu::new(ids::VERSIONS, MenuText::key("versions.menu.versions"), spec).icon(LucideIcon::RotateCcwClock))
 }
 

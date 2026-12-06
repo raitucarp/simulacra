@@ -39,6 +39,14 @@ fn the_top_level_follows_the_section_order() {
 fn the_ai_actions_nest_by_group() {
     let spec = post_menu_spec(&others());
     let path = spec.path_of(&format!("{}steelman", ids::AI_PREFIX)).expect("steelman");
-    assert_eq!(path.len(), 3, "Think with AI › Challenge › Steelman: {path:?}");
-    assert_eq!(spec.depth(), 3);
+    assert_eq!(path.len(), 3, "Think › Challenge › Steelman: {path:?}");
+}
+
+#[test]
+fn the_thinking_tools_nest_by_family_four_levels_deep_and_never_on_a_locked_post() {
+    let spec = post_menu_spec(&others());
+    let path = spec.path_of(&format!("{}eisenhower", ids::FRAME_TOOL_PREFIX)).expect("eisenhower");
+    assert_eq!(path.len(), 4, "Think › Decide › Prioritise › Eisenhower: {path:?}");
+    assert_eq!(spec.depth(), rules::MAX_DEPTH);
+    assert!(!post_menu_spec(&locked()).reaches(&format!("{}eisenhower", ids::FRAME_TOOL_PREFIX)), "a locked post is never framed");
 }

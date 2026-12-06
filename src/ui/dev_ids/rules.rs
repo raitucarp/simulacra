@@ -12,3 +12,8 @@ pub const RULE_RUN: &str = "rule-run";
 pub const RULE_EDITOR: &str = "rule-editor";
 pub const RULE_TRY: &str = "rule-try";
 pub const RULE_SAVE: &str = "rule-save";
+/// `rule-runs-toggle:<rule>` opens a rule's own runs, shown under it as `rule-own-runs:<rule>`.
+pub const RULE_RUNS_TOGGLE: &str = "rule-runs-toggle";
+pub const RULE_OWN_RUNS: &str = "rule-own-runs";
+/// `rule-mark-card:<post>`: the card of the ⚡ on a post rules watch.
+pub const RULE_MARK_CARD: &str = "rule-mark-card";

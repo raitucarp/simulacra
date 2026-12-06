@@ -121,6 +121,7 @@ pub fn action(names: &Names, action: &RuleAction) -> String {
         RuleAction::AddToSeries { series } => t!("rules.then.series", series = series).to_string(),
         RuleAction::Archive => t!("rules.then.archive").to_string(),
         RuleAction::Notify { text } => t!("rules.then.notify", text = text.trim()).to_string(),
+        RuleAction::SetReminder { days: n } => t!("rules.then.remind", days = days(*n)).to_string(),
     }
 }
 

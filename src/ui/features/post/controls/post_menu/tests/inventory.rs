@@ -43,6 +43,8 @@ fn fixed_leaves() -> Vec<Leaf> {
         leaf("Think it over › Not a change of mind", ids::UNMARK_MIND, changed_mind), leaf("Think it over › Ask the room", ids::ASK_ROOM, own),
         leaf("Think it over › Reply in the margin…", ids::MARGIN, others), leaf("Think it over › Fork a what-if…", ids::BRANCH, others),
         leaf("Delete", ids::DELETE, own),
+        leaf("Organize › When…then… › New rule for this post", ids::RULE_NEW, own), leaf("Organize › When…then… › Pause all on this post", ids::RULE_PAUSE_ALL, || watched(true)),
+        leaf("Organize › When…then… › Resume all on this post", ids::RULE_RESUME_ALL, || watched(false)), leaf("Organize › When…then… › <rule>", &format!("{}r1", ids::RULE_EDIT_PREFIX), || watched(true)),
     ]
 }
 

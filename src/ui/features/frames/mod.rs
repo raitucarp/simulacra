@@ -1,0 +1,69 @@
+//! Frames (the untools.co thinking tools, posts as pieces): the board a frame opens on, the
+//! shape renderers that draw it, the gallery of tools, the frame card on the timeline and the
+//! post-menu entries. Every interaction travels to the shell as one
+//! [`DataEvent::Frame`](crate::ui::features::data::DataEvent).
+//!
+//! Adding a tool on the UI side: a renderer for its [`Shape`](crate::domain::frames::Shape) in
+//! [`shape::renderer`] if it has none yet, its words in the locale files
+//! (`frames.tool.<key>.*`), its part pictures in [`art::region_art`], a palette command in
+//! [`commands::TOOL_COMMANDS`], and its menu place is already in [`menus::TREE`].
+
+pub mod art;
+pub mod board;
+pub mod card;
+pub mod commands;
+pub mod gallery;
+pub mod grid;
+pub mod labels;
+pub mod menus;
+pub mod piece;
+pub mod post_menu;
+pub mod shape;
+pub mod slot;
+#[cfg(test)]
+mod tests;
+
+pub use board::{render_board, BoardView, PieceView, Writing};
+pub use card::frame_card;
+pub use gallery::{render_gallery, GalleryView};
+
+use crate::domain::frames::{Family, Place, ToolKey};
+use crate::domain::PostId;
+use crate::ui::features::data::{DataAction, DataEvent};
+use gpui_kit::{App, ClickEvent, Window};
+
+/// One interaction with a frame, its board or the gallery.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum FrameEvent {
+    /// The gallery, about a post or blank; its tab; picking a tool; starting; closing.
+    OpenGallery(Option<PostId>),
+    GalleryTab(Family),
+    PickTool(Option<ToolKey>),
+    StartFromGallery,
+    CloseGallery,
+    /// Starts a frame about a post at once (its first line is the question).
+    Start { tool: ToolKey, about: PostId },
+    /// Opens the board of a frame; Back closes it.
+    Open(PostId),
+    Close,
+    /// Shows a piece's thread in the inspector.
+    Select(PostId),
+    /// The inline "write a piece here" of a slot, sending it, putting it away.
+    WriteIn(Place),
+    SubmitPiece,
+    CancelWrite,
+    Move { frame: PostId, piece: PostId, place: Place },
+    Remove { frame: PostId, piece: PostId },
+    /// Links an existing post in.
+    Link { frame: PostId, post: PostId, place: Place },
+    /// Turns a piece into a to-do.
+    Todo { frame: PostId, piece: PostId },
+    /// Asks agents to fill the frame in (`None`: every place) or one place.
+    AskAgents { frame: PostId, place: Option<Place> },
+}
+
+/// A click that sends `event` to the shell.
+pub(crate) fn send(on_event: &DataAction, event: FrameEvent) -> impl Fn(&ClickEvent, &mut Window, &mut App) + 'static {
+    let on_event = on_event.clone();
+    move |_, window, cx| on_event(DataEvent::Frame(event.clone()), window, cx)
+}

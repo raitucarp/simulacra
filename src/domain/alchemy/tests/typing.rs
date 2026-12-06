@@ -30,7 +30,7 @@ fn an_incompatible_link_is_refused_with_its_reason() {
     // Metrics flow into a text socket (shown as a table) but a style never does.
     assert_eq!(spec.link(Pin::new(count, 0), Pin::new(shuffle, 0)), Ok(()));
     assert_eq!(spec.can_link(Pin::new(shuffle, 0), Pin::new(fingerprint, 0)), Err(Refusal::Types));
-    assert_eq!(spec.can_link(Pin::new(count, 0), Pin::new(count, 0)), Err(Refusal::Missing));
+    assert_eq!(spec.can_link(Pin::new(count, 0), Pin::new(fingerprint, 9)), Err(Refusal::Missing));
     assert_eq!(spec.can_link(Pin::new(count, 9), Pin::new(fingerprint, 0)), Err(Refusal::Missing));
 }
 

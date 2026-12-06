@@ -46,6 +46,7 @@ mod packs_host; // WS5
 mod tasks_host; // D9
 mod rules_host; mod rules_rows; mod rules_draft; mod rules_editing; mod rules_actions; // if-then posts
 mod frames_host; // frames
+mod alchemy_host; // alchemy
 mod search_host; // Q4
 mod code_host; // P1
 mod recommend_host;

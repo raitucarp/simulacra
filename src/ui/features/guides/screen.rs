@@ -61,6 +61,7 @@ guide_screens! {
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
     Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
     Frames => "frames", GuideArt::Guide(GuideKey::Frames), [I::LayoutGrid, I::PenLine, I::Sparkles]; // frames
+    Alchemy => "alchemy", GuideArt::Guide(GuideKey::Alchemy), [I::FlaskConical, I::Spline, I::Sparkles]; // alchemy
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 
@@ -87,6 +88,7 @@ impl GuideScreen {
             NavigationTab::Tasks => Self::Tasks,
             NavigationTab::Search => Self::Search,
             NavigationTab::Rules => Self::Rules,
+            NavigationTab::Alchemy => Self::Alchemy,
             _ => return None,
         })
     }

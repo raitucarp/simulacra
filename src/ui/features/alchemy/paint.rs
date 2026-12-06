@@ -1,6 +1,6 @@
 //! What the bench paints under its nodes: the grid, the links (bezier curves in their
 //! socket's colour, through reroute dots, a knot in the middle of each), the link being
-//! dragged, the box being selected, and the minimap in the corner.
+//! dragged, and the box being selected (the minimap paints over the nodes, from the canvas).
 
 use super::geometry::{knot, link_ends, socket_at, to_screen, Sizes};
 use super::icons::socket_color;
@@ -39,7 +39,6 @@ impl BenchPainter<'_> {
         self.paint_grid(window);
         self.paint_links(window);
         self.paint_gesture(window);
-        super::minimap::paint_minimap(self, window);
     }
 
     fn paint_grid(&self, window: &mut Window) {

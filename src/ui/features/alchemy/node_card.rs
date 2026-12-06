@@ -24,7 +24,7 @@ impl AlchemyPanel {
     fn socket_dot(&self, port: &Port, output: bool) -> Div {
         let side = self.theme.alchemy_socket_size.as_f32() * self.view.zoom;
         let edge = px(-side / HALF);
-        let dot = div().absolute().size(px(side)).rounded_full().bg(socket_color(port.ty, &self.theme)).border(self.theme.border_width_hairline).border_color(self.theme.bg_card);
+        let dot = div().absolute().size(px(side)).rounded(self.theme.radius_full).bg(socket_color(port.ty, &self.theme)).border(self.theme.border_width_hairline).border_color(self.theme.bg_card);
         if output { dot.right(edge) } else { dot.left(edge) }
     }
 
@@ -82,7 +82,7 @@ impl AlchemyPanel {
     }
 
     /// The node `node`, placed on the canvas.
-    pub(super) fn node_card(&self, node: &Node, frame: &crate::ui::features::mind_graph::viewport::Frame, cx: &mut Context<Self>) -> Stateful<Div> {
+    pub(super) fn node_card(&self, node: &Node, frame: &crate::ui::features::mind_graph::viewport::Frame, cx: &mut Context<Self>) -> impl IntoElement {
         let (x, y) = to_screen(self.view, frame, (node.at.0 as f32, node.at.1 as f32));
         let selected = self.selected.contains(&node.id);
         let detailed = self.view.zoom >= DETAIL_ZOOM;

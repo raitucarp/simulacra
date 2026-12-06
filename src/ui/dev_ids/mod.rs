@@ -12,12 +12,12 @@ mod buttons;
 mod guides;
 mod journey; // WS4
 mod rows; // WS2
-mod rules; mod frames; // if-then posts; frames
+mod rules; mod frames; mod alchemy; // if-then posts; frames; alchemy
 pub use buttons::*;
 pub use guides::*;
 pub use journey::*;
 pub use rows::*;
-pub use rules::*; pub use frames::*;
+pub use rules::*; pub use frames::*; pub use alchemy::*;
 
 // Shell regions.
 pub const SHELL: &str = "shell";

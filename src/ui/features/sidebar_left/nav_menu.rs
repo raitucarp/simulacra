@@ -22,6 +22,7 @@ pub(super) fn jump_list(open: CommandId) -> &'static [CommandId] {
         C::GoArena => &[C::NewDebate, C::NewThoughtExperiment],
         C::GoTasks => &[C::MigrationReview],
         C::GoRules => &[C::NewRule, C::PauseRules], // if-then posts
+        C::GoAlchemy => &[C::NewAlchemy], // alchemy
         C::GoSearch => &[C::SemanticSearch],
         _ => &[],
     }

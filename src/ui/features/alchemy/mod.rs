@@ -16,14 +16,17 @@ mod geometry;
 pub mod icons;
 mod input;
 mod keys;
+mod kinds;
 mod minimap;
 pub mod labels;
 mod node_card;
+mod overlay;
 mod paint;
 mod panel;
 mod params;
 mod run_bar;
 mod sidebar;
+mod sidebar_params;
 #[cfg(test)]
 mod tests;
 
@@ -45,6 +48,4 @@ pub enum AlchemyEvent {
     Ask(PostId, Vec<AiRequest>),
     /// Write the outputs of a graph as posts.
     Write(PostId, Vec<Writing>),
-    /// Show a post in the feed.
-    Reveal(PostId),
 }

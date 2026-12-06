@@ -101,6 +101,10 @@ impl AppView {
         if let Some(err) = image_error {
             eprintln!("simulacra: image generation failed: {err}");
         }
+        if let Some(mark) = reply.extras.alchemy.clone().filter(|mark| !mark.key.is_empty()) {
+            let answer = std::iter::once(&reply).chain(&thread).map(|post| post.content.as_str()).collect::<Vec<_>>().join("\n");
+            return self.answer_alchemy(&mark, answer, window, cx); // alchemy: an AI node's answer stays off the feed
+        }
         if generated {
             self.update_beliefs_from_reply(&reply, cx);
         }

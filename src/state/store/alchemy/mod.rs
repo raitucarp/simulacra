@@ -71,7 +71,7 @@ impl AppState {
     /// posts, first the one a collection files (a preview writes nothing).
     pub fn write_alchemy(&mut self, graph: &PostId, writing: &Writing) -> Result<Vec<PostId>> {
         self.alchemy(graph).ok_or_else(|| missing(graph))?;
-        let mark = AlchemyMark { graph: graph.clone(), node: writing.node };
+        let mark = AlchemyMark { graph: graph.clone(), node: writing.node, key: String::new() };
         let chunks: Vec<String> = writing.texts.iter().flat_map(|text| split_into_thread(text, MAX_POST_CHARS)).collect();
         let mut parent = match &writing.action {
             OutputAction::Preview => return Ok(Vec::new()),

@@ -38,6 +38,8 @@ impl AppView {
             self.rules_page(bind) // if-then posts
         } else if self.state.active_tab == NavigationTab::Search {
             self.search_page(bind) // Q4
+        } else if self.state.active_tab == NavigationTab::Alchemy {
+            self.alchemy_page()
         } else if self.state.active_tab == NavigationTab::Docs {
             self.docs_page() // WS6
         } else {

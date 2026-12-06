@@ -93,7 +93,7 @@ fn pair(kind: NodeKind, a: &[&str], b: &[&str], params: &[(&str, ParamValue)]) -
     set(&mut spec, right, "text", text(&b.join("\n")));
     let (split_a, split_b) = (spec.add(NodeKind::Lines, (300, 0)), spec.add(NodeKind::Lines, (300, 200)));
     let node = spec.add(kind, (600, 0));
-    for (from, to, port) in [(left, split_a, 0), (right, split_b, 0)] {
+    for (from, to, port) in [(left, split_a, 0), (right, split_b, 1)] {
         spec.link(Pin::new(from, 0), Pin::new(to, 0)).unwrap();
         spec.link(Pin::new(to, 0), Pin::new(node, port)).unwrap();
     }

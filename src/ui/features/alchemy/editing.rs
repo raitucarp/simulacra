@@ -113,6 +113,13 @@ impl AlchemyPanel {
         }
     }
 
+    /// The shell started `started` of the requests (`notice`: why some or all were not).
+    pub fn asking(&mut self, started: usize, notice: Option<String>, cx: &mut Context<Self>) {
+        self.run = if started == 0 { RunState::Idle } else { RunState::Asking { asked: started, answered: 0 } };
+        self.notice = notice;
+        cx.notify();
+    }
+
     /// The shell wrote `count` posts.
     pub fn wrote(&mut self, count: usize, cx: &mut Context<Self>) {
         self.run = RunState::Wrote(count);

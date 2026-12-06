@@ -77,8 +77,7 @@ pub fn derive_tokens(
     learning::apply_learning_layout(&mut t);
     journal::apply_journal_layout(&mut t); journey::apply_journey_layout(&mut t); arena::apply_arena_layout(&mut t); // sb F1: Arena and Beliefs sizes
     responsive::apply_responsive_layout(&mut t);
-    vault::apply_vault_layout(&mut t);
-    alchemy::apply_alchemy_layout(&mut t);
+    vault::apply_vault_layout(&mut t); alchemy::apply_alchemy_layout(&mut t);
     actions::apply_actions_layout(&mut t);
     suggestions::apply_suggestions_layout(&mut t);
     image_prompt::apply_image_prompt_layout(&mut t);

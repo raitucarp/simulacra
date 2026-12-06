@@ -51,9 +51,12 @@ impl Builder {
 
 /// A new graph from `recipe`, its post and thread sources reading `seed` when given.
 pub fn recipe(key: RecipeKey, seed: Option<PostId>) -> AlchemySpec {
-    let mut b = Builder { spec: AlchemySpec { recipe: Some(key.key().to_string()), ..AlchemySpec::default() }, seed };
+    let mut b = Builder { spec: AlchemySpec::default(), seed };
+    b.spec.recipe = Some(key.key().to_string());
     match key {
-        RecipeKey::CutUp => chain(&mut b, NodeKind::Thread, &[NodeKind::Clauses, NodeKind::Shuffle, NodeKind::Concat, NodeKind::Preview]),
+        RecipeKey::CutUp => {
+            chain(&mut b, NodeKind::Thread, &[NodeKind::Clauses, NodeKind::Shuffle, NodeKind::Concat, NodeKind::Preview]);
+        }
         RecipeKey::OulipoN7 => {
             let ids = chain(&mut b, NodeKind::Post, &[NodeKind::Transmute, NodeKind::Preview]);
             b.set(ids[1], "operator", ParamValue::Text("n_plus_7".to_string()));

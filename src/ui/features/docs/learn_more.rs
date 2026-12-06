@@ -72,6 +72,7 @@ pub const fn topic_of_place(open: CommandId) -> Option<LearnTopic> {
         CommandId::GoTasks => T::Tasks,
         CommandId::GoRules => T::SettingsAgents, // the Rules guide replaces this with its docs
         CommandId::GoSearch => T::Search,
+        CommandId::GoPublications => T::Saved, // publications are arranged from collections; their own docs replace this
         _ => return None,
     })
 }

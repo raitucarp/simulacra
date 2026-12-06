@@ -48,6 +48,7 @@ pub const PLACES: &[Place] = &[
     place(T::Insights, "insights", "nav.insights", I::ChartColumn, C::GoInsights, K::Know),
     place(T::AgentLab, "agents", "nav.agent_lab", I::Users, C::GoAgents, K::Agents),
     place(T::Rules, "rules", "nav.rules", I::Zap, C::GoRules, K::Automate), // if-then posts
+    place(T::Publications, "publications", "nav.publications", I::Library, C::GoPublications, K::Publish), // publications
 ];
 
 /// The place with `key`.

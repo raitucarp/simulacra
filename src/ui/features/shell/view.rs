@@ -94,7 +94,7 @@ pub struct AppView {
     /// D9: what the Tasks page is narrowed to.
     pub tasks: super::tasks_host::TasksHost,
     /// If-then posts: the Rules screen's tab and the rule being written.
-    pub rules: super::rules_host::RulesHost,
+    pub rules: super::rules_host::RulesHost, pub publish: super::publish_host::PublishHost, // publications
     /// Frames: the open board and the gallery.
     pub frames: super::frames_host::FramesHost,
     /// Q4: the Search page, made when it first opens.

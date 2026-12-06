@@ -41,7 +41,7 @@ fn the_default_mapping_puts_each_place_in_its_workspace() {
         (WorkspaceKind::Map, &[]),
         (WorkspaceKind::Know, &["search", "knowledge", "review", "insights"]),
         (WorkspaceKind::Agents, &["agents"]),
-        (WorkspaceKind::Publish, &[]),
+        (WorkspaceKind::Publish, &["publications"]),
         (WorkspaceKind::Automate, &["rules"]),
     ];
     for (kind, places) in expected {

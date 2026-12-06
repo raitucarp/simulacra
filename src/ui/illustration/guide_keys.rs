@@ -6,9 +6,8 @@ art_keys! {
     /// Scene of a visual guide ("How this works" cards, the tour, coach marks).
     GuideKey in "guides" as TraitCard {
         Timeline => "timeline", Saved => "saved", Forge => "forge", Insights => "insights", Tasks => "tasks",
-        Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood",
-        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames",
-        TextStudio => "text_studio", // the Text studio
+        Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood", Publish => "publish",
+        Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames", Workspaces => "workspaces", TextStudio => "text_studio",
     }
 }
 
@@ -27,5 +26,13 @@ art_keys! {
     StudioArt in "studio" as TraitCard {
         Shape => "shape", Grammar => "grammar", Figure => "figure", Constraint => "constraint", Chance => "chance",
         Material => "material", Camera => "camera", Lighting => "lighting", Overlays => "overlays", World => "world",
+    }
+}
+
+art_keys! {
+    /// The welcome picture of a workspace, one per built-in.
+    WorkspaceArt in "workspaces" as Empty {
+        Write => "write", Think => "think", Shape => "shape", Map => "map",
+        Know => "know", Agents => "agents", Publish => "publish", Automate => "automate",
     }
 }

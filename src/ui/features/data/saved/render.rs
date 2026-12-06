@@ -72,7 +72,7 @@ fn chips(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
             .child(Icon::new(icon).size(theme.icon_size_xs))
             .child(div().min_w_0().truncate().child(chip.label.clone()))
             .child(div().flex_none().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(chip.count.to_string()));
-        observed(chip_row).context_menu(menus::builder(menus::shelf_menu(&chip.target, on_event))) // M1
+        observed(chip_row).context_menu(menus::builder(menus::shelf_menu(&chip.target, &view.publications, on_event))) // M1; publications
     });
     div().flex().flex_wrap().gap(theme.control_gap).children(chips)
 }

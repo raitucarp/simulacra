@@ -28,13 +28,13 @@ fn in_memory(state: &AppState, query: &PostQuery) -> Vec<PostId> {
     matching(state.current_network_posts(), query)
 }
 
-/// If-then posts: the active network's rules whose sentence matches every word and phrase of
-/// `query`, best first (rule posts are not in the full-text index).
+/// If-then posts and publications: the active network's rules and publications whose text
+/// matches every word and phrase of `query`, best first (neither is in the full-text index).
 pub(super) fn rules(state: &AppState, query: &PostQuery) -> Vec<PostId> {
     if query.words.is_empty() && query.phrases.is_empty() {
         return Vec::new();
     }
-    matching(state.rules.posts().iter().filter(|post| post.network_id == state.active_network_id), query)
+    matching(state.network_rules(), query)
 }
 
 /// The posts of `posts` holding every word and phrase of `query`, most occurrences first.

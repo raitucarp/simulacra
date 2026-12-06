@@ -50,6 +50,8 @@ pub struct SavedView {
     pub new_collection: Entity<InputState>,
     pub note: Entity<InputState>,
     pub editing_note: Option<ItemRef>,
+    /// Publications: the network's latest ones (id, title), for a collection's Publish ▸.
+    pub publications: Vec<(crate::domain::PostId, String)>,
 }
 
 /// The "Library | Saved" switch above the Knowledge page.

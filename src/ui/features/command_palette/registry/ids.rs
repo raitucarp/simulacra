@@ -100,6 +100,7 @@ command_ids! {
     /// D9: the Tasks page.
     GoTasks => "go_tasks",
     GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", // if-then posts
+    GoPublications => "go_publications", NewPublication => "new_publication", // publications
     ThinkItThrough => "think_it_through", FrameEisenhower => "frame_eisenhower", // frames: the gallery, then one command per ready tool
     /// Q4: the Search page.
     GoSearch => "go_search",
@@ -143,4 +144,7 @@ command_ids! {
     PomodoroToggle => "pomodoro_toggle",
     PomodoroSkip => "pomodoro_skip",
     PomodoroVoid => "pomodoro_void",
+    /// Workspaces: switch to each built-in workspace (Ctrl+Alt+1…8), and add one of your own.
+    WorkspaceWrite => "workspace_write", WorkspaceThink => "workspace_think", WorkspaceShape => "workspace_shape", WorkspaceMap => "workspace_map",
+    WorkspaceKnow => "workspace_know", WorkspaceAgents => "workspace_agents", WorkspacePublish => "workspace_publish", WorkspaceAutomate => "workspace_automate", NewWorkspace => "new_workspace",
 }

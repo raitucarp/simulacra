@@ -24,7 +24,7 @@ mod secrets;
 mod tables;
 mod threads;
 
-pub use bundle::{bundle_files, BundleFile, FileBody, MANIFEST_PATH};
+pub use bundle::{bundle_files, post_images as bundle_images, BundleFile, FileBody, MANIFEST_PATH};
 pub use markdown::{document_markdown, slug, thread_markdown, thread_title};
 pub use plan::{plan_export, Counts, ExportPlan, ThreadExport};
 pub use reactions::{reactions_json, read_reactions, REACTIONS_PATH};

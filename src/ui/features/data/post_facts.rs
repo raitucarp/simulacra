@@ -37,6 +37,8 @@ pub struct PostFacts {
     pub translation: bool,
     /// If-then posts: the rules that watch it.
     pub rules: Vec<WatchingRule>,
+    /// Frames: the post is a frame, or a piece of one.
+    pub frame: Option<crate::ui::features::frames::post_menu::FrameFacts>,
 }
 
 impl PostFacts {
@@ -55,6 +57,7 @@ impl PostFacts {
             feeling: post.kind.is_feeling(),
             changed_mind: post.extras.mind_change.is_some(),
             translation: !post.is_locked() && post.extras.translation.is_some(),
+            frame: crate::ui::features::frames::post_menu::frame_facts(post, state),
             rules: state.rules.watching(&post.id).map(WatchingRule::of).collect(),
             answers: post.reply_to_id.as_ref().and_then(|parent| state.get_post(parent)).filter(|parent| !parent.is_locked() && crate::domain::post::open_question::is_open(parent) && state.author_of(parent).is_human_persona()).map(|parent| parent.id.clone()),
         }
@@ -82,6 +85,8 @@ pub struct IdeaSource {
     pub translated: Vec<PostId>,
     pub translating: Option<PostId>,
     pub study_language: String,
+    /// Frames: the frame opened last this session (its tool and question), for "Add to".
+    pub last_frame: Option<(PostId, crate::domain::frames::ToolKey, String)>,
 }
 
 /// If-then posts: a rule that watches a post, by id with its sentence, and whether it is on.

@@ -4,7 +4,7 @@
 use super::reply::{build_reply, build_root_post};
 use super::DialecticEngine;
 use crate::domain::alchemy::{AiRequest, AlchemyMark};
-use crate::domain::frames::{fill_in_line, Place, Slot, ToolKey};
+use crate::domain::frames::{agent_line, split_reply, Place, Slot, ToolKey};
 use crate::domain::post::lens::Lens;
 use crate::domain::post::{PostExtras, ResolvedSeed, SourceKind, SourceRef};
 use crate::domain::{AuthoredPost, NetworkId, Post, Profile};
@@ -28,8 +28,9 @@ pub enum JobKind {
     TextOp { source: AuthoredPost, prompt: String },
     /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there and, for
     /// tools worked in order (steps, levels), what the frame holds before it (`so_far`, else
-    /// empty); the reply holds that slot.
-    Frame { parent: AuthoredPost, tool: ToolKey, place: Place, so_far: String },
+    /// empty); the reply holds that slot. On a map-shaped board `known` are the pieces already
+    /// there (id, first line), which the agent may link its piece to.
+    Frame { parent: AuthoredPost, tool: ToolKey, place: Place, so_far: String, known: Vec<(crate::domain::PostId, String)> },
     /// Alchemy: an agent answers an AI node of the graph `parent`; the reply carries the
     /// request's mark and lands in the graph's answers, not the feed.
     Alchemy { parent: AuthoredPost, request: AiRequest },
@@ -53,8 +54,9 @@ impl JobKind {
             Self::Lens { parent, lens } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), lens.prompt_line()),
             Self::Version { post, task } => DialecticEngine::version_user_prompt(post, agent, task),
             Self::TextOp { prompt, .. } => prompt.clone(),
-            Self::Frame { parent, tool, place, so_far } => {
-                let parts = [DialecticEngine::persona_user_prompt(parent, agent), fill_in_line(*tool, &parent.post.content, place).unwrap_or_default(), so_far.clone()];
+            Self::Frame { parent, tool, place, so_far, known } => {
+                let known: Vec<String> = known.iter().map(|(_, text)| text.clone()).collect();
+                let parts = [DialecticEngine::persona_user_prompt(parent, agent), agent_line(*tool, &parent.post.content, place, &known).unwrap_or_default(), so_far.clone()];
                 parts.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join("\n\n")
             }
             Self::Alchemy { request, .. } => request.prompt(),
@@ -75,6 +77,10 @@ impl JobKind {
 
     /// The post carrying `content` and `extras`; a new post also cites its seed document.
     pub(super) fn post(&self, agent: Profile, network: NetworkId, content: String, extras: PostExtras) -> Post {
+        let (content, suggests) = match self {
+            Self::Frame { tool, known, .. } => split_reply(*tool, &content, &known.iter().map(|(id, _)| id.clone()).collect::<Vec<_>>()),
+            _ => (content, None),
+        };
         let mut post = match self {
             Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::Alchemy { parent, .. } | Self::TextOp { source: parent, .. } | Self::Version { post: parent, .. } => build_reply(parent, agent, network, content),
             Self::NewPost(_) => build_root_post(agent, network, content),
@@ -84,7 +90,7 @@ impl JobKind {
             post.extras.lens = Some(*lens);
         }
         if let Self::Frame { place, .. } = self {
-            post.extras.slot = Some(Slot::at(place.clone()));
+            post.extras.slot = Some(Slot { suggests, ..Slot::at(place.clone()) });
         }
         if let Self::Alchemy { parent, request } = self {
             post.extras.alchemy = Some(Box::new(AlchemyMark { graph: parent.post.id.clone(), node: request.node, key: request.key.clone() }));

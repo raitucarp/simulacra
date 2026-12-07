@@ -1,7 +1,9 @@
-//! What a frame post keeps in its `kind_json`: the tool, the posts linked in as pieces and
-//! the tool's own settings. Field names are persisted: never rename one. Everything reads
-//! leniently: a field this version cannot read keeps its default, so a frame always loads.
+//! What a frame post keeps in its `kind_json`: the tool, the posts linked in as pieces, the
+//! links drawn between pieces and the tool's own settings. Field names are persisted: never
+//! rename one. Everything reads leniently: a field this version cannot read keeps its
+//! default, so a frame always loads (frames saved before links existed read with none).
 
+use super::links::PieceLink;
 use super::place::{lenient_place, Place};
 use super::tool::ToolKey;
 use crate::domain::PostId;
@@ -24,10 +26,13 @@ pub struct FrameSpec {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub about: Option<PostId>,
     /// Existing posts linked in as pieces, in the order they were added.
-    #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "lenient_links")]
+    #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "lenient_list")]
     pub links: Vec<FrameLink>,
-    /// The tool's own settings and data (decision-table weights and scores, loop links with
-    /// their signs, Zwicky picks, a mode such as five whys), by name. Each tool reads its own
+    /// Arrows drawn between pieces (map-shaped tools: signed causes, labelled relations).
+    #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "lenient_list")]
+    pub edges: Vec<PieceLink>,
+    /// The tool's own settings and data (decision-table weights and scores, where concept-map
+    /// pieces sit, Zwicky picks, a mode such as five whys), by name. Each tool reads its own
     /// names and ignores the rest.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub data: BTreeMap<String, serde_json::Value>,
@@ -36,7 +41,7 @@ pub struct FrameSpec {
 impl FrameSpec {
     /// A new, empty frame using `tool`.
     pub fn new(tool: ToolKey, about: Option<PostId>) -> Self {
-        Self { tool, about, links: Vec::new(), data: BTreeMap::new() }
+        Self { tool, about, links: Vec::new(), edges: Vec::new(), data: BTreeMap::new() }
     }
 
     /// The link of `post`, if it is linked in.
@@ -57,8 +62,8 @@ impl FrameSpec {
     }
 }
 
-/// The links that read; a damaged one is dropped rather than losing the frame.
-fn lenient_links<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Vec<FrameLink>, D::Error> {
+/// The entries that read; a damaged one is dropped rather than losing the frame.
+fn lenient_list<'de, D: serde::Deserializer<'de>, T: serde::de::DeserializeOwned>(deserializer: D) -> Result<Vec<T>, D::Error> {
     let values = match serde_json::Value::deserialize(deserializer)? {
         serde_json::Value::Array(values) => values,
         _ => Vec::new(),

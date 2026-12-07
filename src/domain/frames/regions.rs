@@ -25,6 +25,7 @@ pub fn regions(tool: ToolKey) -> &'static [Region] {
         ToolKey::SixHats => &super::views_tools::SIX_HATS_PLACES,
         ToolKey::DecisionMatrix => &super::views_tools::DECISION_MATRIX_PLACES,
         ToolKey::ZwickyBox => &super::views_tools::ZWICKY_BOX_PLACES,
+        ToolKey::ConnectionCircles | ToolKey::BalancingLoop | ToolKey::ReinforcingLoop | ToolKey::ConceptMap => super::system_tools::regions(tool),
         ToolKey::ImpactEffort => &grid_tools::IMPACT_EFFORT,
         ToolKey::HardChoice => &grid_tools::HARD_CHOICE,
         ToolKey::SpeedOrQuality => &grid_tools::SPEED_OR_QUALITY,

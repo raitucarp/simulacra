@@ -44,18 +44,26 @@ pub enum Place {
     Unplaced,
 }
 
-/// The place a written piece holds (stored in the post's extras).
+/// The place a written piece holds (stored in the post's extras), and on a map-shaped board
+/// the link its agent suggested, until it is kept or dropped.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct Slot {
     #[serde(deserialize_with = "lenient_place")]
     pub place: Place,
+    #[serde(skip_serializing_if = "Option::is_none", deserialize_with = "lenient_suggestion")]
+    pub suggests: Option<super::suggest::LinkSuggestion>,
 }
 
 impl Slot {
     pub fn at(place: Place) -> Self {
-        Self { place }
+        Self { place, suggests: None }
     }
+}
+
+/// A suggestion, or none when it does not read.
+fn lenient_suggestion<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Option<super::suggest::LinkSuggestion>, D::Error> {
+    Ok(serde_json::from_value(serde_json::Value::deserialize(deserializer)?).ok())
 }
 
 /// A fixed place of a tool's board: where it sits and the key of its words (locale

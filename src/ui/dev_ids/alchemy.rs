@@ -1,0 +1,29 @@
+//! Alchemy: the bench, its nodes, the Add overlay, the sidebar, the run bar and the gallery;
+//! see the parent module for the rules.
+
+/// The screen, its canvas, `alchemy-node:<id>` and `alchemy-group:<index>`.
+pub const ALCHEMY: &str = "alchemy";
+pub const ALCHEMY_CANVAS: &str = "alchemy-canvas";
+pub const ALCHEMY_NODE: &str = "alchemy-node";
+pub const ALCHEMY_GROUP: &str = "alchemy-group";
+/// The Add overlay and its search matches `alchemy-add-match:<index>`.
+pub const ALCHEMY_ADD: &str = "alchemy-add";
+pub const ALCHEMY_ADD_MATCH: &str = "alchemy-add-match";
+/// The sidebar, a setting's `alchemy-param:<key>` controls and `alchemy-pick:<value>` choices.
+pub const ALCHEMY_SIDEBAR: &str = "alchemy-sidebar";
+pub const ALCHEMY_PARAM: &str = "alchemy-param";
+pub const ALCHEMY_PICK: &str = "alchemy-pick";
+pub const ALCHEMY_MUTE: &str = "alchemy-mute";
+pub const ALCHEMY_BYPASS: &str = "alchemy-bypass";
+/// The run bar.
+pub const ALCHEMY_RUN: &str = "alchemy-run";
+pub const ALCHEMY_WRITE: &str = "alchemy-write";
+pub const ALCHEMY_ZOOM_IN: &str = "alchemy-zoom-in";
+pub const ALCHEMY_ZOOM_OUT: &str = "alchemy-zoom-out";
+pub const ALCHEMY_FIT: &str = "alchemy-fit";
+pub const ALCHEMY_CLOSE: &str = "alchemy-close";
+/// The gallery: `alchemy-recipe:<key>`, the empty graph and `alchemy-saved:<post>`.
+pub const ALCHEMY_GALLERY: &str = "alchemy-gallery";
+pub const ALCHEMY_RECIPE: &str = "alchemy-recipe";
+pub const ALCHEMY_NEW_EMPTY: &str = "alchemy-new-empty";
+pub const ALCHEMY_SAVED: &str = "alchemy-saved";

@@ -111,9 +111,10 @@ pub struct PostExtras {
     /// The rule that wrote this post (if-then posts).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub by_rule: Option<crate::domain::PostId>,
-    /// Immutable posts: the author locked it, so every change is a new version and it is retracted, never deleted.
-    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
-    pub immutable: bool,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")] pub immutable: bool, // immutable posts: every change is a new version; retracted, never deleted
+    /// Alchemy: the graph (and its output node) that wrote this post.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub alchemy: Option<Box<crate::domain::alchemy::AlchemyMark>>,
     /// Post properties: `key → post` attributes (on the user's own posts, kept in its versions), and the user's properties on a post they cannot edit.
     #[serde(default, skip_serializing_if = "Vec::is_empty", deserialize_with = "super::properties::lenient_list")]
     pub properties: Vec<super::properties::PostProperty>,

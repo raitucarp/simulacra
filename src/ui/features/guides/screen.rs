@@ -65,6 +65,7 @@ guide_screens! {
     Publish => "publish", GuideArt::Guide(GuideKey::Publish), [I::Library, I::ListOrdered, I::Rocket]; // publications
     Versions => "versions", GuideArt::Guide(GuideKey::Versions), [I::Lock, I::GitCompareArrows, I::GitBranch]; // immutable posts
     Frames => "frames", GuideArt::Guide(GuideKey::Frames), [I::LayoutGrid, I::PenLine, I::Sparkles]; // frames
+    Alchemy => "alchemy", GuideArt::Guide(GuideKey::Alchemy), [I::FlaskConical, I::Spline, I::Sparkles]; // alchemy
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 
@@ -91,6 +92,7 @@ impl GuideScreen {
             NavigationTab::Tasks => Self::Tasks,
             NavigationTab::Search => Self::Search,
             NavigationTab::Rules => Self::Rules,
+            NavigationTab::Alchemy => Self::Alchemy,
             NavigationTab::Publications => Self::Publish,
             NavigationTab::Versions => Self::Versions,
             _ => return None,

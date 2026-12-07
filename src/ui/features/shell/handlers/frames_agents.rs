@@ -1,11 +1,13 @@
 //! Frames in the shell: "Ask agents to fill in" a frame or one of its places. Each place goes
 //! to a different agent that may read the frame and whose engine is ready, one short piece
 //! each, through the usual gates: quiet hours, "Ask before spending", today's budget, the
-//! queue and the engine's back-off. Their replies land in the place they were asked for.
+//! queue and the engine's back-off. Their replies land in the place they were asked for. A tool
+//! whose places are steps taken in order is filled one step at a time: the next step, built
+//! on what the steps before it hold.
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{agent_line, link_style, regions, Place, PIECE_WORDS};
+use crate::domain::frames::{agent_line, link_style, next_step, regions, so_far_line, steps, Place, PIECE_WORDS};
 use crate::domain::post_actions::ActionPrompt;
 use crate::domain::spend::SpendEstimate;
 use crate::domain::{PostId, Profile};
@@ -26,18 +28,29 @@ impl AppView {
         self.engine_allowed(agent)
     }
 
-    /// The agents to ask and the place each fills: one agent per place, in order (a map's one
-    /// place takes up to [`MAP_AGENTS`], each adding an element).
-    fn frame_jobs(&self, frame: &PostId, place: Option<Place>) -> Vec<(Profile, Place)> {
+    /// The places to fill when no one place is named: every place, a map's one place up to
+    /// [`MAP_AGENTS`] times (each agent adds an element), or for steps taken in order only the
+    /// next step (`None` once every step of a tool that does not loop is done).
+    fn frame_places(&self, frame: &PostId) -> Option<Vec<Place>> {
+        let tool = self.state.frame(frame)?.1.tool;
+        let fixed = regions(tool).iter().map(|region| region.place.clone());
+        if link_style(tool).is_some() {
+            return Some(fixed.cycle().take(MAP_AGENTS).collect());
+        }
+        if !steps::is_ordered(tool) {
+            return Some(fixed.collect());
+        }
+        let written = self.state.frame_piece_texts(frame);
+        next_step(tool, |place| written.iter().any(|(at, _)| at == place)).map(|region| vec![region.place.clone()])
+    }
+
+    /// The agents to ask, the place each fills and what the steps before it hold: one agent
+    /// per place, in order.
+    fn frame_jobs(&self, frame: &PostId, places: Vec<Place>) -> Vec<(Profile, Place, String)> {
         let Some((post, spec)) = self.state.frame(frame) else { return Vec::new() };
-        let fixed = regions(spec.tool).iter().map(|region| region.place.clone());
-        let places: Vec<Place> = match place {
-            Some(place) => vec![place],
-            None if link_style(spec.tool).is_some() => fixed.cycle().take(MAP_AGENTS).collect(),
-            None => fixed.collect(),
-        };
+        let written = if steps::is_ordered(spec.tool) { self.state.frame_piece_texts(frame) } else { Vec::new() };
         let agents = self.state.room_for(post).into_iter().filter(|agent| self.engine_allowed(agent)).cloned();
-        agents.zip(places).collect()
+        agents.zip(places).map(|(agent, place)| (agent, place.clone(), so_far_line(spec.tool, &place, &written))).collect()
     }
 
     /// Asks agents to fill in `frame` (`None`: every place) or one place of it.
@@ -45,7 +58,10 @@ impl AppView {
         if self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32) {
             return self.notify_data(tr("frames.notice.quiet"), window, cx);
         }
-        let jobs = self.frame_jobs(&frame, place.clone());
+        let Some(places) = place.clone().map(|place| vec![place]).or_else(|| self.frame_places(&frame)) else {
+            return self.notify_data(tr("frames.notice.steps_done"), window, cx);
+        };
+        let jobs = self.frame_jobs(&frame, places);
         let Some((post, tool)) = self.state.frame(&frame).map(|(post, spec)| (post.clone(), spec.tool)) else { return };
         if jobs.is_empty() {
             return self.notify_data(tr("frames.notice.nobody"), window, cx);
@@ -57,7 +73,7 @@ impl AppView {
         let (parent, known, mut names) = (self.state.authored(&post), self.known_pieces(&frame, tool), Vec::new());
         let texts: Vec<String> = known.iter().map(|(_, text)| text.clone()).collect();
         let tokens = if link_style(tool).is_some() { MAP_PIECE_TOKENS } else { PIECE_TOKENS };
-        for (agent, place) in jobs {
+        for (agent, place, so_far) in jobs {
             let user = agent_line(tool, &post.content, &place, &texts).unwrap_or_default();
             if self.charge_ai_request(&ActionPrompt { system: String::new(), user }, tokens).is_err() {
                 self.notify_data(tr("frames.notice.budget"), window, cx);
@@ -67,7 +83,7 @@ impl AppView {
                 continue;
             }
             names.push(agent.name.clone());
-            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place, known: known.clone() }, post.network_id.clone(), window, cx);
+            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place, so_far, known: known.clone() }, post.network_id.clone(), window, cx);
         }
         if !names.is_empty() {
             self.notify_data(t!("frames.notice.asked", names = names.join(", ")).to_string(), window, cx);

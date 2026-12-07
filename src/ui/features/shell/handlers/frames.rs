@@ -1,12 +1,13 @@
 //! Frames in the shell: the one router of [`FrameEvent`]s, opening and closing a board,
-//! writing a piece in a slot, and moving, linking, taking off and turning pieces into to-dos.
+//! writing a piece in a slot, and moving, linking, taking off and turning pieces into to-dos
+//! or drafted replies.
 
 use super::super::view::AppView;
 use crate::domain::frames::Place;
 use crate::domain::rules::title_of;
 use crate::domain::PostId;
 use crate::state::NavigationTab;
-use crate::ui::features::composer::publish_error_message;
+use crate::ui::features::composer::{publish_error_message, ComposerModalMode};
 use crate::ui::features::data::tr;
 use crate::ui::features::frames::{FrameEvent, Writing};
 use gpui_kit::component::input::{InputEvent, InputState};
@@ -33,6 +34,7 @@ impl AppView {
             F::Remove { frame, piece } => { let result = self.state.remove_piece(&frame, &piece); self.frame_done(result, None, window, cx) }
             F::Link { frame, post, place } => { let result = self.state.link_piece(&frame, &post, place); self.frame_done(result, Some("frames.notice.linked"), window, cx) }
             F::Todo { frame, piece } => { let result = self.state.piece_to_todo(&frame, &piece).map(drop); self.frame_done(result, Some("frames.notice.todo"), window, cx) }
+            F::Draft { frame, piece } => self.draft_from_frame(&frame, &piece, window, cx),
             F::AskAgents { frame, place } => self.ask_agents_for_frame(frame, place, window, cx),
             F::Map(event) => self.on_map_event(event, window, cx),
         }
@@ -95,6 +97,18 @@ impl AppView {
         }
         match self.state.add_piece(&frame, place, &text) {
             Ok(_) => input.update(cx, |field, cx| field.set_value("", window, cx)),
+            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+        }
+    }
+
+    /// Opens the composer replying with what `piece` of `frame` drafts, to read over and post.
+    fn draft_from_frame(&mut self, frame: &PostId, piece: &PostId, window: &mut Window, cx: &mut Context<Self>) {
+        match self.state.piece_draft(frame, piece) {
+            Ok((target, text)) => {
+                let Some(target) = self.state.get_post(&target).map(|post| self.state.authored(post)) else { return };
+                self.hand_completion_sources(cx);
+                self.composer_modal.update(cx, |panel, cx| panel.open_with_text(ComposerModalMode::Reply(Box::new(target)), text, window, cx));
+            }
             Err(err) => self.notify_data(publish_error_message(&err), window, cx),
         }
     }

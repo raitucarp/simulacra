@@ -1,7 +1,8 @@
 //! The pictures of Frames, all in `illustrations/frames/` on the card canvas: one card per
 //! thinking tool ([`FrameArt`], keyed like the tool), and the pictures of places and states
 //! ([`FramePartArt`]): the six hats, the Cynefin domains, the quadrants of the Eisenhower,
-//! impact–effort and hard-choice grids, the one place of each system map, and the empty slot.
+//! impact–effort and hard-choice grids, the steps of the step-flow tools, the one place of each
+//! system map, and the empty slot.
 
 use super::keys::{IllustrationKind, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 
@@ -34,6 +35,15 @@ art_keys! {
         HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
         ConnectionCirclesElement => "connection_circles_element", BalancingLoopVariable => "balancing_loop_variable",
         ReinforcingLoopVariable => "reinforcing_loop_variable", ConceptMapConcept => "concept_map_concept",
+        ProductiveThinkingGoingOn => "productive_thinking_going_on", ProductiveThinkingSuccess => "productive_thinking_success",
+        ProductiveThinkingQuestion => "productive_thinking_question", ProductiveThinkingAnswers => "productive_thinking_answers",
+        ProductiveThinkingForge => "productive_thinking_forge", ProductiveThinkingResources => "productive_thinking_resources",
+        InversionGoal => "inversion_goal", InversionFail => "inversion_fail", InversionAvoid => "inversion_avoid",
+        SbiSituation => "sbi_situation", SbiBehaviour => "sbi_behaviour", SbiImpact => "sbi_impact",
+        OodaLoopObserve => "ooda_loop_observe", OodaLoopOrient => "ooda_loop_orient", OodaLoopDecide => "ooda_loop_decide", OodaLoopAct => "ooda_loop_act",
+        ConflictResolutionWantA => "conflict_resolution_want_a", ConflictResolutionWantB => "conflict_resolution_want_b",
+        ConflictResolutionNeedA => "conflict_resolution_need_a", ConflictResolutionNeedB => "conflict_resolution_need_b",
+        ConflictResolutionGoal => "conflict_resolution_goal", ConflictResolutionWayOut => "conflict_resolution_way_out",
         SlotEmpty => "slot_empty",
     }
 }

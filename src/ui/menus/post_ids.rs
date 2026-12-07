@@ -116,7 +116,7 @@ pub const DELETE: &str = "post.delete";
 
 /// Frames: Think ▸ `post.frame.family.<family>` ▸ `post.frame.group.<group>` ▸
 /// `post.frame.tool.<tool>`; a frame's or piece's Organize ▸ Frame ▸ (open, ask agents, Move to ▸
-/// `post.frame.move.<region>`, to-do, take off) and Add to ▸ `post.frame.add.<region>`.
+/// `post.frame.move.<region>`, to-do or draft, take off) and Add to ▸ `post.frame.add.<region>`.
 pub const FRAME: &str = "post.frame";
 pub const FRAME_FAMILY_PREFIX: &str = "post.frame.family.";
 pub const FRAME_GROUP_PREFIX: &str = "post.frame.group.";
@@ -126,6 +126,7 @@ pub const FRAME_ASK: &str = "post.frame.ask";
 pub const FRAME_MOVE: &str = "post.frame.move";
 pub const FRAME_MOVE_PREFIX: &str = "post.frame.move.";
 pub const FRAME_TODO: &str = "post.frame.todo";
+pub const FRAME_DRAFT: &str = "post.frame.draft";
 pub const FRAME_REMOVE: &str = "post.frame.remove";
 pub const FRAME_ADD: &str = "post.frame.add";
 pub const FRAME_ADD_PREFIX: &str = "post.frame.add.";

@@ -23,6 +23,7 @@ pub mod regions;
 pub mod spec;
 pub mod suggest;
 pub mod system_tools;
+pub mod steps;
 pub mod tool;
 
 #[cfg(test)]
@@ -40,4 +41,5 @@ pub use prompts::{fill_in_line, tool_prompt, ToolPrompt, PIECE_WORDS};
 pub use regions::{move_targets, region_at, regions};
 pub use spec::{spec_from_json, FrameLink, FrameSpec};
 pub use suggest::{agent_line, split_reply, LinkSuggestion};
+pub use steps::{draft_of, next_step, so_far_line};
 pub use tool::{Family, Shape, ToolKey, READY};

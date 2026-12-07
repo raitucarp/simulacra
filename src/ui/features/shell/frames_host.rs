@@ -45,7 +45,7 @@ impl AppView {
         self.state.frame_pieces(frame).into_iter().filter_map(|piece| {
             let post = self.state.get_post(&piece.id)?;
             let author = self.state.author_of(post).name.clone();
-            Some(PieceView { to_do: output_of(tool, &piece.place).is_some(), text: title_of(&post.content), author, linked: piece.linked, id: piece.id, place: piece.place })
+            Some(PieceView { output: output_of(tool, &piece.place), text: title_of(&post.content), author, linked: piece.linked, id: piece.id, place: piece.place })
         }).collect()
     }
 

@@ -3,7 +3,7 @@
 //! no place. It fills the stream pane, beside the inspector showing the selected piece.
 
 use super::{labels, send, FrameEvent};
-use crate::domain::frames::{Place, ToolKey};
+use crate::domain::frames::{PieceOutput, Place, ToolKey};
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
 use crate::ui::components::DevId;
@@ -27,8 +27,8 @@ pub struct PieceView {
     pub author: String,
     /// An existing post linked in.
     pub linked: bool,
-    /// Its place can turn it into a to-do.
-    pub to_do: bool,
+    /// What its place can turn it into (a to-do, a drafted reply).
+    pub output: Option<PieceOutput>,
 }
 
 /// The slot being written in, and its field.

@@ -7,6 +7,9 @@
 
 mod links;
 mod pieces;
+mod steps;
+#[cfg(test)]
+mod steps_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

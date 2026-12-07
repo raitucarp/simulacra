@@ -46,6 +46,7 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
     match tool {
         ToolKey::Eisenhower => Some(&EISENHOWER),
         ToolKey::ConnectionCircles | ToolKey::BalancingLoop | ToolKey::ReinforcingLoop | ToolKey::ConceptMap => super::system_tools::prompt(tool),
+        ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::tool_prompt(tool),
         _ => None,
     }
 }

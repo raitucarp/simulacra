@@ -15,7 +15,7 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 
 fn menu_button(piece: &PieceView, board: &BoardView<'_>) -> impl IntoElement {
-    let target = super::menus::PieceTarget { frame: board.frame.clone(), tool: board.tool, piece: piece.id.clone(), place: piece.place.clone(), to_do: piece.to_do };
+    let target = super::menus::PieceTarget { frame: board.frame.clone(), tool: board.tool, piece: piece.id.clone(), place: piece.place.clone(), output: piece.output };
     let on_event = board.on_event.clone();
     Button::new(dev_ids::item(dev_ids::FRAME_PIECE_MENU, piece.id.as_str())).ghost().xsmall().icon(Icon::new(LucideIcon::Ellipsis)).dropdown_menu(move |menu, window, cx| render_menu(menu, &super::menus::piece_menu(&target, &on_event), window, cx))
 }

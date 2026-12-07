@@ -31,7 +31,7 @@ fn submenu(id: &'static str, key: &'static str, icon: LucideIcon, spec: MenuSpec
 }
 
 fn file() -> Submenu {
-    let more = submenu("app.file.more", "menus.new.more", LucideIcon::Plus, MenuSpec::of(command_items(&[C::NewAgent, C::NewAgentFromDescription, C::NewPublication, C::CreateNetwork, C::NewJournalEntry, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap, C::NewWorkspace, C::NewAlchemy])));
+    let more = submenu("app.file.more", "menus.new.more", LucideIcon::Plus, MenuSpec::of(command_items(&[C::NewAgent, C::NewAgentFromDescription, C::NewPublication, C::CreateNetwork, C::NewJournalEntry, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap, C::NewWorkspace])));
     let new = section(None, &[C::NewThread, C::NewNote, C::NewVoiceNote, C::NewDrawing]).entry(more);
     let spec = MenuSpec::new().section(new).section(section(None, &[C::ImportFile])).section(section(None, &[C::ExportBundle, C::EncryptedSnapshot, C::RestoreSnapshot]));
     submenu("app.file", "menus.app.file", LucideIcon::FileText, spec)
@@ -43,7 +43,7 @@ fn shown(ids: &[CommandId], journey: bool) -> Vec<CommandId> {
 }
 
 fn go(journey: bool) -> Submenu {
-    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks, C::GoRules, C::GoPublications, C::GoAlchemy];
+    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks, C::GoRules, C::GoPublications];
     let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
         .section(named("menus.app.places", &places))
@@ -69,6 +69,7 @@ fn tools(journey: bool) -> Submenu {
         .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas]).entry(frames()))
         .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]))
         .section(section(Some("nav.rules"), &[C::NewRule, C::PauseRules]))
+        .section(section(Some("nav.alchemy"), &[C::GoAlchemy, C::NewAlchemy])) // the node editor for text
         .section(section(Some("palette.category.journey"), &journey_tools)); // WS4
     submenu("app.tools", "menus.app.tools", LucideIcon::Puzzle, spec)
 }

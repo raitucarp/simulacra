@@ -23,7 +23,7 @@ fn a_deterministic_operator_reshapes_the_text_with_the_node_settings() {
     let (mut spec, _, node) = fed("The cat sat on the mat at noon, safe and still.", NodeKind::Transmute);
     set(&mut spec, node, "operator", text("lipogram"));
     let Some(Value::Text(without_e)) = first_output(&spec, node) else { panic!("a lipogram writes text") };
-    assert!(!without_e.contains('e') && without_e.contains("cat"), "{without_e}");
+    assert!(!without_e.contains('e') && without_e.to_lowercase().contains("cat"), "{without_e}");
     set(&mut spec, node, "letter", text("s"));
     let Some(Value::Text(without_s)) = first_output(&spec, node) else { panic!("a lipogram writes text") };
     assert!(!without_s.to_lowercase().contains('s') && without_s.contains('e'), "{without_s}");

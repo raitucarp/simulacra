@@ -16,6 +16,7 @@ mod modifier_card;
 mod modifiers;
 mod panel;
 mod params;
+mod place;
 mod readings;
 mod tabs;
 mod tinted;
@@ -27,6 +28,7 @@ pub use art::{family_art, picture, tab_art};
 pub use icons::{family_icon, op_icon, tab_icon};
 pub use menu::studio_submenu;
 pub use panel::render_text_studio;
+pub use place::{render_studio_place, PlaceView};
 
 use crate::domain::text_ops::lens::lighting::Lighting;
 use crate::domain::text_ops::lens::overlays::Overlay;

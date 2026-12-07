@@ -60,7 +60,7 @@ pub use post_index::PostIndex;
 pub use posts_by::Page;
 pub use scheduled_queue::ScheduledEdit;
 pub use post_meta::PostMeta; pub use margin::MarginNote; pub use questions::agent_knowledge; pub use series::{SeriesListing, SeriesNav}; pub use branches::{branch_label, BranchLine};
-pub use post_versions::PostEdit; pub use text_studio::Baked; pub use properties::{PropertyBacklinks, PropertySave};
+pub use post_versions::PostEdit; pub use text_studio::{Baked, StudioPostRow}; pub use properties::{PropertyBacklinks, PropertySave};
 pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS};
 pub use threads::{ThreadAnchor, ThreadDraft}; pub use locked::seal_thread;
 pub use todos::toggled; pub use reminders::DueReminder; pub use delegations::DelegationJob;
@@ -93,7 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
-    Docs, Rules, Publications, Alchemy, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; the node editor for text.
+    Docs, Rules, Publications, Alchemy, TextStudio, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; the node editor for text; shaping a post's text.
 }
 
 /// Application state container.

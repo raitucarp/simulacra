@@ -92,7 +92,7 @@ impl GuideScreen {
             NavigationTab::Search => Self::Search,
             NavigationTab::Rules => Self::Rules,
             NavigationTab::Alchemy => Self::Alchemy,
-            NavigationTab::Publications => Self::Publish,
+            NavigationTab::Publications => Self::Publish, NavigationTab::TextStudio => Self::TextStudio,
             _ => return None,
         })
     }

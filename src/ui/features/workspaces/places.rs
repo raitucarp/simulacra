@@ -50,6 +50,7 @@ pub const PLACES: &[Place] = &[
     place(T::Rules, "rules", "nav.rules", I::Zap, C::GoRules, K::Automate), // if-then posts
     place(T::Publications, "publications", "nav.publications", I::Library, C::GoPublications, K::Publish), // publications
     place(T::Alchemy, "alchemy", "nav.alchemy", I::FlaskConical, C::GoAlchemy, K::Shape), // the node editor for text
+    place(T::TextStudio, "text_studio", "nav.text_studio", I::Layers, C::GoTextStudio, K::Shape), // the Text studio
 ];
 
 /// The place with `key`.

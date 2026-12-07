@@ -40,6 +40,8 @@ impl AppView {
             self.rules_page(bind) // if-then posts
         } else if self.state.active_tab == NavigationTab::Publications {
             self.publish_page(bind) // publications
+        } else if self.state.active_tab == NavigationTab::TextStudio {
+            self.studio_page(bind) // the Text studio place
         } else if self.state.active_tab == NavigationTab::Search {
             self.search_page(bind) // Q4
         } else if self.state.active_tab == NavigationTab::Alchemy {

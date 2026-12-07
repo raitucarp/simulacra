@@ -26,6 +26,9 @@ pub struct VersionHead {
     /// When the edit was saved (the post's creation for the original).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edited_at: Option<Timestamp>,
+    /// What the version is beside an edit (a retraction, an agent's revision).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mark: Option<super::VersionMark>,
 }
 
 impl VersionHead {
@@ -38,7 +41,7 @@ impl VersionHead {
     /// newest revision, edited from it when that revision was replaced.
     pub fn after(newest: &Revision) -> Self {
         let version = newest.version.unwrap_or_default().next_edit();
-        Self { id: RevisionId::generate(), version, parent: Some(newest.id.clone()), bump: Some(Bump::Minor), note: String::new(), edited_at: Some(newest.saved_at) }
+        Self { id: RevisionId::generate(), version, parent: Some(newest.id.clone()), bump: Some(Bump::Minor), note: String::new(), edited_at: Some(newest.saved_at), mark: None }
     }
 
     /// The head of a post: the stored one, else the one after its newest revision, else its
@@ -62,7 +65,7 @@ impl VersionHead {
     pub fn from_revision(revision: &Revision) -> Self {
         let bump = revision.parent_id.as_ref().map(|_| revision.bump);
         let version = revision.version.unwrap_or_default();
-        Self { id: revision.id.clone(), version, parent: revision.parent_id.clone(), bump, note: revision.note.clone(), edited_at: revision.edited_at }
+        Self { id: revision.id.clone(), version, parent: revision.parent_id.clone(), bump, note: revision.note.clone(), edited_at: revision.edited_at, mark: super::PostRecord::parse(&revision.record_json).and_then(|record| record.mark) }
     }
 
     /// The version an edit of this one by `bump` gets, among the `taken` versions of the post.

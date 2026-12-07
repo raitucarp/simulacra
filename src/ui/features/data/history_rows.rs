@@ -78,7 +78,7 @@ fn version_row(index: usize, version: &Version, lanes: (&LaneRow, usize), (selec
 }
 
 /// The list column: its heading and every row.
-pub(super) fn version_list_column(sheet: &HistorySheet, on_event: &DataAction, theme: &ThemeTokens) -> Div {
+pub fn version_list_column(sheet: &HistorySheet, on_event: &DataAction, theme: &ThemeTokens) -> Div {
     let rows = sheet.versions.iter().zip(&sheet.lanes).enumerate().map(|(i, (v, lanes))| version_row(i, v, (lanes, sheet.lane_count), (i == sheet.selected, i == sheet.compare), on_event, theme));
     div().w(theme.history_list_width).flex_none().flex().flex_col().child(heading(tr("data.history.versions"), theme)).children(rows)
 }

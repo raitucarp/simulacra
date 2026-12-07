@@ -71,6 +71,7 @@ pub const fn topic_of_place(open: CommandId) -> Option<LearnTopic> {
         CommandId::GoArena => T::Arena,
         CommandId::GoTasks => T::Tasks,
         CommandId::GoRules => T::SettingsAgents, // the Rules guide replaces this with its docs
+        CommandId::GoVersions => T::SettingsWriting, // immutable posts: their settings, until the Versions docs
         CommandId::GoCanvas => T::MindGraph, // the nearest page until the Canvas has its own docs
         CommandId::GoAlchemy => T::MindGraph, // alchemy: its own page comes with the docs stage
         CommandId::GoSearch => T::Search,

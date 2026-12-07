@@ -37,7 +37,7 @@ mod profiles;
 mod reactions; mod rules; mod frames; mod publications; mod properties; mod canvas; // epic R; if-then posts; frames; publications; post properties; research canvases
 mod reposts;
 mod revisions; // sb F2
-mod post_versions; mod post_heads; mod text_studio; // V3, V4, V9; the Text studio
+mod post_versions; mod post_heads; mod text_studio; mod immutable; mod version_marks; mod agent_revisions; mod version_stream; // V3, V4, V9; the Text studio; immutable posts, agents' revisions and the Versions place
 mod scheduled; mod locked; mod locked_edit; mod feelings; // X2: locked threads; X5: editing them; M1: feelings
 mod scheduled_queue; // Y4
 mod search;
@@ -93,7 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
-    Docs, Rules, Publications, Alchemy, TextStudio, Canvas, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; the node editor for text; shaping a post's text; research canvases.
+    Docs, Rules, Publications, Alchemy, TextStudio, Canvas, Versions, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; the node editor for text; shaping a post's text; research canvases; the Versions place (immutable posts).
 }
 
 /// Application state container.

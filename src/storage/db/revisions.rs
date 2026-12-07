@@ -11,6 +11,7 @@ const SELECT_REVISIONS: &str = "SELECT id, subject_kind, subject_id, saved_at, t
 const COUNT_REVISIONS: &str = "SELECT subject_id, COUNT(*) FROM revisions WHERE subject_kind = ?1 AND instr(record_json, '\"rendering\"') = 0 GROUP BY subject_id"; // N5: a rendering is no edit
 const UPDATE_POST_BODY: &str = "UPDATE posts SET content = ?1, mentions_json = ?2, linked_posts_json = ?3 WHERE id = ?4";
 const DELETE_REVISION: &str = "DELETE FROM revisions WHERE id = ?1";
+const SELECT_SUBJECT_KIND: &str = "SELECT id, subject_kind, subject_id, saved_at, title, content, record_json, parent_id, version, note, bump, edited_at FROM revisions WHERE subject_kind = ?1 AND instr(record_json, '\"rendering\"') = 0 ORDER BY saved_at DESC, id DESC"; // the Versions place; N5 renderings are no edits
 
 fn revision_from_row(row: &Row<'_>) -> rusqlite::Result<Option<Revision>> {
     let (kind, id): (String, String) = (row.get(1)?, row.get(2)?);
@@ -48,6 +49,13 @@ impl Database {
     pub fn revisions_of(&self, subject: &RevisionSubject) -> Result<Vec<Revision>> {
         let mut stmt = self.conn.prepare(SELECT_REVISIONS).map_err(db_err)?;
         let rows = stmt.query_map(params![subject.kind(), subject.id()], revision_from_row).map_err(db_err)?;
+        Ok(collect_rows(rows)?.into_iter().flatten().collect())
+    }
+
+    /// Every earlier version of every subject of `kind` (renderings left out), newest first.
+    pub fn revisions_of_kind(&self, kind: &str) -> Result<Vec<Revision>> {
+        let mut stmt = self.conn.prepare(SELECT_SUBJECT_KIND).map_err(db_err)?;
+        let rows = stmt.query_map([kind], revision_from_row).map_err(db_err)?;
         Ok(collect_rows(rows)?.into_iter().flatten().collect())
     }
 

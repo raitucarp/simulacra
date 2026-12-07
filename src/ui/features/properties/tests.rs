@@ -14,7 +14,7 @@ use std::rc::Rc;
 fn controls(own: bool, recent: &[&str], locked: bool) -> DataControls {
     let properties = PropertySource { recent_keys: recent.iter().map(|key| key.to_string()).collect(), open_backlinks: Vec::new() };
     let ideas = IdeaSource { properties, ..IdeaSource::default() };
-    let source = DataSource { revisions: Rc::new(HashMap::new()), bookmarks: Rc::new(HashSet::new()), collections: Rc::new(Vec::new()), memberships: Rc::new(HashMap::new()), history_open: false, depth: Default::default(), ideas: Rc::new(ideas), on_event: Rc::new(|_, _, _| {}) };
+    let source = DataSource { revisions: Rc::new(HashMap::new()), bookmarks: Rc::new(HashSet::new()), collections: Rc::new(Vec::new()), memberships: Rc::new(HashMap::new()), history_open: false, depth: Default::default(), ideas: Rc::new(ideas), versions: Default::default(), on_event: Rc::new(|_, _, _| {}) };
     DataControls { locked, ..source.controls(&PostId::new("p1"), own) }
 }
 

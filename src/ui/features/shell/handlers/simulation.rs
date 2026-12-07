@@ -101,6 +101,9 @@ impl AppView {
         if let Some(err) = image_error {
             eprintln!("simulacra: image generation failed: {err}");
         }
+        if self.finish_version_ask(agent_id, &reply, window, cx) {
+            return; // immutable posts: a version the agent was asked for, not a reply
+        }
         if let Some(mark) = reply.extras.alchemy.clone().filter(|mark| !mark.key.is_empty()) {
             let answer = std::iter::once(&reply).chain(&thread).map(|post| post.content.as_str()).collect::<Vec<_>>().join("\n");
             return self.answer_alchemy(&mark, answer, window, cx); // alchemy: an AI node's answer stays off the feed

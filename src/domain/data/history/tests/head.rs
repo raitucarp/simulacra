@@ -43,7 +43,7 @@ fn a_post_without_a_stored_head_is_its_original_or_follows_its_newest_revision()
 
 #[test]
 fn a_head_kept_as_a_revision_comes_back_unchanged() {
-    let head = VersionHead { id: RevisionId::new("h"), version: v(1, 3, 1), parent: Some(RevisionId::new("p")), bump: Some(Bump::Patch), note: "typo".into(), edited_at: Some(at(7)) };
+    let head = VersionHead { id: RevisionId::new("h"), version: v(1, 3, 1), parent: Some(RevisionId::new("p")), bump: Some(Bump::Patch), note: "typo".into(), edited_at: Some(at(7)), mark: None };
     let kept = head.clone().into_revision(RevisionSubject::Post(crate::domain::PostId::new("x")), "text", at(9));
     assert_eq!((kept.id.as_str(), kept.version, kept.bump, kept.note.as_str(), kept.saved_at), ("h", Some(v(1, 3, 1)), Bump::Patch, "typo", at(9)));
     assert_eq!(VersionHead::from_revision(&kept), head);
@@ -53,7 +53,7 @@ fn a_head_kept_as_a_revision_comes_back_unchanged() {
 
 #[test]
 fn heads_and_bumps_are_stored_as_text_and_old_extras_read_without_one() {
-    let head = VersionHead { id: RevisionId::new("rev_1"), version: v(2, 1, 0), parent: None, bump: Some(Bump::Major), note: String::new(), edited_at: None };
+    let head = VersionHead { id: RevisionId::new("rev_1"), version: v(2, 1, 0), parent: None, bump: Some(Bump::Major), note: String::new(), edited_at: None, mark: None };
     let extras = PostExtras { head: Some(head.clone()), ..PostExtras::default() };
     let json = serde_json::to_string(&extras).unwrap();
     assert_eq!(json, r#"{"head":{"id":"rev_1","version":"2.1.0","bump":"major"}}"#);

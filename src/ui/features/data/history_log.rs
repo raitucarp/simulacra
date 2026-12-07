@@ -38,6 +38,6 @@ fn entry_row(entry: &LogEntry, theme: &ThemeTokens) -> Div {
 }
 
 /// The log section, or `None` without entries.
-pub(super) fn render_edit_log(log: &[LogEntry], theme: &ThemeTokens) -> Option<Div> {
+pub fn render_edit_log(log: &[LogEntry], theme: &ThemeTokens) -> Option<Div> {
     (!log.is_empty()).then(|| div().flex().flex_col().gap(theme.spacing_2xs).child(heading(tr("data.history.log"), theme)).children(log.iter().map(|entry| entry_row(entry, theme))))
 }

@@ -33,7 +33,7 @@ fn ideas() -> IdeaSource {
 /// The data controls of post `p1`, written by the user when `own`.
 pub(super) fn data(own: bool) -> DataControls {
     let collections = Rc::new(vec![(crate::domain::document::CollectionId::new("c1"), "Reading list".to_string())]);
-    let source = DataSource { revisions: Rc::new(HashMap::new()), bookmarks: Rc::new(HashSet::new()), collections, memberships: Rc::new(HashMap::new()), history_open: false, depth: Default::default(), ideas: Rc::new(ideas()), on_event: Rc::new(|_, _, _| {}) };
+    let source = DataSource { revisions: Rc::new(HashMap::new()), bookmarks: Rc::new(HashSet::new()), collections, memberships: Rc::new(HashMap::new()), history_open: false, depth: Default::default(), ideas: Rc::new(ideas()), versions: Default::default(), on_event: Rc::new(|_, _, _| {}) };
     source.controls(&PostId::new("p1"), own)
 }
 

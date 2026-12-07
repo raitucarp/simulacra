@@ -32,7 +32,7 @@ impl AppView {
             E::SetAudience(id, audience) => self.set_audience(&id, audience, window, cx), // N8
             E::Question(event) => self.on_question_event(event, window, cx), // N9
             E::Series(event) => self.on_series_event(event, window, cx), E::Rule(post, rule) => self.rule_for_post(post, rule, window, cx), E::RulesOn(post, on) => self.rules_on_post(&post, on, window, cx), E::PlaceOnCanvas(post, canvas) => self.place_on_canvas(&post, canvas, window, cx), // N10; if-then posts; research canvases
-            E::Frame(event) => self.on_frame_event(event, window, cx), E::Publication(event) => self.on_post_publish(event, window, cx), E::TextStudio(event) => self.on_studio_event(event, window, cx), E::Property(event) => self.on_property_event(event, window, cx), E::OpenInAlchemy(post) => self.new_alchemy(None, Some(post), window, cx), // frames; publications; the Text studio; post properties; alchemy
+            E::Frame(event) => self.on_frame_event(event, window, cx), E::Publication(event) => self.on_post_publish(event, window, cx), E::TextStudio(event) => self.on_studio_event(event, window, cx), E::Property(event) => self.on_property_event(event, window, cx), E::Versions(event) => self.on_versions_menu(event, window, cx), E::OpenInAlchemy(post) => self.new_alchemy(None, Some(post), window, cx), // frames; publications; the Text studio; post properties; immutable posts; alchemy
             E::Voice(event) => self.on_voice_event(event, window, cx), E::Ink(event) => self.on_ink_event(event, window, cx), E::Correction(event) => self.on_correction_event(event, window, cx), E::Check(event) => self.on_check_event(event, window, cx), E::Distill(event) => self.on_distill_event(event, cx), E::Thought(event) => self.on_thought_event(event, window, cx), // N11–N20
             E::OpenScheduled | E::EditScheduled(_) | E::PublishScheduledNow(_) | E::CancelScheduled(_) | E::CloseScheduled => self.on_scheduled_event(event, window, cx),
             _ => self.on_saved_event(event, window, cx),
@@ -75,7 +75,7 @@ impl AppView {
             memberships: Rc::new(memberships),
             history_open: self.data.history.is_some(),
             depth: Rc::new(self.data.depth.clone()), // N5
-            ideas: Rc::new(self.idea_source()), // N6–N10
+            ideas: Rc::new(self.idea_source()), versions: self.version_facts(), // N6–N10; immutable posts
             on_event: self.data_action(bind),
         }
     }

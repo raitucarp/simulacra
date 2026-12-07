@@ -89,6 +89,7 @@ mod post_actions_run;
 mod post_expiry; // Y7
 mod post_lifecycle;
 mod rules; mod rules_report; mod canvas; // if-then posts; research canvases
+mod versions; mod versions_agents; // immutable posts and the Versions place
 mod properties; mod properties_picker; // post properties
 mod studio; mod studio_ai; mod studio_apply; // the Text studio
 mod frames; mod frames_gallery; mod frames_agents; // frames

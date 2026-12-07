@@ -57,6 +57,10 @@ pub enum AppError {
     #[error("a locked post must be unlocked and sealed again to change")]
     PostLocked,
 
+    /// An immutable post was deleted: it can only be retracted.
+    #[error("an immutable post is retracted, never deleted")]
+    PostImmutable,
+
     /// A document's title or catalogue record failed validation.
     #[error("invalid document: {0}")]
     InvalidDocument(String),

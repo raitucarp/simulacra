@@ -46,6 +46,7 @@ pub const PLACES: &[Place] = &[
     place(T::Knowledge, "knowledge", "nav.knowledge", I::BookOpen, C::GoKnowledge, K::Know),
     place(T::Review, "review", "nav.review", I::GraduationCap, C::GoReview, K::Know),
     place(T::Insights, "insights", "nav.insights", I::ChartColumn, C::GoInsights, K::Know),
+    place(T::Versions, "versions", "nav.versions", I::RotateCcwClock, C::GoVersions, K::Know), // immutable posts
     place(T::AgentLab, "agents", "nav.agent_lab", I::Users, C::GoAgents, K::Agents),
     place(T::Rules, "rules", "nav.rules", I::Zap, C::GoRules, K::Automate), // if-then posts
     place(T::Publications, "publications", "nav.publications", I::Library, C::GoPublications, K::Publish), // publications

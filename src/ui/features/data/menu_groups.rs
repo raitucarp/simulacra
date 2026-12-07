@@ -7,7 +7,6 @@ use super::post_menu::{collections_submenu, item, DataControls};
 use super::question::QuestionEvent;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{post_ids as ids, MenuEntry, MenuItem, MenuText, Submenu};
-use rust_i18n::t;
 
 /// Every data entry of one post, by the section it belongs to.
 #[derive(Default)]
@@ -31,7 +30,7 @@ pub struct DataMenu {
     /// Share & copy: who can read it; adding it to a publication.
     pub audience: Option<Submenu>,
     pub publish: Option<Submenu>,
-    /// Edit & history: edit, versions, corrections, change of mind; retracting (destructive).
+    /// Edit & history: edit, versions, the lock, corrections, change of mind; retracting (destructive).
     pub edit: Vec<MenuEntry>,
     pub retract: Option<MenuItem>,
 }
@@ -41,15 +40,13 @@ fn bookmark_item(controls: &DataControls) -> MenuItem {
     item(id, MenuText::key(key), icon, DataEvent::ToggleBookmark(controls.post_id.clone()), &controls.on_event)
 }
 
-/// Edit (the user's own), then History once the post was edited.
-fn edit_items(controls: &DataControls) -> Vec<MenuItem> {
+/// Edit (the user's own), Versions › once the post was edited, and Lock this post.
+fn edit_items(controls: &DataControls) -> Vec<MenuEntry> {
     let post = &controls.post_id;
     let edit = controls.own.then(|| item(ids::EDIT, MenuText::key("data.menu.edit"), LucideIcon::Pencil, DataEvent::EditPost(post.clone()), &controls.on_event));
-    let history = (controls.revisions > 0).then(|| {
-        let label = MenuText::keyed("data.menu.history", t!("data.menu.history", count = controls.revisions).to_string());
-        item(ids::HISTORY, label, LucideIcon::RotateCcwClock, DataEvent::OpenPostHistory(post.clone()), &controls.on_event)
-    });
-    edit.into_iter().chain(history).collect()
+    let versions = super::versions_menu::versions_submenu(controls).map(MenuEntry::from);
+    let lock = super::versions_menu::lock_item(controls).map(MenuEntry::from);
+    edit.map(MenuEntry::from).into_iter().chain(versions).chain(lock).collect()
 }
 
 /// N2 margin reply and N6 what-if fork: never on a locked post (nothing quotes its text).
@@ -79,10 +76,11 @@ fn keep_entries(controls: &DataControls) -> Vec<MenuEntry> {
 /// The data entries of the post `controls` describe.
 pub fn data_menu(controls: &DataControls) -> DataMenu {
     let post = &controls.post_id;
-    let mut edit: Vec<MenuEntry> = edit_items(controls).into_iter().map(MenuEntry::from).collect();
+    let mut edit = edit_items(controls);
     edit.extend(crate::ui::features::text_studio::studio_submenu(controls).map(MenuEntry::from)); // the Text studio
     edit.extend(super::care_menu::correction_item(controls).map(MenuEntry::from));
     edit.extend(super::thought_menu::mind_items(controls).into_iter().map(MenuEntry::from));
+    edit.extend(super::versions_menu::revise_submenu(controls).map(MenuEntry::from));
     let mut questions = super::thought_menu::question_items(controls);
     questions.extend(ask_room_item(controls));
     questions.extend(super::thought_menu::answers_item(controls));

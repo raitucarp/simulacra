@@ -37,8 +37,10 @@ mod scheduled; // Y4
 pub(crate) mod sheet;
 mod state_menu; // S7
 mod rules_menu; mod rule_marks; mod publish_menu; mod canvas_menu; // if-then posts; publications; research canvases
+mod versions_menu; mod version_badge; // immutable posts
+pub use versions_menu::{PostVersions, ReviseFocus, VersionFacts, VersionsMenuEvent}; pub use version_badge::render_version_badge;
 pub use canvas_menu::RECENT_CANVASES;
-pub use rule_marks::render_rule_marks; pub use diff_view::{render_diff, render_stats}; // the Text studio shows them too
+pub use rule_marks::render_rule_marks;
 mod snapshot;
 mod text;
 mod unlock; // X4
@@ -64,7 +66,7 @@ pub use questions_sheet::{render_questions_sheet, QuestionsEvent}; // N18
 pub use mind_sheet::{render_mind_sheet, MindDialog, MindEvent}; // N19
 pub use translation_sheet::{render_words_sheet, TranslateEvent, WordsDialog}; // N20
 pub use depth_dial::{depth_label, render_depth_dial, DepthView};
-pub use history::{render_history_sheet, HistorySheet};
+pub use history::{render_history_sheet, HistorySheet}; pub use diff_view::{render_diff, render_stats}; pub use history_rows::version_list_column; pub use history_compare::comparison; pub use history_log::render_edit_log; // the Versions place
 pub use edited_mark::render_edited_mark;
 pub use menu_groups::{data_menu, DataMenu};
 pub use post_menu::{DataControls, DataSource};

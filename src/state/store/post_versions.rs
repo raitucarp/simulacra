@@ -44,9 +44,10 @@ pub(super) fn next_version(current: &Post, edited: &mut Post, step: VersionStep<
     let head = VersionHead::of(current.extras.head.as_ref(), revisions, current.created_at);
     let taken: Vec<SemVer> = revisions.iter().filter_map(|r| r.version).chain([head.version]).collect();
     let from = step.base.map_or_else(|| head.clone(), VersionHead::from_revision);
-    let next = VersionHead { id: RevisionId::generate(), version: from.next(step.bump, &taken), parent: Some(from.id), bump: Some(step.bump), note: step.note.trim().to_string(), edited_at: Some(now) };
+    let next = VersionHead { id: RevisionId::generate(), version: from.next(step.bump, &taken), parent: Some(from.id), bump: Some(step.bump), note: step.note.trim().to_string(), edited_at: Some(now), mark: None };
     edited.extras.head = Some(next);
-    Revision { record_json: PostRecord::of(current).to_json(), ..head.into_revision(RevisionSubject::Post(edited.id.clone()), &current.content, now) }
+    let mark = head.mark; // what the version shown was keeps with it
+    Revision { record_json: PostRecord { mark, ..PostRecord::of(current) }.to_json(), ..head.into_revision(RevisionSubject::Post(edited.id.clone()), &current.content, now) }
 }
 
 fn missing(id: &PostId) -> AppError {

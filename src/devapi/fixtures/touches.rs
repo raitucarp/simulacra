@@ -25,6 +25,12 @@ pub(super) enum Touch {
     /// Ticks the `index`-th to-do.
     Tick { post: PostId, index: usize, at: Timestamp },
     Edit { post: PostId, text: String, note: String, at: Timestamp },
+    /// Immutable posts: an agent rethinks its own post as a new version.
+    Revise { post: PostId, text: String, note: String, at: Timestamp },
+    /// Immutable posts: keeps every version of the post from now on.
+    Lock { post: PostId },
+    /// Retracts the post (a new version when it is locked).
+    Retract { post: PostId, reason: String, at: Timestamp },
     /// Post properties: gives `post` the property `key` → `value` (an annotation on an agent's post).
     Property {
         post: PostId,
@@ -39,8 +45,8 @@ pub(super) enum Touch {
 impl Touch {
     pub fn apply(self, state: &mut AppState, now: Timestamp) -> Result<()> {
         let at = match &self {
-            Self::Garden { at, .. } | Self::Tick { at, .. } | Self::Edit { at, .. } | Self::Property { at, .. } => *at,
-            Self::Series { .. } | Self::Question { .. } => now,
+            Self::Garden { at, .. } | Self::Tick { at, .. } | Self::Edit { at, .. } | Self::Revise { at, .. } | Self::Retract { at, .. } | Self::Property { at, .. } => *at,
+            Self::Series { .. } | Self::Question { .. } | Self::Lock { .. } => now,
         };
         crate::time::with_now(at, || match self {
             Self::Garden { post, stage, at } => state.set_garden(&post, Some(stage), at).map(|_| ()),
@@ -52,6 +58,9 @@ impl Touch {
                 let revision = state.edit_post_version(&post, &edit, at)?;
                 revision.map(|_| ()).ok_or_else(|| failed(format!("the edit of {} changes nothing", post.as_str())))
             }
+            Self::Revise { post, text, note, at } => state.agent_revise_post(&post, &text, &note, at)?.map(|_| ()).ok_or_else(|| failed(format!("the revision of {} changes nothing", post.as_str()))),
+            Self::Lock { post } => state.set_post_immutable(&post, true).map(|_| ()),
+            Self::Retract { post, reason, at } => state.mark_correction(&post, crate::domain::post::correction::CorrectionKind::Retracted, &reason, at).map(|_| ()),
             Self::Property { post, key, value, pin, at } => {
                 let property = PostProperty::new(&key, value);
                 let property = if pin { property.pinned(SemVer::ORIGINAL) } else { property };

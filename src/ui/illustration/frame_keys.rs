@@ -1,8 +1,8 @@
 //! The pictures of Frames, all in `illustrations/frames/` on the card canvas: one card per
 //! thinking tool ([`FrameArt`], keyed like the tool), and the pictures of places and states
 //! ([`FramePartArt`]): the six hats, the Cynefin domains, the quadrants of the Eisenhower,
-//! impact–effort and hard-choice grids, the kinds of cell of the decision matrix and Zwicky box,
-//! and the empty slot.
+//! impact–effort and hard-choice grids, the steps of the step-flow tools, the kinds of cell of
+//! the decision matrix and Zwicky box, and the empty slot.
 
 use super::keys::{IllustrationKind, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 
@@ -35,6 +35,26 @@ art_keys! {
         HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
         DecisionMatrixOption => "decision_matrix_option", DecisionMatrixCriterion => "decision_matrix_criterion", DecisionMatrixScore => "decision_matrix_score",
         ZwickyBoxParameter => "zwicky_box_parameter", ZwickyBoxValue => "zwicky_box_value",
+        LadderOfInferenceActions => "ladder_of_inference_actions", LadderOfInferenceBeliefs => "ladder_of_inference_beliefs",
+        LadderOfInferenceConclusions => "ladder_of_inference_conclusions", LadderOfInferenceAssumptions => "ladder_of_inference_assumptions",
+        LadderOfInferenceMeanings => "ladder_of_inference_meanings", LadderOfInferenceSelected => "ladder_of_inference_selected",
+        LadderOfInferenceData => "ladder_of_inference_data",
+        AbstractionLadderPurpose => "abstraction_ladder_purpose", AbstractionLadderWhy => "abstraction_ladder_why",
+        AbstractionLadderProblem => "abstraction_ladder_problem", AbstractionLadderHow => "abstraction_ladder_how",
+        AbstractionLadderAct => "abstraction_ladder_act",
+        IcebergEvents => "iceberg_events", IcebergPatterns => "iceberg_patterns", IcebergStructures => "iceberg_structures",
+        IcebergModels => "iceberg_models",
+        MintoPyramidAnswer => "minto_pyramid_answer", MintoPyramidArguments => "minto_pyramid_arguments", MintoPyramidEvidence => "minto_pyramid_evidence",
+        SecondOrderFirst => "second_order_first", SecondOrderSecond => "second_order_second", SecondOrderThird => "second_order_third",
+        ProductiveThinkingGoingOn => "productive_thinking_going_on", ProductiveThinkingSuccess => "productive_thinking_success",
+        ProductiveThinkingQuestion => "productive_thinking_question", ProductiveThinkingAnswers => "productive_thinking_answers",
+        ProductiveThinkingForge => "productive_thinking_forge", ProductiveThinkingResources => "productive_thinking_resources",
+        InversionGoal => "inversion_goal", InversionFail => "inversion_fail", InversionAvoid => "inversion_avoid",
+        SbiSituation => "sbi_situation", SbiBehaviour => "sbi_behaviour", SbiImpact => "sbi_impact",
+        OodaLoopObserve => "ooda_loop_observe", OodaLoopOrient => "ooda_loop_orient", OodaLoopDecide => "ooda_loop_decide", OodaLoopAct => "ooda_loop_act",
+        ConflictResolutionWantA => "conflict_resolution_want_a", ConflictResolutionWantB => "conflict_resolution_want_b",
+        ConflictResolutionNeedA => "conflict_resolution_need_a", ConflictResolutionNeedB => "conflict_resolution_need_b",
+        ConflictResolutionGoal => "conflict_resolution_goal", ConflictResolutionWayOut => "conflict_resolution_way_out",
         SlotEmpty => "slot_empty",
     }
 }

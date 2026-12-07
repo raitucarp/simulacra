@@ -8,17 +8,20 @@
 //! - [`spec`]: what a frame post stores; [`prompts`]: what agents are told;
 //! - [`outputs`]: what a piece can become;
 //! - [`table`], [`matrix`], [`zwicky`]: the cells, numbers and picks of table boards;
-//! - [`views_tools`]: the places and prompts of six hats, the decision matrix and the Zwicky box.
+//! - [`views_tools`]: the places and prompts of six hats, the decision matrix and the Zwicky box;
+//! - [`levels`]: the levels tools, and the order agents fill their levels in.
 //!
 //! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
 //! any) in `outputs.rs`, then add it to [`READY`]. The UI side is in `ui/features/frames`.
 
+pub mod levels;
 pub mod matrix;
 pub mod outputs;
 pub mod place;
 pub mod prompts;
 pub mod regions;
 pub mod spec;
+pub mod steps;
 pub mod table;
 pub mod tool;
 pub mod views_tools;
@@ -29,12 +32,14 @@ mod tests;
 #[cfg(test)]
 mod tests_views;
 
+pub use levels::{fill_order, levels_so_far, places_to_ask, Level};
 pub use matrix::{leading_score, Matrix};
 pub use outputs::{output_of, todo_line, PieceOutput};
 pub use place::{Place, Quadrant, Region, Slot};
-pub use prompts::{fill_in_line, fill_in_with, tool_prompt, ToolPrompt, PIECE_WORDS};
+pub use prompts::{fill_in_line, tool_prompt, ToolPrompt, PIECE_WORDS};
 pub use regions::{move_targets, region_at, regions};
 pub use spec::{spec_from_json, FrameLink, FrameSpec};
+pub use steps::{draft_of, next_step, so_far_line};
 pub use table::{places_to_fill, TableEdit, TableSize};
 pub use tool::{Family, Shape, ToolKey, READY};
 pub use views_tools::context_line;

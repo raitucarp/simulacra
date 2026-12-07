@@ -1,4 +1,4 @@
-//! One lane per point of view, side by side (six hats; later the two sides of a conflict),
+//! One lane per point of view, side by side (the six hats),
 //! wrapping onto a second line on a narrow board. Each lane is a slot drawn by
 //! [`super::slot::render_slot`] on its hat's colour, a tint of the theme: white the plain
 //! raised surface, red rose, black slate, yellow amber, green mint, blue sky. A lane that is no

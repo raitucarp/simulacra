@@ -94,8 +94,8 @@ fn a_score_ask_names_its_option_and_criterion_and_wants_a_reason() {
     let pieces = [(&o, "Rent a flat"), (&c, "Monthly cost")];
     let context = context_line(ToolKey::DecisionMatrix, &s, &pieces);
     assert_eq!(context, "The option is \"Rent a flat\". The criterion is \"Monthly cost\".");
-    let line = fill_in_with(ToolKey::DecisionMatrix, "Where to live?", &s, &context).unwrap();
-    assert!(line.contains(&context) && line.contains("from 1 (poor) to 5") && line.contains("one-line reason"), "{line}");
+    let line = fill_in_line(ToolKey::DecisionMatrix, "Where to live?", &s).unwrap();
+    assert!(line.contains("from 1 (poor) to 5") && line.contains("one-line reason"), "{line}");
     assert_eq!(context_line(ToolKey::DecisionMatrix, &cell(2, 0), &pieces), "Options already listed: \"Rent a flat\".");
     assert_eq!(context_line(ToolKey::ZwickyBox, &cell(0, 2), &pieces), "Parts already listed: \"Monthly cost\".");
     assert_eq!(context_line(ToolKey::ZwickyBox, &cell(1, 1), &pieces), "The part is \"Monthly cost\".");

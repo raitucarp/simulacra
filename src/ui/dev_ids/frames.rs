@@ -41,3 +41,6 @@ pub const FRAME_TOTAL: &str = "frame-total";
 pub const FRAME_PICK: &str = "frame-pick";
 pub const FRAME_COMBINATION: &str = "frame-combination";
 pub const FRAME_COMBINATION_SAVE: &str = "frame-combination-save";
+/// A step of a step-flow board (suffixed with its region key) and the "you are here" mark.
+pub const FRAME_STEP: &str = "frame-step";
+pub const FRAME_STEP_HERE: &str = "frame-step-here";

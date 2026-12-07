@@ -5,6 +5,7 @@
 //! To add a tool's prompts: a `const` [`ToolPrompt`] below, returned from [`tool_prompt`],
 //! with one ask per region key of `regions.rs`.
 
+use super::levels::prompts as levels;
 use super::regions::region_at;
 use super::place::Place;
 use super::tool::ToolKey;
@@ -48,6 +49,12 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
         ToolKey::SixHats => Some(&super::views_tools::SIX_HATS),
         ToolKey::DecisionMatrix => Some(&super::views_tools::DECISION_MATRIX),
         ToolKey::ZwickyBox => Some(&super::views_tools::ZWICKY_BOX),
+        ToolKey::LadderOfInference => Some(&levels::LADDER_OF_INFERENCE),
+        ToolKey::AbstractionLadder => Some(&levels::ABSTRACTION_LADDER),
+        ToolKey::Iceberg => Some(&levels::ICEBERG),
+        ToolKey::MintoPyramid => Some(&levels::MINTO_PYRAMID),
+        ToolKey::SecondOrder => Some(&levels::SECOND_ORDER),
+        ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::tool_prompt(tool),
         _ => None,
     }
 }
@@ -55,19 +62,12 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
 /// The line added to an agent's prompt to fill `place` of a `tool` frame asking `question`
 /// (`None` when the tool has no prompts or the place is not one of its own).
 pub fn fill_in_line(tool: ToolKey, question: &str, place: &Place) -> Option<String> {
-    fill_in_with(tool, question, place, "")
-}
-
-/// [`fill_in_line`] with `context`: sentences naming what the place depends on (a table
-/// cell's option and criterion, see [`super::views_tools::context_line`]), told before the ask.
-pub fn fill_in_with(tool: ToolKey, question: &str, place: &Place, context: &str) -> Option<String> {
     let prompt = tool_prompt(tool)?;
     let ask = prompt.ask(region_at(tool, place)?.key)?;
     let question = question.trim();
     Some(format!(
-        "You are helping think through \"{question}\" with the {name}. {brief} {context}Write exactly one short piece for it: {ask}. Reply with that piece only, in one sentence of at most {PIECE_WORDS} words, with no preamble, no list and no hashtags.",
+        "You are helping think through \"{question}\" with the {name}. {brief} Write exactly one short piece for it: {ask}. Reply with that piece only, in one sentence of at most {PIECE_WORDS} words, with no preamble, no list and no hashtags.",
         name = prompt.name,
         brief = prompt.brief,
-        context = if context.trim().is_empty() { String::new() } else { format!("{} ", context.trim()) },
     ))
 }

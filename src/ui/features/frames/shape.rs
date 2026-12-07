@@ -11,6 +11,8 @@ use super::board::BoardView;
 use super::grid::Grid2x2;
 use super::perspectives::Perspectives;
 use super::table::Table;
+use super::levels::Levels;
+use super::steps::Steps;
 use crate::domain::frames::{regions, Shape};
 use crate::theme::ThemeTokens;
 use gpui_kit::*;
@@ -26,6 +28,8 @@ pub fn renderer(shape: Shape) -> &'static dyn ShapeRenderer {
         Shape::Grid2x2 => &Grid2x2,
         Shape::Perspectives => &Perspectives,
         Shape::Table => &Table,
+        Shape::Levels => &Levels,
+        Shape::Steps => &Steps,
         _ => &Columns,
     }
 }

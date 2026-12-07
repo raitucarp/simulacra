@@ -18,6 +18,7 @@ pub mod fishbone;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
+pub mod levels;
 pub mod menus;
 pub mod piece;
 pub mod post_menu;

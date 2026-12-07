@@ -48,6 +48,14 @@ fn the_reply_holds_the_slot_it_was_asked_for() {
 }
 
 #[test]
+fn a_levels_frame_shows_the_agent_the_levels_so_far() {
+    let so_far = "Work one level at a time and build on the levels so far. The answer: \"Hire now\".".to_string();
+    let job = JobKind::Frame { parent: frame(), tool: ToolKey::MintoPyramid, place: Place::Rung(1), context: FillContext::default(), so_far: so_far.clone() };
+    let prompt = job.user_prompt(&agent());
+    assert!(prompt.contains("Minto pyramid") && prompt.contains("supports the answer") && prompt.ends_with(&so_far), "{prompt}");
+}
+
+#[test]
 fn a_step_is_asked_after_what_the_steps_before_it_hold() {
     let so_far = "Build on what the steps before it hold, in order:\n- Observe: \"Sign-ups fell.\"".to_string();
     let kind = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(1), context: FillContext::default(), so_far: so_far.clone() };

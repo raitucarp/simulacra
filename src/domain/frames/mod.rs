@@ -7,12 +7,14 @@
 //! - [`place`]: where a piece sits; [`regions`]: each tool's fixed places;
 //! - [`spec`]: what a frame post stores; [`prompts`]: what agents are told;
 //! - [`outputs`]: what a piece can become;
+//! - [`levels`]: the levels tools, and the order agents fill their levels in;
 //! - [`tree`]: pieces under pieces (trees), and what agents are told of them;
 //! - [`modes`]: a tool worked two ways (First principles and its Five whys).
 //!
 //! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
 //! any) in `outputs.rs`, then add it to [`READY`]. The UI side is in `ui/features/frames`.
 
+pub mod levels;
 pub mod modes;
 pub mod outputs;
 pub mod place;
@@ -28,12 +30,13 @@ mod tests;
 #[cfg(test)]
 mod tests_tree;
 
+pub use levels::{fill_order, levels_so_far, places_to_ask, Level};
+pub use modes::{ask_places, is_chain, mode_of, modes, region_mode, regions_in, MODE};
 pub use outputs::{output_of, todo_line, PieceOutput};
 pub use place::{Place, Quadrant, Region, Slot};
 pub use prompts::{fill_in_line, fill_in_line_with, tool_prompt, ToolPrompt, PIECE_WORDS};
 pub use regions::{move_targets, region_at, regions};
 pub use spec::{spec_from_json, FrameLink, FrameSpec};
-pub use modes::{ask_places, is_chain, mode_of, modes, region_mode, regions_in, MODE};
 pub use steps::{draft_of, next_step, so_far_line};
 pub use tool::{Family, Shape, ToolKey, READY};
 pub use tree::{fill_context, place_key, FillContext, TreePiece};

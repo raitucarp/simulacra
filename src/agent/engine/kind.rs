@@ -28,8 +28,8 @@ pub enum JobKind {
     TextOp { source: AuthoredPost, prompt: String },
     /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there; the
     /// reply holds that slot. `context` tells it the pieces around the place (a tree's path,
-    /// what is already there) and, for steps taken in order, `so_far` what the steps before it
-    /// hold (else empty).
+    /// what is already there) and, for tools worked in order (steps, levels), `so_far` what
+    /// the frame holds before it (else empty).
     Frame { parent: AuthoredPost, tool: ToolKey, place: Place, context: FillContext, so_far: String },
     /// Alchemy: an agent answers an AI node of the graph `parent`; the reply carries the
     /// request's mark and lands in the graph's answers, not the feed.

@@ -70,6 +70,7 @@ keyed_enum! {
 pub const READY: &[ToolKey] = &[
     ToolKey::Eisenhower,
     ToolKey::ProductiveThinking, ToolKey::Inversion, ToolKey::Sbi, ToolKey::OodaLoop, ToolKey::ConflictResolution,
+    ToolKey::LadderOfInference, ToolKey::AbstractionLadder, ToolKey::Iceberg, ToolKey::MintoPyramid, ToolKey::SecondOrder,
     ToolKey::IssueTree, ToolKey::FirstPrinciples, ToolKey::Ishikawa,
 ];
 
@@ -90,8 +91,8 @@ impl ToolKey {
         use ToolKey as T;
         match self {
             T::Eisenhower | T::ImpactEffort | T::HardChoice | T::SpeedOrQuality | T::Cynefin => Shape::Grid2x2,
-            T::Iceberg | T::AbstractionLadder | T::LadderOfInference | T::MintoPyramid => Shape::Levels,
-            T::Ishikawa | T::IssueTree | T::FirstPrinciples | T::SecondOrder | T::ConceptMap => Shape::Tree,
+            T::Iceberg | T::AbstractionLadder | T::LadderOfInference | T::MintoPyramid | T::SecondOrder => Shape::Levels,
+            T::Ishikawa | T::IssueTree | T::FirstPrinciples | T::ConceptMap => Shape::Tree,
             T::OodaLoop | T::ProductiveThinking | T::Sbi | T::Inversion | T::ConflictResolution => Shape::Steps,
             T::SixHats => Shape::Perspectives,
             T::DecisionMatrix | T::ZwickyBox => Shape::Table,

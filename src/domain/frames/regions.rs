@@ -4,6 +4,7 @@
 //! To add a tool's places: write a `static` list below and return it from [`regions`].
 
 use super::place::{Place, Quadrant, Region};
+use super::levels::places as levels;
 use super::tool::ToolKey;
 
 /// Eisenhower: urgent on the left, important on top.
@@ -18,6 +19,11 @@ static EISENHOWER: [Region; 4] = [
 pub fn regions(tool: ToolKey) -> &'static [Region] {
     match tool {
         ToolKey::Eisenhower => &EISENHOWER,
+        ToolKey::LadderOfInference => &levels::LADDER_OF_INFERENCE,
+        ToolKey::AbstractionLadder => &levels::ABSTRACTION_LADDER,
+        ToolKey::Iceberg => &levels::ICEBERG,
+        ToolKey::MintoPyramid => &levels::MINTO_PYRAMID,
+        ToolKey::SecondOrder => &levels::SECOND_ORDER,
         ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::regions(tool),
         _ => super::tree::regions::tree_regions(tool),
     }

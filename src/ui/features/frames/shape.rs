@@ -9,6 +9,7 @@
 
 use super::board::BoardView;
 use super::grid::Grid2x2;
+use super::levels::Levels;
 use super::steps::Steps;
 use super::tree::Tree;
 use crate::domain::frames::{regions, Shape};
@@ -24,6 +25,7 @@ pub trait ShapeRenderer {
 pub fn renderer(shape: Shape) -> &'static dyn ShapeRenderer {
     match shape {
         Shape::Grid2x2 => &Grid2x2,
+        Shape::Levels => &Levels,
         Shape::Steps => &Steps,
         Shape::Tree => &Tree,
         _ => &Columns,

@@ -4,11 +4,12 @@
 //! queue and the engine's back-off. Their replies land in the place they were asked for.
 //! Each agent is told the pieces around its place (a tree's path, the pieces already there).
 //! A tool whose places are steps taken in order is filled one step at a time, built on what
-//! the steps before it hold; a chain such as five whys is asked one link at a time too.
+//! the steps before it hold; a levels tool one level at a time, in its own order; a chain
+//! such as five whys one link at a time.
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{ask_places, fill_context, fill_in_line_with, mode_of, next_step, so_far_line, steps, FillContext, Place, PIECE_WORDS};
+use crate::domain::frames::{ask_places, fill_context, fill_in_line_with, fill_order, levels_so_far, mode_of, next_step, places_to_ask, so_far_line, steps, FillContext, Place, ToolKey, PIECE_WORDS};
 use crate::domain::post_actions::ActionPrompt;
 use crate::domain::rules::title_of;
 use crate::domain::spend::SpendEstimate;
@@ -27,10 +28,14 @@ impl AppView {
     }
 
     /// The places to fill when no one place is named: the shown mode's places (a chain's next
-    /// link only), or for steps taken in order only the next step (`None` once every step of a
-    /// tool that does not loop is done).
+    /// link only); for steps taken in order only the next step (`None` once every step of a
+    /// tool that does not loop is done); for a levels tool only its next level.
     fn frame_places(&self, frame: &PostId) -> Option<Vec<Place>> {
         let spec = self.state.frame(frame)?.1;
+        if !fill_order(spec.tool).is_empty() {
+            let written = self.state.frame_piece_texts(frame);
+            return Some(places_to_ask(spec.tool, |at| written.iter().filter(|(place, _)| place == at).count()));
+        }
         if !steps::is_ordered(spec.tool) {
             return Some(ask_places(spec.tool, mode_of(spec), &self.state.frame_pieces(frame)));
         }
@@ -42,13 +47,14 @@ impl AppView {
     /// the pieces already there; the steps before a step): one agent per place, in order.
     fn frame_jobs(&self, frame: &PostId, places: Vec<Place>) -> Vec<(Profile, Place, FillContext, String)> {
         let Some((post, spec)) = self.state.frame(frame) else { return Vec::new() };
-        let (tool, ordered, pieces) = (spec.tool, steps::is_ordered(spec.tool), self.state.frame_pieces(frame));
+        let (tool, pieces) = (spec.tool, self.state.frame_pieces(frame));
+        let ordered = steps::is_ordered(tool) || !fill_order(tool).is_empty();
         let written = if ordered { self.state.frame_piece_texts(frame) } else { Vec::new() };
         let text = |id: &PostId| self.state.get_post(id).map(|post| title_of(&post.content));
         let agents = self.state.room_for(post).into_iter().filter(|agent| self.engine_allowed(agent)).cloned();
         agents.zip(places).map(|(agent, place)| {
             let context = if ordered { FillContext::default() } else { fill_context(&place, &pieces, text) };
-            let so_far = so_far_line(tool, &place, &written);
+            let so_far = so_far(tool, &place, &written);
             (agent, place, context, so_far)
         }).collect()
     }
@@ -90,4 +96,12 @@ impl AppView {
             self.notify_data(t!("frames.notice.asked", names = names.join(", ")).to_string(), window, cx);
         }
     }
+}
+
+/// What an agent filling `place` of a `tool` frame is shown of the pieces `written` so far.
+fn so_far(tool: ToolKey, place: &Place, written: &[(Place, String)]) -> String {
+    if fill_order(tool).is_empty() {
+        return so_far_line(tool, place, written);
+    }
+    levels_so_far(tool, place, written).unwrap_or_default()
 }

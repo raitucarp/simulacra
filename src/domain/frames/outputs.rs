@@ -19,7 +19,7 @@ pub fn output_of(tool: ToolKey, place: &Place) -> Option<PieceOutput> {
     match (tool, place) {
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopLeft)) => Some(PieceOutput::Todo { due: Some("today") }),
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopRight)) => Some(PieceOutput::Todo { due: Some("next-week") }),
-        _ => None,
+        _ => super::tree::outputs::tree_output(tool, place),
     }
 }
 

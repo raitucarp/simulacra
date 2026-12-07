@@ -34,6 +34,8 @@ impl AppView {
             F::Link { frame, post, place } => { let result = self.state.link_piece(&frame, &post, place); self.frame_done(result, Some("frames.notice.linked"), window, cx) }
             F::Todo { frame, piece } => { let result = self.state.piece_to_todo(&frame, &piece).map(drop); self.frame_done(result, Some("frames.notice.todo"), window, cx) }
             F::AskAgents { frame, place } => self.ask_agents_for_frame(frame, place, window, cx),
+            F::Toggle(piece) => { if !self.frames.collapsed.remove(&piece) { self.frames.collapsed.insert(piece); } }
+            F::SetMode { frame, mode } => { let result = self.state.set_frame_mode(&frame, mode); self.frame_done(result, None, window, cx) }
         }
         cx.notify();
     }

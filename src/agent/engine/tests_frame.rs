@@ -5,7 +5,7 @@ use super::kind::JobKind;
 use super::*;
 use crate::agent::runtime::EnginePlan;
 use crate::agent::{LlmClient, LlmSettings};
-use crate::domain::frames::{Place, Quadrant, ToolKey};
+use crate::domain::frames::{FillContext, Place, Quadrant, ToolKey};
 use crate::domain::{AuthoredPost, NetworkId, Post, Profile};
 
 fn agent() -> Profile {
@@ -18,7 +18,18 @@ fn frame() -> AuthoredPost {
 }
 
 fn kind() -> JobKind {
-    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight) }
+    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), context: FillContext::default() }
+}
+
+#[test]
+fn a_child_piece_is_asked_with_its_path_and_lands_under_its_parent() {
+    let place = Place::Branch { parent: Some(crate::domain::PostId::new("post_branch")) };
+    let context = FillContext { above: vec!["Why is churn up?".into()], beside: vec!["Price rose".into()], before: Vec::new() };
+    let kind = JobKind::Frame { parent: frame(), tool: ToolKey::IssueTree, place: place.clone(), context };
+    let prompt = kind.user_prompt(&agent());
+    assert!(prompt.contains("issue tree") && prompt.contains("It goes under \"Why is churn up?\"") && prompt.contains("\"Price rose\""), "{prompt}");
+    let job = EngineJob { kind, agent: agent(), network: NetworkId::new("net_work"), context: PromptContext::default(), plan: EnginePlan::from_client(LlmClient::new(LlmSettings::default())), tools: None, roll: 0 };
+    assert_eq!(DialecticEngine::run_engine_job(job).reply.extras.slot.map(|slot| slot.place), Some(place));
 }
 
 #[test]

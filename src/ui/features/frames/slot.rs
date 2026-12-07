@@ -27,7 +27,7 @@ fn head(region: &Region, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
 }
 
 /// The field of a slot being written in, with Add and Cancel.
-fn field(input: &Entity<InputState>, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
+pub(super) fn field(input: &Entity<InputState>, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let add = Button::new(dev_ids::FRAME_WRITE_ADD).primary().xsmall().label(tr("frames.board.add")).on_click(send(&board.on_event, FrameEvent::SubmitPiece));
     let cancel = Button::new(dev_ids::FRAME_WRITE_CANCEL).ghost().xsmall().label(tr("frames.board.cancel")).on_click(send(&board.on_event, FrameEvent::CancelWrite));
     div().flex().flex_col().gap(theme.spacing_xs).child(Input::new(input).small()).child(div().flex().justify_end().gap(theme.control_gap).child(cancel).child(add))
@@ -43,7 +43,7 @@ fn write_here(region: &Region, empty: bool, board: &BoardView<'_>, theme: &Theme
 
 /// The slot of `region` on `board`.
 pub fn render_slot(region: &Region, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
-    let pieces: Vec<_> = board.at(&region.place).map(|piece| super::piece::piece_card(piece, board, theme)).collect();
+    let pieces: Vec<_> = board.at(&region.place).map(|piece| super::branch::piece_node(piece, board, theme)).collect();
     let bottom = match board.writing_at(&region.place) {
         Some(input) => field(input, board, theme),
         None => write_here(region, pieces.is_empty(), board, theme),

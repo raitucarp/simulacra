@@ -3,6 +3,7 @@
 
 use super::super::AppState;
 use super::missing;
+use crate::domain::frames::tree::{children, TreePiece};
 use crate::domain::frames::{output_of, todo_line, PieceOutput, Place, Slot};
 use crate::domain::{Post, PostId};
 use crate::error::{AppError, Result};
@@ -14,6 +15,15 @@ pub struct Piece {
     pub place: Place,
     /// An existing post linked in (not written for the frame).
     pub linked: bool,
+}
+
+impl TreePiece for Piece {
+    fn tree_id(&self) -> &PostId {
+        &self.id
+    }
+    fn tree_place(&self) -> &Place {
+        &self.place
+    }
 }
 
 impl AppState {
@@ -50,12 +60,21 @@ impl AppState {
     }
 
     /// Takes `piece` off the board of `frame`: a written piece stays a plain reply, a linked
-    /// post loses only its link.
+    /// post loses only its link. Its children (a tree) move up to its place.
     pub fn remove_piece(&mut self, frame: &PostId, piece: &PostId) -> Result<()> {
+        self.lift_children(frame, piece)?;
         if self.is_written_piece(frame, piece) {
             return self.set_slot(piece, None);
         }
         self.change_frame(frame, |spec| spec.links.retain(|link| &link.post != piece))
+    }
+
+    /// Moves the children of `piece` to its own place.
+    fn lift_children(&mut self, frame: &PostId, piece: &PostId) -> Result<()> {
+        let pieces = self.frame_pieces(frame);
+        let Some(place) = pieces.iter().find(|found| &found.id == piece).map(|found| found.place.clone()) else { return Ok(()) };
+        let lifted: Vec<PostId> = children(&pieces, piece).map(|child| child.id.clone()).collect();
+        lifted.iter().try_for_each(|child| self.move_piece(frame, child, place.clone()))
     }
 
     fn is_written_piece(&self, frame: &PostId, piece: &PostId) -> bool {

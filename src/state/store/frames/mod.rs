@@ -8,6 +8,8 @@
 mod pieces;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_tree;
 
 use super::{require_persona, AppState};
 use crate::domain::frames::{FrameSpec, Place, Slot, ToolKey};
@@ -66,6 +68,12 @@ impl AppState {
             Some(link) => link.place = place,
             None => spec.links.push(crate::domain::frames::FrameLink { post: post.clone(), place }),
         })
+    }
+
+    /// Shows `mode` on the board of `frame` (First principles or its Five whys); each mode
+    /// keeps its own pieces.
+    pub fn set_frame_mode(&mut self, frame: &PostId, mode: &str) -> Result<()> {
+        self.change_frame(frame, |spec| spec.set_setting(crate::domain::frames::MODE, &mode))
     }
 
     /// Changes the spec of `frame` with `change` and saves it (no new version: the question,

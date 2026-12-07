@@ -4,7 +4,7 @@
 use super::reply::{build_reply, build_root_post};
 use super::DialecticEngine;
 use crate::domain::alchemy::{AiRequest, AlchemyMark};
-use crate::domain::frames::{fill_in_line, Place, Slot, ToolKey};
+use crate::domain::frames::{fill_in_line_with, FillContext, Place, Slot, ToolKey};
 use crate::domain::post::lens::Lens;
 use crate::domain::post::{PostExtras, ResolvedSeed, SourceKind, SourceRef};
 use crate::domain::{AuthoredPost, NetworkId, Post, Profile};
@@ -27,8 +27,8 @@ pub enum JobKind {
     /// the post, never posted.
     TextOp { source: AuthoredPost, prompt: String },
     /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there; the
-    /// reply holds that slot.
-    Frame { parent: AuthoredPost, tool: ToolKey, place: Place },
+    /// reply holds that slot; `context` tells it the pieces around the place.
+    Frame { parent: AuthoredPost, tool: ToolKey, place: Place, context: FillContext },
     /// Alchemy: an agent answers an AI node of the graph `parent`; the reply carries the
     /// request's mark and lands in the graph's answers, not the feed.
     Alchemy { parent: AuthoredPost, request: AiRequest },
@@ -52,7 +52,7 @@ impl JobKind {
             Self::Lens { parent, lens } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), lens.prompt_line()),
             Self::Version { post, task } => DialecticEngine::version_user_prompt(post, agent, task),
             Self::TextOp { prompt, .. } => prompt.clone(),
-            Self::Frame { parent, tool, place } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), fill_in_line(*tool, &parent.post.content, place).unwrap_or_default()),
+            Self::Frame { parent, tool, place, context } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), fill_in_line_with(*tool, &parent.post.content, place, context).unwrap_or_default()),
             Self::Alchemy { request, .. } => request.prompt(),
         }
     }

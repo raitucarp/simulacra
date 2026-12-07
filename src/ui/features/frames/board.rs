@@ -16,6 +16,7 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::InputState;
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
+use std::collections::HashSet;
 
 /// One piece as the board shows it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -45,6 +46,10 @@ pub struct BoardView<'a> {
     pub pieces: Vec<PieceView>,
     pub selected: Option<PostId>,
     pub writing: Option<&'a Writing>,
+    /// The mode shown, for a tool worked two ways (First principles, Five whys).
+    pub mode: Option<&'static str>,
+    /// Tree pieces whose branches are folded.
+    pub collapsed: &'a HashSet<PostId>,
     /// Agents could be asked now (a key, not quiet hours).
     pub can_ask: bool,
     pub on_event: DataAction,
@@ -79,7 +84,7 @@ fn header(view: &BoardView<'_>, theme: &ThemeTokens) -> Div {
 
 /// The pieces that sit in no place of the board (written by a newer version, or moved off).
 fn tray(view: &BoardView<'_>, theme: &ThemeTokens) -> Option<Div> {
-    let placed = |piece: &&PieceView| crate::domain::frames::region_at(view.tool, &piece.place).is_some();
+    let placed = |piece: &&PieceView| crate::domain::frames::tree::holds(view.tool, &view.pieces, &piece.place);
     let loose: Vec<&PieceView> = view.pieces.iter().filter(|piece| !placed(piece)).collect();
     if loose.is_empty() {
         return None;

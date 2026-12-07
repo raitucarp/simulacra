@@ -10,8 +10,10 @@
 
 pub mod art;
 pub mod board;
+pub mod branch;
 pub mod card;
 pub mod commands;
+pub mod fishbone;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
@@ -20,8 +22,11 @@ pub mod piece;
 pub mod post_menu;
 pub mod shape;
 pub mod slot;
+pub mod tree;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_tree;
 
 pub use board::{render_board, BoardView, PieceView, Writing};
 pub use card::frame_card;
@@ -60,6 +65,10 @@ pub enum FrameEvent {
     Todo { frame: PostId, piece: PostId },
     /// Asks agents to fill the frame in (`None`: every place) or one place.
     AskAgents { frame: PostId, place: Option<Place> },
+    /// Folds or unfolds the branches under a tree piece.
+    Toggle(PostId),
+    /// Shows another mode of the board (First principles, Five whys).
+    SetMode { frame: PostId, mode: &'static str },
 }
 
 /// A click that sends `event` to the shell.

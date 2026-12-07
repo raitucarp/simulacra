@@ -18,7 +18,7 @@ static EISENHOWER: [Region; 4] = [
 pub fn regions(tool: ToolKey) -> &'static [Region] {
     match tool {
         ToolKey::Eisenhower => &EISENHOWER,
-        _ => &[],
+        _ => super::tree::regions::tree_regions(tool),
     }
 }
 

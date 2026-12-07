@@ -1,7 +1,8 @@
 //! The pictures of Frames, all in `illustrations/frames/` on the card canvas: one card per
 //! thinking tool ([`FrameArt`], keyed like the tool), and the pictures of places and states
 //! ([`FramePartArt`]): the six hats, the Cynefin domains, the quadrants of the Eisenhower,
-//! impact–effort and hard-choice grids, and the empty slot.
+//! impact–effort and hard-choice grids, the issue-tree branch, the fishbone bones, the
+//! first-principles places and the five whys, and the empty slot.
 
 use super::keys::{IllustrationKind, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 
@@ -32,6 +33,11 @@ art_keys! {
         ImpactEffortFillIns => "impact_effort_fill_ins", ImpactEffortMoneyPits => "impact_effort_money_pits",
         HardChoiceNoBrainer => "hard_choice_no_brainer", HardChoiceApplesOranges => "hard_choice_apples_oranges",
         HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
+        IssueTreeBranch => "issue_tree_branch",
+        IshikawaPeople => "ishikawa_people", IshikawaMethods => "ishikawa_methods", IshikawaMachines => "ishikawa_machines",
+        IshikawaMaterials => "ishikawa_materials", IshikawaMeasurements => "ishikawa_measurements", IshikawaEnvironment => "ishikawa_environment",
+        FirstPrinciplesAssumption => "first_principles_assumption", FirstPrinciplesRebuild => "first_principles_rebuild",
+        FirstPrinciplesWhy => "first_principles_why",
         SlotEmpty => "slot_empty",
     }
 }

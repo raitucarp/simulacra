@@ -14,7 +14,7 @@ use std::collections::HashSet;
 use std::rc::Rc;
 
 fn piece(id: &str, place: Place) -> PieceView {
-    PieceView { id: PostId::new(id), place, text: id.to_string(), author: "Sam".into(), linked: false, to_do: false }
+    PieceView { id: PostId::new(id), place, text: id.to_string(), author: "Sam".into(), linked: false, output: None }
 }
 
 fn board(tool: ToolKey, pieces: Vec<PieceView>, collapsed: &HashSet<PostId>) -> BoardView<'_> {

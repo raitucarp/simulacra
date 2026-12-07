@@ -18,6 +18,7 @@ static EISENHOWER: [Region; 4] = [
 pub fn regions(tool: ToolKey) -> &'static [Region] {
     match tool {
         ToolKey::Eisenhower => &EISENHOWER,
+        ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::regions(tool),
         _ => super::tree::regions::tree_regions(tool),
     }
 }

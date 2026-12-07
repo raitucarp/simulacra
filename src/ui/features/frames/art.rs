@@ -12,8 +12,9 @@ pub fn tool_art(tool: ToolKey) -> FrameArt {
 }
 
 /// The picture of `place` on a `tool` board: `<tool>_<region>` (the Eisenhower quadrants,
-/// the hard-choice and impact–effort quadrants, the Cynefin domains, the fishbone bones),
-/// `hat_<region>` for the six hats, one picture for every why of five whys, else none.
+/// the hard-choice and impact–effort quadrants, the Cynefin domains, the fishbone bones, the
+/// steps of the step-flow tools), `hat_<region>` for the six hats, one picture for every why
+/// of five whys, else none.
 pub fn region_art(tool: ToolKey, place: &Place) -> Option<FramePartArt> {
     let region = region_at(tool, place)?;
     match tool {

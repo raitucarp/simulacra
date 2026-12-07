@@ -4,7 +4,7 @@
 //! it into a to-do, or takes it off the board.
 
 use super::{labels, FrameEvent};
-use crate::domain::frames::{move_targets, place_key, region_mode, Family, Place, ToolKey};
+use crate::domain::frames::{move_targets, place_key, region_mode, Family, PieceOutput, Place, ToolKey};
 use crate::domain::PostId;
 use crate::ui::features::data::{DataAction, DataEvent};
 use crate::ui::icons::LucideIcon;
@@ -83,8 +83,8 @@ pub struct PieceTarget {
     pub tool: ToolKey,
     pub piece: PostId,
     pub place: Place,
-    /// Its place can turn it into a to-do.
-    pub to_do: bool,
+    /// What its place can turn it into (a to-do, a drafted reply).
+    pub output: Option<PieceOutput>,
 }
 
 /// Move to ▸ every other place of the board in the piece's mode (a tool worked two ways keeps
@@ -99,9 +99,18 @@ pub fn move_submenu(target: &PieceTarget, on_event: &DataAction) -> Option<Subme
     (!items.is_empty()).then(|| Submenu::new(ids::FRAME_MOVE, MenuText::key("frames.piece.move_to"), MenuSpec::of(items)).icon(LucideIcon::ArrowRight))
 }
 
-/// Move to ▸, Make it a to-do, then Take off the board.
+/// What the piece's place makes of it: Make it a to-do, or Draft the feedback.
+fn output_item(target: &PieceTarget, on_event: &DataAction) -> Option<MenuItem> {
+    let (frame, piece) = (target.frame.clone(), target.piece.clone());
+    match target.output? {
+        PieceOutput::Todo { .. } => Some(frame_item(ids::FRAME_TODO, MenuText::key("frames.piece.todo"), LucideIcon::ListChecks, FrameEvent::Todo { frame, piece }, on_event)),
+        PieceOutput::Reply => Some(frame_item(ids::FRAME_DRAFT, MenuText::key("frames.piece.draft"), LucideIcon::MessageSquareQuote, FrameEvent::Draft { frame, piece }, on_event)),
+    }
+}
+
+/// Move to ▸, what the piece can become, then Take off the board.
 pub fn piece_menu(target: &PieceTarget, on_event: &DataAction) -> MenuSpec {
-    let todo = target.to_do.then(|| frame_item(ids::FRAME_TODO, MenuText::key("frames.piece.todo"), LucideIcon::ListChecks, FrameEvent::Todo { frame: target.frame.clone(), piece: target.piece.clone() }, on_event));
+    let todo = output_item(target, on_event);
     let remove = frame_item(ids::FRAME_REMOVE, MenuText::key("frames.piece.remove"), LucideIcon::Minus, FrameEvent::Remove { frame: target.frame.clone(), piece: target.piece.clone() }, on_event);
     MenuSpec::new().section(MenuSection::new().entry_opt(move_submenu(target, on_event)).entry_opt(todo)).section(MenuSection::new().entry(remove))
 }

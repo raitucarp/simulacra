@@ -19,6 +19,7 @@ pub mod place;
 pub mod prompts;
 pub mod regions;
 pub mod spec;
+pub mod steps;
 pub mod tool;
 pub mod tree;
 
@@ -33,5 +34,6 @@ pub use prompts::{fill_in_line, fill_in_line_with, tool_prompt, ToolPrompt, PIEC
 pub use regions::{move_targets, region_at, regions};
 pub use spec::{spec_from_json, FrameLink, FrameSpec};
 pub use modes::{ask_places, is_chain, mode_of, modes, region_mode, regions_in, MODE};
+pub use steps::{draft_of, next_step, so_far_line};
 pub use tool::{Family, Shape, ToolKey, READY};
 pub use tree::{fill_context, place_key, FillContext, TreePiece};

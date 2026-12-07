@@ -29,6 +29,7 @@ mod journey; // WS4
 #[macro_use]
 mod keys;
 mod guide_keys; // after `keys`, whose macro it uses
+mod conjure_keys; // agent from a description
 mod publish_keys; // publications
 mod frame_keys; mod version_art; // frames; immutable posts
 pub mod pack; // WS5
@@ -41,6 +42,7 @@ pub use active::{active_palette, forget_illustrations, set_active_palette, with_
 pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
 pub use guide_keys::{GuideKey, RecipeArt, StudioArt, WorkspaceArt};
+pub use conjure_keys::ConjureArt;
 pub use frame_keys::{FrameArt, FramePartArt}; pub use publish_keys::{FormatArt, PublishArt};
 pub use version_art::VersionArt;
 pub use journey::JourneyArt;

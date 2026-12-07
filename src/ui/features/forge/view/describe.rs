@@ -103,6 +103,9 @@ impl ForgeView {
         self.draft.apply_patch(&patch);
         crate::state::forge::clear_palette(&mut self.draft);
         self.ensure_face();
+        // Out-of-range or clashing values are repaired, not shown as errors.
+        let seed = jiff::Timestamp::now().as_millisecond().unsigned_abs();
+        crate::state::forge::conjure::repair_draft(&mut self.draft, &self.context.existing, seed);
         self.start.describe_status = DescribeStatus::Idle;
         let headline = tr_count(APPLIED_KEY, patch.edits.len(), &[]);
         let details = patch.warnings.iter().map(warning_text).collect();

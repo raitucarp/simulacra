@@ -10,6 +10,7 @@
 //!   and the attribute helpers.
 
 pub mod attributes;
+pub mod conjure; // agent from a description
 mod change;
 mod class;
 pub mod describe;

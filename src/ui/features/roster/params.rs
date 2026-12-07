@@ -40,6 +40,8 @@ pub struct RosterCallbacks {
     pub switch_mode: Rc<dyn Fn(LabMode, &mut Window, &mut App)>,
     /// "New agent / persona": opens the Forge for the current mode.
     pub create: Rc<dyn Fn(&mut Window, &mut App)>,
+    /// "Describe one in words": Agent from a description (the empty agent roster).
+    pub describe: Rc<dyn Fn(&mut Window, &mut App)>,
     /// "Edit in Forge".
     pub edit: ProfileCallback,
     pub delete: ProfileCallback,

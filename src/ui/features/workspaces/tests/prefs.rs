@@ -39,7 +39,7 @@ fn every_workspace_survives_a_round_trip() {
     assert_eq!(prefs.workspaces[1].id, "custom-1", "beside the one it was added after");
     let think = prefs.get("think").unwrap();
     assert_eq!((display_name(think), workspace_icon(think)), ("Ideas".to_string(), crate::ui::icons::LucideIcon::Brain));
-    assert_eq!(prefs.get("know").unwrap().place_keys(), vec!["search", "knowledge", "review", "insights", "timeline"]);
+    assert_eq!(prefs.get("know").unwrap().place_keys(), vec!["search", "knowledge", "review", "insights", "versions", "timeline"]);
     assert_eq!(prefs.get("map").unwrap().layout.sidebar, Some(SidebarPreference::Auto));
     assert_eq!(think.opening_place(), Some("arena"));
 }

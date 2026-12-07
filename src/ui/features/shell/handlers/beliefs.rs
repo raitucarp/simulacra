@@ -62,7 +62,7 @@ impl AppView {
     }
 
     /// Applies `change` to the beliefs and queues it for the vault.
-    fn apply_belief_change(&mut self, change: BeliefChange) {
+    pub(in crate::ui::features::shell) fn apply_belief_change(&mut self, change: BeliefChange) {
         if change.is_empty() {
             return;
         }

@@ -25,7 +25,7 @@ impl AppView {
             F::CloseGallery => self.frames.gallery = None,
             F::Start { tool, about } => self.start_frame_about(tool, about, window, cx),
             F::Open(id) => self.open_frame(id, window, cx),
-            F::Close => (self.frames.board, self.frames.writing) = (None, None),
+            F::Close => (self.frames.board, self.frames.writing, self.frames.map) = (None, None, Default::default()),
             F::Select(id) => self.select_post(id, window, cx),
             F::WriteIn(place) => self.write_in_frame(place, window, cx),
             F::SubmitPiece => self.submit_frame_piece(window, cx),
@@ -36,6 +36,7 @@ impl AppView {
             F::Todo { frame, piece } => { let result = self.state.piece_to_todo(&frame, &piece).map(drop); self.frame_done(result, Some("frames.notice.todo"), window, cx) }
             F::Draft { frame, piece } => self.draft_from_frame(&frame, &piece, window, cx),
             F::AskAgents { frame, place } => self.ask_agents_for_frame(frame, place, window, cx),
+            F::Map(event) => self.on_map_event(event, window, cx),
         }
         cx.notify();
     }
@@ -57,6 +58,7 @@ impl AppView {
             self.select_nav(NavigationTab::Timeline, window, cx);
         }
         (self.frames.board, self.frames.last, self.frames.writing) = (Some(id.clone()), Some(id.clone()), None);
+        self.frames.map.clear();
         self.select_post(id, window, cx);
     }
 

@@ -50,12 +50,17 @@ impl AppState {
     }
 
     /// Takes `piece` off the board of `frame`: a written piece stays a plain reply, a linked
-    /// post loses only its link.
+    /// post loses only its link. Either way its arrows and its spot on a map go with it.
     pub fn remove_piece(&mut self, frame: &PostId, piece: &PostId) -> Result<()> {
-        if self.is_written_piece(frame, piece) {
-            return self.set_slot(piece, None);
-        }
-        self.change_frame(frame, |spec| spec.links.retain(|link| &link.post != piece))
+        let written = self.is_written_piece(frame, piece);
+        self.change_frame(frame, |spec| {
+            spec.forget_piece(piece);
+            spec.forget_spot(piece);
+            if !written {
+                spec.links.retain(|link| &link.post != piece);
+            }
+        })?;
+        if written { self.set_slot(piece, None) } else { Ok(()) }
     }
 
     fn is_written_piece(&self, frame: &PostId, piece: &PostId) -> bool {

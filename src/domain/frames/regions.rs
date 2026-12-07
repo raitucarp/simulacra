@@ -20,6 +20,7 @@ static EISENHOWER: [Region; 4] = [
 pub fn regions(tool: ToolKey) -> &'static [Region] {
     match tool {
         ToolKey::Eisenhower => &EISENHOWER,
+        ToolKey::ConnectionCircles | ToolKey::BalancingLoop | ToolKey::ReinforcingLoop | ToolKey::ConceptMap => super::system_tools::regions(tool),
         ToolKey::ImpactEffort => &grid_tools::IMPACT_EFFORT,
         ToolKey::HardChoice => &grid_tools::HARD_CHOICE,
         ToolKey::SpeedOrQuality => &grid_tools::SPEED_OR_QUALITY,

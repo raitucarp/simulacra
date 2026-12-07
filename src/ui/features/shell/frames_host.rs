@@ -34,6 +34,8 @@ pub struct FramesHost {
     pub last: Option<PostId>,
     pub writing: Option<Writing>,
     pub gallery: Option<Gallery>,
+    /// A map-shaped board: the link being drawn or named, the piece being dragged.
+    pub map: super::frames_map_host::MapHost,
     pub(super) subscriptions: Vec<Subscription>,
 }
 
@@ -61,11 +63,13 @@ impl AppView {
         }
         let id = self.frames.board.as_ref()?;
         let (post, spec) = self.state.frame(id)?;
+        let pieces = self.piece_views(id, spec.tool);
         let view = BoardView {
             frame: id.clone(),
             tool: spec.tool,
             question: title_of(&post.content),
-            pieces: self.piece_views(id, spec.tool),
+            map: self.map_view(spec, &pieces),
+            pieces,
             selected: self.feed.selected_thread_post_id.clone(),
             writing: self.frames.writing.as_ref(),
             can_ask: self.frame_agents_ready(id),

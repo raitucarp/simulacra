@@ -2,7 +2,7 @@
 //! thinking tool ([`FrameArt`], keyed like the tool), and the pictures of places and states
 //! ([`FramePartArt`]): the six hats, the Cynefin domains, the quadrants of the Eisenhower,
 //! impact–effort, hard-choice and speed-or-quality grids, the steps of the step-flow tools,
-//! and the empty slot.
+//! the one place of each system map, and the empty slot.
 
 use super::keys::{IllustrationKind, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 
@@ -33,6 +33,8 @@ art_keys! {
         ImpactEffortFillIns => "impact_effort_fill_ins", ImpactEffortMoneyPits => "impact_effort_money_pits",
         HardChoiceNoBrainer => "hard_choice_no_brainer", HardChoiceApplesOranges => "hard_choice_apples_oranges",
         HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
+        ConnectionCirclesElement => "connection_circles_element", BalancingLoopVariable => "balancing_loop_variable",
+        ReinforcingLoopVariable => "reinforcing_loop_variable", ConceptMapConcept => "concept_map_concept",
         SpeedOrQualityShipIt => "speed_or_quality_ship_it", SpeedOrQualityGoodEnough => "speed_or_quality_good_enough",
         SpeedOrQualityIterate => "speed_or_quality_iterate", SpeedOrQualityGetItRight => "speed_or_quality_get_it_right",
         LadderOfInferenceActions => "ladder_of_inference_actions", LadderOfInferenceBeliefs => "ladder_of_inference_beliefs",

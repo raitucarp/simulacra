@@ -47,6 +47,8 @@ pub struct BoardView<'a> {
     pub writing: Option<&'a Writing>,
     /// Agents could be asked now (a key, not quiet hours).
     pub can_ask: bool,
+    /// The links of a map-shaped board (empty for the others).
+    pub map: super::MapView<'a>,
     pub on_event: DataAction,
 }
 

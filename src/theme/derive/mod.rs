@@ -4,6 +4,7 @@
 //! so the same palette always yields the same tokens, in light and dark mode alike.
 
 mod accents;
+mod alchemy; // alchemy: the node editor
 mod actions;
 mod arena;
 mod chrome;
@@ -78,7 +79,7 @@ pub fn derive_tokens(
     learning::apply_learning_layout(&mut t);
     journal::apply_journal_layout(&mut t); journey::apply_journey_layout(&mut t); arena::apply_arena_layout(&mut t); // sb F1: Arena and Beliefs sizes
     responsive::apply_responsive_layout(&mut t);
-    vault::apply_vault_layout(&mut t); publish::apply_publish_layout(&mut t); // publications
+    vault::apply_vault_layout(&mut t); publish::apply_publish_layout(&mut t); alchemy::apply_alchemy_layout(&mut t); // publications; alchemy
     actions::apply_actions_layout(&mut t);
     suggestions::apply_suggestions_layout(&mut t);
     image_prompt::apply_image_prompt_layout(&mut t); conjure::apply_conjure_layout(&mut t);

@@ -37,7 +37,7 @@ fn the_default_mapping_puts_each_place_in_its_workspace() {
     let expected: [(WorkspaceKind, &[&str]); 8] = [
         (WorkspaceKind::Write, &["timeline", "journal", "tasks", "journey"]),
         (WorkspaceKind::Think, &["mind_graph", "arena"]),
-        (WorkspaceKind::Shape, &["text_studio"]),
+        (WorkspaceKind::Shape, &["alchemy", "text_studio"]),
         (WorkspaceKind::Map, &[]),
         (WorkspaceKind::Know, &["search", "knowledge", "review", "insights"]),
         (WorkspaceKind::Agents, &["agents"]),

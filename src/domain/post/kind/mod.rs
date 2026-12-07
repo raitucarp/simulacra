@@ -23,6 +23,8 @@ keyed_enum! {
         Question => "question",
         /// An if-then rule (kept off the timeline).
         Rule => "rule",
+        /// A graph on the alchemist's bench (a node editor for text).
+        Alchemy => "alchemy",
         /// A chain of posts published as one text (kept off the timeline).
         Publication => "publication",
         /// A frame: a question worked through with a thinking tool.
@@ -43,6 +45,8 @@ pub enum PostKind {
     Question,
     /// An if-then rule: when something happens to posts, do something with posts.
     Rule(Box<crate::domain::rules::RuleSpec>),
+    /// A graph of the node editor for text: its text is the title, its spec the nodes and links.
+    Alchemy(Box<crate::domain::alchemy::AlchemySpec>),
     /// A publication: a chain of posts with its metadata, template and releases.
     Publication(Box<crate::domain::publish::PublicationSpec>),
     /// A frame: its text is the question; its pieces are replies holding a slot.
@@ -57,6 +61,7 @@ impl PostKind {
             Self::Feeling { .. } => KindKey::Feeling,
             Self::Question => KindKey::Question,
             Self::Rule(_) => KindKey::Rule,
+            Self::Alchemy(_) => KindKey::Alchemy,
             Self::Publication(_) => KindKey::Publication,
             Self::Frame(_) => KindKey::Frame,
         }
@@ -98,6 +103,7 @@ impl PostKind {
             KindKey::Question => Self::Question,
             KindKey::Feeling => wire::feeling_from_json(payload),
             KindKey::Rule => wire::rule_from_json(payload),
+            KindKey::Alchemy => Self::Alchemy(Box::new(crate::domain::alchemy::spec_from_json(payload))),
             KindKey::Publication => wire::publication_from_json(payload),
             KindKey::Frame => Self::Frame(Box::new(crate::domain::frames::spec_from_json(payload))),
         }
@@ -130,5 +136,15 @@ impl PostKind {
     /// What `posts.kind_json` stores: a feeling's emojis, intensity and note, or a rule; empty otherwise.
     pub fn payload_json(&self) -> String {
         wire::payload_json(self)
+    }
+}
+
+impl PostKind {
+    /// The graph an alchemy post holds.
+    pub fn alchemy(&self) -> Option<&crate::domain::alchemy::AlchemySpec> {
+        match self {
+            Self::Alchemy(spec) => Some(spec),
+            _ => None,
+        }
     }
 }

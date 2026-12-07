@@ -13,7 +13,7 @@ pub mod threads;
 pub mod unlocked; // X4: the session's unlocked posts
 
 pub use store::{
-    AppState, NavigationTab, NetworkNameError, PostEdit, ThreadAnchor, ThreadDraft, WikilinkTarget,
+    AlchemyLibrary, AppState, NavigationTab, NetworkNameError, PostEdit, ThreadAnchor, ThreadDraft, WikilinkTarget,
     MAX_NETWORK_NAME_CHARS,
 };
 pub use threads::{

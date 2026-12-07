@@ -3,6 +3,7 @@
 
 use super::reply::{build_reply, build_root_post};
 use super::DialecticEngine;
+use crate::domain::alchemy::{AiRequest, AlchemyMark};
 use crate::domain::frames::{fill_in_line, Place, Slot, ToolKey};
 use crate::domain::post::lens::Lens;
 use crate::domain::post::{PostExtras, ResolvedSeed, SourceKind, SourceRef};
@@ -25,13 +26,16 @@ pub enum JobKind {
     /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there; the
     /// reply holds that slot.
     Frame { parent: AuthoredPost, tool: ToolKey, place: Place },
+    /// Alchemy: an agent answers an AI node of the graph `parent`; the reply carries the
+    /// request's mark and lands in the graph's answers, not the feed.
+    Alchemy { parent: AuthoredPost, request: AiRequest },
 }
 
 impl JobKind {
     /// The post the job answers (`None` for a new post).
     pub fn parent(&self) -> Option<&AuthoredPost> {
         match self {
-            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::TextOp { source: parent, .. } => Some(parent),
+            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::Alchemy { parent, .. } | Self::TextOp { source: parent, .. } => Some(parent),
             Self::NewPost(_) => None,
         }
     }
@@ -45,6 +49,7 @@ impl JobKind {
             Self::Lens { parent, lens } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), lens.prompt_line()),
             Self::TextOp { prompt, .. } => prompt.clone(),
             Self::Frame { parent, tool, place } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), fill_in_line(*tool, &parent.post.content, place).unwrap_or_default()),
+            Self::Alchemy { request, .. } => request.prompt(),
         }
     }
 
@@ -54,6 +59,7 @@ impl JobKind {
             Self::Reply(parent) | Self::Lens { parent, .. } | Self::Frame { parent, .. } => DialecticEngine::generate_heuristic_text(parent, agent),
             Self::NewPost(seed) => DialecticEngine::generate_heuristic_root_text(agent, seed),
             Self::Progress { item, .. } => DialecticEngine::generate_progress_text(agent, item),
+            Self::Alchemy { request, .. } => request.offline_answer(),
             Self::TextOp { .. } => String::new(), // never cached: a failed run asks again
         }
     }
@@ -61,7 +67,7 @@ impl JobKind {
     /// The post carrying `content` and `extras`; a new post also cites its seed document.
     pub(super) fn post(&self, agent: Profile, network: NetworkId, content: String, extras: PostExtras) -> Post {
         let mut post = match self {
-            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::TextOp { source: parent, .. } => build_reply(parent, agent, network, content),
+            Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::Alchemy { parent, .. } | Self::TextOp { source: parent, .. } => build_reply(parent, agent, network, content),
             Self::NewPost(_) => build_root_post(agent, network, content),
         };
         post.extras = extras;
@@ -70,6 +76,9 @@ impl JobKind {
         }
         if let Self::Frame { place, .. } = self {
             post.extras.slot = Some(Slot::at(place.clone()));
+        }
+        if let Self::Alchemy { parent, request } = self {
+            post.extras.alchemy = Some(Box::new(AlchemyMark { graph: parent.post.id.clone(), node: request.node, key: request.key.clone() }));
         }
         if let Self::NewPost(ResolvedSeed { document: Some(doc), .. }) = self {
             let sources = &mut post.extras.sources;

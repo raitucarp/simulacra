@@ -89,6 +89,7 @@ impl AppView {
         self.sync_arena(cx);
         self.sync_thinking(cx);
         self.sync_rules(window, cx); // if-then posts
+        self.sync_alchemy(cx);
         self.sync_journey(window, cx); // WS4: after everything it reads
         self.sync_lenses(cx); // sb F3
         self.sync_docs(cx); // WS6

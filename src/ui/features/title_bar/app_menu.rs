@@ -71,6 +71,7 @@ fn tools(journey: bool) -> Submenu {
         .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas]).entry(frames()))
         .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]))
         .section(section(Some("nav.rules"), &[C::NewRule, C::PauseRules]))
+        .section(section(Some("nav.alchemy"), &[C::GoAlchemy, C::NewAlchemy])) // the node editor for text
         .section(section(Some("palette.category.journey"), &journey_tools)); // WS4
     submenu("app.tools", "menus.app.tools", LucideIcon::Puzzle, spec)
 }

@@ -100,7 +100,7 @@ command_ids! {
     /// D9: the Tasks page.
     GoTasks => "go_tasks",
     GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", // if-then posts
-    GoPublications => "go_publications", NewPublication => "new_publication", GoTextStudio => "go_text_studio", // publications; the Text studio place
+    GoAlchemy => "go_alchemy", NewAlchemy => "new_alchemy", GoPublications => "go_publications", NewPublication => "new_publication", GoTextStudio => "go_text_studio", // alchemy: the bench and its recipes; publications; the Text studio place
     ThinkItThrough => "think_it_through", FrameEisenhower => "frame_eisenhower", // frames: the gallery, then one command per ready tool
     /// Q4: the Search page.
     GoSearch => "go_search",

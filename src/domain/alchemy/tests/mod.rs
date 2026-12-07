@@ -4,6 +4,7 @@ mod caching;
 mod graph;
 mod nodes_text;
 mod nodes_measure;
+mod transmute;
 mod typing;
 
 use super::graph::{AlchemySpec, NodeId, Pin};

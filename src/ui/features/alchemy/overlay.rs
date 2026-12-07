@@ -16,7 +16,7 @@ impl AlchemyPanel {
     fn match_row(&self, index: usize, what: Addable, cx: &mut Context<Self>) -> impl IntoElement {
         let (icon, name) = match what {
             Addable::Kind(kind) => (node_icon(kind), node_name(kind)),
-            Addable::Operator(key) => (LucideIcon::FlaskRound, tr(&format!("text_ops.{key}.name"))),
+            Addable::Operator(key) => (crate::ui::features::text_studio::op_icon(key), tr(&format!("studio.op.{key}.name"))),
         };
         let hover = self.theme.hover_bg;
         div()

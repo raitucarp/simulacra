@@ -70,7 +70,7 @@ impl AlchemyPanel {
             ParamKind::Collection => self.picks(node, def.key, self.choices.collections.clone(), "alchemy.sidebar.no_collections", cx),
             ParamKind::Agent => self.picks(node, def.key, self.choices.agents.clone(), "alchemy.sidebar.no_agents", cx),
             ParamKind::Operator => {
-                let options = operators().iter().map(|op| (op.key().to_string(), tr(&format!("text_ops.{}.name", op.key())))).collect();
+                let options = operators().iter().map(|op| (op.key().to_string(), tr(&format!("studio.op.{}.name", op.key())))).collect();
                 self.picks(node, def.key, options, "alchemy.add.no_operators_reason", cx)
             }
         }

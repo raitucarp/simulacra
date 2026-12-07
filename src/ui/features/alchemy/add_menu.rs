@@ -1,4 +1,4 @@
-//! The Add menu, nested Family ▸ Shelf ▸ Node (Transmute: ▸ operator group ▸ operator), every
+//! The Add menu, nested Family ▸ Shelf ▸ Node (Transmute: ▸ Text studio family ▸ operator), every
 //! entry with its icon, under a search field that lists matching nodes instead; and a node's
 //! own menu (mute, bypass, duplicate, group, delete).
 
@@ -7,6 +7,7 @@ use super::labels::{family_name, node_name, shelf_name};
 use super::panel::AlchemyPanel;
 use crate::domain::alchemy::transmute::operators;
 use crate::domain::alchemy::{Family, NodeKind};
+use crate::domain::text_ops::Family as TextFamily;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{MenuItem, MenuSection, MenuSpec, MenuText, Submenu};
 use gpui_kit::*;
@@ -30,17 +31,17 @@ fn node_item(kind: NodeKind, pick: &Pick) -> MenuItem {
 
 fn operator_item(key: &'static str, pick: &Pick) -> MenuItem {
     let pick = pick.clone();
-    let name = super::labels::tr(&format!("text_ops.{key}.name"));
-    MenuItem::new(format!("alchemy.add.op.{key}"), MenuText::plain(name)).icon(LucideIcon::FlaskRound).on_click(move |window, cx| pick(Addable::Operator(key), window, cx))
+    let name = super::labels::tr(&format!("studio.op.{key}.name"));
+    MenuItem::new(format!("alchemy.add.op.{key}"), MenuText::plain(name)).icon(crate::ui::features::text_studio::op_icon(key)).on_click(move |window, cx| pick(Addable::Operator(key), window, cx))
 }
 
-/// The Transmute family: one submenu per operator group, or a disabled line while the
-/// text-operator library registers none.
+/// The Transmute family: one submenu per Text studio family, or a disabled line while no
+/// operator is registered.
 fn transmute_spec(pick: &Pick) -> MenuSpec {
-    let mut groups: Vec<&'static str> = Vec::new();
+    let mut groups: Vec<TextFamily> = Vec::new();
     for op in operators() {
-        if !groups.contains(&op.group()) {
-            groups.push(op.group());
+        if !groups.contains(&op.family()) {
+            groups.push(op.family());
         }
     }
     if groups.is_empty() {
@@ -48,8 +49,8 @@ fn transmute_spec(pick: &Pick) -> MenuSpec {
         return MenuSpec::new().section(MenuSection::new().entry(empty));
     }
     let submenus = groups.into_iter().map(|group| {
-        let items = operators().iter().filter(|op| op.group() == group).map(|op| operator_item(op.key(), pick));
-        Submenu::new(format!("alchemy.add.ops.{group}"), MenuText::plain(super::labels::tr(&format!("text_ops.group.{group}"))), MenuSpec::of(items)).icon(LucideIcon::FlaskConical)
+        let items = operators().iter().filter(|op| op.family() == group).map(|op| operator_item(op.key(), pick));
+        Submenu::new(format!("alchemy.add.ops.{}", group.key()), MenuText::key(format!("studio.family.{}", group.key())), MenuSpec::of(items)).icon(crate::ui::features::text_studio::family_icon(group))
     });
     MenuSpec::new().section(MenuSection::new().entries(submenus))
 }
@@ -78,7 +79,7 @@ pub fn matches(query: &str) -> Vec<Addable> {
         return Vec::new();
     }
     let kinds = NodeKind::ALL.iter().filter(|kind| **kind != NodeKind::Transmute).filter(|kind| node_name(**kind).to_lowercase().contains(&query)).map(|kind| Addable::Kind(*kind));
-    let ops = operators().iter().filter(|op| super::labels::tr(&format!("text_ops.{}.name", op.key())).to_lowercase().contains(&query)).map(|op| Addable::Operator(op.key()));
+    let ops = operators().iter().filter(|op| super::labels::tr(&format!("studio.op.{}.name", op.key())).to_lowercase().contains(&query)).map(|op| Addable::Operator(op.key()));
     kinds.chain(ops).take(MAX_MATCHES).collect()
 }
 

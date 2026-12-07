@@ -30,7 +30,7 @@ impl AlchemyPanel {
             ParamKind::Post => self.library.post_text(&PostId::new(raw.clone())).unwrap_or_default(),
             ParamKind::Collection => named(&self.choices.collections).unwrap_or_default(),
             ParamKind::Agent => named(&self.choices.agents).unwrap_or_default(),
-            ParamKind::Operator if !raw.is_empty() => tr(&format!("text_ops.{raw}.name")),
+            ParamKind::Operator if !raw.is_empty() => tr(&format!("studio.op.{raw}.name")),
             ParamKind::Text | ParamKind::Operator => raw,
         };
         if shown.trim().is_empty() { tr("alchemy.param.unset") } else { cut(&shown) }

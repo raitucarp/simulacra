@@ -15,8 +15,8 @@ pub enum AiTask {
     Translate(String),
     /// Rewrite following this instruction (with an optional second text to draw on).
     Rewrite { instruction: String, other: String },
-    /// A text operator's own instruction.
-    Operator { key: String, instruction: String },
+    /// A Text studio operator: its whole prompt (the task, its rules and the text as data).
+    Operator { key: String, prompt: String },
 }
 
 /// One node's question to an agent.
@@ -54,12 +54,15 @@ impl AiRequest {
             AiTask::Translate(language) => format!("Translate the text below into the language with code '{language}'. Reply with the translation only."),
             AiTask::Rewrite { instruction, other } if other.trim().is_empty() => format!("Rewrite the text below. {instruction} Reply with the rewritten text only."),
             AiTask::Rewrite { instruction, other } => format!("Rewrite the text below, drawing on this other text: \"{other}\". {instruction} Reply with the rewritten text only."),
-            AiTask::Operator { instruction, .. } => format!("{instruction} Reply with the result only."),
+            AiTask::Operator { prompt, .. } => prompt.clone(),
         }
     }
 
-    /// The whole prompt: the instruction, then the text.
+    /// The whole prompt: the instruction, then the text (an operator's prompt already holds it).
     pub fn prompt(&self) -> String {
+        if let AiTask::Operator { prompt, .. } = &self.task {
+            return prompt.clone();
+        }
         format!("{}\n\n\"\"\"\n{}\n\"\"\"", self.instruction(), self.input)
     }
 

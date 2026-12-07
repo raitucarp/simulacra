@@ -18,7 +18,7 @@ fn frame() -> AuthoredPost {
 }
 
 fn kind() -> JobKind {
-    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight) }
+    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), context: String::new() }
 }
 
 #[test]
@@ -34,4 +34,12 @@ fn the_reply_holds_the_slot_it_was_asked_for() {
     let outcome = DialecticEngine::run_engine_job(job);
     assert_eq!(outcome.reply.reply_to_id.as_ref().map(|id| id.as_str()), Some("post_frame"));
     assert_eq!(outcome.reply.extras.slot.map(|slot| slot.place), Some(Place::Quadrant(Quadrant::TopRight)));
+}
+
+#[test]
+fn a_table_cell_prompt_carries_its_option_and_criterion() {
+    let context = "The option is \"Rent\". The criterion is \"Cost\".".to_string();
+    let kind = JobKind::Frame { parent: frame(), tool: ToolKey::DecisionMatrix, place: Place::Cell { row: 1, col: 1 }, context: context.clone() };
+    let prompt = kind.user_prompt(&agent());
+    assert!(prompt.contains(&context) && prompt.contains("one-line reason"), "{prompt}");
 }

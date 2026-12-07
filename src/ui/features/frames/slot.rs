@@ -27,7 +27,7 @@ fn head(region: &Region, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
 }
 
 /// The field of a slot being written in, with Add and Cancel.
-fn field(input: &Entity<InputState>, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
+pub(super) fn field(input: &Entity<InputState>, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let add = Button::new(dev_ids::FRAME_WRITE_ADD).primary().xsmall().label(tr("frames.board.add")).on_click(send(&board.on_event, FrameEvent::SubmitPiece));
     let cancel = Button::new(dev_ids::FRAME_WRITE_CANCEL).ghost().xsmall().label(tr("frames.board.cancel")).on_click(send(&board.on_event, FrameEvent::CancelWrite));
     div().flex().flex_col().gap(theme.spacing_xs).child(Input::new(input).small()).child(div().flex().justify_end().gap(theme.control_gap).child(cancel).child(add))

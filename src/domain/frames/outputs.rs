@@ -19,6 +19,9 @@ pub fn output_of(tool: ToolKey, place: &Place) -> Option<PieceOutput> {
     match (tool, place) {
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopLeft)) => Some(PieceOutput::Todo { due: Some("today") }),
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopRight)) => Some(PieceOutput::Todo { due: Some("next-week") }),
+        // The blue hat steers: its next step is a to-do; so is a decision matrix's option, once chosen.
+        (ToolKey::SixHats, Place::Lane(5)) => Some(PieceOutput::Todo { due: None }),
+        (ToolKey::DecisionMatrix, Place::Cell { row: 1.., col: 0 }) => Some(PieceOutput::Todo { due: None }),
         _ => None,
     }
 }

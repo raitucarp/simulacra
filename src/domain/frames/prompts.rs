@@ -45,6 +45,9 @@ const EISENHOWER: ToolPrompt = ToolPrompt {
 pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
     match tool {
         ToolKey::Eisenhower => Some(&EISENHOWER),
+        ToolKey::SixHats => Some(&super::views_tools::SIX_HATS),
+        ToolKey::DecisionMatrix => Some(&super::views_tools::DECISION_MATRIX),
+        ToolKey::ZwickyBox => Some(&super::views_tools::ZWICKY_BOX),
         _ => None,
     }
 }
@@ -52,12 +55,19 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
 /// The line added to an agent's prompt to fill `place` of a `tool` frame asking `question`
 /// (`None` when the tool has no prompts or the place is not one of its own).
 pub fn fill_in_line(tool: ToolKey, question: &str, place: &Place) -> Option<String> {
+    fill_in_with(tool, question, place, "")
+}
+
+/// [`fill_in_line`] with `context`: sentences naming what the place depends on (a table
+/// cell's option and criterion, see [`super::views_tools::context_line`]), told before the ask.
+pub fn fill_in_with(tool: ToolKey, question: &str, place: &Place, context: &str) -> Option<String> {
     let prompt = tool_prompt(tool)?;
     let ask = prompt.ask(region_at(tool, place)?.key)?;
     let question = question.trim();
     Some(format!(
-        "You are helping think through \"{question}\" with the {name}. {brief} Write exactly one short piece for it: {ask}. Reply with that piece only, in one sentence of at most {PIECE_WORDS} words, with no preamble, no list and no hashtags.",
+        "You are helping think through \"{question}\" with the {name}. {brief} {context}Write exactly one short piece for it: {ask}. Reply with that piece only, in one sentence of at most {PIECE_WORDS} words, with no preamble, no list and no hashtags.",
         name = prompt.name,
         brief = prompt.brief,
+        context = if context.trim().is_empty() { String::new() } else { format!("{} ", context.trim()) },
     ))
 }

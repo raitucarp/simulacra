@@ -23,3 +23,21 @@ pub const FRAME_GALLERY_CARD: &str = "frame-gallery-card";
 pub const FRAME_GALLERY_CLOSE: &str = "frame-gallery-close";
 pub const FRAME_GALLERY_BACK: &str = "frame-gallery-back";
 pub const FRAME_GALLERY_START: &str = "frame-gallery-start";
+/// Perspectives: `frame-lane:<region>`, one lane per hat or side.
+pub const FRAME_LANE: &str = "frame-lane";
+/// Tables: the table, `frame-cell:<row>-<col>` with its `frame-cell-write:` and `frame-cell-ask:`.
+pub const FRAME_TABLE: &str = "frame-table";
+pub const FRAME_CELL: &str = "frame-cell";
+pub const FRAME_CELL_WRITE: &str = "frame-cell-write";
+pub const FRAME_CELL_ASK: &str = "frame-cell-ask";
+/// Decision matrix: `frame-score-down:<row>-<col>` / `-up:`, `frame-weight-down:<col>` / `-up:`
+/// and `frame-total:<row>` (the winner's marked).
+pub const FRAME_SCORE_DOWN: &str = "frame-score-down";
+pub const FRAME_SCORE_UP: &str = "frame-score-up";
+pub const FRAME_WEIGHT_DOWN: &str = "frame-weight-down";
+pub const FRAME_WEIGHT_UP: &str = "frame-weight-up";
+pub const FRAME_TOTAL: &str = "frame-total";
+/// Zwicky box: `frame-pick:<post>` on a value, the combination bar and its Save.
+pub const FRAME_PICK: &str = "frame-pick";
+pub const FRAME_COMBINATION: &str = "frame-combination";
+pub const FRAME_COMBINATION_SAVE: &str = "frame-combination-save";

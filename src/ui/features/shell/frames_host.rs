@@ -65,6 +65,7 @@ impl AppView {
             frame: id.clone(),
             tool: spec.tool,
             question: title_of(&post.content),
+            spec,
             pieces: self.piece_views(id, spec.tool),
             selected: self.feed.selected_thread_post_id.clone(),
             writing: self.frames.writing.as_ref(),

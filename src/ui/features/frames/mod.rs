@@ -15,19 +15,25 @@ pub mod commands;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
+pub mod matrix_view;
 pub mod menus;
+pub mod perspectives;
 pub mod piece;
 pub mod post_menu;
 pub mod shape;
 pub mod slot;
+pub mod table;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_views;
+pub mod zwicky_view;
 
 pub use board::{render_board, BoardView, PieceView, Writing};
 pub use card::frame_card;
 pub use gallery::{render_gallery, GalleryView};
 
-use crate::domain::frames::{Family, Place, ToolKey};
+use crate::domain::frames::{Family, Place, TableEdit, ToolKey};
 use crate::domain::PostId;
 use crate::ui::features::data::{DataAction, DataEvent};
 use gpui_kit::{App, ClickEvent, Window};
@@ -60,6 +66,10 @@ pub enum FrameEvent {
     Todo { frame: PostId, piece: PostId },
     /// Asks agents to fill the frame in (`None`: every place) or one place.
     AskAgents { frame: PostId, place: Option<Place> },
+    /// Changes a table's numbers or picks (a weight, a score, a Zwicky pick).
+    Table { frame: PostId, edit: TableEdit },
+    /// Publishes the combination picked on a Zwicky box as a post.
+    SaveCombination(PostId),
 }
 
 /// A click that sends `event` to the shell.

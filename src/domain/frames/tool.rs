@@ -67,7 +67,7 @@ keyed_enum! {
 
 /// The tools whose board, places and prompts are built. Only these are offered in menus,
 /// the gallery and the palette; the others are registered so their frames still load.
-pub const READY: &[ToolKey] = &[ToolKey::Eisenhower];
+pub const READY: &[ToolKey] = &[ToolKey::Eisenhower, ToolKey::SixHats, ToolKey::DecisionMatrix, ToolKey::ZwickyBox];
 
 impl ToolKey {
     /// The family the tool is listed under.

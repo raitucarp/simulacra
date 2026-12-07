@@ -6,8 +6,11 @@
 //! through the posts table: the spec in `kind_json`, the slot in `extras`.
 
 mod pieces;
+mod table;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_table;
 
 use super::{require_persona, AppState};
 use crate::domain::frames::{FrameSpec, Place, Slot, ToolKey};

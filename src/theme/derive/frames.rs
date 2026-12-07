@@ -10,5 +10,7 @@ pub(super) fn apply_frames_layout(t: &mut ThemeTokens) {
         frame_slot_min_height: px(176.0), frame_slot_art_width: px(56.0), frame_head_art_width: px(88.0), frame_axis_width: px(28.0),
         frame_gallery_card_width: px(184.0), frame_gallery_art_height: px(96.0), frame_preview_art_width: px(96.0),
         frame_inspector_width: px(380.0), frame_inspector_min_width: px(280.0), frame_inspector_max_width: px(560.0),
+        frame_lane_min_width: px(168.0), frame_table_head_width: px(200.0), frame_table_cell_width: px(168.0), frame_table_total_width: px(96.0),
+        frame_table_cell_min_height: px(72.0), frame_score_width: px(28.0),
     });
 }

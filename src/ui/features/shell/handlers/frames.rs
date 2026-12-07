@@ -34,6 +34,8 @@ impl AppView {
             F::Link { frame, post, place } => { let result = self.state.link_piece(&frame, &post, place); self.frame_done(result, Some("frames.notice.linked"), window, cx) }
             F::Todo { frame, piece } => { let result = self.state.piece_to_todo(&frame, &piece).map(drop); self.frame_done(result, Some("frames.notice.todo"), window, cx) }
             F::AskAgents { frame, place } => self.ask_agents_for_frame(frame, place, window, cx),
+            F::Table { frame, edit } => { let result = self.state.edit_table(&frame, &edit); self.frame_done(result, None, window, cx) }
+            F::SaveCombination(frame) => { let result = self.state.save_combination(&frame).map(drop); self.frame_done(result, Some("frames.notice.combination"), window, cx) }
         }
         cx.notify();
     }

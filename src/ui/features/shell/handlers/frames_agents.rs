@@ -5,7 +5,8 @@
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{fill_in_line, regions, Place, PIECE_WORDS};
+use crate::domain::frames::{context_line, fill_in_with, places_to_fill, Place, ToolKey, PIECE_WORDS};
+use crate::domain::rules::title_of;
 use crate::domain::post_actions::ActionPrompt;
 use crate::domain::spend::SpendEstimate;
 use crate::domain::{PostId, Profile};
@@ -27,10 +28,17 @@ impl AppView {
         let Some((post, spec)) = self.state.frame(frame) else { return Vec::new() };
         let places: Vec<Place> = match place {
             Some(place) => vec![place],
-            None => regions(spec.tool).iter().map(|region| region.place.clone()).collect(),
+            None => places_to_fill(spec.tool, &self.state.frame_pieces(frame).into_iter().map(|piece| piece.place).collect::<Vec<_>>()),
         };
         let agents = self.state.room_for(post).into_iter().filter(|agent| self.engine_allowed(agent)).cloned();
         agents.zip(places).collect()
+    }
+
+    /// What `place` of `frame` needs to know of its other pieces (a table cell's heads).
+    fn frame_context(&self, frame: &PostId, tool: ToolKey, place: &Place) -> String {
+        let texts: Vec<(Place, String)> = self.state.frame_pieces(frame).into_iter().filter_map(|piece| Some((piece.place, title_of(&self.state.get_post(&piece.id)?.content)))).collect();
+        let pieces: Vec<(&Place, &str)> = texts.iter().map(|(place, text)| (place, text.as_str())).collect();
+        context_line(tool, place, &pieces)
     }
 
     /// Asks agents to fill in `frame` (`None`: every place) or one place of it.
@@ -49,7 +57,8 @@ impl AppView {
         }
         let (parent, mut names) = (self.state.authored(&post), Vec::new());
         for (agent, place) in jobs {
-            let user = fill_in_line(tool, &post.content, &place).unwrap_or_default();
+            let context = self.frame_context(&frame, tool, &place);
+            let user = fill_in_with(tool, &post.content, &place, &context).unwrap_or_default();
             if self.charge_ai_request(&ActionPrompt { system: String::new(), user }, PIECE_TOKENS).is_err() {
                 self.notify_data(tr("frames.notice.budget"), window, cx);
                 break;
@@ -58,7 +67,7 @@ impl AppView {
                 continue;
             }
             names.push(agent.name.clone());
-            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place }, post.network_id.clone(), window, cx);
+            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place, context }, post.network_id.clone(), window, cx);
         }
         if !names.is_empty() {
             self.notify_data(t!("frames.notice.asked", names = names.join(", ")).to_string(), window, cx);

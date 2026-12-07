@@ -9,7 +9,7 @@
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{agent_line, ask_places, fill_context, fill_order, levels_so_far, link_style, mode_of, next_step, places_to_ask, regions, so_far_line, steps, FillContext, Place, ToolKey, PIECE_WORDS};
+use crate::domain::frames::{agent_line, ask_places, context_line, fill_context, fill_order, levels_so_far, link_style, mode_of, next_step, places_to_ask, places_to_fill, regions, so_far_line, steps, FillContext, Place, Shape, ToolKey, PIECE_WORDS};
 use crate::domain::post_actions::ActionPrompt;
 use crate::domain::rules::title_of;
 use crate::domain::spend::SpendEstimate;
@@ -32,9 +32,10 @@ impl AppView {
     }
 
     /// The places to fill when no one place is named: the shown mode's places (a chain's next
-    /// link only); for steps taken in order only the next step (`None` once every step of a
-    /// tool that does not loop is done); for a levels tool only its next level; a map's one
-    /// place up to [`MAP_AGENTS`] times (each agent adds an element).
+    /// link only; on a table its empty scores or next values, a new row and a new column); for
+    /// steps taken in order only the next step (`None` once every step of a tool that does not
+    /// loop is done); for a levels tool only its next level; a map's one place up to
+    /// [`MAP_AGENTS`] times (each agent adds an element).
     fn frame_places(&self, frame: &PostId) -> Option<Vec<Place>> {
         let spec = self.state.frame(frame)?.1;
         let tool = spec.tool;
@@ -44,6 +45,10 @@ impl AppView {
         if !fill_order(tool).is_empty() {
             let written = self.state.frame_piece_texts(frame);
             return Some(places_to_ask(tool, |at| written.iter().filter(|(place, _)| place == at).count()));
+        }
+        if tool.shape() == Shape::Table {
+            let written = self.state.frame_piece_texts(frame);
+            return Some(places_to_fill(tool, &written.into_iter().map(|(place, _)| place).collect::<Vec<_>>()));
         }
         if !steps::is_ordered(tool) {
             return Some(ask_places(tool, mode_of(spec), &self.state.frame_pieces(frame)));
@@ -64,7 +69,7 @@ impl AppView {
     fn frame_jobs(&self, frame: &PostId, places: Vec<Place>) -> Vec<(Profile, Place, FillContext, String)> {
         let Some((post, spec)) = self.state.frame(frame) else { return Vec::new() };
         let (tool, pieces) = (spec.tool, self.state.frame_pieces(frame));
-        let ordered = steps::is_ordered(tool) || !fill_order(tool).is_empty();
+        let ordered = steps::is_ordered(tool) || !fill_order(tool).is_empty() || tool.shape() == Shape::Table;
         let written = if ordered { self.state.frame_piece_texts(frame) } else { Vec::new() };
         let text = |id: &PostId| self.state.get_post(id).map(|post| title_of(&post.content));
         let agents = self.state.room_for(post).into_iter().filter(|agent| self.engine_allowed(agent)).cloned();
@@ -124,8 +129,13 @@ impl AppView {
     }
 }
 
-/// What an agent filling `place` of a `tool` frame is shown of the pieces `written` so far.
+/// What an agent filling `place` of a `tool` frame is shown of the pieces `written` so far (on a
+/// table: the heads of its cell and what is already listed).
 fn so_far(tool: ToolKey, place: &Place, written: &[(Place, String)]) -> String {
+    if tool.shape() == Shape::Table {
+        let pieces: Vec<(&Place, &str)> = written.iter().map(|(at, text)| (at, text.as_str())).collect();
+        return context_line(tool, place, &pieces);
+    }
     if fill_order(tool).is_empty() {
         return so_far_line(tool, place, written);
     }

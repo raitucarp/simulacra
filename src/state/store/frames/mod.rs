@@ -10,8 +10,11 @@ mod pieces;
 mod steps;
 #[cfg(test)]
 mod steps_tests;
+mod table;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_table;
 #[cfg(test)]
 #[path = "tests/links.rs"]
 mod tests_links;

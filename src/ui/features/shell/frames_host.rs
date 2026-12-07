@@ -70,6 +70,7 @@ impl AppView {
             frame: id.clone(),
             tool: spec.tool,
             question: title_of(&post.content),
+            spec,
             map: self.map_view(spec, &pieces),
             pieces,
             selected: self.feed.selected_thread_post_id.clone(),

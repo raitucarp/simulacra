@@ -3,7 +3,7 @@
 //! no place. It fills the stream pane, beside the inspector showing the selected piece.
 
 use super::{labels, send, FrameEvent};
-use crate::domain::frames::{PieceOutput, Place, ToolKey};
+use crate::domain::frames::{FrameSpec, PieceOutput, Place, ToolKey};
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
 use crate::ui::components::DevId;
@@ -43,6 +43,8 @@ pub struct BoardView<'a> {
     pub frame: PostId,
     pub tool: ToolKey,
     pub question: String,
+    /// The frame's spec (its tool's numbers and picks, such as a table's weights).
+    pub spec: &'a FrameSpec,
     pub pieces: Vec<PieceView>,
     pub selected: Option<PostId>,
     pub writing: Option<&'a Writing>,

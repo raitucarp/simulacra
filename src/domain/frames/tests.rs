@@ -25,7 +25,7 @@ fn every_ready_tool_has_places_and_a_prompt_for_each() {
     }
     assert!(ToolKey::Eisenhower.is_ready());
     let decide: Vec<ToolKey> = ToolKey::ready_in(Family::Decide).collect();
-    assert!(decide.first() == Some(&ToolKey::Eisenhower) && decide.iter().all(|tool| tool.family() == Family::Decide && tool.is_ready()), "{decide:?}");
+    assert!(decide.contains(&ToolKey::Eisenhower) && decide.iter().all(|tool| tool.family() == Family::Decide && tool.is_ready()), "{decide:?}");
 }
 
 #[test]

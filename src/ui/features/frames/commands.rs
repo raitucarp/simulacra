@@ -11,6 +11,9 @@ use crate::ui::features::command_palette::CommandId;
 /// Each tool command and its tool.
 pub const TOOL_COMMANDS: &[(CommandId, ToolKey)] = &[
     (CommandId::FrameEisenhower, ToolKey::Eisenhower),
+    (CommandId::FrameSixHats, ToolKey::SixHats),
+    (CommandId::FrameDecisionMatrix, ToolKey::DecisionMatrix),
+    (CommandId::FrameZwickyBox, ToolKey::ZwickyBox),
     (CommandId::FrameConnectionCircles, ToolKey::ConnectionCircles),
     (CommandId::FrameBalancingLoop, ToolKey::BalancingLoop),
     (CommandId::FrameReinforcingLoop, ToolKey::ReinforcingLoop),

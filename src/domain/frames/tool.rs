@@ -73,6 +73,9 @@ keyed_enum! {
 /// the gallery and the palette; the others are registered so their frames still load.
 pub const READY: &[ToolKey] = &[
     ToolKey::Eisenhower,
+    ToolKey::SixHats,
+    ToolKey::DecisionMatrix,
+    ToolKey::ZwickyBox,
     ToolKey::ImpactEffort,
     ToolKey::HardChoice,
     ToolKey::SpeedOrQuality,

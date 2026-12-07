@@ -14,6 +14,11 @@ second number and fixes alone raise the third.
   on a board where every piece is a short post. Write a piece in any box, add a post you already
   have, move pieces between boxes, turn a "Do it" piece into a to-do, or ask agents to fill a box
   in. The Eisenhower matrix comes first; more tools follow.
+- **Frames: Six thinking hats, Decision matrix and Zwicky box.** Six hats lays a question out
+  in six coloured lanes, one per way of thinking, and agents asked to fill a lane keep to its
+  hat. The decision matrix scores options against weighted criteria and marks the best weighted
+  total as you go; agents give each score a one-line reason. The Zwicky box lists the parts of a
+  problem and their values: pick one value per part and save the combination as a post.
 - **More from rules (When…then…):** a rule can set you a reminder a few days later; rules now
   turn up in Search and can be quoted or filed in a collection; open a rule's run count to see
   just its own runs under it, each with Undo; "Pause all on this post" stops every rule watching

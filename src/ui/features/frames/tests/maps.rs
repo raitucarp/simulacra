@@ -19,10 +19,10 @@ fn piece(id: &str) -> PieceView {
     PieceView { id: PostId::new(id), place: Place::Node, text: id.to_uppercase(), author: "Sam".into(), linked: false, output: None }
 }
 
-fn board(tool: ToolKey, names: &[&str], spec: &FrameSpec) -> BoardView<'static> {
+fn board<'a>(tool: ToolKey, names: &[&str], spec: &'a FrameSpec) -> BoardView<'a> {
     let on_event: DataAction = Rc::new(|_, _, _| {});
     let map = MapView { edges: spec.edges.clone(), ..MapView::default() };
-    BoardView { frame: PostId::new("frame"), tool, question: "Q".into(), pieces: names.iter().map(|name| piece(name)).collect(), selected: None, writing: None, mode: None, collapsed: Box::leak(Box::default()), can_ask: true, map, on_event }
+    BoardView { frame: PostId::new("frame"), tool, question: "Q".into(), spec, pieces: names.iter().map(|name| piece(name)).collect(), selected: None, writing: None, mode: None, collapsed: Box::leak(Box::default()), can_ask: true, map, on_event }
 }
 
 fn has(key: &str) -> bool {
@@ -123,6 +123,7 @@ fn every_word_of_the_maps_is_in_every_language() {
         assert!(has(&format!("frames.map.loop.is_{}", kind.key())) && has(&format!("frames.map.loop.not_{}", kind.key())));
     }
     assert!(has("frames.map.loop.none") && has("frames.map.loop.unsigned"));
-    let view = board(ToolKey::ConceptMap, &[], &FrameSpec::new(ToolKey::ConceptMap, None));
+    let spec = FrameSpec::new(ToolKey::ConceptMap, None);
+    let view = board(ToolKey::ConceptMap, &[], &spec);
     assert!(has(super::map_panel::hint_key(&view)));
 }

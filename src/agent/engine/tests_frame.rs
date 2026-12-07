@@ -18,7 +18,7 @@ fn frame() -> AuthoredPost {
 }
 
 fn kind() -> JobKind {
-    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight) }
+    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), so_far: String::new() }
 }
 
 #[test]
@@ -34,4 +34,14 @@ fn the_reply_holds_the_slot_it_was_asked_for() {
     let outcome = DialecticEngine::run_engine_job(job);
     assert_eq!(outcome.reply.reply_to_id.as_ref().map(|id| id.as_str()), Some("post_frame"));
     assert_eq!(outcome.reply.extras.slot.map(|slot| slot.place), Some(Place::Quadrant(Quadrant::TopRight)));
+}
+
+#[test]
+fn a_step_is_asked_after_what_the_steps_before_it_hold() {
+    let so_far = "Build on what the steps before it hold, in order:\n- Observe: \"Sign-ups fell.\"".to_string();
+    let kind = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(1), so_far: so_far.clone() };
+    let prompt = kind.user_prompt(&agent());
+    assert!(prompt.contains("OODA loop") && prompt.ends_with(&so_far), "{prompt}");
+    let first = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(0), so_far: String::new() };
+    assert!(!first.user_prompt(&agent()).ends_with("\n\n"), "nothing is added before the first step");
 }

@@ -9,6 +9,7 @@
 
 use super::board::BoardView;
 use super::grid::Grid2x2;
+use super::{circles::Circles, concept::ConceptMap, loop_map::LoopDiagram};
 use super::levels::Levels;
 use super::steps::Steps;
 use super::tree::Tree;
@@ -25,6 +26,9 @@ pub trait ShapeRenderer {
 pub fn renderer(shape: Shape) -> &'static dyn ShapeRenderer {
     match shape {
         Shape::Grid2x2 => &Grid2x2,
+        Shape::Circle => &Circles,
+        Shape::LoopMap => &LoopDiagram,
+        Shape::Map => &ConceptMap,
         Shape::Levels => &Levels,
         Shape::Steps => &Steps,
         Shape::Tree => &Tree,

@@ -60,8 +60,12 @@ keyed_enum! {
         Perspectives => "perspectives",
         /// Rows and columns.
         Table => "table",
-        /// Nodes joined by signed links.
+        /// Nodes joined by signed links, round a loop with its R or B badge.
         LoopMap => "loop_map",
+        /// Elements round a circle, joined by curved signed arrows.
+        Circle => "circle",
+        /// Concepts anywhere on a plane, joined by labelled arrows.
+        Map => "map",
     }
 }
 
@@ -86,6 +90,10 @@ pub const READY: &[ToolKey] = &[
     ToolKey::IssueTree,
     ToolKey::FirstPrinciples,
     ToolKey::Ishikawa,
+    ToolKey::ConnectionCircles,
+    ToolKey::BalancingLoop,
+    ToolKey::ReinforcingLoop,
+    ToolKey::ConceptMap,
 ];
 
 impl ToolKey {
@@ -106,11 +114,13 @@ impl ToolKey {
         match self {
             T::Eisenhower | T::ImpactEffort | T::HardChoice | T::SpeedOrQuality | T::Cynefin => Shape::Grid2x2,
             T::Iceberg | T::AbstractionLadder | T::LadderOfInference | T::MintoPyramid | T::SecondOrder => Shape::Levels,
-            T::Ishikawa | T::IssueTree | T::FirstPrinciples | T::ConceptMap => Shape::Tree,
+            T::Ishikawa | T::IssueTree | T::FirstPrinciples => Shape::Tree,
             T::OodaLoop | T::ProductiveThinking | T::Sbi | T::Inversion | T::ConflictResolution => Shape::Steps,
             T::SixHats => Shape::Perspectives,
             T::DecisionMatrix | T::ZwickyBox => Shape::Table,
-            T::ConnectionCircles | T::BalancingLoop | T::ReinforcingLoop => Shape::LoopMap,
+            T::BalancingLoop | T::ReinforcingLoop => Shape::LoopMap,
+            T::ConnectionCircles => Shape::Circle,
+            T::ConceptMap => Shape::Map,
         }
     }
 

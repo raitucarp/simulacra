@@ -12,13 +12,24 @@ pub mod art;
 pub mod board;
 pub mod branch;
 pub mod card;
+pub mod circles;
 pub mod commands;
+pub mod concept;
 pub mod conflict;
 pub mod drag;
 pub mod fishbone;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
+pub mod loop_map;
+pub mod map;
+pub mod map_chip;
+pub mod map_drag;
+pub mod map_geometry;
+pub mod map_loops;
+pub mod map_node;
+pub mod map_paint;
+pub mod map_panel;
 pub mod levels;
 pub mod menus;
 pub mod piece;
@@ -34,11 +45,15 @@ mod grid_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
+#[path = "tests/maps.rs"]
+mod tests_maps;
+#[cfg(test)]
 mod tests_tree;
 
 pub use board::{render_board, BoardView, PieceView, Writing};
 pub use card::frame_card;
 pub use gallery::{render_gallery, GalleryView};
+pub use map::{MapEvent, MapView};
 
 use crate::domain::frames::{Family, Place, ToolKey};
 use crate::domain::PostId;
@@ -79,6 +94,8 @@ pub enum FrameEvent {
     Toggle(PostId),
     /// Shows another mode of the board (First principles, Five whys).
     SetMode { frame: PostId, mode: &'static str },
+    /// Links between the pieces of a map-shaped board, and where its pieces sit.
+    Map(MapEvent),
 }
 
 /// A click that sends `event` to the shell.

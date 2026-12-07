@@ -60,13 +60,19 @@ impl AppState {
     }
 
     /// Takes `piece` off the board of `frame`: a written piece stays a plain reply, a linked
-    /// post loses only its link. Its children (a tree) move up to its place.
+    /// post loses only its link. Either way its arrows and its spot on a map go with it, and
+    /// its children (a tree) move up to its place.
     pub fn remove_piece(&mut self, frame: &PostId, piece: &PostId) -> Result<()> {
         self.lift_children(frame, piece)?;
-        if self.is_written_piece(frame, piece) {
-            return self.set_slot(piece, None);
-        }
-        self.change_frame(frame, |spec| spec.links.retain(|link| &link.post != piece))
+        let written = self.is_written_piece(frame, piece);
+        self.change_frame(frame, |spec| {
+            spec.forget_piece(piece);
+            spec.forget_spot(piece);
+            if !written {
+                spec.links.retain(|link| &link.post != piece);
+            }
+        })?;
+        if written { self.set_slot(piece, None) } else { Ok(()) }
     }
 
     /// Moves the children of `piece` to its own place.

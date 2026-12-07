@@ -47,6 +47,7 @@ const EISENHOWER: ToolPrompt = ToolPrompt {
 pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
     match tool {
         ToolKey::Eisenhower => Some(&EISENHOWER),
+        ToolKey::ConnectionCircles | ToolKey::BalancingLoop | ToolKey::ReinforcingLoop | ToolKey::ConceptMap => super::system_tools::prompt(tool),
         ToolKey::ImpactEffort => Some(&grid_tools::IMPACT_EFFORT_PROMPT),
         ToolKey::HardChoice => Some(&grid_tools::HARD_CHOICE_PROMPT),
         ToolKey::SpeedOrQuality => Some(&grid_tools::SPEED_OR_QUALITY_PROMPT),

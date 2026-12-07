@@ -18,7 +18,7 @@ fn piece(id: &str, place: Place) -> PieceView {
 }
 
 fn board(tool: ToolKey, pieces: Vec<PieceView>, collapsed: &HashSet<PostId>) -> BoardView<'_> {
-    BoardView { frame: PostId::new("frame"), tool, question: "Why?".into(), pieces, selected: None, writing: None, mode: None, collapsed, can_ask: true, on_event: Rc::new(|_, _, _| {}) }
+    BoardView { frame: PostId::new("frame"), tool, question: "Why?".into(), pieces, selected: None, writing: None, mode: None, collapsed, can_ask: true, map: Default::default(), on_event: Rc::new(|_, _, _| {}) }
 }
 
 fn has(key: &str) -> bool {

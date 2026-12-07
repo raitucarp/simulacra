@@ -34,6 +34,8 @@ pub enum HasFilter {
     File,
     Code,
     Todo,
+    /// Any post property (`has:prop`).
+    Prop,
 }
 
 /// A state the post is in.
@@ -66,6 +68,15 @@ pub enum QueryFilter {
     Is(IsFilter),
     Before(QueryDate),
     After(QueryDate),
+    /// `prop:key` or `prop:key=title words`: a property `key` (pointing at a post whose title holds the words).
+    Prop(PropQuery),
+}
+
+/// A `prop:` filter: the key, and words the title of its target must hold.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PropQuery {
+    pub key: String,
+    pub target: Option<String>,
 }
 
 /// A parsed search query. Negated parts go to the `excluded_*` lists.

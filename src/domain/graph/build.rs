@@ -89,6 +89,7 @@ impl GraphModel {
             .collect();
         edges.sort_unstable();
         edges.dedup();
-        Self { nodes, edges, index }
+        let labels = raw.edge_labels(&index);
+        Self { nodes, edges, index, labels }
     }
 }

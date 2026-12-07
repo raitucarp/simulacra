@@ -54,7 +54,7 @@ pub(crate) fn notice(icon: LucideIcon, text: String, colour: Rgba, theme: &Theme
 }
 
 /// A clickable row with a checkbox and its label.
-pub(super) fn tick_row(id: &'static str, label: String, checked: bool, on_click: SheetCallback, theme: &ThemeTokens) -> Stateful<Div> {
+pub(crate) fn tick_row(id: &'static str, label: String, checked: bool, on_click: SheetCallback, theme: &ThemeTokens) -> Stateful<Div> {
     div()
         .id(id)
         .flex()

@@ -23,6 +23,7 @@ pub mod onboarding;
 pub mod popovers;
 pub mod post;
 pub mod post_actions;
+pub mod properties; // post properties: key → post attributes
 pub mod reactions; // epic R
 pub mod review;
 pub mod roster;

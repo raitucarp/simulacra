@@ -5,7 +5,8 @@
 //! - `symbol:` — an entry (`task`), an entry in a state (`task_done`), a signifier
 //!   (`priority`) or a custom symbol's name.
 //! - `tint:` — the tint's key.
-//! - `has:image|file|code|todo` — attached images or files, inline or fenced code, a to-do.
+//! - `has:image|file|code|todo|prop` — attached images or files, inline or fenced code, a to-do, a property.
+//! - `prop:key`, `prop:key=words` — a property `key` (pointing at a post titled with the words), see `props`.
 //! - `is:open|done|scheduled` — the entry's state or its to-dos' (scheduled is the journal
 //!   state; posts scheduled for publishing are never searched before they are due).
 //! - `is:archived|locked` — archived or password-locked.
@@ -51,6 +52,7 @@ fn holds(state: &AppState, post: &Post, filter: &QueryFilter, when: &When) -> Op
         QueryFilter::Is(state_filter) => is(post, *state_filter),
         QueryFilter::Before(bound) => local_date(post, &when.tz) < resolve_date(bound, when.today)?,
         QueryFilter::After(bound) => local_date(post, &when.tz) >= resolve_date(bound, when.today)?,
+        QueryFilter::Prop(query) => super::props::has_property(state, post, query), // post properties
     })
 }
 
@@ -78,6 +80,7 @@ fn has(state: &AppState, post: &Post, what: HasFilter) -> bool {
             None => crate::domain::post::tokenize_post_body(&post.content).iter().any(is_code),
         },
         HasFilter::Todo => !parse_todos(&post.content).is_empty(),
+        HasFilter::Prop => crate::domain::post::properties::has_properties(post),
     }
 }
 

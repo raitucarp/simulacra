@@ -126,7 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
-        StudioEmpty => "studio_empty", NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", // the Text studio; publications; frames
+        StudioEmpty => "studio_empty", NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", NoProperties => "no_properties", NoPropertyBacklinks => "no_property_backlinks", NoPropertyTable => "no_property_table", // the Text studio; publications; frames; post properties
     }
 }
 

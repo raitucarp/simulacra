@@ -88,6 +88,25 @@
   {"do": "tick", "post": "demo_p07", "index": 0, "at": "@-85d 10:00"},
   {"do": "tick", "post": "demo_p26", "index": 1, "at": "@-19d 10:00"},
   {"do": "tick", "post": "demo_p34", "index": 2, "at": "@-1d 10:00"},
-  {"do": "edit", "post": "demo_p32", "text": "Small finding from the cadence heatmap: I write most on Wednesday mornings, and those posts get the most replies. Moving the seminar prep there from next week. #Method", "note": "Say when it starts", "at": "@-5d 12:00"}
+  {"do": "edit", "post": "demo_p32", "text": "Small finding from the cadence heatmap: I write most on Wednesday mornings, and those posts get the most replies. Moving the seminar prep there from next week. #Method", "note": "Say when it starts", "at": "@-5d 12:00"},
+  {"do": "property", "post": "demo_p03", "key": "source", "value": "demo_p04", "at": "@-80d 11:00"},
+  {"do": "property", "post": "demo_p06", "key": "answers", "value": "demo_p05", "at": "@-78d 11:00"},
+  {"do": "property", "post": "demo_p09", "key": "source", "value": "demo_p08", "pin": true, "at": "@-70d 11:00"},
+  {"do": "property", "post": "demo_p01", "key": "next", "value": "demo_p23", "at": "@-40d 11:00"},
+  {"do": "property", "post": "demo_p23", "key": "previous", "value": "demo_p01", "at": "@-40d 11:05"},
+  {"do": "property", "post": "demo_p23", "key": "next", "value": "demo_p36", "at": "@-6d 11:00"},
+  {"do": "property", "post": "demo_p36", "key": "previous", "value": "demo_p23", "at": "@-6d 11:05"},
+  {"do": "property", "post": "demo_p28", "key": "inspired by", "value": "demo_p27", "at": "@-15d 11:00"},
+  {"do": "property", "post": "demo_p28", "key": "see also", "value": "demo_p09", "at": "@-15d 11:05"},
+  {"do": "property", "post": "demo_p30", "key": "counterargument", "value": "demo_p31", "at": "@-9d 11:00"},
+  {"do": "property", "post": "demo_x01", "key": "inspired by", "value": "demo_p15", "at": "@-4d 11:00"},
+  {"do": "property", "post": "demo_x01", "key": "see also", "value": "demo_p03", "at": "@-4d 11:01"},
+  {"do": "property", "post": "demo_x01", "key": "example", "value": "demo_p04", "at": "@-4d 11:02"},
+  {"do": "property", "post": "demo_x01", "key": "evidence", "value": "demo_p35", "at": "@-4d 11:03"},
+  {"do": "property", "post": "demo_x01", "key": "part of", "value": "demo_p01", "at": "@-4d 11:04"},
+  {"do": "property", "post": "demo_x02", "key": "source", "value": "demo_p30", "at": "@-3d 11:00"},
+  {"do": "property", "post": "demo_x02", "key": "counterargument", "value": "demo_x03", "at": "@-3d 11:01"},
+  {"do": "property", "post": "demo_p31", "key": "answers", "value": "demo_p30", "at": "@-8d 11:00"},
+  {"do": "property", "post": "demo_p37", "key": "answers", "value": "demo_x06", "at": "@-2d 11:00"}
  ]
 }

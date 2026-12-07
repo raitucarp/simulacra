@@ -126,11 +126,11 @@ fn ring_and_grid_spots_stay_on_the_board() {
 #[test]
 fn map_agents_see_the_board_and_their_link_lines_become_suggestions() {
     let known = vec!["Team morale".to_string(), "Overtime".to_string()];
-    let line = agent_line(ToolKey::BalancingLoop, " Why do we keep missing deadlines? ", &Place::Node, &known).expect("a line");
+    let line = agent_line(ToolKey::BalancingLoop, " Why do we keep missing deadlines? ", &Place::Node, &known, &FillContext::default()).expect("a line");
     assert!(line.contains("\"Why do we keep missing deadlines?\"") && line.contains("1. Team morale; 2. Overtime") && line.contains("Why: "), "{line}");
-    assert!(!agent_line(ToolKey::ConceptMap, "Q", &Place::Node, &[]).unwrap().contains("LINK"), "nothing to link to yet");
-    assert_eq!(agent_line(ToolKey::Eisenhower, "Q", &Place::Node, &known), None);
-    assert!(agent_line(ToolKey::Eisenhower, "Q", &Place::Quadrant(Quadrant::TopLeft), &known).is_some_and(|line| !line.contains("LINK")));
+    assert!(!agent_line(ToolKey::ConceptMap, "Q", &Place::Node, &[], &FillContext::default()).unwrap().contains("LINK"), "nothing to link to yet");
+    assert_eq!(agent_line(ToolKey::Eisenhower, "Q", &Place::Node, &known, &FillContext::default()), None);
+    assert!(agent_line(ToolKey::Eisenhower, "Q", &Place::Quadrant(Quadrant::TopLeft), &known, &FillContext::default()).is_some_and(|line| !line.contains("LINK")));
     let p = ids(&["morale", "overtime"]);
     let (text, suggestion) = split_reply(ToolKey::BalancingLoop, "Stress\nWhy: it builds up.\nlink: to 1, -, because stress wears morale down", &p);
     let suggestion = suggestion.expect("a suggestion");

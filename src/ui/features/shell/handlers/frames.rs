@@ -38,6 +38,8 @@ impl AppView {
             F::AskAgents { frame, place } => self.ask_agents_for_frame(frame, place, window, cx),
             F::Table { frame, edit } => { let result = self.state.edit_table(&frame, &edit); self.frame_done(result, None, window, cx) }
             F::SaveCombination(frame) => { let result = self.state.save_combination(&frame).map(drop); self.frame_done(result, Some("frames.notice.combination"), window, cx) }
+            F::Toggle(piece) => { if !self.frames.collapsed.remove(&piece) { self.frames.collapsed.insert(piece); } }
+            F::SetMode { frame, mode } => { let result = self.state.set_frame_mode(&frame, mode); self.frame_done(result, None, window, cx) }
             F::Map(event) => self.on_map_event(event, window, cx),
         }
         cx.notify();

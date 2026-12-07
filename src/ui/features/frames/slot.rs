@@ -44,7 +44,7 @@ fn write_here(region: &Region, empty: bool, board: &BoardView<'_>, theme: &Theme
 
 /// The slot of `region` on `board`.
 pub fn render_slot(region: &Region, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
-    let pieces: Vec<_> = board.at(&region.place).map(|piece| super::piece::piece_card(piece, board, theme)).collect();
+    let pieces: Vec<_> = board.at(&region.place).map(|piece| super::branch::piece_node(piece, board, theme)).collect();
     let bottom = match board.writing_at(&region.place) {
         Some(input) => field(input, board, theme),
         None => write_here(region, pieces.is_empty(), board, theme),

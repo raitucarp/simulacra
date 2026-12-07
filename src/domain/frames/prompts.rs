@@ -7,7 +7,7 @@
 
 use super::grid_tools;
 use super::levels::prompts as levels;
-use super::regions::region_at;
+use super::tree::{place_key, FillContext};
 use super::place::Place;
 use super::tool::ToolKey;
 
@@ -61,19 +61,27 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
         ToolKey::MintoPyramid => Some(&levels::MINTO_PYRAMID),
         ToolKey::SecondOrder => Some(&levels::SECOND_ORDER),
         ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::tool_prompt(tool),
-        _ => None,
+        _ => super::tree::prompts::tree_prompt(tool),
     }
 }
 
 /// The line added to an agent's prompt to fill `place` of a `tool` frame asking `question`
 /// (`None` when the tool has no prompts or the place is not one of its own).
 pub fn fill_in_line(tool: ToolKey, question: &str, place: &Place) -> Option<String> {
+    fill_in_line_with(tool, question, place, &FillContext::default())
+}
+
+/// [`fill_in_line`], telling the agent the pieces around the place (`context`): the path
+/// above it in a tree, the pieces already there, the step before in a chain. A child's
+/// place asks what the tool asks of a child.
+pub fn fill_in_line_with(tool: ToolKey, question: &str, place: &Place, context: &FillContext) -> Option<String> {
     let prompt = tool_prompt(tool)?;
-    let ask = prompt.ask(region_at(tool, place)?.key)?;
+    let ask = prompt.ask(place_key(tool, place)?)?;
     let question = question.trim();
     Some(format!(
-        "You are helping think through \"{question}\" with the {name}. {brief} Write exactly one short piece for it: {ask}. Reply with that piece only, in one sentence of at most {PIECE_WORDS} words, with no preamble, no list and no hashtags.",
+        "You are helping think through \"{question}\" with the {name}. {brief} Write exactly one short piece for it: {ask}.{around} Reply with that piece only, in one sentence of at most {PIECE_WORDS} words, with no preamble, no list and no hashtags.",
         name = prompt.name,
         brief = prompt.brief,
+        around = context.lines(),
     ))
 }

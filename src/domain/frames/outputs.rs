@@ -19,14 +19,14 @@ pub enum PieceOutput {
 
 /// What a piece of `tool` at `place` can become, if anything.
 pub fn output_of(tool: ToolKey, place: &Place) -> Option<PieceOutput> {
-    if let Place::Step(_) = place {
+    if let (Place::Step(_), true) = (place, super::steps::is_ordered(tool)) {
         return super::steps::output_of(tool, place);
     }
     // Undated to-dos: the blue hat's next step, and a decision matrix's option once chosen.
     if let (ToolKey::LadderOfInference, Place::Rung(0)) | (ToolKey::AbstractionLadder, Place::Rung(4)) | (ToolKey::SixHats, Place::Lane(5)) | (ToolKey::DecisionMatrix, Place::Cell { row: 1.., col: 0 }) = (tool, place) {
         return Some(PieceOutput::Todo { due: None });
     }
-    let Place::Quadrant(quadrant) = place else { return None };
+    let Place::Quadrant(quadrant) = place else { return super::tree::outputs::tree_output(tool, place) };
     let due = |due| Some(PieceOutput::Todo { due: Some(due) });
     use Quadrant::{BottomLeft as BL, BottomRight as BR, TopLeft as TL, TopRight as TR};
     match (tool, quadrant) {

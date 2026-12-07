@@ -5,9 +5,10 @@
 
 use super::links::{link_style, LinkStyle, PieceLink, Sign};
 use super::place::Place;
-use super::prompts::{fill_in_line, tool_prompt, PIECE_WORDS};
+use super::prompts::{fill_in_line_with, tool_prompt, PIECE_WORDS};
 use super::regions::region_at;
 use super::tool::ToolKey;
+use super::tree::FillContext;
 use crate::domain::canvas::LinkKind;
 use crate::domain::PostId;
 use serde::{Deserialize, Serialize};
@@ -47,9 +48,10 @@ fn link_how(style: LinkStyle) -> &'static str {
 }
 
 /// What an agent is told to fill `place` of a `tool` frame asking `question`, with `known`
-/// the first lines of the pieces already on a map-shaped board (numbered from 1).
-pub fn agent_line(tool: ToolKey, question: &str, place: &Place, known: &[String]) -> Option<String> {
-    let Some(style) = link_style(tool) else { return fill_in_line(tool, question, place) };
+/// the first lines of the pieces already on a map-shaped board (numbered from 1); any other
+/// board is told the pieces around the place (`context`).
+pub fn agent_line(tool: ToolKey, question: &str, place: &Place, known: &[String], context: &FillContext) -> Option<String> {
+    let Some(style) = link_style(tool) else { return fill_in_line_with(tool, question, place, context) };
     let prompt = tool_prompt(tool)?;
     let ask = prompt.ask(region_at(tool, place)?.key)?;
     let mut line = format!(

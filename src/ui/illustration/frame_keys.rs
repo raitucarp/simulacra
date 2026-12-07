@@ -2,8 +2,9 @@
 //! thinking tool ([`FrameArt`], keyed like the tool), and the pictures of places and states
 //! ([`FramePartArt`]): the six hats, the Cynefin domains, the quadrants of the Eisenhower,
 //! impact–effort, hard-choice and speed-or-quality grids, the steps of the step-flow tools,
-//! the kinds of cell of the decision matrix and Zwicky box, the one place of each system map,
-//! and the empty slot.
+//! the kinds of cell of the decision matrix and Zwicky box, the issue-tree branch, the fishbone
+//! bones, the first-principles places and the five whys, the one place of each system map, and
+//! the empty slot.
 
 use super::keys::{IllustrationKind, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 
@@ -36,6 +37,11 @@ art_keys! {
         HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
         DecisionMatrixOption => "decision_matrix_option", DecisionMatrixCriterion => "decision_matrix_criterion", DecisionMatrixScore => "decision_matrix_score",
         ZwickyBoxParameter => "zwicky_box_parameter", ZwickyBoxValue => "zwicky_box_value",
+        IssueTreeBranch => "issue_tree_branch",
+        IshikawaPeople => "ishikawa_people", IshikawaMethods => "ishikawa_methods", IshikawaMachines => "ishikawa_machines",
+        IshikawaMaterials => "ishikawa_materials", IshikawaMeasurements => "ishikawa_measurements", IshikawaEnvironment => "ishikawa_environment",
+        FirstPrinciplesAssumption => "first_principles_assumption", FirstPrinciplesRebuild => "first_principles_rebuild",
+        FirstPrinciplesWhy => "first_principles_why",
         ConnectionCirclesElement => "connection_circles_element", BalancingLoopVariable => "balancing_loop_variable",
         ReinforcingLoopVariable => "reinforcing_loop_variable", ConceptMapConcept => "concept_map_concept",
         SpeedOrQualityShipIt => "speed_or_quality_ship_it", SpeedOrQualityGoodEnough => "speed_or_quality_good_enough",

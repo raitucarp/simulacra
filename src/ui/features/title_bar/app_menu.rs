@@ -3,7 +3,9 @@
 //! gathers the palette's commands where a desktop app keeps them, for people who browse
 //! rather than type.
 
+use crate::domain::frames::Family;
 use crate::ui::features::command_palette::CommandId;
+use crate::ui::features::frames::commands::TOOL_COMMANDS;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{command_item, command_items, named_command_items, render_menu, MenuSection, MenuSpec, MenuText, Submenu};
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -56,16 +58,15 @@ fn go(journey: bool) -> Submenu {
     submenu("app.go", "menus.app.go", LucideIcon::Compass, spec)
 }
 
-/// Think it through ▸: the gallery, then each ready thinking tool in a section of its family
-/// (so the 25 tools stay within the submenu limit).
+/// Think it through ▸: the gallery, then Decide ▸, Solve ▸ … each with its ready tools (a
+/// family with none is left out).
 fn frames() -> Submenu {
-    use crate::domain::frames::Family;
-    let families = [(Family::Decide, "frames.family.decide"), (Family::Solve, "frames.family.solve"), (Family::System, "frames.family.system"), (Family::Say, "frames.family.say")];
-    let gallery = MenuSpec::new().section(section(Some("frames.menu.section"), &[C::ThinkItThrough]));
-    let spec = families.into_iter().fold(gallery, |spec, (family, label)| {
-        let ids: Vec<CommandId> = crate::ui::features::frames::commands::TOOL_COMMANDS.iter().filter(|(_, tool)| tool.family() == family).map(|(id, _)| *id).collect();
-        spec.section(section(Some(label), &ids))
-    });
+    let family = |family: Family| {
+        let ids: Vec<CommandId> = TOOL_COMMANDS.iter().filter(|(_, tool)| tool.family() == family).map(|(id, _)| *id).collect();
+        let label = MenuText::key(format!("frames.family.{}", family.key()));
+        (!ids.is_empty()).then(|| Submenu::new(format!("app.tools.frames.{}", family.key()), label, MenuSpec::of(command_items(&ids))))
+    };
+    let spec = MenuSpec::new().section(section(None, &[C::ThinkItThrough])).section(MenuSection::new().entries(Family::ALL.iter().filter_map(|f| family(*f))));
     submenu("app.tools.frames", "frames.menu.section", LucideIcon::LayoutGrid, spec)
 }
 

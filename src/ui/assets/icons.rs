@@ -47,5 +47,8 @@ gpui_kit::assets::icon_assets!(
         // WS6: icons of the docs pages
         Anchor, AppWindow, Bell, BookA, BookOpenText, ClipboardCheck, Database, FileInput, FolderTree, Footprints, Hammer, HardDrive, HeartHandshake, Hourglass, IdCard,
         Landmark, LifeBuoy, Megaphone, MessageSquareQuote, MessagesSquare, Paintbrush, PenLine, PencilRuler, Rocket, Shapes, SquareTerminal, Sunrise, SwatchBook, Type, UsersRound, Wand, Images, Map, Mountain, Rows3, Trees,
+        // alchemy: its families and nodes
+        ClipboardPaste, Sigma, WholeWord, TextQuote, Brackets, Speech, Combine, GitMerge, Blend, ArrowDownAZ, CopyMinus, Dice5, Route, Telescope, SearchCode, Microscope,
+        Milestone, Drama, Theater, Highlighter, Orbit, MessageCircleReply, FlaskRound, Reply, ListPlus, FolderInput, TestTubeDiagonal, Merge, Glasses, Scroll, ArrowDownWideNarrow, Spline,
     ]
 );

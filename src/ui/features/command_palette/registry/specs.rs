@@ -69,8 +69,8 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoArena, I::Swords),
     screen(C::GoTasks, I::ListChecks), // D9
     screen(C::GoRules, I::Zap), action(C::NewRule, I::Plus, Ready), action(C::PauseRules, I::Pause, Ready), // if-then posts
-    screen(C::GoPublications, I::Library), action(C::NewPublication, I::BookOpen, Ready), // publications
-    screen(C::GoCanvas, I::Map), // research canvases
+    screen(C::GoAlchemy, I::FlaskConical), action(C::NewAlchemy, I::FlaskConical, Ready), // alchemy
+    screen(C::GoPublications, I::Library), action(C::NewPublication, I::BookOpen, Ready), screen(C::GoTextStudio, I::Layers), screen(C::GoCanvas, I::Map), // publications; the Text studio place; research canvases
     action(C::ThinkItThrough, I::LayoutGrid, Ready), action(C::FrameEisenhower, I::LayoutGrid, Ready), // frames
     screen(C::GoSearch, I::Search), // Q4
     action(C::NewThread, I::MessageSquarePlus, Ready),

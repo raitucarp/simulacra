@@ -92,6 +92,7 @@ mod rules; mod rules_report; mod canvas; // if-then posts; research canvases
 mod properties; mod properties_picker; // post properties
 mod studio; mod studio_ai; mod studio_apply; // the Text studio
 mod frames; mod frames_gallery; mod frames_agents; // frames
+mod alchemy; mod alchemy_agents; // alchemy
 mod post_menu;
 mod posts;
 mod preferences;

@@ -10,7 +10,7 @@ mod auto_archive; // Y6
 mod auto_delete; // Y7
 mod catalogue;
 mod avatar; mod backrefs; mod embedded; mod margin; mod garden; mod renderings; mod branches; mod pinned; mod audience; mod questions; mod series; mod media_posts; mod corrections; mod still_true; mod distill; mod lens_fans; mod glossary; mod open_questions; mod mind_changes; mod translations; // N1: backlinks, embedded versions; N2: margin replies; N3: the garden; N5: renderings; N6: what-if branches; N7: pinned quotes; N8: audience scopes; N9: ask the room; N10: series; N11, N12: voice and ink posts; N13: "Still true?"; N14: corrections; N15: distilling; N16: lens fans; N17: the glossary; N18: open questions; N19: changes of mind; N20: translations
-mod bootstrap;
+mod alchemy; mod bootstrap; // alchemy: a node editor for text
 mod bulk_posts;
 mod captures;
 mod day_filter;
@@ -54,13 +54,13 @@ mod wikilinks;
 mod tests;
 
 pub(crate) use profile_create::{AGENT_ID_PREFIX, PERSONA_ID_PREFIX};
-pub use guards::require_persona;
+pub use alchemy::AlchemyLibrary; pub use guards::require_persona;
 pub use post_heartbeat::LifecycleReport;
 pub use post_index::PostIndex;
 pub use posts_by::Page;
 pub use scheduled_queue::ScheduledEdit;
 pub use post_meta::PostMeta; pub use margin::MarginNote; pub use questions::agent_knowledge; pub use series::{SeriesListing, SeriesNav}; pub use branches::{branch_label, BranchLine};
-pub use post_versions::PostEdit; pub use text_studio::Baked; pub use properties::{PropertyBacklinks, PropertySave};
+pub use post_versions::PostEdit; pub use text_studio::{Baked, StudioPostRow}; pub use properties::{PropertyBacklinks, PropertySave};
 pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS};
 pub use threads::{ThreadAnchor, ThreadDraft}; pub use locked::seal_thread;
 pub use todos::toggled; pub use reminders::DueReminder; pub use delegations::DelegationJob;
@@ -93,7 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
-    Docs, Rules, Publications, Canvas, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; research canvases.
+    Docs, Rules, Publications, Alchemy, TextStudio, Canvas, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; the node editor for text; shaping a post's text; research canvases.
 }
 
 /// Application state container.

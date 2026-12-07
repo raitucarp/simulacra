@@ -46,3 +46,15 @@ impl StudioHost {
         self.open.as_mut().filter(|session| &session.post == post)
     }
 }
+
+/// Posts the Text studio place lists.
+const PLACE_ROWS: usize = 40;
+
+impl super::view::AppView {
+    /// The Text studio place (the Shape workspace).
+    pub(super) fn studio_page(&self, bind: &super::binder::Binder) -> gpui_kit::AnyElement {
+        let rows = self.state.studio_rows(PLACE_ROWS);
+        let view = crate::ui::features::text_studio::PlaceView { rows: &rows, on_event: self.data_action(bind) };
+        crate::ui::features::text_studio::render_studio_place(&view, &self.theme)
+    }
+}

@@ -126,7 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
-        StudioEmpty => "studio_empty", NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", NoProperties => "no_properties", NoPropertyBacklinks => "no_property_backlinks", NoPropertyTable => "no_property_table", CanvasEmpty => "canvas_empty", // the Text studio; publications; frames; post properties; research canvases
+        StudioEmpty => "studio_empty", NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", NoProperties => "no_properties", NoPropertyBacklinks => "no_property_backlinks", NoPropertyTable => "no_property_table", AlchemyEmpty => "alchemy_empty", CanvasEmpty => "canvas_empty", // the Text studio; publications; frames; post properties; alchemy: the empty bench; research canvases
     }
 }
 
@@ -138,7 +138,7 @@ art_keys! {
         Journal => "journal", // sb E3: the Journal page header
         Atlas => "atlas", // WS4: the Journey page header
         RuleRan => "rule_ran", // if-then posts: a rule ran
-        FrameDone => "frame_done", // frames: a piece became a post
+        FrameDone => "frame_done", AlchemyWritten => "alchemy_written", // frames: a piece became a post; alchemy: a graph wrote posts
     }
 }
 

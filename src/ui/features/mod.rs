@@ -38,6 +38,7 @@ pub mod canvas; // research canvases
 pub mod rules; // if-then posts: the Rules screen
 pub mod publish; // publications: the Publications place
 pub mod frames; // the thinking tools: boards, gallery, menus
+pub mod alchemy; // the node editor for text
 pub mod search; // Q4: the Search page
 pub mod splash;
 pub mod text_studio; // the Text studio panel

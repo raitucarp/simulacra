@@ -13,6 +13,7 @@ pub const AI_PREFIX: &str = "post.ai.";
 pub const AI_GROUP_PREFIX: &str = "post.ai_group.";
 pub const FIND_SIMILAR: &str = "post.find_similar";
 pub const BRANCH: &str = "post.branch";
+pub const OPEN_IN_ALCHEMY: &str = "post.open_in_alchemy"; // alchemy: a graph reading the post
 pub const DESIGN_AGENT: &str = "post.design_agent"; // agent from a description
 
 pub const STUDY: &str = "post.study";

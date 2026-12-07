@@ -8,6 +8,17 @@ use crate::domain::PostId;
 use crate::error::{AppError, Result};
 use jiff::Timestamp;
 
+/// A post the Text studio place offers: its first words and how many modifiers it keeps.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct StudioPostRow {
+    pub id: PostId,
+    pub excerpt: String,
+    pub modifiers: usize,
+}
+
+/// Characters of a row's excerpt.
+const EXCERPT_CHARS: usize = 96;
+
 /// Where baked text went.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Baked {
@@ -18,6 +29,16 @@ pub enum Baked {
 }
 
 impl AppState {
+    /// Posts of the network the studio can open, the ones with a stack first, then the newest; at
+    /// most `limit`. Sealed posts are left out.
+    pub fn studio_rows(&self, limit: usize) -> Vec<StudioPostRow> {
+        let modifiers = |post: &crate::domain::Post| post.extras.studio.as_ref().map_or(0, |studio| studio.stack.modifiers.len());
+        let mut posts: Vec<_> = self.current_network_posts().filter(|post| !post.is_locked()).collect();
+        posts.sort_by_key(|post| (std::cmp::Reverse(modifiers(post) > 0), std::cmp::Reverse(post.created_at)));
+        let row = |post: &crate::domain::Post| StudioPostRow { id: post.id.clone(), excerpt: crate::domain::graph::excerpt(&post.content, EXCERPT_CHARS), modifiers: modifiers(post) };
+        posts.into_iter().take(limit).map(row).collect()
+    }
+
     /// The studio of post `id` (empty when it has none).
     pub fn text_studio(&self, id: &PostId) -> TextStudio {
         self.get_post(id).and_then(|post| post.extras.studio.as_deref().cloned()).unwrap_or_default()

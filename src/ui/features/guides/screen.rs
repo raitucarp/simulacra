@@ -65,6 +65,7 @@ guide_screens! {
     Workspaces => "workspaces", GuideArt::Guide(GuideKey::Workspaces), [I::LayoutGrid, I::Pencil, I::Plus]; // the title bar's workspaces
     Publish => "publish", GuideArt::Guide(GuideKey::Publish), [I::Library, I::ListOrdered, I::Rocket]; // publications
     Frames => "frames", GuideArt::Guide(GuideKey::Frames), [I::LayoutGrid, I::PenLine, I::Sparkles]; // frames
+    Alchemy => "alchemy", GuideArt::Guide(GuideKey::Alchemy), [I::FlaskConical, I::Spline, I::Sparkles]; // alchemy
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 
@@ -91,8 +92,8 @@ impl GuideScreen {
             NavigationTab::Tasks => Self::Tasks,
             NavigationTab::Search => Self::Search,
             NavigationTab::Rules => Self::Rules,
-            NavigationTab::Canvas => Self::Canvas,
-            NavigationTab::Publications => Self::Publish,
+            NavigationTab::Alchemy => Self::Alchemy,
+            NavigationTab::Publications => Self::Publish, NavigationTab::TextStudio => Self::TextStudio, NavigationTab::Canvas => Self::Canvas,
             _ => return None,
         })
     }

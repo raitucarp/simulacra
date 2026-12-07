@@ -96,7 +96,7 @@ pub struct AppView {
     /// If-then posts: the Rules screen's tab and the rule being written.
     pub rules: super::rules_host::RulesHost, pub publish: super::publish_host::PublishHost, pub studio: super::studio_host::StudioHost, // publications; the Text studio panel
     /// Frames: the open board and the gallery.
-    pub frames: super::frames_host::FramesHost,
+    pub frames: super::frames_host::FramesHost, pub alchemy: Option<super::alchemy_host::AlchemyHost>, // frames; alchemy (made when its place first opens)
     /// Q4: the Search page, made when it first opens.
     pub search: Option<super::search_host::SearchHost>,
     pub canvas: Option<super::canvas_host::CanvasHost>, // research canvases: the screen, made when it first opens

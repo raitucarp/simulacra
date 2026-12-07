@@ -43,10 +43,12 @@ fn shown(ids: &[CommandId], journey: bool) -> Vec<CommandId> {
 }
 
 fn go(journey: bool) -> Submenu {
-    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks, C::GoRules, C::GoPublications];
+    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena];
+    let making = [C::GoTasks, C::GoRules, C::GoPublications, C::GoTextStudio];
     let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
         .section(named("menus.app.places", &places))
+        .section(named("palette.category.create", &making))
         .section(named("palette.category.practice", &practice))
         .section(section(Some("menus.app.lists"), &[C::OpenInbox, C::OpenCollection, C::ScheduledPosts, C::OpenQuestions]))
         .section(section(Some("menus.app.switch"), &[C::SwitchNetwork, C::SwitchPersona]))
@@ -69,6 +71,7 @@ fn tools(journey: bool) -> Submenu {
         .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas, C::GoCanvas]).entry(frames()))
         .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]))
         .section(section(Some("nav.rules"), &[C::NewRule, C::PauseRules]))
+        .section(section(Some("nav.alchemy"), &[C::GoAlchemy, C::NewAlchemy])) // the node editor for text
         .section(section(Some("palette.category.journey"), &journey_tools)); // WS4
     submenu("app.tools", "menus.app.tools", LucideIcon::Puzzle, spec)
 }

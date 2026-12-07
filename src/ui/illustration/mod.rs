@@ -31,7 +31,7 @@ mod keys;
 mod guide_keys; // after `keys`, whose macro it uses
 mod canvas_keys; // research canvases
 mod conjure_keys; // agent from a description
-mod publish_keys; // publications
+mod publish_keys; mod alchemy_keys; // publications; alchemy
 mod frame_keys; // frames
 pub mod pack; // WS5
 pub mod photo;
@@ -45,7 +45,7 @@ pub use element::Illustration;
 pub use canvas_keys::{CanvasArt, LinkArt};
 pub use guide_keys::{GuideKey, RecipeArt, StudioArt, WorkspaceArt};
 pub use conjure_keys::ConjureArt;
-pub use frame_keys::{FrameArt, FramePartArt}; pub use publish_keys::{FormatArt, PublishArt};
+pub use frame_keys::{FrameArt, FramePartArt}; pub use publish_keys::{FormatArt, PublishArt}; pub use alchemy_keys::AlchemyArt;
 pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 pub use pack::{active_pack_id, configure_packs, set_active_pack, RasterPack};

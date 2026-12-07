@@ -49,6 +49,8 @@ impl AppView {
             self.open_search_page(window, cx); // Q4
         } else if tab == NavigationTab::Canvas {
             self.open_canvas_page(window, cx); // research canvases
+        } else if tab == NavigationTab::Alchemy {
+            self.alchemy_panel(window, cx);
         } else if tab == NavigationTab::Docs {
             self.focus_docs(window, cx); // WS6
         } else if tab == NavigationTab::MindGraph {

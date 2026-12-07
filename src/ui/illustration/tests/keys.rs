@@ -27,6 +27,7 @@ fn every_typed_key_maps_to_an_existing_asset_and_back() {
     check(RecipeArt::ALL, RecipeArt::path, "rules");
     check(CanvasArt::ALL, CanvasArt::path, "canvas");
     check(LinkArt::ALL, LinkArt::path, "canvas_links");
+    check(super::super::AlchemyArt::ALL, super::super::AlchemyArt::path, "alchemy");
     check(ConjureArt::ALL, ConjureArt::path, "conjure");
     check(StudioArt::ALL, StudioArt::path, "studio");
     check(WorkspaceArt::ALL, WorkspaceArt::path, "workspaces");

@@ -22,8 +22,9 @@ fn prompt_lists_every_allowed_key_and_option() {
         }
     }
     assert!(prompt.contains("openness") && prompt.contains("age") && prompt.contains("100"));
-    assert!(!prompt.contains("assembly_strategy"), "Grimoire fields are not described");
-    assert!(!prompt.contains("prompt_template"));
+    assert!(prompt.contains("- assembly_strategy:") && prompt.contains("prompt_template"), "the Grimoire is described too");
+    assert!(prompt.contains("active_hours_start") && prompt.contains("inject_network_grounding"), "hours and switches");
+    assert!(!prompt.contains("- handle") && !prompt.contains("avatar_initial"), "both follow the name");
 }
 
 #[test]
@@ -48,12 +49,13 @@ fn sloppy_replies_keep_the_good_parts_and_warn_about_the_rest() {
     assert!(!patch.edits.iter().any(|e| e.path() == "bio"), "empty text is ignored");
     let w = &patch.warnings;
     assert!(w.contains(&PatchWarning::UnknownField("favorite_color".into())));
-    assert!(w.contains(&PatchWarning::UnknownField("assembly_strategy".into())), "Grimoire is off limits");
+    let custom = TraitValue::AssemblyStrategy(crate::domain::PromptAssemblyStrategy::CustomTemplate);
+    assert!(patch.edits.contains(&DraftEdit::Trait(custom)), "the Grimoire is fillable");
     assert!(w.contains(&PatchWarning::InvalidOption { field: TraitField::Mbti, value: "XYZW".into() }));
     assert!(w.contains(&PatchWarning::WrongType("temperament".into())));
     assert!(w.iter().any(|x| matches!(x, PatchWarning::OutOfRange { field, .. } if field == "openness")));
     assert!(w.iter().any(|x| matches!(x, PatchWarning::OutOfRange { field, .. } if field == "age")));
-    assert_eq!(w.len(), 6);
+    assert_eq!(w.len(), 5);
     assert_eq!(w[0].message_key(), format!("forge.describe.{}", w[0].key()));
 }
 

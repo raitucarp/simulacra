@@ -27,7 +27,7 @@ impl AppView {
             E::ReplyInMargin(_) | E::PickPassage(_) | E::SubmitMargin | E::CloseMargin => self.on_margin_event(event, window, cx), // N2
             E::SetGarden(id, maturity) => self.set_garden(&id, maturity, window, cx), // N3
             E::ShowDepth(..) | E::RenderDepth(..) => self.on_depth_event(event, window, cx), // N5
-            E::Branch(event) => self.on_branch_event(event, window, cx), // N6
+            E::Branch(event) => self.on_branch_event(event, window, cx), E::DesignAgent(id) => self.open_conjure_for_post(&id, window, cx), // N6; agent from a description
             E::Quote(event) => self.on_quote_event(event, window, cx), // N7
             E::SetAudience(id, audience) => self.set_audience(&id, audience, window, cx), // N8
             E::Question(event) => self.on_question_event(event, window, cx), // N9

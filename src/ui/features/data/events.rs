@@ -127,7 +127,7 @@ pub enum DataEvent {
     ShowDepth(PostId, Option<crate::domain::post::depth::Depth>),
     RenderDepth(PostId, crate::domain::post::depth::Depth),
     /// N6: the what-if branch sheet.
-    Branch(super::branch_sheet::BranchEvent),
+    Branch(super::branch_sheet::BranchEvent), DesignAgent(PostId), // and "Design an agent who would answer this…"
     /// N7: the quote sheet, and re-pinning a quote.
     Quote(super::quote_sheet::QuoteEvent),
     /// N8: who may read the post (`None`: everyone).

@@ -22,7 +22,7 @@ fn the_new_menu_is_sectioned_and_reaches_every_creation_command() {
     let spec = new_menu_spec();
     assert_tidy("New", &spec);
     assert_eq!(spec.sections.len(), 4, "Write, Capture, Import, Create");
-    let creation = [CommandId::NewThread, CommandId::NewNote, CommandId::NewVoiceNote, CommandId::NewDrawing, CommandId::ImportFile, CommandId::NewAgent, CommandId::NewJournalEntry, CommandId::LogMood, CommandId::NewTimeCapsule, CommandId::NewDebate, CommandId::NewThoughtExperiment, CommandId::NewConnectionMap, CommandId::CreateNetwork];
+    let creation = [CommandId::NewThread, CommandId::NewNote, CommandId::NewVoiceNote, CommandId::NewDrawing, CommandId::ImportFile, CommandId::NewAgent, CommandId::NewAgentFromDescription, CommandId::NewJournalEntry, CommandId::LogMood, CommandId::NewTimeCapsule, CommandId::NewDebate, CommandId::NewThoughtExperiment, CommandId::NewConnectionMap, CommandId::CreateNetwork];
     for id in creation {
         assert!(spec.reaches(&command(id)), "{id:?} is not in the New menu");
         assert!(spec.item(&command(id)).is_some_and(|item| item.action.is_some()), "{id:?} shows its shortcut");

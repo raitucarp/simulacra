@@ -1,11 +1,12 @@
 //! A piece on a board: its first line and who wrote it (a link mark on a linked post), the
-//! selected one outlined. Clicking shows its thread in the inspector; its "…" menu moves it,
-//! turns it into a to-do or takes it off the board.
+//! selected one outlined. Clicking shows its thread in the inspector; dragging it onto another
+//! place moves it; its "…" menu moves it, turns it into a to-do or takes it off the board.
 
 use super::board::{BoardView, PieceView};
+use super::drag::DraggedPiece;
 use super::{send, FrameEvent};
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::observed;
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::render_menu;
@@ -31,8 +32,9 @@ pub fn piece_card(piece: &PieceView, board: &BoardView<'_>, theme: &ThemeTokens)
     let text = div().text_size(theme.font_size_sm).line_height(relative(theme.line_height_body)).text_color(theme.text_primary).child(piece.text.clone());
     let words = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(text).child(byline(piece, theme));
     let hover = theme.hover_bg;
-    div()
-        .dev_id(dev_ids::item(dev_ids::FRAME_PIECE, piece.id.as_str()))
+    let dragged = DraggedPiece { frame: board.frame.clone(), piece: piece.id.clone(), from: piece.place.clone(), text: piece.text.clone(), theme: theme.clone() };
+    let card = div()
+        .id(dev_ids::item(dev_ids::FRAME_PIECE, piece.id.as_str()))
         .w_full()
         .p(theme.spacing_sm)
         .rounded(theme.radius_sm)
@@ -46,5 +48,6 @@ pub fn piece_card(piece: &PieceView, board: &BoardView<'_>, theme: &ThemeTokens)
         .items_start()
         .gap(theme.inline_gap)
         .child(words)
-        .child(menu_button(piece, board))
+        .child(menu_button(piece, board));
+    observed(card.on_drag(dragged, |dragged, _, _, cx| cx.new(|_| dragged.clone())))
 }

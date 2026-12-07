@@ -6,6 +6,7 @@
 //! To add a tool's places: write a `static` list below and return it from [`regions`].
 
 use super::place::{Place, Quadrant, Region};
+use super::grid_tools;
 use super::levels::places as levels;
 use super::tool::{Shape, ToolKey};
 
@@ -24,6 +25,10 @@ pub fn regions(tool: ToolKey) -> &'static [Region] {
         ToolKey::SixHats => &super::views_tools::SIX_HATS_PLACES,
         ToolKey::DecisionMatrix => &super::views_tools::DECISION_MATRIX_PLACES,
         ToolKey::ZwickyBox => &super::views_tools::ZWICKY_BOX_PLACES,
+        ToolKey::ImpactEffort => &grid_tools::IMPACT_EFFORT,
+        ToolKey::HardChoice => &grid_tools::HARD_CHOICE,
+        ToolKey::SpeedOrQuality => &grid_tools::SPEED_OR_QUALITY,
+        ToolKey::Cynefin => &grid_tools::CYNEFIN,
         ToolKey::LadderOfInference => &levels::LADDER_OF_INFERENCE,
         ToolKey::AbstractionLadder => &levels::ABSTRACTION_LADDER,
         ToolKey::Iceberg => &levels::ICEBERG,

@@ -5,6 +5,7 @@
 //! To add a tool's prompts: a `const` [`ToolPrompt`] below, returned from [`tool_prompt`],
 //! with one ask per region key of `regions.rs`.
 
+use super::grid_tools;
 use super::levels::prompts as levels;
 use super::regions::region_at;
 use super::place::Place;
@@ -49,6 +50,10 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
         ToolKey::SixHats => Some(&super::views_tools::SIX_HATS),
         ToolKey::DecisionMatrix => Some(&super::views_tools::DECISION_MATRIX),
         ToolKey::ZwickyBox => Some(&super::views_tools::ZWICKY_BOX),
+        ToolKey::ImpactEffort => Some(&grid_tools::IMPACT_EFFORT_PROMPT),
+        ToolKey::HardChoice => Some(&grid_tools::HARD_CHOICE_PROMPT),
+        ToolKey::SpeedOrQuality => Some(&grid_tools::SPEED_OR_QUALITY_PROMPT),
+        ToolKey::Cynefin => Some(&grid_tools::CYNEFIN_PROMPT),
         ToolKey::LadderOfInference => Some(&levels::LADDER_OF_INFERENCE),
         ToolKey::AbstractionLadder => Some(&levels::ABSTRACTION_LADDER),
         ToolKey::Iceberg => Some(&levels::ICEBERG),

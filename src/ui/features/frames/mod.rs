@@ -13,6 +13,7 @@ pub mod board;
 pub mod card;
 pub mod commands;
 pub mod conflict;
+pub mod drag;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
@@ -28,6 +29,8 @@ pub mod steps;
 #[cfg(test)]
 mod steps_tests;
 pub mod table;
+#[cfg(test)]
+mod grid_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

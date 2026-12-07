@@ -12,8 +12,11 @@
 //! - [`levels`]: the levels tools, and the order agents fill their levels in.
 //!
 //! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
-//! any) in `outputs.rs`, then add it to [`READY`]. The UI side is in `ui/features/frames`.
+//! any) in `outputs.rs`, then add it to [`READY`]. A family keeps its places and prompts in a
+//! file of its own (as `grid_tools.rs`), so `regions.rs` and `prompts.rs` only route to them.
+//! The UI side is in `ui/features/frames`.
 
+mod grid_tools;
 pub mod levels;
 pub mod matrix;
 pub mod outputs;
@@ -27,6 +30,8 @@ pub mod tool;
 pub mod views_tools;
 pub mod zwicky;
 
+#[cfg(test)]
+mod grid_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

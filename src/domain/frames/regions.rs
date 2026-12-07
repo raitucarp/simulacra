@@ -5,6 +5,7 @@
 
 use super::place::{Place, Quadrant, Region};
 use super::grid_tools;
+use super::levels::places as levels;
 use super::tool::ToolKey;
 
 /// Eisenhower: urgent on the left, important on top.
@@ -23,6 +24,11 @@ pub fn regions(tool: ToolKey) -> &'static [Region] {
         ToolKey::HardChoice => &grid_tools::HARD_CHOICE,
         ToolKey::SpeedOrQuality => &grid_tools::SPEED_OR_QUALITY,
         ToolKey::Cynefin => &grid_tools::CYNEFIN,
+        ToolKey::LadderOfInference => &levels::LADDER_OF_INFERENCE,
+        ToolKey::AbstractionLadder => &levels::ABSTRACTION_LADDER,
+        ToolKey::Iceberg => &levels::ICEBERG,
+        ToolKey::MintoPyramid => &levels::MINTO_PYRAMID,
+        ToolKey::SecondOrder => &levels::SECOND_ORDER,
         ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::regions(tool),
         _ => &[],
     }

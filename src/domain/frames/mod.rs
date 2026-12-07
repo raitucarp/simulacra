@@ -6,7 +6,8 @@
 //! - [`tool`]: the 25 tools, each with its [`Family`] and [`Shape`], and which are [`READY`];
 //! - [`place`]: where a piece sits; [`regions`]: each tool's fixed places;
 //! - [`spec`]: what a frame post stores; [`prompts`]: what agents are told;
-//! - [`outputs`]: what a piece can become.
+//! - [`outputs`]: what a piece can become;
+//! - [`levels`]: the levels tools, and the order agents fill their levels in.
 //!
 //! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
 //! any) in `outputs.rs`, then add it to [`READY`]. A family keeps its places and prompts in a
@@ -14,6 +15,7 @@
 //! The UI side is in `ui/features/frames`.
 
 mod grid_tools;
+pub mod levels;
 pub mod outputs;
 pub mod place;
 pub mod prompts;
@@ -27,6 +29,7 @@ mod grid_tests;
 #[cfg(test)]
 mod tests;
 
+pub use levels::{fill_order, levels_so_far, places_to_ask, Level};
 pub use outputs::{output_of, todo_line, PieceOutput};
 pub use place::{Place, Quadrant, Region, Slot};
 pub use prompts::{fill_in_line, tool_prompt, ToolPrompt, PIECE_WORDS};

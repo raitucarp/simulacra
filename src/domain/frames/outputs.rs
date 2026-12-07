@@ -22,6 +22,9 @@ pub fn output_of(tool: ToolKey, place: &Place) -> Option<PieceOutput> {
     if let Place::Step(_) = place {
         return super::steps::output_of(tool, place);
     }
+    if let (ToolKey::LadderOfInference, Place::Rung(0)) | (ToolKey::AbstractionLadder, Place::Rung(4)) = (tool, place) {
+        return Some(PieceOutput::Todo { due: None });
+    }
     let Place::Quadrant(quadrant) = place else { return None };
     let due = |due| Some(PieceOutput::Todo { due: Some(due) });
     use Quadrant::{BottomLeft as BL, BottomRight as BR, TopLeft as TL, TopRight as TR};

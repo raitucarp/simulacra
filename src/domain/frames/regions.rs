@@ -24,6 +24,7 @@ pub fn regions(tool: ToolKey) -> &'static [Region] {
         ToolKey::Iceberg => &levels::ICEBERG,
         ToolKey::MintoPyramid => &levels::MINTO_PYRAMID,
         ToolKey::SecondOrder => &levels::SECOND_ORDER,
+        ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::regions(tool),
         _ => &[],
     }
 }

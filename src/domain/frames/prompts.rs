@@ -51,6 +51,7 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
         ToolKey::Iceberg => Some(&levels::ICEBERG),
         ToolKey::MintoPyramid => Some(&levels::MINTO_PYRAMID),
         ToolKey::SecondOrder => Some(&levels::SECOND_ORDER),
+        ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::tool_prompt(tool),
         _ => None,
     }
 }

@@ -18,15 +18,17 @@ pub mod place;
 pub mod prompts;
 pub mod regions;
 pub mod spec;
+pub mod steps;
 pub mod tool;
 
 #[cfg(test)]
 mod tests;
 
-pub use levels::{fill_order, places_to_ask, so_far_line, Level};
+pub use levels::{fill_order, levels_so_far, places_to_ask, Level};
 pub use outputs::{output_of, todo_line, PieceOutput};
 pub use place::{Place, Quadrant, Region, Slot};
 pub use prompts::{fill_in_line, tool_prompt, ToolPrompt, PIECE_WORDS};
 pub use regions::{move_targets, region_at, regions};
 pub use spec::{spec_from_json, FrameLink, FrameSpec};
+pub use steps::{draft_of, next_step, so_far_line};
 pub use tool::{Family, Shape, ToolKey, READY};

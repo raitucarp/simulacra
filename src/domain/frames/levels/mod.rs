@@ -73,17 +73,17 @@ pub fn places_to_ask(tool: ToolKey, count: impl Fn(&Place) -> usize) -> Vec<Plac
 }
 
 fn quoted<'a>(place: &Place, pieces: &'a [(Place, String)]) -> Vec<&'a str> {
-    pieces.iter().filter(|(at, _)| at == place).map(|(_, text)| text.trim()).filter(|text| !text.is_empty()).take(QUOTED_PER_LEVEL).collect()
+    pieces.iter().filter(|(at, _)| at == place).filter_map(|(_, text)| text.lines().map(str::trim).find(|line| !line.is_empty())).take(QUOTED_PER_LEVEL).collect()
 }
 
 fn quote(texts: &[&str]) -> String {
     texts.iter().map(|text| format!("\"{text}\"")).collect::<Vec<_>>().join("; ")
 }
 
-/// What an agent filling `place` of a levels tool is shown of the frame so far: the pieces of
-/// the levels before it, in order, and those already at its own level (so it adds a different
-/// one). `None` for other tools, or when nothing is there yet.
-pub fn so_far_line(tool: ToolKey, place: &Place, pieces: &[(Place, String)]) -> Option<String> {
+/// What an agent filling `place` of a levels tool is shown of the frame so far (the first line
+/// of each piece): the pieces of the levels before it, in order, and those already at its own
+/// level (so it adds a different one). `None` for other tools, or when nothing is there yet.
+pub fn levels_so_far(tool: ToolKey, place: &Place, pieces: &[(Place, String)]) -> Option<String> {
     let order = fill_order(tool);
     let here = order.iter().position(|level| place_of(tool, level.key).as_ref() == Some(place))?;
     let earlier: Vec<String> = order[..here]

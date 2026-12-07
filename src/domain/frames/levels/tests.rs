@@ -58,12 +58,12 @@ fn fill_in_asks_for_the_next_level_only() {
 #[test]
 fn an_agent_sees_the_levels_before_its_own_and_its_siblings() {
     let pieces = vec![(Place::Rung(0), "Hire a second designer".to_string()), (Place::Rung(1), "Reviews wait a week".to_string()), (Place::Rung(2), "Unrelated".to_string())];
-    let line = so_far_line(ToolKey::MintoPyramid, &Place::Rung(1), &pieces).unwrap();
+    let line = levels_so_far(ToolKey::MintoPyramid, &Place::Rung(1), &pieces).unwrap();
     assert!(line.contains("The answer: \"Hire a second designer\".") && line.contains("write a different one: \"Reviews wait a week\""), "{line}");
     assert!(!line.contains("Unrelated"), "later levels are not shown");
-    assert_eq!(so_far_line(ToolKey::MintoPyramid, &Place::Rung(0), &[]), None);
-    assert_eq!(so_far_line(ToolKey::Eisenhower, &Place::Rung(0), &pieces), None);
-    let ladder = so_far_line(ToolKey::AbstractionLadder, &Place::Rung(4), &[(Place::Rung(2), "How might we ship sooner?".into())]).unwrap();
+    assert_eq!(levels_so_far(ToolKey::MintoPyramid, &Place::Rung(0), &[]), None);
+    assert_eq!(levels_so_far(ToolKey::Eisenhower, &Place::Rung(0), &pieces), None);
+    let ladder = levels_so_far(ToolKey::AbstractionLadder, &Place::Rung(4), &[(Place::Rung(2), "How might we ship sooner?".into())]).unwrap();
     assert!(ladder.contains("The problem: \"How might we ship sooner?\""), "{ladder}");
 }
 

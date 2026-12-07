@@ -43,3 +43,13 @@ fn a_levels_frame_shows_the_agent_the_levels_so_far() {
     let prompt = job.user_prompt(&agent());
     assert!(prompt.contains("Minto pyramid") && prompt.contains("supports the answer") && prompt.ends_with(&so_far), "{prompt}");
 }
+
+#[test]
+fn a_step_is_asked_after_what_the_steps_before_it_hold() {
+    let so_far = "Build on what the steps before it hold, in order:\n- Observe: \"Sign-ups fell.\"".to_string();
+    let kind = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(1), so_far: so_far.clone() };
+    let prompt = kind.user_prompt(&agent());
+    assert!(prompt.contains("OODA loop") && prompt.ends_with(&so_far), "{prompt}");
+    let first = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(0), so_far: String::new() };
+    assert!(!first.user_prompt(&agent()).ends_with("\n\n"), "nothing is added before the first step");
+}

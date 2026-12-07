@@ -12,6 +12,9 @@ use super::tool::ToolKey;
 pub enum PieceOutput {
     /// A to-do, due on this phrase of the to-do syntax (`today`, `next week`), or undated.
     Todo { due: Option<&'static str> },
+    /// A reply drafted from every step of the frame (see [`super::steps::draft_of`]), opened in
+    /// the composer to read over before it is posted.
+    Reply,
 }
 
 /// What a piece of `tool` at `place` can become, if anything.
@@ -20,6 +23,7 @@ pub fn output_of(tool: ToolKey, place: &Place) -> Option<PieceOutput> {
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopLeft)) => Some(PieceOutput::Todo { due: Some("today") }),
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopRight)) => Some(PieceOutput::Todo { due: Some("next-week") }),
         (ToolKey::LadderOfInference, Place::Rung(0)) | (ToolKey::AbstractionLadder, Place::Rung(4)) => Some(PieceOutput::Todo { due: None }),
+        (_, Place::Step(_)) => super::steps::output_of(tool, place),
         _ => None,
     }
 }

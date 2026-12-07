@@ -12,6 +12,7 @@ pub mod art;
 pub mod board;
 pub mod card;
 pub mod commands;
+pub mod conflict;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
@@ -21,6 +22,9 @@ pub mod piece;
 pub mod post_menu;
 pub mod shape;
 pub mod slot;
+pub mod steps;
+#[cfg(test)]
+mod steps_tests;
 #[cfg(test)]
 mod tests;
 
@@ -59,6 +63,8 @@ pub enum FrameEvent {
     Link { frame: PostId, post: PostId, place: Place },
     /// Turns a piece into a to-do.
     Todo { frame: PostId, piece: PostId },
+    /// Opens the composer on the reply a piece drafts (an SBI frame's feedback).
+    Draft { frame: PostId, piece: PostId },
     /// Asks agents to fill the frame in (`None`: every place) or one place.
     AskAgents { frame: PostId, place: Option<Place> },
 }

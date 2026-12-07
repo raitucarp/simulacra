@@ -60,7 +60,7 @@ impl CommandId {
             C::GoTimeline | C::GoKnowledge | C::GoAgents | C::GoPersonas | C::GoMindGraph | C::GoReview | C::GoInsights | C::GoJournal | C::GoArena | C::GoTasks | C::GoRules | C::GoPublications | C::GoAlchemy | C::GoTextStudio | C::GoCanvas | C::GoVersions | C::GoSearch | C::GoJourney => K::Navigate,
             C::OpenInbox | C::OpenCollection | C::ScheduledPosts | C::SwitchNetwork | C::SwitchPersona | C::ToggleSidebar | C::ToggleRightSidebar | C::OpenPalette | C::OpenCommands | C::SemanticSearch => K::Navigate,
             C::NewThread | C::NewNote | C::NewVoiceNote | C::NewDrawing | C::ImportFile | C::NewAgent | C::NewAgentFromDescription | C::CreateNetwork | C::NewJournalEntry | C::NewTimeCapsule | C::NewRule | C::NewPublication | C::NewAlchemy => K::Create,
-            C::NewDebate | C::NewThoughtExperiment | C::NewConnectionMap | C::ImageIdeas | C::ThinkItThrough | C::FrameEisenhower | C::FrameImpactEffort | C::FrameHardChoice | C::FrameSpeedOrQuality | C::FrameCynefin => K::Create,
+            C::NewDebate | C::NewThoughtExperiment | C::NewConnectionMap | C::ImageIdeas | C::ThinkItThrough | C::FrameEisenhower | C::FrameProductiveThinking | C::FrameInversion | C::FrameSbi | C::FrameOodaLoop | C::FrameConflictResolution | C::FrameImpactEffort | C::FrameHardChoice | C::FrameSpeedOrQuality | C::FrameCynefin => K::Create,
             C::PinThread | C::BookmarkPost | C::FindSimilar | C::LearnPost | C::PostActions | C::ToggleOutline | C::ShowArgumentMap | C::DebateOpenThought | C::ExperimentOpenThought => K::Post,
             C::ResolveDuePredictions | C::OpenQuestions | C::SymbolKey => K::Thinking,
             C::LogMood | C::StartFocus | C::MigrationReview => K::Practice,

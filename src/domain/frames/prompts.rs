@@ -50,6 +50,7 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
         ToolKey::HardChoice => Some(&grid_tools::HARD_CHOICE_PROMPT),
         ToolKey::SpeedOrQuality => Some(&grid_tools::SPEED_OR_QUALITY_PROMPT),
         ToolKey::Cynefin => Some(&grid_tools::CYNEFIN_PROMPT),
+        ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::tool_prompt(tool),
         _ => None,
     }
 }

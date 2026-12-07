@@ -23,6 +23,7 @@ pub fn regions(tool: ToolKey) -> &'static [Region] {
         ToolKey::HardChoice => &grid_tools::HARD_CHOICE,
         ToolKey::SpeedOrQuality => &grid_tools::SPEED_OR_QUALITY,
         ToolKey::Cynefin => &grid_tools::CYNEFIN,
+        ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::regions(tool),
         _ => &[],
     }
 }

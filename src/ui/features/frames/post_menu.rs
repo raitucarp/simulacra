@@ -27,8 +27,8 @@ pub fn frame_facts(post: &Post, state: &AppState) -> Option<FrameFacts> {
     }
     let (frame, place) = state.frame_of_piece(post)?;
     let tool = state.frame(&frame)?.1.tool;
-    let to_do = output_of(tool, &place).is_some();
-    Some(FrameFacts::Piece(PieceTarget { frame, tool, piece: post.id.clone(), place, to_do }))
+    let output = output_of(tool, &place);
+    Some(FrameFacts::Piece(PieceTarget { frame, tool, piece: post.id.clone(), place, output }))
 }
 
 fn item(id: impl Into<gpui_kit::SharedString>, key: &str, icon: LucideIcon, event: FrameEvent, on_event: &DataAction) -> MenuItem {

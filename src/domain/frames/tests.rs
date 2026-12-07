@@ -23,7 +23,9 @@ fn every_ready_tool_has_places_and_a_prompt_for_each() {
             assert!(fill_in_line(*tool, "What first?", &region.place).is_some_and(|line| line.contains("What first?")));
         }
     }
-    assert!(ToolKey::Eisenhower.is_ready() && ToolKey::ready_in(Family::Decide).all(|tool| tool.family() == Family::Decide));
+    assert!(ToolKey::Eisenhower.is_ready());
+    let decide: Vec<ToolKey> = ToolKey::ready_in(Family::Decide).collect();
+    assert!(decide.first() == Some(&ToolKey::Eisenhower) && decide.iter().all(|tool| tool.family() == Family::Decide && tool.is_ready()), "{decide:?}");
 }
 
 #[test]

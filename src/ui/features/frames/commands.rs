@@ -15,6 +15,11 @@ pub const TOOL_COMMANDS: &[(CommandId, ToolKey)] = &[
     (CommandId::FrameHardChoice, ToolKey::HardChoice),
     (CommandId::FrameSpeedOrQuality, ToolKey::SpeedOrQuality),
     (CommandId::FrameCynefin, ToolKey::Cynefin),
+    (CommandId::FrameProductiveThinking, ToolKey::ProductiveThinking),
+    (CommandId::FrameInversion, ToolKey::Inversion),
+    (CommandId::FrameSbi, ToolKey::Sbi),
+    (CommandId::FrameOodaLoop, ToolKey::OodaLoop),
+    (CommandId::FrameConflictResolution, ToolKey::ConflictResolution),
 ];
 
 /// The tool `id` starts, if it is a tool command.

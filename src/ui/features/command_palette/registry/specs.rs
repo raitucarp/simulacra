@@ -72,7 +72,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     screen(C::GoAlchemy, I::FlaskConical), action(C::NewAlchemy, I::FlaskConical, Ready), // alchemy
     screen(C::GoPublications, I::Library), action(C::NewPublication, I::BookOpen, Ready), screen(C::GoTextStudio, I::Layers), screen(C::GoCanvas, I::Map), // publications; the Text studio place; research canvases
     screen(C::GoVersions, I::RotateCcwClock), // immutable posts
-    action(C::ThinkItThrough, I::LayoutGrid, Ready), action(C::FrameEisenhower, I::LayoutGrid, Ready), action(C::FrameImpactEffort, I::LayoutGrid, Ready), action(C::FrameHardChoice, I::LayoutGrid, Ready), action(C::FrameSpeedOrQuality, I::LayoutGrid, Ready), action(C::FrameCynefin, I::LayoutGrid, Ready), // frames
+    action(C::ThinkItThrough, I::LayoutGrid, Ready), action(C::FrameEisenhower, I::LayoutGrid, Ready), action(C::FrameProductiveThinking, I::LayoutGrid, Ready), action(C::FrameInversion, I::LayoutGrid, Ready), action(C::FrameSbi, I::LayoutGrid, Ready), action(C::FrameOodaLoop, I::LayoutGrid, Ready), action(C::FrameConflictResolution, I::LayoutGrid, Ready), action(C::FrameImpactEffort, I::LayoutGrid, Ready), action(C::FrameHardChoice, I::LayoutGrid, Ready), action(C::FrameSpeedOrQuality, I::LayoutGrid, Ready), action(C::FrameCynefin, I::LayoutGrid, Ready), // frames
     screen(C::GoSearch, I::Search), // Q4
     action(C::NewThread, I::MessageSquarePlus, Ready),
     action(C::NewNote, I::StickyNote, Ready),

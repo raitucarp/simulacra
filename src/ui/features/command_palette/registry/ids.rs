@@ -101,7 +101,7 @@ command_ids! {
     GoTasks => "go_tasks",
     GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", GoVersions => "go_versions", // if-then posts; immutable posts
     GoAlchemy => "go_alchemy", NewAlchemy => "new_alchemy", GoPublications => "go_publications", NewPublication => "new_publication", GoTextStudio => "go_text_studio", GoCanvas => "go_canvas", // alchemy: the bench and its recipes; publications; the Text studio place; research canvases
-    ThinkItThrough => "think_it_through", FrameEisenhower => "frame_eisenhower", FrameImpactEffort => "frame_impact_effort", FrameHardChoice => "frame_hard_choice", FrameSpeedOrQuality => "frame_speed_or_quality", FrameCynefin => "frame_cynefin", // frames: the gallery, then one command per ready tool
+    ThinkItThrough => "think_it_through", FrameEisenhower => "frame_eisenhower", FrameProductiveThinking => "frame_productive_thinking", FrameInversion => "frame_inversion", FrameSbi => "frame_sbi", FrameOodaLoop => "frame_ooda_loop", FrameConflictResolution => "frame_conflict_resolution", FrameImpactEffort => "frame_impact_effort", FrameHardChoice => "frame_hard_choice", FrameSpeedOrQuality => "frame_speed_or_quality", FrameCynefin => "frame_cynefin", // frames: the gallery, then one command per ready tool
     /// Q4: the Search page.
     GoSearch => "go_search",
     NewDebate => "new_debate",

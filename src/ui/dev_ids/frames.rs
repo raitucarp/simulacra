@@ -23,3 +23,6 @@ pub const FRAME_GALLERY_CARD: &str = "frame-gallery-card";
 pub const FRAME_GALLERY_CLOSE: &str = "frame-gallery-close";
 pub const FRAME_GALLERY_BACK: &str = "frame-gallery-back";
 pub const FRAME_GALLERY_START: &str = "frame-gallery-start";
+/// A step of a step-flow board (suffixed with its region key) and the "you are here" mark.
+pub const FRAME_STEP: &str = "frame-step";
+pub const FRAME_STEP_HERE: &str = "frame-step-here";

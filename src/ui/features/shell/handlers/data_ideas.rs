@@ -30,12 +30,15 @@ impl AppView {
         if let Some(dialog) = &sheets.quote {
             return Some((render_quote_sheet(dialog, on_event, theme), DataEvent::Quote(QuoteEvent::Close)));
         }
+        if let Some(found) = self.property_overlay(on_event.clone()) {
+            return Some(found); // post properties
+        }
         self.thought_overlay(on_event) // N16–N20
     }
 
     /// What every card's menu shares this render.
     pub(in crate::ui::features::shell) fn idea_source(&self) -> IdeaSource {
-        IdeaSource { agents: self.state.audience_agents(), series: self.state.series_listings().into_iter().map(|listing| listing.title).collect(), playing: self.data.ideas.playing.as_ref().map(|playing| playing.post.clone()), transcribing: self.data.ideas.transcribing.clone(), rechecking: self.data.ideas.rechecking.clone(), rechecks: self.data.ideas.rechecks.clone(), glossary: std::rc::Rc::new(self.state.glossary()), translated: self.data.ideas.thoughts.translated.clone(), translating: self.data.ideas.thoughts.translating.clone(), study_language: self.state.preferences().learning.study_language.display_label().into_owned(), last_frame: self.last_frame(), publications: self.recent_publications(), canvases: self.state.canvases().into_iter().take(crate::ui::features::data::RECENT_CANVASES).map(|post| (post.id.clone(), crate::domain::post::readable_line(&post.content))).collect() }
+        IdeaSource { agents: self.state.audience_agents(), series: self.state.series_listings().into_iter().map(|listing| listing.title).collect(), playing: self.data.ideas.playing.as_ref().map(|playing| playing.post.clone()), transcribing: self.data.ideas.transcribing.clone(), rechecking: self.data.ideas.rechecking.clone(), rechecks: self.data.ideas.rechecks.clone(), glossary: std::rc::Rc::new(self.state.glossary()), translated: self.data.ideas.thoughts.translated.clone(), translating: self.data.ideas.thoughts.translating.clone(), study_language: self.state.preferences().learning.study_language.display_label().into_owned(), last_frame: self.last_frame(), publications: self.recent_publications(), properties: self.property_source(), canvases: self.state.canvases().into_iter().take(crate::ui::features::data::RECENT_CANVASES).map(|post| (post.id.clone(), crate::domain::post::readable_line(&post.content))).collect() }
     }
 
     /// Sets who may read the user's post `id` (`None`: everyone) and says what changed.

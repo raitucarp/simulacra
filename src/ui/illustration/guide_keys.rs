@@ -6,7 +6,7 @@ art_keys! {
     /// Scene of a visual guide ("How this works" cards, the tour, coach marks).
     GuideKey in "guides" as TraitCard {
         Timeline => "timeline", Saved => "saved", Forge => "forge", Insights => "insights", Tasks => "tasks",
-        Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood", Publish => "publish",
+        Search => "search", Compose => "compose", Views => "views", Heatmap => "heatmap", Mood => "mood", Publish => "publish", Properties => "properties",
         Timer => "timer", Grades => "grades", Filters => "filters", Schedule => "schedule", Rules => "rules", Frames => "frames", Workspaces => "workspaces", TextStudio => "text_studio",
         Canvas => "canvas", CanvasShelf => "canvas_shelf", CanvasConnect => "canvas_connect", CanvasArrange => "canvas_arrange", // research canvases
     }

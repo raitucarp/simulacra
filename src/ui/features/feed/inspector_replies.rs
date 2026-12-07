@@ -39,6 +39,7 @@ pub(crate) fn conversation_children(ctx: &InspectorContext<'_>, conversation: &C
         .collect();
     children.push(focused_card(ctx, conversation));
     children.extend(super::inspector_backlinks::render_backlinks(ctx, conversation.focused).map(IntoElement::into_any_element)); // N1
+    children.extend(crate::ui::features::properties::backlinks::render_properties_section(ctx.state, conversation.focused, ctx.callbacks.data.as_ref(), ctx.theme)); // post properties
     children.extend(super::inspector_margin::render_margin_notes(ctx, conversation.focused).map(IntoElement::into_any_element)); // N2
     children.extend(super::inspector_answers::render_question_answers(ctx, conversation.focused).map(IntoElement::into_any_element)); // N9
     children.extend(super::inspector_rules::render_rules(ctx, conversation.focused).map(IntoElement::into_any_element)); // if-then posts

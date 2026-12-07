@@ -34,7 +34,7 @@ mod replied; // V12
 mod review; // S16
 mod saved;
 mod scheduled; // Y4
-mod sheet;
+pub(crate) mod sheet;
 mod state_menu; // S7
 mod rules_menu; mod rule_marks; mod publish_menu; mod canvas_menu; // if-then posts; publications; research canvases
 pub use canvas_menu::RECENT_CANVASES;

@@ -59,7 +59,7 @@ impl MorphismKind {
             (EdgeKind::Quote, _) => Self::Quotes,
             (EdgeKind::Repost, _) => Self::Reposts,
             (EdgeKind::Wikilink, ObjectKind::Document) => Self::Cites,
-            (EdgeKind::Wikilink, _) => Self::Links,
+            (EdgeKind::Wikilink | EdgeKind::Property, _) => Self::Links, // a post property links two posts
             (EdgeKind::Hashtag, _) => Self::IsAbout,
             (EdgeKind::Mention, _) => Self::Mentions,
         }

@@ -35,12 +35,14 @@ pub struct IdeaSheets {
     pub distilling: Option<crate::domain::PostId>,
     /// N16–N20: their sheets.
     pub thoughts: super::thought_host::ThoughtSheets,
+    /// Post properties: their sheets.
+    pub properties: super::property_host::PropertySheets,
 }
 
 impl IdeaSheets {
     /// Whether one of them is open.
     pub fn any_open(&self) -> bool {
-        self.branch.is_some() || self.quote.is_some() || self.series.is_some() || self.voice.is_some() || self.ink.is_some() || self.correction.is_some() || self.thoughts.any_open()
+        self.branch.is_some() || self.quote.is_some() || self.series.is_some() || self.voice.is_some() || self.ink.is_some() || self.correction.is_some() || self.thoughts.any_open() || self.properties.any_open()
     }
 }
 
@@ -75,6 +77,8 @@ pub struct IdeaInputs {
     pub correction_reason: Entity<InputState>,
     /// N16–N20: their fields.
     pub thoughts: super::thought_host::ThoughtInputs,
+    /// Post properties: the picker's fields.
+    pub properties: super::property_host::PropertyInputs,
 }
 
 fn field(placeholder: &str, window: &mut Window, cx: &mut Context<AppView>) -> Entity<InputState> {
@@ -95,6 +99,7 @@ impl IdeaInputs {
             ink_caption: field("posts.ink.caption_placeholder", window, cx),
             correction_reason: field("posts.correction.reason_placeholder", window, cx),
             thoughts: super::thought_host::ThoughtInputs::new(window, cx),
+            properties: super::property_host::PropertyInputs::new(window, cx),
         }
     }
 
@@ -113,6 +118,7 @@ impl IdeaInputs {
         });
         let mut subscriptions = vec![search];
         subscriptions.extend(self.thoughts.subscribe(window, cx)); // N16–N20
+        subscriptions.extend(self.properties.subscribe(window, cx)); // post properties
         subscriptions
     }
 }

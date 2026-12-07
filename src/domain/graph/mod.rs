@@ -16,7 +16,7 @@ pub use build::GraphSource;
 pub use label::excerpt;
 
 use crate::domain::{PostId, ProfileId};
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 
 /// Category of a graph node.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -41,6 +41,8 @@ pub enum EdgeKind {
     Hashtag,
     Mention,
     Authored,
+    /// A post property (`source`, `next`, …), labelled with its key.
+    Property,
 }
 
 /// Identity of the entity behind a node.
@@ -86,6 +88,8 @@ pub struct GraphModel {
     nodes: Vec<GraphNode>,
     edges: Vec<GraphEdge>,
     index: HashMap<NodeRef, usize>,
+    /// The keys of the property edges, by (source, target), joined with commas.
+    labels: BTreeMap<(usize, usize), String>,
 }
 
 impl GraphModel {
@@ -103,6 +107,11 @@ impl GraphModel {
 
     pub fn edge_count(&self) -> usize {
         self.edges.len()
+    }
+
+    /// The label of a property edge (its keys); `None` for every other edge.
+    pub fn edge_label(&self, edge: &GraphEdge) -> Option<&str> {
+        (edge.kind == EdgeKind::Property).then(|| self.labels.get(&(edge.source, edge.target)).map(String::as_str)).flatten()
     }
 
     /// Number of nodes of `kind`.

@@ -18,6 +18,8 @@ pub(crate) struct PaintOptions {
     pub radius_range: (f32, f32),
     /// Whether focused nodes get text labels.
     pub labels: bool,
+    /// Whether property edges are drawn (and labelled).
+    pub property_edges: bool,
 }
 
 /// Hovered and selected node indices.
@@ -62,7 +64,7 @@ impl<'a> ScenePainter<'a> {
         };
         let mut lit = vec![false; count];
         lit[anchor] = true;
-        for edge in self.scene.model.edges() {
+        for edge in self.scene.model.edges().iter().filter(|edge| self.shows(edge)) {
             if edge.source == anchor || edge.target == anchor {
                 lit[edge.source] = true;
                 lit[edge.target] = true;
@@ -102,6 +104,7 @@ impl<'a> ScenePainter<'a> {
         }
         if self.options.labels {
             self.paint_labels(top, window, cx);
+            self.paint_edge_labels(window, cx);
         }
     }
 

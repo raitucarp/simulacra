@@ -47,7 +47,7 @@ command_ids! {
     ImportFile => "import_file",
     /// The timeline filtered to captured posts.
     OpenInbox => "open_inbox",
-    NewAgent => "new_agent",
+    NewAgent => "new_agent", NewAgentFromDescription => "new_agent_from_description", // the second: a prompt becomes a previewed agent or panel
     CreateNetwork => "create_network",
     /// Identity and network.
     SwitchNetwork => "switch_network",

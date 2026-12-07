@@ -4,6 +4,7 @@
 pub mod arena;
 pub mod beliefs;
 pub mod command_palette;
+pub mod conjure; // agent from a description
 pub mod data; // sb F2
 pub mod docs; // WS6: the in-app documentation
 pub mod composer;
@@ -22,6 +23,7 @@ pub mod onboarding;
 pub mod popovers;
 pub mod post;
 pub mod post_actions;
+pub mod properties; // post properties: key → post attributes
 pub mod reactions; // epic R
 pub mod review;
 pub mod roster;

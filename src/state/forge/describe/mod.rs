@@ -1,22 +1,26 @@
 //! "Describe in words": an LLM prompt for a strict-JSON character sheet, and a tolerant parser
 //! that turns the reply into a [`DraftPatch`]. No network here: the UI sends the prompt through
 //! the configured LLM client and passes the reply text back in.
+//!
+//! The sheet covers every field of the forge, the Grimoire included, except the handle and the
+//! avatar initial (both follow the name) and the engine (the user's own model settings).
 
 mod parse;
 mod prompt;
+mod values;
 
-pub use parse::{parse_described, ParseError};
-pub use prompt::describe_prompt;
+pub use parse::{json_object, parse_described, parse_object, ParseError};
+pub use prompt::{describe_prompt, describe_prompt_with};
 
 use super::draft::AgentDraft;
 use super::edit::DraftEdit;
-use super::fields::{CountField, ScoreField, TextField, TraitField, TraitSet};
-use super::step::{ForgeStep, FORGE_I18N_ROOT};
+use super::fields::{CountField, HourField, ScoreField, TextField, ToggleField, TraitField, TraitSet};
+use super::step::FORGE_I18N_ROOT;
 
 pub(crate) const DESCRIBE_GROUP: &str = "describe";
 
-/// Free-text fields the LLM may fill.
-pub const DESCRIBABLE_TEXT: [TextField; 13] = [
+/// Free-text fields the LLM may fill: all of them but the handle and the avatar initial.
+pub const DESCRIBABLE_TEXT: [TextField; 20] = [
     TextField::Name,
     TextField::Description,
     TextField::Occupation,
@@ -28,8 +32,15 @@ pub const DESCRIBABLE_TEXT: [TextField; 13] = [
     TextField::DailyRoutine,
     TextField::CurrentMood,
     TextField::PrimaryLanguage,
+    TextField::SecondaryLanguages,
     TextField::SignaturePhrases,
+    TextField::TypingQuirks,
+    TextField::AvoidedWords,
     TextField::PreferredTopics,
+    TextField::Tritype,
+    TextField::CustomMentionInstruction,
+    TextField::SystemPrompt,
+    TextField::PromptTemplate,
 ];
 
 /// Whole-number fields the LLM may fill.
@@ -40,9 +51,19 @@ pub fn describable_scores() -> &'static [ScoreField] {
     ScoreField::ALL
 }
 
-/// Trait fields the LLM may fill: everything except the advanced Grimoire settings.
+/// Hour fields the LLM may fill (all of them).
+pub fn describable_hours() -> &'static [HourField] {
+    HourField::ALL
+}
+
+/// On/off switches the LLM may fill (all of them, the Grimoire's included).
+pub fn describable_toggles() -> &'static [ToggleField] {
+    ToggleField::ALL
+}
+
+/// Choice fields the LLM may fill (all of them, the Grimoire's included).
 pub fn describable_traits() -> Vec<TraitField> {
-    TraitField::ALL.iter().copied().filter(|f| f.step() != ForgeStep::Grimoire).collect()
+    TraitField::ALL.to_vec()
 }
 
 /// Multi-select fields the LLM may fill (all of them), as JSON arrays.
@@ -95,6 +116,16 @@ impl PatchWarning {
 pub struct DraftPatch {
     pub edits: Vec<DraftEdit>,
     pub warnings: Vec<PatchWarning>,
+}
+
+impl DraftPatch {
+    /// Keeps only the edits of fields in `paths` (and the warnings about them).
+    #[must_use]
+    pub fn only(self, paths: &[&str]) -> Self {
+        let edits = self.edits.into_iter().filter(|edit| paths.contains(&edit.path())).collect();
+        let warnings = self.warnings.into_iter().filter(|warning| paths.contains(&warning.field())).collect();
+        Self { edits, warnings }
+    }
 }
 
 impl AgentDraft {

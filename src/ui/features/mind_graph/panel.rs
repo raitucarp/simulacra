@@ -36,6 +36,8 @@ pub struct MindGraphPanel {
     pub(super) drag: Option<Drag>,
     /// Canvas bounds of the last paint, for hit testing.
     pub(super) frame: Rc<Cell<Option<Frame>>>,
+    /// Post properties: whether property edges are drawn.
+    pub(super) property_edges: bool,
 }
 
 impl EventEmitter<MindGraphEvent> for MindGraphPanel {}
@@ -50,6 +52,7 @@ impl MindGraphPanel {
             selected: None,
             drag: None,
             frame: Rc::new(Cell::new(None)),
+            property_edges: true,
         }
     }
 
@@ -97,7 +100,7 @@ impl MindGraphPanel {
     }
 
     pub(super) fn options(&self) -> PaintOptions {
-        PaintOptions { padding: self.padding(), radius_range: self.radius_range(), labels: true }
+        PaintOptions { padding: self.padding(), radius_range: self.radius_range(), labels: true, property_edges: self.property_edges }
     }
 
     /// Fits the whole graph to the canvas (on opening; it stays fitted while resizing until

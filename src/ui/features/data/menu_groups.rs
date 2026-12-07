@@ -71,6 +71,7 @@ fn keep_entries(controls: &DataControls) -> Vec<MenuEntry> {
     keep.extend(super::idea_menu::repin_item(controls).map(MenuEntry::from));
     keep.extend(super::care_menu::distill_items(controls).map(MenuEntry::from));
     keep.extend(super::rules_menu::rules_submenu(controls).map(MenuEntry::from)); // if-then posts
+    keep.extend(crate::ui::features::properties::menu::properties_submenu(controls).map(MenuEntry::from)); // post properties
     keep.extend(crate::ui::features::frames::post_menu::frame_submenu(controls).map(MenuEntry::from)); // frames
     keep
 }
@@ -87,7 +88,7 @@ pub fn data_menu(controls: &DataControls) -> DataMenu {
     questions.extend(super::thought_menu::answers_item(controls));
     DataMenu {
         respond: unlocked_item(controls, ids::MARGIN, "post.margin.menu", LucideIcon::MessageSquareReply, DataEvent::ReplyInMargin(post.clone())).into_iter().collect(),
-        think: unlocked_item(controls, ids::BRANCH, "posts.branch.menu", LucideIcon::GitBranch, DataEvent::Branch(super::branch_sheet::BranchEvent::Fork(post.clone()))).into_iter().collect(),
+        think: [unlocked_item(controls, ids::BRANCH, "posts.branch.menu", LucideIcon::GitBranch, DataEvent::Branch(super::branch_sheet::BranchEvent::Fork(post.clone()))), unlocked_item(controls, ids::DESIGN_AGENT, "conjure.from_post.menu", LucideIcon::WandSparkles, DataEvent::DesignAgent(post.clone()))].into_iter().flatten().collect(),
         frames: if controls.locked { Vec::new() } else { crate::ui::features::frames::menus::family_submenus(post, &controls.on_event) },
         review: super::thought_menu::words_item(controls).into_iter().collect(),
         questions,

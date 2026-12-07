@@ -77,8 +77,8 @@ pub struct AppView {
     /// sb C2: the post actions sheet and the inspector's cards / outline view.
     pub post_actions: PostActionsUi,
     pub inspector: InspectorState,
-    /// sb D3: the image ideas sheet.
-    pub image_ideas: ImageIdeasUi,
+    /// sb D3: the image ideas sheet; then the agent-from-a-description sheet, its prompt box and request.
+    pub image_ideas: ImageIdeasUi, pub conjure: super::conjure_state::ConjureUi,
     /// sb E1: argument maps, credences, tensions and the atomicity sheet.
     pub thinking: ThinkingHost,
     /// Epic R: the emoji picker and what it remembers.

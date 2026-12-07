@@ -13,6 +13,7 @@ pub const AI_PREFIX: &str = "post.ai.";
 pub const AI_GROUP_PREFIX: &str = "post.ai_group.";
 pub const FIND_SIMILAR: &str = "post.find_similar";
 pub const BRANCH: &str = "post.branch";
+pub const DESIGN_AGENT: &str = "post.design_agent"; // agent from a description
 
 pub const STUDY: &str = "post.study";
 pub const LEARN_ADD_QUESTION: &str = "post.learn.add_question";
@@ -99,6 +100,12 @@ pub const WITHDRAW_CORRECTION: &str = "post.correction.withdraw";
 pub const CHANGED_MIND: &str = "post.mind.open";
 pub const UNMARK_MIND: &str = "post.mind.unmark";
 pub const RETRACT: &str = "post.correction.retract";
+
+/// Post properties: the submenu, Add property…, `post.property.key.<n>` per recent key, Manage….
+pub const PROPERTIES: &str = "post.properties";
+pub const PROPERTY_ADD: &str = "post.property.add";
+pub const PROPERTY_KEY_PREFIX: &str = "post.property.key.";
+pub const PROPERTY_MANAGE: &str = "post.property.manage";
 
 pub const DELETE: &str = "post.delete";
 

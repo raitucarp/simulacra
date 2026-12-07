@@ -1,7 +1,7 @@
 //! Reading raw query parts as words, phrases and filters.
 
 use super::lex::{is_quoted, lex, unquote};
-use super::{HasFilter, IsFilter, PostQuery, QueryDate, QueryFilter};
+use super::{HasFilter, IsFilter, PostQuery, PropQuery, QueryDate, QueryFilter};
 use jiff::civil::Date;
 
 const NEGATION: char = '-';
@@ -64,6 +64,7 @@ fn filter(raw: &str) -> Option<QueryFilter> {
         "is" => IsFilter::parse(value).map(QueryFilter::Is),
         "before" => Some(QueryFilter::Before(QueryDate::parse(value))),
         "after" => Some(QueryFilter::After(QueryDate::parse(value))),
+        "prop" => PropQuery::parse(value).map(QueryFilter::Prop),
         _ => None,
     }
 }
@@ -80,6 +81,7 @@ impl HasFilter {
             "file" => Some(Self::File),
             "code" => Some(Self::Code),
             "todo" => Some(Self::Todo),
+            "prop" => Some(Self::Prop),
             _ => None,
         }
     }
@@ -116,4 +118,14 @@ fn iso_day(value: &str) -> Option<Date> {
         return None;
     }
     value.parse().ok()
+}
+
+impl PropQuery {
+    /// Reads `key` or `key=title words` (either side may be quoted); `None` without a key.
+    pub fn parse(value: &str) -> Option<Self> {
+        let (key, target) = value.split_once('=').map_or((value, None), |(key, target)| (key, Some(target)));
+        let key = crate::domain::post::properties::clean_key(unquote(key));
+        let target = target.map(|target| unquote(target).trim().to_string()).filter(|target| !target.is_empty());
+        (!key.is_empty()).then_some(Self { key, target })
+    }
 }

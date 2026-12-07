@@ -43,6 +43,7 @@ fn mini_options(theme: &ThemeTokens) -> PaintOptions {
         padding: theme.card_padding.as_f32(),
         radius_range: (theme.graph_mini_node_radius.as_f32(), theme.graph_mini_node_radius_max.as_f32()),
         labels: false,
+        property_edges: true,
     }
 }
 

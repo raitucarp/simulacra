@@ -15,7 +15,7 @@ mod construct;
 mod credential_state;
 mod data_host; // sb F2
 mod docs_host; // WS6
-mod idea_host; mod thought_host; // N6–N10, N16–N20
+mod idea_host; mod thought_host; mod property_host; // N6–N10, N16–N20, post properties
 mod lock_host; // X4
 mod forge_host;
 mod forge_suggest;
@@ -26,6 +26,7 @@ mod graph_state;
 mod guides_host; // visual guides
 mod handlers;
 mod image_ideas_state;
+mod conjure_state; // agent from a description
 mod import_state;
 mod insights_host;
 mod journal_host;

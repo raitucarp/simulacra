@@ -19,7 +19,6 @@ fn frame() -> AuthoredPost {
 
 fn kind() -> JobKind {
     JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), so_far: String::new() }
-    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), so_far: String::new() }
 }
 
 #[test]

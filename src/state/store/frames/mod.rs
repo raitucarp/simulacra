@@ -6,6 +6,9 @@
 //! through the posts table: the spec in `kind_json`, the slot in `extras`.
 
 mod pieces;
+mod steps;
+#[cfg(test)]
+mod steps_tests;
 #[cfg(test)]
 mod tests;
 

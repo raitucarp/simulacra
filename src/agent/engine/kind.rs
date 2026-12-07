@@ -26,9 +26,10 @@ pub enum JobKind {
     /// The Text studio: run an AI operator's `prompt` on `source`'s text; the answer is cached on
     /// the post, never posted.
     TextOp { source: AuthoredPost, prompt: String },
-    /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there; the
-    /// reply holds that slot.
-    Frame { parent: AuthoredPost, tool: ToolKey, place: Place },
+    /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there and, for
+    /// steps taken in order, what the steps before it hold (`so_far`, else empty); the reply
+    /// holds that slot.
+    Frame { parent: AuthoredPost, tool: ToolKey, place: Place, so_far: String },
     /// Alchemy: an agent answers an AI node of the graph `parent`; the reply carries the
     /// request's mark and lands in the graph's answers, not the feed.
     Alchemy { parent: AuthoredPost, request: AiRequest },
@@ -52,7 +53,10 @@ impl JobKind {
             Self::Lens { parent, lens } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), lens.prompt_line()),
             Self::Version { post, task } => DialecticEngine::version_user_prompt(post, agent, task),
             Self::TextOp { prompt, .. } => prompt.clone(),
-            Self::Frame { parent, tool, place } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), fill_in_line(*tool, &parent.post.content, place).unwrap_or_default()),
+            Self::Frame { parent, tool, place, so_far } => {
+                let parts = [DialecticEngine::persona_user_prompt(parent, agent), fill_in_line(*tool, &parent.post.content, place).unwrap_or_default(), so_far.clone()];
+                parts.into_iter().filter(|part| !part.is_empty()).collect::<Vec<_>>().join("\n\n")
+            }
             Self::Alchemy { request, .. } => request.prompt(),
         }
     }

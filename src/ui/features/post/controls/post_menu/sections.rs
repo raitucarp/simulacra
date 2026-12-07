@@ -12,12 +12,13 @@ use rust_i18n::t;
 /// The heading of the destructive section closing a submenu.
 const DANGER_ZONE_KEY: &str = "menus.section.danger";
 
-/// Understand ▸ · Challenge ▸ · Explore ▸, then the thinking tools (Decide ▸ · Solve ▸ · See the
-/// system ▸ · Say it clearly ▸, frames), then Find similar and Fork a what-if….
+/// Every section labelled (so the submenu may pass ten entries): Ask AI to Understand ▸ ·
+/// Challenge ▸ · Explore ▸, then the thinking tools (Decide ▸ · Solve ▸ · See the
+/// system ▸ · Say it clearly ▸, frames), then from this post: Find similar and Fork a what-if….
 pub(super) fn think(source: &PostMenuSource, branch: Vec<MenuItem>, frames: Vec<Submenu>) -> Submenu {
-    let explore = MenuSection::new().entry(action_item(ids::FIND_SIMILAR, LucideIcon::Compass, "post.menu_find_similar", &source.on_find_similar)).entries(branch);
+    let explore = MenuSection::labelled("menus.post.section.from_post").entry(action_item(ids::FIND_SIMILAR, LucideIcon::Compass, "post.menu_find_similar", &source.on_find_similar)).entries(branch);
     let tools = MenuSection::labelled("frames.menu.section").entries(frames);
-    let spec = MenuSpec::new().section(MenuSection::new().entries(action_group_submenus(source.on_post_action.as_ref()))).section(tools).section(explore);
+    let spec = MenuSpec::new().section(MenuSection::labelled("menus.post.section.ask_ai").entries(action_group_submenus(source.on_post_action.as_ref()))).section(tools).section(explore);
     Submenu::new(ids::THINK, MenuText::key("menus.post.think"), spec).icon(LucideIcon::Brain)
 }
 

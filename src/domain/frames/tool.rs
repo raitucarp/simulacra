@@ -67,7 +67,7 @@ keyed_enum! {
 
 /// The tools whose board, places and prompts are built. Only these are offered in menus,
 /// the gallery and the palette; the others are registered so their frames still load.
-pub const READY: &[ToolKey] = &[ToolKey::Eisenhower];
+pub const READY: &[ToolKey] = &[ToolKey::Eisenhower, ToolKey::ProductiveThinking, ToolKey::Inversion, ToolKey::Sbi, ToolKey::OodaLoop, ToolKey::ConflictResolution];
 
 impl ToolKey {
     /// The family the tool is listed under.
@@ -88,8 +88,8 @@ impl ToolKey {
             T::Eisenhower | T::ImpactEffort | T::HardChoice | T::SpeedOrQuality | T::Cynefin => Shape::Grid2x2,
             T::Iceberg | T::AbstractionLadder | T::LadderOfInference | T::MintoPyramid => Shape::Levels,
             T::Ishikawa | T::IssueTree | T::FirstPrinciples | T::SecondOrder | T::ConceptMap => Shape::Tree,
-            T::OodaLoop | T::ProductiveThinking | T::Sbi | T::Inversion => Shape::Steps,
-            T::SixHats | T::ConflictResolution => Shape::Perspectives,
+            T::OodaLoop | T::ProductiveThinking | T::Sbi | T::Inversion | T::ConflictResolution => Shape::Steps,
+            T::SixHats => Shape::Perspectives,
             T::DecisionMatrix | T::ZwickyBox => Shape::Table,
             T::ConnectionCircles | T::BalancingLoop | T::ReinforcingLoop => Shape::LoopMap,
         }

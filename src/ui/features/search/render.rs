@@ -24,6 +24,12 @@ const VERSIONS_ID: &str = "search-versions";
 /// The mark a removable chip ends with.
 const REMOVE_MARK: &str = "×";
 
+/// The table view's events as the page's (post properties).
+fn table_action(on_event: &SearchAction) -> crate::ui::features::properties::table::TableAction {
+    let on_event = on_event.clone();
+    std::rc::Rc::new(move |event, window, cx| on_event(SearchEvent::Table(event), window, cx))
+}
+
 /// The event a navigation key asks for, if it is one.
 fn key_event(key: &str) -> Option<SearchEvent> {
     match key {
@@ -49,7 +55,9 @@ fn chips(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
     });
     let label = div().flex_none().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!("search.page.filters").to_string());
     let versions = chip(VERSIONS_ID.to_string(), &t!("search.page.include_versions"), view.include_versions, SearchEvent::ToggleVersions, &view.on_event, theme); // Q6
-    div().flex().items_center().flex_wrap().gap(theme.control_gap).child(label).child(chip_row(theme).children(active).children(quick).child(versions)).children(coach_mark(CoachMark::SearchFilters, theme))
+    let on_table = table_action(&view.on_event);
+    let table = crate::ui::features::properties::table::table_toggle(view.table.is_some(), &on_table, theme); // post properties
+    div().flex().items_center().flex_wrap().gap(theme.control_gap).child(label).child(chip_row(theme).children(active).children(quick).child(versions).child(table)).children(coach_mark(CoachMark::SearchFilters, theme))
 }
 
 fn header(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
@@ -66,6 +74,7 @@ fn results(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
     let (title, hint) = match (view.query.is_empty(), view.rows.is_empty()) {
         (true, _) => ("search.page.prompt_title", "search.page.prompt_hint"),
         (false, true) => ("search.page.empty_title", "search.page.empty_hint"),
+        (false, false) if view.table.is_some() => return div().children(view.table.map(|table| crate::ui::features::properties::table::render_property_table(table, &table_action(&view.on_event), theme))),
         (false, false) => {
             let rows = view.rows.iter().enumerate().map(|(n, row)| result_row(n, row, view.selected == Some(n), &view.on_event, theme));
             return div().flex().flex_col().children(rows);

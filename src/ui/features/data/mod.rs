@@ -34,7 +34,7 @@ mod replied; // V12
 mod review; // S16
 mod saved;
 mod scheduled; // Y4
-mod sheet;
+pub(crate) mod sheet;
 mod state_menu; // S7
 mod rules_menu; mod rule_marks; mod publish_menu; // if-then posts; publications
 mod versions_menu; mod version_badge; // immutable posts

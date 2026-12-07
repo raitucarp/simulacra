@@ -64,13 +64,16 @@ pub struct PostRecord {
     /// What the version is beside an edit (a retraction, an agent's revision); never applied.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mark: Option<super::VersionMark>,
+    /// The post's properties at this version (kept only when it had some).
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::domain::post::properties::lenient_kept")]
+    pub properties: Option<Vec<crate::domain::post::properties::PostProperty>>,
 }
 
 impl PostRecord {
     /// What `post` shows beside its text.
     pub fn of(post: &Post) -> Self {
         let attachments = Attachments { link_url: post.link_url.clone(), image_path: post.image_path.clone(), images: post.extras.images.clone(), files: post.extras.files.clone() };
-        Self { symbols: post.extras.symbols.clone(), tint: post.extras.tint, attachments: Some(attachments), lock: post.extras.lock.clone(), rendering: None, mark: None }
+        Self { symbols: post.extras.symbols.clone(), tint: post.extras.tint, attachments: Some(attachments), lock: post.extras.lock.clone(), rendering: None, mark: None, properties: (!post.extras.properties.is_empty()).then(|| post.extras.properties.clone()) }
     }
 
     /// The record as stored.
@@ -93,6 +96,7 @@ impl PostRecord {
         if let Some(attachments) = &self.attachments {
             (post.link_url, post.image_path, post.extras.images) = (attachments.link_url.clone(), attachments.image_path.clone(), attachments.images.clone());
             post.extras.files = attachments.files.clone();
+            post.extras.properties = self.properties.clone().unwrap_or_default(); // kept since V11: none kept means none
         }
     }
 }

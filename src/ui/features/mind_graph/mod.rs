@@ -9,6 +9,7 @@ mod labels;
 mod legend;
 mod menu; // M1
 pub(crate) mod paint;
+mod property_edges; // post properties
 mod panel;
 mod render;
 mod strokes;

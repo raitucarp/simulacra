@@ -60,3 +60,4 @@ mod locked_versions; // X5
 mod feelings; // M1
 mod feeling_filter; // M4
 mod immutable_versions; // immutable posts, agents' revisions, the Versions place
+mod properties; // post properties

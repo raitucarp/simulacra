@@ -3,7 +3,8 @@
 use super::resolve::{normalize_tag, Lookup};
 use super::{EdgeKind, NodeRef};
 use crate::domain::{Post, Profile, ProfileId};
-use std::collections::{BTreeMap, BTreeSet};
+use crate::domain::post::properties::all_properties;
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// Edges by node identity plus the derived (hashtag, profile) node sets.
 #[derive(Default)]
@@ -13,6 +14,8 @@ pub(super) struct RawGraph {
     pub tags: BTreeSet<String>,
     /// Profile id to display name, sorted by id.
     pub profiles: BTreeMap<ProfileId, String>,
+    /// The keys of property edges, by their ends.
+    pub labels: Vec<(NodeRef, NodeRef, String)>,
 }
 
 impl RawGraph {
@@ -28,6 +31,7 @@ impl RawGraph {
         self.add_wikilinks(&source, post, lookup);
         self.add_tags(&source, post);
         self.add_mentions(&source, post, lookup);
+        self.add_properties(&source, post, lookup);
         let author = &post.author_id;
         self.profiles.entry(author.clone()).or_insert_with(|| lookup.author_name(author));
         self.push(NodeRef::Profile(author.clone()), source, EdgeKind::Authored);
@@ -72,6 +76,27 @@ impl RawGraph {
                 self.push(source.clone(), NodeRef::Profile(profile.id.clone()), EdgeKind::Mention);
             }
         }
+    }
+
+    /// Post properties: an edge to each target in the network, labelled with its key.
+    fn add_properties(&mut self, source: &NodeRef, post: &Post, lookup: &Lookup<'_>) {
+        for property in all_properties(post) {
+            if let Some(target) = lookup.post(&property.value).filter(|target| target != source) {
+                self.labels.push((source.clone(), target.clone(), property.key.clone()));
+                self.push(source.clone(), target, EdgeKind::Property);
+            }
+        }
+    }
+
+    /// The labels of the property edges between `index`ed nodes: each pair's keys, sorted, joined by commas.
+    pub(super) fn edge_labels(&self, index: &HashMap<NodeRef, usize>) -> BTreeMap<(usize, usize), String> {
+        let mut keys: BTreeMap<(usize, usize), BTreeSet<&str>> = BTreeMap::new();
+        for (from, to, key) in &self.labels {
+            if let (Some(&a), Some(&b)) = (index.get(from), index.get(to)) {
+                keys.entry((a, b)).or_default().insert(key);
+            }
+        }
+        keys.into_iter().map(|(pair, keys)| (pair, keys.into_iter().collect::<Vec<_>>().join(", "))).collect()
     }
 
     /// Records an edge unless it is a self-loop.

@@ -99,6 +99,25 @@
   {"do": "edit", "post": "demo_p11", "text": "Memory is not a warehouse but a re-enactment. Each time I recall last winter's argument I rebuild it from today's materials, which is why it keeps getting cleverer and less true. #Memory", "note": "The cost of rebuilding", "at": "@-70d 07:30"},
   {"do": "lock", "post": "demo_p11"},
   {"do": "retract", "post": "demo_p11", "reason": "Too strong. Some of memory is plainly stored; Socrates' question about the slave boy shows how little I had thought it through.", "at": "@-2d 09:15"},
-  {"do": "edit", "post": "demo_p16", "text": "Changed how I take notes: one claim per post, linked to the claims it depends on. The links turn out to be more useful than the notes, so now I write the link first. #Method", "note": "What I do now", "at": "@-1d 20:10"}
+  {"do": "edit", "post": "demo_p16", "text": "Changed how I take notes: one claim per post, linked to the claims it depends on. The links turn out to be more useful than the notes, so now I write the link first. #Method", "note": "What I do now", "at": "@-1d 20:10"},
+  {"do": "property", "post": "demo_p03", "key": "source", "value": "demo_p04", "at": "@-80d 11:00"},
+  {"do": "property", "post": "demo_p06", "key": "answers", "value": "demo_p05", "at": "@-78d 11:00"},
+  {"do": "property", "post": "demo_p09", "key": "source", "value": "demo_p08", "pin": true, "at": "@-70d 11:00"},
+  {"do": "property", "post": "demo_p01", "key": "next", "value": "demo_p23", "at": "@-40d 11:00"},
+  {"do": "property", "post": "demo_p23", "key": "previous", "value": "demo_p01", "at": "@-40d 11:05"},
+  {"do": "property", "post": "demo_p23", "key": "next", "value": "demo_p36", "at": "@-6d 11:00"},
+  {"do": "property", "post": "demo_p36", "key": "previous", "value": "demo_p23", "at": "@-6d 11:05"},
+  {"do": "property", "post": "demo_p28", "key": "inspired by", "value": "demo_p27", "at": "@-15d 11:00"},
+  {"do": "property", "post": "demo_p28", "key": "see also", "value": "demo_p09", "at": "@-15d 11:05"},
+  {"do": "property", "post": "demo_p30", "key": "counterargument", "value": "demo_p31", "at": "@-9d 11:00"},
+  {"do": "property", "post": "demo_x01", "key": "inspired by", "value": "demo_p15", "at": "@-4d 11:00"},
+  {"do": "property", "post": "demo_x01", "key": "see also", "value": "demo_p03", "at": "@-4d 11:01"},
+  {"do": "property", "post": "demo_x01", "key": "example", "value": "demo_p04", "at": "@-4d 11:02"},
+  {"do": "property", "post": "demo_x01", "key": "evidence", "value": "demo_p35", "at": "@-4d 11:03"},
+  {"do": "property", "post": "demo_x01", "key": "part of", "value": "demo_p01", "at": "@-4d 11:04"},
+  {"do": "property", "post": "demo_x02", "key": "source", "value": "demo_p30", "at": "@-3d 11:00"},
+  {"do": "property", "post": "demo_x02", "key": "counterargument", "value": "demo_x03", "at": "@-3d 11:01"},
+  {"do": "property", "post": "demo_p31", "key": "answers", "value": "demo_p30", "at": "@-8d 11:00"},
+  {"do": "property", "post": "demo_p37", "key": "answers", "value": "demo_x06", "at": "@-2d 11:00"}
  ]
 }

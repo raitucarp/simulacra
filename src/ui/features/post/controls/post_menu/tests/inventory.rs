@@ -104,3 +104,13 @@ fn ticks_show_the_current_choice() {
     assert_eq!(spec.item(ids::AUDIENCE_ONLY_ME).and_then(|item| item.checked), Some(false));
     assert_eq!(spec.item(ids::AUTO_DELETE_NEVER).and_then(|item| item.checked), Some(true), "a post keeps itself by default");
 }
+
+#[test]
+fn properties_sit_under_organize_on_every_post_but_a_locked_one() {
+    for card in [own(), others()] {
+        let spec = post_menu_spec(&card);
+        assert_eq!(spec.path_of(ids::PROPERTY_ADD).map(|path| path.len()), Some(3), "Organize › Properties › Add property…");
+        assert!(spec.reaches(ids::PROPERTY_MANAGE));
+    }
+    assert!(!post_menu_spec(&locked()).reaches(ids::PROPERTY_ADD), "a locked post has no properties");
+}

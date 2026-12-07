@@ -4,7 +4,7 @@
 //! it into a to-do, or takes it off the board.
 
 use super::{labels, FrameEvent};
-use crate::domain::frames::{move_targets, Family, PieceOutput, Place, ToolKey};
+use crate::domain::frames::{move_targets, place_key, region_mode, Family, PieceOutput, Place, ToolKey};
 use crate::domain::PostId;
 use crate::ui::features::data::{DataAction, DataEvent};
 use crate::ui::icons::LucideIcon;
@@ -87,9 +87,12 @@ pub struct PieceTarget {
     pub output: Option<PieceOutput>,
 }
 
-/// Move to ▸ every other place of the board.
+/// Move to ▸ every other place of the board in the piece's mode (a tool worked two ways keeps
+/// each mode's pieces apart).
 pub fn move_submenu(target: &PieceTarget, on_event: &DataAction) -> Option<Submenu> {
-    let items: Vec<MenuItem> = move_targets(target.tool).filter(|region| region.place != target.place).map(|region| {
+    let mode = place_key(target.tool, &target.place).and_then(|key| region_mode(target.tool, key));
+    let same_mode = |key: &str| mode.is_none() || region_mode(target.tool, key) == mode;
+    let items: Vec<MenuItem> = move_targets(target.tool).filter(|region| region.place != target.place && same_mode(region.key)).map(|region| {
         let label = MenuText::keyed(format!("frames.tool.{}.place.{}.name", target.tool.key(), region.key), labels::region_name(target.tool, region.key));
         frame_item(format!("{}{}", ids::FRAME_MOVE_PREFIX, region.key), label, LucideIcon::ArrowRight, FrameEvent::Move { frame: target.frame.clone(), piece: target.piece.clone(), place: region.place.clone() }, on_event)
     }).collect();

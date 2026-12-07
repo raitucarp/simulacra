@@ -29,6 +29,9 @@ pub const TOOL_COMMANDS: &[(CommandId, ToolKey)] = &[
     (CommandId::FrameSbi, ToolKey::Sbi),
     (CommandId::FrameOodaLoop, ToolKey::OodaLoop),
     (CommandId::FrameConflictResolution, ToolKey::ConflictResolution),
+    (CommandId::FrameIssueTree, ToolKey::IssueTree),
+    (CommandId::FrameFirstPrinciples, ToolKey::FirstPrinciples),
+    (CommandId::FrameIshikawa, ToolKey::Ishikawa),
 ];
 
 /// The tool `id` starts, if it is a tool command.

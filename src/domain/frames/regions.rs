@@ -31,7 +31,7 @@ pub fn regions(tool: ToolKey) -> &'static [Region] {
         ToolKey::MintoPyramid => &levels::MINTO_PYRAMID,
         ToolKey::SecondOrder => &levels::SECOND_ORDER,
         ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::regions(tool),
-        _ => &[],
+        _ => super::tree::regions::tree_regions(tool),
     }
 }
 

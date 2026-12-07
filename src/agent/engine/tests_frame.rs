@@ -5,7 +5,7 @@ use super::kind::JobKind;
 use super::*;
 use crate::agent::runtime::EnginePlan;
 use crate::agent::{LlmClient, LlmSettings};
-use crate::domain::frames::{Place, Quadrant, ToolKey};
+use crate::domain::frames::{FillContext, Place, Quadrant, ToolKey};
 use crate::domain::{AuthoredPost, NetworkId, Post, Profile};
 
 fn agent() -> Profile {
@@ -18,7 +18,18 @@ fn frame() -> AuthoredPost {
 }
 
 fn kind() -> JobKind {
-    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), so_far: String::new(), known: Vec::new() }
+    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), context: FillContext::default(), so_far: String::new(), known: Vec::new() }
+}
+
+#[test]
+fn a_child_piece_is_asked_with_its_path_and_lands_under_its_parent() {
+    let place = Place::Branch { parent: Some(crate::domain::PostId::new("post_branch")) };
+    let context = FillContext { above: vec!["Why is churn up?".into()], beside: vec!["Price rose".into()], before: Vec::new() };
+    let kind = JobKind::Frame { parent: frame(), tool: ToolKey::IssueTree, place: place.clone(), context, so_far: String::new(), known: Vec::new() };
+    let prompt = kind.user_prompt(&agent());
+    assert!(prompt.contains("issue tree") && prompt.contains("It goes under \"Why is churn up?\"") && prompt.contains("\"Price rose\""), "{prompt}");
+    let job = EngineJob { kind, agent: agent(), network: NetworkId::new("net_work"), context: PromptContext::default(), plan: EnginePlan::from_client(LlmClient::new(LlmSettings::default())), tools: None, roll: 0 };
+    assert_eq!(DialecticEngine::run_engine_job(job).reply.extras.slot.map(|slot| slot.place), Some(place));
 }
 
 #[test]
@@ -39,7 +50,7 @@ fn the_reply_holds_the_slot_it_was_asked_for() {
 #[test]
 fn on_a_map_the_agent_sees_the_pieces_and_its_link_line_becomes_a_suggestion() {
     let known = vec![(crate::domain::PostId::new("p_morale"), "Team morale".to_string())];
-    let job = JobKind::Frame { parent: frame(), tool: ToolKey::ReinforcingLoop, place: Place::Node, so_far: String::new(), known };
+    let job = JobKind::Frame { parent: frame(), tool: ToolKey::ReinforcingLoop, place: Place::Node, context: FillContext::default(), so_far: String::new(), known };
     let prompt = job.user_prompt(&agent());
     assert!(prompt.contains("1. Team morale") && prompt.contains("LINK: to 2"), "{prompt}");
     let reply = job.post(agent(), NetworkId::new("net_work"), "Output\nWhy: morale drives it.\nLINK: from 1, +, because happier teams ship more".into(), Default::default());
@@ -53,7 +64,7 @@ fn on_a_map_the_agent_sees_the_pieces_and_its_link_line_becomes_a_suggestion() {
 #[test]
 fn a_levels_frame_shows_the_agent_the_levels_so_far() {
     let so_far = "Work one level at a time and build on the levels so far. The answer: \"Hire now\".".to_string();
-    let job = JobKind::Frame { parent: frame(), tool: ToolKey::MintoPyramid, place: Place::Rung(1), so_far: so_far.clone(), known: Vec::new() };
+    let job = JobKind::Frame { parent: frame(), tool: ToolKey::MintoPyramid, place: Place::Rung(1), context: FillContext::default(), so_far: so_far.clone(), known: Vec::new() };
     let prompt = job.user_prompt(&agent());
     assert!(prompt.contains("Minto pyramid") && prompt.contains("supports the answer") && prompt.ends_with(&so_far), "{prompt}");
 }
@@ -61,9 +72,9 @@ fn a_levels_frame_shows_the_agent_the_levels_so_far() {
 #[test]
 fn a_step_is_asked_after_what_the_steps_before_it_hold() {
     let so_far = "Build on what the steps before it hold, in order:\n- Observe: \"Sign-ups fell.\"".to_string();
-    let kind = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(1), so_far: so_far.clone(), known: Vec::new() };
+    let kind = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(1), context: FillContext::default(), so_far: so_far.clone(), known: Vec::new() };
     let prompt = kind.user_prompt(&agent());
     assert!(prompt.contains("OODA loop") && prompt.ends_with(&so_far), "{prompt}");
-    let first = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(0), so_far: String::new(), known: Vec::new() };
+    let first = JobKind::Frame { parent: frame(), tool: ToolKey::OodaLoop, place: Place::Step(0), context: FillContext::default(), so_far: String::new(), known: Vec::new() };
     assert!(!first.user_prompt(&agent()).ends_with("\n\n"), "nothing is added before the first step");
 }

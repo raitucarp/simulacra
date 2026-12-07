@@ -9,7 +9,9 @@
 //! - [`outputs`]: what a piece can become;
 //! - [`links`]: arrows between pieces (signed or labelled), [`loops`]: the feedback loops they
 //!   close, [`layout`]: where map pieces sit, [`suggest`]: what agents suggest on maps.
-//! - [`levels`]: the levels tools, and the order agents fill their levels in.
+//! - [`levels`]: the levels tools, and the order agents fill their levels in;
+//! - [`tree`]: pieces under pieces (trees), and what agents are told of them;
+//! - [`modes`]: a tool worked two ways (First principles and its Five whys).
 //!
 //! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
 //! any) in `outputs.rs`, then add it to [`READY`]. A family keeps its places and prompts in a
@@ -21,6 +23,7 @@ pub mod links;
 pub mod loops;
 mod grid_tools;
 pub mod levels;
+pub mod modes;
 pub mod outputs;
 pub mod place;
 pub mod prompts;
@@ -30,6 +33,7 @@ pub mod suggest;
 pub mod system_tools;
 pub mod steps;
 pub mod tool;
+pub mod tree;
 
 #[cfg(test)]
 mod grid_tests;
@@ -38,16 +42,20 @@ mod tests;
 #[cfg(test)]
 #[path = "tests/links.rs"]
 mod tests_links;
+#[cfg(test)]
+mod tests_tree;
 
 pub use layout::{clamp_spot, grid_spot, ring_spot, Spot};
 pub use links::{link_style, LinkStyle, PieceLink, Sign};
 pub use loops::{find_loops, main_loop, FeedbackLoop, LoopKind};
 pub use levels::{fill_order, levels_so_far, places_to_ask, Level};
+pub use modes::{ask_places, is_chain, mode_of, modes, region_mode, regions_in, MODE};
 pub use outputs::{output_of, todo_line, PieceOutput};
 pub use place::{Place, Quadrant, Region, Slot};
-pub use prompts::{fill_in_line, tool_prompt, ToolPrompt, PIECE_WORDS};
+pub use prompts::{fill_in_line, fill_in_line_with, tool_prompt, ToolPrompt, PIECE_WORDS};
 pub use regions::{move_targets, region_at, regions};
 pub use spec::{spec_from_json, FrameLink, FrameSpec};
 pub use suggest::{agent_line, split_reply, LinkSuggestion};
 pub use steps::{draft_of, next_step, so_far_line};
 pub use tool::{Family, Shape, ToolKey, READY};
+pub use tree::{fill_context, place_key, FillContext, TreePiece};

@@ -22,7 +22,7 @@ fn piece(id: &str) -> PieceView {
 fn board(tool: ToolKey, names: &[&str], spec: &FrameSpec) -> BoardView<'static> {
     let on_event: DataAction = Rc::new(|_, _, _| {});
     let map = MapView { edges: spec.edges.clone(), ..MapView::default() };
-    BoardView { frame: PostId::new("frame"), tool, question: "Q".into(), pieces: names.iter().map(|name| piece(name)).collect(), selected: None, writing: None, can_ask: true, map, on_event }
+    BoardView { frame: PostId::new("frame"), tool, question: "Q".into(), pieces: names.iter().map(|name| piece(name)).collect(), selected: None, writing: None, mode: None, collapsed: Box::leak(Box::default()), can_ask: true, map, on_event }
 }
 
 fn has(key: &str) -> bool {

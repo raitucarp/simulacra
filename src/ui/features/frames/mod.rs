@@ -10,12 +10,14 @@
 
 pub mod art;
 pub mod board;
+pub mod branch;
 pub mod card;
 pub mod circles;
 pub mod commands;
 pub mod concept;
 pub mod conflict;
 pub mod drag;
+pub mod fishbone;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
@@ -37,6 +39,7 @@ pub mod slot;
 pub mod steps;
 #[cfg(test)]
 mod steps_tests;
+pub mod tree;
 #[cfg(test)]
 mod grid_tests;
 #[cfg(test)]
@@ -44,6 +47,8 @@ mod tests;
 #[cfg(test)]
 #[path = "tests/maps.rs"]
 mod tests_maps;
+#[cfg(test)]
+mod tests_tree;
 
 pub use board::{render_board, BoardView, PieceView, Writing};
 pub use card::frame_card;
@@ -85,6 +90,10 @@ pub enum FrameEvent {
     Draft { frame: PostId, piece: PostId },
     /// Asks agents to fill the frame in (`None`: every place) or one place.
     AskAgents { frame: PostId, place: Option<Place> },
+    /// Folds or unfolds the branches under a tree piece.
+    Toggle(PostId),
+    /// Shows another mode of the board (First principles, Five whys).
+    SetMode { frame: PostId, mode: &'static str },
     /// Links between the pieces of a map-shaped board, and where its pieces sit.
     Map(MapEvent),
 }

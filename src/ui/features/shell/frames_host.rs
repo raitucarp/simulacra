@@ -3,7 +3,7 @@
 
 use super::binder::Binder;
 use super::view::AppView;
-use crate::domain::frames::{output_of, Family, ToolKey};
+use crate::domain::frames::{mode_of, output_of, Family, ToolKey};
 use crate::domain::rules::title_of;
 use crate::domain::PostId;
 use crate::state::NavigationTab;
@@ -34,6 +34,8 @@ pub struct FramesHost {
     pub last: Option<PostId>,
     pub writing: Option<Writing>,
     pub gallery: Option<Gallery>,
+    /// Tree pieces whose branches are folded on the board.
+    pub collapsed: std::collections::HashSet<PostId>,
     /// A map-shaped board: the link being drawn or named, the piece being dragged.
     pub map: super::frames_map_host::MapHost,
     pub(super) subscriptions: Vec<Subscription>,
@@ -72,6 +74,8 @@ impl AppView {
             pieces,
             selected: self.feed.selected_thread_post_id.clone(),
             writing: self.frames.writing.as_ref(),
+            mode: mode_of(spec),
+            collapsed: &self.frames.collapsed,
             can_ask: self.frame_agents_ready(id),
             on_event: self.data_action(bind),
         };

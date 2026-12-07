@@ -71,7 +71,27 @@ keyed_enum! {
 
 /// The tools whose board, places and prompts are built. Only these are offered in menus,
 /// the gallery and the palette; the others are registered so their frames still load.
-pub const READY: &[ToolKey] = &[ToolKey::Eisenhower, ToolKey::ProductiveThinking, ToolKey::Inversion, ToolKey::Sbi, ToolKey::OodaLoop, ToolKey::ConflictResolution, ToolKey::LadderOfInference, ToolKey::AbstractionLadder, ToolKey::Iceberg, ToolKey::MintoPyramid, ToolKey::SecondOrder, ToolKey::ConnectionCircles, ToolKey::BalancingLoop, ToolKey::ReinforcingLoop, ToolKey::ConceptMap];
+pub const READY: &[ToolKey] = &[
+    ToolKey::Eisenhower,
+    ToolKey::ImpactEffort,
+    ToolKey::HardChoice,
+    ToolKey::SpeedOrQuality,
+    ToolKey::Cynefin,
+    ToolKey::ProductiveThinking,
+    ToolKey::Inversion,
+    ToolKey::Sbi,
+    ToolKey::OodaLoop,
+    ToolKey::ConflictResolution,
+    ToolKey::LadderOfInference,
+    ToolKey::AbstractionLadder,
+    ToolKey::Iceberg,
+    ToolKey::MintoPyramid,
+    ToolKey::SecondOrder,
+    ToolKey::ConnectionCircles,
+    ToolKey::BalancingLoop,
+    ToolKey::ReinforcingLoop,
+    ToolKey::ConceptMap,
+];
 
 impl ToolKey {
     /// The family the tool is listed under.

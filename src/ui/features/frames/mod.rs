@@ -15,6 +15,7 @@ pub mod circles;
 pub mod commands;
 pub mod concept;
 pub mod conflict;
+pub mod drag;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
@@ -36,6 +37,8 @@ pub mod slot;
 pub mod steps;
 #[cfg(test)]
 mod steps_tests;
+#[cfg(test)]
+mod grid_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

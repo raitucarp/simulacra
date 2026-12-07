@@ -37,6 +37,14 @@ pub fn place_name(tool: ToolKey, place: &Place) -> String {
     }
 }
 
+/// What an empty slot of `tool`'s region `key` says ("No quick wins yet: …"), or the board's
+/// "Nothing here yet." for a tool whose places have no words of their own for it.
+pub fn region_empty(tool: ToolKey, key: &str) -> String {
+    let own = format!("frames.tool.{}.place.{key}.empty", tool.key());
+    let known = crate::_rust_i18n_try_translate(&rust_i18n::locale(), &own).is_some();
+    tr(if known { &own } else { "frames.board.empty_slot" })
+}
+
 /// One end of a grid's axis: `x_lo`, `x_hi` (columns, left to right), `y_hi`, `y_lo` (rows,
 /// top to bottom).
 pub fn axis(tool: ToolKey, end: &str) -> String {

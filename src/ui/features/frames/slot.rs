@@ -1,12 +1,13 @@
 //! One place of a board: its picture, name and hint, an "Ask an agent" button, its pieces,
 //! and the inline "write a piece here" (a field while it is being written in). An empty slot
-//! shows the empty-slot picture.
+//! shows the empty-slot picture and what the place waits for; a piece dropped on a slot moves
+//! there.
 
 use super::board::BoardView;
 use super::{labels, send, FrameEvent};
 use crate::domain::frames::Region;
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::observed;
 use crate::ui::dev_ids;
 use crate::ui::features::data::tr;
 use crate::ui::icons::LucideIcon;
@@ -37,7 +38,7 @@ fn field(input: &Entity<InputState>, board: &BoardView<'_>, theme: &ThemeTokens)
 fn write_here(region: &Region, empty: bool, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let button = Button::new(dev_ids::item(dev_ids::FRAME_SLOT_WRITE, region.key)).ghost().small().icon(Icon::new(LucideIcon::Plus)).label(tr("frames.board.write")).on_click(send(&board.on_event, FrameEvent::WriteIn(region.place.clone())));
     let picture = empty.then(|| div().flex_none().child(super::art::empty_slot_picture(theme)));
-    let note = empty.then(|| div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(tr("frames.board.empty_slot")));
+    let note = empty.then(|| div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(labels::region_empty(board.tool, region.key)));
     div().flex().items_center().gap(theme.control_gap).children(picture).child(div().flex().flex_col().gap(theme.spacing_3xs).children(note).child(div().flex().child(button)))
 }
 
@@ -62,5 +63,6 @@ pub fn render_slot(region: &Region, board: &BoardView<'_>, theme: &ThemeTokens) 
         .gap(theme.spacing_sm)
         .child(head(region, board, theme))
         .child(body);
-    div().w_full().child(slot.dev_id(dev_ids::item(dev_ids::FRAME_SLOT, region.key)))
+    let slot = super::drag::drop_target(slot.id(dev_ids::item(dev_ids::FRAME_SLOT, region.key)), &board.frame, &region.place, &board.on_event, theme);
+    div().w_full().child(observed(slot))
 }

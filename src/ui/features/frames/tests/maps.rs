@@ -16,7 +16,7 @@ use crate::ui::features::data::DataAction;
 use std::rc::Rc;
 
 fn piece(id: &str) -> PieceView {
-    PieceView { id: PostId::new(id), place: Place::Node, text: id.to_uppercase(), author: "Sam".into(), linked: false, to_do: false }
+    PieceView { id: PostId::new(id), place: Place::Node, text: id.to_uppercase(), author: "Sam".into(), linked: false, output: None }
 }
 
 fn board(tool: ToolKey, names: &[&str], spec: &FrameSpec) -> BoardView<'static> {

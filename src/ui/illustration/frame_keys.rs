@@ -1,8 +1,8 @@
 //! The pictures of Frames, all in `illustrations/frames/` on the card canvas: one card per
 //! thinking tool ([`FrameArt`], keyed like the tool), and the pictures of places and states
 //! ([`FramePartArt`]): the six hats, the Cynefin domains, the quadrants of the Eisenhower,
-//! impact–effort and hard-choice grids, the steps of the step-flow tools, the one place of each
-//! system map, and the empty slot.
+//! impact–effort, hard-choice and speed-or-quality grids, the steps of the step-flow tools,
+//! the one place of each system map, and the empty slot.
 
 use super::keys::{IllustrationKind, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};
 
@@ -35,6 +35,8 @@ art_keys! {
         HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
         ConnectionCirclesElement => "connection_circles_element", BalancingLoopVariable => "balancing_loop_variable",
         ReinforcingLoopVariable => "reinforcing_loop_variable", ConceptMapConcept => "concept_map_concept",
+        SpeedOrQualityShipIt => "speed_or_quality_ship_it", SpeedOrQualityGoodEnough => "speed_or_quality_good_enough",
+        SpeedOrQualityIterate => "speed_or_quality_iterate", SpeedOrQualityGetItRight => "speed_or_quality_get_it_right",
         LadderOfInferenceActions => "ladder_of_inference_actions", LadderOfInferenceBeliefs => "ladder_of_inference_beliefs",
         LadderOfInferenceConclusions => "ladder_of_inference_conclusions", LadderOfInferenceAssumptions => "ladder_of_inference_assumptions",
         LadderOfInferenceMeanings => "ladder_of_inference_meanings", LadderOfInferenceSelected => "ladder_of_inference_selected",

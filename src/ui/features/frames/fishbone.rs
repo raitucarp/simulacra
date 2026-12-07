@@ -12,7 +12,7 @@ use gpui_kit::*;
 /// One bone: its slot and the line joining it to the spine (below it when `above`).
 fn bone(region: &Region, above: bool, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let slot = div().flex_none().min_w(theme.frame_gallery_card_width).child(super::slot::render_slot(region, board, theme));
-    let stub = div().flex_none().w(theme.border_width_threadline).h(theme.spacing_md).bg(theme.border_strong);
+    let stub = div().flex_none().w(theme.border_width_threadline).h(theme.frame_bone_length).bg(theme.border_strong);
     let column = div().flex_none().flex().flex_col().items_center();
     if above { column.child(slot).child(stub) } else { column.child(stub).child(slot) }
 }
@@ -33,7 +33,7 @@ pub fn fishbone(board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let (top, bottom) = sides(regions(board.tool));
     let spine = div().w_full().h(theme.border_width_threadline).bg(theme.border_strong);
     let body = div().flex_none().flex().flex_col().child(bones(top, true, board, theme)).child(spine).child(bones(bottom, false, board, theme));
-    let neck = div().flex_none().w(theme.spacing_md).h(theme.border_width_threadline).bg(theme.border_strong);
+    let neck = div().flex_none().w(theme.frame_bone_length).h(theme.border_width_threadline).bg(theme.border_strong);
     let tip = Icon::new(LucideIcon::ArrowRight).size(theme.icon_size_sm).text_color(theme.border_strong);
     div().flex().items_center().child(body).child(neck).child(tip).child(super::tree::root_card(board, "head", theme))
 }

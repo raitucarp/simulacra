@@ -19,12 +19,30 @@ pub enum PieceOutput {
 
 /// What a piece of `tool` at `place` can become, if anything.
 pub fn output_of(tool: ToolKey, place: &Place) -> Option<PieceOutput> {
-    match (tool, place) {
-        (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopLeft)) => Some(PieceOutput::Todo { due: Some("today") }),
-        (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopRight)) => Some(PieceOutput::Todo { due: Some("next-week") }),
-        (ToolKey::LadderOfInference, Place::Rung(0)) | (ToolKey::AbstractionLadder, Place::Rung(4)) => Some(PieceOutput::Todo { due: None }),
-        (_, Place::Step(_)) if super::steps::is_ordered(tool) => super::steps::output_of(tool, place),
-        _ => super::tree::outputs::tree_output(tool, place),
+    if let (Place::Step(_), true) = (place, super::steps::is_ordered(tool)) {
+        return super::steps::output_of(tool, place);
+    }
+    if let (ToolKey::LadderOfInference, Place::Rung(0)) | (ToolKey::AbstractionLadder, Place::Rung(4)) = (tool, place) {
+        return Some(PieceOutput::Todo { due: None });
+    }
+    let Place::Quadrant(quadrant) = place else { return super::tree::outputs::tree_output(tool, place) };
+    let due = |due| Some(PieceOutput::Todo { due: Some(due) });
+    use Quadrant::{BottomLeft as BL, BottomRight as BR, TopLeft as TL, TopRight as TR};
+    match (tool, quadrant) {
+        (ToolKey::Eisenhower, TL) => due("today"),
+        (ToolKey::Eisenhower, TR) => due("next-week"),
+        // Impact–effort: quick wins now, big bets planned, fill-ins whenever there is time.
+        (ToolKey::ImpactEffort, TL) => due("today"),
+        (ToolKey::ImpactEffort, TR) => due("next-week"),
+        (ToolKey::ImpactEffort, BL) => Some(PieceOutput::Todo { due: None }),
+        // Hard choice: the two that matter little are decided at once.
+        (ToolKey::HardChoice, BL | BR) => due("today"),
+        // Speed or quality: ship and try today, give the one-way door a check tomorrow.
+        (ToolKey::SpeedOrQuality, BL | TL) => due("today"),
+        (ToolKey::SpeedOrQuality, BR) => due("tomorrow"),
+        // Cynefin: apply the best practice, or act now to steady the chaos.
+        (ToolKey::Cynefin, BL | BR) => due("today"),
+        _ => None,
     }
 }
 

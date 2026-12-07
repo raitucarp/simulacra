@@ -14,6 +14,7 @@ pub mod branch;
 pub mod card;
 pub mod commands;
 pub mod conflict;
+pub mod drag;
 pub mod fishbone;
 pub mod gallery;
 pub mod grid;
@@ -28,6 +29,8 @@ pub mod steps;
 #[cfg(test)]
 mod steps_tests;
 pub mod tree;
+#[cfg(test)]
+mod grid_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

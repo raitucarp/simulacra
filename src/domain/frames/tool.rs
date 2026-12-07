@@ -69,9 +69,23 @@ keyed_enum! {
 /// the gallery and the palette; the others are registered so their frames still load.
 pub const READY: &[ToolKey] = &[
     ToolKey::Eisenhower,
-    ToolKey::ProductiveThinking, ToolKey::Inversion, ToolKey::Sbi, ToolKey::OodaLoop, ToolKey::ConflictResolution,
-    ToolKey::LadderOfInference, ToolKey::AbstractionLadder, ToolKey::Iceberg, ToolKey::MintoPyramid, ToolKey::SecondOrder,
-    ToolKey::IssueTree, ToolKey::FirstPrinciples, ToolKey::Ishikawa,
+    ToolKey::ImpactEffort,
+    ToolKey::HardChoice,
+    ToolKey::SpeedOrQuality,
+    ToolKey::Cynefin,
+    ToolKey::ProductiveThinking,
+    ToolKey::Inversion,
+    ToolKey::Sbi,
+    ToolKey::OodaLoop,
+    ToolKey::ConflictResolution,
+    ToolKey::LadderOfInference,
+    ToolKey::AbstractionLadder,
+    ToolKey::Iceberg,
+    ToolKey::MintoPyramid,
+    ToolKey::SecondOrder,
+    ToolKey::IssueTree,
+    ToolKey::FirstPrinciples,
+    ToolKey::Ishikawa,
 ];
 
 impl ToolKey {

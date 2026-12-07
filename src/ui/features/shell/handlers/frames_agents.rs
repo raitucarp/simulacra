@@ -5,7 +5,7 @@
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{fill_in_line, regions, Place, PIECE_WORDS};
+use crate::domain::frames::{agent_line, link_style, regions, Place, PIECE_WORDS};
 use crate::domain::post_actions::ActionPrompt;
 use crate::domain::spend::SpendEstimate;
 use crate::domain::{PostId, Profile};
@@ -13,8 +13,12 @@ use crate::ui::features::data::tr;
 use gpui_kit::*;
 use rust_i18n::t;
 
-/// The answer one piece may take, in tokens (a sentence of [`PIECE_WORDS`] words, with room).
+/// The answer one piece may take, in tokens (a sentence of [`PIECE_WORDS`] words, with room;
+/// a map piece adds its reason and link line).
 const PIECE_TOKENS: u32 = PIECE_WORDS as u32 * 4;
+const MAP_PIECE_TOKENS: u32 = PIECE_TOKENS * 3;
+/// Agents asked at once to add elements to a map-shaped board (its one place).
+const MAP_AGENTS: usize = 3;
 
 impl AppView {
     /// Whether `agent`'s engine may write now (it has a key and is not backing off).
@@ -22,12 +26,15 @@ impl AppView {
         self.engine_allowed(agent)
     }
 
-    /// The agents to ask and the place each fills: one agent per place, in order.
+    /// The agents to ask and the place each fills: one agent per place, in order (a map's one
+    /// place takes up to [`MAP_AGENTS`], each adding an element).
     fn frame_jobs(&self, frame: &PostId, place: Option<Place>) -> Vec<(Profile, Place)> {
         let Some((post, spec)) = self.state.frame(frame) else { return Vec::new() };
+        let fixed = regions(spec.tool).iter().map(|region| region.place.clone());
         let places: Vec<Place> = match place {
             Some(place) => vec![place],
-            None => regions(spec.tool).iter().map(|region| region.place.clone()).collect(),
+            None if link_style(spec.tool).is_some() => fixed.cycle().take(MAP_AGENTS).collect(),
+            None => fixed.collect(),
         };
         let agents = self.state.room_for(post).into_iter().filter(|agent| self.engine_allowed(agent)).cloned();
         agents.zip(places).collect()
@@ -47,10 +54,12 @@ impl AppView {
         if self.confirm_spend(SpendEstimate::requests(jobs.len() as u32), Box::new(move |this, window, cx| this.ask_agents_for_frame(again, place, window, cx)), cx) {
             return;
         }
-        let (parent, mut names) = (self.state.authored(&post), Vec::new());
+        let (parent, known, mut names) = (self.state.authored(&post), self.known_pieces(&frame, tool), Vec::new());
+        let texts: Vec<String> = known.iter().map(|(_, text)| text.clone()).collect();
+        let tokens = if link_style(tool).is_some() { MAP_PIECE_TOKENS } else { PIECE_TOKENS };
         for (agent, place) in jobs {
-            let user = fill_in_line(tool, &post.content, &place).unwrap_or_default();
-            if self.charge_ai_request(&ActionPrompt { system: String::new(), user }, PIECE_TOKENS).is_err() {
+            let user = agent_line(tool, &post.content, &place, &texts).unwrap_or_default();
+            if self.charge_ai_request(&ActionPrompt { system: String::new(), user }, tokens).is_err() {
                 self.notify_data(tr("frames.notice.budget"), window, cx);
                 break;
             }
@@ -58,10 +67,22 @@ impl AppView {
                 continue;
             }
             names.push(agent.name.clone());
-            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place }, post.network_id.clone(), window, cx);
+            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place, known: known.clone() }, post.network_id.clone(), window, cx);
         }
         if !names.is_empty() {
             self.notify_data(t!("frames.notice.asked", names = names.join(", ")).to_string(), window, cx);
         }
+    }
+}
+
+impl AppView {
+    /// The pieces already on a map-shaped board (id and first line), which agents may link to;
+    /// none for other tools.
+    fn known_pieces(&self, frame: &PostId, tool: crate::domain::frames::ToolKey) -> Vec<(PostId, String)> {
+        if link_style(tool).is_none() {
+            return Vec::new();
+        }
+        let pieces = self.state.frame_pieces(frame).into_iter().filter(|piece| piece.place == Place::Node);
+        pieces.filter_map(|piece| Some((piece.id.clone(), crate::domain::rules::title_of(&self.state.get_post(&piece.id)?.content)))).collect()
     }
 }

@@ -11,7 +11,7 @@ mod input;
 mod keys;
 mod labels;
 mod link_controls;
-mod link_geometry;
+pub(crate) mod link_geometry;
 mod link_inspector;
 mod link_paint;
 mod link_picker;

@@ -9,7 +9,13 @@ use crate::domain::frames::ToolKey;
 use crate::ui::features::command_palette::CommandId;
 
 /// Each tool command and its tool.
-pub const TOOL_COMMANDS: &[(CommandId, ToolKey)] = &[(CommandId::FrameEisenhower, ToolKey::Eisenhower)];
+pub const TOOL_COMMANDS: &[(CommandId, ToolKey)] = &[
+    (CommandId::FrameEisenhower, ToolKey::Eisenhower),
+    (CommandId::FrameConnectionCircles, ToolKey::ConnectionCircles),
+    (CommandId::FrameBalancingLoop, ToolKey::BalancingLoop),
+    (CommandId::FrameReinforcingLoop, ToolKey::ReinforcingLoop),
+    (CommandId::FrameConceptMap, ToolKey::ConceptMap),
+];
 
 /// The tool `id` starts, if it is a tool command.
 pub fn tool_of(id: CommandId) -> Option<ToolKey> {

@@ -18,7 +18,7 @@ fn frame() -> AuthoredPost {
 }
 
 fn kind() -> JobKind {
-    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight) }
+    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), known: Vec::new() }
 }
 
 #[test]
@@ -34,4 +34,18 @@ fn the_reply_holds_the_slot_it_was_asked_for() {
     let outcome = DialecticEngine::run_engine_job(job);
     assert_eq!(outcome.reply.reply_to_id.as_ref().map(|id| id.as_str()), Some("post_frame"));
     assert_eq!(outcome.reply.extras.slot.map(|slot| slot.place), Some(Place::Quadrant(Quadrant::TopRight)));
+}
+
+#[test]
+fn on_a_map_the_agent_sees_the_pieces_and_its_link_line_becomes_a_suggestion() {
+    let known = vec![(crate::domain::PostId::new("p_morale"), "Team morale".to_string())];
+    let job = JobKind::Frame { parent: frame(), tool: ToolKey::ReinforcingLoop, place: Place::Node, known };
+    let prompt = job.user_prompt(&agent());
+    assert!(prompt.contains("1. Team morale") && prompt.contains("LINK: to 2"), "{prompt}");
+    let reply = job.post(agent(), NetworkId::new("net_work"), "Output\nWhy: morale drives it.\nLINK: from 1, +, because happier teams ship more".into(), Default::default());
+    assert_eq!(reply.content, "Output\nWhy: morale drives it.");
+    let slot = reply.extras.slot.expect("a slot");
+    let suggestion = slot.suggests.expect("a suggestion");
+    assert_eq!((suggestion.other.as_str(), suggestion.outward, suggestion.sign), ("p_morale", false, Some(crate::domain::frames::Sign::Plus)));
+    assert_eq!(suggestion.why, "happier teams ship more");
 }

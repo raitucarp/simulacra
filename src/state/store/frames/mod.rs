@@ -5,9 +5,13 @@
 //! the board (it stays a reply), removing a linked one drops the link. Everything persists
 //! through the posts table: the spec in `kind_json`, the slot in `extras`.
 
+mod links;
 mod pieces;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+#[path = "tests/links.rs"]
+mod tests_links;
 
 use super::{require_persona, AppState};
 use crate::domain::frames::{FrameSpec, Place, Slot, ToolKey};
@@ -70,14 +74,14 @@ impl AppState {
 
     /// Changes the spec of `frame` with `change` and saves it (no new version: the question,
     /// the post's text, is what versions follow).
-    fn change_frame(&mut self, frame: &PostId, change: impl FnOnce(&mut FrameSpec)) -> Result<()> {
+    fn change_frame<T>(&mut self, frame: &PostId, change: impl FnOnce(&mut FrameSpec) -> T) -> Result<T> {
         let position = self.post_position(frame).ok_or_else(|| missing(frame))?;
         let PostKind::Frame(spec) = &mut self.posts[position].kind else { return Err(missing(frame)) };
-        change(spec);
-        match &self.db {
-            Some(db) => db.save_post(&self.posts[position]),
-            None => Ok(()),
+        let out = change(spec);
+        if let Some(db) = &self.db {
+            db.save_post(&self.posts[position])?;
         }
+        Ok(out)
     }
 
     /// Sets (or clears) the slot of the written piece `piece` and saves it.

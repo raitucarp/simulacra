@@ -17,6 +17,7 @@ mod heartbeat;
 mod index;
 mod onboarding;
 mod scale;
+mod text_studio; // the Text studio place
 mod lifecycle;
 mod posts;
 mod profiles;

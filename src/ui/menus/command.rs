@@ -55,7 +55,7 @@ fn name_key(id: CommandId) -> Option<String> {
         C::GoJourney => "nav.journey",
         C::GoArena => "nav.arena",
         C::GoTasks => "nav.tasks",
-        C::GoRules => "nav.rules",
+        C::GoRules => "nav.rules", C::GoTextStudio => "nav.text_studio",
         C::GoPublications => "nav.publications",
         C::GoVersions => "nav.versions",
         C::GoAlchemy => "nav.alchemy",

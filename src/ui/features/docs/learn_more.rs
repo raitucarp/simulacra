@@ -75,6 +75,7 @@ pub const fn topic_of_place(open: CommandId) -> Option<LearnTopic> {
         CommandId::GoAlchemy => T::MindGraph, // alchemy: its own page comes with the docs stage
         CommandId::GoSearch => T::Search,
         CommandId::GoPublications => T::Saved, // publications are arranged from collections; their own docs replace this
+        CommandId::GoTextStudio => T::Timeline, // shaping a post's text; its own docs replace this
         _ => return None,
     })
 }

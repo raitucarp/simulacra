@@ -13,11 +13,12 @@ use rust_i18n::t;
 const DANGER_ZONE_KEY: &str = "menus.section.danger";
 
 /// Understand ▸ · Challenge ▸ · Explore ▸, then the thinking tools (Decide ▸ · Solve ▸ · See the
-/// system ▸ · Say it clearly ▸, frames), then Find similar and Fork a what-if….
+/// system ▸ · Say it clearly ▸, frames), then Find similar and Fork a what-if…; every section
+/// labelled, since the four families take Think past the plain submenu limit.
 pub(super) fn think(source: &PostMenuSource, branch: Vec<MenuItem>, frames: Vec<Submenu>) -> Submenu {
-    let explore = MenuSection::new().entry(action_item(ids::FIND_SIMILAR, LucideIcon::Compass, "post.menu_find_similar", &source.on_find_similar)).entries(branch);
+    let explore = MenuSection::labelled("menus.post.section.branch").entry(action_item(ids::FIND_SIMILAR, LucideIcon::Compass, "post.menu_find_similar", &source.on_find_similar)).entries(branch);
     let tools = MenuSection::labelled("frames.menu.section").entries(frames);
-    let spec = MenuSpec::new().section(MenuSection::new().entries(action_group_submenus(source.on_post_action.as_ref()))).section(tools).section(explore);
+    let spec = MenuSpec::new().section(MenuSection::labelled("menus.post.section.ask").entries(action_group_submenus(source.on_post_action.as_ref()))).section(tools).section(explore);
     Submenu::new(ids::THINK, MenuText::key("menus.post.think"), spec).icon(LucideIcon::Brain)
 }
 

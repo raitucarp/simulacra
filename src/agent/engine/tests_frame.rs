@@ -50,7 +50,7 @@ fn the_reply_holds_the_slot_it_was_asked_for() {
 #[test]
 fn on_a_map_the_agent_sees_the_pieces_and_its_link_line_becomes_a_suggestion() {
     let known = vec![(crate::domain::PostId::new("p_morale"), "Team morale".to_string())];
-    let job = JobKind::Frame { parent: frame(), tool: ToolKey::ReinforcingLoop, place: Place::Node, so_far: String::new(), known };
+    let job = JobKind::Frame { parent: frame(), tool: ToolKey::ReinforcingLoop, place: Place::Node, context: FillContext::default(), so_far: String::new(), known };
     let prompt = job.user_prompt(&agent());
     assert!(prompt.contains("1. Team morale") && prompt.contains("LINK: to 2"), "{prompt}");
     let reply = job.post(agent(), NetworkId::new("net_work"), "Output\nWhy: morale drives it.\nLINK: from 1, +, because happier teams ship more".into(), Default::default());

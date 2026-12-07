@@ -85,6 +85,8 @@ pub struct IdeaSource {
     pub translated: Vec<PostId>,
     pub translating: Option<PostId>,
     pub study_language: String,
+    /// Research canvases: the network's newest canvases (id, name), for "Place on canvas ▸".
+    pub canvases: Vec<(PostId, String)>,
     /// Post properties: the recent keys and the open backlink groups.
     pub properties: crate::ui::features::properties::PropertySource,
     /// Publications: the network's latest ones (id, title), offered to add a post to.

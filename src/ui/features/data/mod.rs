@@ -36,7 +36,8 @@ mod saved;
 mod scheduled; // Y4
 pub(crate) mod sheet;
 mod state_menu; // S7
-mod rules_menu; mod rule_marks; mod publish_menu; // if-then posts; publications
+mod rules_menu; mod rule_marks; mod publish_menu; mod canvas_menu; // if-then posts; publications; research canvases
+pub use canvas_menu::RECENT_CANVASES;
 pub use rule_marks::render_rule_marks; pub use diff_view::{render_diff, render_stats}; // the Text studio shows them too
 mod snapshot;
 mod text;

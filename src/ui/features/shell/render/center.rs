@@ -38,18 +38,27 @@ impl AppView {
             self.tasks_page(bind) // D9
         } else if self.state.active_tab == NavigationTab::Rules {
             self.rules_page(bind) // if-then posts
+        } else if let Some(board) = self.board_page() {
+            board // research canvases; alchemy
         } else if self.state.active_tab == NavigationTab::Publications {
             self.publish_page(bind) // publications
         } else if self.state.active_tab == NavigationTab::TextStudio {
             self.studio_page(bind) // the Text studio place
         } else if self.state.active_tab == NavigationTab::Search {
             self.search_page(bind) // Q4
-        } else if self.state.active_tab == NavigationTab::Alchemy {
-            self.alchemy_page()
         } else if self.state.active_tab == NavigationTab::Docs {
             self.docs_page() // WS6
         } else {
             self.filtered_feed(bind, class).into_any_element()
+        }
+    }
+
+    /// The screens drawn on a board: a research canvas or the alchemist's bench.
+    fn board_page(&self) -> Option<AnyElement> {
+        match self.state.active_tab {
+            NavigationTab::Canvas => Some(self.canvas_page()),
+            NavigationTab::Alchemy => Some(self.alchemy_page()),
+            _ => None,
         }
     }
 

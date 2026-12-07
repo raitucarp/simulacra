@@ -99,6 +99,7 @@ pub struct AppView {
     pub frames: super::frames_host::FramesHost, pub alchemy: Option<super::alchemy_host::AlchemyHost>, // frames; alchemy (made when its place first opens)
     /// Q4: the Search page, made when it first opens.
     pub search: Option<super::search_host::SearchHost>,
+    pub canvas: Option<super::canvas_host::CanvasHost>, // research canvases: the screen, made when it first opens
     /// WS6: the docs screen, made when it first opens.
     pub docs: super::docs_host::DocsHost,
     /// Visual guides: the cards showing, the tour's step and focus.

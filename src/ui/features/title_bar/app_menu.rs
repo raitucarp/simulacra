@@ -68,7 +68,7 @@ fn tools(journey: bool) -> Submenu {
     let search = section(Some("menus.app.search"), &[C::GoSearch, C::SemanticSearch]).entry(command_item(C::OpenPalette));
     let spec = MenuSpec::new()
         .section(search)
-        .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas]).entry(frames()))
+        .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas, C::GoCanvas]).entry(frames()))
         .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]))
         .section(section(Some("nav.rules"), &[C::NewRule, C::PauseRules]))
         .section(section(Some("nav.alchemy"), &[C::GoAlchemy, C::NewAlchemy])) // the node editor for text

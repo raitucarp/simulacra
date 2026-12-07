@@ -9,11 +9,11 @@ use gpui_kit::{
 };
 
 /// Pointer travel (pixels) after which a press becomes a drag instead of a click.
-const CLICK_SLOP: f32 = 3.0;
+pub(crate) const CLICK_SLOP: f32 = 3.0;
 /// Pixel height of one wheel "line" for line-based scroll deltas.
-const SCROLL_LINE_HEIGHT: f32 = 20.0;
+pub(crate) const SCROLL_LINE_HEIGHT: f32 = 20.0;
 /// Click count of a double click.
-const DOUBLE_CLICK: usize = 2;
+pub(crate) const DOUBLE_CLICK: usize = 2;
 
 pub(crate) fn xy(p: Point<Pixels>) -> (f32, f32) {
     (p.x.as_f32(), p.y.as_f32())

@@ -7,6 +7,7 @@ mod authoring;
 mod auto_archive;
 mod auto_delete;
 mod avatar;
+mod canvas;
 mod captures;
 mod controls;
 mod data_fixes;

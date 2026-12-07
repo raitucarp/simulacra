@@ -4,7 +4,7 @@
 mod details;
 mod geometry;
 mod header;
-pub(crate) mod input; // alchemy reuses the pointer helpers
+pub(crate) mod input; // alchemy and research canvases reuse the pointer helpers
 mod labels;
 mod legend;
 mod menu; // M1

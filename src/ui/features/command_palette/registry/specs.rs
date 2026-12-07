@@ -78,6 +78,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::ImportFile, I::FileUp, Ready),
     action(C::OpenInbox, I::Inbox, Ready),
     action(C::NewAgent, I::UserPlus, Ready),
+    action(C::NewAgentFromDescription, I::WandSparkles, Ready),
     action(C::CreateNetwork, I::Boxes, Ready),
     action(C::SwitchNetwork, I::ChevronsUpDown, Ready),
     action(C::SwitchPersona, I::Repeat, Ready),

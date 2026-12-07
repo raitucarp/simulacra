@@ -26,6 +26,7 @@ mod graph_state;
 mod guides_host; // visual guides
 mod handlers;
 mod image_ideas_state;
+mod conjure_state; // agent from a description
 mod import_state;
 mod insights_host;
 mod journal_host;

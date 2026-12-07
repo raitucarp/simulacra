@@ -25,7 +25,7 @@ const DATA: &[&str] = &[
 /// kit's.
 fn is_known(segment: &str) -> bool {
     let completes = |id: &str| segment.strip_prefix(id).is_some_and(|rest| id.ends_with('-') || rest.is_empty() || rest.starts_with([':', '-']));
-    dev_ids::ALL.iter().any(|id| completes(id)) || KIT_IDS.contains(&segment)
+    dev_ids::ALL.iter().chain(dev_ids::CONJURE_IDS).any(|id| completes(id)) || KIT_IDS.contains(&segment)
 }
 
 /// Whether every segment of `selector` is known.

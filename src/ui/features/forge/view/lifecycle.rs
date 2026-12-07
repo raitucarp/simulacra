@@ -14,11 +14,13 @@ impl ForgeView {
         let kind = match &open {
             ForgeOpen::New { kind, .. } => *kind,
             ForgeOpen::Edit(profile) => ForgeKind::of(profile),
+            ForgeOpen::Draft(draft) => ForgeKind::of(draft.profile()),
         };
         let (draft, screen) = match open {
             ForgeOpen::New { autosave: Some(saved), .. } => (AgentDraft::new(kind, context.network_id.clone()), ForgeScreen::Resume(saved)),
             ForgeOpen::New { autosave: None, .. } => (AgentDraft::new(kind, context.network_id.clone()), ForgeScreen::Start),
             ForgeOpen::Edit(profile) => (AgentDraft::edit_existing(*profile), ForgeScreen::Steps),
+            ForgeOpen::Draft(draft) => (*draft, ForgeScreen::Steps),
         };
         let guide = GuideState { hidden: context.guide_hidden, fresh_step: true, thinking: false };
         let mut view = Self {

@@ -13,6 +13,7 @@ pub const AI_PREFIX: &str = "post.ai.";
 pub const AI_GROUP_PREFIX: &str = "post.ai_group.";
 pub const FIND_SIMILAR: &str = "post.find_similar";
 pub const BRANCH: &str = "post.branch";
+pub const DESIGN_AGENT: &str = "post.design_agent"; // agent from a description
 
 pub const STUDY: &str = "post.study";
 pub const LEARN_ADD_QUESTION: &str = "post.learn.add_question";

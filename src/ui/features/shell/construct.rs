@@ -67,7 +67,7 @@ impl AppView {
         let (sidebar, palette) = (SidebarState::load(state.db.as_ref(), window.viewport_size().width), PaletteHost::new(state.db.as_ref(), cx));
         let (workspaces, workspaces_subscription) = super::workspaces_host::WorkspacesHost::new(&state, window, cx); subscriptions.push(workspaces_subscription);
         let mut view = Self {
-            guides: super::guides_host::GuidesHost::load(&state, cx), code: super::code_host::CodeHost::new(&state), theme: state.theme_tokens.clone(), post_actions: PostActionsUi::new(window, cx), image_ideas: ImageIdeasUi::new(window, cx), inspector: InspectorState::load(state.db.as_ref(), cx),
+            guides: super::guides_host::GuidesHost::load(&state, cx), code: super::code_host::CodeHost::new(&state), theme: state.theme_tokens.clone(), post_actions: PostActionsUi::new(window, cx), image_ideas: ImageIdeasUi::new(window, cx), conjure: super::conjure_state::ConjureUi::new(window, cx), inspector: InspectorState::load(state.db.as_ref(), cx),
             state, chrome: ChromeState { is_onboarding_open: onboarding, ..ChromeState::new(initial_lang) },
             feed, composer_modal, appearance, llm_inputs, settings_ui,
             lab, scheduler, graph, vault, import, review, insights, journal, journey, thinking, arena, data, semantic: SemanticState::new(cx), recommend: Default::default(), media: MediaHost::new(cx), spend: super::spend_host::SpendHost::new(window.window_handle()),

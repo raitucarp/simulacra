@@ -28,6 +28,8 @@ pub struct ForgeContext {
 pub enum ForgeOpen {
     /// A new profile of this kind; `autosave` is an unfinished draft to offer first.
     New { kind: ForgeKind, autosave: Option<Box<AgentDraft>> },
+    /// A generated draft (Agent from a description), opened at its steps.
+    Draft(Box<AgentDraft>),
     /// An existing profile, opened at Origin.
     Edit(Box<Profile>),
 }

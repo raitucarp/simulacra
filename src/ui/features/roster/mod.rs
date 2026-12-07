@@ -45,7 +45,7 @@ pub fn render_roster_view(params: RosterParams<'_>, callbacks: RosterCallbacks) 
     let theme: &ThemeTokens = params.theme;
     let body = match data.selected {
         Some(profile) => render_overview(profile, &params, &callbacks).into_any_element(),
-        None => render_empty_roster(params.mode, theme, callbacks.create.clone()).into_any_element(),
+        None => render_empty_roster(params.mode, theme, (callbacks.create.clone(), callbacks.describe.clone())).into_any_element(),
     };
     div()
         .id(ROOT_ID)

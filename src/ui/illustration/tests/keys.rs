@@ -1,5 +1,5 @@
 use super::super::keys::*;
-use super::super::{CanvasArt, FormatArt, FrameArt, FramePartArt, GuideKey, LinkArt, PublishArt, RecipeArt, StudioArt, WorkspaceArt};
+use super::super::{CanvasArt, ConjureArt, FormatArt, FrameArt, FramePartArt, GuideKey, LinkArt, PublishArt, RecipeArt, StudioArt, WorkspaceArt};
 use crate::ui::assets::{template_text, EmbeddedAssets};
 use std::collections::HashSet;
 
@@ -27,6 +27,7 @@ fn every_typed_key_maps_to_an_existing_asset_and_back() {
     check(RecipeArt::ALL, RecipeArt::path, "rules");
     check(CanvasArt::ALL, CanvasArt::path, "canvas");
     check(LinkArt::ALL, LinkArt::path, "canvas_links");
+    check(ConjureArt::ALL, ConjureArt::path, "conjure");
     check(StudioArt::ALL, StudioArt::path, "studio");
     check(WorkspaceArt::ALL, WorkspaceArt::path, "workspaces");
     check(PublishArt::ALL, PublishArt::path, "publish");

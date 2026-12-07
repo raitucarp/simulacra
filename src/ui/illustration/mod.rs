@@ -30,6 +30,7 @@ mod journey; // WS4
 mod keys;
 mod guide_keys; // after `keys`, whose macro it uses
 mod canvas_keys; // research canvases
+mod conjure_keys; // agent from a description
 mod publish_keys; // publications
 mod frame_keys; // frames
 pub mod pack; // WS5
@@ -43,6 +44,7 @@ pub use cache::{palette_hash, IllustrationCache, FALLBACK_TEMPLATE};
 pub use element::Illustration;
 pub use canvas_keys::{CanvasArt, LinkArt};
 pub use guide_keys::{GuideKey, RecipeArt, StudioArt, WorkspaceArt};
+pub use conjure_keys::ConjureArt;
 pub use frame_keys::{FrameArt, FramePartArt}; pub use publish_keys::{FormatArt, PublishArt};
 pub use journey::JourneyArt;
 pub use keys::{ClassKey, EmptyKey, GuidePose, IllustrationKind, NoticeKey, SpotKey, StepKey, ILLUSTRATION_EXT, ILLUSTRATION_ROOT};

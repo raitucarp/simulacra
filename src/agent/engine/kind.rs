@@ -27,9 +27,9 @@ pub enum JobKind {
     /// the post, never posted.
     TextOp { source: AuthoredPost, prompt: String },
     /// Frames: a piece of the frame `parent` for `place`, told what `tool` asks there and, for
-    /// steps taken in order, what the steps before it hold (`so_far`, else empty); the reply
-    /// holds that slot. On a map-shaped board `known` are the pieces already there (id, first
-    /// line), which the agent may link its piece to.
+    /// tools worked in order (steps, levels), what the frame holds before it (`so_far`, else
+    /// empty); the reply holds that slot. On a map-shaped board `known` are the pieces already
+    /// there (id, first line), which the agent may link its piece to.
     Frame { parent: AuthoredPost, tool: ToolKey, place: Place, so_far: String, known: Vec<(crate::domain::PostId, String)> },
     /// Alchemy: an agent answers an AI node of the graph `parent`; the reply carries the
     /// request's mark and lands in the graph's answers, not the feed.

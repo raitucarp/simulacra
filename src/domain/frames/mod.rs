@@ -9,6 +9,7 @@
 //! - [`outputs`]: what a piece can become;
 //! - [`links`]: arrows between pieces (signed or labelled), [`loops`]: the feedback loops they
 //!   close, [`layout`]: where map pieces sit, [`suggest`]: what agents suggest on maps.
+//! - [`levels`]: the levels tools, and the order agents fill their levels in.
 //!
 //! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
 //! any) in `outputs.rs`, then add it to [`READY`]. The UI side is in `ui/features/frames`.
@@ -16,6 +17,7 @@
 pub mod layout;
 pub mod links;
 pub mod loops;
+pub mod levels;
 pub mod outputs;
 pub mod place;
 pub mod prompts;
@@ -35,6 +37,7 @@ mod tests_links;
 pub use layout::{clamp_spot, grid_spot, ring_spot, Spot};
 pub use links::{link_style, LinkStyle, PieceLink, Sign};
 pub use loops::{find_loops, main_loop, FeedbackLoop, LoopKind};
+pub use levels::{fill_order, levels_so_far, places_to_ask, Level};
 pub use outputs::{output_of, todo_line, PieceOutput};
 pub use place::{Place, Quadrant, Region, Slot};
 pub use prompts::{fill_in_line, tool_prompt, ToolPrompt, PIECE_WORDS};

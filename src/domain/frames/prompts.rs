@@ -5,6 +5,7 @@
 //! To add a tool's prompts: a `const` [`ToolPrompt`] below, returned from [`tool_prompt`],
 //! with one ask per region key of `regions.rs`.
 
+use super::levels::prompts as levels;
 use super::regions::region_at;
 use super::place::Place;
 use super::tool::ToolKey;
@@ -46,6 +47,11 @@ pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
     match tool {
         ToolKey::Eisenhower => Some(&EISENHOWER),
         ToolKey::ConnectionCircles | ToolKey::BalancingLoop | ToolKey::ReinforcingLoop | ToolKey::ConceptMap => super::system_tools::prompt(tool),
+        ToolKey::LadderOfInference => Some(&levels::LADDER_OF_INFERENCE),
+        ToolKey::AbstractionLadder => Some(&levels::ABSTRACTION_LADDER),
+        ToolKey::Iceberg => Some(&levels::ICEBERG),
+        ToolKey::MintoPyramid => Some(&levels::MINTO_PYRAMID),
+        ToolKey::SecondOrder => Some(&levels::SECOND_ORDER),
         ToolKey::ProductiveThinking | ToolKey::Inversion | ToolKey::Sbi | ToolKey::OodaLoop | ToolKey::ConflictResolution => super::steps::tool_prompt(tool),
         _ => None,
     }

@@ -3,11 +3,11 @@
 //! each, through the usual gates: quiet hours, "Ask before spending", today's budget, the
 //! queue and the engine's back-off. Their replies land in the place they were asked for. A tool
 //! whose places are steps taken in order is filled one step at a time: the next step, built
-//! on what the steps before it hold.
+//! on what the steps before it hold; a levels tool one level at a time, in its own order.
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{agent_line, link_style, next_step, regions, so_far_line, steps, Place, PIECE_WORDS};
+use crate::domain::frames::{agent_line, fill_order, levels_so_far, link_style, next_step, places_to_ask, regions, so_far_line, steps, Place, ToolKey, PIECE_WORDS};
 use crate::domain::post_actions::ActionPrompt;
 use crate::domain::spend::SpendEstimate;
 use crate::domain::{PostId, Profile};
@@ -28,14 +28,19 @@ impl AppView {
         self.engine_allowed(agent)
     }
 
-    /// The places to fill when no one place is named: every place, a map's one place up to
-    /// [`MAP_AGENTS`] times (each agent adds an element), or for steps taken in order only the
-    /// next step (`None` once every step of a tool that does not loop is done).
+    /// The places to fill when no one place is named: every place; for steps taken in order
+    /// only the next step (`None` once every step of a tool that does not loop is done); for a
+    /// levels tool only its next level; a map's one place up to [`MAP_AGENTS`] times (each agent
+    /// adds an element).
     fn frame_places(&self, frame: &PostId) -> Option<Vec<Place>> {
         let tool = self.state.frame(frame)?.1.tool;
         let fixed = regions(tool).iter().map(|region| region.place.clone());
         if link_style(tool).is_some() {
             return Some(fixed.cycle().take(MAP_AGENTS).collect());
+        }
+        if !fill_order(tool).is_empty() {
+            let written = self.state.frame_piece_texts(frame);
+            return Some(places_to_ask(tool, |at| written.iter().filter(|(place, _)| place == at).count()));
         }
         if !steps::is_ordered(tool) {
             return Some(fixed.collect());
@@ -48,9 +53,10 @@ impl AppView {
     /// per place, in order.
     fn frame_jobs(&self, frame: &PostId, places: Vec<Place>) -> Vec<(Profile, Place, String)> {
         let Some((post, spec)) = self.state.frame(frame) else { return Vec::new() };
-        let written = if steps::is_ordered(spec.tool) { self.state.frame_piece_texts(frame) } else { Vec::new() };
+        let ordered = steps::is_ordered(spec.tool) || !fill_order(spec.tool).is_empty();
+        let written = if ordered { self.state.frame_piece_texts(frame) } else { Vec::new() };
         let agents = self.state.room_for(post).into_iter().filter(|agent| self.engine_allowed(agent)).cloned();
-        agents.zip(places).map(|(agent, place)| (agent, place.clone(), so_far_line(spec.tool, &place, &written))).collect()
+        agents.zip(places).map(|(agent, place)| (agent, place.clone(), so_far(spec.tool, &place, &written))).collect()
     }
 
     /// Asks agents to fill in `frame` (`None`: every place) or one place of it.
@@ -94,11 +100,19 @@ impl AppView {
 impl AppView {
     /// The pieces already on a map-shaped board (id and first line), which agents may link to;
     /// none for other tools.
-    fn known_pieces(&self, frame: &PostId, tool: crate::domain::frames::ToolKey) -> Vec<(PostId, String)> {
+    fn known_pieces(&self, frame: &PostId, tool: ToolKey) -> Vec<(PostId, String)> {
         if link_style(tool).is_none() {
             return Vec::new();
         }
         let pieces = self.state.frame_pieces(frame).into_iter().filter(|piece| piece.place == Place::Node);
         pieces.filter_map(|piece| Some((piece.id.clone(), crate::domain::rules::title_of(&self.state.get_post(&piece.id)?.content)))).collect()
     }
+}
+
+/// What an agent filling `place` of a `tool` frame is shown of the pieces `written` so far.
+fn so_far(tool: ToolKey, place: &Place, written: &[(Place, String)]) -> String {
+    if fill_order(tool).is_empty() {
+        return so_far_line(tool, place, written);
+    }
+    levels_so_far(tool, place, written).unwrap_or_default()
 }

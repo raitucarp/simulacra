@@ -27,6 +27,7 @@ pub mod map_loops;
 pub mod map_node;
 pub mod map_paint;
 pub mod map_panel;
+pub mod levels;
 pub mod menus;
 pub mod piece;
 pub mod post_menu;

@@ -31,7 +31,7 @@ fn submenu(id: &'static str, key: &'static str, icon: LucideIcon, spec: MenuSpec
 }
 
 fn file() -> Submenu {
-    let more = submenu("app.file.more", "menus.new.more", LucideIcon::Plus, MenuSpec::of(command_items(&[C::NewAgent, C::NewPublication, C::CreateNetwork, C::NewJournalEntry, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap, C::NewWorkspace, C::NewAlchemy])));
+    let more = submenu("app.file.more", "menus.new.more", LucideIcon::Plus, MenuSpec::of(command_items(&[C::NewAgent, C::NewAgentFromDescription, C::NewPublication, C::CreateNetwork, C::NewJournalEntry, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap, C::NewWorkspace, C::NewAlchemy])));
     let new = section(None, &[C::NewThread, C::NewNote, C::NewVoiceNote, C::NewDrawing]).entry(more);
     let spec = MenuSpec::new().section(new).section(section(None, &[C::ImportFile])).section(section(None, &[C::ExportBundle, C::EncryptedSnapshot, C::RestoreSnapshot]));
     submenu("app.file", "menus.app.file", LucideIcon::FileText, spec)

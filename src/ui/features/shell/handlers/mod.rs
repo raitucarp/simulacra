@@ -54,6 +54,10 @@ mod image_ideas;
 mod image_ideas_apply;
 mod image_ideas_open;
 mod image_ideas_run;
+mod conjure; // agent from a description
+mod conjure_land;
+mod conjure_run;
+mod conjure_create;
 mod import_flow;
 mod import_sheet;
 mod insights;

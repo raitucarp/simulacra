@@ -29,6 +29,7 @@ impl AppView {
             select: Rc::new(bind.with(Self::lab_select_profile)),
             switch_mode: Rc::new(bind.with(Self::lab_switch_mode)),
             create: Rc::new(bind.act(Self::open_forge_new)),
+            describe: Rc::new(bind.act(Self::open_conjure_command)),
             edit: Rc::new(bind.with(Self::open_forge_edit)),
             delete: Rc::new(bind.with(Self::lab_delete_profile)),
             activate_persona: Rc::new(bind.with(Self::lab_activate_persona)),

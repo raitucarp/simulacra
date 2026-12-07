@@ -9,6 +9,7 @@ mod actions;
 mod arena;
 mod chrome;
 mod code;
+mod conjure; // agent from a description
 mod data;
 mod docs; // WS6
 mod forge;
@@ -81,7 +82,7 @@ pub fn derive_tokens(
     vault::apply_vault_layout(&mut t); publish::apply_publish_layout(&mut t); alchemy::apply_alchemy_layout(&mut t); // publications; alchemy
     actions::apply_actions_layout(&mut t);
     suggestions::apply_suggestions_layout(&mut t);
-    image_prompt::apply_image_prompt_layout(&mut t);
+    image_prompt::apply_image_prompt_layout(&mut t); conjure::apply_conjure_layout(&mut t);
     thinking::apply_thinking_layout(&mut t); data::apply_data_layout(&mut t); reactions::apply_reactions_layout(&mut t); symbols::apply_symbols_layout(&mut t); todos::apply_todos_layout(&mut t); search::apply_search_layout(&mut t); views::apply_views_layout(&mut t); guides::apply_guides_layout(&mut t); docs::apply_docs_layout(&mut t); frames::apply_frames_layout(&mut t); // sb F2; epic R, S, D, Q, W; frames
     surfaces::apply_surfaces(&mut t, palette);
     text::apply_text(&mut t, palette);

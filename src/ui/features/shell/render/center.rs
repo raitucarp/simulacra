@@ -41,16 +41,17 @@ impl AppView {
         }
     }
 
-    /// The places with a page of their own, or `None` for the feed.
+    /// The places with a page of their own (a research canvas and the alchemist's bench draw on a board), or `None` for the feed.
     fn place_page(&self, bind: &Binder) -> Option<AnyElement> {
         Some(match self.state.active_tab {
             NavigationTab::Tasks => self.tasks_page(bind), // D9
             NavigationTab::Rules => self.rules_page(bind), // if-then posts
+            NavigationTab::Canvas => self.canvas_page(), // research canvases
+            NavigationTab::Alchemy => self.alchemy_page(),
             NavigationTab::Publications => self.publish_page(bind), // publications
             NavigationTab::Versions => self.versions_page(bind), // immutable posts
             NavigationTab::TextStudio => self.studio_page(bind), // the Text studio place
             NavigationTab::Search => self.search_page(bind), // Q4
-            NavigationTab::Alchemy => self.alchemy_page(),
             NavigationTab::Docs => self.docs_page(), // WS6
             _ => return None,
         })

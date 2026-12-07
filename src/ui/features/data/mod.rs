@@ -36,9 +36,10 @@ mod saved;
 mod scheduled; // Y4
 pub(crate) mod sheet;
 mod state_menu; // S7
-mod rules_menu; mod rule_marks; mod publish_menu; // if-then posts; publications
+mod rules_menu; mod rule_marks; mod publish_menu; mod canvas_menu; // if-then posts; publications; research canvases
 mod versions_menu; mod version_badge; // immutable posts
 pub use versions_menu::{PostVersions, ReviseFocus, VersionFacts, VersionsMenuEvent}; pub use version_badge::render_version_badge;
+pub use canvas_menu::RECENT_CANVASES;
 pub use rule_marks::render_rule_marks;
 mod snapshot;
 mod text;

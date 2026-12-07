@@ -91,6 +91,7 @@ fn the_demo_holds_every_kind_of_record() {
     let state = profile.load("demo", now());
     let vault = profile.vault();
     assert!(state.posts().iter().any(|post| post.id.as_str() == "demo_p36"));
+    assert_eq!(state.canvas_spec(&crate::domain::PostId::new(super::canvas::CANVAS)).map(|spec| (spec.items.len(), spec.links.len())), Some((5, 4)), "the demo canvas");
     assert!(state.posts().iter().all(|post| post.created_at <= now() && post.lifecycle.status != PostStatus::Scheduled));
     assert_eq!(state.scheduled_posts().len(), 2);
     assert!(state.posts().iter().any(AppState::is_capture), "the inbox has captures");

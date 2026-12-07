@@ -15,7 +15,7 @@ pub struct DataMenu {
     pub respond: Vec<MenuItem>,
     /// Think with AI: "Fork a what-if…".
     pub think: Vec<MenuItem>,
-    /// Think: the families of thinking tools (frames), none on a locked post.
+    /// Think: the families of thinking tools (frames), none on a locked post; then "Place on canvas ▸".
     pub frames: Vec<Submenu>,
     /// Study: words to review; the post as a question; its terms.
     pub review: Vec<MenuItem>,
@@ -87,7 +87,7 @@ pub fn data_menu(controls: &DataControls) -> DataMenu {
     DataMenu {
         respond: unlocked_item(controls, ids::MARGIN, "post.margin.menu", LucideIcon::MessageSquareReply, DataEvent::ReplyInMargin(post.clone())).into_iter().collect(),
         think: [unlocked_item(controls, ids::BRANCH, "posts.branch.menu", LucideIcon::GitBranch, DataEvent::Branch(super::branch_sheet::BranchEvent::Fork(post.clone()))), unlocked_item(controls, ids::DESIGN_AGENT, "conjure.from_post.menu", LucideIcon::WandSparkles, DataEvent::DesignAgent(post.clone())), unlocked_item(controls, ids::OPEN_IN_ALCHEMY, "alchemy.post_menu.open", LucideIcon::FlaskConical, DataEvent::OpenInAlchemy(post.clone()))].into_iter().flatten().collect(),
-        frames: if controls.locked { Vec::new() } else { crate::ui::features::frames::menus::family_submenus(post, &controls.on_event) },
+        frames: if controls.locked { Vec::new() } else { crate::ui::features::frames::menus::family_submenus(post, &controls.on_event) }.into_iter().chain(super::canvas_menu::canvas_submenu(controls)).collect(), // frames; research canvases
         review: super::thought_menu::words_item(controls).into_iter().collect(),
         questions,
         terms: super::thought_menu::glossary_items(controls),

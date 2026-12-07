@@ -47,6 +47,7 @@ mod packs_host; // WS5
 mod tasks_host; // D9
 mod rules_host; mod rules_rows; mod rules_draft; mod rules_editing; mod rules_actions; // if-then posts
 mod frames_host; mod versions_host; // frames; immutable posts
+mod canvas_host; // research canvases
 mod alchemy_host; // alchemy
 mod studio_host; // the Text studio
 mod publish_host; mod publish_rows; mod publish_events; mod publish_run; mod publish_entry; // publications

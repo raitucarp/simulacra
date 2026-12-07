@@ -38,7 +38,7 @@ fn the_default_mapping_puts_each_place_in_its_workspace() {
         (WorkspaceKind::Write, &["timeline", "journal", "tasks", "journey"]),
         (WorkspaceKind::Think, &["mind_graph", "arena"]),
         (WorkspaceKind::Shape, &["alchemy", "text_studio"]),
-        (WorkspaceKind::Map, &[]),
+        (WorkspaceKind::Map, &["canvas"]),
         (WorkspaceKind::Know, &["search", "knowledge", "review", "insights", "versions"]),
         (WorkspaceKind::Agents, &["agents"]),
         (WorkspaceKind::Publish, &["publications"]),

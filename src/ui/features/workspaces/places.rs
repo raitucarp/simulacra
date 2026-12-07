@@ -50,6 +50,7 @@ pub const PLACES: &[Place] = &[
     place(T::AgentLab, "agents", "nav.agent_lab", I::Users, C::GoAgents, K::Agents),
     place(T::Rules, "rules", "nav.rules", I::Zap, C::GoRules, K::Automate), // if-then posts
     place(T::Publications, "publications", "nav.publications", I::Library, C::GoPublications, K::Publish), // publications
+    place(T::Canvas, "canvas", "nav.canvas", I::Map, C::GoCanvas, K::Map), // research canvases
     place(T::Alchemy, "alchemy", "nav.alchemy", I::FlaskConical, C::GoAlchemy, K::Shape), // the node editor for text
     place(T::TextStudio, "text_studio", "nav.text_studio", I::Layers, C::GoTextStudio, K::Shape), // the Text studio
 ];

@@ -1,0 +1,32 @@
+//! The research canvas: any post placed anywhere on a board, gathered into groups, joined
+//! by typed connections, with sticky notes written in place. The board pans and zooms through
+//! the Mind Graph's viewport; the shell supplies the posts and keeps every change.
+
+mod board;
+mod cards;
+mod empty;
+mod events;
+mod export;
+mod input;
+mod keys;
+mod labels;
+mod link_controls;
+mod link_geometry;
+mod link_inspector;
+mod link_paint;
+mod link_picker;
+mod menus;
+mod ops;
+mod overview;
+mod paint;
+mod panel;
+mod render;
+mod shelf;
+mod toolbar;
+mod view_ops;
+#[cfg(test)]
+mod tests;
+
+pub use events::{CanvasData, CanvasEvent, CardInfo, OpenCanvas, ShelfData, ShelfRow};
+pub use export::board_svg;
+pub use panel::CanvasPanel;

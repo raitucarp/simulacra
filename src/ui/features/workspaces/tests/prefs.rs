@@ -90,6 +90,6 @@ fn places_reset_and_duplicate() {
     let copy = prefs.get(&id).unwrap();
     assert_eq!((copy.kind, copy.name.as_deref(), prefs.active.as_str()), (WorkspaceKind::Think, Some("Ideas copy"), id.as_str()));
     assert_eq!(copy.reset().name.as_deref(), Some("Ideas copy"), "a custom one keeps its name");
-    assert_eq!(Workspace::builtin(WorkspaceKind::Map).opening_place(), None);
+    assert_eq!(Workspace::builtin(WorkspaceKind::Map).opening_place(), Some("canvas"));
     assert_eq!(LayoutPreset::of(Workspace::builtin(WorkspaceKind::Map).layout), Some(LayoutPreset::Focus));
 }

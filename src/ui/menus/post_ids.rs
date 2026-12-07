@@ -51,6 +51,10 @@ pub const SERIES_LEAVE: &str = "post.series.leave";
 pub const RULES: &str = "post.rules";
 pub const RULE_NEW: &str = "post.rules.new";
 pub const RULE_EDIT_PREFIX: &str = "post.rules.edit:";
+/// Research canvases: "Place on canvas ▸", a canvas in it (`post.canvas.place:<canvas>`) and a new one.
+pub const CANVAS: &str = "post.canvas";
+pub const CANVAS_PLACE_PREFIX: &str = "post.canvas.place:";
+pub const CANVAS_NEW: &str = "post.canvas.new";
 /// Pausing every rule on the post, or turning them all back on.
 pub const RULE_PAUSE_ALL: &str = "post.rules.pause_all";
 pub const RULE_RESUME_ALL: &str = "post.rules.resume_all";

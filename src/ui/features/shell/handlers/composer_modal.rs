@@ -50,6 +50,7 @@ impl AppView {
         let submission = match event {
             ComposerModalEvent::Submit(submission) => submission,
             ComposerModalEvent::ImageIdeas(text) => return self.open_image_ideas_for_draft(text.clone(), window, cx),
+            ComposerModalEvent::TextStudio(id) => return self.open_text_studio(id.clone(), crate::ui::features::text_studio::StudioTab::Modifiers, true, window, cx), // beside the editor
         };
         if let ComposerModalMode::Edit(target) = &submission.mode {
             let text = submission.drafts.first().cloned().unwrap_or_default();

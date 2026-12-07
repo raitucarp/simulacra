@@ -84,7 +84,7 @@ pub struct ModalCallbacks {
     /// Opens or closes the to-do syntax help card (D1), and folds or unfolds the tint and symbol rows.
     pub on_toggle_todo_help: ModalActionCallback, pub on_toggle_style: ModalActionCallback,
     /// Opens or closes "Lock with password" (X3).
-    pub on_toggle_lock: ModalActionCallback,
+    pub on_toggle_lock: ModalActionCallback, pub on_text_studio: ModalActionCallback, // the Text studio, while editing
     /// Opens or closes the feeling bar, picks an emoji and an intensity (M2).
     pub on_toggle_feeling: ModalActionCallback,
     pub on_pick_feeling: super::feeling_bar::EmojiCallback,

@@ -19,6 +19,7 @@ pub fn output_of(tool: ToolKey, place: &Place) -> Option<PieceOutput> {
     match (tool, place) {
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopLeft)) => Some(PieceOutput::Todo { due: Some("today") }),
         (ToolKey::Eisenhower, Place::Quadrant(Quadrant::TopRight)) => Some(PieceOutput::Todo { due: Some("next-week") }),
+        (ToolKey::LadderOfInference, Place::Rung(0)) | (ToolKey::AbstractionLadder, Place::Rung(4)) => Some(PieceOutput::Todo { due: None }),
         _ => None,
     }
 }

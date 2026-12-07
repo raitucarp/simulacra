@@ -56,11 +56,17 @@ fn go(journey: bool) -> Submenu {
     submenu("app.go", "menus.app.go", LucideIcon::Compass, spec)
 }
 
-/// Think it through ▸: the gallery, then each ready thinking tool.
+/// Think it through ▸: the gallery, then each ready thinking tool in a section of its family
+/// (so the 25 tools stay within the submenu limit).
 fn frames() -> Submenu {
-    let tools = crate::ui::features::frames::commands::TOOL_COMMANDS.iter().map(|(id, _)| *id);
-    let ids: Vec<CommandId> = std::iter::once(C::ThinkItThrough).chain(tools).collect();
-    submenu("app.tools.frames", "frames.menu.section", LucideIcon::LayoutGrid, MenuSpec::of(command_items(&ids)))
+    use crate::domain::frames::Family;
+    let families = [(Family::Decide, "frames.family.decide"), (Family::Solve, "frames.family.solve"), (Family::System, "frames.family.system"), (Family::Say, "frames.family.say")];
+    let gallery = MenuSpec::new().section(section(Some("frames.menu.section"), &[C::ThinkItThrough]));
+    let spec = families.into_iter().fold(gallery, |spec, (family, label)| {
+        let ids: Vec<CommandId> = crate::ui::features::frames::commands::TOOL_COMMANDS.iter().filter(|(_, tool)| tool.family() == family).map(|(id, _)| *id).collect();
+        spec.section(section(Some(label), &ids))
+    });
+    submenu("app.tools.frames", "frames.menu.section", LucideIcon::LayoutGrid, spec)
 }
 
 fn tools(journey: bool) -> Submenu {

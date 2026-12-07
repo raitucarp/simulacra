@@ -9,6 +9,7 @@
 
 use super::board::BoardView;
 use super::grid::Grid2x2;
+use super::levels::Levels;
 use crate::domain::frames::{regions, Shape};
 use crate::theme::ThemeTokens;
 use gpui_kit::*;
@@ -22,6 +23,7 @@ pub trait ShapeRenderer {
 pub fn renderer(shape: Shape) -> &'static dyn ShapeRenderer {
     match shape {
         Shape::Grid2x2 => &Grid2x2,
+        Shape::Levels => &Levels,
         _ => &Columns,
     }
 }

@@ -9,7 +9,14 @@ use crate::domain::frames::ToolKey;
 use crate::ui::features::command_palette::CommandId;
 
 /// Each tool command and its tool.
-pub const TOOL_COMMANDS: &[(CommandId, ToolKey)] = &[(CommandId::FrameEisenhower, ToolKey::Eisenhower)];
+pub const TOOL_COMMANDS: &[(CommandId, ToolKey)] = &[
+    (CommandId::FrameEisenhower, ToolKey::Eisenhower),
+    (CommandId::FrameLadderOfInference, ToolKey::LadderOfInference),
+    (CommandId::FrameAbstractionLadder, ToolKey::AbstractionLadder),
+    (CommandId::FrameIceberg, ToolKey::Iceberg),
+    (CommandId::FrameMintoPyramid, ToolKey::MintoPyramid),
+    (CommandId::FrameSecondOrder, ToolKey::SecondOrder),
+];
 
 /// The tool `id` starts, if it is a tool command.
 pub fn tool_of(id: CommandId) -> Option<ToolKey> {

@@ -5,7 +5,7 @@
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{fill_in_line, regions, Place, PIECE_WORDS};
+use crate::domain::frames::{fill_in_line, places_to_ask, so_far_line, Place, ToolKey, PIECE_WORDS};
 use crate::domain::post_actions::ActionPrompt;
 use crate::domain::spend::SpendEstimate;
 use crate::domain::{PostId, Profile};
@@ -22,15 +22,24 @@ impl AppView {
         self.engine_allowed(agent)
     }
 
-    /// The agents to ask and the place each fills: one agent per place, in order.
+    /// The agents to ask and the place each fills: one agent per place, in order (a levels
+    /// tool asks only for its next level).
     fn frame_jobs(&self, frame: &PostId, place: Option<Place>) -> Vec<(Profile, Place)> {
         let Some((post, spec)) = self.state.frame(frame) else { return Vec::new() };
+        let pieces = self.state.frame_pieces(frame);
         let places: Vec<Place> = match place {
             Some(place) => vec![place],
-            None => regions(spec.tool).iter().map(|region| region.place.clone()).collect(),
+            None => places_to_ask(spec.tool, |at| pieces.iter().filter(|piece| &piece.place == at).count()),
         };
         let agents = self.state.room_for(post).into_iter().filter(|agent| self.engine_allowed(agent)).cloned();
         agents.zip(places).collect()
+    }
+
+    /// What an agent filling `place` is shown of the frame so far (levels tools; else empty).
+    fn frame_so_far(&self, frame: &PostId, tool: ToolKey, place: &Place) -> String {
+        let first_line = |id: &PostId| self.state.get_post(id).map(|post| post.content.lines().find(|line| !line.trim().is_empty()).unwrap_or_default().to_string());
+        let pieces: Vec<(Place, String)> = self.state.frame_pieces(frame).into_iter().filter_map(|piece| Some((piece.place.clone(), first_line(&piece.id)?))).collect();
+        so_far_line(tool, place, &pieces).unwrap_or_default()
     }
 
     /// Asks agents to fill in `frame` (`None`: every place) or one place of it.
@@ -58,7 +67,8 @@ impl AppView {
                 continue;
             }
             names.push(agent.name.clone());
-            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place }, post.network_id.clone(), window, cx);
+            let so_far = self.frame_so_far(&frame, tool, &place);
+            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place, so_far }, post.network_id.clone(), window, cx);
         }
         if !names.is_empty() {
             self.notify_data(t!("frames.notice.asked", names = names.join(", ")).to_string(), window, cx);

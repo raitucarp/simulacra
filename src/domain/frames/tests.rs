@@ -24,7 +24,7 @@ fn every_ready_tool_has_places_and_a_prompt_for_each() {
         }
     }
     assert!(ToolKey::Eisenhower.is_ready() && !ToolKey::Cynefin.is_ready());
-    assert_eq!(ToolKey::ready_in(Family::Decide).collect::<Vec<_>>(), vec![ToolKey::Eisenhower]);
+    assert!(ToolKey::ready_in(Family::Decide).any(|tool| tool == ToolKey::Eisenhower) && ToolKey::ready_in(Family::Decide).all(|tool| tool.family() == Family::Decide && tool.is_ready()));
 }
 
 #[test]

@@ -18,7 +18,7 @@ fn frame() -> AuthoredPost {
 }
 
 fn kind() -> JobKind {
-    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight) }
+    JobKind::Frame { parent: frame(), tool: ToolKey::Eisenhower, place: Place::Quadrant(Quadrant::TopRight), so_far: String::new() }
 }
 
 #[test]
@@ -34,4 +34,12 @@ fn the_reply_holds_the_slot_it_was_asked_for() {
     let outcome = DialecticEngine::run_engine_job(job);
     assert_eq!(outcome.reply.reply_to_id.as_ref().map(|id| id.as_str()), Some("post_frame"));
     assert_eq!(outcome.reply.extras.slot.map(|slot| slot.place), Some(Place::Quadrant(Quadrant::TopRight)));
+}
+
+#[test]
+fn a_levels_frame_shows_the_agent_the_levels_so_far() {
+    let so_far = "Work one level at a time and build on the levels so far. The answer: \"Hire now\".".to_string();
+    let job = JobKind::Frame { parent: frame(), tool: ToolKey::MintoPyramid, place: Place::Rung(1), so_far: so_far.clone() };
+    let prompt = job.user_prompt(&agent());
+    assert!(prompt.contains("Minto pyramid") && prompt.contains("supports the answer") && prompt.ends_with(&so_far), "{prompt}");
 }

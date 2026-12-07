@@ -32,6 +32,17 @@ art_keys! {
         ImpactEffortFillIns => "impact_effort_fill_ins", ImpactEffortMoneyPits => "impact_effort_money_pits",
         HardChoiceNoBrainer => "hard_choice_no_brainer", HardChoiceApplesOranges => "hard_choice_apples_oranges",
         HardChoiceBig => "hard_choice_big", HardChoiceHard => "hard_choice_hard",
+        LadderOfInferenceActions => "ladder_of_inference_actions", LadderOfInferenceBeliefs => "ladder_of_inference_beliefs",
+        LadderOfInferenceConclusions => "ladder_of_inference_conclusions", LadderOfInferenceAssumptions => "ladder_of_inference_assumptions",
+        LadderOfInferenceMeanings => "ladder_of_inference_meanings", LadderOfInferenceSelected => "ladder_of_inference_selected",
+        LadderOfInferenceData => "ladder_of_inference_data",
+        AbstractionLadderPurpose => "abstraction_ladder_purpose", AbstractionLadderWhy => "abstraction_ladder_why",
+        AbstractionLadderProblem => "abstraction_ladder_problem", AbstractionLadderHow => "abstraction_ladder_how",
+        AbstractionLadderAct => "abstraction_ladder_act",
+        IcebergEvents => "iceberg_events", IcebergPatterns => "iceberg_patterns", IcebergStructures => "iceberg_structures",
+        IcebergModels => "iceberg_models",
+        MintoPyramidAnswer => "minto_pyramid_answer", MintoPyramidArguments => "minto_pyramid_arguments", MintoPyramidEvidence => "minto_pyramid_evidence",
+        SecondOrderFirst => "second_order_first", SecondOrderSecond => "second_order_second", SecondOrderThird => "second_order_third",
         SlotEmpty => "slot_empty",
     }
 }

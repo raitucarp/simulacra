@@ -5,6 +5,7 @@
 //! To add a tool's prompts: a `const` [`ToolPrompt`] below, returned from [`tool_prompt`],
 //! with one ask per region key of `regions.rs`.
 
+use super::grid_tools;
 use super::regions::region_at;
 use super::place::Place;
 use super::tool::ToolKey;
@@ -45,6 +46,10 @@ const EISENHOWER: ToolPrompt = ToolPrompt {
 pub fn tool_prompt(tool: ToolKey) -> Option<&'static ToolPrompt> {
     match tool {
         ToolKey::Eisenhower => Some(&EISENHOWER),
+        ToolKey::ImpactEffort => Some(&grid_tools::IMPACT_EFFORT_PROMPT),
+        ToolKey::HardChoice => Some(&grid_tools::HARD_CHOICE_PROMPT),
+        ToolKey::SpeedOrQuality => Some(&grid_tools::SPEED_OR_QUALITY_PROMPT),
+        ToolKey::Cynefin => Some(&grid_tools::CYNEFIN_PROMPT),
         _ => None,
     }
 }

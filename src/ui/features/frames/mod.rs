@@ -12,6 +12,7 @@ pub mod art;
 pub mod board;
 pub mod card;
 pub mod commands;
+pub mod drag;
 pub mod gallery;
 pub mod grid;
 pub mod labels;
@@ -20,6 +21,8 @@ pub mod piece;
 pub mod post_menu;
 pub mod shape;
 pub mod slot;
+#[cfg(test)]
+mod grid_tests;
 #[cfg(test)]
 mod tests;
 

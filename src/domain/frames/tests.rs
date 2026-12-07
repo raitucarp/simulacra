@@ -23,8 +23,7 @@ fn every_ready_tool_has_places_and_a_prompt_for_each() {
             assert!(fill_in_line(*tool, "What first?", &region.place).is_some_and(|line| line.contains("What first?")));
         }
     }
-    assert!(ToolKey::Eisenhower.is_ready() && !ToolKey::Cynefin.is_ready());
-    assert_eq!(ToolKey::ready_in(Family::Decide).collect::<Vec<_>>(), vec![ToolKey::Eisenhower]);
+    assert!(ToolKey::Eisenhower.is_ready() && ToolKey::ready_in(Family::Decide).all(|tool| tool.family() == Family::Decide));
 }
 
 #[test]
@@ -33,7 +32,7 @@ fn eisenhower_reads_urgent_left_and_important_on_top() {
     assert_eq!(keys, ["do", "schedule", "delegate", "drop"]);
     assert_eq!(region_at(ToolKey::Eisenhower, &Place::Quadrant(Quadrant::TopLeft)).map(|r| r.key), Some("do"));
     assert!(fill_in_line(ToolKey::Eisenhower, "Q", &Place::Unplaced).is_none());
-    assert!(fill_in_line(ToolKey::Cynefin, "Q", &Place::Quadrant(Quadrant::Centre)).is_none());
+    assert!(fill_in_line(ToolKey::Eisenhower, "Q", &Place::Quadrant(Quadrant::Centre)).is_none());
 }
 
 #[test]

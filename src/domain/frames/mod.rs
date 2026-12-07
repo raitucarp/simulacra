@@ -9,8 +9,11 @@
 //! - [`outputs`]: what a piece can become.
 //!
 //! Adding a tool: its places in `regions.rs`, its prompts in `prompts.rs`, its outputs (if
-//! any) in `outputs.rs`, then add it to [`READY`]. The UI side is in `ui/features/frames`.
+//! any) in `outputs.rs`, then add it to [`READY`]. A family keeps its places and prompts in a
+//! file of its own (as `grid_tools.rs`), so `regions.rs` and `prompts.rs` only route to them.
+//! The UI side is in `ui/features/frames`.
 
+mod grid_tools;
 pub mod outputs;
 pub mod place;
 pub mod prompts;
@@ -18,6 +21,8 @@ pub mod regions;
 pub mod spec;
 pub mod tool;
 
+#[cfg(test)]
+mod grid_tests;
 #[cfg(test)]
 mod tests;
 

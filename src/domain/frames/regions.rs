@@ -4,6 +4,7 @@
 //! To add a tool's places: write a `static` list below and return it from [`regions`].
 
 use super::place::{Place, Quadrant, Region};
+use super::grid_tools;
 use super::tool::ToolKey;
 
 /// Eisenhower: urgent on the left, important on top.
@@ -18,6 +19,10 @@ static EISENHOWER: [Region; 4] = [
 pub fn regions(tool: ToolKey) -> &'static [Region] {
     match tool {
         ToolKey::Eisenhower => &EISENHOWER,
+        ToolKey::ImpactEffort => &grid_tools::IMPACT_EFFORT,
+        ToolKey::HardChoice => &grid_tools::HARD_CHOICE,
+        ToolKey::SpeedOrQuality => &grid_tools::SPEED_OR_QUALITY,
+        ToolKey::Cynefin => &grid_tools::CYNEFIN,
         _ => &[],
     }
 }

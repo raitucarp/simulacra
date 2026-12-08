@@ -768,6 +768,12 @@
       "sha256": "d4812decf2f30fe5bbd28ade238e1f2084251a1ce62c9255ce587970e80673d4",
       "width": 480
     },
+    "empty/frames_empty": {
+      "file": "empty/frames_empty.webp",
+      "height": 320,
+      "sha256": "08f4e57cda19d4105f91dda7fab830732d30ceaff116f402b910d4cf50d96717",
+      "width": 480
+    },
     "empty/graph_empty": {
       "file": "empty/graph_empty.webp",
       "height": 320,

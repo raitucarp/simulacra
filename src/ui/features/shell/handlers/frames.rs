@@ -54,12 +54,13 @@ impl AppView {
         }
     }
 
-    /// Opens the board of `id` on the timeline, its question in the inspector.
+    /// Opens the board of `id` on the timeline (or on the Frames screen, from there), its
+    /// question in the inspector.
     pub(in crate::ui::features::shell) fn open_frame(&mut self, id: PostId, window: &mut Window, cx: &mut Context<Self>) {
         if self.state.frame(&id).is_none() {
             return;
         }
-        if self.state.active_tab != NavigationTab::Timeline {
+        if !matches!(self.state.active_tab, NavigationTab::Timeline | NavigationTab::Frames) {
             self.select_nav(NavigationTab::Timeline, window, cx);
         }
         (self.frames.board, self.frames.last, self.frames.writing) = (Some(id.clone()), Some(id.clone()), None);

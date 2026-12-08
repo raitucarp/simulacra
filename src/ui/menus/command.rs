@@ -57,7 +57,7 @@ fn name_key(id: CommandId) -> Option<String> {
         C::GoTasks => "nav.tasks",
         C::GoRules => "nav.rules", C::GoTextStudio => "nav.text_studio",
         C::GoPublications => "nav.publications",
-        C::GoVersions => "nav.versions",
+        C::GoVersions => "nav.versions", C::GoFrames => "nav.frames",
         C::GoCanvas => "nav.canvas",
         C::GoAlchemy => "nav.alchemy",
         _ => return crate::ui::features::workspaces::WorkspaceKind::of_command(id).map(|kind| kind.label_key()).or_else(|| id.wire_key().strip_prefix(INSIGHTS_PREFIX).map(|view| format!("{INSIGHTS_VIEW_PREFIX}{view}"))),

@@ -8,6 +8,7 @@
 
 mod history;
 mod links;
+mod listing;
 mod pieces;
 mod steps;
 #[cfg(test)]
@@ -21,7 +22,12 @@ mod tests_table;
 #[path = "tests/links.rs"]
 mod tests_links;
 #[cfg(test)]
+#[path = "tests/listing.rs"]
+mod tests_listing;
+#[cfg(test)]
 mod tests_tree;
+
+pub use listing::FrameListing;
 
 use super::{require_persona, AppState};
 use crate::domain::frames::{FrameSpec, Place, Slot, ToolKey};

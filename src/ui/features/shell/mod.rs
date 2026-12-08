@@ -46,7 +46,7 @@ mod symbols_host; // epic S
 mod packs_host; // WS5
 mod tasks_host; // D9
 mod rules_host; mod rules_rows; mod rules_draft; mod rules_editing; mod rules_actions; // if-then posts
-mod frames_host; mod frames_map_host; mod versions_host; // frames (and their map-shaped boards); immutable posts
+mod frames_host; mod frames_map_host; mod frames_screen_host; mod versions_host; // frames (their map-shaped boards and the Frames screen); immutable posts
 mod canvas_host; mod canvas_props; // research canvases (and the post properties they draw)
 mod alchemy_host; // alchemy
 mod studio_host; // the Text studio

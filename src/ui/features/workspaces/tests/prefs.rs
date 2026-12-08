@@ -82,7 +82,7 @@ fn hiding_and_deleting_keep_a_workspace_to_stand_on() {
 #[test]
 fn places_reset_and_duplicate() {
     let ws = Workspace::builtin(WorkspaceKind::Think).with_place_toggled("arena").with_place_toggled("rules").with_place_toggled("nowhere");
-    assert_eq!(ws.place_keys(), vec!["mind_graph", "rules"]);
+    assert_eq!(ws.place_keys(), vec!["mind_graph", "frames", "rules"]);
     let renamed = Workspace { name: Some("Mine".into()), icon: Some("star".into()), hidden: true, ..ws.clone() };
     let reset = renamed.reset();
     assert_eq!((reset.name, reset.icon, reset.places, reset.hidden), (None, None, None, true));

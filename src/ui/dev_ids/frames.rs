@@ -45,3 +45,9 @@ pub const FRAME_COMBINATION_SAVE: &str = "frame-combination-save";
 /// A step of a step-flow board (suffixed with its region key) and the "you are here" mark.
 pub const FRAME_STEP: &str = "frame-step";
 pub const FRAME_STEP_HERE: &str = "frame-step-here";
+/// The Frames screen (a place of the Think workspace), its list, `frames-row:<post>` per frame
+/// and its New frame button.
+pub const FRAMES_SCREEN: &str = "frames-screen";
+pub const FRAMES_LIST: &str = "frames-list";
+pub const FRAMES_ROW: &str = "frames-row";
+pub const FRAMES_NEW: &str = "frames-new";

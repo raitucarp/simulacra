@@ -7,7 +7,24 @@ use crate::docs::model::{Block, Shot};
 use std::collections::BTreeSet;
 
 /// Captures a page shows that are not bundled, with the reason.
-const SKIPPED_SHOTS: &[(&str, &str)] = &[];
+const SKIPPED_SHOTS: &[(&str, &str)] = &[
+    // The Frames guide: listed in run-frames.json, taken with its next capture run.
+    ("frames-page", FRAMES_SHOTS),
+    ("frames-empty", FRAMES_SHOTS),
+    ("frames-gallery", FRAMES_SHOTS),
+    ("frames-gallery-question", FRAMES_SHOTS),
+    ("frames-post-menu", FRAMES_SHOTS),
+    ("frames-board", FRAMES_SHOTS),
+    ("frames-piece-menu", FRAMES_SHOTS),
+    ("frames-write-piece", FRAMES_SHOTS),
+    ("frames-history", FRAMES_SHOTS),
+    ("frames-matrix", FRAMES_SHOTS),
+    ("frames-fishbone", FRAMES_SHOTS),
+    ("frames-loop", FRAMES_SHOTS),
+    ("frames-minto", FRAMES_SHOTS),
+    ("frames-canvas", FRAMES_SHOTS),
+];
+const FRAMES_SHOTS: &str = "not captured yet (run-frames.json)";
 /// Most bytes of pages and captures embedded together (dark and light captures of a full
 /// reshoot come to about 25 MB).
 const MAX_PAYLOAD: usize = 30 * 1024 * 1024;

@@ -19,6 +19,16 @@ second number and fixes alone raise the third.
   hat. The decision matrix scores options against weighted criteria and marks the best weighted
   total as you go; agents give each score a one-line reason. The Zwicky box lists the parts of a
   problem and their values: pick one value per part and save the combination as a post.
+- **Frames: every family of thinking tools.** Grids (impact–effort, hard choice, speed or
+  quality, Cynefin), ladders (inference, abstraction, iceberg, Minto pyramid, second-order
+  thinking), step flows (productive thinking, inversion, situation–behaviour–impact, OODA loop,
+  settling a conflict), trees (issue tree, fishbone, first principles with its five whys) and
+  maps (connection circles, balancing and reinforcing loops, concept maps) join the Eisenhower
+  matrix: twenty-five tools under Decide, Solve, See the system and Say it clearly.
+- **A Frames screen, and a history for every board.** Frames gets its own place in the Think
+  workspace: your frames, the one changed last first, each with its question and its tool, and
+  New frame to start another. A board now keeps a version each time a piece is added, linked,
+  moved or taken off; Version history in its header shows how it grew.
 - **More from rules (When…then…):** a rule can set you a reminder a few days later; rules now
   turn up in Search and can be quoted or filed in a collection; open a rule's run count to see
   just its own runs under it, each with Undo; "Pause all on this post" stops every rule watching

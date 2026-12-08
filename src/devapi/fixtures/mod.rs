@@ -10,11 +10,13 @@ mod alchemy; // the bench
 mod busy;
 mod canvas; // research canvases
 mod dates;
+mod frames; // the Frames guide
 mod posts;
 mod practice;
 mod records;
 mod review;
 mod rules;
+mod sets; // the sets made for one guide each
 mod touches;
 
 #[cfg(test)]
@@ -30,7 +32,7 @@ use std::path::{Path, PathBuf};
 
 /// The sets: the demo (a season of philosophy notes), the same with far more of everything,
 /// a vault with nothing written in it yet, and the demo with more for one guide each.
-pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "canvas", "alchemy"];
+pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "canvas", "alchemy", "frames"];
 
 /// The preferences every set starts with: no guide, notice or motion in the way.
 const PREFERENCES: &str = r#"{"appearance": {"reduced_motion": true, "guides": false}, "journey": {"xp_toasts": false, "celebrations": false},
@@ -84,16 +86,9 @@ pub fn build(name: &str, now: Timestamp, path: &Path) -> Result<()> {
                 busy::add(&mut state, &vault, now)?;
             }
             "empty" => clear(&mut state)?,
-            "rules" => {
+            guide if sets::GUIDES.contains(&guide) => {
                 demo(&mut state, &vault, now)?;
-                rules::add(&mut state, now)?;
-            }
-            "canvas" | "alchemy" => {
-                demo(&mut state, &vault, now)?;
-                canvas::extend(&mut state)?;
-                if name == "alchemy" {
-                    alchemy::add(&mut state, now)?;
-                }
+                sets::extend(guide, &mut state, now)?;
             }
             other => return Err(failed(format!("no fixture `{other}`; one of {}", NAMES.join(", ")))),
         }

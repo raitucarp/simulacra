@@ -47,3 +47,26 @@ fn listed_values_keep_the_rest_of_the_choice() {
     assert_eq!(action_values(&RuleAction::AskAgent { agent: None }, std::slice::from_ref(&agent)).len(), 2);
     assert!(trigger_values(&Trigger::Quoted, &[agent]).is_empty());
 }
+
+#[test]
+fn a_reminder_reads_its_days_from_the_field() {
+    let remind = RuleAction::SetReminder { days: 3 };
+    assert!(actions().contains(&remind), "offered with three days");
+    assert_eq!(action_text(&remind).as_deref(), Some("3"));
+    assert_eq!(with_action_text(&remind, " 7 "), Some(RuleAction::SetReminder { days: 7 }));
+    assert_eq!(with_action_text(&remind, "0"), None, "a reminder in no days makes no sense");
+    assert_eq!(action_key(&remind), "remind");
+}
+
+#[test]
+fn a_rules_menu_opens_its_version_history() {
+    use super::list::RuleRow;
+    use super::RulesAction;
+    use crate::domain::PostId;
+    let row = RuleRow { id: PostId::new("rule"), sentence: "When a post is liked, archive it".into(), enabled: true, last_ran: None, runs: 0, watched: None, shown: false, own_runs: Vec::new(), filed: Vec::new() };
+    let on_event: RulesAction = std::rc::Rc::new(|_, _, _| {});
+    let menu = super::rule_menu::rule_menu(&row, &[], &on_event);
+    let ids: Vec<String> = menu.entries().map(|entry| entry.id().to_string()).collect();
+    assert_eq!(&ids[..3], ["rule.edit", "rule.quote", "rule.history"]);
+    assert!(crate::ui::menus::rules::violations(&menu).is_empty(), "{:?}", crate::ui::menus::rules::violations(&menu));
+}

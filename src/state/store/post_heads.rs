@@ -28,10 +28,16 @@ impl AppState {
     pub fn switch_post_head(&mut self, id: &PostId, to: &RevisionId, now: Timestamp) -> Result<VersionHead> {
         let post = self.get_post(id).cloned().ok_or_else(|| AppError::DatabaseError(format!("post '{id}' not found")))?;
         require_persona(self.author_of(&post))?;
+        if self.is_immutable(&post) {
+            return Err(AppError::PostImmutable); // immutable posts: restore_as_new_version
+        }
+        if super::read_only_history(&post) {
+            return Err(AppError::PostImmutable); // a board, publication or rule: its versions are a record
+        }
         let revisions = self.post_revisions(id);
         let target = revisions.iter().find(|r| &r.id == to).ok_or_else(|| AppError::DatabaseError(format!("version '{}' not found", to.as_str())))?;
         let head = VersionHead::of(post.extras.head.as_ref(), &revisions, post.created_at);
-        let kept = crate::domain::data::history::Revision { record_json: PostRecord::of(&post).to_json(), ..head.into_revision(RevisionSubject::Post(id.clone()), &post.content, now) };
+        let kept = crate::domain::data::history::Revision { record_json: PostRecord { mark: head.mark, ..PostRecord::of(&post) }.to_json(), ..head.into_revision(RevisionSubject::Post(id.clone()), &post.content, now) };
         let shown = VersionHead::from_revision(target);
         let mut switched = edited_post(&post, &target.content);
         if let Some(record) = PostRecord::parse(&target.record_json) {

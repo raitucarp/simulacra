@@ -25,10 +25,23 @@ pub(super) fn ranked(state: &AppState, query: &PostQuery) -> Vec<PostId> {
 /// Word and phrase matching over the posts held in memory, most occurrences first: every
 /// word whole but the last, which may be a prefix (as the index reads them).
 fn in_memory(state: &AppState, query: &PostQuery) -> Vec<PostId> {
+    matching(state.current_network_posts(), query)
+}
+
+/// If-then posts and publications: the active network's rules and publications whose text
+/// matches every word and phrase of `query`, best first (neither is in the full-text index).
+pub(super) fn rules(state: &AppState, query: &PostQuery) -> Vec<PostId> {
+    if query.words.is_empty() && query.phrases.is_empty() {
+        return Vec::new();
+    }
+    matching(state.network_rules(), query)
+}
+
+/// The posts of `posts` holding every word and phrase of `query`, most occurrences first.
+fn matching<'a>(posts: impl Iterator<Item = &'a Post>, query: &PostQuery) -> Vec<PostId> {
     let terms = all_word_terms(&query.words);
     let last = terms.len().saturating_sub(1);
-    let mut scored: Vec<(usize, &Post)> = state
-        .current_network_posts()
+    let mut scored: Vec<(usize, &Post)> = posts
         .filter_map(|post| {
             let text = Haystack::of(&post.content);
             let words: Option<usize> = terms.iter().enumerate().map(|(n, term)| if n == last { text.prefixed(term) } else { text.whole(term) }).map(|n| (n > 0).then_some(n)).sum();

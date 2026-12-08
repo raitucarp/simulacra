@@ -20,7 +20,7 @@ pub(super) fn password() -> LockPassword {
 }
 
 /// A store with one locked post holding [`SECRET`].
-pub(super) fn locked_post(state: &mut AppState) -> PostId {
+pub(crate) fn locked_post(state: &mut AppState) -> PostId {
     let ids = state.submit_locked_thread(&[ThreadDraft::text(SECRET)], &ThreadAnchor::default(), &password(), FAST).expect("locked");
     ids[0].clone()
 }

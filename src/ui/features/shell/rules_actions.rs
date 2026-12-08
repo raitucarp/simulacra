@@ -65,6 +65,15 @@ impl AppView {
         }
     }
 
+    /// From a post's menu: pauses every rule watching `post`, or turns them all back on.
+    pub(super) fn rules_on_post(&mut self, post: &PostId, enabled: bool, window: &mut Window, cx: &mut Context<Self>) {
+        let note = match self.state.set_rules_on_post(post, enabled) {
+            Ok(count) => Notification::info(crate::i18n::t_count(if enabled { "rules.resumed_on_post" } else { "rules.paused_on_post" }, count)),
+            Err(error) => Notification::error(error.to_string()),
+        };
+        self.toast(ToastKind::RuleRan, note, window, cx);
+    }
+
     pub(super) fn remove_rule(&mut self, id: &PostId, window: &mut Window, cx: &mut Context<Self>) {
         match self.state.delete_rule(id) {
             Ok(()) => self.toast(ToastKind::RuleRan, Notification::info(t!("rules.deleted").to_string()), window, cx),

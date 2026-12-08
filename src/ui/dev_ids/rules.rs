@@ -17,3 +17,8 @@ pub const RULE_CANCEL: &str = "rule-cancel";
 pub const RULE_WHEN: &str = "rule-when-kind";
 /// "Rules on this post" in the inspector.
 pub const RULE_INSPECTOR: &str = "inspector-rules";
+/// `rule-runs-toggle:<rule>` opens a rule's own runs, shown under it as `rule-own-runs:<rule>`.
+pub const RULE_RUNS_TOGGLE: &str = "rule-runs-toggle";
+pub const RULE_OWN_RUNS: &str = "rule-own-runs";
+/// `rule-mark-card:<post>`: the card of the ⚡ on a post rules watch.
+pub const RULE_MARK_CARD: &str = "rule-mark-card";

@@ -44,6 +44,10 @@ pub struct WritingPrefs {
     pub feeling_checkins: bool,
     /// N4: posts the feed shows a day before it ends with a closing card (`0`: no budget).
     pub feed_budget: u32,
+    /// Immutable posts: every change of a post is a new version and deleting retracts (off by default).
+    pub immutable_posts: bool,
+    /// Agents now and then publish a revised version of one of their own posts (off by default).
+    pub agent_revisions: bool,
 }
 
 impl Default for WritingPrefs {
@@ -62,6 +66,8 @@ impl Default for WritingPrefs {
             symbol_shorthand: false,
             feeling_checkins: false,
             feed_budget: 0,
+            immutable_posts: false,
+            agent_revisions: false,
         }
     }
 }

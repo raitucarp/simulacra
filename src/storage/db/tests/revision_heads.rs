@@ -47,7 +47,7 @@ fn a_new_version_and_the_one_it_replaced_are_stored_together() {
     db.save_post(&post).unwrap();
     let head = VersionHead::original(post.created_at);
     let kept = Revision { note: String::new(), ..head.clone().into_revision(RevisionSubject::Post(post.id.clone()), "first", at(12)) };
-    let next = VersionHead { id: RevisionId::new("h2"), version: SemVer::new(1, 1, 0), parent: Some(head.id.clone()), bump: Some(Bump::Minor), note: "added a line".into(), edited_at: Some(at(12)) };
+    let next = VersionHead { id: RevisionId::new("h2"), version: SemVer::new(1, 1, 0), parent: Some(head.id.clone()), bump: Some(Bump::Minor), note: "added a line".into(), edited_at: Some(at(12)), mark: None };
     let mut shown = crate::domain::data::history::edited_post(&post, "first, then more");
     shown.extras.head = Some(next.clone());
     db.commit_post_version(&shown, &kept, None).unwrap();

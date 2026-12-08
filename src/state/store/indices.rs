@@ -58,6 +58,12 @@ impl AppState {
         self.index.position(id).and_then(|idx| self.posts.get(idx)).filter(|p| p.id.as_str() == id)
     }
 
+    /// A post of the timeline, else a rule post (if-then posts) or a publication post: for what
+    /// may name any of them, such as a search hit, a quote or a collection entry.
+    pub fn post_or_rule(&self, id: &PostId) -> Option<&Post> {
+        self.get_post(id).or_else(|| self.rules.get(id)).or_else(|| self.publications.get(id))
+    }
+
     /// Inserts `post` at store `position` and indexes it incrementally.
     pub(crate) fn insert_post_at(&mut self, position: usize, post: Post) {
         let position = position.min(self.posts.len());

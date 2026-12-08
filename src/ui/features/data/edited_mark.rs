@@ -11,6 +11,9 @@ const EDITED_ID_PREFIX: &str = "post-edited-";
 
 /// The quiet "edited" mark of an edited post (V8), opening its history; `None` before any edit.
 pub fn render_edited_mark(controls: &DataControls, theme: &ThemeTokens) -> Option<AnyElement> {
+    if super::version_badge::badge_of(controls).is_some() {
+        return super::version_badge::render_version_badge(controls, theme); // immutable posts: the lock and semver badge
+    }
     let text = controls.edited_mark()?;
     let (on_event, post) = (controls.on_event.clone(), controls.post_id.clone());
     let hover = theme.text_secondary;

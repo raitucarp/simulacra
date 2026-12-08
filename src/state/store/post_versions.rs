@@ -44,9 +44,10 @@ pub(super) fn next_version(current: &Post, edited: &mut Post, step: VersionStep<
     let head = VersionHead::of(current.extras.head.as_ref(), revisions, current.created_at);
     let taken: Vec<SemVer> = revisions.iter().filter_map(|r| r.version).chain([head.version]).collect();
     let from = step.base.map_or_else(|| head.clone(), VersionHead::from_revision);
-    let next = VersionHead { id: RevisionId::generate(), version: from.next(step.bump, &taken), parent: Some(from.id), bump: Some(step.bump), note: step.note.trim().to_string(), edited_at: Some(now) };
+    let next = VersionHead { id: RevisionId::generate(), version: from.next(step.bump, &taken), parent: Some(from.id), bump: Some(step.bump), note: step.note.trim().to_string(), edited_at: Some(now), mark: None };
     edited.extras.head = Some(next);
-    Revision { record_json: PostRecord::of(current).to_json(), ..head.into_revision(RevisionSubject::Post(edited.id.clone()), &current.content, now) }
+    let mark = head.mark; // what the version shown was keeps with it
+    Revision { record_json: PostRecord { mark, ..PostRecord::of(current) }.to_json(), ..head.into_revision(RevisionSubject::Post(edited.id.clone()), &current.content, now) }
 }
 
 fn missing(id: &PostId) -> AppError {
@@ -62,7 +63,7 @@ impl AppState {
 
     /// The version the post `id` shows.
     pub fn post_head(&self, id: &PostId) -> Option<VersionHead> {
-        let post = self.get_post(id)?;
+        let post = self.post_or_rule(id)?; // a rule or publication too
         Some(VersionHead::of(post.extras.head.as_ref(), &self.post_revisions(id), post.created_at))
     }
 
@@ -78,6 +79,7 @@ impl AppState {
         let shown = PostRecord::of(&post);
         let mut look = edit.look.clone().unwrap_or_else(|| shown.clone());
         look.attachments = look.attachments.or_else(|| shown.attachments.clone()); // V11: kept unless the edit sends them
+        look.properties = look.properties.or_else(|| shown.properties.clone()); // properties: kept unless the edit sends them
         super::symbols::check_symbols(self.author_of(&post), &look.symbols)?;
         if let Some(problem) = first_thread_problem(&[&edit.content], look.attachments.as_ref().is_some_and(Attachments::any)) {
             return Err(AppError::DatabaseError(format!("{:?}", problem.issue)));
@@ -109,7 +111,8 @@ impl AppState {
     /// version it showed (numbered among `revisions`, every earlier version of the post).
     pub(super) fn commit_version(&mut self, mut edited: Post, step: VersionStep<'_>, revisions: &[Revision], now: Timestamp) -> Result<Revision> {
         let current = self.get_post(&edited.id).ok_or_else(|| missing(&edited.id))?;
-        let kept = next_version(current, &mut edited, step, revisions, now);
+        let shown = Post { content: self.history_text(current), ..current.clone() }; // a frame keeps its board with its question
+        let kept = next_version(&shown, &mut edited, step, revisions, now);
         edited.extras.todo_state = current.extras.todo_state.carried(&current.content, &edited.content); // D6: ticks follow their items
         if let Some(ref db) = self.db {
             db.commit_post_version(edited.clone(), kept.clone(), None)?;

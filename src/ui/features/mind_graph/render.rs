@@ -92,7 +92,7 @@ impl MindGraphPanel {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .child(render_legend(counts, theme))
+            .child(render_legend(counts, theme).child(self.render_property_toggle(cx)))
             .child(div().flex_1().min_h_0().w_full().child(split))
     }
 }

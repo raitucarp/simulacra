@@ -31,7 +31,7 @@ impl IllustrationKind {
             "steps" | "vault" => Self::Step,
             "classes" | "palettes" => Self::Class,
             "guide" => Self::Guide,
-            "empty" => Self::Empty,
+            "empty" | "workspaces" => Self::Empty,
             "portrait" | "forms" => Self::Portrait,
             "symbols" | "garden" => Self::Symbol,
             _ => Self::TraitCard,
@@ -126,6 +126,7 @@ art_keys! {
         JournalEmpty => "journal_empty", MoodEmpty => "mood_empty", FocusEmpty => "focus_empty", CapsulesEmpty => "capsules_empty",
         CapsuleSealed => "capsule_sealed",
         NoRules => "no_rules", NoRuleRuns => "no_rule_runs", // if-then posts
+        StudioEmpty => "studio_empty", NoPublications => "no_publications", ChainEmpty => "chain_empty", NoFrames => "no_frames", NoProperties => "no_properties", NoPropertyBacklinks => "no_property_backlinks", NoPropertyTable => "no_property_table", AlchemyEmpty => "alchemy_empty", CanvasEmpty => "canvas_empty", NoVersions => "no_versions", FramesEmpty => "frames_empty", // the Text studio; publications; frames (and the Frames screen); post properties; alchemy: the empty bench; research canvases; immutable posts
     }
 }
 
@@ -137,6 +138,7 @@ art_keys! {
         Journal => "journal", // sb E3: the Journal page header
         Atlas => "atlas", // WS4: the Journey page header
         RuleRan => "rule_ran", // if-then posts: a rule ran
+        FrameDone => "frame_done", AlchemyWritten => "alchemy_written", // frames: a piece became a post; alchemy: a graph wrote posts
     }
 }
 

@@ -10,7 +10,7 @@ mod auto_archive; // Y6
 mod auto_delete; // Y7
 mod catalogue;
 mod avatar; mod backrefs; mod embedded; mod margin; mod garden; mod renderings; mod branches; mod pinned; mod audience; mod questions; mod series; mod media_posts; mod corrections; mod still_true; mod distill; mod lens_fans; mod glossary; mod open_questions; mod mind_changes; mod translations; // N1: backlinks, embedded versions; N2: margin replies; N3: the garden; N5: renderings; N6: what-if branches; N7: pinned quotes; N8: audience scopes; N9: ask the room; N10: series; N11, N12: voice and ink posts; N13: "Still true?"; N14: corrections; N15: distilling; N16: lens fans; N17: the glossary; N18: open questions; N19: changes of mind; N20: translations
-mod bootstrap;
+mod alchemy; mod bootstrap; // alchemy: a node editor for text
 mod bulk_posts;
 mod captures;
 mod day_filter;
@@ -34,10 +34,10 @@ mod forge_autosave;
 mod identities;
 mod profile_create;
 mod profiles;
-mod reactions; mod rules; // epic R; if-then posts
+mod reactions; mod rules; mod frames; mod publications; mod properties; mod canvas; // epic R; if-then posts; frames; publications; post properties; research canvases
 mod reposts;
 mod revisions; // sb F2
-mod post_versions; mod post_heads; // V3, V4, V9
+mod post_versions; mod post_heads; mod text_studio; mod immutable; mod version_marks; mod agent_revisions; mod version_stream; // V3, V4, V9; the Text studio; immutable posts, agents' revisions and the Versions place
 mod scheduled; mod locked; mod locked_edit; mod feelings; // X2: locked threads; X5: editing them; M1: feelings
 mod scheduled_queue; // Y4
 mod search;
@@ -54,17 +54,17 @@ mod wikilinks;
 mod tests;
 
 pub(crate) use profile_create::{AGENT_ID_PREFIX, PERSONA_ID_PREFIX};
-pub use guards::require_persona;
+pub use alchemy::AlchemyLibrary; pub use guards::require_persona;
 pub use post_heartbeat::LifecycleReport;
 pub use post_index::PostIndex;
 pub use posts_by::Page;
 pub use scheduled_queue::ScheduledEdit;
 pub use post_meta::PostMeta; pub use margin::MarginNote; pub use questions::agent_knowledge; pub use series::{SeriesListing, SeriesNav}; pub use branches::{branch_label, BranchLine};
-pub use post_versions::PostEdit;
+pub use post_versions::PostEdit; pub use version_stream::read_only_history; pub use text_studio::{Baked, StudioPostRow}; pub use properties::{PropertyBacklinks, PropertySave};
 pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS};
 pub use threads::{ThreadAnchor, ThreadDraft}; pub use locked::seal_thread;
 pub use todos::toggled; pub use reminders::DueReminder; pub use delegations::DelegationJob;
-pub use wikilinks::WikilinkTarget; pub use rules::{DueRule, RuleAsk, RuleBook, RuleOutcome, ShellStep};
+pub use wikilinks::WikilinkTarget; pub use rules::{DueRule, RuleAsk, RuleBook, RuleOutcome, ShellStep}; pub use publications::PublicationShelf; pub use frames::FrameListing;
 
 use crate::domain::{GroundingDocument, Network, NetworkId, Post, Profile, ProfileId, TrendingTopic};
 use crate::storage::Vault;
@@ -93,7 +93,7 @@ pub enum NavigationTab {
     Arena, // Debates and thought experiments between agents (sb F1).
     Tasks, // Every to-do of the user's posts, with due, priority and context filters (D9).
     Search, // Posts by words, filters and meaning in one ranked list (Q4).
-    Docs, Rules, // The in-app documentation (WS6); if-then posts.
+    Docs, Rules, Publications, Alchemy, TextStudio, Canvas, Versions, Frames, // The in-app documentation (WS6); if-then posts; arranging and publishing publications; the node editor for text; shaping a post's text; research canvases; the Versions place (immutable posts); the Frames screen (thinking tools).
 }
 
 /// Application state container.
@@ -140,7 +140,7 @@ pub struct AppState {
     /// post index revision does not change for them).
     pub engagement: u64,
     /// Emoji reactions and claps of every post (epic R), saved as they change.
-    pub reactions: crate::domain::reaction::ReactionBook, pub rules: RuleBook, // if-then posts: the rule posts (off the timeline) and their runs
+    pub reactions: crate::domain::reaction::ReactionBook, pub rules: RuleBook, pub publications: PublicationShelf, // if-then posts: the rule posts (off the timeline) and their runs; publication posts (off it too)
 }
 
 impl Default for AppState {

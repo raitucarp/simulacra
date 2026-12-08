@@ -15,7 +15,7 @@ mod construct;
 mod credential_state;
 mod data_host; // sb F2
 mod docs_host; // WS6
-mod idea_host; mod thought_host; // N6–N10, N16–N20
+mod idea_host; mod thought_host; mod property_host; // N6–N10, N16–N20, post properties
 mod lock_host; // X4
 mod forge_host;
 mod forge_suggest;
@@ -26,6 +26,7 @@ mod graph_state;
 mod guides_host; // visual guides
 mod handlers;
 mod image_ideas_state;
+mod conjure_state; // agent from a description
 mod import_state;
 mod insights_host;
 mod journal_host;
@@ -44,8 +45,14 @@ mod reactions_host; // epic R
 mod symbols_host; // epic S
 mod packs_host; // WS5
 mod tasks_host; // D9
-mod rules_host; mod rules_draft; mod rules_editing; mod rules_actions; // if-then posts
+mod rules_host; mod rules_rows; mod rules_draft; mod rules_editing; mod rules_actions; // if-then posts
+mod frames_host; mod frames_map_host; mod frames_screen_host; mod versions_host; // frames (their map-shaped boards and the Frames screen); immutable posts
+mod canvas_host; mod canvas_props; // research canvases (and the post properties they draw)
+mod alchemy_host; // alchemy
+mod studio_host; // the Text studio
+mod publish_host; mod publish_rows; mod publish_events; mod publish_run; mod publish_entry; // publications
 mod search_host; // Q4
+mod workspaces_host; // the title bar's workspaces
 mod code_host; // P1
 mod recommend_host;
 mod semantic_state;

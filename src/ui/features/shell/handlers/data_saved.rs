@@ -27,7 +27,7 @@ impl AppView {
             }).collect(),
             SavedTarget::Collection(id) => {
                 let members: Vec<DocumentId> = self.state.documents.iter().filter(|d| d.record.collections.contains(id)).map(|d| DocumentId::new(d.id.clone())).collect();
-                let exists = |item: &ItemRef| matches!(item, ItemRef::Post(post) if self.state.get_post(post).is_some());
+                let exists = |item: &ItemRef| matches!(item, ItemRef::Post(post) if self.state.post_or_rule(post).is_some()); // a rule post may be filed too
                 collection_items(id, &self.data.shelf.entries, &members, &exists, Timestamp::now())
             }
         }
@@ -36,7 +36,7 @@ impl AppView {
     fn item_view(&self, entry: &CollectionEntry) -> Option<SavedItemView> {
         let (title, subtitle) = match &entry.item {
             ItemRef::Post(id) => {
-                let post = self.state.get_post(id)?;
+                let post = self.state.post_or_rule(id)?;
                 (shortened(&post.content, TITLE_CHARS), format!("{}{BYLINE_SEPARATOR}{}", self.state.author_of(post).name, format_time(post.created_at)))
             }
             ItemRef::Document(id) => {
@@ -64,6 +64,7 @@ impl AppView {
             new_collection: self.data.inputs.collection_name.clone(),
             note: self.data.inputs.note.clone(),
             editing_note: self.data.editing_note.clone(),
+            publications: self.recent_publications(),
         }
     }
 

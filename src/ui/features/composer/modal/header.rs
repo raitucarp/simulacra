@@ -61,24 +61,25 @@ impl ComposerModalView {
     /// "…" menu: add a post to the thread; attach a link (ticked while its field is open),
     /// pick an image, insert a hashtag.
     fn more_options_button(&self) -> impl IntoElement {
-        let (callbacks, link_open) = (self.callbacks.clone(), self.is_link_input_open);
+        let (callbacks, link_open, editing) = (self.callbacks.clone(), self.is_link_input_open, matches!(self.mode, super::ComposerModalMode::Edit(_)));
         Button::new(MODAL_MORE_BTN_ID)
             .ghost()
             .xsmall()
             .icon(Icon::new(LucideIcon::MoreHorizontal))
             .tooltip(t!("composer.more_options").to_string())
-            .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &more_options_spec(&callbacks, link_open), window, cx))
+            .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &more_options_spec(&callbacks, link_open, editing), window, cx))
     }
 }
 
 /// The composer's "More options" menu.
-pub(super) fn more_options_spec(callbacks: &super::ModalCallbacks, link_open: bool) -> MenuSpec {
+pub(super) fn more_options_spec(callbacks: &super::ModalCallbacks, link_open: bool, editing: bool) -> MenuSpec {
     let thread = MenuSection::new().entry(menu_item("composer.add_to_thread", LucideIcon::Plus, &callbacks.on_add_draft));
     let attach = MenuSection::new()
         .entry(menu_item("composer.attach_link", LucideIcon::Link2, &callbacks.on_toggle_link).checked(link_open))
         .entry(menu_item("composer.pick_image", LucideIcon::Image, &callbacks.on_pick_image))
         .entry(menu_item("composer.insert_tag", LucideIcon::Hash, &callbacks.on_insert_tag));
-    MenuSpec::new().section(thread).section(attach)
+    let studio = MenuSection::new().entry_opt(editing.then(|| menu_item("composer.text_studio", LucideIcon::Sliders, &callbacks.on_text_studio)));
+    MenuSpec::new().section(thread).section(attach).section(studio)
 }
 
 fn menu_item(key: &'static str, icon: LucideIcon, action: &ModalActionCallback) -> MenuItem {

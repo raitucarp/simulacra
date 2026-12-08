@@ -3,7 +3,9 @@
 //! gathers the palette's commands where a desktop app keeps them, for people who browse
 //! rather than type.
 
+use crate::domain::frames::Family;
 use crate::ui::features::command_palette::CommandId;
+use crate::ui::features::frames::commands::TOOL_COMMANDS;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{command_item, command_items, named_command_items, render_menu, MenuSection, MenuSpec, MenuText, Submenu};
 use gpui_kit::component::button::{Button, ButtonVariants};
@@ -31,7 +33,7 @@ fn submenu(id: &'static str, key: &'static str, icon: LucideIcon, spec: MenuSpec
 }
 
 fn file() -> Submenu {
-    let more = submenu("app.file.more", "menus.new.more", LucideIcon::Plus, MenuSpec::of(command_items(&[C::NewAgent, C::CreateNetwork, C::NewJournalEntry, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap])));
+    let more = submenu("app.file.more", "menus.new.more", LucideIcon::Plus, MenuSpec::of(command_items(&[C::NewAgent, C::NewAgentFromDescription, C::NewPublication, C::CreateNetwork, C::NewJournalEntry, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap, C::NewWorkspace])));
     let new = section(None, &[C::NewThread, C::NewNote, C::NewVoiceNote, C::NewDrawing]).entry(more);
     let spec = MenuSpec::new().section(new).section(section(None, &[C::ImportFile])).section(section(None, &[C::ExportBundle, C::EncryptedSnapshot, C::RestoreSnapshot]));
     submenu("app.file", "menus.app.file", LucideIcon::FileText, spec)
@@ -43,14 +45,29 @@ fn shown(ids: &[CommandId], journey: bool) -> Vec<CommandId> {
 }
 
 fn go(journey: bool) -> Submenu {
-    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena, C::GoTasks, C::GoRules];
+    let places = [C::GoTimeline, C::GoKnowledge, C::GoAgents, C::GoPersonas, C::GoMindGraph, C::GoInsights, C::GoArena];
+    let making = [C::GoTasks, C::GoRules, C::GoPublications, C::GoTextStudio];
     let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
         .section(named("menus.app.places", &places))
+        .section(named("palette.category.create", &making))
         .section(named("palette.category.practice", &practice))
-        .section(section(Some("menus.app.lists"), &[C::OpenInbox, C::OpenCollection, C::ScheduledPosts, C::OpenQuestions]))
-        .section(section(Some("menus.app.switch"), &[C::SwitchNetwork, C::SwitchPersona]));
+        .section(section(Some("menus.app.lists"), &[C::OpenInbox, C::OpenCollection, C::ScheduledPosts, C::OpenQuestions, C::GoVersions]))
+        .section(section(Some("menus.app.switch"), &[C::SwitchNetwork, C::SwitchPersona]))
+        .section(named("workspaces.menu.title", &[C::WorkspaceWrite, C::WorkspaceThink, C::WorkspaceShape, C::WorkspaceMap, C::WorkspaceKnow, C::WorkspaceAgents, C::WorkspacePublish, C::WorkspaceAutomate]));
     submenu("app.go", "menus.app.go", LucideIcon::Compass, spec)
+}
+
+/// Think it through ▸: the gallery, then Decide ▸, Solve ▸ … each with its ready tools (a
+/// family with none is left out).
+fn frames() -> Submenu {
+    let family = |family: Family| {
+        let ids: Vec<CommandId> = TOOL_COMMANDS.iter().filter(|(_, tool)| tool.family() == family).map(|(id, _)| *id).collect();
+        let label = MenuText::key(format!("frames.family.{}", family.key()));
+        (!ids.is_empty()).then(|| Submenu::new(format!("app.tools.frames.{}", family.key()), label, MenuSpec::of(command_items(&ids))))
+    };
+    let spec = MenuSpec::new().section(section(None, &[C::GoFrames, C::ThinkItThrough])).section(MenuSection::new().entries(Family::ALL.iter().filter_map(|f| family(*f))));
+    submenu("app.tools.frames", "frames.menu.section", LucideIcon::LayoutGrid, spec)
 }
 
 fn tools(journey: bool) -> Submenu {
@@ -58,9 +75,10 @@ fn tools(journey: bool) -> Submenu {
     let search = section(Some("menus.app.search"), &[C::GoSearch, C::SemanticSearch]).entry(command_item(C::OpenPalette));
     let spec = MenuSpec::new()
         .section(search)
-        .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas]))
+        .section(section(Some("palette.category.thinking"), &[C::ResolveDuePredictions, C::SymbolKey, C::ImageIdeas, C::GoCanvas]).entry(frames()))
         .section(section(Some("palette.category.practice"), &[C::LogMood, C::StartFocus, C::MigrationReview]))
         .section(section(Some("nav.rules"), &[C::NewRule, C::PauseRules]))
+        .section(section(Some("nav.alchemy"), &[C::GoAlchemy, C::NewAlchemy])) // the node editor for text
         .section(section(Some("palette.category.journey"), &journey_tools)); // WS4
     submenu("app.tools", "menus.app.tools", LucideIcon::Puzzle, spec)
 }

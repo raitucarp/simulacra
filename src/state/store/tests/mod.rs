@@ -7,6 +7,7 @@ mod authoring;
 mod auto_archive;
 mod auto_delete;
 mod avatar;
+mod canvas;
 mod captures;
 mod controls;
 mod data_fixes;
@@ -17,6 +18,7 @@ mod heartbeat;
 mod index;
 mod onboarding;
 mod scale;
+mod text_studio; // the Text studio place
 mod lifecycle;
 mod posts;
 mod profiles;
@@ -55,7 +57,10 @@ mod todo_repeat; // D8
 mod reminders; // D10
 mod delegations; // D12
 mod files; // L11
-mod locked; // X2
+pub(super) mod locked; // X2
 mod locked_versions; // X5
 mod feelings; // M1
 mod feeling_filter; // M4
+mod immutable_versions; // immutable posts, agents' revisions, the Versions place
+mod properties; // post properties
+mod held_versions; // the Versions link: publications, rules and frame boards

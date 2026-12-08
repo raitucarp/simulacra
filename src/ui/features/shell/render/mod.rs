@@ -6,6 +6,7 @@ mod drawer;
 mod guides; // the guide card over the center column
 mod navigation;
 mod image_ideas;
+mod conjure; // agent from a description
 mod import;
 mod knowledge; // sb F2: the Library / Saved switch
 mod media;
@@ -15,6 +16,7 @@ mod semantic;
 mod settings;
 mod sidebars;
 mod workspace;
+mod workspaces; // the welcome and the rename dialog
 
 use super::binder::Binder;
 use super::view::AppView;
@@ -52,12 +54,12 @@ impl Render for AppView {
             .child(div().w_full().flex_1().min_h_0().overflow_hidden().child(columns))
             .children(self.right_drawer(&bind, class))
             .children(self.settings_modal(&bind, class, cx))
-            .children(self.workspace_popover(&bind))
-            .children(self.composer_modal_view(cx))
+            .children(self.workspace_popover(&bind)).children(self.workspace_rename(&bind))
+            .children(self.composer_modal_view(cx)).children(self.text_studio_panel(&bind, cx)) // the Text studio docks right, over the editor too
             .children(self.welcome_overlay(&bind))
             .children(self.indexing_indicator(&bind))
             .children(self.similar_sheet(&bind))
-            .children(self.post_actions_sheet(&bind)).children(self.atomic_sheet_overlay(&bind)).children(self.image_ideas_sheet(&bind))
+            .children(self.post_actions_sheet(&bind)).children(self.atomic_sheet_overlay(&bind)).children(self.image_ideas_sheet(&bind)).children(self.conjure_sheet(&bind))
             .children(self.palette.palette.clone())
             .children(self.shortcut_sheet(&bind))
             .children(self.import_sheet(&bind, cx))
@@ -87,6 +89,8 @@ impl AppView {
         self.sync_arena(cx);
         self.sync_thinking(cx);
         self.sync_rules(window, cx); // if-then posts
+        self.sync_canvas(cx); // research canvases
+        self.sync_alchemy(cx);
         self.sync_journey(window, cx); // WS4: after everything it reads
         self.sync_lenses(cx); // sb F3
         self.sync_docs(cx); // WS6

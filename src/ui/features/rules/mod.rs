@@ -11,7 +11,10 @@ pub mod labels;
 mod list;
 mod menus;
 mod recipes;
+mod rule_menu;
+mod rule_runs;
 pub mod sentence;
+mod then_choices;
 pub mod values;
 #[cfg(test)]
 mod tests;
@@ -22,6 +25,7 @@ pub use list::RuleRow;
 pub use recipes::RecipeCard;
 
 use crate::domain::rules::{Condition, RecipeKey, RuleAction, Trigger};
+use crate::domain::document::CollectionId;
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
 use crate::ui::components::DevId;
@@ -76,6 +80,14 @@ pub enum RulesEvent {
     Delete(PostId),
     Undo(String),
     OpenPost(PostId),
+    /// Shows or folds a rule's own runs under it.
+    ShowRuns(PostId),
+    Quote(PostId),
+    /// Opens the rule's version timeline in the Versions place.
+    History(PostId),
+    File(PostId, CollectionId),
+    Unfile(PostId, CollectionId),
+    NewCollectionFor(PostId),
     TogglePause,
     Draft(DraftEvent),
 }
@@ -94,6 +106,8 @@ pub struct RulesView<'a> {
     pub rules: Vec<RuleRow>,
     pub recipes: Vec<RecipeCard>,
     pub runs: Vec<RunRow>,
+    /// The active network's collections, a rule can be filed in.
+    pub collections: Vec<(CollectionId, String)>,
     pub paused: bool,
     /// The rule being written, shown in place of the tabs.
     pub draft: Option<DraftView<'a>>,

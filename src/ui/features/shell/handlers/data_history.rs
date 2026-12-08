@@ -8,7 +8,8 @@ use crate::domain::document::CatalogueRecord;
 use crate::domain::preferences::ToastKind;
 use crate::domain::PostId;
 use crate::state::semantic::hits::shortened;
-use crate::ui::features::data::{tr, DataEvent, HistorySheet};
+use crate::state::store::read_only_history;
+use crate::ui::features::data::{tr, DataEvent, HistorySheet, VersionsMenuEvent};
 use gpui_kit::component::notification::Notification;
 use gpui_kit::component::WindowExt;
 use gpui_kit::*;
@@ -19,7 +20,7 @@ const TITLE_CHARS: usize = 80;
 impl AppView {
     pub(in crate::ui::features::shell) fn on_history_event(&mut self, event: DataEvent, window: &mut Window, cx: &mut Context<Self>) {
         match event {
-            DataEvent::OpenPostHistory(id) => self.open_post_history(id),
+            DataEvent::OpenPostHistory(id) => self.open_post_history(id, window, cx),
             DataEvent::OpenDocumentHistory(id) => self.open_document_history(id),
             DataEvent::SelectVersion(index) => { self.data.history.iter_mut().for_each(|sheet| sheet.pick(index, false)); }
             DataEvent::CompareWith(index) => { self.data.history.iter_mut().for_each(|sheet| sheet.pick(index, true)); } // V6
@@ -30,8 +31,11 @@ impl AppView {
         }
     }
 
-    fn open_post_history(&mut self, id: PostId) {
-        let Some(post) = self.state.get_post(&id) else { return };
+    fn open_post_history(&mut self, id: PostId, window: &mut Window, cx: &mut Context<Self>) {
+        let Some(post) = self.state.post_or_rule(&id) else { return }; // a rule's history too
+        if read_only_history(post) {
+            return self.on_versions_menu(VersionsMenuEvent::Timeline(id), window, cx); // a board or publication: its timeline
+        }
         let (title, content, record) = (shortened(&post.content, TITLE_CHARS), post.content.clone(), PostRecord::of(post).to_json());
         let (revisions, head) = (self.state.post_revisions(&id), self.state.post_head(&id));
         let subject = RevisionSubject::Post(id);
@@ -90,6 +94,9 @@ impl AppView {
     fn switch_to_version(&mut self, index: usize, window: &mut Window, cx: &mut Context<Self>) {
         let Some(sheet) = self.data.history.take() else { return };
         let (RevisionSubject::Post(id), Some(to)) = (&sheet.subject, sheet.versions.get(index).and_then(|v| v.revision.clone())) else { return };
+        if self.state.is_immutable_post(id) {
+            return self.restore_as_new_version(id, &to, window, cx); // immutable posts: every version stays
+        }
         self.data.locks.unlocked.relock(id); // X5: the version switched to opens with its own password
         match self.state.switch_post_head(id, &to, jiff::Timestamp::now()) {
             Ok(head) => {

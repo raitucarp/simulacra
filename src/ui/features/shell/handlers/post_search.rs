@@ -94,6 +94,7 @@ impl AppView {
                 host.include_versions = !host.include_versions;
                 return self.on_search_changed(window, cx);
             }
+            SearchEvent::Table(event) => return self.on_search_table(event, window, cx), // post properties
             saved @ (SearchEvent::SaveQuery | SearchEvent::OpenSaved(_) | SearchEvent::ForgetSaved(_)) => return self.on_saved_search(saved, window, cx),
         };
         if let Some(query) = rewrite {
@@ -119,7 +120,13 @@ impl AppView {
         cx.notify();
     }
 
-    fn open_search_hit(&mut self, id: crate::domain::PostId, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn open_search_hit(&mut self, id: crate::domain::PostId, window: &mut Window, cx: &mut Context<Self>) {
+        if self.state.rules.get(&id).is_some() {
+            return self.show_rule(id, window, cx); // if-then posts
+        }
+        if self.state.publications.get(&id).is_some() {
+            return self.open_publication(id, window, cx); // publications
+        }
         self.select_nav(NavigationTab::Timeline, window, cx);
         self.select_post(id, window, cx);
     }
@@ -127,10 +134,10 @@ impl AppView {
 
 /// A hit as the page shows it.
 fn search_row(state: &AppState, hit: &SearchHit, query: &PostQuery) -> Option<SearchRow> {
-    let post = state.get_post(&hit.post_id)?;
+    let post = state.post_or_rule(&hit.post_id)?;
     let author = state.author_of(post);
     let day = crate::time::local_date(post.created_at).to_string();
     let by_meaning = hit.by_meaning && !hit.by_text;
     let shown = hit.earlier.as_deref().unwrap_or(&post.content); // Q6: the version that matched
-    Some(SearchRow { post_id: post.id.clone(), author: author.name.clone(), handle: author.display_handle(), day, snippet: snippet(shown, query), by_meaning, earlier: hit.earlier.is_some() })
+    Some(SearchRow { post_id: post.id.clone(), author: author.name.clone(), handle: author.display_handle(), day, snippet: snippet(shown, query), by_meaning, earlier: hit.earlier.is_some(), rule: post.kind.rule().is_some(), publication: post.kind.publication().is_some() })
 }

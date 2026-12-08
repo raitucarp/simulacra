@@ -62,6 +62,8 @@ struct SceneKey {
     profiles: usize,
     newest_post: Option<PostId>,
     newest_document: Option<String>,
+    /// The post listing's revision (bumped when post properties change, too).
+    revision: u64,
 }
 
 impl SceneKey {
@@ -73,6 +75,7 @@ impl SceneKey {
             profiles: state.user_profiles.len(),
             newest_post: state.current_network_posts().next().map(|p| p.id.clone()),
             newest_document: state.current_documents().next().map(|d| d.id.clone()),
+            revision: state.index.revision(),
         }
     }
 }

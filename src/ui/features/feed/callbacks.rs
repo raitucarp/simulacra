@@ -85,7 +85,7 @@ impl PostCallbacks {
             on_post_action: (!target.locked).then(|| bind_action(&self.on_post_action, &target_id)), // X4: a locked post is never sent to a model
             lock: self.locks.as_ref().filter(|_| target.locked).map(|source| source.controls(&target_id)),
             credence: self.credence.as_ref().filter(|_| target.human).map(|source| source.controls(&target_id)),
-            data: self.data.as_ref().map(|source| DataControls { lifecycle: target.lifecycle, auto_archive: target.auto_archive, symbols: target.symbols.clone(), version: target.version, replied_to: target.replied_to, locked: target.locked, facts: target.facts.clone(), ..source.controls(&target_id, target.human) }),
+            data: self.data.as_ref().map(|source| DataControls { lifecycle: target.lifecycle, auto_archive: target.auto_archive, symbols: target.symbols.clone(), version: target.version, replied_to: target.replied_to, locked: target.locked, facts: target.facts.clone(), by_agent: target.agent, ..source.controls(&target_id, target.human) }),
             reactions: self.reactions.as_ref().map(|source| source.controls(&target_id, state)),
         }
     }
@@ -116,7 +116,7 @@ struct CardTarget {
     id: PostId,
     handle: String,
     /// The thought was written by one of the user's personas (sb E1: credences).
-    human: bool,
+    human: bool, agent: bool, // and by an agent (immutable posts: "Ask author to revise")
     /// Where the target stands (archived, Y5).
     lifecycle: PostLifecycle,
     /// The "Archive automatically" choice it follows (Y6).
@@ -138,7 +138,7 @@ impl CardTarget {
         let author = state.get_post(&id).map_or_else(|| state.author_of(post), |p| state.author_of(p));
         let target = state.get_post(&id).unwrap_or(post);
         let (lifecycle, auto_archive) = (target.lifecycle, ArchiveAfter::of(target.created_at, target.lifecycle.archive_at));
-        Self { id, handle: author.handle.clone(), human: author.is_human_persona(), lifecycle, auto_archive, symbols: target.extras.symbols.clone(), version: target.extras.head.as_ref().map(|head| head.version), replied_to: replied_to(target, state), locked: target.is_locked(), facts: crate::ui::features::data::PostFacts::of(target, state) }
+        Self { id, handle: author.handle.clone(), human: author.is_human_persona(), agent: author.is_agent(), lifecycle, auto_archive, symbols: target.extras.symbols.clone(), version: target.extras.head.as_ref().map(|head| head.version), replied_to: replied_to(target, state), locked: target.is_locked(), facts: crate::ui::features::data::PostFacts::of(target, state) }
     }
 }
 

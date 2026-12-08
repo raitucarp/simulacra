@@ -1,14 +1,15 @@
-//! "My rules": each rule as its sentence, with a switch, when it last ran and how often, and
-//! a menu to edit, open or delete it.
+//! "My rules": each rule as its sentence, with a switch, when it last ran and how often (a
+//! click shows its own runs under it), and a menu to edit, quote, file or delete it.
 
-use super::{send, RulesAction, RulesEvent, RulesView};
+use super::{send, RulesAction, RulesEvent, RulesView, RunRow};
+use crate::domain::document::CollectionId;
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
 use crate::ui::components::{art_note, art_state, observed, ArtState};
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{EmptyKey, Illustration, SpotKey};
-use crate::ui::menus::{render_menu, MenuItem, MenuSection, MenuSpec, MenuText};
+use crate::ui::menus::render_menu;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::Sizable;
 use gpui_kit::component::menu::ContextMenuExt;
@@ -27,13 +28,12 @@ pub struct RuleRow {
     pub runs: usize,
     /// The first line of the post the rule watches, for a rule on one post.
     pub watched: Option<String>,
-}
-
-fn rule_menu(row: &RuleRow, on_event: &RulesAction) -> MenuSpec {
-    let edit = MenuItem::new("rule.edit", MenuText::key("rules.edit")).icon(LucideIcon::Pencil).on_click(send(on_event, RulesEvent::Edit(row.id.clone())));
-    let open = MenuItem::new("rule.open", MenuText::key("rules.open_post")).icon(LucideIcon::ExternalLink).on_click(send(on_event, RulesEvent::OpenPost(row.id.clone())));
-    let delete = MenuItem::new("rule.delete", MenuText::key("rules.delete")).icon(LucideIcon::Trash).destructive().on_click(send(on_event, RulesEvent::Delete(row.id.clone())));
-    MenuSpec::new().section(MenuSection::new().entry(edit).entry(open)).section(MenuSection::new().entry(delete))
+    /// Its runs show under it (opened from its run count, a search, a quote or a collection).
+    pub shown: bool,
+    /// Its latest runs, newest first, while they show.
+    pub own_runs: Vec<RunRow>,
+    /// The collections it is filed in.
+    pub filed: Vec<CollectionId>,
 }
 
 fn status_line(row: &RuleRow) -> String {
@@ -44,20 +44,21 @@ fn status_line(row: &RuleRow) -> String {
     }
 }
 
-fn rule_card(row: &RuleRow, on_event: &RulesAction, theme: &ThemeTokens) -> impl IntoElement {
+fn rule_card(row: &RuleRow, collections: &[(CollectionId, String)], on_event: &RulesAction, theme: &ThemeTokens) -> impl IntoElement {
     let id = dev_ids::item(dev_ids::RULE_CARD, row.id.as_str());
     let toggle = send(on_event, RulesEvent::Toggle(row.id.clone()));
     let switch = Switch::new(SharedString::from(format!("rule-switch-{}", row.id))).checked(row.enabled).small().on_click(move |_, window, cx| toggle(window, cx));
     let tone = if row.enabled { theme.text_primary } else { theme.text_muted };
     let sentence = div().flex_1().min_w_0().text_size(theme.font_size_sm).text_color(tone).child(row.sentence.clone());
     let watched = row.watched.as_ref().map(|first| div().text_size(theme.font_size_xs).text_color(theme.text_muted).truncate().child(t!("rules.on_post", post = first).to_string()));
-    let status = div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(status_line(row));
+    let status = super::rule_runs::runs_toggle(row, status_line(row), on_event, theme);
     let edit = send(on_event, RulesEvent::Edit(row.id.clone()));
     let edit = Button::new(SharedString::from(format!("rule-edit-{}", row.id))).ghost().small().icon(LucideIcon::Pencil.icon()).on_click(move |_, window, cx| edit(window, cx));
     let top = div().flex().items_start().gap(theme.control_gap).child(div().pt(theme.spacing_3xs).child(gpui_kit::component::Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_brand))).child(sentence).child(edit).child(switch);
-    let body = div().flex().flex_col().gap(theme.spacing_3xs).child(top).children(watched).child(status);
-    let menu = rule_menu(row, on_event);
-    let card = div().id(id).w_full().p(theme.card_padding).rounded(theme.radius_md).bg(theme.bg_card).border(theme.border_width_hairline).border_color(theme.border_subtle).child(body);
+    let body = div().flex().flex_col().gap(theme.spacing_3xs).child(top).children(watched).child(status).children(super::rule_runs::render_rule_runs(row, on_event, theme));
+    let menu = super::rule_menu::rule_menu(row, collections, on_event);
+    let edge = if row.shown { theme.accent_brand } else { theme.border_subtle };
+    let card = div().id(id).w_full().p(theme.card_padding).rounded(theme.radius_md).bg(theme.bg_card).border(theme.border_width_hairline).border_color(edge).child(body);
     observed(card).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
 }
 
@@ -72,5 +73,5 @@ pub(super) fn render_list(view: &RulesView<'_>, theme: &ThemeTokens) -> Div {
         let empty = ArtState::titled(Illustration::empty(EmptyKey::NoRules), t!("rules.empty.title").to_string(), t!("rules.empty.hint").to_string());
         return art_state(empty, theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Rules, theme)).py(theme.section_gap);
     }
-    div().flex().flex_col().gap(theme.stack_gap).children(view.rules.iter().map(|row| rule_card(row, &view.on_event, theme)))
+    div().flex().flex_col().gap(theme.stack_gap).children(view.rules.iter().map(|row| rule_card(row, &view.collections, &view.on_event, theme)))
 }

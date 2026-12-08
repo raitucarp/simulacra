@@ -35,6 +35,8 @@ pub struct Version {
     pub bump: Option<Bump>,
     pub note: String,
     pub edited_at: Option<Timestamp>,
+    /// What the version is beside an edit (a retraction, an agent's revision).
+    pub mark: Option<super::VersionMark>,
 }
 
 impl Version {
@@ -45,13 +47,13 @@ impl Version {
 
     fn earlier(revision: &Revision) -> Self {
         let bump = revision.parent_id.as_ref().map(|_| revision.bump);
-        Self { kind: VersionKind::Earlier, revision: Some(revision.id.clone()), replaced_at: Some(revision.saved_at), title: revision.title.clone(), content: revision.content.clone(), record_json: revision.record_json.clone(), id: Some(revision.id.clone()), parent: revision.parent_id.clone(), number: revision.version, bump, note: revision.note.clone(), edited_at: revision.edited_at }
+        Self { kind: VersionKind::Earlier, revision: Some(revision.id.clone()), replaced_at: Some(revision.saved_at), title: revision.title.clone(), content: revision.content.clone(), record_json: revision.record_json.clone(), id: Some(revision.id.clone()), parent: revision.parent_id.clone(), number: revision.version, bump, note: revision.note.clone(), edited_at: revision.edited_at, mark: super::PostRecord::parse(&revision.record_json).and_then(|record| record.mark) }
     }
 
     fn current(title: &str, content: &str, head: Option<&VersionHead>) -> Self {
         let (id, parent, number) = (head.map(|h| h.id.clone()), head.and_then(|h| h.parent.clone()), head.map(|h| h.version));
         let (bump, note, edited_at) = (head.and_then(|h| h.bump), head.map(|h| h.note.clone()).unwrap_or_default(), head.and_then(|h| h.edited_at));
-        Self { kind: VersionKind::Current, revision: None, replaced_at: None, title: title.to_string(), content: content.to_string(), record_json: String::new(), id, parent, number, bump, note, edited_at }
+        Self { kind: VersionKind::Current, revision: None, replaced_at: None, title: title.to_string(), content: content.to_string(), record_json: String::new(), id, parent, number, bump, note, edited_at, mark: head.and_then(|h| h.mark) }
     }
 }
 

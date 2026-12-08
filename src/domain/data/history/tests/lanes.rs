@@ -46,7 +46,7 @@ fn the_list_is_drawn_newest_edit_first_with_the_head_wherever_it_sits() {
     let subject = RevisionSubject::Post(crate::domain::PostId::new("p"));
     let original = Revision { id: RevisionId::new("a"), version: Some(SemVer::ORIGINAL), edited_at: Some(at(8)), ..Revision::of(subject.clone(), "one", at(9)) };
     let later = Revision { id: RevisionId::new("b"), parent_id: Some(RevisionId::new("a")), version: Some(SemVer::new(1, 1, 0)), edited_at: Some(at(10)), note: "more".into(), ..Revision::of(subject, "two", at(11)) };
-    let head = VersionHead { id: RevisionId::new("h"), version: SemVer::new(1, 2, 0), parent: Some(RevisionId::new("a")), bump: Some(Bump::Minor), note: String::new(), edited_at: Some(at(9)) };
+    let head = VersionHead { id: RevisionId::new("h"), version: SemVer::new(1, 2, 0), parent: Some(RevisionId::new("a")), bump: Some(Bump::Minor), note: String::new(), edited_at: Some(at(9)), mark: None };
     let list = version_list("", "three", Some(&head), &[original, later]);
     let ids: Vec<&str> = list.iter().map(|v| v.id.as_ref().unwrap().as_str()).collect();
     assert_eq!(ids, vec!["b", "h", "a"], "the head was edited before b");
@@ -77,7 +77,7 @@ fn the_edit_log_lists_numbered_versions_newest_edit_first() {
     let subject = RevisionSubject::Post(crate::domain::PostId::new("p"));
     let original = Revision { id: RevisionId::new("a"), version: Some(SemVer::ORIGINAL), edited_at: Some(at(8)), ..Revision::of(subject.clone(), "one", at(9)) };
     let fix = Revision { id: RevisionId::new("b"), parent_id: Some(RevisionId::new("a")), version: Some(SemVer::new(1, 0, 1)), bump: Bump::Patch, note: "typo".into(), edited_at: Some(at(9)), ..Revision::of(subject, "two", at(10)) };
-    let head = VersionHead { id: RevisionId::new("h"), version: SemVer::new(1, 1, 0), parent: Some(RevisionId::new("b")), bump: Some(Bump::Minor), note: "added a line".into(), edited_at: Some(at(10)) };
+    let head = VersionHead { id: RevisionId::new("h"), version: SemVer::new(1, 1, 0), parent: Some(RevisionId::new("b")), bump: Some(Bump::Minor), note: "added a line".into(), edited_at: Some(at(10)), mark: None };
     let log = edit_log(&version_list("", "three", Some(&head), &[original, fix]));
     let lines: Vec<(String, Option<Bump>, &str, bool)> = log.iter().map(|e| (e.version.to_string(), e.bump, e.note.as_str(), e.current)).collect();
     assert_eq!(lines, vec![("1.1.0".into(), Some(Bump::Minor), "added a line", true), ("1.0.1".into(), Some(Bump::Patch), "typo", false), ("1.0.0".into(), None, "", false)]);

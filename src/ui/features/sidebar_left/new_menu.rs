@@ -20,10 +20,10 @@ const NEW_LABEL_KEY: &str = "sidebar.new";
 use CommandId as C;
 
 /// Each section's commands, top to bottom.
-const WRITE: [CommandId; 1] = [C::NewThread];
+const WRITE: [CommandId; 2] = [C::NewThread, C::ThinkItThrough]; // frames: "Think it through…" opens the gallery
 const CAPTURE: [CommandId; 3] = [C::NewNote, C::NewVoiceNote, C::NewDrawing];
 const IMPORT: [CommandId; 1] = [C::ImportFile];
-const CREATE: [CommandId; 1] = [C::NewAgent];
+const CREATE: [CommandId; 4] = [C::NewAgent, C::NewAgentFromDescription, C::NewPublication, C::NewAlchemy]; // alchemy: "Alchemy graph…" opens the recipes
 /// Creation commands that were only in the palette, gathered under Create › More.
 const MORE: [CommandId; 7] = [C::NewJournalEntry, C::LogMood, C::NewTimeCapsule, C::NewDebate, C::NewThoughtExperiment, C::NewConnectionMap, C::CreateNetwork];
 

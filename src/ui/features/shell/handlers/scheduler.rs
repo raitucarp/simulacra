@@ -86,6 +86,9 @@ impl AppView {
     /// when next due).
     pub(super) fn pump_generation_queue(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         while let Some(id) = self.scheduler.queue.start_next() {
+            if self.autonomous_revision(&id, window, cx) {
+                continue; // immutable posts: now and then an agent rethinks one of its posts
+            }
             match self.scheduled_job(&id).filter(|(agent, _, _)| self.engine_allowed(agent)) {
                 Some((agent, parent, network)) => {
                     self.scheduler.last_dispatch.insert(id.clone(), Timestamp::now());

@@ -28,6 +28,11 @@ impl AppView {
 
     pub(crate) fn toggle_left_sidebar(&mut self, _: &mut Window, cx: &mut Context<Self>) {
         let layout = LayoutClass::for_width(self.sidebar.window_width, &self.theme);
+        if let Some(own) = self.workspaces.current().layout.sidebar {
+            let active = self.workspaces.prefs.active.clone(); // the workspace keeps its own choice
+            let next = self.workspaces.prefs.with(&active, |ws| ws.layout.sidebar = Some(toggled_preference(layout, own)));
+            return self.set_workspaces(next, cx);
+        }
         let prefs = self.sidebar.prefs.with_preference(toggled_preference(layout, self.sidebar.prefs.preference));
         self.sidebar.update_prefs(prefs, self.state.db.as_ref());
         cx.notify();

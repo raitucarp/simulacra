@@ -24,13 +24,13 @@ impl AppView {
             CommandId::GoAgents => self.select_nav(NavigationTab::AgentLab, window, cx),
             CommandId::GoPersonas => self.select_nav(NavigationTab::PersonaLab, window, cx),
             CommandId::GoMindGraph => self.select_nav(NavigationTab::MindGraph, window, cx),
-            CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), // D9, Q4
-            CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), // if-then posts
-            CommandId::NewThread => self.new_thread(window, cx),
-            CommandId::NewNote => self.open_quick_capture(window, cx),
-            CommandId::ImportFile => self.pick_import_files(window, cx),
+            CommandId::GoReview => self.select_nav(NavigationTab::Review, window, cx), CommandId::GoTasks => self.select_nav(NavigationTab::Tasks, window, cx), CommandId::GoSearch => self.select_nav(NavigationTab::Search, window, cx), CommandId::GoVersions => self.select_nav(NavigationTab::Versions, window, cx), CommandId::GoFrames => self.select_nav(NavigationTab::Frames, window, cx), // D9, Q4; immutable posts; the Frames screen
+            CommandId::GoRules | CommandId::NewRule | CommandId::PauseRules => self.run_rules_command(id, window, cx), CommandId::GoPublications => self.go_publications(window, cx), CommandId::NewPublication => self.new_publication(Vec::new(), window, cx), CommandId::GoTextStudio => self.select_nav(NavigationTab::TextStudio, window, cx), CommandId::GoCanvas => self.select_nav(NavigationTab::Canvas, window, cx), CommandId::GoAlchemy | CommandId::NewAlchemy => self.run_alchemy_command(id, window, cx), // alchemy; if-then posts; publications
+            CommandId::NewThread => self.new_thread(window, cx), CommandId::ThinkItThrough | CommandId::FrameEisenhower | CommandId::FrameSixHats | CommandId::FrameDecisionMatrix | CommandId::FrameZwickyBox | CommandId::FrameProductiveThinking | CommandId::FrameInversion | CommandId::FrameSbi | CommandId::FrameOodaLoop | CommandId::FrameConflictResolution | CommandId::FrameLadderOfInference | CommandId::FrameAbstractionLadder | CommandId::FrameIceberg | CommandId::FrameMintoPyramid | CommandId::FrameSecondOrder | CommandId::FrameImpactEffort | CommandId::FrameHardChoice | CommandId::FrameSpeedOrQuality | CommandId::FrameCynefin | CommandId::FrameIssueTree | CommandId::FrameFirstPrinciples | CommandId::FrameIshikawa | CommandId::FrameConnectionCircles | CommandId::FrameBalancingLoop | CommandId::FrameReinforcingLoop | CommandId::FrameConceptMap => self.run_frame_command(id, window, cx), // frames
+            CommandId::WorkspaceWrite | CommandId::WorkspaceThink | CommandId::WorkspaceShape | CommandId::WorkspaceMap | CommandId::WorkspaceKnow | CommandId::WorkspaceAgents | CommandId::WorkspacePublish | CommandId::WorkspaceAutomate | CommandId::NewWorkspace => self.run_workspace_command(id, window, cx),
+            CommandId::NewNote => self.open_quick_capture(window, cx), CommandId::ImportFile => self.pick_import_files(window, cx),
             CommandId::OpenInbox => self.open_inbox(window, cx),
-            CommandId::NewAgent => self.open_forge_new(window, cx),
+            CommandId::NewAgent => self.open_forge_new(window, cx), CommandId::NewAgentFromDescription => self.open_conjure_command(window, cx),
             CommandId::CreateNetwork => self.open_create_network(window, cx),
             CommandId::SwitchNetwork => self.toggle_workspace(window, cx),
             CommandId::SwitchPersona => self.switch_persona(window, cx),

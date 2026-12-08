@@ -7,6 +7,7 @@
 //! written relative to that moment (see [`dates`]).
 
 mod busy;
+mod canvas; // research canvases
 mod dates;
 mod posts;
 mod practice;
@@ -96,6 +97,7 @@ pub fn build(name: &str, now: Timestamp, path: &Path) -> Result<()> {
 /// The demo set.
 fn demo(state: &mut AppState, vault: &Vault, now: Timestamp) -> Result<()> {
     posts::add(state, now)?;
+    canvas::add(state, now)?;
     practice::add(state, vault, now)?;
     records::add(vault, now)
 }

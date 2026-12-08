@@ -127,7 +127,7 @@ pub enum DataEvent {
     ShowDepth(PostId, Option<crate::domain::post::depth::Depth>),
     RenderDepth(PostId, crate::domain::post::depth::Depth),
     /// N6: the what-if branch sheet.
-    Branch(super::branch_sheet::BranchEvent),
+    Branch(super::branch_sheet::BranchEvent), DesignAgent(PostId), // and "Design an agent who would answer this…"
     /// N7: the quote sheet, and re-pinning a quote.
     Quote(super::quote_sheet::QuoteEvent),
     /// N8: who may read the post (`None`: everyone).
@@ -135,14 +135,15 @@ pub enum DataEvent {
     /// N9: asking the room, and accepting an answer.
     Question(super::question::QuestionEvent),
     /// N10: series.
-    Series(super::series_sheet::SeriesEvent), Rule(PostId, Option<PostId>), // if-then posts: a new rule on this post, or editing one that watches it
+    Series(super::series_sheet::SeriesEvent), Rule(PostId, Option<PostId>), RulesOn(PostId, bool), PlaceOnCanvas(PostId, Option<PostId>), // if-then posts: a new rule on this post, or editing one that watches it; pausing (false) or resuming every rule on it; research canvases: place it on this canvas, or on a new one
+    Frame(crate::ui::features::frames::FrameEvent), TextStudio(crate::ui::features::text_studio::StudioEvent), Property(crate::ui::features::properties::PropertyEvent), Versions(super::versions_menu::VersionsMenuEvent), OpenInAlchemy(PostId), // frames; the Text studio; post properties; immutable posts; alchemy: a new graph reading the post: the picker, the sheet of every property, the inspector's backlinks
     /// N11, N12: the voice note and drawing sheets; N13: "Still true?"; N14: retracting and correcting; N15: distilling a thread; N16–N20 (one event).
     Voice(super::voice_sheet::VoiceEvent), Ink(super::ink_sheet::InkEvent), Correction(super::correction_sheet::CorrectionEvent), Check(super::check::CheckEvent), Distill(super::distill::DistillEvent), Thought(super::thought_events::ThoughtEvent),
     /// The monthly migration review (S16).
     OpenReview,
     ReviewDecide(crate::domain::symbols::ReviewChoice),
     ReviewSummary,
-    CloseReview,
+    CloseReview, Publication(crate::ui::features::publish::PostPublishEvent), // publications: a post or collection into one, or a new one
 }
 
 /// Sends a data event to the shell.

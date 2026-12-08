@@ -15,6 +15,11 @@ impl AppView {
         if !is_own {
             return;
         }
+        if self.state.is_immutable_post(&post_id) {
+            // immutable posts: a kept post is retracted (a new version), never deleted
+            let open = crate::ui::features::data::CorrectionEvent::Open(post_id, crate::domain::post::correction::CorrectionKind::Retracted);
+            return self.on_correction_event(open, window, cx);
+        }
         let deleted = self.state.delete_post(&post_id);
         if self.feed.selected_thread_post_id.as_ref() == Some(&post_id) {
             self.feed.selected_thread_post_id = None;

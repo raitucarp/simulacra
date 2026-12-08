@@ -25,6 +25,7 @@ pub(crate) struct TimelineInputs<C> {
     pub inspector: InspectorView,
     pub on_inspector: InspectorCallback,
     pub discovery: FeedDiscovery,
+    pub board: Option<gpui_kit::AnyElement>, // frames
 }
 
 /// Distributes feed parameters to the post callbacks and the timeline.
@@ -64,7 +65,7 @@ pub(crate) fn split_params<C>(params: FeedParams<'_, C>) -> (PostCallbacks, Time
         on_toggle_replies: params.on_toggle_replies,
         on_run_command: params.on_run_command,
         inspector: params.inspector,
-        on_inspector: params.on_inspector, discovery: params.discovery,
+        on_inspector: params.on_inspector, discovery: params.discovery, board: params.board,
     };
     (callbacks, timeline)
 }

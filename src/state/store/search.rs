@@ -34,7 +34,7 @@ impl AppState {
         self.posts.iter().filter(move |p| {
             p.network_id == self.active_network_id
                 && if q.is_empty() {
-                    !p.lifecycle.is_archived() && !self.in_garden(p)
+                    !p.lifecycle.is_archived() && !self.in_garden(p) && p.kind.alchemy().is_none() // alchemy graphs live on the bench
                 } else {
                     authors.contains(&p.author_id) || self.body_matches(p, &q)
                 }
@@ -44,6 +44,6 @@ impl AppState {
     /// The active network's posts the feed shows: archived posts (Y5) and garden notes with
     /// the threads under them (N3) leave it.
     pub fn feed_posts(&self) -> impl Iterator<Item = &Post> {
-        self.current_network_posts().filter(|p| !p.lifecycle.is_archived() && !self.in_garden(p))
+        self.current_network_posts().filter(|p| !p.lifecycle.is_archived() && !self.in_garden(p) && p.extras.slot.is_none() && p.kind.alchemy().is_none()) // frames: pieces stay under their frame; alchemy graphs live on the bench
     }
 }

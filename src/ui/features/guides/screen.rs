@@ -60,6 +60,13 @@ guide_screens! {
     MindGraph => "mind_graph", GuideArt::Spot(SpotKey::Connections), [I::Share2, I::Maximize2, I::ExternalLink];
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
     Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
+    Canvas => "canvas", GuideArt::Guide(GuideKey::Canvas), [I::PanelLeft, I::Waypoints, I::LayoutGrid]; // research canvases
+    TextStudio => "text_studio", GuideArt::Guide(GuideKey::TextStudio), [I::Layers, I::Sun, I::Check]; // the Text studio
+    Workspaces => "workspaces", GuideArt::Guide(GuideKey::Workspaces), [I::LayoutGrid, I::Pencil, I::Plus]; // the title bar's workspaces
+    Publish => "publish", GuideArt::Guide(GuideKey::Publish), [I::Library, I::ListOrdered, I::Rocket]; // publications
+    Versions => "versions", GuideArt::Guide(GuideKey::Versions), [I::Lock, I::GitCompareArrows, I::GitBranch]; // immutable posts
+    Frames => "frames", GuideArt::Guide(GuideKey::Frames), [I::LayoutGrid, I::PenLine, I::Sparkles]; // frames
+    Alchemy => "alchemy", GuideArt::Guide(GuideKey::Alchemy), [I::FlaskConical, I::Spline, I::Sparkles]; // alchemy
     Settings => "settings", GuideArt::Settings("general"), [I::Search, I::Check, I::RotateCcw];
 }
 
@@ -86,6 +93,9 @@ impl GuideScreen {
             NavigationTab::Tasks => Self::Tasks,
             NavigationTab::Search => Self::Search,
             NavigationTab::Rules => Self::Rules,
+            NavigationTab::Alchemy => Self::Alchemy,
+            NavigationTab::Publications => Self::Publish, NavigationTab::TextStudio => Self::TextStudio, NavigationTab::Canvas => Self::Canvas,
+            NavigationTab::Versions => Self::Versions, NavigationTab::Frames => Self::Frames,
             _ => return None,
         })
     }

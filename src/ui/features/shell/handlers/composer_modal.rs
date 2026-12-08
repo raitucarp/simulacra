@@ -50,6 +50,7 @@ impl AppView {
         let submission = match event {
             ComposerModalEvent::Submit(submission) => submission,
             ComposerModalEvent::ImageIdeas(text) => return self.open_image_ideas_for_draft(text.clone(), window, cx),
+            ComposerModalEvent::TextStudio(id) => return self.open_text_studio(id.clone(), crate::ui::features::text_studio::StudioTab::Modifiers, true, window, cx), // beside the editor
         };
         if let ComposerModalMode::Edit(target) = &submission.mode {
             let text = submission.drafts.first().cloned().unwrap_or_default();
@@ -137,5 +138,5 @@ pub(super) fn thread_from_submission(submission: ComposerSubmission, shorthand: 
 /// version (V10, V11, L12).
 fn edit_look(submission: &ComposerSubmission) -> crate::domain::data::history::PostRecord {
     let attachments = crate::domain::data::history::Attachments::new(submission.link.clone(), submission.images.clone()).with_files(submission.files.clone());
-    crate::domain::data::history::PostRecord { symbols: submission.symbols.clone(), tint: submission.tint, attachments: Some(attachments), lock: None, rendering: None }
+    crate::domain::data::history::PostRecord { symbols: submission.symbols.clone(), tint: submission.tint, attachments: Some(attachments), lock: None, rendering: None, mark: None, properties: None }
 }

@@ -9,6 +9,8 @@
 //! - **Filters** — `from:` `kind:` `symbol:` `tint:` `has:` `is:` `before:` `after:` and every
 //!   negated part narrow the list; a filter-only query lists the matching posts newest first.
 //!
+//! Rule posts (if-then posts) and publications are searched by their text too, in memory.
+//!
 //! Only the active network's published and archived posts are searched; scheduled posts stay
 //! out until due. A locked post (X2) is never found by its text or meaning (its text is sealed,
 //! only the placeholder is stored); it is found only by filters such as `is:locked`.
@@ -18,7 +20,9 @@ mod bench; // Q7: 100 000 posts, run with --ignored
 mod dates;
 mod filters;
 mod fuse;
-mod saved; // Q5
+mod props; mod saved; // post properties; Q5
+#[cfg(test)]
+mod prop_tests; // post properties
 mod text;
 #[cfg(test)]
 mod tests;
@@ -77,10 +81,11 @@ impl AppState {
         let mut text = text::ranked(self, query);
         let earlier = if request.include_versions { text::earlier(self, query, &text) } else { Vec::new() };
         text.extend(earlier.iter().map(|(id, _)| id.clone()));
+        text.extend(text::rules(self, query)); // if-then posts
         let mut earlier: HashMap<PostId, String> = earlier.into_iter().collect();
         let meaning = meaning_ranked(request.meaning);
         let fused = if query.words.is_empty() && query.phrases.is_empty() && meaning.is_empty() {
-            fuse::listed(self.current_network_posts().map(|post| post.id.clone()))
+            fuse::listed(self.current_network_posts().chain(self.network_rules()).map(|post| post.id.clone()))
         } else {
             fuse::fuse(&text, &meaning)
         };
@@ -88,7 +93,7 @@ impl AppState {
         fused
             .into_iter()
             .map(|hit| SearchHit { earlier: earlier.remove(&hit.post_id), ..hit })
-            .filter(|hit| self.get_post(&hit.post_id).is_some_and(|post| filters::admits(self, post, hit, query, &when)))
+            .filter(|hit| self.post_or_rule(&hit.post_id).is_some_and(|post| filters::admits(self, post, hit, query, &when)))
             .take(request.limit)
             .collect()
     }
@@ -97,4 +102,12 @@ impl AppState {
 /// The posts of a meaning ranking that point the same way, best first.
 fn meaning_ranked(scored: &[ScoredOwner]) -> Vec<PostId> {
     scored.iter().filter(|ranked| ranked.owner.kind == OwnerKind::Post && ranked.score > 0.0).map(|ranked| PostId::new(ranked.owner.id.clone())).collect()
+}
+
+impl AppState {
+    /// If-then posts and publications: the active network's rule and publication posts, kept
+    /// off the timeline, which a search finds too.
+    pub(super) fn network_rules(&self) -> impl Iterator<Item = &crate::domain::Post> {
+        self.rules.posts().iter().chain(self.publications.posts()).filter(|post| post.network_id == self.active_network_id)
+    }
 }

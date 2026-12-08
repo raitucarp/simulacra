@@ -94,6 +94,7 @@ impl AppState {
             RuleAction::Notify { text } => ShellStep::Notify { text: fill(text, words) },
             RuleAction::NewPost { text } => return self.write_for_rule(rule, None, &fill(text, words)).map(|id| undo.insert(0, UndoStep::Delete(id))).map(|_| None),
             RuleAction::Reply { text } => return self.write_for_rule(rule, Some(post()?), &fill(text, words)).map(|id| undo.insert(0, UndoStep::Delete(id))).map(|_| None),
+            RuleAction::SetReminder { days } => return self.write_for_rule(rule, Some(post()?), &reminder(words, *days)).map(|id| undo.insert(0, UndoStep::Delete(id))).map(|_| None),
             store_action => return self.change_for_rule(store_action, target.ok_or(AppError::EmptyContent)?, now, undo).map(|_| None),
         };
         Ok(Some(step))
@@ -134,4 +135,12 @@ impl AppState {
         let changed = self.edit_post_version(&target.id, &edit, now)?;
         Ok(changed.map(|_| UndoStep::Text { post: target.id.clone(), text: target.content.clone() }))
     }
+}
+
+/// A reminder's to-do: the post's first line, due `days` days after the run (a `^` in the
+/// line is left out, so it cannot read as another due day).
+fn reminder(words: &TemplateWords, days: u32) -> String {
+    let title = words.title.replace('^', "");
+    let title = if title.trim().is_empty() { "…" } else { title.trim() };
+    format!("[ ] {title} ^+{days}d")
 }

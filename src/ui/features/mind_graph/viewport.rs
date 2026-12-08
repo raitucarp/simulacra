@@ -4,8 +4,8 @@ use crate::domain::graph::layout::{LayoutPoint, LAYOUT_CENTER};
 use gpui_kit::{Bounds, Pixels};
 
 /// Zoom limits and wheel sensitivity (zoom factor per scrolled pixel, exponential).
-pub(super) const ZOOM_MIN: f32 = 0.25;
-pub(super) const ZOOM_MAX: f32 = 8.0;
+pub(crate) const ZOOM_MIN: f32 = 0.25;
+pub(crate) const ZOOM_MAX: f32 = 8.0;
 pub(super) const ZOOM_PER_PIXEL: f32 = 0.002;
 /// Divisor turning a size into its half.
 const HALF: f32 = 2.0;
@@ -98,6 +98,6 @@ impl Viewport {
 }
 
 /// Zoom factor for a vertical wheel delta in pixels (wheel up zooms in).
-pub(super) fn wheel_factor(delta_y: f32) -> f32 {
+pub(crate) fn wheel_factor(delta_y: f32) -> f32 {
     (delta_y * ZOOM_PER_PIXEL).exp()
 }

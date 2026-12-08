@@ -47,7 +47,7 @@ command_ids! {
     ImportFile => "import_file",
     /// The timeline filtered to captured posts.
     OpenInbox => "open_inbox",
-    NewAgent => "new_agent",
+    NewAgent => "new_agent", NewAgentFromDescription => "new_agent_from_description", // the second: a prompt becomes a previewed agent or panel
     CreateNetwork => "create_network",
     /// Identity and network.
     SwitchNetwork => "switch_network",
@@ -99,7 +99,9 @@ command_ids! {
     GoArena => "go_arena",
     /// D9: the Tasks page.
     GoTasks => "go_tasks",
-    GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", // if-then posts
+    GoRules => "go_rules", NewRule => "new_rule", PauseRules => "pause_rules", GoVersions => "go_versions", GoFrames => "go_frames", // if-then posts; immutable posts; the Frames screen
+    GoAlchemy => "go_alchemy", NewAlchemy => "new_alchemy", GoPublications => "go_publications", NewPublication => "new_publication", GoTextStudio => "go_text_studio", GoCanvas => "go_canvas", // alchemy: the bench and its recipes; publications; the Text studio place; research canvases
+    ThinkItThrough => "think_it_through", FrameEisenhower => "frame_eisenhower", FrameSixHats => "frame_six_hats", FrameDecisionMatrix => "frame_decision_matrix", FrameZwickyBox => "frame_zwicky_box", FrameProductiveThinking => "frame_productive_thinking", FrameInversion => "frame_inversion", FrameSbi => "frame_sbi", FrameOodaLoop => "frame_ooda_loop", FrameConflictResolution => "frame_conflict_resolution", FrameLadderOfInference => "frame_ladder_of_inference", FrameAbstractionLadder => "frame_abstraction_ladder", FrameIceberg => "frame_iceberg", FrameMintoPyramid => "frame_minto_pyramid", FrameSecondOrder => "frame_second_order", FrameImpactEffort => "frame_impact_effort", FrameHardChoice => "frame_hard_choice", FrameSpeedOrQuality => "frame_speed_or_quality", FrameCynefin => "frame_cynefin", FrameIssueTree => "frame_issue_tree", FrameFirstPrinciples => "frame_first_principles", FrameIshikawa => "frame_ishikawa", FrameConnectionCircles => "frame_connection_circles", FrameBalancingLoop => "frame_balancing_loop", FrameReinforcingLoop => "frame_reinforcing_loop", FrameConceptMap => "frame_concept_map", // frames: the gallery, then one command per ready tool
     /// Q4: the Search page.
     GoSearch => "go_search",
     NewDebate => "new_debate",
@@ -142,4 +144,7 @@ command_ids! {
     PomodoroToggle => "pomodoro_toggle",
     PomodoroSkip => "pomodoro_skip",
     PomodoroVoid => "pomodoro_void",
+    /// Workspaces: switch to each built-in workspace (Ctrl+Alt+1…8), and add one of your own.
+    WorkspaceWrite => "workspace_write", WorkspaceThink => "workspace_think", WorkspaceShape => "workspace_shape", WorkspaceMap => "workspace_map",
+    WorkspaceKnow => "workspace_know", WorkspaceAgents => "workspace_agents", WorkspacePublish => "workspace_publish", WorkspaceAutomate => "workspace_automate", NewWorkspace => "new_workspace",
 }

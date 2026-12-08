@@ -3,11 +3,13 @@
 pub mod trait_option;
 
 pub mod activity;
+pub mod alchemy; // a node editor for text
 pub mod agent_config;
 pub mod archetype;
 pub mod arena;
 pub mod beliefs;
 pub mod code; // epic P: runtimes for running code blocks
+pub mod canvas; // research canvases
 pub mod compose; // T1: free compose text to a tree of drafts
 pub mod crypto; // sb X1: password-based seal shared by snapshots and encrypted posts
 pub mod data; // sb F2: history, collections and bookmarks, export, snapshots
@@ -35,6 +37,9 @@ pub mod post_actions;
 pub mod profile;
 pub mod reaction; // R: emoji reactions and claps
 pub mod rules; // if-then posts
+pub mod text_ops; // the Text studio's operators
+pub mod publish; // a chain of posts published as one text
+pub mod frames; // thinking tools, pieces as posts
 pub mod readability; // sb F3
 pub mod recommend;
 pub mod review;

@@ -54,6 +54,10 @@ mod image_ideas;
 mod image_ideas_apply;
 mod image_ideas_open;
 mod image_ideas_run;
+mod conjure; // agent from a description
+mod conjure_land;
+mod conjure_run;
+mod conjure_create;
 mod import_flow;
 mod import_sheet;
 mod insights;
@@ -84,7 +88,12 @@ mod post_actions_output;
 mod post_actions_run;
 mod post_expiry; // Y7
 mod post_lifecycle;
-mod rules; mod rules_report; // if-then posts
+mod rules; mod rules_report; mod canvas; // if-then posts; research canvases
+mod versions; mod versions_agents; // immutable posts and the Versions place
+mod properties; mod properties_picker; // post properties
+mod studio; mod studio_ai; mod studio_apply; // the Text studio
+mod frames; mod frames_gallery; mod frames_agents; mod frames_maps; // frames
+mod alchemy; mod alchemy_agents; mod alchemy_outputs; // alchemy
 mod post_menu;
 mod posts;
 mod preferences;
@@ -106,6 +115,7 @@ mod semantic_index;
 mod semantic_pump;
 mod semantic_search;
 mod post_search; // Q4
+mod search_table; // post properties: the results as a table
 mod code_run; mod code_confirm; // P5
 mod semantic_similar;
 mod settings;
@@ -128,3 +138,4 @@ mod thinking_tensions;
 mod thinking_tensions_scan;
 mod unlock; // X4: unlocking locked posts
 mod unlock_backoff; // X7
+mod workspaces; mod workspaces_edit; // the title bar's workspaces

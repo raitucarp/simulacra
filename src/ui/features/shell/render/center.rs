@@ -16,6 +16,8 @@ impl AppView {
     pub(super) fn center_screen(&self, bind: &Binder, class: LayoutClass) -> AnyElement {
         if let Some(session) = &self.forge {
             session.view.clone().into_any_element()
+        } else if self.workspaces.welcome {
+            self.workspace_welcome(bind) // workspaces: the first visit, or no place yet
         } else if self.is_lab_tab() {
             self.agent_workspace(bind).into_any_element()
         } else if self.state.active_tab == NavigationTab::MindGraph {
@@ -32,17 +34,28 @@ impl AppView {
             self.journey.panel.clone().into_any_element() // WS4
         } else if self.state.active_tab == NavigationTab::Arena {
             self.arena.panel.clone().into_any_element()
-        } else if self.state.active_tab == NavigationTab::Tasks {
-            self.tasks_page(bind) // D9
-        } else if self.state.active_tab == NavigationTab::Rules {
-            self.rules_page(bind) // if-then posts
-        } else if self.state.active_tab == NavigationTab::Search {
-            self.search_page(bind) // Q4
-        } else if self.state.active_tab == NavigationTab::Docs {
-            self.docs_page() // WS6
+        } else if let Some(page) = self.place_page(bind) {
+            page
         } else {
             self.filtered_feed(bind, class).into_any_element()
         }
+    }
+
+    /// The places with a page of their own (a research canvas and the alchemist's bench draw on a board), or `None` for the feed.
+    fn place_page(&self, bind: &Binder) -> Option<AnyElement> {
+        Some(match self.state.active_tab {
+            NavigationTab::Tasks => self.tasks_page(bind), // D9
+            NavigationTab::Rules => self.rules_page(bind), // if-then posts
+            NavigationTab::Canvas => self.canvas_page(), // research canvases
+            NavigationTab::Alchemy => self.alchemy_page(),
+            NavigationTab::Publications => self.publish_page(bind), // publications
+            NavigationTab::Versions => self.versions_page(bind), // immutable posts
+            NavigationTab::Frames if self.frames.board.is_none() => self.frames_page(bind), // a board opened here shows like on the timeline
+            NavigationTab::TextStudio => self.studio_page(bind), // the Text studio place
+            NavigationTab::Search => self.search_page(bind), // Q4
+            NavigationTab::Docs => self.docs_page(), // WS6
+            _ => return None,
+        })
     }
 
     /// The main feed, topped by the "Showing <date> ×" chip while a day filter is active.
@@ -94,7 +107,7 @@ impl AppView {
             on_run_command: Rc::new(bind.with(Self::run_command)),
             on_post_action: Self::post_action_callback(bind), credence: Some(self.credence_source(bind)), data: Some(self.data_source(bind)), reactions: Some(self.reaction_source(bind)), locks: Some(self.lock_source(bind)), code: self.code_actions(bind), // X4, P5
             inspector: InspectorView { argument: Some(self.thinking.argument.clone()), mode: self.inspector_view_mode(), ..self.inspector.view() }, // W8
-            on_inspector: Rc::new(bind.with(Self::run_inspector_command)), discovery: self.feed_discovery(bind),
+            on_inspector: Rc::new(bind.with(Self::run_inspector_command)), discovery: self.feed_discovery(bind), board: self.frame_board(bind), // frames
         })
     }
 }

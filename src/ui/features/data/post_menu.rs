@@ -31,6 +31,8 @@ pub struct DataSource {
     pub depth: Rc<super::depth_dial::DepthView>,
     /// N6–N10: what every card's menu shares.
     pub ideas: Rc<super::post_facts::IdeaSource>,
+    /// Immutable posts: every post's versions and locks.
+    pub versions: Rc<super::versions_menu::VersionFacts>,
     pub on_event: DataAction,
 }
 
@@ -53,6 +55,10 @@ impl DataSource {
             locked: false,
             facts: Default::default(),
             ideas: self.ideas.clone(),
+            versions: self.versions.posts.get(post.as_str()).cloned(),
+            immutable: self.versions.locked.contains(post.as_str()),
+            immutable_by_setting: self.versions.by_setting,
+            by_agent: false,
             on_event: self.on_event.clone(),
         }
     }
@@ -83,6 +89,11 @@ pub struct DataControls {
     /// What the menu offers beyond the data (N3 garden stage, N6–N10); set by the feed.
     pub facts: super::post_facts::PostFacts,
     pub ideas: Rc<super::post_facts::IdeaSource>,
+    /// Immutable posts: its versions, its own lock, the setting's, and whether an agent wrote it.
+    pub versions: Option<Rc<super::versions_menu::PostVersions>>,
+    pub immutable: bool,
+    pub immutable_by_setting: bool,
+    pub by_agent: bool,
     pub on_event: DataAction,
 }
 

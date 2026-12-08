@@ -117,4 +117,6 @@ setting_keys! {
     SavedSearches => "search.saved",
     /// P1: JSON of the runtimes the last detection found (`domain::code::RuntimeCache`).
     CodeRuntimes => "code.runtimes",
+    /// JSON of the title bar's workspaces and what each remembers (`ui::features::workspaces`).
+    Workspaces => "ui.workspaces",
 }

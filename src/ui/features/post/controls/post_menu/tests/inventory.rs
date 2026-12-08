@@ -42,7 +42,10 @@ fn fixed_leaves() -> Vec<Leaf> {
         leaf("Think it over › Reopen the question", ids::QUESTION_REOPEN, || question(QuestionState::Answered)), leaf("Think it over › Changed my mind…", ids::CHANGED_MIND, own),
         leaf("Think it over › Not a change of mind", ids::UNMARK_MIND, changed_mind), leaf("Think it over › Ask the room", ids::ASK_ROOM, own),
         leaf("Think it over › Reply in the margin…", ids::MARGIN, others), leaf("Think it over › Fork a what-if…", ids::BRANCH, others),
+        leaf("Think it over › Design an agent who would answer this…", ids::DESIGN_AGENT, others),
         leaf("Delete", ids::DELETE, own),
+        leaf("Organize › When…then… › New rule for this post", ids::RULE_NEW, own), leaf("Organize › When…then… › Pause all on this post", ids::RULE_PAUSE_ALL, || watched(true)),
+        leaf("Organize › When…then… › Resume all on this post", ids::RULE_RESUME_ALL, || watched(false)), leaf("Organize › When…then… › <rule>", &format!("{}r1", ids::RULE_EDIT_PREFIX), || watched(true)),
     ]
 }
 
@@ -73,7 +76,7 @@ fn every_action_of_the_old_menu_is_reachable_where_it_was() {
 #[test]
 fn what_the_old_menu_hid_on_a_locked_post_stays_hidden() {
     let spec = post_menu_spec(&locked());
-    let hidden = [ids::MARGIN, ids::BRANCH, ids::LENS_FAN, ids::TRANSLATE_SHOW, ids::RETRACT, ids::MARK_CORRECTED, ids::DEFINE_TERM, ids::QUESTION_ASK, ids::CHANGED_MIND, ids::ASK_ROOM];
+    let hidden = [ids::MARGIN, ids::BRANCH, ids::DESIGN_AGENT, ids::LENS_FAN, ids::TRANSLATE_SHOW, ids::RETRACT, ids::MARK_CORRECTED, ids::DEFINE_TERM, ids::QUESTION_ASK, ids::CHANGED_MIND, ids::ASK_ROOM];
     for id in hidden {
         assert!(!spec.reaches(id), "{id} is offered on a locked post");
     }
@@ -101,4 +104,14 @@ fn ticks_show_the_current_choice() {
     assert_eq!(spec.item(ids::AUDIENCE_EVERYONE).and_then(|item| item.checked), Some(true), "everyone reads a post by default");
     assert_eq!(spec.item(ids::AUDIENCE_ONLY_ME).and_then(|item| item.checked), Some(false));
     assert_eq!(spec.item(ids::AUTO_DELETE_NEVER).and_then(|item| item.checked), Some(true), "a post keeps itself by default");
+}
+
+#[test]
+fn properties_sit_under_organize_on_every_post_but_a_locked_one() {
+    for card in [own(), others()] {
+        let spec = post_menu_spec(&card);
+        assert_eq!(spec.path_of(ids::PROPERTY_ADD).map(|path| path.len()), Some(3), "Organize › Properties › Add property…");
+        assert!(spec.reaches(ids::PROPERTY_MANAGE));
+    }
+    assert!(!post_menu_spec(&locked()).reaches(ids::PROPERTY_ADD), "a locked post has no properties");
 }

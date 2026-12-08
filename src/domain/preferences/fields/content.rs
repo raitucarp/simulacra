@@ -12,6 +12,7 @@ category_fields! {
         AutosaveSeconds => "autosave_seconds", Spellcheck => "spellcheck", DefaultIdentity => "default_identity",
         WikilinkClick => "wikilink_click", HashtagClick => "hashtag_click", AtomicHints => "atomic_hints",
         ReadabilityMeter => "readability_meter", AutoArchive => "auto_archive", SymbolShorthand => "symbol_shorthand", FeelingCheckins => "feeling_checkins", FeedBudget => "feed_budget",
+        ImmutablePosts => "immutable_posts", AgentRevisions => "agent_revisions",
     }
 }
 
@@ -19,7 +20,7 @@ impl WritingField {
     pub fn kind(self) -> FieldKind {
         match self {
             Self::PostLengthLimit => number(POST_LENGTH, NumberUnit::Characters),
-            Self::AutoSplitThreads | Self::Spellcheck | Self::AtomicHints | Self::ReadabilityMeter | Self::SymbolShorthand | Self::FeelingCheckins => FieldKind::Toggle,
+            Self::AutoSplitThreads | Self::Spellcheck | Self::AtomicHints | Self::ReadabilityMeter | Self::SymbolShorthand | Self::FeelingCheckins | Self::ImmutablePosts | Self::AgentRevisions => FieldKind::Toggle,
             Self::AutosaveSeconds => number(AUTOSAVE_SECONDS, NumberUnit::Seconds),
             Self::DefaultIdentity => choices::<PostIdentity>(),
             Self::WikilinkClick => choices::<WikilinkClick>(),
@@ -44,6 +45,8 @@ impl WritingField {
             Self::SymbolShorthand => SettingValue::Toggle(prefs.symbol_shorthand),
             Self::FeelingCheckins => SettingValue::Toggle(prefs.feeling_checkins), // M6
             Self::FeedBudget => number_value(prefs.feed_budget),
+            Self::ImmutablePosts => SettingValue::Toggle(prefs.immutable_posts),
+            Self::AgentRevisions => SettingValue::Toggle(prefs.agent_revisions),
         }
     }
 
@@ -62,6 +65,8 @@ impl WritingField {
             Self::SymbolShorthand => WritingPrefs { symbol_shorthand: toggle(value, prefs.symbol_shorthand), ..prefs },
             Self::FeelingCheckins => WritingPrefs { feeling_checkins: toggle(value, prefs.feeling_checkins), ..prefs },
             Self::FeedBudget => WritingPrefs { feed_budget: count(value, prefs.feed_budget), ..prefs },
+            Self::ImmutablePosts => WritingPrefs { immutable_posts: toggle(value, prefs.immutable_posts), ..prefs },
+            Self::AgentRevisions => WritingPrefs { agent_revisions: toggle(value, prefs.agent_revisions), ..prefs },
         }
     }
 }

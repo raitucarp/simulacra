@@ -31,6 +31,7 @@ and garments that must stay white/black on every theme (lab coat, scholar gown).
 | Guide pose | `0 0 128 128` | `illustrations/guide/<pose>.svg` |
 | Empty state | `0 0 240 160` | `illustrations/empty/<name>.svg` |
 | Visual guide scene (guide cards, the tour, coach marks) | `0 0 160 120` | `illustrations/guides/<scene>.svg` |
+| Frame tool card, hat, Cynefin domain, quadrant, empty slot | `0 0 160 120` | `illustrations/frames/<key>.svg` |
 | Post symbol (entry state, note, signifier) | `0 0 64 64` | `illustrations/symbols/<key>.svg` |
 | Garden stage (seed, budding, evergreen) | `0 0 64 64` | `illustrations/garden/<maturity>.svg` |
 | Journey badge, trophy, class emblem, tree, flower, roof | `0 0 128 128` | `illustrations/journey/<family>/<key>.svg` |

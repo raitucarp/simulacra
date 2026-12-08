@@ -46,6 +46,7 @@ const WRITING: &[SettingsGroup] = &[
     group("drafts", &[Field(F::Writing(Wrt::AutosaveSeconds)), Field(F::Writing(Wrt::Spellcheck)), Field(F::Writing(Wrt::AtomicHints)), Field(F::Writing(Wrt::ReadabilityMeter))]),
     group("links", &[Field(F::Writing(Wrt::WikilinkClick)), Field(F::Writing(Wrt::HashtagClick))]),
     group("feed", &[Field(F::Writing(Wrt::FeedBudget))]), // N4
+    group("versions", &[Field(F::Writing(Wrt::ImmutablePosts)), Field(F::Writing(Wrt::AgentRevisions))]), // immutable posts
 ];
 const AI: &[SettingsGroup] = &[
     group("provider", &[Embedded(Pane::AiProvider)]),

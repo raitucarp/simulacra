@@ -33,7 +33,7 @@ fn ideas() -> IdeaSource {
 /// The data controls of post `p1`, written by the user when `own`.
 pub(super) fn data(own: bool) -> DataControls {
     let collections = Rc::new(vec![(crate::domain::document::CollectionId::new("c1"), "Reading list".to_string())]);
-    let source = DataSource { revisions: Rc::new(HashMap::new()), bookmarks: Rc::new(HashSet::new()), collections, memberships: Rc::new(HashMap::new()), history_open: false, depth: Default::default(), ideas: Rc::new(ideas()), on_event: Rc::new(|_, _, _| {}) };
+    let source = DataSource { revisions: Rc::new(HashMap::new()), bookmarks: Rc::new(HashSet::new()), collections, memberships: Rc::new(HashMap::new()), history_open: false, depth: Default::default(), ideas: Rc::new(ideas()), versions: Default::default(), on_event: Rc::new(|_, _, _| {}) };
     source.controls(&PostId::new("p1"), own)
 }
 
@@ -128,12 +128,17 @@ pub(super) fn locked() -> PostMenuSource {
     card(true, |c| c.locked = true)
 }
 
+/// If-then posts: a card one rule watches, on (`enabled`) or paused.
+pub(super) fn watched(enabled: bool) -> PostMenuSource {
+    card(false, |c| c.facts.rules = vec![crate::ui::features::data::WatchingRule { id: PostId::new("r1"), words: "When this post is liked, archive it".to_string(), enabled }])
+}
+
 /// Every card above, for the rules that hold on all of them.
 pub(super) fn every_card() -> Vec<(&'static str, PostMenuSource)> {
     vec![
         ("own", own()), ("others", others()), ("learning", learning()), ("archived", archived()), ("task", task()), ("planted", planted()),
         ("in series", in_series()), ("repinnable", repinnable()), ("edited", edited()), ("voice", voice()), ("corrected", corrected()),
         ("translated", translated()), ("answering", answering()), ("defining", defining()), ("open question", question(QuestionState::Open)),
-        ("answered", question(QuestionState::Answered)), ("changed mind", changed_mind()), ("locked", locked()),
+        ("answered", question(QuestionState::Answered)), ("changed mind", changed_mind()), ("locked", locked()), ("watched", watched(true)), ("watched, paused", watched(false)),
     ]
 }

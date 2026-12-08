@@ -4,11 +4,12 @@
 mod details;
 mod geometry;
 mod header;
-mod input;
+pub(crate) mod input; // alchemy and research canvases reuse the pointer helpers
 mod labels;
 mod legend;
 mod menu; // M1
 pub(crate) mod paint;
+mod property_edges; // post properties
 mod panel;
 mod render;
 mod strokes;

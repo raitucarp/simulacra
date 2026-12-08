@@ -58,6 +58,15 @@ coach_marks! {
     RuleRecipes => "rule_recipes", GuideArt::Guide(GuideKey::Rules); // if-then posts
     RuleSentence => "rule_sentence", GuideArt::Spot(SpotKey::Ideas);
     RuleTry => "rule_try", GuideArt::Spot(SpotKey::RuleRan);
+    CanvasShelf => "canvas_shelf", GuideArt::Guide(GuideKey::CanvasShelf); // research canvases
+    CanvasConnect => "canvas_connect", GuideArt::Guide(GuideKey::CanvasConnect);
+    CanvasArrange => "canvas_arrange", GuideArt::Guide(GuideKey::CanvasArrange);
+    StudioStack => "studio_stack", GuideArt::Empty(EmptyKey::StudioEmpty); // the Text studio
+    StudioLenses => "studio_lenses", GuideArt::Guide(GuideKey::TextStudio);
+    StudioApply => "studio_apply", GuideArt::Guide(GuideKey::TextStudio);
+    FrameGallery => "frame_gallery", GuideArt::Empty(EmptyKey::NoFrames); // frames
+    FrameBoard => "frame_board", GuideArt::Guide(GuideKey::Frames);
+    FrameAsk => "frame_ask", GuideArt::Spot(SpotKey::FrameDone);
 }
 
 impl CoachMark {

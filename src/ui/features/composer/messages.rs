@@ -43,6 +43,7 @@ pub fn publish_error_message(error: &AppError) -> String {
         AppError::LockedWithAttachments => t!("composer.lock.problem.attachments").to_string(), // X3
         AppError::LockFailed => t!("composer.lock.failed").to_string(),
         AppError::PostLocked => t!("composer.lock.edit_locked").to_string(),
+        AppError::PostImmutable => t!("versions.immutable_error").to_string(), // immutable posts
         other => t!("composer.error_publish", reason = other.to_string()).to_string(),
     }
 }

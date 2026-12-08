@@ -2,6 +2,8 @@
 
 mod attributes;
 mod class;
+mod conjure; // agent from a description
+mod conjure_more;
 mod describe;
 mod draft;
 mod engine;

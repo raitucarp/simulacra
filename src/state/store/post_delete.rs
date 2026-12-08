@@ -17,6 +17,9 @@ impl AppState {
             .get_post(post_id)
             .cloned()
             .ok_or_else(|| AppError::DatabaseError(format!("post '{post_id}' not found")))?;
+        if self.is_immutable(&post) {
+            return Err(AppError::PostImmutable); // immutable posts are retracted, never deleted
+        }
         if let Some(ref db) = self.db {
             db.delete_post_with_reposts(post_id)?;
         }

@@ -35,6 +35,9 @@ impl AppState {
     /// Marks the user's post `id` retracted or corrected because of `reason` (agents already
     /// told stay told).
     pub fn mark_correction(&mut self, id: &PostId, kind: CorrectionKind, reason: &str, now: Timestamp) -> Result<Correction> {
+        if kind == CorrectionKind::Retracted && self.is_immutable_post(id) {
+            return self.retract_as_version(id, reason, now); // immutable posts: the retraction is a version
+        }
         let position = self.own_position(id)?;
         if self.posts[position].is_locked() {
             return Err(AppError::PostLocked);
@@ -48,6 +51,9 @@ impl AppState {
 
     /// Takes the mark off the user's post `id`.
     pub fn withdraw_correction(&mut self, id: &PostId) -> Result<()> {
+        if self.is_immutable_post(id) && self.unretract_as_version(id, Timestamp::now())?.is_some() {
+            return Ok(()); // immutable posts: taking it back is a version
+        }
         let position = self.own_position(id)?;
         self.save_correction(position, None)
     }

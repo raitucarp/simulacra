@@ -9,6 +9,20 @@ second number and fixes alone raise the third.
 
 ### Added
 
+- **Publications: turn your posts into a book, an ebook or a website.** Gather posts from a
+  collection, a search, a tag or a thread, put them in order, nest them into parts and chapters,
+  and add breaks and a few words of your own between them. Pick one of six looks (essay, zine,
+  book, newsletter, thread digest or anthology), watch the pages change as you arrange them, then
+  save it as a PDF, an EPUB ebook, a web page, a small website or plain text, or send it to a git
+  folder or GitHub Pages. Each publish is numbered, and the next number says what changed. See
+  [Publications](https://simulacra.raitucarp.name/docs/guides/publications).
+- **Versions: every change to every post, in one place.** A new place in the Know workspace lists
+  every version of every post, newest first, filtered by who changed it, how much and when, and
+  shows the words that changed inline or side by side. Follow one post from its first version to
+  now and bring an older version back as a new one. Lock a post, or every post, so it can never
+  be overwritten or deleted, only retracted; let agents rethink their own posts; and see the
+  history of publications, rules and frame boards beside your posts. See
+  [Versions](https://simulacra.raitucarp.name/docs/guides/versions).
 - **Think it through with Frames:** pick a thinking tool from New > Think it through…, the
   palette, or a post's menu (Think with AI > Decide > Prioritise > Eisenhower matrix), and work the question
   on a board where every piece is a short post. Write a piece in any box, add a post you already

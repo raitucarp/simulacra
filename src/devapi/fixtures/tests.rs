@@ -132,3 +132,14 @@ fn the_previous_vault_is_kept() {
     assert!(after.posts().iter().all(|post| post.content != "Mine, before the demo."));
     assert_eq!(profile.vault().get_setting(SettingKey::OnboardingDone).expect("read").as_deref(), Some("true"));
 }
+
+#[test]
+fn the_publications_set_has_a_book_published_once_and_changed_since() {
+    let profile = Profile::new();
+    let state = profile.load("publications", now());
+    let (post, spec) = state.network_publications().find(|(post, _)| post.content.starts_with(super::publications::TITLE)).expect("the book");
+    assert_eq!(spec.releases.len(), 1, "published once");
+    assert!(spec.entries.iter().any(|entry| entry.item == crate::domain::publish::EntryItem::Separator));
+    assert!(!spec.since_last(&spec.snapshot(&|id| state.shown_version(id))).is_empty(), "changed since");
+    assert_eq!(state.post_version_events(&post.id).len(), 2, "two changes kept as versions");
+}

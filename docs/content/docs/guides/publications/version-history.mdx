@@ -1,0 +1,62 @@
+---
+title: Its version history
+description: Every change to a publication's title or contents is kept, and you can compare any two of them in Versions.
+icon: Clock
+level: comfortable
+illustration: doc_kind/article
+---
+
+A publication keeps its own past, like the dated drafts of a table of contents. Each time you rename it or change what is in it, the version it had before is kept, and the place **Versions** shows them beside the versions of your posts.
+
+<Screenshot id="publish-versions" alt="The timeline of Reading slowly in Versions: its three versions on the left, the comparison of the last two on the right with one line of contents added, and Restore as a new version turned off" caption="What a publication held, version by version." />
+
+## What a version holds
+
+A version of a publication is written as a short text:
+
+1. the title (and the subtitle, on its own line);
+2. then one line for each row of the chain, in order: the first words of each post, `* * *` for a separator, and the words of each interlude, each nested as the chain nests it.
+
+So the comparison shows, word by word, a title that changed, a post that came in or went out, and a row that moved or was nested.
+
+## What keeps a version
+
+| Change | Keeps a version? |
+|---|---|
+| Renaming it, or changing its subtitle | Yes |
+| Adding, moving, nesting or taking out a row | Yes |
+| Adding a separator or an interlude | Yes |
+| Adding posts from a post's menu, a collection or Alchemy | Yes |
+| Changing the template, a role, a pin, the author line, the language, the licence or the cover | No |
+| Publishing | No: a publish is kept as a [release](/docs/guides/publications/preview-and-publish#releases) |
+
+## See its versions
+
+<Steps>
+<Step>
+### Open Versions
+
+Run <UiLabel>Go to Versions</UiLabel> in the command palette, or click <UiLabel>Versions</UiLabel> in the **Know** workspace.
+</Step>
+<Step>
+### Find the publication
+
+On the <UiLabel>Stream</UiLabel> tab, a publication's versions carry a small <UiLabel>Publication</UiLabel> label in front of the title.
+</Step>
+<Step>
+### Open its timeline
+
+Click <UiLabel>Timeline</UiLabel> on one of them. The timeline lists every version; click one to compare it with the current one, or pick any two. See [Compare and restore](/docs/guides/versions/timeline).
+</Step>
+</Steps>
+
+## Compare, but not restore
+
+A publication's older versions can be compared, never brought back: <UiLabel>Restore as a new version</UiLabel> stays off. A version is a record of what the chain held, not the chain itself. To go back, arrange the chain again by hand, with the comparison beside you.
+
+Its number in Versions (`v1.1.0`, `v1.2.0`, …) counts these changes. It is not the number of a release, which counts what you published.
+
+<NextSteps>
+<NextStep href="/docs/guides/versions" />
+<NextStep href="/docs/guides/versions/timeline" />
+</NextSteps>

@@ -1,0 +1,108 @@
+---
+title: Preview and publish
+description: See the pages as they will look, then save the publication as a PDF, an ebook, a web page or a whole website, and publish it again later.
+icon: Rocket
+level: comfortable
+illustration: import/web
+---
+
+The **Preview** on the right of the Arrange screen shows the publication as it will look, and follows every change you make to the chain. When it reads well, **Publish** writes it out in the format you choose and keeps a note of it, called a **release**.
+
+## Preview it
+
+Three tabs at the top of the Preview show the same pages three ways:
+
+| Tab | Looks like |
+|---|---|
+| <UiLabel>Print</UiLabel> | A printed page |
+| <UiLabel>Ebook</UiLabel> | The screen of an e-reader |
+| <UiLabel>Web</UiLabel> | A browser window, with the address `your-site/index.html` |
+
+<Screenshot id="publish-preview" alt="The Preview on its Ebook tab: the title, subtitle and author line, the Contents with numbered parts and chapters, then the first pieces of the book in a frame like an e-reader" caption="The Ebook tab, in the Book template." size="md" />
+
+The page starts with the title, subtitle and author line, then the **Contents** when the template has them, then each piece. Each post appears at the version it is pinned to, or the one it shows now. The template decides the rest: numbers, authors and dates.
+
+What else comes along with a post:
+
+- its pictures and its link;
+- the post it quotes, as a quotation with its author;
+- the replies written in its margin, as footnotes.
+
+With nothing in the chain, the Preview says <UiLabel>Add posts to the chain to see the pages.</UiLabel>
+
+## Publish
+
+<Steps>
+<Step>
+### Choose a format
+
+Click <UiLabel>Publish</UiLabel> in the top bar and open one of its menus.
+
+<Screenshot id="publish-menu" alt="The Publish menu open at Save a file, listing Print…, PDF, EPUB ebook, Web page (one file), Markdown, JSON, CSV table and Plain text, with Save a folder and Online above" caption="Every format, grouped by where it goes." size="sm" />
+</Step>
+<Step>
+### Choose where it goes
+
+A window asks <UiLabel>Where should it go?</UiLabel> For a file, it offers a name made from the title. For a folder, pick a folder: the publication is written into a new folder inside it, named after the title.
+</Step>
+<Step>
+### Wait for it
+
+A notice says <UiLabel>Publishing…</UiLabel>, then <UiLabel>Published 1.0.0 to …</UiLabel> with the number of the release and where it went. If something goes wrong, it says <UiLabel>Could not publish: …</UiLabel> with the reason, and no release is kept.
+</Step>
+</Steps>
+
+## The formats
+
+| Menu | Format | What you get |
+|---|---|---|
+| <UiLabel>Save a file</UiLabel> | <UiLabel>Print…</UiLabel> | A PDF, opened in your computer's own viewer so you can print it |
+| | <UiLabel>PDF</UiLabel> | A PDF file |
+| | <UiLabel>EPUB ebook</UiLabel> | An ebook for e-readers and reading apps |
+| | <UiLabel>Web page (one file)</UiLabel> | One web page holding everything |
+| | <UiLabel>Markdown</UiLabel> | One plain-text file with simple marks for headings and emphasis |
+| | <UiLabel>JSON</UiLabel> | A data file, for other programs |
+| | <UiLabel>CSV table</UiLabel> | A table of the pieces, for a spreadsheet |
+| | <UiLabel>Plain text</UiLabel> | Just the words |
+| <UiLabel>Save a folder</UiLabel> | <UiLabel>Website (folder)</UiLabel> | A small website: a first page with the contents, a page for each piece with links to the ones before and after, its pictures, and a feed readers can follow |
+| | <UiLabel>Markdown folder</UiLabel> | A plain-text file for each piece, with a first page linking them |
+| <UiLabel>Online</UiLabel> | <UiLabel>Git repository</UiLabel> › a website or Markdown folder | See below |
+| | <UiLabel>GitHub Pages</UiLabel> | See below |
+
+### Online
+
+Both online choices use git, the program many people use to keep and share folders of files. It must be installed on your computer, and the folder you pick must already be one git keeps, with an online copy to send to.
+
+- <UiLabel>Git repository</UiLabel> writes the files into a folder named after the title inside the folder you pick, then saves and sends them with your own git.
+- <UiLabel>GitHub Pages</UiLabel> sends the website to the `gh-pages` branch of the folder's online copy on GitHub, where GitHub shows it as a website. It replaces what that branch held.
+
+Before anything goes online, a window asks <UiLabel>Publish online?</UiLabel> and says exactly where it goes. Nothing is sent until you click <UiLabel>Publish</UiLabel> there.
+
+## Releases
+
+Each publish is kept as a release: its number, the date, the format, where it went and which version of each post went out. The card in the list shows the latest one ("1.0.0 published …").
+
+The first release is `1.0.0`. After that, the number grows with what changed since the last release:
+
+| Since the last release | Next number |
+|---|---|
+| A post was taken out | `2.0.0` (the first number goes up) |
+| A post was added, or the posts were put in another order | `1.1.0` (the middle number goes up) |
+| A post was only edited | `1.0.1` (the last number goes up) |
+| Nothing | `1.0.0` again |
+
+The line under the top bar tells you the next number before you publish. Changes to the template, the details or the roles alone keep the number.
+
+### Publish again
+
+Once it has releases, <UiLabel>Publish</UiLabel> › <UiLabel>Publish again</UiLabel> lists the five latest, each with its number, format and date. Pick one to publish the publication as it is now, in the same format, to the same place, without being asked where. Online places still ask you to confirm.
+
+## Good to know
+
+- Publishing never changes your posts. It writes files, and the release is a note kept on the publication.
+- Releases are not the same as the publication's own versions, which keep each change to its title and contents. See [Its version history](/docs/guides/publications/version-history).
+
+<NextSteps>
+<NextStep href="/docs/guides/publications/version-history" />
+<NextStep href="/docs/guides/data/export" />
+</NextSteps>

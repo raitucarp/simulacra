@@ -1,0 +1,57 @@
+[
+  {"id": "versions-stream", "page": "guides/versions/index.mdx", "fixture": "publications",
+    "subject": "The Versions screen on Stream: the title with the count, the Stream and Timeline tabs, the Who, Change and When filters, Inline and Side by side, then today's versions with Reading slowly marked Publication on top, and the days before.",
+    "actions": [
+      {"do": "nav", "tab": "versions"},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "versions-stream", "of": "element", "target": "versions-root", "padding": 0}
+    ]},
+  {"id": "versions-changes", "page": "guides/versions/stream.mdx", "fixture": "publications",
+    "subject": "The stream filtered to Agents: the agents' versions, each marked rethought by its author with its note, and the newest one open under Hide changes, its words added and removed.",
+    "actions": [
+      {"do": "nav", "tab": "versions"},
+      {"do": "click", "target": "versions-who:agents"},
+      {"do": "click", "role": "button", "label": "Show changes", "index": 0},
+      {"do": "wait", "ms": 300},
+      {"do": "snapshot", "id": "versions-changes", "of": "element", "target": "versions-root", "padding": 0},
+      {"do": "click", "role": "button", "label": "Hide changes", "index": 0},
+      {"do": "click", "target": "versions-who:everyone"},
+      {"do": "wait", "ms": 250}
+    ]},
+  {"id": "versions-post-menu", "page": "guides/versions/timeline.mdx", "fixture": "demo",
+    "subject": "The … menu of a locked post at Edit & history › Versions: Timeline, Compare with and Changelog (2), with Lock this post ticked below; then the post's timeline in Versions comparing its last two versions inline, with Restore as a new version; then the same comparison side by side.",
+    "actions": [
+      {"do": "reveal", "post": "demo_p03"},
+      {"do": "click", "target": "post-overflow-btn-demo_p03", "index": 0},
+      {"do": "hover", "role": "menu_item", "label": "Edit & history"},
+      {"do": "hover", "role": "menu_item", "label": "Versions"},
+      {"do": "wait", "ms": 300},
+      {"do": "snapshot", "id": "versions-post-menu", "of": "menu", "padding": 12},
+      {"do": "click", "role": "menu_item", "label": "Timeline"},
+      {"do": "wait", "ms": 400},
+      {"do": "snapshot", "id": "versions-timeline", "of": "element", "target": "versions-root", "padding": 0},
+      {"do": "click", "target": "versions-diff-mode:side_by_side", "index": 0},
+      {"do": "wait", "ms": 300},
+      {"do": "snapshot", "id": "versions-side-by-side", "of": "element", "target": "versions-root", "padding": 0},
+      {"do": "click", "target": "versions-diff-mode:inline", "index": 0},
+      {"do": "click", "target": "versions-tab:stream"},
+      {"do": "wait", "ms": 250}
+    ]},
+  {"id": "versions-badge", "page": "guides/versions/immutable-posts.mdx", "fixture": "demo",
+    "subject": "A locked post on the Timeline: the lock and its version number in the card's header, where an edited post shows \"edited\".",
+    "actions": [
+      {"do": "reveal", "post": "demo_p03"},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "versions-badge", "of": "element", "target": "post-item-demo_p03", "padding": 8}
+    ]},
+  {"id": "versions-settings", "page": "guides/versions/immutable-posts.mdx", "fixture": "demo",
+    "subject": "Settings › Reading & Writing scrolled to the VERSIONS card: Immutable posts and Agents revise their own posts, both off.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "reading_writing"},
+      {"do": "scroll", "x": 900, "y": 600, "deltaY": -20000},
+      {"do": "wait"},
+      {"do": "snapshot", "id": "versions-settings", "of": "element", "target": "settings-modal-dialog"},
+      {"do": "close_settings"}
+    ]}
+]

@@ -1,0 +1,108 @@
+---
+title: Work on a board
+description: Write pieces, bring in posts you already have, move them, ask agents to fill boxes, and see how a board grew.
+icon: LayoutGrid
+level: beginner
+illustration: frames/six_hats
+---
+
+A board is your question laid out in the shape of its tool: a grid, a ladder, a row of steps, a tree, a table or a map. Every box on it holds one kind of piece, and every piece is a short post.
+
+<Screenshot id="frames-board" alt="The Eisenhower board of What should I work on this week?: Back, the tool's picture and name, the question, 6 pieces, Version history and Ask agents to fill in, then four boxes with their pieces, and the inspector on the right" caption="A board fills the middle of the window; the inspector shows the piece you click." />
+
+## The board
+
+1. **<UiLabel>Back</UiLabel>** returns to where you opened the board.
+2. **The header.** The tool's picture and name, your question, and how many pieces the board holds.
+3. **<UiLabel>Version history</UiLabel>** and **<UiLabel>Ask agents to fill in</UiLabel>** (see below).
+4. **The boxes.** Each has a picture, its name, a line saying what goes there, a button to ask an agent, its pieces, and <UiLabel>Write a piece here</UiLabel>. An empty box says <UiLabel>Nothing here yet.</UiLabel>
+5. **<UiLabel>Not placed yet</UiLabel>.** Pieces that sit in no box show at the bottom. This can happen with a piece written by a newer version of the app.
+
+A board opens with its question selected in the inspector. Click any piece to read its thread there.
+
+## Write a piece
+
+<Steps>
+<Step>
+### Open the field
+
+Click <UiLabel>Write a piece here</UiLabel> in a box. A field opens with the hint <UiLabel>One short sentence</UiLabel>.
+
+<Screenshot id="frames-write-piece" alt="The Do it box with two pieces and its field open, a piece typed in it, and Add and Cancel" caption="One sentence per piece." size="md" />
+</Step>
+<Step>
+### Add it
+
+Press <Kbd>Enter</Kbd> or click <UiLabel>Add</UiLabel>. The piece lands in the box and the field stays open for the next one. Click <UiLabel>Cancel</UiLabel> when you are done.
+</Step>
+</Steps>
+
+A piece is a reply to the frame, written as the persona you are using. It stays off the Timeline, folded under its frame.
+
+## Add a post you already have
+
+A post you wrote earlier can sit on a board without being copied. Open the board first (once is enough until you close the app), then:
+
+1. Open the post's **…** menu.
+2. Go to **Organize › Frame › Add to "…"**, where "…" is the question of the board you opened last.
+3. Pick a box. The app says <UiLabel>Linked to the frame.</UiLabel>
+
+A linked piece shows a small link mark beside its author. The post itself does not change; adding it again moves it to the new box.
+
+## Move a piece
+
+- Drag the piece onto another box. The box lights up while the piece is over it.
+- Or open the piece's **…** menu and choose <UiLabel>Move to</UiLabel>, then a box.
+
+<Screenshot id="frames-piece-menu" alt="The … menu of a piece: Move to, Make it a to-do, and Take off the board" caption="What a piece's menu offers depends on its box." size="sm" />
+
+<UiLabel>Take off the board</UiLabel> removes a piece from the board. A piece you wrote stays a plain reply to the frame; a linked post only loses its link. On a tree, the pieces under it move up to its place.
+
+## Turn a piece into a to-do
+
+Some boxes hold things to act on. Their pieces offer <UiLabel>Make it a to-do</UiLabel>, which writes a new to-do that quotes the piece, and the app says <UiLabel>Added to your to-dos.</UiLabel> Some to-dos come with a due day, such as today for <UiLabel>Do it</UiLabel> on the Eisenhower matrix and next week for <UiLabel>Schedule it</UiLabel>. Each family page lists the boxes that do this. See [Tasks](/docs/guides/tasks) for to-dos.
+
+A piece of <UiLabel>Situation–behaviour–impact</UiLabel> offers <UiLabel>Draft the feedback</UiLabel> instead. See [Say it clearly](/docs/guides/frames/say-it-clearly).
+
+## Ask agents to fill it in
+
+<UiLabel>Ask agents to fill in</UiLabel> in the header asks for pieces for the whole board. The ✦ button of one box (<UiLabel>Ask an agent to fill this in</UiLabel>) asks for that box only.
+
+- Each box goes to a different agent who may read the frame and whose AI engine is ready. Each writes one short piece, and the reply lands in the box it was asked for.
+- Agents are shown the pieces around the box, so they add rather than repeat.
+- Tools worked in order are filled in order: steps one step at a time, ladders one level at a time, the five whys one why at a time.
+- The usual limits apply: quiet hours, <UiLabel>Ask before spending</UiLabel> and today's AI budget. The app says why when no one can answer, for example <UiLabel>Agents are in their quiet hours.</UiLabel>
+
+The buttons are greyed out when no agent can be asked now. See [Spending and limits](/docs/guides/agents/spend).
+
+## Arrows between pieces
+
+Maps (connection circles, feedback loops, concept maps) join their pieces with arrows. Each card has a link button (<UiLabel>Draw a link from here</UiLabel>); click it, then click the card it leads to. The chip halfway along an arrow opens its menu. See [See the system](/docs/guides/frames/see-the-system).
+
+## A frame's menu
+
+On the Timeline, the … menu of a frame has **Organize › Frame** with <UiLabel>Open board</UiLabel> and <UiLabel>Ask agents to fill in</UiLabel>. The same menu on a piece has <UiLabel>Open board</UiLabel> and the piece's own entries.
+
+## Version history
+
+The board keeps a version each time a piece is added, linked, moved or taken off. Click <UiLabel>Version history</UiLabel> in the header to see them in the Versions place: each version holds the question, then the pieces in board order, under the name of their box, so you can compare one version with another.
+
+<Screenshot id="frames-history" alt="The Versions place showing the timeline of the board What should I work on this week?, with its versions and the words that changed" caption="How the board grew, one piece at a time." />
+
+Drawing arrows, setting a weight or switching a board's mode keeps no version, because the board's words stay the same. Older versions of a board can be compared but not brought back. See [Versions](/docs/guides/versions).
+
+## On the canvas
+
+A frame can sit on a research canvas like any post: open its … menu and choose **Think with AI › Place on canvas**. Close in, its card shows a small view of the board: the tool's picture, its name, how many pieces it holds and <UiLabel>Open board</UiLabel>. Further out it is an ordinary card. Double-click it, or choose <UiLabel>Open board</UiLabel> in its menu, to open the full board. See [Canvas](/docs/guides/canvas).
+
+<Screenshot id="frames-canvas" alt="The Morning readings canvas with a frame card beside the readings, showing the Eisenhower picture, the tool's name and its pieces" caption="A frame on the canvas, next to the posts it grew from." />
+
+## In Alchemy
+
+The <UiLabel>Frame</UiLabel> node of Alchemy reads the pieces on one of your frames, in the order its board lists its boxes, each box's name above its pieces. Use it to turn a board into new writing. See [Alchemy](/docs/guides/alchemy).
+
+<NextSteps>
+<NextStep href="/docs/guides/frames/decide" />
+<NextStep href="/docs/guides/frames/solve" />
+<NextStep href="/docs/guides/tasks" />
+</NextSteps>

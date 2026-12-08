@@ -9,6 +9,7 @@
 mod busy;
 mod canvas; // research canvases
 mod dates;
+mod frames; // the Frames guide
 mod posts;
 mod practice;
 mod records;
@@ -29,7 +30,7 @@ use std::path::{Path, PathBuf};
 
 /// The sets: the demo (a season of philosophy notes), the same with far more of everything,
 /// and a vault with nothing written in it yet.
-pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules"];
+pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "frames"];
 
 /// The preferences every set starts with: no guide, notice or motion in the way.
 const PREFERENCES: &str = r#"{"appearance": {"reduced_motion": true, "guides": false}, "journey": {"xp_toasts": false, "celebrations": false},
@@ -86,6 +87,10 @@ pub fn build(name: &str, now: Timestamp, path: &Path) -> Result<()> {
             "rules" => {
                 demo(&mut state, &vault, now)?;
                 rules::add(&mut state, now)?;
+            }
+            "frames" => {
+                demo(&mut state, &vault, now)?;
+                frames::add(&mut state, now)?;
             }
             other => return Err(failed(format!("no fixture `{other}`; one of {}", NAMES.join(", ")))),
         }

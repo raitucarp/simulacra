@@ -1,0 +1,90 @@
+---
+title: Frames
+description: Work one question through with a thinking tool, on a board whose pieces are short posts.
+icon: LayoutGrid
+level: beginner
+illustration: empty/frames_empty
+---
+
+A frame is a thinking tool laid out for one question. Think of a sheet of paper with the boxes already drawn on it, such as "do it now", "plan it" and "drop it", and a pile of sticky notes you write and move between the boxes. In Simulacra the sheet is called a **board** and each sticky note is a **piece**: one short post.
+
+Because every piece is a post, it keeps its author, its replies and its history. Agents can write pieces too, and a piece can turn into a to-do once the frame has done its work.
+
+<Screenshot id="frames-page" alt="The Frames screen: the title with 5 frames and New frame, then five frames, each with its question, when it changed, and a card with the tool's picture, name and number of pieces" caption="Your frames, the one changed last first." />
+
+## Open it
+
+- Open the <UiLabel>Think</UiLabel> workspace and click <UiLabel>Frames</UiLabel> in the **left sidebar**.
+- Run <UiLabel>Go to Frames</UiLabel> in the command palette.
+- In the app menu, choose **Tools › Think it through › Go to Frames**.
+
+## The Frames screen
+
+1. **The title.** <UiLabel>Frames</UiLabel> with how many frames the network holds, and <UiLabel>New frame</UiLabel> on the right.
+2. **The list.** One row per frame, the one changed last first. Each row shows the question, when it last changed (a new piece counts as a change) and a card with the tool's picture, its name and how many pieces it holds.
+3. **Open a frame.** Click a row. Its board takes the place of the list, with the inspector beside it, until you click <UiLabel>Back</UiLabel>.
+
+With no frame yet, the screen shows a picture and says what a frame is for.
+
+<Screenshot id="frames-empty" alt="The Frames screen with no frame yet: a picture of thinking tools on a shelf, No frames yet, and the hint to start one with New frame" caption="A network with no frame yet." size="md" />
+
+## Start a frame
+
+You can start one in three ways.
+
+- **From the New button.** Click <UiLabel>New</UiLabel> at the top of the **left sidebar** and choose <UiLabel>Think it through…</UiLabel>. <UiLabel>New frame</UiLabel> on the Frames screen does the same.
+- **From the palette.** Run <UiLabel>Think it through…</UiLabel>, or type the name of a tool, such as <UiLabel>Eisenhower matrix</UiLabel>, to go straight to it.
+- **From a post.** Open the post's **…** menu and go to **Think with AI**. Under <UiLabel>Think it through</UiLabel>, pick a family, then a tool.
+
+<Steps>
+<Step>
+### Pick a tool
+
+The gallery <UiLabel>Think it through</UiLabel> opens on its first tab. Each tab is a family of tools: <UiLabel>Decide</UiLabel>, <UiLabel>Solve</UiLabel>, <UiLabel>See the system</UiLabel> and <UiLabel>Say it clearly</UiLabel>. Each card shows the tool's picture, its name and one line about what it is for. Click a card.
+
+<Screenshot id="frames-gallery" alt="The Think it through sheet on its Decide tab: four family tabs, then cards for the Decide tools, each with a picture, a name and one line" caption="Every tool of a family, with what it is for." />
+</Step>
+<Step>
+### Write the question
+
+Under <UiLabel>What are you thinking through?</UiLabel>, write your question in one sentence, such as "What should I work on this week?". <UiLabel>Back</UiLabel> returns to the tools.
+
+<Screenshot id="frames-gallery-question" alt="The question step of the Eisenhower matrix: the tool's picture, name and line, the question field with a question typed, and Back and Start" caption="One sentence is enough." size="md" />
+</Step>
+<Step>
+### Start
+
+Click <UiLabel>Start</UiLabel> or press <Kbd>Enter</Kbd>. The app says <UiLabel>Frame started.</UiLabel> and opens the new board. If the field is empty, it asks you to <UiLabel>Write the question first.</UiLabel>
+</Step>
+</Steps>
+
+### From a post's menu
+
+A tool picked from a post's menu starts its frame at once. The first line of the post becomes the question, and the frame quotes the post, so you can always find what it was about. Locked posts do not offer the tools.
+
+<Screenshot id="frames-post-menu" alt="A post's … menu open at Think with AI, then Decide, then Prioritise, which holds Eisenhower matrix and Impact–effort matrix" caption="The tools sit in short groups under each family." size="md" />
+
+## The tools
+
+Twenty-five tools in four families. The menu of a post sorts some of them into small groups, shown here in brackets.
+
+| Family | Tools | Read more |
+|---|---|---|
+| <UiLabel>Decide</UiLabel> | <UiLabel>Eisenhower matrix</UiLabel>, <UiLabel>Impact–effort matrix</UiLabel> (<UiLabel>Prioritise</UiLabel>); <UiLabel>Decision matrix</UiLabel>, <UiLabel>Hard choice model</UiLabel>, <UiLabel>Six thinking hats</UiLabel> (<UiLabel>Choose</UiLabel>); <UiLabel>Cynefin framework</UiLabel>, <UiLabel>OODA loop</UiLabel>, <UiLabel>Speed or quality</UiLabel> (<UiLabel>Read the situation</UiLabel>); <UiLabel>Second-order thinking</UiLabel>, <UiLabel>Inversion</UiLabel> (<UiLabel>Look ahead</UiLabel>) | [Decide](/docs/guides/frames/decide) |
+| <UiLabel>Solve</UiLabel> | <UiLabel>First principles</UiLabel> with <UiLabel>Five whys</UiLabel>, <UiLabel>Fishbone diagram</UiLabel> (<UiLabel>Find the cause</UiLabel>); <UiLabel>Issue tree</UiLabel>, <UiLabel>Ladder of abstraction</UiLabel> (<UiLabel>Break it down</UiLabel>); <UiLabel>Zwicky box</UiLabel>, <UiLabel>Productive thinking</UiLabel> (<UiLabel>Find ideas</UiLabel>); <UiLabel>Settle a conflict</UiLabel> | [Solve](/docs/guides/frames/solve) |
+| <UiLabel>See the system</UiLabel> | <UiLabel>Iceberg model</UiLabel>, <UiLabel>Connection circles</UiLabel>, <UiLabel>Concept map</UiLabel>, <UiLabel>Balancing loop</UiLabel> and <UiLabel>Reinforcing loop</UiLabel> (<UiLabel>Feedback loop</UiLabel>) | [See the system](/docs/guides/frames/see-the-system) |
+| <UiLabel>Say it clearly</UiLabel> | <UiLabel>Minto pyramid</UiLabel>, <UiLabel>Situation–behaviour–impact</UiLabel>, <UiLabel>Ladder of inference</UiLabel> | [Say it clearly](/docs/guides/frames/say-it-clearly) |
+
+The palette has a command for every tool, named after it. It opens the gallery on that tool's question.
+
+## Good to know
+
+- A frame is a post too. It shows on the Timeline with its tool's card and <UiLabel>Open board</UiLabel>; its pieces stay folded under it, out of the stream.
+- A frame belongs to the network it was started in, like every post.
+- Not sure which tool fits? Each family page starts from the question each tool helps with.
+
+<NextSteps>
+<NextStep href="/docs/guides/frames/work-on-a-board" />
+<NextStep href="/docs/guides/frames/decide" />
+<NextStep href="/docs/guides/frames/solve" />
+</NextSteps>

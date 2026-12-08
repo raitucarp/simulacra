@@ -20,9 +20,9 @@ use gpui_kit::*;
 const SPEC_TOKENS: u32 = 3000;
 const MEMBER_TOKENS: u32 = 2000;
 
-/// Where a generated agent goes, with a fresh seed.
+/// Where a generated agent goes, with a fresh seed (from the app clock, so a fixed clock rolls the same agent).
 pub(super) fn context(state: &AppState) -> SpecContext<'_> {
-    let seed = jiff::Timestamp::now().as_millisecond().unsigned_abs();
+    let seed = crate::time::now().as_millisecond().unsigned_abs();
     SpecContext { kind: ForgeKind::Agent, network_id: state.active_network_id.clone(), existing: &state.user_profiles, seed }
 }
 

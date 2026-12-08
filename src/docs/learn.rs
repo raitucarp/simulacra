@@ -38,6 +38,7 @@ learn_topics! {
     Rules => "guides/rules",
     Canvas => "guides/canvas",
     Alchemy => "guides/alchemy",
+    TextStudio => "guides/text-studio",
     Search => "guides/search",
     // Empty states.
     Beliefs => "guides/thinking/agent-beliefs",

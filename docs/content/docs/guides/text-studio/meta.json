@@ -1,0 +1,9 @@
+{
+  "title": "Text studio",
+  "icon": "Layers",
+  "pages": [
+    "panel",
+    "operators",
+    "place"
+  ]
+}

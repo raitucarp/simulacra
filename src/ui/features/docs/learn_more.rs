@@ -77,7 +77,7 @@ pub const fn topic_of_place(open: CommandId) -> Option<LearnTopic> {
         CommandId::GoAlchemy => T::Alchemy,
         CommandId::GoSearch => T::Search,
         CommandId::GoPublications => T::Saved, // publications are arranged from collections; their own docs replace this
-        CommandId::GoTextStudio => T::Timeline, // shaping a post's text; its own docs replace this
+        CommandId::GoTextStudio => T::TextStudio,
         _ => return None,
     })
 }

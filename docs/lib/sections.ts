@@ -42,7 +42,8 @@ const sections: Record<string, Section> = {
 
   guides: { illustration: 'guide/read', level: 'comfortable' },
   'guides/shell': { illustration: 'empty/inspector_idle', level: 'beginner' },
-  'guides/shell/keyboard': { illustration: 'settings/shortcuts', level: 'comfortable' },
+  'guides/shell/workspaces': { illustration: 'stylistic_school/modernist', level: 'beginner' },
+  'guides/shell/keyboard':{ illustration: 'settings/shortcuts', level: 'comfortable' },
   'guides/shell/notifications': { illustration: 'settings/notifications', level: 'beginner' },
   'guides/networks': { illustration: 'engine_tool/read_network', level: 'beginner' },
   'guides/composer': { illustration: 'spot/writing', level: 'beginner' },
@@ -54,6 +55,7 @@ const sections: Record<string, Section> = {
   'guides/views/finite-feed': { illustration: 'spot/calm', level: 'comfortable' },
   'guides/tasks': { illustration: 'settings/symbols', level: 'comfortable' },
   'guides/rules': { illustration: 'guides/rules', level: 'beginner' },
+  'guides/text-studio': { illustration: 'lexical_field/craft', level: 'comfortable' },
   'guides/vault': { illustration: 'empty/vault_empty', level: 'comfortable' },
   'guides/vault/import': { illustration: 'import/drop', level: 'comfortable' },
   'guides/search': { illustration: 'empty/no_results', level: 'comfortable' },

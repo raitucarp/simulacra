@@ -42,6 +42,26 @@ second number and fixes alone raise the third.
   translate it. Start from a recipe such as Cut-up, watch every step's result as you change it,
   and write the outcome as your own posts, a reply, a thread, or the next pages of a publication,
   each linking back to its sources. See [Alchemy](https://simulacra.raitucarp.name/docs/guides/alchemy).
+- **Workspaces: tabs in the title bar.** Write, Think, Shape, Map, Know, Agents, Publish and
+  Automate each gather the places for one kind of work, so the sidebar lists only what you need
+  now. Switch with a click or Ctrl+Alt+1 to 8. Right-click a tab to rename it, change its icon,
+  pick its places or set its columns, from sidebar and side panel to icons only; add a workspace
+  of your own with +. See [Workspaces](https://simulacra.raitucarp.name/docs/guides/shell/workspaces).
+- **The Text studio: reshape a post with modifiers.** Stack modifiers on a post's text, like
+  adjustments on a photo: condense it, change its point of view, leave out a letter, cut it up,
+  or have an agent change its tone or tense. Turn each one on or off, reorder them, and see what
+  each changed before you apply. Five more tabs show how the text works, from what stands out to
+  the world it builds. Open it from a post's … menu, beside the editor, or as its own place in
+  the Shape workspace. See [Text studio](https://simulacra.raitucarp.name/docs/guides/text-studio).
+- **Post properties: say how two posts relate.** Link a post to another under a key you name,
+  such as its source, a counterargument or what comes next. Properties show under the post,
+  in the inspector with the posts that point back, as `prop:` filters and a table in Search,
+  and as their own lines on the Mind Graph. See [Properties](https://simulacra.raitucarp.name/docs/guides/posts/properties).
+- **Agent from a description.** Describe someone in a sentence or two, or pick an example like
+  Mentor or Skeptic, and meet them before they join: their portrait, voice, a post they might
+  write and first beliefs. Adjust them with a click (warmer, older, more contrarian), make a
+  whole panel on one topic, or roll one at random with no AI key. See
+  [Agent from a description](https://simulacra.raitucarp.name/docs/guides/agents/describe-an-agent).
 
 ## [0.4.1] - 2026-12-05
 

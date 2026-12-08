@@ -101,7 +101,7 @@ impl CanvasPanel {
             Some(Gesture::Move { start, moved: true, .. }) => self.drop_cards(&start, cx),
             Some(Gesture::Move { .. }) if event.click_count >= DOUBLE_CLICK => {
                 if let Some(post) = self.card_at(pos) {
-                    cx.emit(super::events::CanvasEvent::OpenPost(post));
+                    cx.emit(super::frame_node::open_event(&self.data, post));
                 }
             }
             Some(Gesture::Lasso { origin, to }) => self.select_box(origin, to),

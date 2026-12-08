@@ -72,6 +72,7 @@ impl AppState {
                 spec.links.retain(|link| &link.post != piece);
             }
         })?;
+        self.index.listing_changed(); // a canvas previews how many pieces a frame holds
         if written { self.set_slot(piece, None) } else { Ok(()) }
     }
 

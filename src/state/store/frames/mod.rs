@@ -77,7 +77,9 @@ impl AppState {
         self.change_frame(frame, |spec| match spec.links.iter_mut().find(|link| &link.post == post) {
             Some(link) => link.place = place,
             None => spec.links.push(crate::domain::frames::FrameLink { post: post.clone(), place }),
-        })
+        })?;
+        self.index.listing_changed(); // a canvas previews how many pieces a frame holds
+        Ok(())
     }
 
     /// Shows `mode` on the board of `frame` (First principles or its Five whys); each mode

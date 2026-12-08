@@ -26,3 +26,7 @@ pub const CANVAS_OUTLINE: &str = "canvas-outline";
 /// The screen with no canvas open, and `canvas-template:<template>` for each picture card.
 pub const CANVAS_EMPTY: &str = "canvas-empty";
 pub const CANVAS_TEMPLATE: &str = "canvas-template";
+/// A frame's board preview on its card, `canvas-frame-node:<post>`, and its "Open board"
+/// button, `canvas-frame-open:<post>`.
+pub const CANVAS_FRAME_NODE: &str = "canvas-frame-node";
+pub const CANVAS_FRAME_OPEN: &str = "canvas-frame-open";

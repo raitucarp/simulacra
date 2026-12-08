@@ -92,8 +92,9 @@ fn colour_submenu(panel: &Panel) -> Submenu {
     Submenu::new("canvas.colour", MenuText::key("canvas.colour.title"), MenuSpec::new().section(MenuSection::new().entry(none).entries(tints))).icon(LucideIcon::Palette)
 }
 
-/// The right-click menu of the selected cards.
-pub(super) fn card_menu(panel: &Panel) -> MenuSpec {
+/// The right-click menu of the selected cards; a frame's offers "Open board" first.
+pub(super) fn card_menu(panel: &Panel, frame: bool) -> MenuSpec {
+    let board = frame.then(|| act("canvas.card.open_board", "frames.card.open", LucideIcon::LayoutGrid, panel, |this, cx| this.selection.first().cloned().into_iter().for_each(|post| cx.emit(CanvasEvent::OpenFrame(post)))));
     let open = act("canvas.card.open", "canvas.card.open", LucideIcon::ExternalLink, panel, |this, cx| {
         if let Some(post) = this.selection.first().cloned() {
             cx.emit(CanvasEvent::OpenPost(post));
@@ -107,7 +108,7 @@ pub(super) fn card_menu(panel: &Panel) -> MenuSpec {
     let fold = act("canvas.card.fold", "canvas.card.fold", LucideIcon::Minimize2, panel, CanvasPanel::toggle_collapse);
     let group = act("canvas.group.add", "canvas.group.around", LucideIcon::Shapes, panel, |this, cx| this.add_group(this.context_at, cx));
     let remove = act("canvas.card.remove", "canvas.card.remove", LucideIcon::Trash, panel, CanvasPanel::remove_selected).destructive();
-    MenuSpec::new().section(MenuSection::new().entry(open).entry(expand).entry(fold)).section(MenuSection::new().entry(colour_submenu(panel)).entry(group).entry(arrange_submenu(panel))).section(MenuSection::new().entry(remove))
+    MenuSpec::new().section(MenuSection::new().entry_opt(board).entry(open).entry(expand).entry(fold)).section(MenuSection::new().entry(colour_submenu(panel)).entry(group).entry(arrange_submenu(panel))).section(MenuSection::new().entry(remove))
 }
 
 /// The right-click menu of the empty board.

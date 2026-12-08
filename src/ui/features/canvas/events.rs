@@ -2,6 +2,7 @@
 //! the shell to do.
 
 use crate::domain::canvas::{CanvasSpec, PropertyLink, Template};
+use crate::domain::frames::ToolKey;
 use crate::domain::{PostId, Profile};
 use gpui_kit::SharedString;
 use std::collections::HashMap;
@@ -18,6 +19,15 @@ pub struct CardInfo {
     pub author_name: SharedString,
     /// Locale key of the kind badge (`canvas.badge.<kind>`), when the post is not ordinary.
     pub badge: Option<&'static str>,
+    /// The board of a frame post, shown as a small preview of it.
+    pub frame: Option<FrameNode>,
+}
+
+/// What a frame's card shows of its board: the thinking tool and how many pieces it holds.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct FrameNode {
+    pub tool: ToolKey,
+    pub pieces: usize,
 }
 
 /// One post on the shelf.
@@ -67,6 +77,8 @@ pub enum CanvasEvent {
     Save(PostId, CanvasSpec),
     /// Show the post's thread.
     OpenPost(PostId),
+    /// Open the full board of the frame post.
+    OpenFrame(PostId),
     /// Show another canvas.
     Switch(PostId),
     /// Make a canvas, blank or from a starter board.

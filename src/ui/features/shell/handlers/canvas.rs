@@ -23,6 +23,10 @@ impl AppView {
                 self.select_post(post, window, cx);
                 Ok(())
             }
+            CanvasEvent::OpenFrame(frame) => {
+                self.open_frame(frame, window, cx);
+                Ok(())
+            }
             CanvasEvent::Switch(id) => {
                 self.show_canvas(Some(id));
                 Ok(())

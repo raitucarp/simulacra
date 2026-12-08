@@ -13,6 +13,7 @@ mod dates;
 mod frames; // the Frames guide
 mod posts;
 mod practice;
+mod publications; // the Publications and Versions guides
 mod records;
 mod review;
 mod rules;
@@ -32,7 +33,7 @@ use std::path::{Path, PathBuf};
 
 /// The sets: the demo (a season of philosophy notes), the same with far more of everything,
 /// a vault with nothing written in it yet, and the demo with more for one guide each.
-pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "canvas", "alchemy", "frames"];
+pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "canvas", "alchemy", "frames", "publications"];
 
 /// The preferences every set starts with: no guide, notice or motion in the way.
 const PREFERENCES: &str = r#"{"appearance": {"reduced_motion": true, "guides": false}, "journey": {"xp_toasts": false, "celebrations": false},

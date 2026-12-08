@@ -143,3 +143,14 @@ fn the_canvas_and_alchemy_sets_add_to_the_demo() {
     assert_eq!(state.frame_pieces(&frame).len(), 4);
     assert_eq!(state.alchemies().count(), 3);
 }
+
+#[test]
+fn the_publications_set_has_a_book_published_once_and_changed_since() {
+    let profile = Profile::new();
+    let state = profile.load("publications", now());
+    let (post, spec) = state.network_publications().find(|(post, _)| post.content.starts_with(super::publications::TITLE)).expect("the book");
+    assert_eq!(spec.releases.len(), 1, "published once");
+    assert!(spec.entries.iter().any(|entry| entry.item == crate::domain::publish::EntryItem::Separator));
+    assert!(!spec.since_last(&spec.snapshot(&|id| state.shown_version(id))).is_empty(), "changed since");
+    assert_eq!(state.post_version_events(&post.id).len(), 2, "two changes kept as versions");
+}

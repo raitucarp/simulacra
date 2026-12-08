@@ -71,12 +71,12 @@ pub const fn topic_of_place(open: CommandId) -> Option<LearnTopic> {
         CommandId::GoArena => T::Arena,
         CommandId::GoTasks => T::Tasks,
         CommandId::GoRules => T::Rules,
-        CommandId::GoVersions => T::SettingsWriting, // immutable posts: their settings, until the Versions docs
+        CommandId::GoVersions => T::Versions,
         CommandId::GoCanvas => T::Canvas,
         CommandId::GoFrames => T::Frames,
         CommandId::GoAlchemy => T::Alchemy,
         CommandId::GoSearch => T::Search,
-        CommandId::GoPublications => T::Saved, // publications are arranged from collections; their own docs replace this
+        CommandId::GoPublications => T::Publications,
         CommandId::GoTextStudio => T::TextStudio,
         _ => return None,
     })

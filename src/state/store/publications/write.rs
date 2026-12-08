@@ -50,7 +50,7 @@ impl AppState {
         change(spec);
         post.content = text_of(spec);
         let after = self.history_text(&post);
-        let kept = snapshot_version(&mut post, &before, &after, &self.post_revisions(id), Timestamp::now());
+        let kept = snapshot_version(&mut post, &before, &after, &self.post_revisions(id), crate::time::now());
         if let Some(db) = self.db.as_ref() {
             match &kept {
                 Some(kept) => db.commit_post_version(post.clone(), kept.clone(), None)?,

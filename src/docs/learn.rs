@@ -40,6 +40,8 @@ learn_topics! {
     Alchemy => "guides/alchemy",
     TextStudio => "guides/text-studio",
     Frames => "guides/frames",
+    Publications => "guides/publications",
+    Versions => "guides/versions",
     Search => "guides/search",
     // Empty states.
     Beliefs => "guides/thinking/agent-beliefs",

@@ -23,8 +23,28 @@ const SKIPPED_SHOTS: &[(&str, &str)] = &[
     ("frames-loop", FRAMES_SHOTS),
     ("frames-minto", FRAMES_SHOTS),
     ("frames-canvas", FRAMES_SHOTS),
+    // The Publications guide: listed in run-publications.json, taken with its next capture run.
+    ("publish-list", PUBLISH_SHOTS),
+    ("publish-arrange", PUBLISH_SHOTS),
+    ("publish-templates", PUBLISH_SHOTS),
+    ("publish-details", PUBLISH_SHOTS),
+    ("publish-shelf", PUBLISH_SHOTS),
+    ("publish-menu", PUBLISH_SHOTS),
+    ("publish-preview", PUBLISH_SHOTS),
+    ("publish-post-menu", PUBLISH_SHOTS),
+    ("publish-versions", PUBLISH_SHOTS),
+    // The Versions guide: listed in run-versions.json, taken with its next capture run.
+    ("versions-stream", VERSIONS_SHOTS),
+    ("versions-changes", VERSIONS_SHOTS),
+    ("versions-post-menu", VERSIONS_SHOTS),
+    ("versions-timeline", VERSIONS_SHOTS),
+    ("versions-side-by-side", VERSIONS_SHOTS),
+    ("versions-badge", VERSIONS_SHOTS),
+    ("versions-settings", VERSIONS_SHOTS),
 ];
 const FRAMES_SHOTS: &str = "not captured yet (run-frames.json)";
+const PUBLISH_SHOTS: &str = "not captured yet (run-publications.json)";
+const VERSIONS_SHOTS: &str = "not captured yet (run-versions.json)";
 /// Most bytes of pages and captures embedded together (dark and light captures of a full
 /// reshoot come to about 25 MB).
 const MAX_PAYLOAD: usize = 30 * 1024 * 1024;

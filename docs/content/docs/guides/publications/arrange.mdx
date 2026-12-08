@@ -1,0 +1,92 @@
+---
+title: Arrange the chain
+description: Pick posts from the Shelf, put them in order in the Chain, nest them into parts and chapters, and add breaks and a few words of your own between them.
+icon: ListOrdered
+level: beginner
+illustration: post_format/thread
+---
+
+Open a publication and you are on its **Arrange** screen. Posts come from the **Shelf** on the left, take their place in the **Chain** in the middle, and the **Preview** on the right shows the pages as they will look.
+
+<Screenshot id="publish-arrange" alt="The Arrange screen of Reading slowly: the top bar with the back arrow, Template: Book, Details and Publish, a line saying what changed since the last release, the Shelf on the left, the Chain in the middle with an epigraph, two numbered parts with their chapters, a separator and an interlude, and the Preview on the right showing the book as printed pages" caption="Shelf, Chain and Preview side by side." />
+
+## The top bar
+
+1. **The back arrow** (tip <UiLabel>All publications</UiLabel>) returns to the list.
+2. **The picture and the title** of the publication.
+3. **<UiLabel>Template: Book</UiLabel>** shows the templates. See [Pick a template](/docs/guides/publications/start-a-publication#pick-a-template).
+4. **<UiLabel>Details</UiLabel>** opens the title, cover and other details. See [Fill in the details](/docs/guides/publications/start-a-publication#fill-in-the-details).
+5. **<UiLabel>Publish</UiLabel>** saves it as a file, a folder or a website. See [Preview and publish](/docs/guides/publications/preview-and-publish).
+
+Once it has been published, a quiet line under the bar says what changed since, for example "Since 1.0.0: 1 added, 0 taken out, 0 edited. Next: 1.1.0." or <UiLabel>Nothing changed since 1.0.0.</UiLabel>
+
+## Take posts from the Shelf
+
+The Shelf has four sources. Pick one, then pick what to show:
+
+| Source | Shows |
+|---|---|
+| <UiLabel>Collection</UiLabel> | The posts of the collection you pick, in its order |
+| <UiLabel>Search</UiLabel> | The posts holding the words you type in <UiLabel>Words in a post…</UiLabel> |
+| <UiLabel>Tag</UiLabel> | The posts with the tag you pick; the tags you use most are offered, each with its count |
+| <UiLabel>Thread</UiLabel> | Every post of the conversation you pick; conversations with replies are offered |
+
+<Screenshot id="publish-shelf" alt="The Shelf on Search with the word attention typed, listing posts with their author and date, those already in the chain ticked" caption="A tick marks a post already in the chain." size="sm" />
+
+Each post shows its first line, its author and its date. To put it in the chain:
+
+- Click its **+** (tip <UiLabel>Add to the chain</UiLabel>). It goes at the end.
+- Or drag it onto the chain. It goes in before the row you drop it on, or at the end if you drop it below the last row.
+
+A post already in the chain shows a tick instead of **+**. On a collection, <UiLabel>Add the whole collection</UiLabel> adds every post of it not in the chain yet, in the collection's order; you can also drag that button onto the chain.
+
+The Shelf lists at most 80 posts at once; narrow the search if the one you want is missing.
+
+## Order and nest the chain
+
+Each row of the chain shows a handle to drag it by, its number, its first line, its role, and small buttons.
+
+- **Move a row:** drag it by its handle and drop it on the row it should come before. The rows nested under it move with it.
+- **Nest it:** the right arrow (<UiLabel>Nest under the one above</UiLabel>) puts it one level under the row above it, for example a chapter inside a part. The left arrow (<UiLabel>Lift a level</UiLabel>) brings it back up.
+- **Take it out:** the cross (<UiLabel>Take out of the chain</UiLabel>). The post itself stays where it was; rows nested under it move up a level.
+
+A chain has at most three levels: part, chapter, section. A row can never sit more than one level under the row above it, so a part's chapters must follow it.
+
+## Give each row a role
+
+Click a row's role to change it. The role says what the piece is to the text around it.
+
+| Role | Numbered and in the contents | Use it for |
+|---|---|---|
+| <UiLabel>Part</UiLabel>, <UiLabel>Chapter</UiLabel>, <UiLabel>Section</UiLabel> | Yes (1, 1.1, 1.1.1) | The pieces that make up the outline |
+| <UiLabel>Interlude</UiLabel> | No, and shown without a heading | A short pause between pieces |
+| <UiLabel>Epigraph</UiLabel> | No, and shown without a heading | A quotation at the start |
+| <UiLabel>Front matter</UiLabel>, <UiLabel>Back matter</UiLabel> | No | A foreword, a note on sources, thanks |
+
+A post added to the chain starts as a <UiLabel>Chapter</UiLabel>. Whether the numbers and the contents appear on the page depends on the [template](/docs/guides/publications/start-a-publication#pick-a-template).
+
+## Add a break or an interlude
+
+Under the rows:
+
+- <UiLabel>Separator</UiLabel> adds a break at the end of the chain, shown as a row called <UiLabel>Separator</UiLabel>.
+- To write an interlude, type a few words in the field (<UiLabel>A few words between pieces…</UiLabel>) and click <UiLabel>Add interlude</UiLabel>. It goes at the end of the chain as an <UiLabel>Interlude</UiLabel> row. These words belong to the publication, not to a post.
+
+Drag either one to where it should go.
+
+## Pin a version
+
+A post you edit later changes in the publication too: by default each row follows the version the post shows now (<UiLabel>Follow the latest version</UiLabel>). To keep the text as it was, click the pin on the row and choose one of its versions under <UiLabel>Pin to a version</UiLabel>. The menu lists the post's eight newest versions. Its tip then says which, for example "Pinned to v1.0.0".
+
+Pinning is handy once a publication is out: you can go on rewriting the post without changing what you published. See [Versions](/docs/guides/versions) for how posts keep their versions.
+
+## Good to know
+
+- A post that was deleted or sealed with a password after you added it shows <UiLabel>A post that is gone or locked (left out)</UiLabel>. It is left out of the preview and of what you publish. Take it out, or leave it for later.
+- Every change to the chain is saved at once; there is no save button.
+- Adding, moving and taking out posts keeps the earlier version of the publication. See [Its version history](/docs/guides/publications/version-history).
+
+<NextSteps>
+<NextStep href="/docs/guides/publications/preview-and-publish" />
+<NextStep href="/docs/guides/publications/version-history" />
+</NextSteps>

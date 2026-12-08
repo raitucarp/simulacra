@@ -36,7 +36,7 @@ fn every_place_has_a_unique_key_tab_and_command() {
 fn the_default_mapping_puts_each_place_in_its_workspace() {
     let expected: [(WorkspaceKind, &[&str]); 8] = [
         (WorkspaceKind::Write, &["timeline", "journal", "tasks", "journey"]),
-        (WorkspaceKind::Think, &["mind_graph", "arena"]),
+        (WorkspaceKind::Think, &["mind_graph", "arena", "frames"]),
         (WorkspaceKind::Shape, &["alchemy", "text_studio"]),
         (WorkspaceKind::Map, &["canvas"]),
         (WorkspaceKind::Know, &["search", "knowledge", "review", "insights", "versions"]),
@@ -78,4 +78,13 @@ fn the_tab_row_keeps_the_active_workspace_inline() {
     assert_eq!(inline_ids(&on_automate, 3), vec!["write", "think", "automate"]);
     assert_eq!(inline_ids(&on_automate, 1), vec!["automate"]);
     assert_eq!(inline_ids(&prefs, 20).len(), 8);
+}
+
+#[test]
+fn frames_is_a_place_of_think_that_opens_the_frames_screen() {
+    let place = place_by_key("frames").expect("the Frames place");
+    assert_eq!((place.tab, place.home, place.command), (NavigationTab::Frames, WorkspaceKind::Think, crate::ui::features::command_palette::CommandId::GoFrames));
+    assert_eq!(place_of_tab(NavigationTab::Frames), Some(place));
+    assert!(Workspace::builtin(WorkspaceKind::Think).place_keys().contains(&"frames"));
+    assert!(crate::ui::features::command_palette::spec(place.command).is_listed(), "the palette offers Go to Frames");
 }

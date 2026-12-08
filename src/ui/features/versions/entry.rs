@@ -1,11 +1,13 @@
 //! One version in the stream: its picture (the bump's badge, the retraction mark or the first
-//! revision), the post's opening words, `v1.1.0 → v1.2.0`, who and when, the changelog note,
-//! and the word diff folded under "Show changes".
+//! revision), what it belongs to (a rule, a publication, a frame board), the opening words,
+//! `v1.1.0 → v1.2.0`, who and when, the changelog note, and the word diff folded under "Show
+//! changes".
 
 use super::diff::render_ops;
 use super::{send, VersionsEvent, VersionsView};
 use crate::domain::data::history::stream::VersionEvent;
 use crate::domain::data::history::VersionMark;
+use crate::domain::post::KindKey;
 use crate::theme::ThemeTokens;
 use crate::ui::components::observed;
 use crate::ui::dev_ids;
@@ -49,6 +51,22 @@ fn meta_line(event: &VersionEvent, author: &str, theme: &ThemeTokens) -> Div {
     div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(text)
 }
 
+/// The icon and words of what a version belongs to, when it is not a post: a rule, a
+/// publication or a frame board.
+pub(super) fn kind_badge(kind: KindKey) -> Option<(LucideIcon, &'static str)> {
+    match kind {
+        KindKey::Rule => Some((LucideIcon::Zap, "versions.kind.rule")),
+        KindKey::Publication => Some((LucideIcon::Library, "versions.kind.publication")),
+        KindKey::Frame => Some((LucideIcon::LayoutGrid, "versions.kind.frame")),
+        _ => None,
+    }
+}
+
+fn kind_chip(event: &VersionEvent, theme: &ThemeTokens) -> Option<Div> {
+    let (icon, key) = kind_badge(event.kind)?;
+    Some(div().flex_none().flex().items_center().gap(theme.spacing_3xs).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(icon.icon().xsmall()).child(tr(key)))
+}
+
 fn note_line(event: &VersionEvent, theme: &ThemeTokens) -> Div {
     let (text, colour) = if event.note.is_empty() { (tr("versions.no_note"), theme.text_muted) } else { (event.note.clone(), theme.text_primary) };
     div().text_size(theme.font_size_sm).text_color(colour).child(text)
@@ -70,6 +88,7 @@ pub(super) fn render_entry(event: &VersionEvent, author: &str, view: &VersionsVi
     let art = Illustration::asset(entry_art(event).path(), VersionArt::KIND).width(theme.art_spot_width);
     let step = div().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_xs).text_color(theme.accent_brand_text).child(step_text(event));
     let title = div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).when(event.mark == Some(VersionMark::Retracted), |t| t.line_through()).child(event.title.clone());
+    let title = div().flex().flex_wrap().items_center().gap(theme.spacing_2xs).children(kind_chip(event, theme)).child(title);
     let text = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(title).child(step).child(meta_line(event, author, theme)).child(note_line(event, theme));
     let diff = open.then(|| div().flex().flex_col().gap(theme.spacing_2xs).child(render_stats(&event.diff(), theme)).child(render_ops(&event.diff(), view.diff_mode, theme)));
     let card = div()

@@ -4,6 +4,7 @@
 
 use super::board::{screen_rect, visible};
 use super::events::CardInfo;
+use super::frame_node::{board_preview, node_look, NodeLook};
 use super::panel::CanvasPanel;
 use crate::domain::canvas::{CanvasItem, Detail};
 use crate::theme::{tint_colors, ThemeTokens};
@@ -21,6 +22,7 @@ struct CardLook<'a> {
     detail: Detail,
     selected: bool,
     handle: bool,
+    panel: &'a WeakEntity<CanvasPanel>,
 }
 
 fn surface(look: &CardLook<'_>, theme: &ThemeTokens) -> (Rgba, Rgba) {
@@ -51,6 +53,14 @@ fn content(look: &CardLook<'_>, theme: &ThemeTokens) -> Div {
     column.when(look.detail.shows_byline(), |d| d.child(byline(info, theme))).child(title).children(body)
 }
 
+/// A frame's board preview, or the post's words.
+fn body(look: &CardLook<'_>, theme: &ThemeTokens) -> AnyElement {
+    match (look.info, node_look(look.info, look.detail)) {
+        (Some(info), NodeLook::Board { open }) => board_preview(&look.item.post, info, open, look.rect.2, look.panel, theme).into_any_element(),
+        _ => content(look, theme).into_any_element(),
+    }
+}
+
 fn card(look: CardLook<'_>, theme: &ThemeTokens) -> Stateful<Div> {
     let (x, y, w, h) = look.rect;
     let (bg, edge) = surface(&look, theme);
@@ -73,13 +83,13 @@ fn card(look: CardLook<'_>, theme: &ThemeTokens) -> Stateful<Div> {
         .border_color(edge)
         .overflow_hidden()
         .when(look.detail.shows_text(), |d| d.shadow_sm())
-        .child(content(&look, theme))
+        .child(body(&look, theme))
         .children(handle)
 }
 
 impl CanvasPanel {
     /// The cards inside `frame`, positioned relative to it.
-    pub(super) fn render_cards(&self, frame: &Frame) -> Vec<Stateful<Div>> {
+    pub(super) fn render_cards(&self, frame: &Frame, panel: &WeakEntity<Self>) -> Vec<Stateful<Div>> {
         let Some(spec) = self.spec() else { return Vec::new() };
         let shown = visible(self.view, frame).inflated(crate::domain::canvas::geometry::GRID);
         spec.items
@@ -90,7 +100,7 @@ impl CanvasPanel {
                 let selected = self.selection.contains(&item.post);
                 let handle = selected || self.hovered.as_ref() == Some(&item.post);
                 let detail = Detail::at(self.view.zoom, item.collapsed);
-                let look = CardLook { item, info: self.data.cards.get(&item.post), rect: (x - frame.x, y - frame.y, w, h), detail, selected, handle };
+                let look = CardLook { item, info: self.data.cards.get(&item.post), rect: (x - frame.x, y - frame.y, w, h), detail, selected, handle, panel };
                 card(look, &self.theme)
             })
             .collect()

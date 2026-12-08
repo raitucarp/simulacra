@@ -1,8 +1,10 @@
 //! A snapshot of the active network's readable posts for the bench: their text, author,
-//! thread and tags, plus the collections the shell files posts in. The editor runs graphs
-//! over it off the store, so taking it is the only time the bench reads the state.
+//! thread and tags, plus the collections the shell files posts in and each frame's pieces.
+//! The editor runs graphs over it off the store, so taking it is the only time the bench
+//! reads the state.
 
 use super::super::AppState;
+use super::FramePieces;
 use crate::domain::alchemy::Library;
 use crate::domain::post::HASHTAG_SIGIL;
 use crate::domain::{Post, PostId};
@@ -25,12 +27,14 @@ pub struct AlchemyLibrary {
     entries: Vec<Entry>,
     index: HashMap<PostId, usize>,
     collections: HashMap<String, Vec<PostId>>,
+    frames: HashMap<PostId, FramePieces>,
 }
 
 impl AppState {
     /// The bench's view of the active network: every unlocked post that is not itself a tool
-    /// (a rule or a graph), with `collections` (id → filed posts) from the shell.
-    pub fn alchemy_library(&self, collections: HashMap<String, Vec<PostId>>) -> AlchemyLibrary {
+    /// (a rule or a graph), with `collections` (id → filed posts) from the shell and `frames`
+    /// (frame → its pieces, from [`AppState::alchemy_frames`]).
+    pub fn alchemy_library(&self, collections: HashMap<String, Vec<PostId>>, frames: HashMap<PostId, FramePieces>) -> AlchemyLibrary {
         let readable = |post: &&Post| !post.is_locked() && post.kind.rule().is_none() && post.kind.alchemy().is_none();
         let entries: Vec<Entry> = self
             .current_network_posts()
@@ -41,7 +45,7 @@ impl AppState {
             })
             .collect();
         let index = entries.iter().enumerate().map(|(at, entry)| (entry.id.clone(), at)).collect();
-        AlchemyLibrary { entries, index, collections }
+        AlchemyLibrary { entries, index, collections, frames }
     }
 }
 
@@ -102,6 +106,14 @@ impl Library for AlchemyLibrary {
 
     fn collection(&self, id: &str) -> Vec<PostId> {
         self.collections.get(id).map(|ids| ids.iter().filter(|id| self.index.contains_key(*id)).cloned().collect()).unwrap_or_default()
+    }
+
+    fn frame(&self, id: &PostId) -> Vec<PostId> {
+        self.frames.get(id).map(|pieces| pieces.iter().map(|(piece, _)| piece).filter(|piece| self.index.contains_key(*piece)).cloned().collect()).unwrap_or_default()
+    }
+
+    fn piece_place(&self, frame: &PostId, piece: &PostId) -> Option<String> {
+        self.frames.get(frame)?.iter().find(|(id, _)| id == piece)?.1.clone()
     }
 
     fn search(&self, query: &str) -> Vec<PostId> {

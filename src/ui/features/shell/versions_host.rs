@@ -8,6 +8,7 @@ use crate::domain::data::history::stream::{day_groups, StreamFilter, VersionEven
 use crate::domain::data::history::{version_list, RevisionSubject};
 use crate::domain::{PostId, ProfileId};
 use crate::state::semantic::hits::shortened;
+use crate::state::store::read_only_history;
 use crate::ui::features::composer::{bump_label_key, version_label};
 use crate::ui::features::data::{tr, HistorySheet, PostVersions, ReviseFocus, VersionFacts};
 use crate::ui::features::versions::{render_versions_page, AgentChoice, DiffMode, TimelineView, VersionsTab, VersionsView};
@@ -98,7 +99,7 @@ impl AppView {
     pub(super) fn timeline_sheet(&self, id: &PostId) -> Option<HistorySheet> {
         let post = self.state.versioned_posts().find(|post| &post.id == id)?;
         let (revisions, head) = (self.state.post_revisions(id), post.extras.head.clone());
-        let versions = version_list("", &post.content, head.as_ref(), &revisions);
+        let versions = version_list("", &self.state.history_text(post), head.as_ref(), &revisions);
         Some(HistorySheet::new(RevisionSubject::Post(id.clone()), shortened(&post.content, TITLE_CHARS), versions))
     }
 
@@ -116,7 +117,7 @@ impl AppView {
     fn timeline_view<'a>(&'a self, sheet: &'a HistorySheet, bind: &Binder) -> TimelineView<'a> {
         let RevisionSubject::Post(id) = &sheet.subject else { return TimelineView { sheet, on_data: Rc::new(|_, _, _| {}), own: false, can_draft: false } };
         let post = self.state.versioned_posts().find(|post| &post.id == id);
-        let own = post.is_some_and(|post| self.state.author_of(post).is_human_persona());
+        let own = post.is_some_and(|post| self.state.author_of(post).is_human_persona() && !read_only_history(post));
         let can_draft = post.and_then(|post| post.extras.head.as_ref()).is_some_and(|head| head.note.is_empty() && head.parent.is_some()) && !self.version_agents().is_empty();
         TimelineView { sheet, on_data: Rc::new(bind.with(Self::on_timeline_data)), own, can_draft }
     }

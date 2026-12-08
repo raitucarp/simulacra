@@ -18,6 +18,10 @@ pub enum ParamKind {
     Post,
     /// A collection (its id).
     Collection,
+    /// A frame (its post id), from the network's thinking tools.
+    Frame,
+    /// A publication (its post id).
+    Publication,
     /// An agent (its profile id).
     Agent,
     /// A text-operator key (Transmute).
@@ -58,6 +62,8 @@ impl NodeKind {
         match self {
             Post | Thread => const { &[def("post", ParamKind::Post)] },
             Collection | AddToCollection => const { &[def("collection", ParamKind::Collection)] },
+            Frame => const { &[def("frame", ParamKind::Frame)] },
+            AddToPublication => const { &[def("publication", ParamKind::Publication)] },
             Search => const { &[def("query", ParamKind::Text)] },
             Tag => const { &[def("tag", ParamKind::Text)] },
             AgentPosts => const { &[def("agent", ParamKind::Agent)] },

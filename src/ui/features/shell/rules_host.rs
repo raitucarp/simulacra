@@ -1,5 +1,5 @@
 //! The Rules screen in the shell (if-then posts): the rule being written, the rule whose runs
-//! show, and the screen's events: switch, edit, delete, undo a run, quote or file a rule,
+//! show, and the screen's events: switch, edit, delete, undo a run, quote or file a rule, open its version history,
 //! pause every rule.
 
 use super::binder::Binder;
@@ -9,7 +9,7 @@ use crate::domain::data::saved::ItemRef;
 use crate::domain::PostId;
 use crate::domain::ProfileId;
 use crate::state::NavigationTab;
-use crate::ui::features::data::DataEvent;
+use crate::ui::features::data::{DataEvent, VersionsMenuEvent};
 use crate::ui::features::rules::sentence::{names_of, sentence};
 use crate::ui::features::rules::{render_rules_page, DraftView, RulesEvent, RulesTab, RulesView};
 use gpui_kit::*;
@@ -78,6 +78,7 @@ impl AppView {
             }
             RulesEvent::ShowRuns(id) => self.rules.shown = (self.rules.shown.as_ref() != Some(&id)).then_some(id),
             RulesEvent::Quote(id) => self.quote_post(id, window, cx),
+            RulesEvent::History(id) => self.on_versions_menu(VersionsMenuEvent::Timeline(id), window, cx),
             RulesEvent::File(id, collection) => self.file_post(&id, &collection, window, cx),
             RulesEvent::Unfile(id, collection) => self.remove_entry(&collection, ItemRef::Post(id), cx),
             RulesEvent::NewCollectionFor(id) => self.on_post_data_event(DataEvent::NewCollectionFor(id), window, cx),

@@ -1,10 +1,9 @@
 //! Alchemy in the shell: starting a graph (from a recipe, empty, or seeded with a post from
-//! its menu), opening one on the bench, saving each change, and writing its outputs as posts
-//! (filed into their collection when an output asks).
+//! its menu), opening one on the bench, saving each change, and keeping its agents' answers;
+//! writing its outputs is in `alchemy_outputs`.
 
 use super::super::view::AppView;
-use crate::domain::alchemy::{recipe, AlchemySpec, NodeKind, OutputAction, Pin, RecipeKey, Writing};
-use crate::domain::document::CollectionId;
+use crate::domain::alchemy::{recipe, AlchemySpec, NodeKind, Pin, RecipeKey};
 use crate::domain::rules::title_of;
 use crate::domain::PostId;
 use crate::state::NavigationTab;
@@ -78,34 +77,9 @@ impl AppView {
         let panel = self.alchemy_panel(window, cx);
         let Some((post, spec)) = self.state.alchemy(id) else { return };
         let (title, spec) = (title_of(&post.content), spec.clone());
-        let library = self.state.alchemy_library(self.alchemy_collections());
+        let library = self.alchemy_snapshot();
         panel.update(cx, |panel, cx| panel.load(id.clone(), title, spec, library, cx));
         cx.notify();
-    }
-
-    /// Writes every output of graph `graph` as posts, then tells the bench how many.
-    fn write_alchemy_outputs(&mut self, graph: &PostId, writings: &[Writing], window: &mut Window, cx: &mut Context<Self>) {
-        let mut count = 0;
-        for writing in writings {
-            match self.state.write_alchemy(graph, writing) {
-                Ok(ids) => {
-                    if let OutputAction::Collection(collection) = &writing.action {
-                        for id in &ids {
-                            self.file_post(id, &CollectionId::new(collection.clone()), window, cx);
-                        }
-                    }
-                    count += ids.len();
-                }
-                Err(err) => {
-                    self.report_storage_failure(&err, window, cx);
-                    break;
-                }
-            }
-        }
-        if let Some(host) = &self.alchemy {
-            host.panel.update(cx, |panel, cx| panel.wrote(count, cx));
-        }
-        self.notify_data(t!("alchemy.notice.wrote", count = count).to_string(), window, cx);
     }
 
     /// An agent answered an AI node: the answer is kept in the graph and the bench re-runs.

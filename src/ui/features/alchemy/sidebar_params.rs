@@ -1,6 +1,6 @@
 //! Editing one setting in the sidebar: a number's steppers, a choice's options as buttons, a
-//! text field, and pickers for a post (search the library), a collection, an agent or an
-//! operator.
+//! text field, and pickers for a post (search the library), a collection, a frame, a
+//! publication, an agent or an operator.
 
 use super::labels::{option_name, param_name, tr};
 use super::panel::AlchemyPanel;
@@ -68,6 +68,8 @@ impl AlchemyPanel {
             ParamKind::Post if field_here => self.post_picker(node, def, cx),
             ParamKind::Post => div().child(self.shown_value(node, def)),
             ParamKind::Collection => self.picks(node, def.key, self.choices.collections.clone(), "alchemy.sidebar.no_collections", cx),
+            ParamKind::Frame => self.picks(node, def.key, self.choices.frames.clone(), "alchemy.sidebar.no_frames", cx),
+            ParamKind::Publication => self.picks(node, def.key, self.choices.publications.clone(), "alchemy.sidebar.no_publications", cx),
             ParamKind::Agent => self.picks(node, def.key, self.choices.agents.clone(), "alchemy.sidebar.no_agents", cx),
             ParamKind::Operator => {
                 let options = operators().iter().map(|op| (op.key().to_string(), tr(&format!("studio.op.{}.name", op.key())))).collect();

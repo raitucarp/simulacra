@@ -66,7 +66,7 @@ fn frames() -> Submenu {
         let label = MenuText::key(format!("frames.family.{}", family.key()));
         (!ids.is_empty()).then(|| Submenu::new(format!("app.tools.frames.{}", family.key()), label, MenuSpec::of(command_items(&ids))))
     };
-    let spec = MenuSpec::new().section(section(None, &[C::ThinkItThrough])).section(MenuSection::new().entries(Family::ALL.iter().filter_map(|f| family(*f))));
+    let spec = MenuSpec::new().section(section(None, &[C::GoFrames, C::ThinkItThrough])).section(MenuSection::new().entries(Family::ALL.iter().filter_map(|f| family(*f))));
     submenu("app.tools.frames", "frames.menu.section", LucideIcon::LayoutGrid, spec)
 }
 

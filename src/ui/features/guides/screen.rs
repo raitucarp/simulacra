@@ -95,7 +95,7 @@ impl GuideScreen {
             NavigationTab::Rules => Self::Rules,
             NavigationTab::Alchemy => Self::Alchemy,
             NavigationTab::Publications => Self::Publish, NavigationTab::TextStudio => Self::TextStudio, NavigationTab::Canvas => Self::Canvas,
-            NavigationTab::Versions => Self::Versions,
+            NavigationTab::Versions => Self::Versions, NavigationTab::Frames => Self::Frames,
             _ => return None,
         })
     }

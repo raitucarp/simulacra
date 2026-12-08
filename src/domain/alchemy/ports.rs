@@ -42,7 +42,7 @@ impl NodeKind {
     pub fn inputs(self) -> &'static [Port] {
         use NodeKind::*;
         match self {
-            Post | Thread | Collection | Search | Tag | AgentPosts | Clipboard | ConstText | ConstNumber | ConstSeed => &[],
+            Post | Thread | Collection | Frame | Search | Tag | AgentPosts | Clipboard | ConstText | ConstNumber | ConstSeed => &[],
             Speakers => &[POSTS, TEXT],
             Concat | Interleave | Braid | Weave => PAIR,
             Sort | Dedupe | ThreadOut => FRAGMENTS_ONLY,
@@ -58,7 +58,7 @@ impl NodeKind {
     pub fn outputs(self) -> &'static [Port] {
         use NodeKind::*;
         match self {
-            Post | Thread | Collection | Search | Tag | AgentPosts => SOURCE_OUT,
+            Post | Thread | Collection | Frame | Search | Tag | AgentPosts => SOURCE_OUT,
             Clipboard | ConstText | Concat | Markov | Summarize | Continue | AnswerAs | Translate | Rewrite | Transmute => TEXT_ONLY,
             ConstNumber => &[NUMBER],
             ConstSeed => &[SEED],
@@ -70,7 +70,7 @@ impl NodeKind {
             Fingerprint => &[STYLE, METRICS],
             Propp | Greimas | Genette | Bakhtin | Barthes => LENS_OUT,
             Kristeva => &[FRAGMENTS, POSTS, METRICS],
-            NewPost | ReplyTo | ThreadOut | AddToCollection | Preview => &[],
+            NewPost | ReplyTo | ThreadOut | AddToCollection | AddToPublication | Preview => &[],
         }
     }
 }

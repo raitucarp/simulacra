@@ -1,6 +1,7 @@
 //! A node's settings on its card: a number with − and + steppers, a choice that cycles on a
-//! click, and the rest (text, a post, a collection, an agent, an operator) shown as their
-//! current value; clicking one selects the node so the sidebar can edit it.
+//! click, and the rest (text, a post, a collection, a frame, a publication, an agent, an
+//! operator) shown as their current value; clicking one selects the node so the sidebar can
+//! edit it.
 
 use super::labels::{option_name, param_name, tr};
 use super::panel::AlchemyPanel;
@@ -29,6 +30,8 @@ impl AlchemyPanel {
             ParamKind::Choice(_) => option_name(&raw),
             ParamKind::Post => self.library.post_text(&PostId::new(raw.clone())).unwrap_or_default(),
             ParamKind::Collection => named(&self.choices.collections).unwrap_or_default(),
+            ParamKind::Frame => named(&self.choices.frames).unwrap_or_default(),
+            ParamKind::Publication => named(&self.choices.publications).unwrap_or_default(),
             ParamKind::Agent => named(&self.choices.agents).unwrap_or_default(),
             ParamKind::Operator if !raw.is_empty() => tr(&format!("studio.op.{raw}.name")),
             ParamKind::Text | ParamKind::Operator => raw,

@@ -1,4 +1,5 @@
-//! A rule card's menu: edit it, quote it, file it in a collection (a nested list), delete it.
+//! A rule card's menu: edit it, quote it, see its version history, file it in a collection (a
+//! nested list), delete it.
 
 use super::list::RuleRow;
 use super::{send, RulesAction, RulesEvent};
@@ -19,11 +20,12 @@ fn file_submenu(row: &RuleRow, collections: &[(CollectionId, String)], on_event:
     Submenu::new("rule.file", MenuText::key("data.menu.add_to_collection"), spec).icon(LucideIcon::FolderPlus)
 }
 
-/// Edit and quote, filing, then delete.
+/// Edit, quote and version history, filing, then delete.
 pub(super) fn rule_menu(row: &RuleRow, collections: &[(CollectionId, String)], on_event: &RulesAction) -> MenuSpec {
     let edit = MenuItem::new("rule.edit", MenuText::key("rules.edit")).icon(LucideIcon::Pencil).on_click(send(on_event, RulesEvent::Edit(row.id.clone())));
     let quote = MenuItem::new("rule.quote", MenuText::key("rules.quote")).icon(LucideIcon::Quote).on_click(send(on_event, RulesEvent::Quote(row.id.clone())));
+    let history = MenuItem::new("rule.history", MenuText::key("data.history.title")).icon(LucideIcon::RotateCcwClock).on_click(send(on_event, RulesEvent::History(row.id.clone())));
     let delete = MenuItem::new("rule.delete", MenuText::key("rules.delete")).icon(LucideIcon::Trash).destructive().on_click(send(on_event, RulesEvent::Delete(row.id.clone())));
     let keep = MenuSection::new().entry(file_submenu(row, collections, on_event));
-    MenuSpec::new().section(MenuSection::new().entry(edit).entry(quote)).section(keep).section(MenuSection::new().entry(delete))
+    MenuSpec::new().section(MenuSection::new().entry(edit).entry(quote).entry(history)).section(keep).section(MenuSection::new().entry(delete))
 }

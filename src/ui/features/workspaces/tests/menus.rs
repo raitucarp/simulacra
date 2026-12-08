@@ -46,14 +46,14 @@ fn the_tab_menu_ticks_what_the_workspace_has() {
     let ws = Workspace::builtin(WorkspaceKind::Think).with_place_toggled("rules");
     let spec = tab_menu_spec(&ws, true, &handler());
     let ticked: Vec<String> = spec.items().into_iter().filter(|(_, item)| item.checked == Some(true)).map(|(_, item)| item.label.text.to_string()).collect();
-    let places = ["nav.mind_graph", "nav.arena", "nav.rules"].map(|key| rust_i18n::t!(key).to_string());
+    let places = ["nav.mind_graph", "nav.arena", "nav.frames", "nav.rules"].map(|key| rust_i18n::t!(key).to_string());
     for place in places {
         assert!(ticked.contains(&place), "{place} is ticked");
     }
     let layout = rust_i18n::t!("workspaces.layout.follow").to_string();
     let icon = rust_i18n::t!("workspaces.icon.bulb").to_string();
     assert!(ticked.contains(&layout) && ticked.contains(&icon));
-    assert_eq!(ticked.len(), 5, "three places, one layout, one icon");
+    assert_eq!(ticked.len(), 6, "four places, one layout, one icon");
     let lone = tab_menu_spec(&ws, false, &handler());
     assert!(lone.item("workspace.hide").is_some_and(|item| item.disabled.is_some()), "the last shown workspace cannot hide");
 }

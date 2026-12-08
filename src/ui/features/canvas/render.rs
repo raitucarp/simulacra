@@ -64,10 +64,10 @@ impl CanvasPanel {
 
     fn render_board(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let frame = self.frame();
-        let cards = frame.map(|f| self.render_cards(&f)).unwrap_or_default();
+        let panel = cx.entity().downgrade();
+        let cards = frame.map(|f| self.render_cards(&f, &panel)).unwrap_or_default();
         let (groups, links) = frame.map(|f| (self.render_group_labels(&f), self.render_link_labels(&f))).unwrap_or_default();
         let grabbing = matches!(self.gesture, Some(Gesture::Pan { .. }) | Some(Gesture::Move { moved: true, .. }));
-        let panel = cx.entity().downgrade();
         div()
             .dev_id(dev_ids::CANVAS_BOARD)
             .track_focus(&self.focus)
@@ -89,8 +89,8 @@ impl CanvasPanel {
             .children(cards)
             .children(links)
             .context_menu(move |menu, window, cx| {
-                let on_card = panel.upgrade().is_some_and(|entity| !entity.read(cx).selection.is_empty());
-                let spec = if on_card { card_menu(&panel) } else { board_menu(&panel) };
+                let (on_card, frame) = panel.upgrade().map_or((false, false), |entity| (!entity.read(cx).selection.is_empty(), entity.read(cx).frame_selected()));
+                let spec = if on_card { card_menu(&panel, frame) } else { board_menu(&panel) };
                 render_menu(menu, &spec, window, cx)
             })
     }

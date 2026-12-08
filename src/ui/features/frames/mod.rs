@@ -1,5 +1,5 @@
 //! Frames (the untools.co thinking tools, posts as pieces): the board a frame opens on, the
-//! shape renderers that draw it, the gallery of tools, the frame card on the timeline and the
+//! shape renderers that draw it, the gallery of tools, the frame card on the timeline, the Frames screen and the
 //! post-menu entries. Every interaction travels to the shell as one
 //! [`DataEvent::Frame`](crate::ui::features::data::DataEvent).
 //!
@@ -36,6 +36,7 @@ pub mod menus;
 pub mod perspectives;
 pub mod piece;
 pub mod post_menu;
+pub mod screen;
 pub mod shape;
 pub mod slot;
 pub mod steps;
@@ -54,11 +55,14 @@ mod tests_views;
 #[path = "tests/maps.rs"]
 mod tests_maps;
 #[cfg(test)]
+mod tests_screen;
+#[cfg(test)]
 mod tests_tree;
 
 pub use board::{render_board, BoardView, PieceView, Writing};
 pub use card::frame_card;
 pub use gallery::{render_gallery, GalleryView};
+pub use screen::{render_frames_screen, FrameRow, FramesScreenView};
 pub use map::{MapEvent, MapView};
 
 use crate::domain::frames::{Family, Place, TableEdit, ToolKey};
@@ -80,6 +84,8 @@ pub enum FrameEvent {
     /// Opens the board of a frame; Back closes it.
     Open(PostId),
     Close,
+    /// Opens the board's version timeline in the Versions place.
+    History(PostId),
     /// Shows a piece's thread in the inspector.
     Select(PostId),
     /// The inline "write a piece here" of a slot, sending it, putting it away.

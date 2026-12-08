@@ -48,7 +48,7 @@ pub fn group_of(target: ShortcutTarget) -> ShortcutGroup {
 fn command_group(id: CommandId) -> ShortcutGroup {
     match id {
         CommandId::GoTimeline | CommandId::GoKnowledge | CommandId::GoAgents | CommandId::GoPersonas
-        | CommandId::GoMindGraph | CommandId::GoReview | CommandId::GoInsights | CommandId::GoJournal | CommandId::GoJourney | CommandId::GoArena | CommandId::GoTasks | CommandId::GoRules | CommandId::GoPublications | CommandId::GoAlchemy | CommandId::GoTextStudio | CommandId::GoCanvas | CommandId::GoVersions | CommandId::OpenInbox | CommandId::WorkspaceWrite | CommandId::WorkspaceThink | CommandId::WorkspaceShape | CommandId::WorkspaceMap | CommandId::WorkspaceKnow | CommandId::WorkspaceAgents | CommandId::WorkspacePublish | CommandId::WorkspaceAutomate | CommandId::ToggleSidebar | CommandId::ToggleRightSidebar => {
+        | CommandId::GoMindGraph | CommandId::GoReview | CommandId::GoInsights | CommandId::GoJournal | CommandId::GoJourney | CommandId::GoArena | CommandId::GoTasks | CommandId::GoRules | CommandId::GoPublications | CommandId::GoAlchemy | CommandId::GoTextStudio | CommandId::GoCanvas | CommandId::GoVersions | CommandId::GoFrames | CommandId::OpenInbox | CommandId::WorkspaceWrite | CommandId::WorkspaceThink | CommandId::WorkspaceShape | CommandId::WorkspaceMap | CommandId::WorkspaceKnow | CommandId::WorkspaceAgents | CommandId::WorkspacePublish | CommandId::WorkspaceAutomate | CommandId::ToggleSidebar | CommandId::ToggleRightSidebar => {
             ShortcutGroup::Navigation
         }
         CommandId::NewThread | CommandId::NewNote | CommandId::ImportFile | CommandId::NewAgent | CommandId::NewAgentFromDescription | CommandId::NewJournalEntry => ShortcutGroup::Writing,

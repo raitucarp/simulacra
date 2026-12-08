@@ -3,9 +3,12 @@
 //! (a link: the post is neither copied nor changed). Pieces stay off the timeline, collapsed
 //! under their frame. Moving a piece changes its place; removing a written piece takes it off
 //! the board (it stays a reply), removing a linked one drops the link. Everything persists
-//! through the posts table: the spec in `kind_json`, the slot in `extras`.
+//! through the posts table: the spec in `kind_json`, the slot in `extras`. Each change of the
+//! pieces keeps a version of the board ([`history`]).
 
+mod history;
 mod links;
+mod listing;
 mod pieces;
 mod steps;
 #[cfg(test)]
@@ -19,7 +22,12 @@ mod tests_table;
 #[path = "tests/links.rs"]
 mod tests_links;
 #[cfg(test)]
+#[path = "tests/listing.rs"]
+mod tests_listing;
+#[cfg(test)]
 mod tests_tree;
+
+pub use listing::FrameListing;
 
 use super::{require_persona, AppState};
 use crate::domain::frames::{FrameSpec, Place, Slot, ToolKey};
@@ -59,6 +67,10 @@ impl AppState {
 
     /// Writes `text` as the current profile's piece of `frame` at `place`.
     pub fn add_piece(&mut self, frame: &PostId, place: Place, text: &str) -> Result<PostId> {
+        self.with_frame_version(frame, |state| state.write_piece(frame, place, text))
+    }
+
+    fn write_piece(&mut self, frame: &PostId, place: Place, text: &str) -> Result<PostId> {
         let (post, _) = self.frame(frame).ok_or_else(|| missing(frame))?;
         let network = post.network_id.clone();
         let author = self.current_profile_or_err()?;
@@ -71,13 +83,19 @@ impl AppState {
 
     /// Links the existing post `post` into `frame` at `place` (once; linking it again moves it).
     pub fn link_piece(&mut self, frame: &PostId, post: &PostId, place: Place) -> Result<()> {
+        self.with_frame_version(frame, |state| state.put_link(frame, post, place))
+    }
+
+    fn put_link(&mut self, frame: &PostId, post: &PostId, place: Place) -> Result<()> {
         if frame == post || self.get_post(post).is_none() {
             return Err(AppError::DatabaseError(format!("post '{post}' cannot be linked")));
         }
         self.change_frame(frame, |spec| match spec.links.iter_mut().find(|link| &link.post == post) {
             Some(link) => link.place = place,
             None => spec.links.push(crate::domain::frames::FrameLink { post: post.clone(), place }),
-        })
+        })?;
+        self.index.listing_changed(); // a canvas previews how many pieces a frame holds
+        Ok(())
     }
 
     /// Shows `mode` on the board of `frame` (First principles or its Five whys); each mode
@@ -86,8 +104,8 @@ impl AppState {
         self.change_frame(frame, |spec| spec.set_setting(crate::domain::frames::MODE, &mode))
     }
 
-    /// Changes the spec of `frame` with `change` and saves it (no new version: the question,
-    /// the post's text, is what versions follow).
+    /// Changes the spec of `frame` with `change` and saves it in place (the piece changes
+    /// wrap it in [`AppState::with_frame_version`], which keeps the board as it read).
     fn change_frame<T>(&mut self, frame: &PostId, change: impl FnOnce(&mut FrameSpec) -> T) -> Result<T> {
         let position = self.post_position(frame).ok_or_else(|| missing(frame))?;
         let PostKind::Frame(spec) = &mut self.posts[position].kind else { return Err(missing(frame)) };

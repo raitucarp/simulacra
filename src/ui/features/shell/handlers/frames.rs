@@ -26,6 +26,7 @@ impl AppView {
             F::Start { tool, about } => self.start_frame_about(tool, about, window, cx),
             F::Open(id) => self.open_frame(id, window, cx),
             F::Close => (self.frames.board, self.frames.writing, self.frames.map) = (None, None, Default::default()),
+            F::History(id) => self.on_versions_menu(crate::ui::features::data::VersionsMenuEvent::Timeline(id), window, cx),
             F::Select(id) => self.select_post(id, window, cx),
             F::WriteIn(place) => self.write_in_frame(place, window, cx),
             F::SubmitPiece => self.submit_frame_piece(window, cx),
@@ -53,12 +54,13 @@ impl AppView {
         }
     }
 
-    /// Opens the board of `id` on the timeline, its question in the inspector.
+    /// Opens the board of `id` on the timeline (or on the Frames screen, from there), its
+    /// question in the inspector.
     pub(in crate::ui::features::shell) fn open_frame(&mut self, id: PostId, window: &mut Window, cx: &mut Context<Self>) {
         if self.state.frame(&id).is_none() {
             return;
         }
-        if self.state.active_tab != NavigationTab::Timeline {
+        if !matches!(self.state.active_tab, NavigationTab::Timeline | NavigationTab::Frames) {
             self.select_nav(NavigationTab::Timeline, window, cx);
         }
         (self.frames.board, self.frames.last, self.frames.writing) = (Some(id.clone()), Some(id.clone()), None);

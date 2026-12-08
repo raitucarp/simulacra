@@ -10,6 +10,7 @@ pub use changelog::{clean_note, split_changelog, CHANGELOG_LABEL, NOTE_MAX_CHARS
 pub use filter::{day_groups, DateWindow, DayGroup, StreamFilter, WhoFilter};
 
 use super::{word_diff, Bump, DiffOp, RevisionId, SemVer, Version, VersionKind, VersionMark};
+use crate::domain::post::KindKey;
 use crate::domain::{PostId, ProfileId};
 use jiff::Timestamp;
 
@@ -25,6 +26,8 @@ pub struct VersionAuthor {
 #[derive(Debug, Clone, PartialEq)]
 pub struct VersionEvent {
     pub post: PostId,
+    /// What the post is (a rule, a publication and a frame board show it).
+    pub kind: KindKey,
     pub author: VersionAuthor,
     /// The post's opening words as it reads now.
     pub title: String,
@@ -62,6 +65,7 @@ pub fn events_of(post: &PostId, author: &VersionAuthor, title: &str, versions: &
         let (parent, to, at) = (parent_of(version)?, version.number?, version.edited_at.or(version.replaced_at)?);
         Some(VersionEvent {
             post: post.clone(),
+            kind: KindKey::Standard,
             author: author.clone(),
             title: title.to_string(),
             version: version.id.clone(),

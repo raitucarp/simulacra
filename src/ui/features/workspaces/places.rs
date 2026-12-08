@@ -42,6 +42,7 @@ pub const PLACES: &[Place] = &[
     place(T::Journey, "journey", "nav.journey", I::Compass, C::GoJourney, K::Write), // WS4
     place(T::MindGraph, "mind_graph", "nav.mind_graph", I::Share2, C::GoMindGraph, K::Think),
     place(T::Arena, "arena", "nav.arena", I::Swords, C::GoArena, K::Think),
+    place(T::Frames, "frames", "nav.frames", I::LayoutGrid, C::GoFrames, K::Think), // thinking tools
     place(T::Search, "search", "nav.search", I::Search, C::GoSearch, K::Know), // Q4
     place(T::Knowledge, "knowledge", "nav.knowledge", I::BookOpen, C::GoKnowledge, K::Know),
     place(T::Review, "review", "nav.review", I::GraduationCap, C::GoReview, K::Know),

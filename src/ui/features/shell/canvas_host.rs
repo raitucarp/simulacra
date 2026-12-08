@@ -6,7 +6,8 @@ use super::view::AppView;
 use crate::domain::data::saved::ItemRef;
 use crate::domain::post::{readable_line, PostKind};
 use crate::domain::{NetworkId, Post, PostId};
-use crate::ui::features::canvas::{CanvasData, CanvasEvent, CanvasPanel, CardInfo, OpenCanvas, ShelfData, ShelfRow};
+use crate::ui::features::canvas::{CanvasData, CanvasEvent, CanvasPanel, CardInfo, FrameNode, OpenCanvas, ShelfData, ShelfRow};
+use crate::ui::features::properties::keys::key_label;
 use gpui_kit::*;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -14,9 +15,9 @@ use std::rc::Rc;
 /// Posts on the shelf's Recent tab.
 const RECENT: usize = 30;
 
-/// What the data was last built from: post revision, network, open canvas, open thread,
-/// collection entries.
-type Stamp = (u64, NetworkId, Option<PostId>, Option<PostId>, usize);
+/// What the data was last built from: post revision (bumped by property edits too), network,
+/// open canvas, open thread, collection entries, language (property labels are translated).
+type Stamp = (u64, NetworkId, Option<PostId>, Option<PostId>, usize, String);
 
 /// The canvas screen and which canvas it shows.
 pub struct CanvasHost {
@@ -68,7 +69,7 @@ impl AppView {
         let theme = self.theme.clone();
         host.panel.update(cx, |panel, cx| panel.set_theme(&theme, cx));
         let thread = self.feed.selected_thread_post_id.clone();
-        let stamp = (self.state.index.revision(), self.state.active_network_id.clone(), host.open.clone(), thread, self.data.shelf.entries.len());
+        let stamp = (self.state.index.revision(), self.state.active_network_id.clone(), host.open.clone(), thread, self.data.shelf.entries.len(), rust_i18n::locale().to_string());
         if host.stamp.as_ref() == Some(&stamp) {
             return;
         }
@@ -95,7 +96,12 @@ impl AppView {
         let line = readable_line(&post.content);
         let body = post.content.trim().strip_prefix(line.trim()).unwrap_or_default().trim().to_string();
         let author = self.state.author_of(post).clone();
-        CardInfo { title: line.into(), body: body.into(), author_name: author.name.clone().into(), author: Some(author), badge: badge(&post.kind) }
+        CardInfo { title: line.into(), body: body.into(), author_name: author.name.clone().into(), author: Some(author), badge: badge(&post.kind), frame: self.frame_node(post) }
+    }
+
+    /// What a frame post's card previews of its board.
+    fn frame_node(&self, post: &Post) -> Option<FrameNode> {
+        post.kind.frame().map(|spec| FrameNode { tool: spec.tool, pieces: self.state.frame_pieces(&post.id).len() })
     }
 
     fn canvas_shelf(&self) -> ShelfData {
@@ -120,8 +126,10 @@ impl AppView {
         let open = self.canvas.as_ref().and_then(|host| host.open.as_ref()).and_then(|id| self.state.get_post(id)).and_then(|post| {
             post.kind.canvas().map(|spec| OpenCanvas { id: post.id.clone(), name: readable_line(&post.content).into(), spec: spec.clone() })
         });
-        let cards: HashMap<PostId, CardInfo> = open.iter().flat_map(|canvas| canvas.spec.posts()).filter_map(|id| self.state.get_post(id)).map(|post| (post.id.clone(), self.card(post))).collect();
+        let ids: Vec<PostId> = open.iter().flat_map(|canvas| canvas.spec.posts()).cloned().collect(); // board order keeps derived ids steady
+        let cards: HashMap<PostId, CardInfo> = ids.iter().filter_map(|id| self.state.get_post(id)).map(|post| (post.id.clone(), self.card(post))).collect();
         let canvases = self.state.canvases().into_iter().map(|post| (post.id.clone(), readable_line(&post.content).into())).collect();
-        CanvasData { canvas: open, cards, canvases, shelf: self.canvas_shelf(), properties: Vec::new() }
+        let properties = super::canvas_props::property_links(self.state.property_edges_among(&ids), key_label);
+        CanvasData { canvas: open, cards, canvases, shelf: self.canvas_shelf(), properties }
     }
 }

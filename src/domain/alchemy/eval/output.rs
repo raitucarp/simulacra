@@ -1,7 +1,7 @@
 //! What the output nodes write when a graph is run, and the posts each result came from (so
 //! the new posts link back to their sources).
 
-use super::super::graph::{AlchemySpec, NodeId};
+use super::super::graph::{AlchemySpec, Node, NodeId};
 use super::super::kind::NodeKind;
 use super::super::library::Library;
 use super::super::value::Value;
@@ -20,6 +20,8 @@ pub enum OutputAction {
     Thread,
     /// A new post filed in this collection.
     Collection(String),
+    /// New posts added to the end of this publication.
+    Publication(PostId),
     /// Shown on the bench only.
     Preview,
 }
@@ -47,18 +49,21 @@ pub(super) fn writings(spec: &AlchemySpec, evaluation: &Evaluation, library: &dy
                 (_, value) => vec![value.coerce(super::super::socket::SocketType::Text, library).preview()],
             };
             let texts: Vec<String> = texts.into_iter().filter(|text| !text.trim().is_empty()).collect();
-            let action = action(node.kind, &node.text("post"), &node.text("collection"))?;
+            let action = action(node)?;
             (!texts.is_empty()).then(|| Writing { node: node.id, action, texts, sources: sources(spec, evaluation, node.id) })
         })
         .collect()
 }
 
-fn action(kind: NodeKind, post: &str, collection: &str) -> Option<OutputAction> {
-    Some(match kind {
+/// Where output `node` writes (`None` while the post, collection or publication it names is unset).
+fn action(node: &Node) -> Option<OutputAction> {
+    let (post, collection, publication) = (node.text("post"), node.text("collection"), node.text("publication"));
+    Some(match node.kind {
         NodeKind::NewPost => OutputAction::NewPost,
         NodeKind::ReplyTo if !post.is_empty() => OutputAction::Reply(PostId::new(post)),
         NodeKind::ThreadOut => OutputAction::Thread,
-        NodeKind::AddToCollection if !collection.is_empty() => OutputAction::Collection(collection.to_string()),
+        NodeKind::AddToCollection if !collection.is_empty() => OutputAction::Collection(collection),
+        NodeKind::AddToPublication if !publication.is_empty() => OutputAction::Publication(PostId::new(publication)),
         NodeKind::Preview => OutputAction::Preview,
         _ => return None,
     })

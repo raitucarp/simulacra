@@ -10,7 +10,7 @@ use gpui_kit::Rgba;
 pub fn node_icon(kind: NodeKind) -> I {
     use NodeKind::*;
     match kind {
-        Post => I::FileText, Thread => I::MessagesSquare, Collection => I::Library, Search => I::Search, Tag => I::Hash,
+        Post => I::FileText, Thread => I::MessagesSquare, Collection => I::Library, Frame => I::LayoutGrid, Search => I::Search, Tag => I::Hash,
         AgentPosts => I::Bot, Clipboard => I::ClipboardPaste, ConstText => I::Type, ConstNumber => I::Sigma, ConstSeed => I::Sprout,
         Sentences => I::Pilcrow, Clauses => I::Split, Words => I::WholeWord, Lines => I::Rows3, Punctuation => I::TextQuote,
         Ngrams => I::Brackets, Speakers => I::Speech,
@@ -21,7 +21,8 @@ pub fn node_icon(kind: NodeKind) -> I {
         Propp => I::Milestone, Greimas => I::Drama, Genette => I::Hourglass, Bakhtin => I::Theater, Barthes => I::Highlighter, Kristeva => I::Orbit,
         Summarize => I::ChevronsDownUp, Continue => I::PenLine, AnswerAs => I::MessageCircleReply, Translate => I::Languages, Rewrite => I::WandSparkles,
         Transmute => I::FlaskRound,
-        NewPost => I::Send, ReplyTo => I::Reply, ThreadOut => I::ListPlus, AddToCollection => I::FolderInput, Preview => I::Eye,
+        NewPost => I::Send, ReplyTo => I::Reply, ThreadOut => I::ListPlus, AddToCollection => I::FolderInput,
+        AddToPublication => I::BookOpenText, Preview => I::Eye,
     }
 }
 

@@ -3,10 +3,14 @@
 //! stay off the timeline. Running a graph writes its outputs as new posts that link back to
 //! their sources and carry the graph's mark.
 
+mod frames;
 mod library;
+mod publish;
 #[cfg(test)]
 mod tests;
 
+pub use frames::FramePieces;
+pub(super) use frames::board_order; // a frame board's history reads its pieces in the same order
 pub use library::AlchemyLibrary;
 
 use super::{require_persona, AppState};

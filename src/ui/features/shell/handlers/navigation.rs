@@ -55,6 +55,8 @@ impl AppView {
             self.focus_docs(window, cx); // WS6
         } else if tab == NavigationTab::MindGraph {
             self.graph.panel.update(cx, |panel, cx| panel.fit_to_view(cx));
+        } else if tab == NavigationTab::Frames {
+            (self.frames.board, self.frames.writing) = (None, None); // the Frames place opens on its list
         }
         cx.notify();
     }

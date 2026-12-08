@@ -58,9 +58,9 @@ impl AppView {
         !quiet && self.state.room_for(post).into_iter().any(|agent| self.frame_engine_allowed(agent))
     }
 
-    /// The open board, while the timeline shows.
+    /// The open board, while the timeline or the Frames screen shows.
     pub(super) fn frame_board(&self, bind: &Binder) -> Option<AnyElement> {
-        if self.state.active_tab != NavigationTab::Timeline {
+        if !matches!(self.state.active_tab, NavigationTab::Timeline | NavigationTab::Frames) {
             return None;
         }
         let id = self.frames.board.as_ref()?;

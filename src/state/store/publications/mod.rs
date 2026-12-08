@@ -4,7 +4,9 @@
 //!
 //! - [`write`]: creating, arranging, renaming and deleting publications;
 //! - [`source`]: the posts a publication's book reads, at their pinned versions.
+//! - [`history`]: the text its versions follow (title and contents).
 
+mod history;
 mod source;
 mod write;
 

@@ -1,11 +1,16 @@
 //! The Versions place's data: every version event of every versioned post of the active
 //! network, newest first. A post joins the stream once its edits are kept as versions; posts
-//! kept outside `posts` join through [`AppState::versioned_posts`].
+//! kept outside `posts` (rules, publications) join through [`AppState::versioned_posts`].
+//! A publication and a frame board follow a text of their own ([`AppState::history_text`]):
+//! what they hold changes without their own text changing.
 
+use super::post_versions::{next_version, VersionStep};
 use super::AppState;
 use crate::domain::data::history::stream::{events_of, sort_newest_first, VersionAuthor, VersionEvent};
-use crate::domain::data::history::{version_list, Revision, RevisionSubject};
+use crate::domain::data::history::{is_real_edit, version_list, Bump, Revision, RevisionSubject};
+use crate::domain::post::PostKind;
 use crate::domain::{Post, PostId};
+use jiff::Timestamp;
 use std::collections::HashMap;
 
 /// Most characters of a post's opening words in the stream.
@@ -20,12 +25,41 @@ pub fn opening_words(text: &str) -> String {
     }
 }
 
+/// Whether the versions of `post` are read, never brought back: a publication and a frame
+/// board keep versions of what they hold (not of their own text), a rule's sentence goes with
+/// its settings. Their timeline opens in the Versions place.
+pub fn read_only_history(post: &Post) -> bool {
+    matches!(post.kind, PostKind::Publication(_) | PostKind::Frame(_) | PostKind::Rule(_))
+}
+
+/// Keeps `before` (what `post` read as) as a version when `after` (what it reads as now)
+/// differs, making `post` show the next one; the revision to store with it.
+pub(super) fn snapshot_version(post: &mut Post, before: &str, after: &str, revisions: &[Revision], now: Timestamp) -> Option<Revision> {
+    if !is_real_edit(before, after) {
+        return None;
+    }
+    let shown = Post { content: before.to_string(), ..post.clone() };
+    let step = VersionStep { bump: Bump::between(before, after), note: String::new(), base: None };
+    Some(next_version(&shown, post, step, revisions, now))
+}
+
 impl AppState {
     /// Every post whose versions the stream lists, in the active network: the posts (frames
-    /// and every other kind live among them), then the rules. Chain any post kept elsewhere.
+    /// and every other kind live among them), then the rules and the publications.
     pub fn versioned_posts(&self) -> impl Iterator<Item = &Post> {
         let rules = self.rules.rules().map(|(post, _)| post);
-        self.posts.iter().chain(rules).filter(|post| post.network_id == self.active_network_id)
+        let publications = self.publications.posts().iter();
+        self.posts.iter().chain(rules).chain(publications).filter(|post| post.network_id == self.active_network_id)
+    }
+
+    /// The text the versions of `post` follow: its own text, a publication's title and
+    /// contents, a frame's question and pieces in board order.
+    pub fn history_text(&self, post: &Post) -> String {
+        match &post.kind {
+            PostKind::Publication(spec) => self.publication_text(post, spec),
+            PostKind::Frame(_) => self.frame_text(post),
+            _ => post.content.clone(),
+        }
     }
 
     /// Who wrote `post`, as the stream filters it.
@@ -34,8 +68,10 @@ impl AppState {
     }
 
     fn events_with(&self, post: &Post, kept: &[Revision]) -> Vec<VersionEvent> {
-        let versions = version_list("", &post.content, post.extras.head.as_ref(), kept);
-        events_of(&post.id, &self.version_author(post), &opening_words(&post.content), &versions)
+        let versions = version_list("", &self.history_text(post), post.extras.head.as_ref(), kept);
+        let mut events = events_of(&post.id, &self.version_author(post), &opening_words(&post.content), &versions);
+        events.iter_mut().for_each(|event| event.kind = post.kind.kind_key());
+        events
     }
 
     /// Every version event of the active network, newest first (none without a vault).

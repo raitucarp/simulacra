@@ -4,13 +4,18 @@
 use crate::domain::alchemy::Pin;
 use crate::domain::PostId;
 
-/// What the settings of sources and outputs choose from: agents, collections, saved graphs.
+/// What the settings of sources and outputs choose from: agents, collections, frames,
+/// publications, saved graphs.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Choices {
     /// `(profile id, name)` of the network's agents.
     pub agents: Vec<(String, String)>,
     /// `(collection id, name)`.
     pub collections: Vec<(String, String)>,
+    /// `(frame post id, question)`, newest first.
+    pub frames: Vec<(String, String)>,
+    /// `(publication post id, title)`, newest first.
+    pub publications: Vec<(String, String)>,
     /// `(graph post id, title)`, newest first.
     pub graphs: Vec<(PostId, String)>,
 }

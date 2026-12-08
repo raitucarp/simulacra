@@ -7,6 +7,7 @@ mod cards;
 mod empty;
 mod events;
 mod export;
+mod frame_node;
 mod input;
 mod keys;
 mod labels;
@@ -26,7 +27,9 @@ mod toolbar;
 mod view_ops;
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod frame_node_tests;
 
-pub use events::{CanvasData, CanvasEvent, CardInfo, OpenCanvas, ShelfData, ShelfRow};
+pub use events::{CanvasData, CanvasEvent, CardInfo, FrameNode, OpenCanvas, ShelfData, ShelfRow};
 pub use export::board_svg;
 pub use panel::CanvasPanel;

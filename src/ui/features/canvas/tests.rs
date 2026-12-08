@@ -76,7 +76,7 @@ fn dashes_arrows_labels_and_hits() {
 }
 
 fn card(title: &str) -> CardInfo {
-    CardInfo { title: title.to_string().into(), body: "".into(), author: None, author_name: "".into(), badge: None }
+    CardInfo { title: title.to_string().into(), body: "".into(), author: None, author_name: "".into(), badge: None, frame: None }
 }
 
 #[test]

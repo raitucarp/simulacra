@@ -50,6 +50,7 @@ impl AppView {
             NavigationTab::Alchemy => self.alchemy_page(),
             NavigationTab::Publications => self.publish_page(bind), // publications
             NavigationTab::Versions => self.versions_page(bind), // immutable posts
+            NavigationTab::Frames if self.frames.board.is_none() => self.frames_page(bind), // a board opened here shows like on the timeline
             NavigationTab::TextStudio => self.studio_page(bind), // the Text studio place
             NavigationTab::Search => self.search_page(bind), // Q4
             NavigationTab::Docs => self.docs_page(), // WS6

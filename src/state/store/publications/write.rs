@@ -1,8 +1,9 @@
 //! Creating, arranging and deleting publications. A publication is a post of the publication
 //! kind by the user's current identity in the active network; its text is its title (and
-//! subtitle). Arranging it saves the post in place, without a new version, as switching a
-//! rule does; each publish records a release on it.
+//! subtitle). Arranging or renaming it keeps the version it showed (its title and contents
+//! as text, see [`AppState::publication_text`]); each publish records a release on it.
 
+use super::super::version_stream::snapshot_version;
 use super::super::{require_persona, AppState};
 use crate::domain::post::PostKind;
 use crate::domain::publish::{FormatKey, PublicationSpec, TargetKind};
@@ -39,16 +40,28 @@ impl AppState {
         Ok(id)
     }
 
-    /// Changes publication `id` with `change` and saves it (no new version).
+    /// Changes publication `id` with `change` and saves it, keeping the version it showed when
+    /// its title or contents changed.
     pub fn edit_publication(&mut self, id: &PostId, change: impl FnOnce(&mut PublicationSpec)) -> Result<()> {
-        let post = self.publications.posts.iter_mut().find(|post| &post.id == id).ok_or_else(|| missing(id))?;
+        let position = self.publications.posts.iter().position(|post| &post.id == id).ok_or_else(|| missing(id))?;
+        let mut post = self.publications.posts[position].clone();
+        let before = self.history_text(&post);
         let PostKind::Publication(spec) = &mut post.kind else { return Err(missing(id)) };
         change(spec);
         post.content = text_of(spec);
-        match self.db.as_ref() {
-            Some(db) => db.save_post(post),
-            None => Ok(()),
+        let after = self.history_text(&post);
+        let kept = snapshot_version(&mut post, &before, &after, &self.post_revisions(id), Timestamp::now());
+        if let Some(db) = self.db.as_ref() {
+            match &kept {
+                Some(kept) => db.commit_post_version(post.clone(), kept.clone(), None)?,
+                None => db.save_post(&post)?,
+            }
         }
+        self.publications.posts[position] = post;
+        if kept.is_some() {
+            self.index.listing_changed(); // the Versions stream lists it
+        }
+        Ok(())
     }
 
     /// Adds the posts `ids` (those not in it yet) to the end of publication `id`; how many.

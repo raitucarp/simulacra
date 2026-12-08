@@ -63,7 +63,7 @@ impl AppState {
 
     /// The version the post `id` shows.
     pub fn post_head(&self, id: &PostId) -> Option<VersionHead> {
-        let post = self.get_post(id)?;
+        let post = self.post_or_rule(id)?; // a rule or publication too
         Some(VersionHead::of(post.extras.head.as_ref(), &self.post_revisions(id), post.created_at))
     }
 
@@ -111,7 +111,8 @@ impl AppState {
     /// version it showed (numbered among `revisions`, every earlier version of the post).
     pub(super) fn commit_version(&mut self, mut edited: Post, step: VersionStep<'_>, revisions: &[Revision], now: Timestamp) -> Result<Revision> {
         let current = self.get_post(&edited.id).ok_or_else(|| missing(&edited.id))?;
-        let kept = next_version(current, &mut edited, step, revisions, now);
+        let shown = Post { content: self.history_text(current), ..current.clone() }; // a frame keeps its board with its question
+        let kept = next_version(&shown, &mut edited, step, revisions, now);
         edited.extras.todo_state = current.extras.todo_state.carried(&current.content, &edited.content); // D6: ticks follow their items
         if let Some(ref db) = self.db {
             db.commit_post_version(edited.clone(), kept.clone(), None)?;

@@ -31,6 +31,9 @@ impl AppState {
         if self.is_immutable(&post) {
             return Err(AppError::PostImmutable); // immutable posts: restore_as_new_version
         }
+        if super::read_only_history(&post) {
+            return Err(AppError::PostImmutable); // a board, publication or rule: its versions are a record
+        }
         let revisions = self.post_revisions(id);
         let target = revisions.iter().find(|r| &r.id == to).ok_or_else(|| AppError::DatabaseError(format!("version '{}' not found", to.as_str())))?;
         let head = VersionHead::of(post.extras.head.as_ref(), &revisions, post.created_at);

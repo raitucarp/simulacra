@@ -1,10 +1,11 @@
 //! Frames: the board, its slots and pieces, the timeline card and the gallery; see the parent
 //! module for the rules.
 
-/// The board, its Back and "Ask agents to fill in".
+/// The board, its Back, "Ask agents to fill in" and its version history.
 pub const FRAME_BOARD: &str = "frame-board";
 pub const FRAME_BACK: &str = "frame-back";
 pub const FRAME_ASK: &str = "frame-ask";
+pub const FRAME_HISTORY: &str = "frame-history";
 /// `frame-slot:<region>`, its `frame-slot-ask:<region>` and `frame-slot-write:<region>`.
 pub const FRAME_SLOT: &str = "frame-slot";
 pub const FRAME_SLOT_ASK: &str = "frame-slot-ask";

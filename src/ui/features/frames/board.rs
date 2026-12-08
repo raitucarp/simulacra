@@ -1,5 +1,5 @@
 //! The board a frame opens on: a header (Back, the tool's picture and name, the question,
-//! "Ask agents to fill in"), the board in the tool's shape, and the tray of pieces that sit in
+//! "Version history", "Ask agents to fill in"), the board in the tool's shape, and the tray of pieces that sit in
 //! no place. It fills the stream pane, beside the inspector showing the selected piece.
 
 use super::{labels, send, FrameEvent};
@@ -81,8 +81,9 @@ fn title_block(view: &BoardView<'_>, theme: &ThemeTokens) -> Div {
 fn header(view: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let back = Button::new(dev_ids::FRAME_BACK).ghost().small().icon(Icon::new(LucideIcon::ArrowLeft)).label(crate::ui::features::data::tr("frames.board.back")).on_click(send(&view.on_event, FrameEvent::Close));
     let ask = Button::new(dev_ids::FRAME_ASK).outline().small().icon(Icon::new(LucideIcon::Sparkles)).label(crate::ui::features::data::tr("frames.board.ask")).disabled(!view.can_ask).on_click(send(&view.on_event, FrameEvent::AskAgents { frame: view.frame.clone(), place: None }));
+    let history = Button::new(dev_ids::FRAME_HISTORY).ghost().small().icon(Icon::new(LucideIcon::RotateCcwClock)).label(crate::ui::features::data::tr("data.history.title")).on_click(send(&view.on_event, FrameEvent::History(view.frame.clone())));
     let picture = div().flex_none().child(super::art::tool_picture(view.tool, theme.frame_head_art_width));
-    let actions = div().flex().items_center().gap(theme.control_gap).child(ask).children(coach_mark(CoachMark::FrameAsk, theme)).children(coach_mark(CoachMark::FrameBoard, theme));
+    let actions = div().flex().items_center().gap(theme.control_gap).child(history).child(ask).children(coach_mark(CoachMark::FrameAsk, theme)).children(coach_mark(CoachMark::FrameBoard, theme));
     div().flex().flex_col().gap(theme.spacing_sm).child(div().flex().child(back)).child(div().flex().items_center().gap(theme.control_gap).child(picture).child(title_block(view, theme)).child(actions))
 }
 

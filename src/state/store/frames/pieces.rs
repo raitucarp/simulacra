@@ -50,11 +50,15 @@ impl AppState {
 
     /// Moves `piece` of `frame` to `place`.
     pub fn move_piece(&mut self, frame: &PostId, piece: &PostId, place: Place) -> Result<()> {
+        self.with_frame_version(frame, |state| state.place_piece(frame, piece, place))
+    }
+
+    fn place_piece(&mut self, frame: &PostId, piece: &PostId, place: Place) -> Result<()> {
         if self.is_written_piece(frame, piece) {
             return self.set_slot(piece, Some(Slot::at(place)));
         }
         if self.frame(frame).is_some_and(|(_, spec)| spec.link(piece).is_some()) {
-            return self.link_piece(frame, piece, place);
+            return self.put_link(frame, piece, place);
         }
         Err(missing(piece))
     }
@@ -63,6 +67,10 @@ impl AppState {
     /// post loses only its link. Either way its arrows and its spot on a map go with it, and
     /// its children (a tree) move up to its place.
     pub fn remove_piece(&mut self, frame: &PostId, piece: &PostId) -> Result<()> {
+        self.with_frame_version(frame, |state| state.take_off(frame, piece))
+    }
+
+    fn take_off(&mut self, frame: &PostId, piece: &PostId) -> Result<()> {
         self.lift_children(frame, piece)?;
         let written = self.is_written_piece(frame, piece);
         self.change_frame(frame, |spec| {
@@ -81,7 +89,7 @@ impl AppState {
         let pieces = self.frame_pieces(frame);
         let Some(place) = pieces.iter().find(|found| &found.id == piece).map(|found| found.place.clone()) else { return Ok(()) };
         let lifted: Vec<PostId> = children(&pieces, piece).map(|child| child.id.clone()).collect();
-        lifted.iter().try_for_each(|child| self.move_piece(frame, child, place.clone()))
+        lifted.iter().try_for_each(|child| self.place_piece(frame, child, place.clone()))
     }
 
     fn is_written_piece(&self, frame: &PostId, piece: &PostId) -> bool {

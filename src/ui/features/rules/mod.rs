@@ -83,6 +83,8 @@ pub enum RulesEvent {
     /// Shows or folds a rule's own runs under it.
     ShowRuns(PostId),
     Quote(PostId),
+    /// Opens the rule's version timeline in the Versions place.
+    History(PostId),
     File(PostId, CollectionId),
     Unfile(PostId, CollectionId),
     NewCollectionFor(PostId),

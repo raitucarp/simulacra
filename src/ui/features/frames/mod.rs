@@ -80,6 +80,8 @@ pub enum FrameEvent {
     /// Opens the board of a frame; Back closes it.
     Open(PostId),
     Close,
+    /// Opens the board's version timeline in the Versions place.
+    History(PostId),
     /// Shows a piece's thread in the inspector.
     Select(PostId),
     /// The inline "write a piece here" of a slot, sending it, putting it away.

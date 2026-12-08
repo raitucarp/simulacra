@@ -1,4 +1,4 @@
-//! The frames a graph can read: each frame of the active network with its let named = pieces.into_iter().map(|piece| (name(tool, &piece.place), piece)).map(|(place, piece)| (piece.id, place)).collect();s in the order
+//! The frames a graph can read: each frame of the active network with its pieces in the order
 //! its board lists its places, each with its place's name (the shell names them, in the
 //! user's language).
 
@@ -12,7 +12,7 @@ pub type FramePieces = Vec<(PostId, Option<String>)>;
 
 /// Where `place` comes on `tool`'s board: its region's position, then (on a table) its row and
 /// column; a place that is no region (the tray, a branch, a map node) comes last.
-fn board_order(tool: ToolKey, place: &Place) -> (usize, u8, u8) {
+pub(in crate::state::store) fn board_order(tool: ToolKey, place: &Place) -> (usize, u8, u8) {
     let region = region_at(tool, place).and_then(|found| regions(tool).iter().position(|region| region == found)).unwrap_or(usize::MAX);
     match place {
         Place::Cell { row, col } => (region, *row, *col),

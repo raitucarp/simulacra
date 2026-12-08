@@ -43,7 +43,7 @@ fn a_post_never_edited_has_no_events() {
 }
 
 fn event(who: &VersionAuthor, bump: Bump, when: Timestamp) -> VersionEvent {
-    VersionEvent { post: PostId::new("p"), author: who.clone(), title: String::new(), version: None, parent: None, from: Some(SemVer::ORIGINAL), to: SemVer::ORIGINAL.bumped(bump), bump, note: String::new(), at: when, before: String::new(), after: String::new(), mark: None, current: false, first: false }
+    VersionEvent { post: PostId::new("p"), kind: crate::domain::post::KindKey::Standard, author: who.clone(), title: String::new(), version: None, parent: None, from: Some(SemVer::ORIGINAL), to: SemVer::ORIGINAL.bumped(bump), bump, note: String::new(), at: when, before: String::new(), after: String::new(), mark: None, current: false, first: false }
 }
 
 #[test]

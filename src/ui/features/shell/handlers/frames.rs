@@ -26,6 +26,7 @@ impl AppView {
             F::Start { tool, about } => self.start_frame_about(tool, about, window, cx),
             F::Open(id) => self.open_frame(id, window, cx),
             F::Close => (self.frames.board, self.frames.writing, self.frames.map) = (None, None, Default::default()),
+            F::History(id) => self.on_versions_menu(crate::ui::features::data::VersionsMenuEvent::Timeline(id), window, cx),
             F::Select(id) => self.select_post(id, window, cx),
             F::WriteIn(place) => self.write_in_frame(place, window, cx),
             F::SubmitPiece => self.submit_frame_piece(window, cx),

@@ -1,6 +1,7 @@
 //! Engine tests: socket typing, loops, caching, every deterministic node, recipes.
 
 mod caching;
+mod frames;
 mod graph;
 mod nodes_text;
 mod nodes_measure;
@@ -35,6 +36,13 @@ impl Library for Shelf {
     }
     fn collection(&self, id: &str) -> Vec<PostId> {
         if id == "c1" { vec![PostId::from("x1")] } else { Vec::new() }
+    }
+    /// Frame `f1` holds two quick wins and a big bet (and a piece since deleted).
+    fn frame(&self, id: &PostId) -> Vec<PostId> {
+        if id.as_str() == "f1" { ["x1", "t3", "gone", "t2"].map(PostId::from).to_vec() } else { Vec::new() }
+    }
+    fn piece_place(&self, _: &PostId, piece: &PostId) -> Option<String> {
+        Some(if piece.as_str() == "t2" { "Big bets" } else { "Quick wins" }.to_string())
     }
     fn search(&self, query: &str) -> Vec<PostId> {
         POSTS.iter().filter(|(_, _, text)| text.to_lowercase().contains(&query.to_lowercase())).map(|(id, ..)| PostId::from(*id)).collect()

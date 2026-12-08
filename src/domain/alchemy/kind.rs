@@ -11,6 +11,7 @@ keyed_enum! {
         Post => "post",
         Thread => "thread",
         Collection => "collection",
+        Frame => "frame",
         Search => "search",
         Tag => "tag",
         AgentPosts => "agent_posts",
@@ -66,6 +67,7 @@ keyed_enum! {
         ReplyTo => "reply_to",
         ThreadOut => "thread_out",
         AddToCollection => "add_to_collection",
+        AddToPublication => "add_to_publication",
         Preview => "preview",
     }
 }
@@ -78,7 +80,7 @@ impl NodeKind {
         use Shelf as S;
         match self {
             Post | Thread | AgentPosts => (F::Sources, S::Posts),
-            Collection | Search | Tag | Clipboard => (F::Sources, S::Gathered),
+            Collection | Frame | Search | Tag | Clipboard => (F::Sources, S::Gathered),
             ConstText | ConstNumber | ConstSeed => (F::Sources, S::Constants),
             Sentences | Clauses | Words | Lines => (F::Dissolve, S::Units),
             Punctuation | Ngrams | Speakers => (F::Dissolve, S::Marks),
@@ -94,7 +96,7 @@ impl NodeKind {
             AnswerAs | Translate => (F::Ai, S::Voicing),
             Transmute => (F::Transmute, S::Operators),
             NewPost | ReplyTo | ThreadOut => (F::Output, S::Publishing),
-            AddToCollection | Preview => (F::Output, S::Keeping),
+            AddToCollection | AddToPublication | Preview => (F::Output, S::Keeping),
         }
     }
 

@@ -1,5 +1,5 @@
-//! What the bench reads from the app: posts and their text, threads, collections, search,
-//! tags and an agent's posts. The state layer implements it; tests use a small fixture.
+//! What the bench reads from the app: posts and their text, threads, collections, frames,
+//! search, tags and an agent's posts. The state layer implements it; tests use a small fixture.
 
 use crate::domain::PostId;
 
@@ -13,6 +13,12 @@ pub trait Library {
     fn thread(&self, root: &PostId) -> Vec<PostId>;
     /// The posts filed in collection `id`, in order.
     fn collection(&self, id: &str) -> Vec<PostId>;
+    /// The pieces on frame `id`'s board, in the order the board lists its places.
+    fn frame(&self, id: &PostId) -> Vec<PostId>;
+    /// The name of the place `piece` holds on frame `frame` ("Quick wins"), when it has one.
+    fn piece_place(&self, _frame: &PostId, _piece: &PostId) -> Option<String> {
+        None
+    }
     /// The posts matching `query`.
     fn search(&self, query: &str) -> Vec<PostId>;
     /// The posts tagged `#tag`.
@@ -37,6 +43,9 @@ impl Library for EmptyLibrary {
         Vec::new()
     }
     fn collection(&self, _: &str) -> Vec<PostId> {
+        Vec::new()
+    }
+    fn frame(&self, _: &PostId) -> Vec<PostId> {
         Vec::new()
     }
     fn search(&self, _: &str) -> Vec<PostId> {

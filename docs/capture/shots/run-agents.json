@@ -1707,5 +1707,86 @@
     ]
    }
   ]
+ },
+ {
+  "id": "agents-describe-sheet",
+  "page": "guides/agents/describe-an-agent.mdx",
+  "subject": "Agent from a description opened from the palette, with the Mentor example picked: the One agent | A panel switch, the prompt filled with the example, the example chips, How surprising and How detailed, Generate and Roll at random, and on the right Your agent appears here.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "new_agent_from_description"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "target": "conjure-example:mentor"
+   },
+   {
+    "do": "wait",
+    "ms": 300
+   },
+   {
+    "do": "snapshot",
+    "id": "agents-describe-sheet",
+    "of": "window"
+   }
+  ]
+ },
+ {
+  "id": "agents-describe-preview",
+  "page": "guides/agents/describe-an-agent.mdx",
+  "subject": "A mentor rolled at random from the example: the preview card with the portrait, name, essence and the five trait bars, their voice, a post they might write and first beliefs, the note that it was rolled offline, the Adjust chips, Open in Forge and Create agent; then the celebration after Create agent, with Describe another.",
+  "actions": [
+   {
+    "do": "command",
+    "key": "new_agent_from_description"
+   },
+   {
+    "do": "wait",
+    "ms": 400
+   },
+   {
+    "do": "click",
+    "target": "conjure-example:mentor"
+   },
+   {
+    "do": "click",
+    "target": "conjure-roll"
+   },
+   {
+    "do": "wait",
+    "ms": 600
+   },
+   {
+    "do": "snapshot",
+    "id": "agents-describe-preview",
+    "of": "element",
+    "target": "conjure-preview",
+    "padding": 8
+   },
+   {
+    "do": "click",
+    "target": "conjure-create"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "agents-describe-born",
+    "of": "element",
+    "target": "conjure-born",
+    "padding": 8
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
  }
 ]

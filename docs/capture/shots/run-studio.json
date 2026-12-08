@@ -1,0 +1,54 @@
+[
+ {
+  "id": "studio-place",
+  "page": "guides/text-studio/place.mdx",
+  "subject": "The Text studio place in the Shape workspace: its picture, the title Text studio, what it does, Pick a post to shape, and the network's posts as rows, newest first.",
+  "actions": [
+   {"do": "nav", "tab": "text_studio"},
+   {"do": "wait"},
+   {"do": "snapshot", "id": "studio-place", "of": "element", "target": "text-studio-place", "padding": 0}
+  ]
+ },
+ {
+  "id": "studio-panel",
+  "page": "guides/text-studio/panel.mdx",
+  "subject": "The Text studio panel on one of your posts: the tab strip, On your post, Add modifier and the empty stack with its picture and the families; then the Add modifier menu open on Grammar; then the stack with Point of view and Lipogram, each showing what it changed, and Apply all.",
+  "actions": [
+   {"do": "reveal", "post": "demo_p30"},
+   {"do": "click", "target": "post-overflow-btn-demo_p30", "index": 0},
+   {"do": "hover", "role": "menu_item", "label": "Edit & history"},
+   {"do": "hover", "role": "menu_item", "label": "Text studio"},
+   {"do": "click", "role": "menu_item", "label": "Modifiers"},
+   {"do": "wait", "ms": 500},
+   {"do": "snapshot", "id": "studio-empty", "of": "element", "target": "text-studio", "padding": 0},
+   {"do": "click", "target": "text-studio-add"},
+   {"do": "hover", "role": "menu_item", "label": "Grammar"},
+   {"do": "wait", "ms": 300},
+   {"do": "snapshot", "id": "studio-add-menu", "of": "menu", "padding": 12},
+   {"do": "click", "role": "menu_item", "label": "Point of view"},
+   {"do": "wait", "ms": 300},
+   {"do": "click", "target": "text-studio-add"},
+   {"do": "hover", "role": "menu_item", "label": "Constraints"},
+   {"do": "click", "role": "menu_item", "label": "Lipogram"},
+   {"do": "wait", "ms": 500},
+   {"do": "snapshot", "id": "studio-stack", "of": "element", "target": "text-studio", "padding": 0}
+  ]
+ },
+ {
+  "id": "studio-readings",
+  "page": "guides/text-studio/panel.mdx",
+  "subject": "The reading tabs of the panel on the same post: Lighting with Stand-outs, Figure and ground and Heat and the text tinted; then World with When, Where, Who and What and the Add box.",
+  "actions": [
+   {"do": "reveal", "post": "demo_p30"},
+   {"do": "click", "target": "post-overflow-btn-demo_p30", "index": 0},
+   {"do": "hover", "role": "menu_item", "label": "Edit & history"},
+   {"do": "hover", "role": "menu_item", "label": "Text studio"},
+   {"do": "click", "role": "menu_item", "label": "Lighting"},
+   {"do": "wait", "ms": 500},
+   {"do": "snapshot", "id": "studio-lighting", "of": "element", "target": "text-studio", "padding": 0},
+   {"do": "click", "target": "text-studio-tab:world"},
+   {"do": "wait", "ms": 400},
+   {"do": "snapshot", "id": "studio-world", "of": "element", "target": "text-studio", "padding": 0}
+  ]
+ }
+]

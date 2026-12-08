@@ -14,7 +14,7 @@ To search the vault's documents, use the search field of the [Knowledge Vault](/
 
 ## Open it
 
-- Click <UiLabel>Search</UiLabel> in the left sidebar.
+- Click <UiLabel>Search</UiLabel> in the left sidebar of the <UiLabel>Know</UiLabel> workspace.
 - Run <UiLabel>Search posts</UiLabel> from the command palette (<Shortcut keys="Ctrl+K" />).
 
 The cursor lands in the field, and the page keeps your search while you visit other screens.
@@ -42,8 +42,9 @@ The cursor lands in the field, and the page keeps your search while you visit ot
 | `kind:question` | Posts of one kind: `standard`, `feeling` or `question`. |
 | `symbol:task` | Posts carrying a symbol: an entry (`task`), an entry in a state (`task_done`), a signifier (`priority`) or the name of a custom symbol. |
 | `tint:amber` | Posts with a tint. |
-| `has:image` | Posts with images. Also `has:file`, `has:code` (inline or fenced code) and `has:todo`. |
+| `has:image` | Posts with images. Also `has:file`, `has:code` (inline or fenced code), `has:todo` and `has:prop` (posts with a [property](/docs/guides/posts/properties)). |
 | `is:open` | Posts whose entry or a to-do is open. Also `is:done` (the entry is done, or every to-do is done or dropped), `is:scheduled` (the journal state, not posts waiting to be published), `is:archived` and `is:locked`. |
+| `prop:source` | Posts with a `source` [property](/docs/guides/posts/properties). `prop:source=hard problem` also wants the post it points at to have those words in its title. |
 | `before:2026-12-01` | Posts written before that day. |
 | `after:last-week` | Posts written on or after that day. |
 | `-from:bot` | Any filter can be turned around with a minus. |
@@ -66,7 +67,8 @@ See [Post syntax](/docs/reference/post-syntax) for symbols, tints and to-dos.
 The chips are the search pattern itself, so they teach it as you go.
 
 - Each filter in your search appears as a highlighted chip ending in ×, with a minus in front when it leaves things out (`-from:bot ×`). Click it to take that filter out.
-- Quick filters (`has:image`, `has:file`, `has:code`, `has:todo`, `is:open`, `is:done`, `is:archived`, `is:locked`) add themselves to your search when you click them. One already in your search moves to the active chips.
+- Quick filters (`has:image`, `has:file`, `has:code`, `has:todo`, `has:prop`, `is:open`, `is:done`, `is:archived`, `is:locked`) add themselves to your search when you click them. One already in your search moves to the active chips.
+- <UiLabel>Table</UiLabel> shows the results as a table of their properties: see [Properties](/docs/guides/posts/properties#find-them-in-search).
 - <UiLabel>Include old versions</UiLabel> also searches the earlier versions of edited posts. A post found only that way is listed after the others, marked <UiLabel>in an earlier version</UiLabel>, with the passage from that version.
 
 ## Move through results

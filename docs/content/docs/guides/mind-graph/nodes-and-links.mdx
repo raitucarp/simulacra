@@ -23,7 +23,7 @@ Each kind has its own colour, taken from your theme. The legend shows which is w
 
 ## Lines
 
-A line joins two dots when one of these is true. Lines have no arrows: the kind of relation is not drawn, only that there is one.
+A line joins two dots when one of these is true. Lines have no arrows, and most do not show their kind of relation, only that there is one. Property lines are the exception: see below the table.
 
 | Relation | Made when | Joins |
 |---|---|---|
@@ -34,6 +34,9 @@ A line joins two dots when one of these is true. Lines have no arrows: the kind 
 | Hashtag | A post carries `#tag`. | The post and the tag. |
 | Mention | A post mentions `@handle` of a network member or of an author in the network. | The post and the profile. |
 | Authored | Always, for every post. | The author's profile and the post. |
+| Property | A post has a [property](/docs/guides/posts/properties) that points at another post. | The two posts. |
+
+Property lines have their own colour. Rest the pointer on one of their posts, or select it, and each of its property lines shows its key in the middle. The <UiLabel>Property links</UiLabel> chip at the end of the legend hides or shows them.
 
 Some lines are never drawn:
 

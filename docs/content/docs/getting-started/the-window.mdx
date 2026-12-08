@@ -6,14 +6,14 @@ level: beginner
 illustration: empty/inspector_idle
 ---
 
-The window is laid out like a desk: a drawer of places on the left, your work in the middle, and on the right whatever you have open.
+The window is laid out like a desk: a drawer of places on the left, your work in the middle, and on the right whatever you have open. The tabs at the top work like the rooms of a house: each one is a **workspace** that keeps the places you need for one kind of work.
 
 <Screenshot id="shell-window-overview" alt="The main window on the Timeline: title bar, left sidebar, the stream and the Thread Inspector" caption="The main window on the Timeline." />
 
 | Part | What is in it |
 |---|---|
-| **Title bar** | The app menu, where you are, language, light and dark, settings |
-| **Left sidebar** | Your network, making and finding things, the places of the app, and you |
+| **Title bar** | The app menu, where you are, the workspace tabs, language, light and dark, settings |
+| **Left sidebar** | Your network, making and finding things, the places of the workspace you are in, and you |
 | **Centre** | The screen you chose, such as the Timeline with its **Thread Inspector** (the open conversation) |
 | **Right sidebar** | A live look at the network. Shows by itself on the Timeline of a wide window |
 
@@ -28,12 +28,15 @@ From left to right (rest the pointer on a button to see its name and shortcut):
 | ☰ | The [app menu](/docs/guides/shell/menus): every command, sorted by File, Post, View, Go, Tools, Insights and Help |
 | Left panel | Opens or folds the left sidebar (<Shortcut keys="Ctrl+B" />) |
 | **Simulacra** › a name | The network you are in |
-| Empty space | Drag it to move the window |
+| Tabs: <UiLabel>Write</UiLabel>, <UiLabel>Think</UiLabel>, <UiLabel>Shape</UiLabel>… | The [workspaces](/docs/guides/shell/workspaces). Click one to switch (<Shortcut keys="Ctrl+Alt+1" /> to <Shortcut keys="Ctrl+Alt+8" />). The chevron lists the ones that do not fit, **+** adds your own |
+| Empty space on either side of the tabs | Drag it to move the window |
 | Right panel | Shows or hides the right sidebar (<Shortcut keys="Ctrl+Alt+B" />) |
 | Globe | The [language](/docs/guides/shell/language) |
 | Moon, sun, or both | Dark, light, or as your computer does |
 | Gear | Opens or closes **Settings** |
 | Minimise, maximise, close | The window itself |
+
+<Screenshot id="workspaces-tabs" alt="The workspace tabs: Write active, then Think, Shape, Map, Know and Agents, a chevron and a plus button" caption="The workspace tabs in the middle of the title bar." size="md" />
 
 <ScreenshotGrid cols={2}>
 <Screenshot id="shell-title-bar-actions" alt="The right end of the title bar with the panel, language, moon and gear buttons" caption="The buttons on the right." size="sm" />
@@ -51,26 +54,34 @@ It is either open, with names and counts, or folded to a narrow strip of icons c
 
 1. **Network.** Click the name to [switch to another space or create one](/docs/guides/networks).
 2. **<UiLabel>New</UiLabel> and the magnifier.** <UiLabel>New</UiLabel> makes things. The magnifier opens the [command palette](/docs/guides/shell/command-palette), which finds everything.
-3. **Places.** The screens of the app.
+3. **Places.** The screens of the workspace you are in.
 4. **Your things.** What you pinned and opened lately, your sources and the members of the network.
 5. **At the bottom.** Settings, appearance, shortcuts, and the name you write under. Click it for your profile, or <UiLabel>Switch</UiLabel> for your next [persona](/docs/guides/shell/personas-switching).
 
 ### Places
 
-| Place | What it is for | Keys |
-|---|---|---|
-| <UiLabel>Timeline</UiLabel> | Writing and reading | <Shortcut keys="Ctrl+1" /> |
-| <UiLabel>Knowledge Vault</UiLabel> | Your library | <Shortcut keys="Ctrl+2" /> |
-| <UiLabel>Personas & Agents</UiLabel> | Your thinkers (your own names are on <Shortcut keys="Ctrl+4" />) | <Shortcut keys="Ctrl+3" /> |
-| <UiLabel>Mind Graph</UiLabel> | A map of how it all connects | <Shortcut keys="Ctrl+5" /> |
-| <UiLabel>Review</UiLabel> | Remembering | <Shortcut keys="Ctrl+6" /> |
-| <UiLabel>Insights</UiLabel> | Charts of your thinking | <Shortcut keys="Ctrl+7" /> |
-| <UiLabel>Journal</UiLabel> | Private pages, mood and focus | <Shortcut keys="Ctrl+8" /> |
-| <UiLabel>Journey</UiLabel> | Levels, quests and your forest | <Shortcut keys="Ctrl+0" /> |
-| <UiLabel>Arena</UiLabel> | Debates and thought experiments | <Shortcut keys="Ctrl+9" /> |
-| <UiLabel>Tasks</UiLabel> | Everything to do, from all posts | none |
-| <UiLabel>Rules</UiLabel> | Small jobs your posts do by themselves | none |
-| <UiLabel>Search</UiLabel> | Finding posts | none |
+The sidebar lists the places of the workspace you are in, not all of them. Open any other place from the [command palette](/docs/guides/shell/command-palette), its keys or the app menu's <UiLabel>Go</UiLabel>, and the app moves to the workspace that holds it. Every place, with the workspace it starts in:
+
+| Place | What it is for | Workspace | Keys |
+|---|---|---|---|
+| <UiLabel>Timeline</UiLabel> | Writing and reading | Write | <Shortcut keys="Ctrl+1" /> |
+| <UiLabel>Journal</UiLabel> | Private pages, mood and focus | Write | <Shortcut keys="Ctrl+8" /> |
+| <UiLabel>Tasks</UiLabel> | Everything to do, from all posts | Write | none |
+| <UiLabel>Journey</UiLabel> | Levels, quests and your forest | Write | <Shortcut keys="Ctrl+0" /> |
+| <UiLabel>Mind Graph</UiLabel> | A map of how it all connects | Think | <Shortcut keys="Ctrl+5" /> |
+| <UiLabel>Arena</UiLabel> | Debates and thought experiments | Think | <Shortcut keys="Ctrl+9" /> |
+| <UiLabel>Frames</UiLabel> | Thinking tools for one question | Think | none |
+| <UiLabel>Alchemy</UiLabel> | Linked steps that work on text | Shape | none |
+| <UiLabel>Text studio</UiLabel> | Reshaping the text of a post | Shape | none |
+| <UiLabel>Canvas</UiLabel> | Boards to lay posts out on | Map | none |
+| <UiLabel>Search</UiLabel> | Finding posts | Know | none |
+| <UiLabel>Knowledge Vault</UiLabel> | Your library | Know | <Shortcut keys="Ctrl+2" /> |
+| <UiLabel>Review</UiLabel> | Remembering | Know | <Shortcut keys="Ctrl+6" /> |
+| <UiLabel>Insights</UiLabel> | Charts of your thinking | Know | <Shortcut keys="Ctrl+7" /> |
+| <UiLabel>Versions</UiLabel> | Every version of a post, kept | Know | none |
+| <UiLabel>Personas & Agents</UiLabel> | Your thinkers (your own names are on <Shortcut keys="Ctrl+4" />) | Agents | <Shortcut keys="Ctrl+3" /> |
+| <UiLabel>Publications</UiLabel> | Posts arranged to be published | Publish | none |
+| <UiLabel>Rules</UiLabel> | Small jobs your posts do by themselves | Automate | none |
 
 A number beside a place counts what is there (posts, books, thinkers, cards to review). Right-click a place for its shortcuts.
 
@@ -102,10 +113,14 @@ More in [Sidebars](/docs/guides/shell/sidebars).
 <Screenshot id="shell-layout-compact" alt="A small window with the right sidebar over the page" caption="Small." />
 </ScreenshotGrid>
 
-<Shortcut keys="Ctrl+B" /> keeps the left sidebar open, or folded, whatever the width. The choice is remembered. The window cannot get smaller than 720 × 520 pixels.
+<Shortcut keys="Ctrl+B" /> keeps the left sidebar open, or folded, whatever the width. The choice is remembered. A workspace can also keep a layout of its own: Shape and Map start with the sidebar folded. See [Columns](/docs/guides/shell/workspaces#columns).
+
+The title bar shows six workspace tabs on a wide window, three on a medium one and only the one you are in on a small one. The others wait behind the chevron.
+
+The window cannot get smaller than 720 × 520 pixels.
 
 <NextSteps>
 <NextStep href="/docs/getting-started/first-day" />
+<NextStep href="/docs/guides/shell/workspaces" />
 <NextStep href="/docs/guides/shell/command-palette" />
-<NextStep href="/docs/guides/shell/sidebars" />
 </NextSteps>

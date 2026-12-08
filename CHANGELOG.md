@@ -5,6 +5,17 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
+## [Unreleased]
+
+### Added
+
+- **Rules: posts that do small jobs for you.** A rule is a short sentence, "when something happens
+  to a post, do this", that then runs by itself: mark an answered question done, file posts you
+  tag #draft, ask an agent when nobody replies for three days, post a weekly review prompt, and
+  more. Start from eight ready-made recipes or build your own from buttons on the new Rules
+  screen, see what a rule would do with Try it, and take back anything a rule did from History.
+  A rule can also watch a single post, from its … menu. See [Rules](https://simulacra.raitucarp.name/docs/guides/rules).
+
 ## [0.4.1] - 2026-12-05
 
 ### Added

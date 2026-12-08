@@ -1,0 +1,8 @@
+{"elements": [
+{"bounds":[1131.0,73.0,72.0,24.0],"label":"New rule","path":"gpui_base::button::Button/rules-new","role":"button"},
+{"bounds":[1051.0,73.0,72.0,24.0],"label":"Pause all","path":"gpui_base::button::Button/rules-pause","role":"button"},
+{"bounds":[1152.0,256.0,68.0,24.0],"label":"Undo","path":"gpui_base::button::Button/rule-run-undo-run_64015b97e6494724ae1fa9310e95122a","role":"button"},
+{"bounds":[966.0,135.0,251.0,28.0],"label":"History","path":"rules-root/rules-tab:history","role":"tab","selected":true},
+{"bounds":[463.0,136.0,249.0,26.0],"label":"My rules","path":"rules-root/rules-tab:mine","role":"tab","selected":false},
+{"bounds":[714.0,136.0,250.0,26.0],"label":"Recipes","path":"rules-root/rules-tab:recipes","role":"tab","selected":false}
+], "version": 1}

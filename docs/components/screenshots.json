@@ -1314,6 +1314,56 @@
   "light": true,
   "width": 1440
  },
+ "rules-editor": {
+  "height": 421,
+  "light": true,
+  "width": 776
+ },
+ "rules-history": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-inspector": {
+  "height": 71,
+  "light": true,
+  "width": 672
+ },
+ "rules-page": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-paused": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-post-menu": {
+  "height": 549,
+  "light": true,
+  "width": 850
+ },
+ "rules-recipes": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-toast": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "rules-try": {
+  "height": 465,
+  "light": true,
+  "width": 776
+ },
+ "rules-when-menu": {
+  "height": 513,
+  "light": true,
+  "width": 196
+ },
  "search-chips": {
   "height": 146,
   "light": true,

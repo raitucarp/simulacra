@@ -2,6 +2,7 @@
 {"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
 {"bounds":[248.0,860.0,227.0,32.0],"label":"New Network Agent","path":"gpui_base::button::Button/roster-create-profile","role":"button"},
 {"bounds":[724.0,181.0,171.0,24.0],"disabled":true,"label":"Read the open thread","path":"gpui_base::button::Button/beliefs-read-thread","role":"button"},
+{"bounds":[925.0,422.0,74.0,19.0],"path":"beliefs-root/learn-more:beliefs","role":"link"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},

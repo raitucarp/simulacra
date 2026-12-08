@@ -13,13 +13,17 @@ use jiff::{Timestamp, ToSpan};
 /// The post the watching rule waits on.
 pub const WATCHED: &str = "demo_p36";
 
+/// The user's question the answered recipe ran on.
+const QUESTION: &str = "demo_p18";
+
 /// The recipes saved, oldest first; the last one is turned off.
 const RECIPES: [RecipeKey; 4] = [RecipeKey::AnsweredDone, RecipeKey::DraftsShelf, RecipeKey::QuotedNotify, RecipeKey::TempArchive];
 
 /// The runs: the recipe, the post and how long ago, in minutes.
-const RUNS: [(RecipeKey, &str, i64); 3] = [(RecipeKey::DraftsShelf, "demo_x07", 2 * 24 * 60), (RecipeKey::AnsweredDone, "demo_x06", 5 * 60), (RecipeKey::QuotedNotify, "demo_p30", 40)];
+const RUNS: [(RecipeKey, &str, i64); 3] = [(RecipeKey::DraftsShelf, "demo_x07", 2 * 24 * 60), (RecipeKey::AnsweredDone, QUESTION, 5 * 60), (RecipeKey::QuotedNotify, "demo_p30", 40)];
 
 pub(super) fn add(state: &mut AppState, now: Timestamp) -> Result<()> {
+    state.set_question(&PostId::from(QUESTION), true)?;
     let written = now - (3 * 24).hours();
     let mut ids = Vec::new();
     for key in RECIPES {
@@ -44,9 +48,9 @@ fn recipe(key: RecipeKey, now: Timestamp) -> RuleSpec {
     key.spec(&words, now, &TimeZone::system())
 }
 
-/// "When a post is liked, notify me", which a click in the capture sets off.
+/// "When a post is liked, add the tag #favorite", which a click in the capture sets off; its notice offers Undo.
 fn liked() -> RuleSpec {
-    let then = vec![RuleAction::Notify { text: "Liked: {title}".into() }];
+    let then = vec![RuleAction::AddTag { tag: "favorite".into() }];
     RuleSpec { scope: RuleScope::Matching, when: Trigger::Liked, conditions: Vec::new(), then, enabled: true, limits: RuleLimits::default(), recipe: None }
 }
 

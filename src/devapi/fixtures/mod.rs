@@ -6,6 +6,7 @@
 //! The data is JSON under `assets/fixtures/`: the stored records themselves, with every date
 //! written relative to that moment (see [`dates`]).
 
+mod alchemy; // the bench
 mod busy;
 mod canvas; // research canvases
 mod dates;
@@ -28,8 +29,8 @@ use jiff::Timestamp;
 use std::path::{Path, PathBuf};
 
 /// The sets: the demo (a season of philosophy notes), the same with far more of everything,
-/// and a vault with nothing written in it yet.
-pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules"];
+/// a vault with nothing written in it yet, and the demo with more for one guide each.
+pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "canvas", "alchemy"];
 
 /// The preferences every set starts with: no guide, notice or motion in the way.
 const PREFERENCES: &str = r#"{"appearance": {"reduced_motion": true, "guides": false}, "journey": {"xp_toasts": false, "celebrations": false},
@@ -86,6 +87,13 @@ pub fn build(name: &str, now: Timestamp, path: &Path) -> Result<()> {
             "rules" => {
                 demo(&mut state, &vault, now)?;
                 rules::add(&mut state, now)?;
+            }
+            "canvas" | "alchemy" => {
+                demo(&mut state, &vault, now)?;
+                canvas::extend(&mut state)?;
+                if name == "alchemy" {
+                    alchemy::add(&mut state, now)?;
+                }
             }
             other => return Err(failed(format!("no fixture `{other}`; one of {}", NAMES.join(", ")))),
         }

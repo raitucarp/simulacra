@@ -30,3 +30,10 @@ pub const CANVAS_TEMPLATE: &str = "canvas-template";
 /// button, `canvas-frame-open:<post>`.
 pub const CANVAS_FRAME_NODE: &str = "canvas-frame-node";
 pub const CANVAS_FRAME_OPEN: &str = "canvas-frame-open";
+
+/// Every id above (chained to the catalogue by the capture targets).
+pub const CANVAS_IDS: &[&str] = &[
+    CANVAS, CANVAS_BOARD, CANVAS_TOOLBAR, CANVAS_SWITCHER, CANVAS_STICKY, CANVAS_GROUP, CANVAS_ARRANGE, CANVAS_VIEW, CANVAS_EXPORT, CANVAS_CARD,
+    CANVAS_LINK_PICKER, CANVAS_LINK_TYPE, CANVAS_INSPECTOR, CANVAS_SHELF, CANVAS_SHELF_TAB, CANVAS_SHELF_ROW, CANVAS_SHELF_ADD, CANVAS_MINIMAP,
+    CANVAS_OUTLINE, CANVAS_EMPTY, CANVAS_TEMPLATE, CANVAS_FRAME_NODE, CANVAS_FRAME_OPEN,
+];

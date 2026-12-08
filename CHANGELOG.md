@@ -30,6 +30,18 @@ second number and fixes alone raise the third.
   more. Start from eight ready-made recipes or build your own from buttons on the new Rules
   screen, see what a rule would do with Try it, and take back anything a rule did from History.
   A rule can also watch a single post, from its … menu. See [Rules](https://simulacra.raitucarp.name/docs/guides/rules).
+- **Canvas: a board to lay your thinking out.** Place posts, sticky notes and frames on a board as
+  cards, gather them in coloured groups and draw lines between them that say how they connect:
+  supports, contradicts, answers, or words of your own. Posts that point to each other through a
+  property are joined by a dotted line by themselves. Start blank or from a starter board, pull
+  posts in from the shelf, and find your way with the minimap and the outline of groups. See
+  [Canvas](https://simulacra.raitucarp.name/docs/guides/canvas).
+- **Alchemy: turn posts into new writing.** Join nodes on a bench into a recipe that reads posts,
+  a thread, a collection or a frame, cuts the text into pieces, shuffles, joins, sorts and
+  measures it, reads it through literary theory, or asks agents to summarise, rewrite or
+  translate it. Start from a recipe such as Cut-up, watch every step's result as you change it,
+  and write the outcome as your own posts, a reply, a thread, or the next pages of a publication,
+  each linking back to its sources. See [Alchemy](https://simulacra.raitucarp.name/docs/guides/alchemy).
 
 ## [0.4.1] - 2026-12-05
 

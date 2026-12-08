@@ -1,0 +1,10 @@
+{
+  "title": "Alchemy",
+  "icon": "FlaskConical",
+  "pages": [
+    "build-a-recipe",
+    "node-kinds",
+    "sources",
+    "outputs"
+  ]
+}

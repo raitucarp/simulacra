@@ -62,6 +62,8 @@ const sections: Record<string, Section> = {
   'guides/mind-graph': { illustration: 'spot/connections', level: 'comfortable' },
   'guides/insights': { illustration: 'settings/embeddings', level: 'expert' },
   'guides/thinking': { illustration: 'guide/think', level: 'expert' },
+  'guides/canvas': { illustration: 'spot/atlas', level: 'beginner' },
+  'guides/alchemy': { illustration: 'palace/kitchen', level: 'comfortable' },
   'guides/review': { illustration: 'spot/memory', level: 'comfortable' },
   'guides/journal': { illustration: 'spot/journal', level: 'beginner' },
   'guides/journal/mood': { illustration: 'empty/mood_empty', level: 'beginner' },

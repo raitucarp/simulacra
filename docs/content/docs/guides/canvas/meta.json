@@ -1,0 +1,11 @@
+{
+  "title": "Canvas",
+  "icon": "Map",
+  "pages": [
+    "make-a-canvas",
+    "cards-and-groups",
+    "connections",
+    "frames-on-a-canvas",
+    "moving-around"
+  ]
+}

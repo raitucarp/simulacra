@@ -72,9 +72,9 @@ pub const fn topic_of_place(open: CommandId) -> Option<LearnTopic> {
         CommandId::GoTasks => T::Tasks,
         CommandId::GoRules => T::Rules,
         CommandId::GoVersions => T::SettingsWriting, // immutable posts: their settings, until the Versions docs
-        CommandId::GoCanvas => T::MindGraph, // the nearest page until the Canvas has its own docs
+        CommandId::GoCanvas => T::Canvas,
         CommandId::GoFrames => T::MindGraph, // the nearest page until Frames have their own docs
-        CommandId::GoAlchemy => T::MindGraph, // alchemy: its own page comes with the docs stage
+        CommandId::GoAlchemy => T::Alchemy,
         CommandId::GoSearch => T::Search,
         CommandId::GoPublications => T::Saved, // publications are arranged from collections; their own docs replace this
         CommandId::GoTextStudio => T::Timeline, // shaping a post's text; its own docs replace this

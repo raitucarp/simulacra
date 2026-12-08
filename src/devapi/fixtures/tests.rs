@@ -132,3 +132,14 @@ fn the_previous_vault_is_kept() {
     assert!(after.posts().iter().all(|post| post.content != "Mine, before the demo."));
     assert_eq!(profile.vault().get_setting(SettingKey::OnboardingDone).expect("read").as_deref(), Some("true"));
 }
+
+#[test]
+fn the_canvas_and_alchemy_sets_add_to_the_demo() {
+    let profile = Profile::new();
+    let state = profile.load("alchemy", now());
+    let (canvas, frame) = (crate::domain::PostId::new(super::canvas::CANVAS), crate::domain::PostId::new(super::canvas::FRAME));
+    let spec = state.canvas_spec(&canvas).expect("the demo canvas");
+    assert!(spec.holds(&frame) && spec.items.len() == 7 && spec.links.len() == 5, "the frame and the sticky note on the board");
+    assert_eq!(state.frame_pieces(&frame).len(), 4);
+    assert_eq!(state.alchemies().count(), 3);
+}

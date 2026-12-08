@@ -1,0 +1,89 @@
+[
+  {"id": "canvas-board", "page": "guides/canvas/index.mdx", "fixture": "canvas",
+   "subject": "The Canvas screen on Morning readings: the bar with the canvas name, Sticky, Group, Arrange, View and Export; the shelf on the left; the board with the Attention and Reading the Ethics groups, cards joined by labelled lines, the dotted source line, the frame card, the sticky note and the minimap.",
+   "actions": [
+     {"do": "nav", "tab": "canvas"},
+     {"do": "wait", "ms": 1200},
+     {"do": "snapshot", "id": "canvas-board", "of": "element", "target": "canvas-root", "padding": 0}
+   ]},
+  {"id": "canvas-start", "page": "guides/canvas/make-a-canvas.mdx", "fixture": "empty",
+   "subject": "The Canvas screen with no canvas yet: the heading, then the picture cards for Blank canvas and the four starter boards.",
+   "actions": [
+     {"do": "nav", "tab": "canvas"},
+     {"do": "wait", "ms": 1000},
+     {"do": "snapshot", "id": "canvas-start", "of": "element", "target": "canvas-root", "padding": 0}
+   ]},
+  {"id": "canvas-new-menu", "page": "guides/canvas/make-a-canvas.mdx", "fixture": "canvas",
+   "subject": "The canvas menu open from the bar: Your canvases with Morning readings, and New open beside it with Blank canvas and the starter boards.",
+   "actions": [
+     {"do": "nav", "tab": "canvas"},
+     {"do": "wait", "ms": 1000},
+     {"do": "click", "target": "canvas-switcher"},
+     {"do": "wait", "ms": 300},
+     {"do": "hover", "role": "menu_item", "label": "New"},
+     {"do": "wait", "ms": 400},
+     {"do": "snapshot", "id": "canvas-new-menu", "of": "menu", "padding": 12},
+     {"do": "key", "keys": "escape"},
+     {"do": "key", "keys": "escape"}
+   ]},
+  {"id": "canvas-place-menu", "page": "guides/canvas/make-a-canvas.mdx", "fixture": "canvas",
+   "subject": "A post's … menu at Think with AI, with Place on canvas open: Your canvases with Morning readings, then New canvas.",
+   "actions": [
+     {"do": "reveal", "post": "demo_p36"},
+     {"do": "wait", "ms": 800},
+     {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+     {"do": "hover", "role": "menu_item", "label": "Think with AI"},
+     {"do": "wait", "ms": 300},
+     {"do": "hover", "role": "menu_item", "label": "Place on canvas"},
+     {"do": "wait", "ms": 400},
+     {"do": "snapshot", "id": "canvas-place-menu", "of": "menu", "padding": 12},
+     {"do": "key", "keys": "escape"},
+     {"do": "key", "keys": "escape"}
+   ]},
+  {"id": "canvas-card-menu", "page": "guides/canvas/cards-and-groups.mdx", "fixture": "canvas",
+   "subject": "The menu of a post card right-clicked on the board: open, bring in replies and quotes, fold, colour, group, arrange, take off the canvas.",
+   "actions": [
+     {"do": "nav", "tab": "canvas"},
+     {"do": "wait", "ms": 1000},
+     {"do": "right_click", "target": "canvas-card:demo_p05"},
+     {"do": "wait", "ms": 400},
+     {"do": "snapshot", "id": "canvas-card-menu", "of": "menu", "padding": 12},
+     {"do": "key", "keys": "escape"}
+   ]},
+  {"id": "canvas-links", "page": "guides/canvas/connections.mdx", "fixture": "canvas",
+   "subject": "The Attention group close up, reached from the outline: Weil's post and the reply joined by an Answers line, the question line from the amber card, and the dotted source line drawn from a property.",
+   "actions": [
+     {"do": "nav", "tab": "canvas"},
+     {"do": "wait", "ms": 1000},
+     {"do": "click", "target": "canvas-view"},
+     {"do": "wait", "ms": 300},
+     {"do": "click", "role": "menu_item", "label": "Outline of groups"},
+     {"do": "wait", "ms": 400},
+     {"do": "click", "target": "canvas-outline:1"},
+     {"do": "wait", "ms": 900},
+     {"do": "snapshot", "id": "canvas-links", "of": "element", "target": "canvas-board", "padding": 0},
+     {"do": "click", "target": "canvas-view"},
+     {"do": "wait", "ms": 300},
+     {"do": "click", "role": "menu_item", "label": "Outline of groups"}
+   ]},
+  {"id": "canvas-frame-node", "page": "guides/canvas/frames-on-a-canvas.mdx", "fixture": "canvas",
+   "subject": "The frame card zoomed to its selection: the question What do I read this week?, the Eisenhower matrix picture and name, 4 pieces and Open board.",
+   "actions": [
+     {"do": "nav", "tab": "canvas"},
+     {"do": "wait", "ms": 1000},
+     {"do": "click", "target": "canvas-card:demo_frame_reading"},
+     {"do": "key", "keys": "shift-2"},
+     {"do": "wait", "ms": 900},
+     {"do": "snapshot", "id": "canvas-frame-node", "of": "element", "target": "canvas-card:demo_frame_reading", "padding": 16}
+   ]},
+  {"id": "canvas-view-menu", "page": "guides/canvas/moving-around.mdx", "fixture": "canvas",
+   "subject": "The View menu: show everything and show the selection, then the Show switches for Shelf, Minimap, Outline of groups and Snap to grid.",
+   "actions": [
+     {"do": "nav", "tab": "canvas"},
+     {"do": "wait", "ms": 1000},
+     {"do": "click", "target": "canvas-view"},
+     {"do": "wait", "ms": 400},
+     {"do": "snapshot", "id": "canvas-view-menu", "of": "menu", "padding": 12},
+     {"do": "key", "keys": "escape"}
+   ]}
+]

@@ -146,7 +146,7 @@ module. Write `<Download />` or `<DownloadTable />` instead of a file name or a 
 
 ## Checks
 
-`npm run check` runs them all. The last three report what is still to do and fail only with `--strict`;
+`npm run check` runs them all. The last four report what is still to do and fail only with `--strict`;
 `--list` prints every line.
 
 | Script | Checks |
@@ -157,6 +157,28 @@ module. Write `<Download />` or `<DownloadTable />` instead of a file name or a 
 | `check-pictures.mjs` | every page has an illustration and a screenshot, in both themes |
 | `check-jargon.mjs` | no word of `jargon.json` outside its allow list |
 | `check-coverage.mjs` | every command, settings tab and shortcut of the app is on a page |
+| `check-seo.mjs` | every title fits a results page (50 characters at most) and every description is its own, 50 to 200 characters |
+
+`npm run check:built` runs `check-seo.mjs --built` after `npm run build`: every page in `out/` has its
+canonical address, its share card, structured data that parses, its Markdown copy and a sitemap line;
+`robots.txt`, `llms.txt` and the 404 page are checked too. CI runs it before publishing.
+
+## Search engines and AI tools
+
+The site describes itself to search engines and AI assistants without anything on a page:
+
+- **Address and dates.** Each page names its canonical address, and its "Updated" date and sitemap
+  line come from the last commit that changed its file.
+- **Share cards.** `/og/docs/<page>/image.png` is drawn at build time from the page's title,
+  description, level and illustration (`lib/card.tsx`).
+- **Structured data.** The home page describes the app (`SoftwareApplication`); every page is a
+  `TechArticle` with its breadcrumbs, and tutorials are also a `HowTo` whose steps are their `##` sections.
+- **For AI tools.** `/llms.txt` lists every page, `/llms-full.txt` holds them all, and
+  `/md/<page>.md` is one page as plain Markdown. `robots.txt` lets AI crawlers in by name.
+
+So what a page needs is what it has anyway: a short title, a description that answers "what is this
+page for" in one or two sentences, and `##` sections that read as steps in a tutorial. Two pages may
+share a title; the browser title then adds the part of the guide each is in.
 
 ## Screenshots
 

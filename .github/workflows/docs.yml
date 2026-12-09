@@ -34,6 +34,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # The whole history, so each page's "Updated" date and sitemap entry is its own last
+          # change. Without file contents (blob:none): the dates need only the commits.
+          fetch-depth: 0
+          filter: blob:none
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -58,9 +62,14 @@ jobs:
           # Read from the Pages settings: empty on the custom domain, where the site sits at the root,
           # and "/simulacra" if the domain is ever removed.
           DOCS_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # The site's own origin, for canonical links, the sitemap and share cards.
+          DOCS_SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
           # Asks GitHub for the newest release, whose files the download buttons link to.
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run build
+
+      - name: Check what search engines and AI tools read
+        run: npm run check:built
 
       - name: Upload site
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

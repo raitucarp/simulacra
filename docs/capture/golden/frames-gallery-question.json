@@ -1,0 +1,5 @@
+{"elements": [
+{"bounds":[434.0,280.0,572.0,20.0],"label":"One sentence, like: What should I work on this week?","path":"input/input-state","placeholder":"One sentence, like: What should I work on this week?","role":"text_input","value":"What should I read next month?"},
+{"bounds":[919.0,327.0,45.0,24.0],"label":"Back","path":"gpui_base::button::Button/frame-gallery-back","role":"button"},
+{"bounds":[972.0,327.0,45.0,24.0],"label":"Start","path":"gpui_base::button::Button/frame-gallery-start","role":"button"}
+], "version": 1}

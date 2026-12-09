@@ -12,5 +12,6 @@
 {"bounds":[1194.0,772.0,36.0,20.0],"checked":true,"disabled":true,"path":"gpui_base::switch::Switch/settings-code-runtime-php","role":"switch"},
 {"bounds":[1194.0,564.0,36.0,20.0],"checked":true,"disabled":true,"path":"gpui_base::switch::Switch/settings-code-runtime-python","role":"switch"},
 {"bounds":[1194.0,720.0,36.0,20.0],"checked":true,"disabled":true,"path":"gpui_base::switch::Switch/settings-code-runtime-ruby","role":"switch"},
-{"bounds":[1194.0,228.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-code.enabled-switch","role":"switch"}
+{"bounds":[1194.0,228.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-code.enabled-switch","role":"switch"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingscode","role":"link"}
 ], "version": 1}

@@ -112,8 +112,8 @@
    },
    {
     "do": "click",
-    "x": 602,
-    "y": 636
+    "target": "reaction-add-demo_p36",
+    "index": 0
    },
    {
     "do": "wait"
@@ -138,7 +138,7 @@
    {
     "do": "click",
     "x": 621,
-    "y": 654
+    "y": 644
    },
    {
     "do": "wait",
@@ -146,8 +146,8 @@
    },
    {
     "do": "click",
-    "x": 602,
-    "y": 636
+    "target": "reaction-add-demo_p36",
+    "index": 0
    },
    {
     "do": "wait"
@@ -166,7 +166,7 @@
    {
     "do": "click",
     "x": 621,
-    "y": 654
+    "y": 644
    },
    {
     "do": "wait",
@@ -175,17 +175,17 @@
    {
     "do": "click",
     "x": 565,
-    "y": 636
+    "y": 662
    },
    {
     "do": "click",
     "x": 565,
-    "y": 636
+    "y": 662
    },
    {
     "do": "click",
     "x": 565,
-    "y": 636
+    "y": 662
    },
    {
     "do": "wait"
@@ -493,7 +493,11 @@
    },
    {
     "do": "type",
-    "text": "A reflection carries the shape of the sun but not its warmth, and understanding needs a model that can be wrong, which a mirror never is, so I keep asking whether prediction can be wrong the way a belief can be wrong, because if it cannot then fluent next-word guessing is not yet a way of meaning anything at all"
+    "text": "A reflection carries the shape of the sun but not its warmth, and understanding needs a model that can be wrong, which a mirror never is, so I keep asking whether"
+   },
+   {
+    "do": "type",
+    "text": " prediction can be wrong the way a belief can be wrong, because if it cannot then fluent next-word guessing is not yet a way of meaning anything at all"
    },
    {
     "do": "wait",

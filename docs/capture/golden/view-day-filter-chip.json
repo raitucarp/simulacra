@@ -27,11 +27,15 @@
 {"bounds":[839.0,318.0,62.0,20.0],"label":"As written","path":"gpui_base::button::Button/post-depth-as_written-demo_p38","role":"button"},
 {"bounds":[902.0,318.0,42.0,20.0],"label":"Expert","path":"gpui_base::button::Button/post-depth-expert-demo_p38","role":"button"},
 {"bounds":[789.0,318.0,49.0,20.0],"label":"Simpler","path":"gpui_base::button::Button/post-depth-simpler-demo_p38","role":"button"},
+{"bounds":[967.0,363.0,104.0,20.0],"label":"Add property…","path":"gpui_base::button::Button/inspector-property-add","role":"button"},
+{"bounds":[1075.0,363.0,20.0,20.0],"description":"Manage…","path":"gpui_base::button::Button/inspector-property-manage","role":"button"},
 {"bounds":[1412.0,355.0,20.0,20.0],"description":"Change the view","path":"gpui_base::button::Button/cadence-view-picker","role":"button"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

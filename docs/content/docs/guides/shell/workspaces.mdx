@@ -1,0 +1,117 @@
+---
+title: Workspaces
+description: The tabs in the middle of the title bar. Each workspace is a small set of places with its own columns, so the sidebar shows only what you need for the work at hand.
+icon: LayoutGrid
+level: beginner
+illustration: stylistic_school/modernist
+---
+
+A workspace is like a room in a house: the kitchen holds what you need to cook, the study what you need to read. Each tab in the middle of the **title bar** is one workspace. It lists a few places in the **left sidebar**, opens on the place you last used in it, and keeps its own column layout.
+
+<Screenshot id="workspaces-tabs" alt="The workspace tabs in the title bar: Write active and underlined, then Think, Shape, Map, Know and Agents, a chevron and a plus button" caption="Write is the workspace you start in." size="md" />
+
+## The eight workspaces
+
+| Workspace | Keys | What it is for | Its places |
+|---|---|---|---|
+| <UiLabel>Write</UiLabel> | <Shortcut keys="Ctrl+Alt+1" /> | Writing and your day | <UiLabel>Timeline</UiLabel>, <UiLabel>Journal</UiLabel>, <UiLabel>Tasks</UiLabel>, <UiLabel>Journey</UiLabel> |
+| <UiLabel>Think</UiLabel> | <Shortcut keys="Ctrl+Alt+2" /> | Seeing how ideas connect, and letting them argue | <UiLabel>Mind Graph</UiLabel>, <UiLabel>Arena</UiLabel>, <UiLabel>Frames</UiLabel> |
+| <UiLabel>Shape</UiLabel> | <Shortcut keys="Ctrl+Alt+3" /> | Turning rough posts into finished pieces | <UiLabel>Alchemy</UiLabel>, <UiLabel>Text studio</UiLabel> |
+| <UiLabel>Map</UiLabel> | <Shortcut keys="Ctrl+Alt+4" /> | Laying posts out on a big open board | <UiLabel>Canvas</UiLabel> |
+| <UiLabel>Know</UiLabel> | <Shortcut keys="Ctrl+Alt+5" /> | Finding, reading and remembering | <UiLabel>Search</UiLabel>, <UiLabel>Knowledge Vault</UiLabel>, <UiLabel>Review</UiLabel>, <UiLabel>Insights</UiLabel>, <UiLabel>Versions</UiLabel> |
+| <UiLabel>Agents</UiLabel> | <Shortcut keys="Ctrl+Alt+6" /> | Your agents and personas | <UiLabel>Personas & Agents</UiLabel> |
+| <UiLabel>Publish</UiLabel> | <Shortcut keys="Ctrl+Alt+7" /> | Getting writing ready for other people | <UiLabel>Publications</UiLabel> |
+| <UiLabel>Automate</UiLabel> | <Shortcut keys="Ctrl+Alt+8" /> | Small jobs your posts do by themselves | <UiLabel>Rules</UiLabel> |
+
+The Journey is listed only while it is switched on. You can change which places a workspace lists: see [Pick its places](#pick-its-places).
+
+## Switch workspace
+
+- Click a tab.
+- Press <Shortcut keys="Ctrl+Alt+1" /> to <Shortcut keys="Ctrl+Alt+8" />, in the order of the table above.
+- Run <UiLabel>Switch to Write</UiLabel>, <UiLabel>Switch to Think</UiLabel> and so on in the [command palette](/docs/guides/shell/command-palette).
+- In the app menu, open <UiLabel>Go</UiLabel> and pick one under <UiLabel>Workspaces</UiLabel>.
+
+Rest the pointer on a tab to see its name and its keys. A workspace opens on the place you used last in it.
+
+You never have to switch by hand to reach a place. When you open a place the current workspace does not list (from the palette, a shortcut such as <Shortcut keys="Ctrl+2" />, or a link), the app moves to the first workspace that lists it.
+
+## The welcome
+
+The first time you open a workspace, its welcome fills the centre: a picture, what the workspace is for, and a tile for each of its places.
+
+<Screenshot id="workspaces-welcome" alt="The Think welcome: a picture, the title Think, a sentence about what it is for, tiles for Mind Graph, Arena and Frames, and Start here" caption="Click a tile, or Start here for the place it opens on." size="md" />
+
+- Click a tile to open that place.
+- Click <UiLabel>Start here</UiLabel> to open the workspace's own place.
+
+Either way the welcome does not come back. It shows again only while a workspace lists no place at all.
+
+## When the tabs do not fit
+
+A wide window shows six tabs, a medium one three, a narrow one only the tab you are in. The tab you are in is always shown. The chevron next to the tabs (<UiLabel>More workspaces</UiLabel>) lists the rest:
+
+- **<UiLabel>More workspaces</UiLabel>**: the tabs that do not fit.
+- **<UiLabel>Hidden</UiLabel>**: the workspaces you hid. Pick one to show it again.
+- **<UiLabel>New workspace</UiLabel>**: one of your own.
+
+## Make a workspace your own
+
+Right-click a tab for its menu.
+
+<ScreenshotGrid cols={2}>
+<Screenshot id="workspaces-tab-menu" alt="The tab menu: Rename…, Change icon, Places and Layout, then Duplicate, Reset and Hide" caption="The menu of a tab." size="sm" />
+<Screenshot id="workspaces-places-menu" alt="The Places submenu: every place, grouped under the workspace it belongs to, with Write's own places ticked" caption="Places, with this workspace's ticked." size="sm" />
+</ScreenshotGrid>
+
+| Item | What it does |
+|---|---|
+| <UiLabel>Rename…</UiLabel> | Gives the tab a name of your own. |
+| <UiLabel>Change icon</UiLabel> | Picks another small picture for the tab, from the workspaces' own or from <UiLabel>More</UiLabel>. |
+| <UiLabel>Places</UiLabel> | Every place of the app, grouped by the workspace it belongs to. A tick means this workspace lists it. |
+| <UiLabel>Layout</UiLabel> | How the columns are arranged. See [Columns](#columns). |
+| <UiLabel>Duplicate</UiLabel> | Makes a copy right after it, such as "Write copy", and opens it. |
+| <UiLabel>Reset</UiLabel> | Puts back its name, icon, places, layout and column widths as they first were. A workspace you added keeps its name. |
+| <UiLabel>Hide</UiLabel> | Takes the tab away. It waits under <UiLabel>Hidden</UiLabel> in the chevron menu. One workspace always stays: <UiLabel>One workspace has to stay</UiLabel>. |
+| <UiLabel>Delete</UiLabel> | Only on a workspace you added. The eight built-in ones can be hidden, never deleted. |
+
+### Rename it
+
+<Screenshot id="workspaces-rename" alt="The Rename workspace dialog with Drafting typed in the box, Cancel and Save" caption="Enter saves too." size="sm" />
+
+Type the new name and press <UiLabel>Save</UiLabel> or <Kbd>Enter</Kbd>. Save an empty box to give a built-in workspace its own name back.
+
+### Pick its places
+
+Open <UiLabel>Places</UiLabel> and click a place to add it to this workspace or take it away. An added place goes to the end of the list. A place can be listed in more than one workspace.
+
+### Columns
+
+Each workspace keeps its own left sidebar and right sidebar, and its own column widths.
+
+| Layout | Left sidebar | Right sidebar |
+|---|---|---|
+| <UiLabel>Like the rest of the app</UiLabel> | As you set it with <Shortcut keys="Ctrl+B" /> | As the place chooses (the Timeline shows it on a wide window) |
+| <UiLabel>Sidebar and side panel</UiLabel> | Open | Shown |
+| <UiLabel>Sidebar only</UiLabel> | Open | Hidden |
+| <UiLabel>Focus: icons only</UiLabel> | Folded to the rail | Hidden |
+
+Shape and Map start on <UiLabel>Focus: icons only</UiLabel>, so a board or a text gets the most room. The others start on <UiLabel>Like the rest of the app</UiLabel>. In a workspace with a layout of its own, <Shortcut keys="Ctrl+B" /> and <Shortcut keys="Ctrl+Alt+B" /> change that workspace's layout only. <UiLabel>Reset column widths</UiLabel>, at the bottom of <UiLabel>Layout</UiLabel>, forgets the widths you dragged.
+
+## A workspace of your own
+
+Click **+** at the end of the tabs, or run <UiLabel>New workspace</UiLabel> from the palette or from the app menu's <UiLabel>File</UiLabel> › <UiLabel>More</UiLabel>. The new tab appears right after the one you were in, is called "Workspace 1" (then 2, 3…), starts with the places of the workspace you were in, and opens at once with its welcome.
+
+<Screenshot id="workspaces-new" alt="The window after pressing +: a new tab Workspace 1 is active, the sidebar lists its places and the centre shows its welcome" caption="Right-click the new tab to name it and pick its places." />
+
+## Good to know
+
+- Your workspaces, their names, places and layouts are remembered between sessions.
+- The sidebar shortcuts still work everywhere: <Shortcut keys="Ctrl+1" /> always opens the Timeline, wherever you are.
+- While a welcome shows, <Kbd>F1</Kbd> explains the workspace tabs in three lines.
+
+<NextSteps>
+<NextStep href="/docs/guides/shell/sidebars" />
+<NextStep href="/docs/getting-started/the-window" />
+<NextStep href="/docs/guides/shell/keyboard" />
+</NextSteps>

@@ -1,0 +1,15 @@
+{"elements": [
+{"bounds":[257.0,227.0,229.0,20.0],"label":"Words in a post…","path":"input/input-state","placeholder":"Words in a post…","role":"text_input","value":"attention"},
+{"bounds":[490.0,231.0,12.0,12.0],"label":"Clear","path":"gpui_base::button::Button/clean","role":"button"},
+{"bounds":[479.0,556.0,24.0,24.0],"description":"Add to the chain","disabled":true,"path":"gpui_base::button::Button/publish-shelf-add-demo_p03","role":"button"},
+{"bounds":[479.0,508.0,24.0,24.0],"description":"Add to the chain","disabled":true,"path":"gpui_base::button::Button/publish-shelf-add-demo_p04","role":"button"},
+{"bounds":[479.0,460.0,24.0,24.0],"description":"Add to the chain","path":"gpui_base::button::Button/publish-shelf-add-demo_p15","role":"button"},
+{"bounds":[479.0,412.0,24.0,24.0],"description":"Add to the chain","path":"gpui_base::button::Button/publish-shelf-add-demo_p29","role":"button"},
+{"bounds":[479.0,316.0,24.0,24.0],"description":"Add to the chain","path":"gpui_base::button::Button/publish-shelf-add-demo_p34","role":"button"},
+{"bounds":[479.0,268.0,24.0,24.0],"description":"Add to the chain","disabled":true,"path":"gpui_base::button::Button/publish-shelf-add-demo_p35","role":"button"},
+{"bounds":[479.0,364.0,24.0,24.0],"description":"Add to the chain","path":"gpui_base::button::Button/publish-shelf-add-demo_x01","role":"button"},
+{"bounds":[251.0,159.0,127.0,26.0],"label":"Collection","path":"publish-shelf/publish-shelf-source:collection","role":"tab","selected":false},
+{"bounds":[380.0,158.0,128.0,28.0],"label":"Search","path":"publish-shelf/publish-shelf-source:search","role":"tab","selected":true},
+{"bounds":[251.0,188.0,127.0,26.0],"label":"Tag","path":"publish-shelf/publish-shelf-source:tag","role":"tab","selected":false},
+{"bounds":[380.0,188.0,128.0,26.0],"label":"Thread","path":"publish-shelf/publish-shelf-source:thread","role":"tab","selected":false}
+], "version": 1}

@@ -1,0 +1,67 @@
+---
+title: Write a rule
+description: Build a rule as a sentence of buttons, see what it would do with Try it, and save it.
+icon: PenLine
+level: beginner
+illustration: guides/rules
+---
+
+The rule editor writes a rule as a sentence. Each part is a button that opens a short menu, and some parts have a box for your own words. As you change it, the editor shows the whole sentence underneath, so you can read exactly what the rule will do.
+
+<Screenshot id="rules-editor" alt="The rule editor: When with a button and a box, If with two conditions and Add a condition, Then with an action and Add an action, the sentence it reads as, and Try it, Cancel and Save rule" caption="Read the sentence underneath before you save." />
+
+## Start a rule
+
+- Press <UiLabel>New rule</UiLabel> on the Rules screen, or run <UiLabel>New rule</UiLabel> in the command palette.
+- Or start from a recipe: <UiLabel>Use this</UiLabel> on the [Recipes](/docs/guides/rules/recipes) tab.
+- Or start from a post: see [Rules on one post](/docs/guides/rules/rules-on-one-post).
+
+## When
+
+Press the button under **When** to choose what sets the rule off.
+
+<Screenshot id="rules-when-menu" alt="The When menu in three groups: Something happens, Something changes and Time passes" caption="The choices come in three groups." size="md" />
+
+| Group | Choices |
+|---|---|
+| Something happens | A post is written · Gets a reply · Is quoted · Is linked to · Its question is answered · Is liked · Is edited |
+| Something changes | Gets a tag · Is marked (done, open…) · Grows to (a garden stage) · Is filed in (a collection) |
+| Time passes | Gets no reply for (days) · Reaches an age of (days) · At a date and time |
+
+Some choices have a second button (who replied, which state, how often), and some have a box for words (a tag, a collection, a number of days). A date and time is typed like `2026-12-07 09:00`.
+
+## If (optional)
+
+Press <UiLabel>Add a condition</UiLabel> to say what must also be true. Add as many as you like. All of them must hold. Press × to remove one.
+
+Conditions can check who wrote the post, a tag, words in it, its kind (question, to-do, feeling), a collection, its state, its garden stage, or its age.
+
+## Then
+
+Choose what the rule does. Press <UiLabel>Add an action</UiLabel> for more. They run in order.
+
+| Action | Does |
+|---|---|
+| Ask an agent to reply | An agent writes a reply, as if you had asked |
+| Reply with / Write a new post | Writes the words you give. `{title}`, `{author}`, `{date}` and `{tag}` are filled in |
+| Add a tag · File it in · Add to a series | Sorts the post |
+| Mark it · Mark the question answered · Move it to | Changes its state or garden stage |
+| Archive it | Moves it out of the feed |
+| Notify me | Shows a notice with your words |
+
+## Try it
+
+<UiLabel>Try it</UiLabel> shows what the rule would do on your newest post that fits, without doing anything.
+
+<Screenshot id="rules-try" alt="Under the sentence, Try it lists the post it would act on and each action it would take" caption="Nothing changes until you save." size="md" />
+
+## Save
+
+Press <UiLabel>Save rule</UiLabel>. If a box is still empty, the editor says which one and the button waits. The rule starts working at once.
+
+To change a rule later, press the pencil on its card. Each change is kept as a new version of the rule post.
+
+<NextSteps>
+<NextStep href="/docs/guides/rules/rules-on-one-post" />
+<NextStep href="/docs/guides/rules/limits-and-safety" />
+</NextSteps>

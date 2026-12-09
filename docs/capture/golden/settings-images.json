@@ -5,5 +5,6 @@
 {"bounds":[1001.0,334.0,218.0,20.0],"label":"e.g. watercolor, soft light","path":"input/input-state#2","placeholder":"e.g. watercolor, soft light","role":"text_input","value":""},
 {"bounds":[1127.0,218.0,103.0,24.0],"label":"No images","path":"gpui_base::button::Button/settings-row-images.default_engine-menu","role":"button"},
 {"bounds":[1151.0,275.0,79.0,24.0],"label":"Square","path":"gpui_base::button::Button/settings-row-images.size-menu","role":"button"},
-{"bounds":[1194.0,443.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-images.auto_avatars-switch","role":"switch"}
+{"bounds":[1194.0,443.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-images.auto_avatars-switch","role":"switch"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsimages","role":"link"}
 ], "version": 1}

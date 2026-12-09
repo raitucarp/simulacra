@@ -1,6 +1,7 @@
 //! The metadata sheet: title, subtitle, author line, language, licence and the cover picture.
 
 use super::{send, MetaInputs, PublishAction, PublishEvent};
+use crate::ui::components::DevId;
 use crate::theme::ThemeTokens;
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
@@ -48,5 +49,5 @@ pub(super) fn render_meta(meta: &MetaInputs, on_event: &PublishAction, theme: &T
         move |_, window, cx| send(window, cx)
     });
     let actions = div().flex().justify_end().gap(theme.control_gap).child(cancel).child(save);
-    div().id(dev_ids::PUBLISH_META_SHEET).w_full().px(theme.panel_padding).py(theme.spacing_sm).bg(theme.bg_elevated).border_b(theme.border_width_hairline).border_color(theme.border_subtle).flex().flex_col().gap(theme.spacing_sm).child(grid).child(actions).into_any_element()
+    div().dev_id(dev_ids::PUBLISH_META_SHEET).w_full().px(theme.panel_padding).py(theme.spacing_sm).bg(theme.bg_elevated).border_b(theme.border_width_hairline).border_color(theme.border_subtle).flex().flex_col().gap(theme.spacing_sm).child(grid).child(actions).into_any_element()
 }

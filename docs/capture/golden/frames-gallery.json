@@ -1,0 +1,7 @@
+{"elements": [
+{"bounds":[423.0,158.0,59.0,24.0],"label":"Decide","path":"gpui_base::button::Button/frame-gallery-tab:decide","role":"button"},
+{"bounds":[665.0,158.0,93.0,24.0],"label":"Say it clearly","path":"gpui_base::button::Button/frame-gallery-tab:say","role":"button"},
+{"bounds":[490.0,158.0,50.0,24.0],"label":"Solve","path":"gpui_base::button::Button/frame-gallery-tab:solve","role":"button"},
+{"bounds":[548.0,158.0,109.0,24.0],"label":"See the system","path":"gpui_base::button::Button/frame-gallery-tab:system","role":"button"},
+{"bounds":[960.0,735.0,57.0,24.0],"label":"Cancel","path":"gpui_base::button::Button/frame-gallery-close","role":"button"}
+], "version": 1}

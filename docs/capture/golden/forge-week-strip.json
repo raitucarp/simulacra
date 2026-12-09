@@ -8,14 +8,16 @@
 {"bounds":[324.0,51.0,32.0,32.0],"description":"Redo (Ctrl+Shift+Z)","disabled":true,"path":"gpui_base::button::Button/forge-redo","role":"button"},
 {"bounds":[1351.0,860.0,73.0,32.0],"description":"Fix 2 issues before saving.","disabled":true,"label":"Save","path":"gpui_base::button::Button/forge-save","role":"button"},
 {"bounds":[290.0,51.0,32.0,32.0],"description":"Undo (Ctrl+Z)","path":"gpui_base::button::Button/forge-undo","role":"button"},
-{"bounds":[1391.0,732.0,20.0,20.0],"description":"Suggest values that fit the rest of this character","path":"gpui_base::button::Button/forge-hint-ai-daily_routine","role":"button"},
-{"bounds":[1391.0,523.0,20.0,20.0],"description":"Suggest values that fit the rest of this character","path":"gpui_base::button::Button/forge-hint-ai-hobbies","role":"button"},
-{"bounds":[1065.0,556.0,331.0,20.0],"path":"input/input-state","role":"text_input","value":"Long walks with good company, debating in cafes, collecting paradoxes, people-watching in markets"},
-{"bounds":[1055.0,759.0,351.0,76.0],"path":"input/input-state#2","role":"multiline_text_input","value":"Mornings in conversation, afternoons testing ideas against friends, evenings writing down the questions that survived"},
+{"bounds":[1391.0,726.0,20.0,20.0],"description":"Suggest values that fit the rest of this character","path":"gpui_base::button::Button/forge-hint-ai-daily_routine","role":"button"},
+{"bounds":[1391.0,517.0,20.0,20.0],"description":"Suggest values that fit the rest of this character","path":"gpui_base::button::Button/forge-hint-ai-hobbies","role":"button"},
+{"bounds":[1065.0,550.0,331.0,20.0],"path":"input/input-state","role":"text_input","value":"Long walks with good company, debating in cafes, collecting paradoxes, people-watching in markets"},
+{"bounds":[1055.0,753.0,351.0,76.0],"path":"input/input-state#2","role":"multiline_text_input","value":"Mornings in conversation, afternoons testing ideas against friends, evenings writing down the questions that survived"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

@@ -1,0 +1,86 @@
+---
+title: Build a recipe
+description: Add nodes to the bench, join them with lines, change their settings, and run the recipe, asking agents where a step needs one.
+icon: Route
+level: comfortable
+illustration: steps/grimoire
+---
+
+A recipe on the bench is called a **graph**: nodes joined by lines. You build it from left to right, from where the text comes from to where it goes.
+
+<Screenshot id="alchemy-bench" alt="The Cut-up graph on the bench: the run bar with Graphs, the title, the zoom buttons, Ask agents (0) and Write outputs; five nodes in a row, Thread, Clauses, Shuffle, Join and Preview, each with a preview of its result; the minimap; and on the right the sidebar for the selected Clauses node" caption="The Cut-up recipe, reading Weil's thread on attention." />
+
+## The bench
+
+1. **The run bar**, along the top: <UiLabel>Graphs</UiLabel> (back to your graphs), the graph's title, what the run is doing, the zoom buttons, <UiLabel>Ask agents</UiLabel> and <UiLabel>Write outputs</UiLabel>.
+2. **The bench**, in the middle: the nodes and the lines between them, with the minimap in the lower right corner.
+3. **The sidebar**, on the right. With no node selected it counts the nodes and links. Select a node to see what it does, change its settings, read the numbers it <UiLabel>Measured</UiLabel> and its whole <UiLabel>Result</UiLabel>.
+
+## Add a node
+
+Press <Shortcut keys="Shift+A" mac={false} /> or right-click an empty part of the bench. The Add menu opens where the pointer is, with <UiLabel>Search nodes</UiLabel> on top.
+
+- Type part of a node's name, and click it in the list.
+- Or go through the families: a family, then a shelf, then the node. See [Node kinds](/docs/guides/alchemy/node-kinds).
+
+The node lands where you opened the menu, and is selected.
+
+<Screenshot id="alchemy-add-menu" alt="The Add menu on the bench: Search nodes on top, then the nine families with Dissolve open on its shelves, Into units and By marks" caption="Families, then shelves, then nodes." />
+
+## Join two nodes
+
+The round dots on a node's edges are its **sockets**: inputs on the left, outputs on the right. Each socket holds one kind of thing, shown by its colour and name: a text, a list of fragments, posts, a number, a seed for chance, a style profile or a table of measurements.
+
+- Drag from an output to an input to draw a line. An input takes one line; a new one replaces the old.
+- Drag a line away from the input it ends at to unhook it. Drop it on another input to move it there, or anywhere else to remove it.
+- Drag the small knot in the middle of a line to bend it around other nodes.
+
+Some kinds turn into others on the way: a text goes into a list of fragments as a list of one, posts go in as their words, a number can seed chance. Anything else is refused, and the run bar says why: <UiLabel>Those sockets hold different kinds of things.</UiLabel>, <UiLabel>That link would make a loop.</UiLabel> or <UiLabel>A node can't feed itself.</UiLabel>
+
+## Change a node
+
+Select a node and change its settings in the sidebar: a number with − and +, a choice of buttons, words to type, or a picker for a post, a collection, a frame, a publication, an agent or a text operator. On the card itself, − and + change a number, and a click on a choice moves to the next one.
+
+Right-click a node (or the selection) for its menu:
+
+<Screenshot id="alchemy-node-menu" alt="A node's menu: Mute, Bypass, Duplicate and Group, then Delete" caption="The same choices have keys of their own." size="sm" />
+
+| Choice | Key | What it does |
+|---|---|---|
+| <UiLabel>Mute</UiLabel> | <Kbd>M</Kbd> | The node hands on nothing, so the nodes after it get an empty input. |
+| <UiLabel>Bypass</UiLabel> | <Kbd>B</Kbd> | The node passes what comes in straight through, as if it were not there. |
+| <UiLabel>Duplicate</UiLabel> | <Shortcut keys="Ctrl+D" /> | A copy with the same settings, a little below and to the right. |
+| <UiLabel>Group</UiLabel> | <Shortcut keys="Ctrl+G" /> | A labelled box around the selected nodes. |
+| <UiLabel>Delete</UiLabel> | <Kbd>Delete</Kbd> or <Kbd>X</Kbd> | Removes the nodes and their lines. |
+
+Press the same key again to bring a muted or bypassed node back.
+
+## Run it
+
+There is no Run button: every change runs the graph again, and each node's card previews its result at once. Nodes that did not change keep their result, so a long graph stays quick.
+
+A node that asks an agent (the **AI** family) does not run by itself. Its card says <UiLabel>Waiting for an agent</UiLabel>, the nodes after it say <UiLabel>Waiting for its inputs</UiLabel>, and the run bar counts them.
+
+<Screenshot id="alchemy-ask" alt="The Summarize and contrast graph: a thread and a search feed two Summarize nodes waiting for an agent, a Rewrite node waiting for its inputs, and the run bar with 2 nodes wait for an agent and Ask agents (2)" caption="Two summaries wait for their agents." />
+
+Press <UiLabel>Ask agents</UiLabel>. Each request goes to an agent of the network (or the one you chose in <UiLabel>Answer as</UiLabel>), through the same limits as anything else agents do: quiet hours, <UiLabel>Ask before spending</UiLabel> and today's budget. The run bar shows how many have answered. Answers are kept with the graph, so they are not asked for again, and never appear in your feed. If nobody could be asked, the run bar says why.
+
+When the result reads right, press <UiLabel>Write outputs</UiLabel>. See [Outputs](/docs/guides/alchemy/outputs).
+
+## Moving around the bench
+
+| Do | To |
+|---|---|
+| Drag a node | Move it, with the other selected nodes |
+| Click, <Kbd>Shift</Kbd>-click | Select a node, add one to the selection |
+| Drag on the empty bench | Select the nodes inside the box |
+| <Kbd>Alt</Kbd>-drag, or drag with the middle button | Move the bench |
+| Scroll | Zoom around the pointer |
+| <Kbd>Home</Kbd>, or the last zoom button in the run bar | Fit every node on screen |
+| <Kbd>Esc</Kbd> | Close the menu, or let go of the selection |
+
+<NextSteps>
+<NextStep href="/docs/guides/alchemy/node-kinds" />
+<NextStep href="/docs/guides/alchemy/sources" />
+<NextStep href="/docs/guides/alchemy/outputs" />
+</NextSteps>

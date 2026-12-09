@@ -4,6 +4,7 @@
 use super::events::{DataAction, DataEvent};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
+use crate::ui::components::observed;
 use crate::ui::icons::LucideIcon;
 use crate::ui::motion::MotionExt;
 use gpui_kit::component::Icon;
@@ -127,7 +128,7 @@ pub(crate) fn sheet_frame(parts: SheetParts, theme: &ThemeTokens) -> Stateful<Di
         .px(theme.panel_padding_compact)
         .pt(theme.palette_top_offset)
         .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(window, cx))
-        .child(card.slide_up(id, theme))
+        .child(observed(div().id(id).max_w_full().child(card.slide_up(SharedString::from(format!("{id}-rise")), theme)))) // the developer API crops to `<id>`
 }
 
 /// Escape closes `sheet` with `close` while the keyboard is inside it (the shell focuses

@@ -12,5 +12,6 @@
 {"bounds":[1151.0,457.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-io5","role":"button"},
 {"bounds":[1151.0,717.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-lu","role":"button"},
 {"bounds":[1151.0,509.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-md","role":"button"},
-{"bounds":[1151.0,561.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-ti","role":"button"}
+{"bounds":[1151.0,561.0,79.0,20.0],"label":"Download","path":"gpui_base::button::Button/settings-symbols-download-ti","role":"button"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingssymbols","role":"link"}
 ], "version": 1}

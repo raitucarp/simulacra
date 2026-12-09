@@ -1,0 +1,3 @@
+{"elements": [
+{"bounds":[852.0,468.0,111.0,24.0],"label":"Open board","path":"gpui_base::button::Button/canvas-frame-open:demo_frame_reading","role":"button"}
+], "version": 1}

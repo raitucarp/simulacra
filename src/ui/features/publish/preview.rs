@@ -59,5 +59,5 @@ pub(super) fn render_preview(view: &ArrangeView<'_>, on_event: &PublishAction, t
     let empty = view.book.pieces.iter().all(|p| p.kind == PieceKind::Separator);
     let body = if empty { div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(tr("publish.preview.empty")) } else { sheet(view.tab, &view.book, theme) };
     let scroll = div().id(dev_ids::PUBLISH_PREVIEW).flex_1().min_h_0().overflow_y_scroll().p(theme.spacing_sm).bg(theme.bg_callout).child(body);
-    div().size_full().p(theme.spacing_sm).flex().flex_col().gap(theme.spacing_sm).child(tabs(view, on_event, theme)).child(scroll)
+    div().size_full().p(theme.spacing_sm).flex().flex_col().gap(theme.spacing_sm).child(tabs(view, on_event, theme)).child(observed(scroll)) // the developer API crops to the preview
 }

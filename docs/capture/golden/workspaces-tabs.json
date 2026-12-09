@@ -1,0 +1,4 @@
+{"elements": [
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
+], "version": 1}

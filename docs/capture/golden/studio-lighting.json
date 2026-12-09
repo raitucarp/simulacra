@@ -1,0 +1,12 @@
+{"elements": [
+{"bounds":[1404.0,27.0,20.0,20.0],"description":"Close the Text studio","label":"Close the Text studio","path":"gpui_base::button::Button/text-studio-close","role":"button"},
+{"bounds":[1142.0,327.0,131.0,24.0],"label":"Figure and ground","path":"gpui_base::button::Button/text-studio-lens:figure_ground","role":"button"},
+{"bounds":[1057.0,327.0,84.0,24.0],"label":"Stand-outs","path":"gpui_base::button::Button/text-studio-lens:foregrounding","role":"button"},
+{"bounds":[1274.0,327.0,46.0,24.0],"label":"Heat","path":"gpui_base::button::Button/text-studio-lens:salience","role":"button"},
+{"bounds":[1196.0,73.0,24.0,24.0],"description":"Camera","label":"Camera","path":"gpui_base::button::Button/text-studio-tab:camera","role":"button"},
+{"bounds":[1110.0,73.0,85.0,24.0],"description":"Lighting","label":"Lighting","path":"gpui_base::button::Button/text-studio-tab:lighting","role":"button"},
+{"bounds":[1085.0,73.0,24.0,24.0],"description":"Material","label":"Material","path":"gpui_base::button::Button/text-studio-tab:material","role":"button"},
+{"bounds":[1060.0,73.0,24.0,24.0],"description":"Modifiers","label":"Modifiers","path":"gpui_base::button::Button/text-studio-tab:modifiers","role":"button"},
+{"bounds":[1246.0,73.0,24.0,24.0],"description":"Overlays","label":"Overlays","path":"gpui_base::button::Button/text-studio-tab:overlays","role":"button"},
+{"bounds":[1221.0,73.0,24.0,24.0],"description":"World","label":"World","path":"gpui_base::button::Button/text-studio-tab:world","role":"button"}
+], "version": 1}

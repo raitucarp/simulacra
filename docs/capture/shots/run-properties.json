@@ -1,0 +1,78 @@
+[
+ {
+  "id": "properties-block",
+  "page": "guides/posts/properties.mdx",
+  "subject": "The property chips under a post that has five properties: inspired by, see also, example and evidence, each with an arrow to the title of the post it points at, and +1.",
+  "actions": [
+   {"do": "reveal", "post": "demo_x01"},
+   {"do": "wait"},
+   {"do": "snapshot", "id": "properties-block", "of": "element", "target": "property-block:demo_x01", "index": 0, "padding": 8}
+  ]
+ },
+ {
+  "id": "properties-picker",
+  "page": "guides/posts/properties.mdx",
+  "subject": "Adding a property from a post's … menu: Organize ▸ Properties with Add property…, Recent keys and Manage…; then the picker on Step 1 of 2 with the Key box and the suggested keys.",
+  "actions": [
+   {"do": "reveal", "post": "demo_p36"},
+   {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+   {"do": "hover", "role": "menu_item", "label": "Organize"},
+   {"do": "hover", "role": "menu_item", "label": "Properties"},
+   {"do": "wait", "ms": 300},
+   {"do": "snapshot", "id": "properties-menu", "of": "menu", "padding": 12},
+   {"do": "click", "role": "menu_item", "label": "Add property…"},
+   {"do": "wait", "ms": 400},
+   {"do": "snapshot", "id": "properties-picker-key", "of": "element", "target": "property-picker", "padding": 12},
+   {"do": "key", "keys": "escape"}
+  ]
+ },
+ {
+  "id": "properties-picker-post",
+  "page": "guides/posts/properties.mdx",
+  "subject": "The picker on Step 2 of 2, opened from the recent key source in the … menu: the key with Change key, the box to find a post, the posts with their authors, Pin to the post's current version and the note.",
+  "actions": [
+   {"do": "reveal", "post": "demo_p36"},
+   {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+   {"do": "hover", "role": "menu_item", "label": "Organize"},
+   {"do": "hover", "role": "menu_item", "label": "Properties"},
+   {"do": "click", "role": "menu_item", "label": "source"},
+   {"do": "wait", "ms": 400},
+   {"do": "snapshot", "id": "properties-picker-post", "of": "element", "target": "property-picker", "padding": 12},
+   {"do": "key", "keys": "escape"}
+  ]
+ },
+ {
+  "id": "properties-inspector",
+  "page": "guides/posts/properties.mdx",
+  "subject": "The Properties section of the Thread Inspector under a post: its own property (counterargument), Add property…, then Used by other posts with Used as 'source' by 1 post and Used as 'answers' by 1 post.",
+  "actions": [
+   {"do": "reveal", "post": "demo_p30"},
+   {"do": "wait"},
+   {"do": "snapshot", "id": "properties-inspector", "of": "element", "target": "property-inspector", "padding": 8}
+  ]
+ },
+ {
+  "id": "properties-table",
+  "page": "guides/posts/properties.mdx",
+  "subject": "Search for has:prop shown as a table: the Columns chips with each key and how often it is used, then a row per post and a column per key with the posts it points at.",
+  "actions": [
+   {"do": "nav", "tab": "search"},
+   {"do": "type", "text": "has:prop"},
+   {"do": "wait", "ms": 600},
+   {"do": "click", "target": "property-table-toggle"},
+   {"do": "wait", "ms": 400},
+   {"do": "snapshot", "id": "properties-table", "of": "element", "target": "property-table", "padding": 8}
+  ]
+ },
+ {
+  "id": "properties-graph",
+  "page": "guides/posts/properties.mdx",
+  "subject": "The Mind Graph with property links drawn in their own colour, and the Property links switch at the end of the legend.",
+  "actions": [
+   {"do": "nav", "tab": "mind_graph"},
+   {"do": "wait", "ms": 1200},
+   {"do": "wait"},
+   {"do": "snapshot", "id": "properties-graph", "of": "element", "target": "mind-graph-view", "padding": 0}
+  ]
+ }
+]

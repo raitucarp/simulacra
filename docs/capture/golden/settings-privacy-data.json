@@ -2,12 +2,15 @@
 {"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
 {"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
 {"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
-{"bounds":[1115.0,384.0,115.0,24.0],"label":"Back up now","path":"gpui_base::button::Button/settings-row-command.data.backup-run","role":"button"},
-{"bounds":[1162.0,612.0,68.0,24.0],"label":"Clear","path":"gpui_base::button::Button/settings-row-command.data.clear_caches-run","role":"button"},
-{"bounds":[1154.0,441.0,76.0,24.0],"label":"Export","path":"gpui_base::button::Button/settings-row-command.data.export-run","role":"button"},
-{"bounds":[1147.0,555.0,83.0,24.0],"label":"Restore","path":"gpui_base::button::Button/settings-row-command.data.restore-run","role":"button"},
-{"bounds":[1094.0,498.0,136.0,24.0],"label":"Create snapshot","path":"gpui_base::button::Button/settings-row-command.data.snapshot-run","role":"button"},
-{"bounds":[1119.0,218.0,111.0,24.0],"description":"~\\AppData\\Local\\Temp\\simulacra-capture\\Arya Wiratama\\Documents\\Simulacra\\simulacra.db","label":"Open folder","path":"gpui_base::button::Button/settings-row-path.database-open","role":"button"},
-{"bounds":[1119.0,275.0,111.0,24.0],"description":"~\\AppData\\Local\\Temp\\simulacra-capture\\Arya Wiratama\\Documents\\Simulacra\\media","label":"Open folder","path":"gpui_base::button::Button/settings-row-path.media-open","role":"button"},
-{"bounds":[1194.0,731.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-privacy.link_previews-switch","role":"switch"}
+{"bounds":[1115.0,394.0,115.0,24.0],"label":"Back up now","path":"gpui_base::button::Button/settings-row-command.data.backup-run","role":"button"},
+{"bounds":[1162.0,675.0,68.0,24.0],"label":"Clear","path":"gpui_base::button::Button/settings-row-command.data.clear_caches-run","role":"button"},
+{"bounds":[1154.0,472.0,76.0,24.0],"label":"Export","path":"gpui_base::button::Button/settings-row-command.data.export-run","role":"button"},
+{"bounds":[1147.0,618.0,83.0,24.0],"label":"Restore","path":"gpui_base::button::Button/settings-row-command.data.restore-run","role":"button"},
+{"bounds":[1094.0,550.0,136.0,24.0],"label":"Create snapshot","path":"gpui_base::button::Button/settings-row-command.data.snapshot-run","role":"button"},
+{"bounds":[1119.0,218.0,111.0,24.0],"description":"~\\AppData\\Local\\Temp\\simulacra-capture-c5d5cb05bf02410ba9573000015dd59d\\Arya Wiratama\\Documents\\Simulacra\\simulacra.db","label":"Open folder","path":"gpui_base::button::Button/settings-row-path.database-open","role":"button"},
+{"bounds":[1119.0,275.0,111.0,24.0],"description":"~\\AppData\\Local\\Temp\\simulacra-capture-c5d5cb05bf02410ba9573000015dd59d\\Arya Wiratama\\Documents\\Simulacra\\media","label":"Open folder","path":"gpui_base::button::Button/settings-row-path.media-open","role":"button"},
+{"bounds":[430.0,418.0,74.0,19.0],"path":"privacy_data/learn-more:backups","role":"link"},
+{"bounds":[430.0,496.0,74.0,19.0],"path":"privacy_data/learn-more:export","role":"link"},
+{"bounds":[430.0,574.0,74.0,19.0],"path":"privacy_data/learn-more:snapshots","role":"link"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsprivacy","role":"link"}
 ], "version": 1}

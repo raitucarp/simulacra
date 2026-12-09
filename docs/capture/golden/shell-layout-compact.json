@@ -1,7 +1,6 @@
 {"elements": [
 {"bounds":[16.0,88.0,32.0,32.0],"description":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
 {"bounds":[130.0,94.0,614.0,36.0],"label":"What's on your mind? (Use [[ to link thoughts, # for topics)...","path":"input/input-state","placeholder":"What's on your mind? (Use [[ to link thoughts, # for topics)...","role":"multiline_text_input","value":""},
-{"bounds":[130.0,553.0,37.0,20.0],"description":"💡 from Baruch de Spinoza, Simone Weil","label":"💡 2","path":"gpui_base::button::Button/reaction-chip-demo_p36-0","role":"button"},
 {"bounds":[675.0,470.0,69.0,20.0],"label":"Previous","path":"gpui_base::button::Button/series-previous-demo_p36","role":"button"},
 {"bounds":[724.0,445.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-demo_p36","role":"button"},
 {"bounds":[724.0,187.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-demo_p38","role":"button"},
@@ -32,5 +31,7 @@
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[470.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[508.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[406.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[372.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

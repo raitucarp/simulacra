@@ -1,0 +1,17 @@
+{"elements": [
+{"bounds":[1289.0,83.0,143.0,126.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[1293.0,87.0,135.0,26.0],"label":"Save a file","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":true},
+{"bounds":[1123.0,83.0,162.0,230.0],"path":"submenu/popup-menu","role":"menu"},
+{"bounds":[1127.0,87.0,154.0,26.0],"label":"Print…","path":"gpui_component::menu::menu_item::MenuItemElement/0#2","role":"menu_item","selected":false},
+{"bounds":[1127.0,115.0,154.0,26.0],"label":"PDF","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[1127.0,143.0,154.0,26.0],"label":"EPUB ebook","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1127.0,171.0,154.0,26.0],"label":"Web page (one file)","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1127.0,199.0,154.0,26.0],"label":"Markdown","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1127.0,227.0,154.0,26.0],"label":"JSON","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1127.0,255.0,154.0,26.0],"label":"CSV table","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[1127.0,283.0,154.0,26.0],"label":"Plain text","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false},
+{"bounds":[1293.0,115.0,135.0,26.0],"label":"Save a folder","path":"gpui_component::menu::menu_item::MenuItemElement/1#2","role":"menu_item","selected":false},
+{"bounds":[1293.0,143.0,135.0,26.0],"label":"Online","path":"gpui_component::menu::menu_item::MenuItemElement/2#2","role":"menu_item","selected":false},
+{"bounds":[1289.0,173.0,143.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/3#2","role":"menu_item","selected":false},
+{"bounds":[1293.0,179.0,135.0,26.0],"label":"Publish again","path":"gpui_component::menu::menu_item::MenuItemElement/4#2","role":"menu_item","selected":false}
+], "version": 1}

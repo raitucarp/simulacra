@@ -1,0 +1,50 @@
+---
+title: Outputs
+description: Where a recipe's result goes, as your posts, a reply, a thread, a collection or a publication, and what each written post keeps.
+icon: Send
+level: comfortable
+illustration: spot/writing
+---
+
+Nothing a recipe makes leaves the bench until you say so. Output nodes are the end of a recipe: each says where its result should go, and <UiLabel>Write outputs</UiLabel> sends them all there at once.
+
+<Screenshot id="alchemy-outputs" alt="An Add to publication node selected, with the publication picked in the sidebar and the run bar's Write outputs button" caption="Each output node says where its result goes." size="md" />
+
+## The outputs
+
+Add them from the <UiLabel>Output</UiLabel> family of the Add menu.
+
+| Output | What it writes |
+|---|---|
+| <UiLabel>New post</UiLabel> | One new post. If the result is longer than one post can hold, it is split into a thread. |
+| <UiLabel>Reply to</UiLabel> | A reply under the post you pick in the sidebar. |
+| <UiLabel>Thread of posts</UiLabel> | A thread, one post for each fragment it takes in. |
+| <UiLabel>Add to collection</UiLabel> | New posts, filed in the collection you pick. |
+| <UiLabel>Add to publication</UiLabel> | New posts, added to the end of the publication you pick. |
+| <UiLabel>Preview</UiLabel> | Nothing. It only shows the result on the bench. |
+
+An output that needs a post, a collection or a publication writes nothing until you pick one. When there is none to pick, the sidebar says so, for example <UiLabel>No publications yet.</UiLabel>
+
+## Write them
+
+The run bar's <UiLabel>Write outputs</UiLabel> button shows how many outputs have something ready. Press it to write them all.
+
+- Every post is written as you, the same as a post you typed yourself.
+- A notice says how many posts were written, and the run bar shows it too.
+- An <UiLabel>Add to publication</UiLabel> output also says how many posts it added to which publication. See [Publications](/docs/guides/publications).
+- An output whose result is empty, or that is still waiting for an agent, writes nothing.
+
+Writing does not change the graph. Press <UiLabel>Write outputs</UiLabel> again and you get a second set of posts, so run a recipe once you are happy with what the <UiLabel>Preview</UiLabel> shows.
+
+## Posts that remember their sources
+
+Each written post links back to the posts its result came from: the posts read by the sources earlier in the recipe, up to 12 of them. Open the post's <UiLabel>References</UiLabel> button to see where its words started: each source is listed there as **Links to:** and the start of the post.
+
+<Callout type="info" title="Answers stay in the graph">
+What agents answer for AI nodes is kept in the graph, not posted to the feed. Only what reaches an output, and only when you press <UiLabel>Write outputs</UiLabel>, becomes a post.
+</Callout>
+
+<NextSteps>
+<NextStep href="/docs/guides/alchemy/sources" />
+<NextStep href="/docs/guides/alchemy/node-kinds" />
+</NextSteps>

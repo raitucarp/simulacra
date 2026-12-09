@@ -27,3 +27,10 @@ pub const ALCHEMY_GALLERY: &str = "alchemy-gallery";
 pub const ALCHEMY_RECIPE: &str = "alchemy-recipe";
 pub const ALCHEMY_NEW_EMPTY: &str = "alchemy-new-empty";
 pub const ALCHEMY_SAVED: &str = "alchemy-saved";
+
+/// Every id above (chained to the catalogue by the capture targets).
+pub const ALCHEMY_IDS: &[&str] = &[
+    ALCHEMY, ALCHEMY_CANVAS, ALCHEMY_NODE, ALCHEMY_GROUP, ALCHEMY_ADD, ALCHEMY_ADD_MATCH, ALCHEMY_SIDEBAR, ALCHEMY_PARAM, ALCHEMY_PICK, ALCHEMY_MUTE,
+    ALCHEMY_BYPASS, ALCHEMY_RUN, ALCHEMY_WRITE, ALCHEMY_ZOOM_IN, ALCHEMY_ZOOM_OUT, ALCHEMY_FIT, ALCHEMY_CLOSE, ALCHEMY_GALLERY, ALCHEMY_RECIPE,
+    ALCHEMY_NEW_EMPTY, ALCHEMY_SAVED,
+];

@@ -15,5 +15,6 @@
 {"bounds":[1148.0,389.0,82.0,24.0],"label":"Scholar","path":"gpui_base::button::Button/settings-row-journey.class-menu","role":"button"},
 {"bounds":[1194.0,334.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-journey.celebrations-switch","role":"switch"},
 {"bounds":[1194.0,220.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-journey.enabled-switch","role":"switch"},
-{"bounds":[1194.0,277.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-journey.xp_toasts-switch","role":"switch"}
+{"bounds":[1194.0,277.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-journey.xp_toasts-switch","role":"switch"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsjourney","role":"link"}
 ], "version": 1}

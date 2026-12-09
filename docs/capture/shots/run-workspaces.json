@@ -1,0 +1,64 @@
+[
+ {
+  "id": "workspaces-tabs",
+  "page": "guides/shell/workspaces.mdx",
+  "subject": "The workspace tabs in the middle of the title bar on the Timeline: Write active with its underline, then Think, Shape, Map, Know and Agents, the chevron and +.",
+  "actions": [
+   {"do": "nav", "tab": "timeline"},
+   {"do": "wait"},
+   {"do": "snapshot", "id": "workspaces-tabs", "of": "element", "target": "workspace-tabs", "padding": 8}
+  ]
+ },
+ {
+  "id": "workspaces-welcome",
+  "page": "guides/shell/workspaces.mdx",
+  "subject": "The Think workspace opened for the first time: its picture, Think, what it is for, a tile for Mind Graph, Arena and Frames, and Start here.",
+  "actions": [
+   {"do": "command", "key": "workspace_think"},
+   {"do": "wait", "ms": 400},
+   {"do": "snapshot", "id": "workspaces-welcome", "of": "element", "target": "workspace-welcome", "padding": 0}
+  ]
+ },
+ {
+  "id": "workspaces-tab-menu",
+  "page": "guides/shell/workspaces.mdx",
+  "subject": "The right-click menu of the Write tab: Rename…, Change icon, Places and Layout, then Duplicate, Reset and Hide; then the Places submenu with every place grouped by workspace and Write's own ticked.",
+  "actions": [
+   {"do": "right_click", "target": "workspace-tab:write"},
+   {"do": "wait", "ms": 300},
+   {"do": "snapshot", "id": "workspaces-tab-menu", "of": "menu", "padding": 12},
+   {"do": "hover", "role": "menu_item", "label": "Places"},
+   {"do": "wait", "ms": 300},
+   {"do": "snapshot", "id": "workspaces-places-menu", "of": "menu", "padding": 12},
+   {"do": "key", "keys": "escape"},
+   {"do": "wait", "ms": 250},
+   {"do": "key", "keys": "escape"}
+  ]
+ },
+ {
+  "id": "workspaces-rename",
+  "page": "guides/shell/workspaces.mdx",
+  "subject": "The Rename workspace dialog on the Write tab, the name typed over as Drafting, with Cancel and Save.",
+  "actions": [
+   {"do": "right_click", "target": "workspace-tab:write"},
+   {"do": "wait", "ms": 300},
+   {"do": "click", "role": "menu_item", "label": "Rename…"},
+   {"do": "wait", "ms": 300},
+   {"do": "key", "keys": "ctrl-a"},
+   {"do": "type", "text": "Drafting"},
+   {"do": "wait", "ms": 200},
+   {"do": "snapshot", "id": "workspaces-rename", "of": "element", "target": "workspace-rename", "padding": 12},
+   {"do": "click", "target": "workspace-rename-cancel"}
+  ]
+ },
+ {
+  "id": "workspaces-new",
+  "page": "guides/shell/workspaces.mdx",
+  "subject": "The whole window after + : a new tab Workspace 1 is active in the title bar, the sidebar lists Write's places, and the centre shows its welcome with the tiles of its places.",
+  "actions": [
+   {"do": "click", "target": "workspace-add"},
+   {"do": "wait", "ms": 500},
+   {"do": "snapshot", "id": "workspaces-new", "of": "window"}
+  ]
+ }
+]

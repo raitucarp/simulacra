@@ -90,5 +90,5 @@ pub(super) fn render_shelf(view: &ShelfView, on_event: &PublishAction, theme: &T
     let empty = view.rows.is_empty().then(|| div().py(theme.spacing_md).text_size(theme.font_size_xs).text_color(theme.text_muted).child(tr(&format!("publish.shelf.empty.{}", view.source.key()))));
     let list = div().id("publish-shelf-list").flex_1().min_h_0().overflow_y_scroll().flex().flex_col().gap(theme.spacing_3xs).children(rows).children(empty);
     let head = div().text_size(theme.font_size_xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_secondary).child(t!("publish.shelf.title").to_string());
-    div().id(dev_ids::PUBLISH_SHELF).size_full().p(theme.spacing_sm).flex().flex_col().gap(theme.spacing_sm).child(head).child(sources(view, on_event, theme)).child(choices(view, on_event, theme)).children(add_all(view, on_event, theme)).child(list)
+    observed(div().id(dev_ids::PUBLISH_SHELF).size_full().p(theme.spacing_sm).flex().flex_col().gap(theme.spacing_sm).child(head).child(sources(view, on_event, theme)).child(choices(view, on_event, theme)).children(add_all(view, on_event, theme)).child(list)) // the developer API crops to it
 }

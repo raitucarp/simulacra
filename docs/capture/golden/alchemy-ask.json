@@ -1,0 +1,8 @@
+{"elements": [
+{"bounds":[76.0,43.0,78.0,24.0],"label":"Graphs","path":"gpui_base::button::Button/alchemy-close","role":"button"},
+{"bounds":[1126.0,43.0,24.0,24.0],"path":"gpui_base::button::Button/alchemy-fit","role":"button"},
+{"bounds":[1158.0,43.0,123.0,24.0],"label":"Ask agents (2)","path":"gpui_base::button::Button/alchemy-run","role":"button"},
+{"bounds":[1289.0,43.0,139.0,24.0],"disabled":true,"label":"Write outputs (0)","path":"gpui_base::button::Button/alchemy-write","role":"button"},
+{"bounds":[1102.0,43.0,24.0,24.0],"path":"gpui_base::button::Button/alchemy-zoom-in","role":"button"},
+{"bounds":[1051.0,43.0,24.0,24.0],"path":"gpui_base::button::Button/alchemy-zoom-out","role":"button"}
+], "version": 1}

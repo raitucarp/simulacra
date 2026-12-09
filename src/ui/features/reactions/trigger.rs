@@ -10,7 +10,7 @@ use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
-const BUTTON_ID_PREFIX: &str = "reaction-add-";
+const BUTTON_ID_PREFIX: &str = crate::ui::dev_ids::POST_REACTION_ADD;
 const POPOVER_ID_PREFIX: &str = "reaction-picker-";
 
 /// The button and, while it is open on this card, the picker.

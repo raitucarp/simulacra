@@ -1,17 +1,19 @@
 {"elements": [
 {"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
-{"bounds":[492.0,541.0,696.0,20.0],"label":"e.g. Metaphysics, Ethics","path":"input/input-state","placeholder":"e.g. Metaphysics, Ethics","role":"text_input","value":""},
+{"bounds":[492.0,390.0,323.0,20.0],"label":"e.g. 260","path":"input/input-state","placeholder":"e.g. 260","role":"text_input","value":""},
 {"bounds":[492.0,673.0,696.0,20.0],"label":"e.g. Foundations","path":"input/input-state#2","placeholder":"e.g. Foundations","role":"text_input","value":""},
-{"bounds":[865.0,390.0,323.0,20.0],"label":"e.g. Public domain, CC BY, all rights reserved…","path":"input/input-state#3","placeholder":"e.g. Public domain, CC BY, all rights reserved…","role":"text_input","value":""},
-{"bounds":[492.0,197.0,323.0,20.0],"label":"Publisher or journal","path":"input/input-state#4","placeholder":"Publisher or journal","role":"text_input","value":""},
-{"bounds":[865.0,197.0,323.0,20.0],"label":"e.g. en","path":"input/input-state#5","placeholder":"e.g. en","role":"text_input","value":""},
-{"bounds":[492.0,128.0,696.0,20.0],"label":"e.g. Demonstrated in Geometrical Order","path":"input/input-state#6","placeholder":"e.g. Demonstrated in Geometrical Order","role":"text_input","value":""},
-{"bounds":[492.0,390.0,323.0,20.0],"label":"e.g. 260","path":"input/input-state#7","placeholder":"e.g. 260","role":"text_input","value":""},
-{"bounds":[492.0,321.0,696.0,20.0],"label":"e.g. 978-0-14-044162-6 · 10.1093/… · https://…","path":"input/input-state#8","placeholder":"e.g. 978-0-14-044162-6 · 10.1093/… · https://…","role":"text_input","value":""},
+{"bounds":[492.0,128.0,696.0,20.0],"label":"e.g. Demonstrated in Geometrical Order","path":"input/input-state#3","placeholder":"e.g. Demonstrated in Geometrical Order","role":"text_input","value":""},
+{"bounds":[865.0,390.0,323.0,20.0],"label":"e.g. Public domain, CC BY, all rights reserved…","path":"input/input-state#4","placeholder":"e.g. Public domain, CC BY, all rights reserved…","role":"text_input","value":""},
+{"bounds":[492.0,541.0,696.0,20.0],"label":"e.g. Metaphysics, Ethics","path":"input/input-state#5","placeholder":"e.g. Metaphysics, Ethics","role":"text_input","value":""},
+{"bounds":[865.0,197.0,323.0,20.0],"label":"e.g. en","path":"input/input-state#6","placeholder":"e.g. en","role":"text_input","value":""},
+{"bounds":[492.0,321.0,696.0,20.0],"label":"e.g. 978-0-14-044162-6 · 10.1093/… · https://…","path":"input/input-state#7","placeholder":"e.g. 978-0-14-044162-6 · 10.1093/… · https://…","role":"text_input","value":""},
+{"bounds":[492.0,197.0,323.0,20.0],"label":"Publisher or journal","path":"input/input-state#8","placeholder":"Publisher or journal","role":"text_input","value":""},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

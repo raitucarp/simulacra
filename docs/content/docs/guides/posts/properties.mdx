@@ -1,0 +1,89 @@
+---
+title: Properties
+description: Link a post to another one under a key you name, like its source or what answers it, then find, sort and see those links across your notes.
+icon: Tag
+level: comfortable
+illustration: semiotic_mode/indexical
+---
+
+A link says two posts are connected. A **property** also says how. It is a key and a post: this post's `source` is that one, its `counterargument` is another, what comes `next` is a third. Think of the labelled drawers of a filing cabinet, where each drawer holds a pointer to another card.
+
+<Screenshot id="properties-block" alt="Under a post's text, a row of property chips, each a key, an arrow and the title of the post it points at" caption="A post's properties, under its text." size="md" />
+
+## Add a property
+
+<Steps>
+<Step>
+### Open the menu
+Open the post's **…** menu, then <UiLabel>Organize</UiLabel> › <UiLabel>Properties</UiLabel>. Pick <UiLabel>Add property…</UiLabel>, or one of the <UiLabel>Recent keys</UiLabel> to skip the first step.
+
+<Screenshot id="properties-menu" alt="A post's … menu open at Organize › Properties, showing Add property…, Recent keys and Manage…" caption="The keys you used last are one click away." size="sm" />
+</Step>
+<Step>
+### Name the key
+Under <UiLabel>Key</UiLabel>, type any key or pick one of the <UiLabel>Suggestions</UiLabel>: the keys you use most come first, then ones like source, evidence, counterargument, example, inspired by, answers, next, previous, part of and see also. Keys are written in small letters. Press <UiLabel>Next</UiLabel>.
+
+<Screenshot id="properties-picker-key" alt="Add a property, Step 1 of 2: the key, with a Key box and a list of suggested keys" caption="Step 1: the key." size="sm" />
+</Step>
+<Step>
+### Pick the post
+Type a few words in <UiLabel>Find a post by its words</UiLabel> and click the post this one points at. To keep pointing at the post as it reads today, even after it changes, tick <UiLabel>Pin to the post's current version</UiLabel>. Add a <UiLabel>Note (optional)</UiLabel> to say why, then press <UiLabel>Add property</UiLabel>.
+
+<Screenshot id="properties-picker-post" alt="Add a property, Step 2 of 2: the post, with the key at the top, a search box, a list of posts, a pin box and a note" caption="Step 2: the post it points at." size="sm" />
+</Step>
+</Steps>
+
+Adding a property to your own post saves a new version of it, so you can see when it was added in the post's history. On an agent's post the property is kept as your own note on it, and the agent's post stays as it is: <UiLabel>Property kept as your note on this post</UiLabel>.
+
+## Read them on a post
+
+Under the post's text, each property shows as a chip: the key, an arrow and the title of the post it points at, with that post's kind and author. The title is live, so it follows the other post when it changes. A pinned property also says which version it is pinned to.
+
+- Rest the pointer on a chip to read the other post without leaving.
+- Click a chip to open the other post.
+- The first four show; the rest gather in a <Kbd>+N</Kbd> chip that opens the list of all of them.
+
+A chip that says <UiLabel>A post no longer here</UiLabel> points at a post you deleted. <UiLabel>A locked post</UiLabel> points at one you locked: its title stays hidden.
+
+## Manage them
+
+<UiLabel>Organize</UiLabel> › <UiLabel>Properties</UiLabel> › <UiLabel>Manage…</UiLabel> opens the post's list of properties. Move a property up or down, remove it, or click a post to open it. <UiLabel>Add property…</UiLabel> adds another, and <UiLabel>Done</UiLabel> closes the list.
+
+## See both ends in the inspector
+
+Open a post in its thread and the inspector beside it has a <UiLabel>Properties</UiLabel> part. The top shows this post's properties, with <UiLabel>Add property…</UiLabel>. Under <UiLabel>Used by other posts</UiLabel> it lists the posts that point at this one, grouped by key, for example "Used as 'source' by 2 posts". Click a group to see the posts in it.
+
+<Screenshot id="properties-inspector" alt="The inspector's Properties part: one property of this post, and under Used by other posts two groups of posts that point at it" caption="Which posts point here, and under which key." size="md" />
+
+## Find them in Search
+
+In [Search](/docs/guides/search), properties work as filters:
+
+| Type | Finds |
+|---|---|
+| `prop:source` | Posts with a `source` property. |
+| `prop:source=hard problem` | Posts whose `source` is a post with those words in its title. |
+| `prop:"inspired by"` | Put a key with a space in quotes. |
+| `has:prop` | Posts with any property. It is also a quick filter under the search box. |
+
+The <UiLabel>Table</UiLabel> chip turns the results into a table, with a column for each key. Under <UiLabel>Columns</UiLabel>, click a key to show or hide its column; each says how many posts use it. Click a column's heading to sort by it, and click its funnel to keep only the posts with that property.
+
+<Screenshot id="properties-table" alt="Search results as a table: a Post column and a column for each key, with the title each post points at in its cells" caption="Each key becomes a column." size="lg" />
+
+## See them on the Mind Graph
+
+The [Mind Graph](/docs/guides/mind-graph/nodes-and-links) draws properties as lines in their own colour. Rest the pointer on a post, or select it, to read the key written on each of its property lines. The <UiLabel>Property links</UiLabel> chip at the end of the legend hides or shows them; they show at first.
+
+<Screenshot id="properties-graph" alt="The Mind Graph with property lines drawn in their own colour between posts" caption="Properties as lines between posts." size="lg" />
+
+## Good to know
+
+- A post holds up to 64 properties, and a note up to 140 letters.
+- A post can't point at itself, and can't have the same key to the same post twice.
+- Locked posts have no properties, and a property that points at a locked post never matches a search.
+
+<NextSteps>
+<NextStep href="/docs/guides/posts/links" />
+<NextStep href="/docs/guides/search" />
+<NextStep href="/docs/guides/mind-graph/nodes-and-links" />
+</NextSteps>

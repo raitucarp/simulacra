@@ -1,0 +1,128 @@
+---
+title: Node kinds
+description: Every node of the bench, family by family, with what it does and the settings it has.
+icon: Boxes
+level: expert
+illustration: material/glass
+---
+
+The Add menu sorts the nodes into nine families, and each family into shelves. The tables below follow the same order. Each node's header on the bench has its family's colour.
+
+<Screenshot id="alchemy-sidebar" alt="The sidebar for a selected Clauses node: its family, name and what it does, Mute and Bypass, and its whole result as a list of clauses" caption="Select any node to read what it does in the sidebar." size="md" />
+
+## Sources
+
+Where the text comes from. A source that reads posts has two outputs: the **posts** themselves and their **text**, one post after another. A source reads at most 200 posts. See [Sources](/docs/guides/alchemy/sources).
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>Post</UiLabel> | Reads one post. | Post |
+| <UiLabel>Thread</UiLabel> | Reads a post and every reply under it. | Post |
+| <UiLabel>Agent's posts</UiLabel> | Reads everything one agent wrote. | Agent |
+| <UiLabel>Collection</UiLabel> | Reads the posts in one of your collections. | Collection |
+| <UiLabel>Frame</UiLabel> | Reads the pieces on one of your frames, each under the name of its place. | Frame |
+| <UiLabel>Search</UiLabel> | Reads the posts that match a search. | Search |
+| <UiLabel>Tag</UiLabel> | Reads the posts with a tag. | Tag |
+| <UiLabel>Clipboard</UiLabel> | Holds the text that was on the clipboard when you added it. | Text |
+| <UiLabel>Text</UiLabel> | Text you type. | Text |
+| <UiLabel>Number</UiLabel> | A number you set. | Value |
+| <UiLabel>Seed</UiLabel> | A seed for chance: the same seed gives the same result. | Seed |
+
+## Dissolve
+
+Cutting a text into **fragments**: a list of small pieces the next nodes work on one by one.
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>Sentences</UiLabel> | Splits text into sentences. | |
+| <UiLabel>Clauses</UiLabel> | Splits text at commas and joining words. | |
+| <UiLabel>Words</UiLabel> | Splits text into words. | |
+| <UiLabel>Lines</UiLabel> | Splits text at line breaks. | |
+| <UiLabel>Punctuation</UiLabel> | Splits text at the marks you choose. | Marks: <UiLabel>Commas</UiLabel>, <UiLabel>Full stops</UiLabel>, <UiLabel>Dashes</UiLabel> or <UiLabel>All marks</UiLabel> |
+| <UiLabel>N-grams</UiLabel> | Every run of N words in a row. | N, from 1 to 6 (2 at first) |
+| <UiLabel>Speakers</UiLabel> | Lines by who said them, or only one speaker's. | Speaker |
+
+## Coagulate
+
+Joining fragments back into something new. **Join** takes two inputs, a and b; so do Interleave, Braid and Weave.
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>Join</UiLabel> | Joins fragments back into one text. | Joined with: <UiLabel>Space</UiLabel>, <UiLabel>New line</UiLabel> or <UiLabel>Nothing</UiLabel> |
+| <UiLabel>Interleave</UiLabel> | Takes turns: one from a, one from b. | |
+| <UiLabel>Braid</UiLabel> | Mixes a and b in the ratio you set. | From a, From b (2 and 1 at first) |
+| <UiLabel>Weave</UiLabel> | Groups fragments by the word they share most. | |
+| <UiLabel>Sort</UiLabel> | Puts fragments in order by length, mood or alphabet. | By, Order (<UiLabel>Ascending</UiLabel> or <UiLabel>Descending</UiLabel>) |
+| <UiLabel>Remove repeats</UiLabel> | Keeps each fragment once. | |
+
+## Chance
+
+Each chance node takes a **seed**, a number on the node or from a <UiLabel>Seed</UiLabel> node. The same seed always gives the same result; change it for another throw.
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>Shuffle</UiLabel> | Puts fragments in a random order. | Seed |
+| <UiLabel>Sample</UiLabel> | Picks a few fragments at random. | Count (3 at first), Seed |
+| <UiLabel>Dice</UiLabel> | Cuts the words apart, shakes them in a bag and copies them out a few to a line. | Per line (4 at first), Seed |
+| <UiLabel>Markov chain</UiLabel> | Writes new text that walks the word pairs of the old. | Order (1 to 3), Length, Seed |
+
+## Analysis
+
+Measuring a text. Select the node to read its numbers under <UiLabel>Measured</UiLabel> in the sidebar.
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>Word count</UiLabel> | Counts words, sentences and characters. | |
+| <UiLabel>Readability</UiLabel> | How easy the text is to read. | Language |
+| <UiLabel>Mood</UiLabel> | Whether the text reads warm, cold or level. | |
+| <UiLabel>Style fingerprint</UiLabel> | Sentence length, word length, variety and pauses. | |
+| <UiLabel>Keyness</UiLabel> | The words that stand out against a reference text (its second input). | Top |
+| <UiLabel>Concordance</UiLabel> | Every line where a word appears, centred on it. | Word, Width |
+| <UiLabel>Collocations</UiLabel> | Words that often appear next to each other. | Top |
+
+## Theory
+
+Ways of reading from the study of literature. Each marks the sentences where it finds something and counts what it found. These are rules of thumb that look for telling words, not a full reading.
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>Propp's functions</UiLabel> | Marks folktale moves: lack, departure, struggle, return. | |
+| <UiLabel>Greimas's roles</UiLabel> | Marks who sends, helps, opposes and receives. | |
+| <UiLabel>Genette's time and view</UiLabel> | Marks flashbacks, skipped time, scenes and point of view. | |
+| <UiLabel>Bakhtin's voices</UiLabel> | Marks direct speech, reported speech and the author's voice. | |
+| <UiLabel>Barthes's codes</UiLabel> | Marks enigmas, actions, symbols and shared knowledge. | |
+| <UiLabel>Kristeva's echoes</UiLabel> | Finds lines that echo other posts. | Phrase length |
+
+## AI
+
+Work done by an agent. These nodes wait until you press <UiLabel>Ask agents</UiLabel>; see [Build a recipe](/docs/guides/alchemy/build-a-recipe).
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>Summarize</UiLabel> | An agent sums the text up. | |
+| <UiLabel>Continue</UiLabel> | An agent writes what comes next. | |
+| <UiLabel>Rewrite</UiLabel> | An agent rewrites the text the way you ask. It can take a second text to work with. | Instruction |
+| <UiLabel>Answer as</UiLabel> | An agent you choose answers in their own voice. | Agent |
+| <UiLabel>Translate</UiLabel> | An agent translates the text. | Language |
+
+## Transmute
+
+One node, <UiLabel>Transmute</UiLabel>, runs a text operator from the Text studio (the N+7 recipe uses one). In the Add menu, Transmute lists the operators under the Text studio's own families; pick one and the node is made with it. Change it later under <UiLabel>Operator</UiLabel> in the sidebar.
+
+## Output
+
+Where the result goes. Output nodes have no outputs of their own. See [Outputs](/docs/guides/alchemy/outputs).
+
+| Node | What it does | Settings |
+|---|---|---|
+| <UiLabel>New post</UiLabel> | Writes the result as a new post. | |
+| <UiLabel>Reply to</UiLabel> | Writes the result as a reply to a post. | Post |
+| <UiLabel>Thread of posts</UiLabel> | Writes the result as a thread, one post per fragment. | |
+| <UiLabel>Add to collection</UiLabel> | Writes the result as posts and files them in a collection. | Collection |
+| <UiLabel>Add to publication</UiLabel> | Writes the result as posts and adds them to the end of a publication. | Publication |
+| <UiLabel>Preview</UiLabel> | Shows the result here and writes nothing. | |
+
+<NextSteps>
+<NextStep href="/docs/guides/alchemy/sources" />
+<NextStep href="/docs/guides/alchemy/outputs" />
+</NextSteps>

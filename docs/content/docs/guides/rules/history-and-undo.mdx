@@ -1,0 +1,48 @@
+---
+title: History and undo
+description: See everything your rules did, and take back a run you did not want.
+icon: RotateCcw
+level: beginner
+illustration: empty/no_rule_runs
+---
+
+Every time a rule does something, it is written down. You can look back at what happened, and undo it.
+
+## When a rule runs
+
+A short notice appears: "Rule ran: …" with <UiLabel>Undo</UiLabel>. When several rules run at once, the notice gives the count. Click it to open History.
+
+<Screenshot id="rules-toast" alt="A notice in the corner: Rule ran, the rule's sentence, and an Undo button" caption="Undo is right there, in case it was not what you wanted." size="sm" />
+
+To stop these notices, turn off **Settings › Notifications › Rule runs** ([Notifications](/docs/guides/settings/notifications)). The rules keep running.
+
+## The History tab
+
+Open **Rules › History**. Each line shows:
+
+1. When it ran.
+2. The rule, as its sentence.
+3. What it did, and how many actions could not be done (for example, the post was gone).
+4. The post it ran on. Click it to open the post.
+5. <UiLabel>Undo</UiLabel>, while there is something to take back.
+
+<Screenshot id="rules-history" alt="The History tab: runs with their time, the rule, what it did, the post, and Undo on the newest" caption="Newest first." />
+
+## What Undo takes back
+
+| The rule… | Undo… |
+|---|---|
+| wrote a post or reply | deletes it |
+| added a tag | restores the text before the tag |
+| marked a state or garden stage | puts back the one before |
+| marked a question answered | opens it again |
+| filed a post in a collection | takes it out again |
+| added to a series · archived | takes it out · brings it back |
+
+Asking an agent and notices cannot be undone: a reply the agent wrote stays, and you can delete it like any post.
+
+Undoing never sets off other rules.
+
+<NextSteps>
+<NextStep href="/docs/guides/rules/limits-and-safety" />
+</NextSteps>

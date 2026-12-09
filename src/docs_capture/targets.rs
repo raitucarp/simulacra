@@ -8,7 +8,7 @@ use crate::ui::features::command_palette::CommandId;
 use crate::ui::features::settings::SettingsTab;
 
 /// Ids the kit gives its own controls, and ids the shell builds from data.
-const KIT_IDS: &[&str] = &["popup-menu", "items", "submenu", "input", "notification", "inspector-mode-menu"];
+const KIT_IDS: &[&str] = &["popup-menu", "items", "submenu", "input", "input-state", "notification", "inspector-mode-menu"];
 /// The words of the interface and of the demo data.
 const ENGLISH: &str = include_str!("../../locales/en.yml");
 const DATA: &[&str] = &[
@@ -25,7 +25,7 @@ const DATA: &[&str] = &[
 /// kit's.
 fn is_known(segment: &str) -> bool {
     let completes = |id: &str| segment.strip_prefix(id).is_some_and(|rest| id.ends_with('-') || rest.is_empty() || rest.starts_with([':', '-']));
-    dev_ids::ALL.iter().chain(dev_ids::CONJURE_IDS).any(|id| completes(id)) || KIT_IDS.contains(&segment)
+    dev_ids::ALL.iter().chain(dev_ids::CONJURE_IDS).chain(dev_ids::CANVAS_IDS).chain(dev_ids::ALCHEMY_IDS).any(|id| completes(id)) || KIT_IDS.contains(&segment)
 }
 
 /// Whether every segment of `selector` is known.

@@ -4,6 +4,7 @@
 use super::inspector::InspectorContext;
 use crate::domain::rules::title_of;
 use crate::domain::Post;
+use crate::ui::components::DevId;
 use crate::ui::features::data::DataEvent;
 use crate::ui::features::rules::sentence::{action, names_of};
 use crate::ui::icons::LucideIcon;
@@ -16,7 +17,7 @@ const RECENT_RUNS: usize = 3;
 const RULE_ID_PREFIX: &str = "inspector-rule-";
 
 /// The section of the focused `post`; `None` while no rule watches it or ran on it.
-pub(super) fn render_rules(ctx: &InspectorContext<'_>, post: &Post) -> Option<Div> {
+pub(super) fn render_rules(ctx: &InspectorContext<'_>, post: &Post) -> Option<impl IntoElement> {
     let source = ctx.callbacks.data.as_ref()?;
     let (state, theme) = (ctx.state, ctx.theme);
     let names = names_of(state);
@@ -37,5 +38,5 @@ pub(super) fn render_rules(ctx: &InspectorContext<'_>, post: &Post) -> Option<Di
         let line = format!("{} · {did}", crate::ui::format::date_time(run.at));
         div().px(theme.spacing_xs).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(line)
     });
-    Some(div().mx(theme.panel_padding).my(theme.spacing_sm).flex().flex_col().gap(theme.spacing_3xs).child(heading).children(rules).children(runs))
+    Some(div().dev_id(crate::ui::dev_ids::RULE_INSPECTOR).mx(theme.panel_padding).my(theme.spacing_sm).flex().flex_col().gap(theme.spacing_3xs).child(heading).children(rules).children(runs))
 }

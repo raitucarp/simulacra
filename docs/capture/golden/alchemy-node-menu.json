@@ -1,0 +1,9 @@
+{"elements": [
+{"bounds":[602.0,488.0,128.0,154.0],"path":"alchemy-add/popup-menu","role":"menu"},
+{"bounds":[606.0,492.0,120.0,26.0],"label":"Mute","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[606.0,520.0,120.0,26.0],"label":"Bypass","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[606.0,548.0,120.0,26.0],"label":"Duplicate","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[606.0,576.0,120.0,26.0],"label":"Group","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[602.0,606.0,128.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[606.0,612.0,120.0,26.0],"path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false}
+], "version": 1}

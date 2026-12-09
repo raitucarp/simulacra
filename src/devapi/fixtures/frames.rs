@@ -20,6 +20,8 @@ pub const SEMINAR: &str = "demo_frame_seminar";
 
 const NETWORK: &str = "net_philosophy";
 const AUTHOR: &str = "user_main";
+/// The published post the week board links (a scheduled one would stay off the board).
+const LINKED: &str = "demo_p26";
 
 /// Each frame: its id, its tool, its question and how many hours ago it was started.
 const FRAMES: [(&str, ToolKey, &str, i64); 5] = [
@@ -142,7 +144,7 @@ fn week(state: &mut AppState, mut pen: Pen, now: Timestamp) -> Result<()> {
     pen.write(at(Quadrant::BottomRight), "Re-sort the reading log by colour")?;
     let frame = pen.publish(state)?;
     let later = |minutes: i64| now - (4 * 60 - minutes).minutes();
-    crate::time::with_now(later(0), || state.link_piece(&frame, &PostId::new("demo_x07"), at(Quadrant::TopRight)))?;
+    crate::time::with_now(later(0), || state.link_piece(&frame, &PostId::new(LINKED), at(Quadrant::TopRight)))?;
     crate::time::with_now(later(20), || state.move_piece(&frame, &notes, at(Quadrant::TopRight)))?;
     crate::time::with_now(later(40), || state.move_piece(&frame, &curley, at(Quadrant::BottomLeft)))
 }

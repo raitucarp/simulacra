@@ -11,10 +11,10 @@
 {"bounds":[723.0,415.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-post_2","role":"button"},
 {"bounds":[484.0,543.0,31.0,20.0],"description":"References","label":"1","path":"gpui_base::button::Button/refs-btn-post_2","role":"button"},
 {"bounds":[603.0,543.0,20.0,20.0],"description":"Add a reaction","path":"gpui_base::button::Button/reaction-add-post_2","role":"button"},
-{"bounds":[723.0,793.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-post_7e54d5020fa1407f9dd4b60a792a36f4","role":"button"},
-{"bounds":[723.0,604.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-post_eb9216bb92b446b5b5349a92e96de5ef","role":"button"},
-{"bounds":[462.0,744.0,31.0,20.0],"description":"References","label":"1","path":"gpui_base::button::Button/refs-btn-post_eb9216bb92b446b5b5349a92e96de5ef","role":"button"},
-{"bounds":[581.0,744.0,20.0,20.0],"description":"Add a reaction","path":"gpui_base::button::Button/reaction-add-post_eb9216bb92b446b5b5349a92e96de5ef","role":"button"},
+{"bounds":[723.0,792.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-post_93bbbd5740d3495e9c2954b86252e6e8","role":"button"},
+{"bounds":[723.0,592.0,20.0,20.0],"description":"More actions","path":"gpui_base::button::Button/post-overflow-btn-post_afcb3c26c36e4dac9f3909174c7c9fcb","role":"button"},
+{"bounds":[462.0,743.0,31.0,20.0],"description":"References","label":"1","path":"gpui_base::button::Button/refs-btn-post_afcb3c26c36e4dac9f3909174c7c9fcb","role":"button"},
+{"bounds":[581.0,743.0,20.0,20.0],"description":"Add a reaction","path":"gpui_base::button::Button/reaction-add-post_afcb3c26c36e4dac9f3909174c7c9fcb","role":"button"},
 {"bounds":[394.0,138.0,24.0,24.0],"description":"Bold (Ctrl+B)","path":"gpui_base::button::Button/composer-format-inline-bold","role":"button"},
 {"bounds":[490.0,138.0,24.0,24.0],"description":"Code (Ctrl+E)","path":"gpui_base::button::Button/composer-format-inline-code","role":"button"},
 {"bounds":[426.0,138.0,24.0,24.0],"description":"Italic (Ctrl+I)","path":"gpui_base::button::Button/composer-format-inline-italic","role":"button"},
@@ -34,5 +34,7 @@
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

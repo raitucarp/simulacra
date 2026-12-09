@@ -87,6 +87,12 @@ second number and fixes alone raise the third.
   whole panel on one topic, or roll one at random with no AI key. See
   [Agent from a description](https://simulacra.raitucarp.name/docs/guides/agents/describe-an-agent).
 
+### Fixed
+
+- **A frame opened from the Frames screen shows its board:** the board and the inspector now
+  appear in place of the list, instead of an empty window, until you go Back.
+- **Publication cards are read aloud by their title** to screen readers.
+
 ## [0.4.1] - 2026-12-05
 
 ### Added

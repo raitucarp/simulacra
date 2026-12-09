@@ -57,7 +57,7 @@ fn render_tab(ws: &Workspace, is_active: bool, can_hide: bool, on: &WorkspaceHan
     let command = ws.is_builtin().then(|| ws.kind.command());
     let tip = label.clone();
     div()
-        .id(dev_ids::item(dev_ids::WORKSPACE_TAB, &ws.id))
+        .dev_id(dev_ids::item(dev_ids::WORKSPACE_TAB, &ws.id))
         .relative()
         .flex_none()
         .flex()

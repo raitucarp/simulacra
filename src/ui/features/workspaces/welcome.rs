@@ -21,7 +21,7 @@ fn place_tile(key: &'static str, index: usize, on: &WorkspaceHandler, theme: &Th
     let place = place_by_key(key)?;
     let (on, hover_bg) = (on.clone(), theme.hover_bg);
     let tile = div()
-        .id(dev_ids::item(dev_ids::WORKSPACE_PLACE, key))
+        .dev_id(dev_ids::item(dev_ids::WORKSPACE_PLACE, key))
         .w(theme.workspace_tile_width)
         .flex()
         .items_center()

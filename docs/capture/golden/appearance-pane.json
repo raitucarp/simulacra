@@ -7,5 +7,6 @@
 {"bounds":[1073.0,614.0,157.0,24.0],"label":"Simulacra Midnight","path":"gpui_base::button::Button/appearance-preferred-dark","role":"button"},
 {"bounds":[1106.0,650.0,124.0,24.0],"label":"Graphite Light","path":"gpui_base::button::Button/appearance-preferred-light","role":"button"},
 {"bounds":[1194.0,386.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-appearance.guides-switch","role":"switch"},
-{"bounds":[1194.0,277.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-appearance.reduced_motion-switch","role":"switch"}
+{"bounds":[1194.0,277.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-appearance.reduced_motion-switch","role":"switch"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsappearance","role":"link"}
 ], "version": 1}

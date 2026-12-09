@@ -13,11 +13,14 @@
 {"bounds":[675.0,43.0,32.0,32.0],"description":"New note","path":"gpui_base::button::Button/new_note","role":"button"},
 {"bounds":[600.0,47.0,71.0,24.0],"description":"Newest conversations first. Click to rank For you by what you write, answer and like.","label":"Latest","path":"gpui_base::button::Button/stream-order","role":"button"},
 {"bounds":[700.0,138.0,43.0,24.0],"disabled":true,"label":"Post","path":"gpui_base::button::Button/submit-post-btn","role":"button"},
+{"bounds":[462.0,642.0,74.0,19.0],"path":"resizable-panel-0/learn-more:timeline","role":"link"},
 {"bounds":[1358.0,49.0,66.0,20.0],"description":"Show as cards","label":"View","path":"gpui_base::button::Button/inspector-mode-menu","role":"button"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

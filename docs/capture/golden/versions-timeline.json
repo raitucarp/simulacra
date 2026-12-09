@@ -1,0 +1,11 @@
+{"elements": [
+{"bounds":[685.0,356.0,20.0,20.0],"description":"Compare with this version","path":"gpui_base::button::Button/data-history-compare-1","role":"button"},
+{"bounds":[685.0,402.0,20.0,20.0],"description":"Compare with this version","path":"gpui_base::button::Button/data-history-compare-2","role":"button"},
+{"bounds":[685.0,448.0,20.0,20.0],"description":"Compare with this version","path":"gpui_base::button::Button/data-history-compare-3","role":"button"},
+{"bounds":[1096.0,279.0,37.0,20.0],"label":"Inline","path":"gpui_base::button::Button/versions-diff-mode:inline","role":"button"},
+{"bounds":[1135.0,279.0,72.0,20.0],"label":"Side by side","path":"gpui_base::button::Button/versions-diff-mode:side_by_side","role":"button"},
+{"bounds":[1021.0,213.0,192.0,24.0],"label":"Ask an agent for the note","path":"gpui_base::button::Button/versions-draft-note","role":"button"},
+{"bounds":[1021.0,239.0,187.0,24.0],"label":"Restore as a new version","path":"gpui_base::button::Button/versions-restore","role":"button"},
+{"bounds":[463.0,154.0,375.0,26.0],"label":"Stream","path":"versions-root/versions-tab:stream","role":"tab","selected":false},
+{"bounds":[840.0,153.0,377.0,28.0],"label":"Timeline","path":"versions-root/versions-tab:timeline","role":"tab","selected":true}
+], "version": 1}

@@ -1,0 +1,11 @@
+{"elements": [
+{"bounds":[1272.0,70.0,157.0,207.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[1276.0,74.0,149.0,26.0],"label":"Show everything","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[1276.0,102.0,149.0,26.0],"label":"Show the selection","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[1272.0,132.0,157.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1276.0,138.0,149.0,23.0],"label":"Show","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1276.0,163.0,149.0,26.0],"checked":true,"label":"Shelf","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1276.0,191.0,149.0,26.0],"checked":true,"label":"Minimap","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1276.0,219.0,149.0,26.0],"label":"Outline of groups","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[1276.0,247.0,149.0,26.0],"checked":true,"label":"Snap to grid","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false}
+], "version": 1}

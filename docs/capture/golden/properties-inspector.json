@@ -1,0 +1,4 @@
+{"elements": [
+{"bounds":[1287.0,379.0,104.0,20.0],"label":"Add property…","path":"gpui_base::button::Button/inspector-property-add","role":"button"},
+{"bounds":[1395.0,379.0,20.0,20.0],"description":"Manage…","path":"gpui_base::button::Button/inspector-property-manage","role":"button"}
+], "version": 1}

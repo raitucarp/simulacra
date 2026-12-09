@@ -209,7 +209,7 @@
    {
     "do": "click",
     "x": 1167,
-    "y": 492
+    "y": 548
    },
    {
     "do": "type",
@@ -231,9 +231,7 @@
    },
    {
     "do": "click",
-    "role": "button",
-    "label": "Retract",
-    "index": 1
+    "target": "data-correction-send"
    },
    {
     "do": "wait",

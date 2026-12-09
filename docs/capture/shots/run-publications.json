@@ -10,7 +10,7 @@
     "subject": "The Arrange screen of Reading slowly: the top bar (back, picture, title, Template: Book, Details, Publish), the line \"Since 1.0.0: 1 added, 0 taken out, 0 edited. Next: 1.1.0.\", then the Shelf, the Chain (an epigraph, two numbered parts with their chapters, a separator and an interlude) and the Preview as printed pages; then the template cards; then the details sheet; then the Shelf searching for \"attention\"; then the Publish menu at Save a file; then the Preview as an ebook.",
     "actions": [
       {"do": "nav", "tab": "publications"},
-      {"do": "click", "text": "Reading slowly"},
+      {"do": "click", "label": "Reading slowly"},
       {"do": "wait"},
       {"do": "snapshot", "id": "publish-arrange", "of": "element", "target": "publish-root", "padding": 0},
       {"do": "click", "target": "publish-templates"},
@@ -22,7 +22,7 @@
       {"do": "snapshot", "id": "publish-details", "of": "element", "target": "publish-meta-sheet", "padding": 0},
       {"do": "click", "target": "publish-meta"},
       {"do": "click", "target": "publish-shelf-source:search"},
-      {"do": "click", "target": "publish-shelf/input"},
+      {"do": "click", "target": "publish-shelf/input-state"},
       {"do": "type", "text": "attention"},
       {"do": "wait", "ms": 300},
       {"do": "snapshot", "id": "publish-shelf", "of": "element", "target": "publish-shelf", "padding": 0},

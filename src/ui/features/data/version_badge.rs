@@ -5,6 +5,7 @@
 use super::events::DataEvent;
 use super::post_menu::DataControls;
 use super::text::tr;
+use crate::ui::components::DevId;
 use crate::domain::data::history::SemVer;
 use crate::theme::ThemeTokens;
 use crate::ui::dev_ids;
@@ -42,7 +43,7 @@ pub fn render_version_badge(controls: &DataControls, theme: &ThemeTokens) -> Opt
     let tooltip = changelog_text(controls);
     let hover = theme.text_secondary;
     let badge = div()
-        .id(dev_ids::item(dev_ids::POST_VERSION_BADGE, post.as_str()))
+        .dev_id(dev_ids::item(dev_ids::POST_VERSION_BADGE, post.as_str()))
         .flex_none()
         .flex()
         .items_center()

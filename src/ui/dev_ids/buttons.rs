@@ -46,3 +46,6 @@ pub const LEARNING_LOCUS_POST: &str = "learning-locus-post";
 pub const LEARNING_WALK_END: &str = "learning-walk-end";
 pub const LEARNING_WALK_REVEAL: &str = "learning-walk-reveal";
 pub const LEARNING_TUTOR_SEND: &str = "learning-tutor-send";
+/// A post's "add a reaction" button (`reaction-add-<post>`), and the Retract button of the sheet.
+pub const POST_REACTION_ADD: &str = "reaction-add-";
+pub const DATA_CORRECTION_SEND: &str = "data-correction-send";

@@ -42,7 +42,7 @@
     "actions": [
       {"do": "reveal", "post": "demo_p03"},
       {"do": "wait"},
-      {"do": "snapshot", "id": "versions-badge", "of": "element", "target": "post-item-demo_p03", "padding": 8}
+      {"do": "snapshot", "id": "versions-badge", "of": "element", "target": "post-item-demo_p03", "index": 1, "padding": 8}
     ]},
   {"id": "versions-settings", "page": "guides/versions/immutable-posts.mdx", "fixture": "demo",
     "subject": "Settings › Reading & Writing scrolled to the VERSIONS card: Immutable posts and Agents revise their own posts, both off.",

@@ -8,7 +8,7 @@ use crate::ui::features::command_palette::CommandId;
 use crate::ui::features::settings::SettingsTab;
 
 /// Ids the kit gives its own controls, and ids the shell builds from data.
-const KIT_IDS: &[&str] = &["popup-menu", "items", "submenu", "input", "notification", "inspector-mode-menu"];
+const KIT_IDS: &[&str] = &["popup-menu", "items", "submenu", "input", "input-state", "notification", "inspector-mode-menu"];
 /// The words of the interface and of the demo data.
 const ENGLISH: &str = include_str!("../../locales/en.yml");
 const DATA: &[&str] = &[

@@ -72,7 +72,7 @@
       { "do": "click", "target": "frames-row:demo_frame_week" },
       { "do": "wait" },
       { "do": "snapshot", "id": "frames-board", "of": "window" },
-      { "do": "click", "target": "frame-piece-menu:demo_x07" },
+      { "do": "click", "target": "frame-piece-menu:demo_p26" },
       { "do": "wait", "ms": 300 },
       { "do": "snapshot", "id": "frames-piece-menu", "of": "menu", "padding": 12 },
       { "do": "key", "keys": "escape" },

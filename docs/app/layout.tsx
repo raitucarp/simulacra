@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   // Large picture previews and full snippets in search results. Indexing is the default, so the
   // 404 page's own "noindex" is the only indexing rule a page carries.
   robots: { 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+  // Proves to Google Search Console that this site is the project's own.
+  verification: { google: '2_6hQuvSZuAHmbYyZrCjduFD2jrhFmLj8uvMzaUAfzk' },
   openGraph: {
     type: 'website',
     siteName,

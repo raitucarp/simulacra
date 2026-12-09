@@ -4,7 +4,7 @@
 
 use super::binder::Binder;
 use super::view::AppView;
-use crate::domain::packs::{builtin_downloadable_packs, is_built_in, CLASSIC_PACK_ID};
+use crate::domain::packs::{builtin_downloadable_packs, is_built_in, is_newer_version, CLASSIC_PACK_ID};
 use crate::ui::features::settings::{DownloadableView, IllustrationPacksProps, PackCardView};
 use crate::ui::illustration::pack::{active_pack_id, available_packs, configure_packs, coverage, set_active_pack, RasterPack};
 use crate::ui::illustration::IllustrationKind;
@@ -62,12 +62,14 @@ fn cards() -> Vec<PackCardView> {
 
 /// Every pack offered for download, marked when already installed.
 fn downloadable() -> Vec<DownloadableView> {
-    let installed: Vec<String> = available_packs().iter().map(|pack| pack.id().to_string()).collect();
+    let installed: Vec<(String, String)> = available_packs().iter().map(|pack| (pack.id().to_string(), pack.manifest.version.clone())).collect();
     builtin_downloadable_packs()
         .into_iter()
         .map(|pack| {
             let (name, description) = labels(&pack.id, &pack.name, &pack.description);
-            DownloadableView { installed: installed.contains(&pack.id), id: pack.id, name, description, version: pack.version, bytes: pack.bytes }
+            let have = installed.iter().find(|(id, _)| *id == pack.id).map(|(_, version)| version.as_str());
+            let update = have.is_some_and(|version| is_newer_version(&pack.version, version));
+            DownloadableView { installed: have.is_some() && !update, update, id: pack.id, name, description, version: pack.version, bytes: pack.bytes }
         })
         .collect()
 }

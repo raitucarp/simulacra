@@ -22,7 +22,7 @@ mod manifest;
 pub mod tint;
 
 pub use checksum::{sha256_hex, sha256_integrity};
-pub use downloadable::{builtin_downloadable_packs, parse_downloadable, DownloadablePack, DOWNLOADABLE_JSON};
+pub use downloadable::{builtin_downloadable_packs, is_newer_version, parse_downloadable, DownloadablePack, DOWNLOADABLE_JSON};
 pub use error::{PackError, PackRule};
 pub use keys::{asset_path_of_key, is_layered_key, is_new_art_key, is_safe_file, is_safe_id, is_safe_key, key_of_asset_path, NEW_ART_PREFIXES};
 pub use manifest::{PackFile, PackManifest, MAX_FILES, MAX_FILE_BYTES, MAX_PACK_BYTES};

@@ -5,10 +5,46 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
-## [Unreleased]
+## [0.5.0] - 2026-12-09
 
 ### Added
 
+- **Workspaces: tabs in the title bar.** Write, Think, Shape, Map, Know, Agents, Publish and
+  Automate each gather the places for one kind of work, so the sidebar lists only what you need
+  now. Switch with a click or Ctrl+Alt+1 to 8. Right-click a tab to rename it, change its icon,
+  pick its places or set its columns, from sidebar and side panel to icons only; add a workspace
+  of your own with +. See [Workspaces](https://simulacra.raitucarp.name/docs/guides/shell/workspaces).
+- **Frames: think it through with 25 thinking tools.** Pick a tool from New > Think it through…,
+  the palette, or a post's menu (Think with AI > Decide, Solve, See the system or Say it clearly),
+  and work the question on a board where every piece is a short post. Grids (Eisenhower,
+  impact–effort, hard choice, speed or quality, Cynefin), ladders (inference, abstraction, iceberg,
+  Minto pyramid, second-order thinking), step flows (productive thinking, inversion,
+  situation–behaviour–impact, OODA loop, settling a conflict), trees (issue tree, fishbone, first
+  principles with its five whys), maps (connection circles, balancing and reinforcing loops,
+  concept maps) and views (six thinking hats, decision matrix, Zwicky box). Write a piece in any
+  box, add a post you already have, move pieces between boxes, turn a "Do it" piece into a to-do,
+  or ask agents to fill a box in. A Frames place in the Think workspace lists your frames, and
+  each board keeps a version every time it changes. See [Frames](https://simulacra.raitucarp.name/docs/guides/frames).
+- **Rules: posts that do small jobs for you.** A rule is a short sentence, "when something happens
+  to a post, do this", that then runs by itself: mark an answered question done, file posts you
+  tag #draft, ask an agent when nobody replies for three days, set yourself a reminder, post a
+  weekly review prompt, and more. Start from eight ready-made recipes or build your own from
+  buttons on the new Rules screen, see what a rule would do with Try it, and take back anything a
+  rule did from History. A rule can watch a single post from its … menu; ⚡ on a post lists the
+  rules watching it, and Pause all on this post stops them at once. Rules turn up in Search and
+  can be quoted or filed in a collection. See [Rules](https://simulacra.raitucarp.name/docs/guides/rules).
+- **Canvas: a board to lay your thinking out.** Place posts, sticky notes and frames on a board as
+  cards, gather them in coloured groups and draw lines between them that say how they connect:
+  supports, contradicts, answers, or words of your own. Posts that point to each other through a
+  property are joined by a dotted line by themselves. Start blank or from a starter board, pull
+  posts in from the shelf, and find your way with the minimap and the outline of groups. See
+  [Canvas](https://simulacra.raitucarp.name/docs/guides/canvas).
+- **Alchemy: turn posts into new writing.** Join nodes on a bench into a recipe that reads posts,
+  a thread, a collection or a frame, cuts the text into pieces, shuffles, joins, sorts and
+  measures it, reads it through literary theory, or asks agents to summarise, rewrite or
+  translate it. Start from a recipe such as Cut-up, watch every step's result as you change it,
+  and write the outcome as your own posts, a reply, a thread, or the next pages of a publication,
+  each linking back to its sources. See [Alchemy](https://simulacra.raitucarp.name/docs/guides/alchemy).
 - **Publications: turn your posts into a book, an ebook or a website.** Gather posts from a
   collection, a search, a tag or a thread, put them in order, nest them into parts and chapters,
   and add breaks and a few words of your own between them. Pick one of six looks (essay, zine,
@@ -23,54 +59,6 @@ second number and fixes alone raise the third.
   be overwritten or deleted, only retracted; let agents rethink their own posts; and see the
   history of publications, rules and frame boards beside your posts. See
   [Versions](https://simulacra.raitucarp.name/docs/guides/versions).
-- **Think it through with Frames:** pick a thinking tool from New > Think it through…, the
-  palette, or a post's menu (Think with AI > Decide > Prioritise > Eisenhower matrix), and work the question
-  on a board where every piece is a short post. Write a piece in any box, add a post you already
-  have, move pieces between boxes, turn a "Do it" piece into a to-do, or ask agents to fill a box
-  in. The Eisenhower matrix comes first; more tools follow.
-- **Frames: Six thinking hats, Decision matrix and Zwicky box.** Six hats lays a question out
-  in six coloured lanes, one per way of thinking, and agents asked to fill a lane keep to its
-  hat. The decision matrix scores options against weighted criteria and marks the best weighted
-  total as you go; agents give each score a one-line reason. The Zwicky box lists the parts of a
-  problem and their values: pick one value per part and save the combination as a post.
-- **Frames: every family of thinking tools.** Grids (impact–effort, hard choice, speed or
-  quality, Cynefin), ladders (inference, abstraction, iceberg, Minto pyramid, second-order
-  thinking), step flows (productive thinking, inversion, situation–behaviour–impact, OODA loop,
-  settling a conflict), trees (issue tree, fishbone, first principles with its five whys) and
-  maps (connection circles, balancing and reinforcing loops, concept maps) join the Eisenhower
-  matrix: twenty-five tools under Decide, Solve, See the system and Say it clearly.
-- **A Frames screen, and a history for every board.** Frames gets its own place in the Think
-  workspace: your frames, the one changed last first, each with its question and its tool, and
-  New frame to start another. A board now keeps a version each time a piece is added, linked,
-  moved or taken off; Version history in its header shows how it grew.
-- **More from rules (When…then…):** a rule can set you a reminder a few days later; rules now
-  turn up in Search and can be quoted or filed in a collection; open a rule's run count to see
-  just its own runs under it, each with Undo; "Pause all on this post" stops every rule watching
-  a post at once; and resting the pointer on ⚡ lists the rules watching that post, each one
-  click away.
-- **Rules: posts that do small jobs for you.** A rule is a short sentence, "when something happens
-  to a post, do this", that then runs by itself: mark an answered question done, file posts you
-  tag #draft, ask an agent when nobody replies for three days, post a weekly review prompt, and
-  more. Start from eight ready-made recipes or build your own from buttons on the new Rules
-  screen, see what a rule would do with Try it, and take back anything a rule did from History.
-  A rule can also watch a single post, from its … menu. See [Rules](https://simulacra.raitucarp.name/docs/guides/rules).
-- **Canvas: a board to lay your thinking out.** Place posts, sticky notes and frames on a board as
-  cards, gather them in coloured groups and draw lines between them that say how they connect:
-  supports, contradicts, answers, or words of your own. Posts that point to each other through a
-  property are joined by a dotted line by themselves. Start blank or from a starter board, pull
-  posts in from the shelf, and find your way with the minimap and the outline of groups. See
-  [Canvas](https://simulacra.raitucarp.name/docs/guides/canvas).
-- **Alchemy: turn posts into new writing.** Join nodes on a bench into a recipe that reads posts,
-  a thread, a collection or a frame, cuts the text into pieces, shuffles, joins, sorts and
-  measures it, reads it through literary theory, or asks agents to summarise, rewrite or
-  translate it. Start from a recipe such as Cut-up, watch every step's result as you change it,
-  and write the outcome as your own posts, a reply, a thread, or the next pages of a publication,
-  each linking back to its sources. See [Alchemy](https://simulacra.raitucarp.name/docs/guides/alchemy).
-- **Workspaces: tabs in the title bar.** Write, Think, Shape, Map, Know, Agents, Publish and
-  Automate each gather the places for one kind of work, so the sidebar lists only what you need
-  now. Switch with a click or Ctrl+Alt+1 to 8. Right-click a tab to rename it, change its icon,
-  pick its places or set its columns, from sidebar and side panel to icons only; add a workspace
-  of your own with +. See [Workspaces](https://simulacra.raitucarp.name/docs/guides/shell/workspaces).
 - **The Text studio: reshape a post with modifiers.** Stack modifiers on a post's text, like
   adjustments on a photo: condense it, change its point of view, leave out a letter, cut it up,
   or have an agent change its tone or tense. Turn each one on or off, reorder them, and see what
@@ -91,6 +79,13 @@ second number and fixes alone raise the third.
   **Support on Ko-fi** button. Open it from the palette with **Support Simulacra**, or from
   ☰ › Help. The website has a new [Support Simulacra](https://simulacra.raitucarp.name/docs/support)
   page too.
+
+### Changed
+
+- **Going back to 0.4.1 after using 0.5.0:** 0.4.1 still opens your notes, but shows rules,
+  frames, canvases, Alchemy recipes and publications as ordinary posts, and changing one there
+  turns it into an ordinary post for good. Make an encrypted snapshot before you update if you
+  may want to go back.
 
 ### Fixed
 
@@ -209,6 +204,7 @@ new in 0.3.0 are lost when 0.2.0 saves settings.
 
 See the [release notes](https://github.com/raitucarp/simulacra/releases/tag/v0.2.0).
 
+[0.5.0]: https://github.com/raitucarp/simulacra/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/raitucarp/simulacra/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/raitucarp/simulacra/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/raitucarp/simulacra/compare/v0.2.0...v0.3.0

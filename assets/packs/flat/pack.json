@@ -1,5 +1,101 @@
 {
   "coverage": {
+    "alchemy/ai": {
+      "file": "alchemy/ai.webp",
+      "height": 240,
+      "sha256": "de80028e1427b3c8dee96870c433d723ce7e3e2de1ce979c0c8457dca4f6df5e",
+      "width": 320
+    },
+    "alchemy/analysis": {
+      "file": "alchemy/analysis.webp",
+      "height": 240,
+      "sha256": "c2edb358eed0fc2d1a538100ac1cf2dadd66d241a9dcf438a5c9dd53ed203a22",
+      "width": 320
+    },
+    "alchemy/bench": {
+      "file": "alchemy/bench.webp",
+      "height": 240,
+      "sha256": "72726b5a3b928659378a9c95467aec54b9445938c79477e7a4281ee5ed7b1457",
+      "width": 320
+    },
+    "alchemy/chance": {
+      "file": "alchemy/chance.webp",
+      "height": 240,
+      "sha256": "c7913cabcbed9e55a4b42105d581cda8c91485239b337e3dc4ef3e732ae37b5b",
+      "width": 320
+    },
+    "alchemy/coagulate": {
+      "file": "alchemy/coagulate.webp",
+      "height": 240,
+      "sha256": "4a4c96df1271ba3a787b498bef3de8f980810eac632c9920825f4ae935481b3e",
+      "width": 320
+    },
+    "alchemy/dissolve": {
+      "file": "alchemy/dissolve.webp",
+      "height": 240,
+      "sha256": "0121416f797edebb6916042a05c945b7a94e7f9edac68718c3c9a3eea8a8b375",
+      "width": 320
+    },
+    "alchemy/output": {
+      "file": "alchemy/output.webp",
+      "height": 240,
+      "sha256": "34d9361b822085fa02f03ddaca1e0def4a6103ce180293dc4925fe01a05185bb",
+      "width": 320
+    },
+    "alchemy/recipe_braid_voices": {
+      "file": "alchemy/recipe_braid_voices.webp",
+      "height": 240,
+      "sha256": "23446be3025381feffbfd95d359b36de08d5f2115f682813223b8501d3184a65",
+      "width": 320
+    },
+    "alchemy/recipe_cut_up": {
+      "file": "alchemy/recipe_cut_up.webp",
+      "height": 240,
+      "sha256": "79aca286ffc53c578801d9870c745024b030f9df9c9f3ceaeca531649d279239",
+      "width": 320
+    },
+    "alchemy/recipe_oulipo_n7": {
+      "file": "alchemy/recipe_oulipo_n7.webp",
+      "height": 240,
+      "sha256": "cc06eb42e6f1fca8d35f01c519c43966f236c6350007e645768919a298f8f0c1",
+      "width": 320
+    },
+    "alchemy/recipe_propp_map": {
+      "file": "alchemy/recipe_propp_map.webp",
+      "height": 240,
+      "sha256": "4351948b72cb5e421788d5d0ded2f263c7163db9d8d14e5116d9a1837324b1f6",
+      "width": 320
+    },
+    "alchemy/recipe_summarize_contrast": {
+      "file": "alchemy/recipe_summarize_contrast.webp",
+      "height": 240,
+      "sha256": "aaec3a9985532cd34ee184ab72a86b78d9d254c6f2f0d7731e42db4a64c699e7",
+      "width": 320
+    },
+    "alchemy/recipe_tag_concordance": {
+      "file": "alchemy/recipe_tag_concordance.webp",
+      "height": 240,
+      "sha256": "1b612e2605d3731862f4fa15e8abb7d8244755e8be0563e8ab814417d209a74f",
+      "width": 320
+    },
+    "alchemy/sources": {
+      "file": "alchemy/sources.webp",
+      "height": 240,
+      "sha256": "698e51730e0c7d8eba99ff2defab09af6ab80fac2f1a0d31dcb3563a068248db",
+      "width": 320
+    },
+    "alchemy/theory": {
+      "file": "alchemy/theory.webp",
+      "height": 240,
+      "sha256": "d8fc66cf11a9f3ff7e58ac72428cc51476618236a8f854cde0c325b4435133e0",
+      "width": 320
+    },
+    "alchemy/transmute": {
+      "file": "alchemy/transmute.webp",
+      "height": 240,
+      "sha256": "b6f71972111b7674204f2f585d476c9a758a63f45637074d6fa446dda7de4e47",
+      "width": 320
+    },
     "anthropomorphism/full": {
       "file": "anthropomorphism/full.webp",
       "height": 240,
@@ -456,6 +552,84 @@
       "sha256": "5310a90d77476695341eda1a0c9e014e94855ec76fe687ea49c2ac6b0ba7e2d5",
       "width": 320
     },
+    "canvas/argument_web": {
+      "file": "canvas/argument_web.webp",
+      "height": 240,
+      "sha256": "cd3358b3cc4e7933a36aee8defba9ac490502969354ff58c89dce4dcf931bdae",
+      "width": 320
+    },
+    "canvas/character_web": {
+      "file": "canvas/character_web.webp",
+      "height": 240,
+      "sha256": "e58d57cdc3a7b5f2a1e84d4ecbecf9f853bf5189bd2d0adacb3861e59c922dad",
+      "width": 320
+    },
+    "canvas/literature_map": {
+      "file": "canvas/literature_map.webp",
+      "height": 240,
+      "sha256": "048f5121173e73918cff6025e3905a016b3fdc89717c915d41a8b7567947c101",
+      "width": 320
+    },
+    "canvas/research_board": {
+      "file": "canvas/research_board.webp",
+      "height": 240,
+      "sha256": "cf1a2f3672fcbd826ab247ce171f78fab2d402878a6a6c50d0da0faf08d2c94d",
+      "width": 320
+    },
+    "canvas_links/answers": {
+      "file": "canvas_links/answers.webp",
+      "height": 240,
+      "sha256": "82d44e376f14c4ac58bef8f0288e1b8154fe1e64b36ad2f3984a4ffd742c26ec",
+      "width": 320
+    },
+    "canvas_links/causes": {
+      "file": "canvas_links/causes.webp",
+      "height": 240,
+      "sha256": "e01e4ea96ba29a7f6d1aed8599da57624e63923e2cc2ddedcf24478c38b64a21",
+      "width": 320
+    },
+    "canvas_links/contradicts": {
+      "file": "canvas_links/contradicts.webp",
+      "height": 240,
+      "sha256": "eaff756759a727931ef4dd9f55a36feb40f2a0f0323b8fd642dc2c3bbb6226fe",
+      "width": 320
+    },
+    "canvas_links/custom": {
+      "file": "canvas_links/custom.webp",
+      "height": 240,
+      "sha256": "a4733d9552b764f9028215b42e50feb114e5ecc80d3ec4078a79da528b123e5b",
+      "width": 320
+    },
+    "canvas_links/example_of": {
+      "file": "canvas_links/example_of.webp",
+      "height": 240,
+      "sha256": "632997397f1743e99b1aa6fa344044ca6c16ee495f4e7a084a64561bfe1fa9f3",
+      "width": 320
+    },
+    "canvas_links/leads_to": {
+      "file": "canvas_links/leads_to.webp",
+      "height": 240,
+      "sha256": "21b9dd9dfcdb3d38540803d7125d04a0eff6065712fc4dc9095f63f3149c0588",
+      "width": 320
+    },
+    "canvas_links/part_of": {
+      "file": "canvas_links/part_of.webp",
+      "height": 240,
+      "sha256": "e439e1eec1523aa2e4551b323334154c20784b2ee9bd20bd3a3310d19d0e508a",
+      "width": 320
+    },
+    "canvas_links/question_for": {
+      "file": "canvas_links/question_for.webp",
+      "height": 240,
+      "sha256": "55534f33ac23f6c4b74ba56435d8f68e2348b57cad93325fb73f896d59eacc64",
+      "width": 320
+    },
+    "canvas_links/supports": {
+      "file": "canvas_links/supports.webp",
+      "height": 240,
+      "sha256": "08706e9b979f93b74f186baf2ff35b0ab2f5f6fb58d508c18aaed18082c6777e",
+      "width": 320
+    },
     "capitalization/all_lowercase": {
       "file": "capitalization/all_lowercase.webp",
       "height": 240,
@@ -624,6 +798,66 @@
       "sha256": "28382e87a6cb8df8b2e5f93afc88ec5c90b6a8bd1c37799717ff33899fc7a02b",
       "width": 320
     },
+    "conjure/born": {
+      "file": "conjure/born.webp",
+      "height": 240,
+      "sha256": "251dc03389741fa77cebf7be6d70ccc51a0bad6d39f030c0958bf5e0389d0ff2",
+      "width": 320
+    },
+    "conjure/hero": {
+      "file": "conjure/hero.webp",
+      "height": 240,
+      "sha256": "36c4870b71692c9fcc48fc6dff60640f8e4daaf59a7e0ae6e7dfb11d1303fa28",
+      "width": 320
+    },
+    "conjure/historian": {
+      "file": "conjure/historian.webp",
+      "height": 240,
+      "sha256": "6fce2dcc9ab52353ea3d8081b6bfbc6c894a800323a28e936cef5d1bd3924a1a",
+      "width": 320
+    },
+    "conjure/mentor": {
+      "file": "conjure/mentor.webp",
+      "height": 240,
+      "sha256": "7f0c8ff1b1e3c044ec8fd7c4e38baee4be89004baba1e6faf0db1faca02cb191",
+      "width": 320
+    },
+    "conjure/muse": {
+      "file": "conjure/muse.webp",
+      "height": 240,
+      "sha256": "60f948e9ea91d7297c5b1ef71e2b99e70d0dbbe53d8a7636106b9f1ae9ba1d02",
+      "width": 320
+    },
+    "conjure/no_key": {
+      "file": "conjure/no_key.webp",
+      "height": 240,
+      "sha256": "6d9eb3606bf1b5e4a13a5cdad5f2a564bd15908e0d8abd94f0c6d7fd96c19fac",
+      "width": 320
+    },
+    "conjure/panel": {
+      "file": "conjure/panel.webp",
+      "height": 240,
+      "sha256": "f41c0f052be1c88fc2b0271d12da05748ff5bfd6e2b25d1a93c3456ab5530a81",
+      "width": 320
+    },
+    "conjure/questioner": {
+      "file": "conjure/questioner.webp",
+      "height": 240,
+      "sha256": "dce888315e4abcbc1e65dcd89bac6dfb6f08be1ebf100973153fdbd7c88b3245",
+      "width": 320
+    },
+    "conjure/rival": {
+      "file": "conjure/rival.webp",
+      "height": 240,
+      "sha256": "f322be6c303436f90154cd59d43623acc75ccdc0afa69646523ff6064c3be943",
+      "width": 320
+    },
+    "conjure/skeptic": {
+      "file": "conjure/skeptic.webp",
+      "height": 240,
+      "sha256": "d7147b19845d68690937688f3758100ff62742ac1977f9c5faba19a7e739a53f",
+      "width": 320
+    },
     "diction_register/academic_philosophical": {
       "file": "diction_register/academic_philosophical.webp",
       "height": 240,
@@ -744,6 +978,18 @@
       "sha256": "3caed8d7454669de5361902e432eac37e3dd1c4268cf079bc50acfad21608641",
       "width": 480
     },
+    "empty/alchemy_empty": {
+      "file": "empty/alchemy_empty.webp",
+      "height": 320,
+      "sha256": "a27be58e5533d232a863f64101825bfffdf70327894543289aba477d49ba1279",
+      "width": 480
+    },
+    "empty/canvas_empty": {
+      "file": "empty/canvas_empty.webp",
+      "height": 320,
+      "sha256": "662f7d35f1dcc1992866b383c2db239e54d0aac28a16e69af351fd7c919e3432",
+      "width": 480
+    },
     "empty/capsule_sealed": {
       "file": "empty/capsule_sealed.webp",
       "height": 320,
@@ -754,6 +1000,12 @@
       "file": "empty/capsules_empty.webp",
       "height": 320,
       "sha256": "162ff606e867db73d02e0bb99fc607ea993f5b2a358d5cec5030299ed491fc16",
+      "width": 480
+    },
+    "empty/chain_empty": {
+      "file": "empty/chain_empty.webp",
+      "height": 320,
+      "sha256": "5a117011f3f0ef327cce3266331bbe1e4430cdfec03fe40a32495b0798485570",
       "width": 480
     },
     "empty/credentials_none": {
@@ -828,6 +1080,12 @@
       "sha256": "056da64e3f6dbe602bccb2ed6469a5724ab6952316ce972cb640199984a581b8",
       "width": 480
     },
+    "empty/no_frames": {
+      "file": "empty/no_frames.webp",
+      "height": 320,
+      "sha256": "d56b9afaa8e476363ddd89709f333b7e527e000f88c3b7dc94e7d5977708ae0b",
+      "width": 480
+    },
     "empty/no_network": {
       "file": "empty/no_network.webp",
       "height": 320,
@@ -838,6 +1096,30 @@
       "file": "empty/no_posts.webp",
       "height": 320,
       "sha256": "8cfcb5d56cdfe648b57a050a010259fd81444605abebf08d0551bbfcf1843f17",
+      "width": 480
+    },
+    "empty/no_properties": {
+      "file": "empty/no_properties.webp",
+      "height": 320,
+      "sha256": "27b83524ae17abcc977deb0539b83f04fb2af82fda8b8bb9acbf479a6c30f899",
+      "width": 480
+    },
+    "empty/no_property_backlinks": {
+      "file": "empty/no_property_backlinks.webp",
+      "height": 320,
+      "sha256": "ddc00bd3d7bc18ecd13ae2cccc594e49a70465665c49acd88333f4507862367d",
+      "width": 480
+    },
+    "empty/no_property_table": {
+      "file": "empty/no_property_table.webp",
+      "height": 320,
+      "sha256": "7bb3b933dec29ed949424a6f6f94ae91c3408731037f4e53d28602f005495b54",
+      "width": 480
+    },
+    "empty/no_publications": {
+      "file": "empty/no_publications.webp",
+      "height": 320,
+      "sha256": "15e9ca102a337b726eff034952a7b5467fa0b046f5586e4fa67bbac8bed2d053",
       "width": 480
     },
     "empty/no_results": {
@@ -858,6 +1140,12 @@
       "sha256": "7e9f9b38ce935336535668e6a1bd7a08995259db6ed7e1dba76b63deb9a93883",
       "width": 480
     },
+    "empty/no_versions": {
+      "file": "empty/no_versions.webp",
+      "height": 320,
+      "sha256": "457db006105f1dc8a5568ac4e0d28026e2651268a96d5d9271eaa52b3d157eb4",
+      "width": 480
+    },
     "empty/review_done": {
       "file": "empty/review_done.webp",
       "height": 320,
@@ -868,6 +1156,12 @@
       "file": "empty/review_empty.webp",
       "height": 320,
       "sha256": "b981344d9b7ef313274b066cc16eb90af523d77b74dd2485377f3f51c1921c70",
+      "width": 480
+    },
+    "empty/studio_empty": {
+      "file": "empty/studio_empty.webp",
+      "height": 320,
+      "sha256": "b44f38c3d4cc3acd36204a4766da6a47db4c03967d31938db38f4dbba71bfef5",
       "width": 480
     },
     "empty/subjects_none": {
@@ -2679,7 +2973,7 @@
     "frames/hat_black": {
       "file": "frames/hat_black.webp",
       "height": 240,
-      "sha256": "cd31c07a7535936b49b3bae30688c31a60aa84b69ba85357b1c9bdbe8fec5478",
+      "sha256": "40bb3832b7db1abdf554889ccb4c4ef0d12005f671deb61f8991916524c195d3",
       "width": 320
     },
     "frames/hat_blue": {
@@ -2703,7 +2997,7 @@
     "frames/hat_white": {
       "file": "frames/hat_white.webp",
       "height": 240,
-      "sha256": "3e30203591a888a68a3304a159754f9cd59516c349592326a377c807424ead1e",
+      "sha256": "61b03934bebc127c1e10f88ee38162f11412a097733044f48338c7589132b49b",
       "width": 320
     },
     "frames/hat_yellow": {
@@ -3222,6 +3516,36 @@
       "sha256": "03c63597deb2217f527e85fca680674a248421ca792ea6a9698851f754f9c077",
       "width": 256
     },
+    "guides/alchemy": {
+      "file": "guides/alchemy.webp",
+      "height": 240,
+      "sha256": "004064b49b46f4db0ab656dc834085defde9620bd1df367ef7f8292738613580",
+      "width": 320
+    },
+    "guides/canvas": {
+      "file": "guides/canvas.webp",
+      "height": 240,
+      "sha256": "6852b941fe0b9cd0ca9ba37c7fd4e46d60bda8bafb1a3eae03868a1011943215",
+      "width": 320
+    },
+    "guides/canvas_arrange": {
+      "file": "guides/canvas_arrange.webp",
+      "height": 240,
+      "sha256": "e28cc183f5638ef971a357a14d07fd9d62ee95de312879eae067b7d6ea54b249",
+      "width": 320
+    },
+    "guides/canvas_connect": {
+      "file": "guides/canvas_connect.webp",
+      "height": 240,
+      "sha256": "f04a1dde44d2943856acb5c15299341784db32063ccf4d79176f5fa5d706d49a",
+      "width": 320
+    },
+    "guides/canvas_shelf": {
+      "file": "guides/canvas_shelf.webp",
+      "height": 240,
+      "sha256": "1a3a0c0cd1aa106babe5ed40d8591a2c525e5db17101901751c8c701b39b8e42",
+      "width": 320
+    },
     "guides/compose": {
       "file": "guides/compose.webp",
       "height": 240,
@@ -3238,6 +3562,12 @@
       "file": "guides/forge.webp",
       "height": 240,
       "sha256": "7d3221712ec0c57fb94027cbfd28b7ab0a34206debb73a7bcfb87daf1e318b2f",
+      "width": 320
+    },
+    "guides/frames": {
+      "file": "guides/frames.webp",
+      "height": 240,
+      "sha256": "0e0db1d5853763cf2e04e5f6488a4703ba627de487afeda6c53d0c0c98f0c48b",
       "width": 320
     },
     "guides/grades": {
@@ -3262,6 +3592,18 @@
       "file": "guides/mood.webp",
       "height": 240,
       "sha256": "71e632281ddc08a0dc840ba8f173d46e32344622a959946f9e494568cbd12d44",
+      "width": 320
+    },
+    "guides/properties": {
+      "file": "guides/properties.webp",
+      "height": 240,
+      "sha256": "93764181205e9aad9dbb72757ea43e78114f9a0f9ce1a5da4ed11080b2b93e27",
+      "width": 320
+    },
+    "guides/publish": {
+      "file": "guides/publish.webp",
+      "height": 240,
+      "sha256": "f44577568ed710d36d467e71b95213ab89800a65c8b9f2a98f8ef1d714eaa089",
       "width": 320
     },
     "guides/rules": {
@@ -3294,6 +3636,12 @@
       "sha256": "2cda4ad18091fb8b6bf210e48c275d8f139af288d19260ccb95202ab1816c47e",
       "width": 320
     },
+    "guides/text_studio": {
+      "file": "guides/text_studio.webp",
+      "height": 240,
+      "sha256": "6a82fcb341174828e5f8e9c492109889ee9b24428e40589856c9a1d041ad0a9f",
+      "width": 320
+    },
     "guides/timeline": {
       "file": "guides/timeline.webp",
       "height": 240,
@@ -3306,10 +3654,22 @@
       "sha256": "b514a8638b73c989c9808dfc923d5293a4330b7659e577146c99e0bc98d9e4e1",
       "width": 320
     },
+    "guides/versions": {
+      "file": "guides/versions.webp",
+      "height": 240,
+      "sha256": "0d060277e64e06a8e16ebfbe2d0c810c92ea276fa3039cd14483dab4434d9108",
+      "width": 320
+    },
     "guides/views": {
       "file": "guides/views.webp",
       "height": 240,
       "sha256": "5aad652596dffe1cbabb55e24ed447040c9d6985cd20e6ed67c9dbdb56ed8677",
+      "width": 320
+    },
+    "guides/workspaces": {
+      "file": "guides/workspaces.webp",
+      "height": 240,
+      "sha256": "f65f35a5437f382d50cb8acf0dc9f398efb906833ab80118873f43fdbdf79217",
       "width": 320
     },
     "humor_style/absurdist_surreal": {
@@ -5664,6 +6024,108 @@
       "sha256": "dd930cd623e80e34ced845a9affd77c9f32000deae33890806b8d8de5032e3a2",
       "width": 320
     },
+    "publish/anthology": {
+      "file": "publish/anthology.webp",
+      "height": 240,
+      "sha256": "9e0b6c82d13d5b84e586cb641a78b592e0f1aa10564b3ed3719552969cb215a7",
+      "width": 320
+    },
+    "publish/book": {
+      "file": "publish/book.webp",
+      "height": 240,
+      "sha256": "3392e76714ff4ee06c52dbe64a5c41b33f465a261549c806be91a2d8b7cd2699",
+      "width": 320
+    },
+    "publish/essay": {
+      "file": "publish/essay.webp",
+      "height": 240,
+      "sha256": "5a17008fbc5261e7741970b4a0593421442f06b0dd53b6dfd2c6ef5ed2ba99f7",
+      "width": 320
+    },
+    "publish/newsletter": {
+      "file": "publish/newsletter.webp",
+      "height": 240,
+      "sha256": "f8aa3e1208a13ef5fcd52e4ffb579020b3660818b733ba0e02cbe38621fa3907",
+      "width": 320
+    },
+    "publish/place": {
+      "file": "publish/place.webp",
+      "height": 240,
+      "sha256": "b09490d1f4909fe245f64402c1cef73fd23207f3a91ac012a34f01327df0d3dc",
+      "width": 320
+    },
+    "publish/thread_digest": {
+      "file": "publish/thread_digest.webp",
+      "height": 240,
+      "sha256": "c4bb773ef1734506cf6fd74be0079c7dc872fbd1ee8305e5d75c4da384617e81",
+      "width": 320
+    },
+    "publish/zine": {
+      "file": "publish/zine.webp",
+      "height": 240,
+      "sha256": "fff27846904ad72f3c768e6f5e057b3108d0d09459b77fba2ac77104f303d016",
+      "width": 320
+    },
+    "publish_formats/csv": {
+      "file": "publish_formats/csv.webp",
+      "height": 240,
+      "sha256": "30656ac0e63edf0353a27292fa7fa03c84f4ca86a1f6a1e49f1c8c70203273ae",
+      "width": 320
+    },
+    "publish_formats/epub": {
+      "file": "publish_formats/epub.webp",
+      "height": 240,
+      "sha256": "fa4eed2a0e9091b72de1e05d358e0d567efe9097b1c588d11a6e5d6226e64769",
+      "width": 320
+    },
+    "publish_formats/html": {
+      "file": "publish_formats/html.webp",
+      "height": 240,
+      "sha256": "a1aa22e706e5707abaa094a1f0517aa3f716c0fbfda95d646a2b366517a1f190",
+      "width": 320
+    },
+    "publish_formats/json": {
+      "file": "publish_formats/json.webp",
+      "height": 240,
+      "sha256": "625b27f2d6f60437d8463f61a63950cbece6e75322d73e392303812e2a8e21fb",
+      "width": 320
+    },
+    "publish_formats/markdown": {
+      "file": "publish_formats/markdown.webp",
+      "height": 240,
+      "sha256": "f85e898905d858aa0d8cc4f421ecf40f74e1b977747e92031ab543f1f74dfc35",
+      "width": 320
+    },
+    "publish_formats/markdown_folder": {
+      "file": "publish_formats/markdown_folder.webp",
+      "height": 240,
+      "sha256": "86dc199c5635e421a7b6d896bd95a6043e8307ab1b98353316903a4d8351612a",
+      "width": 320
+    },
+    "publish_formats/pdf": {
+      "file": "publish_formats/pdf.webp",
+      "height": 240,
+      "sha256": "d4a2cfc597e7b97f54be8d0292af17bf635b382a3329133a77b4d340fdca666f",
+      "width": 320
+    },
+    "publish_formats/print": {
+      "file": "publish_formats/print.webp",
+      "height": 240,
+      "sha256": "613b1a1cae1b16ad048f7605134d2d4fd73833abe9e8eb774578b189b60a17ef",
+      "width": 320
+    },
+    "publish_formats/site": {
+      "file": "publish_formats/site.webp",
+      "height": 240,
+      "sha256": "ddefccad637d6c8c77c636c842b199921bd91b75e382bd15ae7efe86ace23c23",
+      "width": 320
+    },
+    "publish_formats/text": {
+      "file": "publish_formats/text.webp",
+      "height": 240,
+      "sha256": "117974b0ec0548ceda290db42335977e8eeda7d788dd10ecd52405c23dbd5360",
+      "width": 320
+    },
     "punctuation_habit/crisp_minimal": {
       "file": "punctuation_habit/crisp_minimal.webp",
       "height": 240,
@@ -6168,6 +6630,12 @@
       "sha256": "2f22eee0499c5574cc566760193985621d891f2131f8519f0705644bde053fac",
       "width": 320
     },
+    "spot/alchemy_written": {
+      "file": "spot/alchemy_written.webp",
+      "height": 240,
+      "sha256": "b0edd70d1cdc9120d6cd7f7523e2de7d9070a2fb6475448e4c44766bf81a1e50",
+      "width": 320
+    },
     "spot/atlas": {
       "file": "spot/atlas.webp",
       "height": 240,
@@ -6190,6 +6658,12 @@
       "file": "spot/debate.webp",
       "height": 240,
       "sha256": "39ae9ed9629e7bb5745d155758b83f2a8eae01f848805166984db7e2dee9e046",
+      "width": 320
+    },
+    "spot/frame_done": {
+      "file": "spot/frame_done.webp",
+      "height": 240,
+      "sha256": "cb9080aeb3d49a1832b1ca73f8897019e9906147e31e5f413ffd40243107f5b9",
       "width": 320
     },
     "spot/ideas": {
@@ -6311,6 +6785,66 @@
       "height": 240,
       "sha256": "0ac9d5dd9b21857731af9824a3d246466618381c7c63b9bb19c8a84f89fcf330",
       "width": 640
+    },
+    "studio/camera": {
+      "file": "studio/camera.webp",
+      "height": 240,
+      "sha256": "accbd922c41eea775885b60f91379d5f9f9ec0124c528f7c56c830aa04845d6c",
+      "width": 320
+    },
+    "studio/chance": {
+      "file": "studio/chance.webp",
+      "height": 240,
+      "sha256": "3aa3dc4a7833aec21399fcb067216faff0f763ec96f58aa898f67154ee6cd94e",
+      "width": 320
+    },
+    "studio/constraint": {
+      "file": "studio/constraint.webp",
+      "height": 240,
+      "sha256": "30f3031ce669e1586061c92eb3b7ae4d1c1a118282e1e28d89b24799eafa1cad",
+      "width": 320
+    },
+    "studio/figure": {
+      "file": "studio/figure.webp",
+      "height": 240,
+      "sha256": "620a4067c04f9e53b917cd2b50e7879a3cd3cd573314ed734979e579945044ed",
+      "width": 320
+    },
+    "studio/grammar": {
+      "file": "studio/grammar.webp",
+      "height": 240,
+      "sha256": "2baca60d408e4a9b66849dc3e26a9bdf8f1d02a33addbf0b5560b7402031c7b4",
+      "width": 320
+    },
+    "studio/lighting": {
+      "file": "studio/lighting.webp",
+      "height": 240,
+      "sha256": "efb71cebb4e3643cb80af6dc7ef2d15285e67806160e2f48dce160e5b20cb365",
+      "width": 320
+    },
+    "studio/material": {
+      "file": "studio/material.webp",
+      "height": 240,
+      "sha256": "51c4153aac809842b5830f040b437ae5ab46ee1bb23bef60f45bebc454bc9a6a",
+      "width": 320
+    },
+    "studio/overlays": {
+      "file": "studio/overlays.webp",
+      "height": 240,
+      "sha256": "7f4e9ee835f87969636d05c97e482f8ac2fd6e603f162f146111166b3915b0ce",
+      "width": 320
+    },
+    "studio/shape": {
+      "file": "studio/shape.webp",
+      "height": 240,
+      "sha256": "f724398633b14242e4cc78a078afb7c550068bd4a3e4215868274749dccfcc99",
+      "width": 320
+    },
+    "studio/world": {
+      "file": "studio/world.webp",
+      "height": 240,
+      "sha256": "21a95f946a49de78ae18898a5ba110a925e4eea7366e522d7e63ad56c5cf8a72",
+      "width": 320
     },
     "stylistic_school/academic": {
       "file": "stylistic_school/academic.webp",
@@ -6534,6 +7068,36 @@
       "sha256": "e87de9cff34ad6e0bb4f79310b285f90683f7a5e2a29e8dcd442f8500662179f",
       "width": 640
     },
+    "versions/bump_major": {
+      "file": "versions/bump_major.webp",
+      "height": 240,
+      "sha256": "a4de57f340cda46da17f7a160a4f0652c1240af94f5005ce6c4fa42cda70f46e",
+      "width": 320
+    },
+    "versions/bump_minor": {
+      "file": "versions/bump_minor.webp",
+      "height": 240,
+      "sha256": "77fe24dae1dee090efcb148d8c51df6fb2f3ce83d09133a9bb1d02df064406ec",
+      "width": 320
+    },
+    "versions/bump_patch": {
+      "file": "versions/bump_patch.webp",
+      "height": 240,
+      "sha256": "87d81bb880a307e3ca79155201c367f3008e2f9d71466381b3aefa9582763ced",
+      "width": 320
+    },
+    "versions/first_revision": {
+      "file": "versions/first_revision.webp",
+      "height": 240,
+      "sha256": "7c873adb7fcc488ea54c6c8bd3ad02277661f2fb65548a9fcfd99bd58e745614",
+      "width": 320
+    },
+    "versions/retracted": {
+      "file": "versions/retracted.webp",
+      "height": 240,
+      "sha256": "a20fabafbd3c7223da81629586c0d25556ed7d6af052303deabc01dfa1fb216c",
+      "width": 320
+    },
     "weekday/friday": {
       "file": "weekday/friday.webp",
       "height": 240,
@@ -6605,6 +7169,54 @@
       "height": 240,
       "sha256": "73fbd5799b47c7b3acb87a8eca9ebeb11f7b05f5385ad4a0050afd3d9c9daf81",
       "width": 320
+    },
+    "workspaces/agents": {
+      "file": "workspaces/agents.webp",
+      "height": 320,
+      "sha256": "4d41150b37c35f7b9c5e6699d64fb7b35efec18c27236cce935a7744f5e8a95f",
+      "width": 480
+    },
+    "workspaces/automate": {
+      "file": "workspaces/automate.webp",
+      "height": 320,
+      "sha256": "cef3c94c9e8308ddf4c0c8917975070439c77992f5672c475366ab2bc4f58a9c",
+      "width": 480
+    },
+    "workspaces/know": {
+      "file": "workspaces/know.webp",
+      "height": 320,
+      "sha256": "6995df1d60c631b352b7358b66647391792c78c1de9ee4f44cd28e91bb96284b",
+      "width": 480
+    },
+    "workspaces/map": {
+      "file": "workspaces/map.webp",
+      "height": 320,
+      "sha256": "b17e0794c2c8c0847cb34b138dd87eb1757a75542cb76e7fcfc485bede99a598",
+      "width": 480
+    },
+    "workspaces/publish": {
+      "file": "workspaces/publish.webp",
+      "height": 320,
+      "sha256": "cae9ca90b07636e76babe7e8f3fd378a30ddf38e969bfe02b1778fc5cdbc8d19",
+      "width": 480
+    },
+    "workspaces/shape": {
+      "file": "workspaces/shape.webp",
+      "height": 320,
+      "sha256": "6b9df0cb653695a5bc9bb1a9dcabcb8da826bb915ea598def6aca7d33cee7965",
+      "width": 480
+    },
+    "workspaces/think": {
+      "file": "workspaces/think.webp",
+      "height": 320,
+      "sha256": "be9038c0dcc2bec8747d83467a6c4d0b3007864b88ebe994f6e4df56486364c8",
+      "width": 480
+    },
+    "workspaces/write": {
+      "file": "workspaces/write.webp",
+      "height": 320,
+      "sha256": "6c74690277b2e507320f5573dc3f1ffcdb87b69d8852e43ad8d3cd051b55792f",
+      "width": 480
     }
   },
   "description": "Solid shapes without outlines and soft two-tone shading.",

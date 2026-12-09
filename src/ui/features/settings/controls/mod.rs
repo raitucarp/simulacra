@@ -47,5 +47,6 @@ const fn home_tab(pane: EmbeddedPane) -> SettingsTab {
         EmbeddedPane::Licences => SettingsTab::Licences,
         EmbeddedPane::Runtimes => SettingsTab::Code,
         EmbeddedPane::DevApiStatus => SettingsTab::Advanced,
+        EmbeddedPane::About => SettingsTab::About,
     }
 }

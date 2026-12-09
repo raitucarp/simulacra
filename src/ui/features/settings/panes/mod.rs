@@ -1,6 +1,7 @@
 //! Panes hosted by the settings rows: the AI provider pane, the scheduler status and the
 //! Appearance pane (theme gallery and editor).
 
+mod about;
 mod ai;
 mod ai_fields;
 mod appearance;
@@ -12,6 +13,7 @@ mod licences; // S13
 mod runtimes; // P1
 mod symbol_sets; // S13
 
+pub(super) use about::render_about;
 pub(super) use ai::render_ai_pane;
 pub use appearance::{AppearanceEvent, AppearancePanel};
 pub(super) use dev_api::render_dev_api_status;

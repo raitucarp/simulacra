@@ -26,6 +26,7 @@ export function baseOptions(): BaseLayoutProps {
     links: [
       { text: 'Start here', url: '/docs/getting-started', active: 'nested-url' },
       { text: 'Guide', url: '/docs', active: 'url' },
+      { text: 'Support', url: '/docs/support', active: 'url' },
       { type: 'custom', on: 'nav', secondary: true, children: <CompactDownload className="max-lg:hidden" /> },
     ],
   };

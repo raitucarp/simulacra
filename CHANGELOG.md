@@ -86,6 +86,11 @@ second number and fixes alone raise the third.
   write and first beliefs. Adjust them with a click (warmer, older, more contrarian), make a
   whole panel on one topic, or roll one at random with no AI key. See
   [Agent from a description](https://simulacra.raitucarp.name/docs/guides/agents/describe-an-agent).
+- **Settings › About, and a way to say thank you.** A new last category in Settings shows the
+  version you have, who makes Simulacra, links to the guide and the source code, and a
+  **Support on Ko-fi** button. Open it from the palette with **Support Simulacra**, or from
+  ☰ › Help. The website has a new [Support Simulacra](https://simulacra.raitucarp.name/docs/support)
+  page too.
 
 ### Fixed
 

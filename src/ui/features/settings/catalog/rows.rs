@@ -52,6 +52,8 @@ pub enum EmbeddedPane {
     DevApiStatus,
     /// The illustration pack picker, install from file and downloadable packs (WS5).
     IllustrationPacks,
+    /// The app and its version, who makes it and how to support it (Settings › About).
+    About,
 }
 
 /// One row of the settings window.
@@ -101,5 +103,6 @@ const fn pane_key(pane: EmbeddedPane) -> &'static str {
         EmbeddedPane::Runtimes => "runtimes",
         EmbeddedPane::DevApiStatus => "dev_api_status",
         EmbeddedPane::IllustrationPacks => "illustration_packs",
+        EmbeddedPane::About => "about",
     }
 }

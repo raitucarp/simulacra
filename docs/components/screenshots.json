@@ -1669,6 +1669,11 @@
   "light": true,
   "width": 646
  },
+ "settings-about": {
+  "height": 760,
+  "light": true,
+  "width": 1080
+ },
  "settings-advanced": {
   "height": 760,
   "light": true,

@@ -1,0 +1,11 @@
+{"elements": [
+{"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
+{"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[430.0,295.0,130.0,24.0],"description":"https://simulacra.raitucarp.name","label":"Read the guide","path":"gpui_base::button::Button/about-guide-link","role":"button"},
+{"bounds":[430.0,415.0,105.0,24.0],"description":"https://github.com/raitucarp","label":"@raitucarp","path":"gpui_base::button::Button/about-maker-link","role":"button"},
+{"bounds":[568.0,295.0,161.0,24.0],"description":"https://github.com/raitucarp/simulacra","label":"See the source code","path":"gpui_base::button::Button/about-source-link","role":"button"},
+{"bounds":[430.0,541.0,148.0,32.0],"description":"https://ko-fi.com/raitucarp","label":"Support on Ko-fi","path":"gpui_base::button::Button/about-support-kofi","role":"button"},
+{"bounds":[543.0,415.0,129.0,24.0],"description":"https://raitucarp.name","label":"raitucarp.name","path":"gpui_base::button::Button/about-website-link","role":"button"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsabout","role":"link"}
+], "version": 1}

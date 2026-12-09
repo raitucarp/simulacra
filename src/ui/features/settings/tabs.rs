@@ -7,6 +7,8 @@ use super::text::tr;
 
 /// Folder of the category header illustrations.
 const ART_DIR: &str = "settings";
+/// The brand mark (in every pack), shown by About instead of art of its own.
+const BRAND_ART: &str = "splash/brand";
 /// Prefix of every category text key.
 const KEY_PREFIX: &str = "prefs.section";
 
@@ -32,14 +34,16 @@ pub enum SettingsTab {
     Symbols,
     Licences,
     Advanced,
+    /// Who makes Simulacra, and how to support it.
+    About,
 }
 
 impl SettingsTab {
     /// Every category, in rail order.
-    pub const ALL: [SettingsTab; 17] = [
+    pub const ALL: [SettingsTab; 18] = [
         Self::General, Self::Appearance, Self::ReadingWriting, Self::AiIntelligence, Self::Embeddings,
         Self::Images, Self::Agents, Self::Learning, Self::Journey, Self::Import, Self::PrivacyData, Self::Notifications,
-        Self::Shortcuts, Self::Code, Self::Symbols, Self::Licences, Self::Advanced,
+        Self::Shortcuts, Self::Code, Self::Symbols, Self::Licences, Self::Advanced, Self::About,
     ];
 
     /// Stable id (element ids, i18n keys, art file and the command palette).
@@ -62,6 +66,7 @@ impl SettingsTab {
             Self::Symbols => "symbols",
             Self::Licences => "licences",
             Self::Advanced => "advanced",
+            Self::About => "about",
         }
     }
 
@@ -89,6 +94,7 @@ impl SettingsTab {
             Self::Symbols => LucideIcon::Sparkles,
             Self::Licences => LucideIcon::Scale,
             Self::Advanced => LucideIcon::Terminal,
+            Self::About => LucideIcon::Info,
         }
     }
 
@@ -99,9 +105,12 @@ impl SettingsTab {
         Self::ALL[(index + offset).rem_euclid(count) as usize]
     }
 
-    /// Header illustration: `illustrations/settings/<id>.svg`.
+    /// Header illustration: `illustrations/settings/<id>.svg`, or the brand mark for About.
     pub fn illustration(self) -> String {
-        format!("{ILLUSTRATION_ROOT}/{ART_DIR}/{}.{ILLUSTRATION_EXT}", self.id())
+        match self {
+            Self::About => format!("{ILLUSTRATION_ROOT}/{BRAND_ART}.{ILLUSTRATION_EXT}"),
+            _ => format!("{ILLUSTRATION_ROOT}/{ART_DIR}/{}.{ILLUSTRATION_EXT}", self.id()),
+        }
     }
 
     /// i18n key of one of this category's texts (`title`, `description`, `keywords`).

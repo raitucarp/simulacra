@@ -1,5 +1,6 @@
-//! Kit buttons of the composer, the vault and learning: they register themselves in the element
-//! registry, so these ids only name them for the developer API (see the parent module).
+//! Kit buttons of the composer, the vault, learning and Settings › About: they register
+//! themselves in the element registry, so these ids only name them for the developer API (see
+//! the parent module).
 
 pub const COMPOSER_FEELING: &str = "composer-feeling";
 pub const COMPOSER_FREE_COMPOSE: &str = "composer-free-compose";
@@ -49,3 +50,11 @@ pub const LEARNING_TUTOR_SEND: &str = "learning-tutor-send";
 /// A post's "add a reaction" button (`reaction-add-<post>`), and the Retract button of the sheet.
 pub const POST_REACTION_ADD: &str = "reaction-add-";
 pub const DATA_CORRECTION_SEND: &str = "data-correction-send";
+/// Settings › About: the pane, the Ko-fi button and the links to the maker, the website, the
+/// guide and the source code.
+pub const SETTINGS_ABOUT: &str = "settings-about";
+pub const ABOUT_SUPPORT_KOFI: &str = "about-support-kofi";
+pub const ABOUT_MAKER_LINK: &str = "about-maker-link";
+pub const ABOUT_WEBSITE_LINK: &str = "about-website-link";
+pub const ABOUT_GUIDE_LINK: &str = "about-guide-link";
+pub const ABOUT_SOURCE_LINK: &str = "about-source-link";

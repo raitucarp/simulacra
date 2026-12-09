@@ -46,8 +46,9 @@ fn every_category_has_rows_text_and_art() {
         let art = std::path::Path::new("assets").join(tab.illustration());
         assert!(art.is_file(), "missing header art {}", art.display());
     }
-    assert_eq!(SettingsTab::General.step(-1), SettingsTab::Advanced);
-    assert_eq!(SettingsTab::Advanced.step(1), SettingsTab::General);
+    assert_eq!(SettingsTab::General.step(-1), SettingsTab::About);
+    assert_eq!(SettingsTab::About.step(1), SettingsTab::General);
+    assert_eq!(SettingsTab::Advanced.step(1), SettingsTab::About, "About comes last");
 }
 
 #[test]

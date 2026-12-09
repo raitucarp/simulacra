@@ -10,6 +10,7 @@ import { LevelBadge } from '@/components/level-badge';
 import { Reveal } from '@/components/reveal';
 import { PlainShot, Screenshot } from '@/components/screenshot';
 import { JsonLd } from '@/components/json-ld';
+import { SupportCard } from '@/components/support';
 import { getRelease } from '@/lib/downloads';
 import type { IllustrationKey } from '@/lib/illustrations';
 import { levelHints, type Level } from '@/lib/levels';
@@ -411,6 +412,13 @@ export default function HomePage() {
           >
             Download it, open it, write something down. See where it leads.
           </DownloadBand>
+
+          <section className="mx-auto w-full max-w-2xl">
+            <SupportCard title="Free, and made by one person">
+              Simulacra has no ads, no account and no subscription. If it helps you think, you can buy its maker a
+              coffee. It keeps the app growing.
+            </SupportCard>
+          </section>
         </div>
       </div>
     </Lightbox>

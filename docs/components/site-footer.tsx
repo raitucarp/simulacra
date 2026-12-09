@@ -1,6 +1,8 @@
+import { Heart } from 'lucide-react';
 import Link from 'next/link';
 import { withBasePath } from '@/lib/base-path';
 import { repoUrl } from '@/lib/layout.shared';
+import { makerHandle, supportLinks } from '@/lib/support';
 
 const links = [
   { text: 'Install', href: '/docs/getting-started' },
@@ -30,6 +32,22 @@ export function SiteFooter() {
             GitHub
           </a>
         </nav>
+      </div>
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t px-5 py-5 text-sm text-fd-muted-foreground">
+        <span>
+          Made by{' '}
+          <a href={supportLinks.maker} rel="noopener author" className="font-medium text-fd-foreground hover:text-fd-primary">
+            {makerHandle}
+          </a>{' '}
+          ·{' '}
+          <a href={supportLinks.website} rel="noopener" className="hover:text-fd-foreground">
+            raitucarp.name
+          </a>
+        </span>
+        <a href={supportLinks.kofi} rel="noopener" className="inline-flex items-center gap-1.5 font-medium text-fd-primary hover:underline">
+          <Heart aria-hidden className="size-4" />
+          Support Simulacra on Ko-fi
+        </a>
       </div>
     </footer>
   );

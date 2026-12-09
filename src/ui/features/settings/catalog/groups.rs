@@ -71,6 +71,7 @@ const AGENTS: &[SettingsGroup] = &[
 ];
 const SYMBOLS: &[SettingsGroup] = &[group("sets", &[Embedded(Pane::SymbolSets)])]; // S13
 const LICENCES: &[SettingsGroup] = &[group("icons", &[Embedded(Pane::Licences)])];
+const ABOUT: &[SettingsGroup] = &[group("app", &[Embedded(Pane::About)])];
 const CODE: &[SettingsGroup] = &[
     group("runner", &[Field(F::Code(CodeField::Enabled)), Field(F::Code(CodeField::Timeout))]), // P4
     group("runtimes", &[Embedded(Pane::Runtimes)]), // P1
@@ -130,6 +131,7 @@ pub fn groups(tab: SettingsTab) -> &'static [SettingsGroup] {
         SettingsTab::Licences => LICENCES,
         SettingsTab::Code => CODE,
         SettingsTab::Advanced => ADVANCED,
+        SettingsTab::About => ABOUT,
     }
 }
 

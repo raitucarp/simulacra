@@ -101,6 +101,7 @@ pub const fn topic_of_tab(tab: SettingsTab) -> LearnTopic {
         SettingsTab::Code => T::SettingsCode,
         SettingsTab::Symbols => T::SettingsSymbols,
         SettingsTab::Licences => T::SettingsIconSets,
+        SettingsTab::About => T::SettingsAbout,
     }
 }
 

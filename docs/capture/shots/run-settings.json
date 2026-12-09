@@ -102,6 +102,12 @@
       {"do": "settings", "tab": "advanced"},
       {"do": "snapshot", "id": "settings-advanced", "of": "element", "target": "settings-modal-dialog"}
     ]},
+  {"id": "settings-about", "page": "guides/settings/about.mdx", "subject": "Settings › About: the version, who makes Simulacra, and the Support on Ko-fi button.",
+    "actions": [
+      {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},
+      {"do": "settings", "tab": "about"},
+      {"do": "snapshot", "id": "settings-about", "of": "element", "target": "settings-modal-dialog"}
+    ]},
   {"id": "appearance-illustrations", "page": "", "subject": "Settings › Appearance on its illustration packs.",
     "actions": [
       {"do": "set", "patch": {"appearance": {"reduced_motion": null}, "journey": null, "notifications": null}},

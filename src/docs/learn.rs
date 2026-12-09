@@ -67,6 +67,7 @@ learn_topics! {
     SettingsCode => "guides/settings/code",
     SettingsSymbols => "guides/posts/symbols",
     SettingsIconSets => "guides/appearance/icon-sets",
+    SettingsAbout => "guides/settings/about",
     // Settings rows.
     Credentials => "guides/settings/credentials",
     Spending => "guides/agents/spend",

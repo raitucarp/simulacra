@@ -5,10 +5,20 @@ import type { TOCItemType } from 'fumadocs-core/toc';
 import { getRelease, systems } from './downloads';
 import { absoluteUrl, cardPath, homeCardPath, pageUrl, siteName, siteTagline } from './site';
 import { source } from './source';
+import { supportLinks } from './support';
 import { lastUpdated } from './updated';
 
 const appId = `${absoluteUrl('/')}#app`;
 const siteId = `${absoluteUrl('/')}#site`;
+
+/** The maker: their website, GitHub and Ko-fi. */
+const maker = {
+  '@type': 'Person',
+  '@id': `${supportLinks.website}/#person`,
+  name: 'raitucarp',
+  url: supportLinks.website,
+  sameAs: [supportLinks.maker, supportLinks.kofi],
+};
 
 /** The app itself: free, for Windows, macOS and Linux, with its newest files. */
 export function appSchema() {
@@ -32,6 +42,7 @@ export function appSchema() {
     url: absoluteUrl('/'),
     license: ['https://opensource.org/license/mit', 'https://www.apache.org/licenses/LICENSE-2.0'],
     codeRepository: 'https://github.com/raitucarp/simulacra',
+    author: maker,
   };
 }
 
@@ -114,6 +125,7 @@ export function pageSchema(page: GuidePage, updated: string | undefined) {
     dateModified: updated,
     isPartOf: { '@id': siteId },
     about: { '@id': appId },
+    author: { '@id': maker['@id'] },
     publisher: { '@type': 'Organization', name: siteName, logo: absoluteUrl('/logo.png') },
   };
   return {

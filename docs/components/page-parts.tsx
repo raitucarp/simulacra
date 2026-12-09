@@ -14,10 +14,14 @@ interface PageHeaderProps {
   description?: string;
   illustration: IllustrationKey;
   level?: Level;
+  /** When the page last changed (ISO date), shown under the description. */
+  updated?: string;
 }
 
+const dayFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
 /** The top of a guide page: its title and level beside the picture of its section. */
-export function PageHeader({ title, description, illustration, level }: PageHeaderProps) {
+export function PageHeader({ title, description, illustration, level, updated }: PageHeaderProps) {
   return (
     <header className="sim-page-header">
       <div className="relative z-10 flex min-w-0 flex-1 flex-col items-start gap-2">
@@ -27,6 +31,11 @@ export function PageHeader({ title, description, illustration, level }: PageHead
         </h1>
         {description ? (
           <p className="text-[15px] leading-relaxed text-fd-muted-foreground md:text-base">{description}</p>
+        ) : null}
+        {updated ? (
+          <p className="text-xs text-fd-muted-foreground">
+            Updated <time dateTime={updated}>{dayFormat.format(new Date(updated))}</time>
+          </p>
         ) : null}
       </div>
       <Illustration name={illustration} alt="" size="md" className="relative z-10 shrink-0 max-sm:w-24" eager />

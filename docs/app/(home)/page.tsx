@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { Lightbox } from 'fumadocs-ui/components/image-zoom';
 import Link from 'next/link';
+import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Download, DownloadBand } from '@/components/download';
 import { FeatureCard, FeatureCards } from '@/components/feature-card';
@@ -8,9 +9,12 @@ import { Illustration } from '@/components/illustration';
 import { LevelBadge } from '@/components/level-badge';
 import { Reveal } from '@/components/reveal';
 import { PlainShot, Screenshot } from '@/components/screenshot';
+import { JsonLd } from '@/components/json-ld';
 import { getRelease } from '@/lib/downloads';
 import type { IllustrationKey } from '@/lib/illustrations';
 import { levelHints, type Level } from '@/lib/levels';
+import { absoluteUrl } from '@/lib/site';
+import { homeSchema } from '@/lib/structured-data';
 
 interface FirstMinute {
   title: string;
@@ -282,9 +286,12 @@ function Opening() {
   );
 }
 
+export const metadata: Metadata = { alternates: { canonical: absoluteUrl('/') } };
+
 export default function HomePage() {
   return (
     <Lightbox>
+      <JsonLd data={homeSchema()} />
       <div className="flex w-full flex-col">
         <Opening />
 

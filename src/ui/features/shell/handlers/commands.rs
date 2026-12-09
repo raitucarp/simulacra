@@ -35,7 +35,7 @@ impl AppView {
             CommandId::SwitchNetwork => self.toggle_workspace(window, cx),
             CommandId::SwitchPersona => self.switch_persona(window, cx),
             CommandId::PinThread => self.pin_open_thread(window, cx),
-            CommandId::OpenSettings => self.open_settings_tab(SettingsTab::General, window, cx), CommandId::OpenAppearance => self.open_settings_tab(SettingsTab::Appearance, window, cx),
+            CommandId::OpenSettings => self.open_settings_tab(SettingsTab::General, window, cx), CommandId::OpenAppearance => self.open_settings_tab(SettingsTab::Appearance, window, cx), CommandId::SupportSimulacra => self.open_settings_tab(SettingsTab::About, window, cx),
             CommandId::ToggleSidebar => self.toggle_left_sidebar(window, cx), CommandId::ToggleRightSidebar => self.toggle_right_sidebar(window, cx),
             CommandId::ShowShortcuts => self.toggle_shortcut_sheet(window, cx),
             CommandId::OpenPalette => self.open_palette(PaletteMode::Everything, window, cx),

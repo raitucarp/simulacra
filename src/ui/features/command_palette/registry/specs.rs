@@ -85,7 +85,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::SwitchPersona, I::Repeat, Ready),
     action(C::PinThread, I::Pin, Ready),
     action(C::OpenSettings, I::Settings, Ready),
-    action(C::OpenAppearance, I::Palette, Ready),
+    action(C::OpenAppearance, I::Palette, Ready), action(C::SupportSimulacra, I::Heart, Ready),
     action(C::ToggleSidebar, I::PanelLeft, Ready),
     action(C::ToggleRightSidebar, I::PanelRight, Ready),
     action(C::ShowShortcuts, I::Keyboard, Ready),

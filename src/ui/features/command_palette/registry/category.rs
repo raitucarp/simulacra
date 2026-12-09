@@ -70,7 +70,7 @@ impl CommandId {
             C::OpenDocs | C::SearchDocs => K::Docs, // WS6
             C::WorkspaceWrite | C::WorkspaceThink | C::WorkspaceShape | C::WorkspaceMap | C::WorkspaceKnow | C::WorkspaceAgents | C::WorkspacePublish | C::WorkspaceAutomate => K::Navigate,
             C::NewWorkspace => K::Create,
-            C::OpenSettings | C::OpenAppearance | C::ShowShortcuts | C::ReplayWelcome | C::ScreenGuide | C::ShowGuides | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot | C::PauseRules => K::Settings,
+            C::OpenSettings | C::OpenAppearance | C::SupportSimulacra | C::ShowShortcuts | C::ReplayWelcome | C::ScreenGuide | C::ShowGuides | C::ExportBundle | C::EncryptedSnapshot | C::RestoreSnapshot | C::PauseRules => K::Settings,
         }
     }
 }

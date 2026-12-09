@@ -38,6 +38,7 @@ impl EmbeddedPanes {
             EmbeddedPane::IllustrationPacks => self.packs.take().map(|props| super::super::panes::render_illustration_packs(theme, props).into_any_element()),
             EmbeddedPane::SchedulerStatus => Some(render_scheduler_status(theme, &self.scheduler).into_any_element()),
             EmbeddedPane::DevApiStatus => Some(render_dev_api_status(theme, &self.dev_api).into_any_element()),
+            EmbeddedPane::About => Some(super::super::panes::render_about(theme).into_any_element()),
         }
     }
 }

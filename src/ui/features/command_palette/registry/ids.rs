@@ -56,7 +56,7 @@ command_ids! {
     PinThread => "pin_thread",
     /// Preferences.
     OpenSettings => "open_settings",
-    OpenAppearance => "open_appearance",
+    OpenAppearance => "open_appearance", SupportSimulacra => "support_simulacra", // the second: Settings › About
     /// Window chrome.
     ToggleSidebar => "toggle_sidebar",
     ToggleRightSidebar => "toggle_right_sidebar",

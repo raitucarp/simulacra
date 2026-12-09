@@ -96,7 +96,7 @@ pub fn app_menu_spec(journey: bool) -> MenuSpec {
     let post = submenu("app.post", "menus.app.post", LucideIcon::MessageSquare, MenuSpec::of(command_items(&[C::PostActions, C::FindSimilar, C::LearnPost, C::BookmarkPost, C::PinThread, C::DebateOpenThought, C::ExperimentOpenThought])));
     let view = MenuSpec::new().section(section(None, &[C::ToggleSidebar, C::ToggleRightSidebar])).section(section(None, &[C::ToggleOutline, C::ShowArgumentMap])).section(section(None, &[C::OpenAppearance]));
     let guides = section(Some("menus.app.guides"), &[C::ScreenGuide, C::ReplayWelcome, C::ShowGuides]);
-    let help = MenuSpec::new().section(section(None, &[C::OpenDocs, C::SearchDocs])).section(guides).section(section(None, &[C::ShowShortcuts, C::OpenSettings]));
+    let help = MenuSpec::new().section(section(None, &[C::OpenDocs, C::SearchDocs])).section(guides).section(section(None, &[C::ShowShortcuts, C::OpenSettings])).section(section(None, &[C::SupportSimulacra]));
     let top = MenuSection::new().entry(file()).entry(post).entry(submenu("app.view", "menus.post.view", LucideIcon::Eye, view)).entry(go(journey)).entry(tools(journey)).entry(insights());
     MenuSpec::new().section(top).section(MenuSection::new().entry(submenu("app.help", "menus.app.help", LucideIcon::HelpCircle, help)))
 }

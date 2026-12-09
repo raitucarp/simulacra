@@ -42,9 +42,10 @@ fn row(theme: &ThemeTokens, pack: &DownloadableView, props: &IllustrationPacksPr
         (Some(job), _) => progress(theme, job.fraction, props),
         (None, true) => div().flex_none().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(t!("packs.installed_badge").to_string()),
         (None, false) => {
+            let label = if pack.update { t!("packs.update") } else { t!("packs.download") };
             let run = button_action(props, PackAction::Download(pack.id.clone()));
             let busy = props.installing || props.download.is_some();
-            let button = Button::new(SharedString::from(format!("{DOWNLOAD_ID}{}", pack.id))).ghost().xsmall().icon(LucideIcon::Download).label(t!("packs.download").to_string()).disabled(busy).on_click(move |_, window, cx| run(window, cx));
+            let button = Button::new(SharedString::from(format!("{DOWNLOAD_ID}{}", pack.id))).ghost().xsmall().icon(LucideIcon::Download).label(label.to_string()).disabled(busy).on_click(move |_, window, cx| run(window, cx));
             div().flex_none().child(button)
         }
     };

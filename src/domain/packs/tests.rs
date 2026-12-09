@@ -143,3 +143,13 @@ fn tinting_a_buffer_skips_transparent_pixels_and_identity_tints() {
     assert_eq!(parse_hex("#12ab"), None);
     assert_eq!(parse_hex("12abef"), None);
 }
+
+#[test]
+fn a_listed_pack_is_an_update_only_when_its_version_is_later() {
+    assert!(is_newer_version("1.1.0", "1.0.0"));
+    assert!(is_newer_version("2.0.0", "1.9.9"));
+    assert!(is_newer_version("1.10.0", "1.9.0"), "parts compare as numbers");
+    assert!(!is_newer_version("1.0.0", "1.0.0"));
+    assert!(!is_newer_version("1.0.0", "1.1.0"), "an installed newer copy is kept");
+    assert!(!is_newer_version("next", "1.0.0"), "an unreadable version is never later");
+}

@@ -62,6 +62,8 @@ pub struct DownloadableView {
     pub version: String,
     pub bytes: u64,
     pub installed: bool,
+    /// An older version is installed: offer this one as an update.
+    pub update: bool,
 }
 
 /// What the section shows.

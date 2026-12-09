@@ -5,10 +5,15 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
-## [Unreleased]
+## [0.5.1] - 2026-12-09
 
 ### Added
 
+- **3D clay, Cozy and Isometric 1.1.0.** The three downloadable styles now draw Rules, the 25
+  Frames tools, Canvas, Alchemy, Publications, the Text studio, Versions, the workspace tabs and
+  Agent from a description, which showed the Classic drawings in those styles until now.
+- **Update a downloaded style.** When a newer version of a style you downloaded is on offer, its
+  row in Settings › Appearance › Illustrations shows **Update** instead of Installed.
 - **Flat pictures for the 0.5.0 screens.** Canvas, Alchemy, Publications, the Text studio, Versions,
   the workspace tabs and Agent from a description now have Flat drawings, like the rest of the app;
   until now they showed the Classic ones.
@@ -216,7 +221,7 @@ new in 0.3.0 are lost when 0.2.0 saves settings.
 
 See the [release notes](https://github.com/raitucarp/simulacra/releases/tag/v0.2.0).
 
-[Unreleased]: https://github.com/raitucarp/simulacra/compare/v0.5.0...HEAD
+[0.5.1]: https://github.com/raitucarp/simulacra/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/raitucarp/simulacra/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/raitucarp/simulacra/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/raitucarp/simulacra/compare/v0.3.0...v0.4.0

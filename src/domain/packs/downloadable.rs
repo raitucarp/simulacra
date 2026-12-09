@@ -53,6 +53,16 @@ pub fn parse_downloadable(json: &str) -> Vec<DownloadablePack> {
     list.packs.into_iter().filter(DownloadablePack::is_valid).collect()
 }
 
+/// Whether `listed` is a later `major.minor.patch` version than `installed`; a version that does
+/// not read as one is never later.
+pub fn is_newer_version(listed: &str, installed: &str) -> bool {
+    let parts = |v: &str| v.trim().split('.').map(|p| p.parse::<u64>().ok()).collect::<Option<Vec<u64>>>();
+    match (parts(listed), parts(installed)) {
+        (Some(a), Some(b)) => a > b,
+        _ => false,
+    }
+}
+
 /// The packs the app offers for download.
 pub fn builtin_downloadable_packs() -> Vec<DownloadablePack> {
     parse_downloadable(DOWNLOADABLE_JSON)

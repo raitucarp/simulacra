@@ -1,0 +1,53 @@
+---
+title: Text studio
+description: Try changes on the text of a post, one layer at a time, and keep them only when it reads right.
+icon: Layers
+level: comfortable
+illustration: lexical_field/craft
+---
+
+The Text studio works like the adjustments in a photo app. You add a change, such as "fewer words" or "tell it in the past", and see the result at once. You can add more on top, switch one off, change the order, or take it away. The post itself stays as it was until you press <UiLabel>Apply all</UiLabel>.
+
+Each change is called a **modifier**, and the modifiers of a post form its **stack**, read from top to bottom. The stack is kept with the post, so you can close the studio and carry on another day.
+
+<Screenshot id="studio-stack" alt="The Text studio panel with two modifiers, Point of view and Lipogram, each showing the words it changed, and Apply all at the bottom" caption="Two modifiers on one post: each shows what it changed." size="md" />
+
+## Open it
+
+| From | How |
+|---|---|
+| Any post | Click <Kbd>…</Kbd> › <UiLabel>Edit & history</UiLabel> › <UiLabel>Text studio</UiLabel>, then the tab you want. |
+| The editor | While you edit one of your posts, open the editor's <Kbd>…</Kbd> menu and choose <UiLabel>Text studio</UiLabel>. |
+| The Shape workspace | Open the <UiLabel>Text studio</UiLabel> place and pick a post. See [The Text studio place](/docs/guides/text-studio/place). |
+| Command palette | Run <UiLabel>Go to the Text studio</UiLabel>. |
+
+The studio opens as a panel on the right. A locked post has no Text studio.
+
+## What Apply does
+
+| The studio is open on | <UiLabel>Apply all</UiLabel> becomes | What it does |
+|---|---|---|
+| The editor | <UiLabel>Apply all to the editor</UiLabel> | Puts the shaped text in the editor. Nothing is saved until you save the edit yourself. |
+| One of your posts | <UiLabel>Apply all</UiLabel> | Saves the shaped text as a new version of the post. The earlier text stays in its history. |
+| An agent's post | <UiLabel>Apply all as a quote</UiLabel> | Writes a new post of yours that quotes the agent's post, with the shaped text. The agent's post is never changed. |
+
+The modifiers you applied leave the stack, since their change is now in the text.
+
+## Two kinds of modifier
+
+- **Instant ones** work on your computer and show their result at once, such as <UiLabel>Condense</UiLabel> or <UiLabel>Lipogram</UiLabel>.
+- **Agent ones**, marked <UiLabel>Agent</UiLabel>, ask one of your agents to rewrite the text, such as <UiLabel>Tone</UiLabel> or <UiLabel>Metaphor</UiLabel>. They wait for you to press <UiLabel>Run</UiLabel>, so nothing is sent until you choose.
+
+Every modifier is listed in [Modifiers](/docs/guides/text-studio/operators).
+
+<FeatureCards cols={3}>
+<FeatureCard title="The panel" href="/docs/guides/text-studio/panel" illustration="sentence_structure/cumulative" description="Build the stack, read what each step changed, and look at the text through five other tabs." />
+<FeatureCard title="Modifiers" href="/docs/guides/text-studio/operators" illustration="rhetorical_device/metaphor" description="All 24 modifiers in seven families, with their settings." />
+<FeatureCard title="The Text studio place" href="/docs/guides/text-studio/place" illustration="palace/study" description="The Shape workspace's list of posts to work on." />
+</FeatureCards>
+
+<NextSteps>
+<NextStep href="/docs/guides/text-studio/panel" />
+<NextStep href="/docs/guides/text-studio/operators" />
+<NextStep href="/docs/guides/shell/workspaces" />
+</NextSteps>

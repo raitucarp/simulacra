@@ -1,5 +1,6 @@
 {"elements": [
 {"bounds":[218.0,85.0,163.0,20.0],"label":"Search settings…","path":"input/input-state","placeholder":"Search settings…","role":"text_input","value":""},
 {"bounds":[1189.0,786.0,54.0,32.0],"label":"Close","path":"gpui_base::button::Button/btn-cancel-settings","role":"button"},
-{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"}
+{"bounds":[1211.0,96.0,32.0,32.0],"description":"Close (Esc)","path":"gpui_base::button::Button/btn-close-settings-x","role":"button"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsiconsets","role":"link"}
 ], "version": 1}

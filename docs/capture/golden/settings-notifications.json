@@ -6,5 +6,7 @@
 {"bounds":[1194.0,334.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-notifications.ai_failures-switch","role":"switch"},
 {"bounds":[1194.0,277.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-notifications.confirmations-switch","role":"switch"},
 {"bounds":[1194.0,448.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-notifications.due_reminders-switch","role":"switch"},
-{"bounds":[1194.0,220.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-notifications.toasts-switch","role":"switch"}
+{"bounds":[1194.0,505.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-notifications.rule_runs-switch","role":"switch"},
+{"bounds":[1194.0,220.0,36.0,20.0],"checked":true,"path":"gpui_base::switch::Switch/settings-row-notifications.toasts-switch","role":"switch"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsnotifications","role":"link"}
 ], "version": 1}

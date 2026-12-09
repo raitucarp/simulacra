@@ -1,0 +1,12 @@
+{"elements": [
+{"bounds":[1088.0,460.0,206.0,218.0],"path":"canvas-board/popup-menu","role":"menu"},
+{"bounds":[1092.0,464.0,198.0,26.0],"label":"Open the post","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[1092.0,492.0,198.0,26.0],"label":"Bring in replies and quotes","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[1092.0,520.0,198.0,26.0],"label":"Fold or unfold","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1088.0,550.0,206.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1092.0,556.0,198.0,26.0],"label":"Colour","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1092.0,584.0,198.0,26.0],"label":"Group these","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1092.0,612.0,198.0,26.0],"label":"Arrange","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[1088.0,642.0,206.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false},
+{"bounds":[1092.0,648.0,198.0,26.0],"path":"gpui_component::menu::menu_item::MenuItemElement/8","role":"menu_item","selected":false}
+], "version": 1}

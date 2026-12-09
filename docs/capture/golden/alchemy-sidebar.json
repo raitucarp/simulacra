@@ -1,0 +1,4 @@
+{"elements": [
+{"bounds":[1226.0,220.0,79.0,24.0],"label":"Bypass","path":"gpui_base::button::Button/alchemy-bypass","role":"button"},
+{"bounds":[1153.0,220.0,69.0,24.0],"label":"Mute","path":"gpui_base::button::Button/alchemy-mute","role":"button"}
+], "version": 1}

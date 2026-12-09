@@ -116,6 +116,7 @@
     { "match": "FSRS", "say": "the way Review chooses the day" }
   ],
   "allow": {
+    "guides/frames/say-it-clearly.mdx": ["inference"],
     "guides/post-tools/ai-post-actions.mdx": ["API"],
     "guides/settings/code.mdx": ["runtime"],
     "guides/settings/embeddings.mdx": ["embedding", "chunking"],

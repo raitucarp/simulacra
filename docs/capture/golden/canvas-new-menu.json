@@ -1,0 +1,16 @@
+{"elements": [
+{"bounds":[72.0,70.0,175.0,123.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[76.0,74.0,167.0,23.0],"label":"Your canvases","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[76.0,99.0,167.0,26.0],"checked":true,"label":"Morning readings","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[72.0,129.0,175.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[76.0,135.0,167.0,26.0],"label":"New","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":true},
+{"bounds":[251.0,131.0,136.0,179.0],"path":"submenu/popup-menu","role":"menu"},
+{"bounds":[255.0,135.0,128.0,26.0],"label":"Blank canvas","path":"gpui_component::menu::menu_item::MenuItemElement/0#2","role":"menu_item","selected":false},
+{"bounds":[251.0,165.0,136.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/1#2","role":"menu_item","selected":false},
+{"bounds":[255.0,171.0,128.0,23.0],"label":"Starter boards","path":"gpui_component::menu::menu_item::MenuItemElement/2#2","role":"menu_item","selected":false},
+{"bounds":[255.0,196.0,128.0,26.0],"label":"Research board","path":"gpui_component::menu::menu_item::MenuItemElement/3#2","role":"menu_item","selected":false},
+{"bounds":[255.0,224.0,128.0,26.0],"label":"Literature map","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[255.0,252.0,128.0,26.0],"label":"Argument web","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[255.0,280.0,128.0,26.0],"label":"Character web","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[76.0,163.0,167.0,26.0],"label":"Rename","path":"gpui_component::menu::menu_item::MenuItemElement/4#2","role":"menu_item","selected":false}
+], "version": 1}

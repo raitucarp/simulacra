@@ -11,5 +11,6 @@
 {"bounds":[1123.0,677.0,107.0,24.0],"label":"Regenerate","path":"gpui_base::button::Button/settings-row-command.devapi.regenerate_token-run","role":"button"},
 {"bounds":[1135.0,218.0,95.0,24.0],"label":"Warnings","path":"gpui_base::button::Button/settings-row-advanced.log_level-menu","role":"button"},
 {"bounds":[1194.0,386.0,36.0,20.0],"checked":false,"disabled":true,"path":"gpui_base::switch::Switch/settings-row-advanced.dev_api-switch","role":"switch"},
-{"bounds":[1194.0,277.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-advanced.developer_options-switch","role":"switch"}
+{"bounds":[1194.0,277.0,36.0,20.0],"checked":false,"path":"gpui_base::switch::Switch/settings-row-advanced.developer_options-switch","role":"switch"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsshortcuts","role":"link"}
 ], "version": 1}

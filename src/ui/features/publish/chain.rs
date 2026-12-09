@@ -5,6 +5,7 @@
 use super::chain_row::{render_row, DraggedEntry};
 use super::shelf::DraggedPost;
 use super::{send, ArrangeView, ChainEvent, PublishAction, PublishEvent};
+use crate::ui::components::DevId;
 use crate::theme::ThemeTokens;
 use crate::ui::components::{art_state, ArtState};
 use crate::ui::dev_ids;
@@ -56,6 +57,6 @@ pub(super) fn render_chain(view: &ArrangeView<'_>, on_event: &PublishAction, the
         let end = drop_target(div().id("publish-chain-end").w_full().h(theme.publish_indent).rounded(theme.radius_sm), view.rows.len(), on_event, theme);
         div().flex().flex_col().gap(theme.spacing_3xs).children(rows).child(end).into_any_element()
     };
-    let list = div().id(dev_ids::PUBLISH_CHAIN).flex_1().min_h_0().overflow_y_scroll().child(body);
+    let list = div().dev_id(dev_ids::PUBLISH_CHAIN).flex_1().min_h_0().overflow_y_scroll().child(body);
     div().size_full().p(theme.spacing_sm).flex().flex_col().gap(theme.spacing_sm).child(head).child(list).child(footer(view, on_event, theme))
 }

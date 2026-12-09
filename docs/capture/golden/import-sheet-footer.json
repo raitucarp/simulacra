@@ -10,10 +10,10 @@
 {"bounds":[864.0,773.0,118.0,24.0],"label":"Just add to vault","path":"gpui_base::button::Button/import-vault-only","role":"button"},
 {"bounds":[950.0,569.0,55.0,20.0],"label":"Select all","path":"gpui_base::button::Button/import-select-all","role":"button"},
 {"bounds":[1013.0,569.0,70.0,20.0],"label":"Select none","path":"gpui_base::button::Button/import-select-none","role":"button"},
-{"bounds":[464.0,252.0,608.0,20.0],"label":"Title","path":"input/input-state#2","placeholder":"Title","role":"text_input","value":"An Enquiry Concerning Human Understanding"},
-{"bounds":[464.0,296.0,608.0,20.0],"label":"Names, separated by commas","path":"input/input-state#3","placeholder":"Names, separated by commas","role":"text_input","value":"David Hume"},
-{"bounds":[464.0,340.0,241.0,20.0],"label":"For example en or de","path":"input/input-state#4","placeholder":"For example en or de","role":"text_input","value":"en"},
-{"bounds":[831.0,340.0,241.0,20.0],"label":"Year or date","path":"input/input-state#5","placeholder":"Year or date","role":"text_input","value":"1748"},
+{"bounds":[464.0,340.0,241.0,20.0],"label":"For example en or de","path":"input/input-state#2","placeholder":"For example en or de","role":"text_input","value":"en"},
+{"bounds":[464.0,252.0,608.0,20.0],"label":"Title","path":"input/input-state#3","placeholder":"Title","role":"text_input","value":"An Enquiry Concerning Human Understanding"},
+{"bounds":[831.0,340.0,241.0,20.0],"label":"Year or date","path":"input/input-state#4","placeholder":"Year or date","role":"text_input","value":"1748"},
+{"bounds":[464.0,296.0,608.0,20.0],"label":"Names, separated by commas","path":"input/input-state#5","placeholder":"Names, separated by commas","role":"text_input","value":"David Hume"},
 {"bounds":[370.0,664.0,16.0,16.0],"checked":true,"path":"gpui_base::checkbox::Checkbox/import-unit-check-0","role":"check_box"},
 {"bounds":[370.0,716.0,16.0,16.0],"checked":true,"path":"gpui_base::checkbox::Checkbox/import-unit-check-1","role":"check_box"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
@@ -21,5 +21,7 @@
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

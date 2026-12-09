@@ -6,7 +6,7 @@ use crate::docs::library::library;
 use crate::docs::model::{Block, Shot};
 use std::collections::BTreeSet;
 
-/// Captures a page shows that are not bundled, with the reason.
+/// Captures a page shows that are not bundled, with the reason (none at present).
 const SKIPPED_SHOTS: &[(&str, &str)] = &[];
 /// Most bytes of pages and captures embedded together (dark and light captures of a full
 /// reshoot come to about 25 MB).

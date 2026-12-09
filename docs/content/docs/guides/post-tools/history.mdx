@@ -12,10 +12,10 @@ Editing a post never throws its old text away. Each save keeps the version it re
 
 ## Open it
 
-- Click the quiet "edited" mark in the card's header (tip: "This post was edited. Open its history.").
-- Or click <Kbd>…</Kbd> › <UiLabel>Edit & history</UiLabel> › <UiLabel>History (N)</UiLabel>, where N counts the earlier versions.
+- Click the quiet "edited" mark in the card's header (tip: "This post was edited. Open its history."). On an [immutable post](/docs/guides/versions/immutable-posts), click the lock and version number there instead.
+- Or click <Kbd>…</Kbd> › <UiLabel>Edit & history</UiLabel> › <UiLabel>Versions</UiLabel> › <UiLabel>Changelog (N)</UiLabel>, where N counts the earlier versions.
 
-Both appear only once the post has been edited. To edit it, use <Kbd>…</Kbd> › <UiLabel>Edit & history</UiLabel> › <UiLabel>Edit</UiLabel>. See [the composer](/docs/guides/composer).
+Both appear only once the post has been edited. The same <UiLabel>Versions</UiLabel> menu also opens the post's timeline in [Versions](/docs/guides/versions), where every edit of every post is listed. To edit it, use <Kbd>…</Kbd> › <UiLabel>Edit & history</UiLabel> › <UiLabel>Edit</UiLabel>. See [the composer](/docs/guides/composer).
 
 ## What you see
 
@@ -43,6 +43,8 @@ If A and B end up the same version, the sheet says "Pick two different versions:
 
 Both are off while A is the version the post already shows.
 
+On an [immutable post](/docs/guides/versions/immutable-posts), <UiLabel>Show this version</UiLabel> never goes back in place: it brings version A back as a new version, and every version stays (<UiLabel>Restored as a new version.</UiLabel>).
+
 ## Good to know
 
 - Replies remember which version they answered. Once the parent post moves on to a new major version, the reply says "replied to v1.0.0".
@@ -50,6 +52,7 @@ Both are off while A is the version the post already shows.
 - A [Still true?](/docs/guides/post-tools/still-true) check restarts from the newest edit.
 
 <NextSteps>
+<NextStep href="/docs/guides/versions" />
 <NextStep href="/docs/guides/composer" />
 <NextStep href="/docs/concepts/posts-and-threads" />
 </NextSteps>

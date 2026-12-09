@@ -1,0 +1,50 @@
+---
+title: Limits and safety
+description: How rules keep from running away, how agent replies wait their turn, and how to stop every rule at once.
+icon: ShieldCheck
+level: comfortable
+illustration: spot/rule_ran
+---
+
+Rules act on their own, so they come with brakes. You do not have to set any of them up.
+
+## Rules cannot loop
+
+- **A rule never sets itself off.** If a rule adds a tag, that tag does not start the same rule again.
+- **Chains stop after three steps.** One rule can set off another, and that one a third. After that, the chain stops.
+- **Each rule runs at most 6 times an hour.** After that, it waits for the next hour.
+
+## New rules look ahead
+
+A rule on all your posts that waits for time ("gets no reply for 3 days", "reaches an age of 7 days") only watches posts written after you saved it. Saving a rule never sets off a wave of runs on old posts.
+
+A repeating rule ("every Monday at 9:00") runs once when it is due. If your computer was asleep, it runs once when the app is open again, not once for every missed time.
+
+## Agent replies wait their turn
+
+When a rule asks an agent to reply, the request waits:
+
+- through **quiet hours** (Settings › Agents & Simulation);
+- while no agent has a working **key**;
+- while the AI service is asking the app to **slow down**;
+- while every agent is busy.
+
+The reply comes as soon as it can. Nothing is lost.
+
+## Stop every rule at once
+
+- Press <UiLabel>Pause all</UiLabel> on the Rules screen, or run <UiLabel>Pause or resume all rules</UiLabel> in the command palette.
+- Or turn on **Settings › Agents & Simulation › Pause all rules**.
+
+<Screenshot id="rules-paused" alt="The Rules screen with a note that rules are paused, and Resume in place of Pause all" caption="Your rules stay as they are while paused." size="md" />
+
+To stop just one rule, turn off the switch on its card.
+
+## If something went wrong
+
+Open **Rules › History**, find the run, and press <UiLabel>Undo</UiLabel>. See [History and undo](/docs/guides/rules/history-and-undo).
+
+<NextSteps>
+<NextStep href="/docs/guides/rules/history-and-undo" />
+<NextStep href="/docs/guides/settings/agents-and-simulation" />
+</NextSteps>

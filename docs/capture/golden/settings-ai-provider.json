@@ -9,5 +9,6 @@
 {"bounds":[428.0,332.0,786.0,20.0],"label":"Paste the API key","path":"input/input-state#2","placeholder":"Paste the API key","role":"password_input"},
 {"bounds":[1220.0,336.0,12.0,12.0],"label":"Show password","path":"gpui_base::button::Button/toggle-mask","role":"button"},
 {"bounds":[428.0,478.0,804.0,20.0],"label":"Model Identifier (e.g. gemini-4-hydrogen)","path":"input/input-state#3","placeholder":"Model Identifier (e.g. gemini-4-hydrogen)","role":"text_input","value":"stub-thinker"},
-{"bounds":[428.0,405.0,804.0,20.0],"label":"http://localhost:8000/v1/chat/completions","path":"input/input-state#4","placeholder":"http://localhost:8000/v1/chat/completions","role":"text_input","value":"http://127.0.0.1:8765/v1/chat/completions"}
+{"bounds":[428.0,405.0,804.0,20.0],"label":"http://localhost:8000/v1/chat/completions","path":"input/input-state#4","placeholder":"http://localhost:8000/v1/chat/completions","role":"text_input","value":"http://127.0.0.1:8765/v1/chat/completions"},
+{"bounds":[1121.0,102.0,74.0,19.0],"path":"resizable-panel-1/learn-more:settingsai","role":"link"}
 ], "version": 1}

@@ -1,0 +1,19 @@
+{"elements": [
+{"bounds":[1147.0,512.0,24.0,24.0],"path":"gpui_base::button::Button/rule-edit-post_33b7626f51e347d3847aa62fb365bd2e","role":"button"},
+{"bounds":[1179.0,512.0,28.0,16.0],"checked":false,"path":"gpui_base::switch::Switch/rule-switch-post_33b7626f51e347d3847aa62fb365bd2e","role":"switch"},
+{"bounds":[1147.0,594.0,24.0,24.0],"path":"gpui_base::button::Button/rule-edit-post_4e58e1ec359344e9bab337c3c78f4e65","role":"button"},
+{"bounds":[1179.0,594.0,28.0,16.0],"checked":true,"path":"gpui_base::switch::Switch/rule-switch-post_4e58e1ec359344e9bab337c3c78f4e65","role":"switch"},
+{"bounds":[1147.0,410.0,24.0,24.0],"path":"gpui_base::button::Button/rule-edit-post_68dd9ff09b8e487ea2dbdc1d2c5803ba","role":"button"},
+{"bounds":[1179.0,410.0,28.0,16.0],"checked":true,"path":"gpui_base::switch::Switch/rule-switch-post_68dd9ff09b8e487ea2dbdc1d2c5803ba","role":"switch"},
+{"bounds":[1147.0,676.0,24.0,24.0],"path":"gpui_base::button::Button/rule-edit-post_7bc42bc292dc4586afec4565fae4afa2","role":"button"},
+{"bounds":[1179.0,676.0,28.0,16.0],"checked":true,"path":"gpui_base::switch::Switch/rule-switch-post_7bc42bc292dc4586afec4565fae4afa2","role":"switch"},
+{"bounds":[1147.0,328.0,24.0,24.0],"path":"gpui_base::button::Button/rule-edit-post_dd1fdfa80b354c719d098bf405daa650","role":"button"},
+{"bounds":[1179.0,328.0,28.0,16.0],"checked":true,"path":"gpui_base::switch::Switch/rule-switch-post_dd1fdfa80b354c719d098bf405daa650","role":"switch"},
+{"bounds":[1147.0,758.0,24.0,24.0],"path":"gpui_base::button::Button/rule-edit-post_fc16e7deed4a4ff6975cddf13b3a35e9","role":"button"},
+{"bounds":[1179.0,758.0,28.0,16.0],"checked":true,"path":"gpui_base::switch::Switch/rule-switch-post_fc16e7deed4a4ff6975cddf13b3a35e9","role":"switch"},
+{"bounds":[1131.0,73.0,72.0,24.0],"label":"New rule","path":"gpui_base::button::Button/rules-new","role":"button"},
+{"bounds":[1038.0,73.0,85.0,24.0],"label":"Resume all","path":"gpui_base::button::Button/rules-pause","role":"button"},
+{"bounds":[968.0,269.0,249.0,26.0],"label":"History","path":"rules-root/rules-tab:history","role":"tab","selected":false},
+{"bounds":[463.0,268.0,251.0,28.0],"label":"My rules","path":"rules-root/rules-tab:mine","role":"tab","selected":true},
+{"bounds":[716.0,269.0,250.0,26.0],"label":"Recipes","path":"rules-root/rules-tab:recipes","role":"tab","selected":false}
+], "version": 1}

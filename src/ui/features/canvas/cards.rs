@@ -6,6 +6,7 @@ use super::board::{screen_rect, visible};
 use super::events::CardInfo;
 use super::frame_node::{board_preview, node_look, NodeLook};
 use super::panel::CanvasPanel;
+use crate::ui::components::observed;
 use crate::domain::canvas::{CanvasItem, Detail};
 use crate::theme::{tint_colors, ThemeTokens};
 use crate::ui::dev_ids;
@@ -89,7 +90,7 @@ fn card(look: CardLook<'_>, theme: &ThemeTokens) -> Stateful<Div> {
 
 impl CanvasPanel {
     /// The cards inside `frame`, positioned relative to it.
-    pub(super) fn render_cards(&self, frame: &Frame, panel: &WeakEntity<Self>) -> Vec<Stateful<Div>> {
+    pub(super) fn render_cards(&self, frame: &Frame, panel: &WeakEntity<Self>) -> Vec<gpui_kit::base::ObservedElement<Stateful<Div>>> {
         let Some(spec) = self.spec() else { return Vec::new() };
         let shown = visible(self.view, frame).inflated(crate::domain::canvas::geometry::GRID);
         spec.items
@@ -101,7 +102,7 @@ impl CanvasPanel {
                 let handle = selected || self.hovered.as_ref() == Some(&item.post);
                 let detail = Detail::at(self.view.zoom, item.collapsed);
                 let look = CardLook { item, info: self.data.cards.get(&item.post), rect: (x - frame.x, y - frame.y, w, h), detail, selected, handle, panel };
-                card(look, &self.theme)
+                observed(card(look, &self.theme)) // the developer API finds `canvas-card:<post>`
             })
             .collect()
     }

@@ -73,7 +73,7 @@ impl CanvasPanel {
         let look = GhostLook { bg: theme.bg_card, edge: theme.accent_brand, ink: theme.text_primary, pad: theme.spacing_sm, hairline: theme.border_width_hairline, width: theme.canvas_shelf_width };
         let dragged = DraggedPost { post: row.post.clone(), text: row.text.clone(), look };
         let post = row.post.clone();
-        let add = div().id(dev_ids::item(dev_ids::CANVAS_SHELF_ADD, row.post.as_str())).flex_none().cursor_pointer().text_color(theme.text_muted).hover(|d| d.text_color(theme.accent_brand)).child(Icon::new(if placed { LucideIcon::Check } else { LucideIcon::Plus }).size(theme.icon_size_sm)).on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+        let add = div().dev_id(dev_ids::item(dev_ids::CANVAS_SHELF_ADD, row.post.as_str())).flex_none().cursor_pointer().text_color(theme.text_muted).hover(|d| d.text_color(theme.accent_brand)).child(Icon::new(if placed { LucideIcon::Check } else { LucideIcon::Plus }).size(theme.icon_size_sm)).on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
             if !this.spec().is_some_and(|spec| spec.holds(&post)) {
                 this.place_at(post.clone(), this.centre_point(), cx);
             }
@@ -113,7 +113,7 @@ impl CanvasPanel {
         let theme = &self.theme;
         let chips = self.data.shelf.collections.iter().enumerate().map(|(index, (name, _))| {
             let active = index == self.collection;
-            div().id(dev_ids::item(dev_ids::CANVAS_SHELF_TAB, &format!("collection-{index}"))).px(theme.spacing_sm).rounded(theme.radius_full).border(theme.border_width_hairline).border_color(if active { theme.accent_brand } else { theme.border }).text_size(theme.font_size_xs).cursor_pointer().child(name.clone()).on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+            div().dev_id(dev_ids::item(dev_ids::CANVAS_SHELF_TAB, &format!("collection-{index}"))).px(theme.spacing_sm).rounded(theme.radius_full).border(theme.border_width_hairline).border_color(if active { theme.accent_brand } else { theme.border }).text_size(theme.font_size_xs).cursor_pointer().child(name.clone()).on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
                 this.collection = index;
                 cx.notify();
             }))

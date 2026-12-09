@@ -1,0 +1,3 @@
+{"elements": [
+{"bounds":[72.0,42.0,133.0,24.0],"label":"Pick a canvas","path":"gpui_base::button::Button/canvas-switcher","role":"button"}
+], "version": 1}

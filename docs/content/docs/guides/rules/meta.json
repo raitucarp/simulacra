@@ -1,0 +1,11 @@
+{
+  "title": "Rules",
+  "icon": "Zap",
+  "pages": [
+    "recipes",
+    "write-a-rule",
+    "rules-on-one-post",
+    "history-and-undo",
+    "limits-and-safety"
+  ]
+}

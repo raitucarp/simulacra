@@ -1,0 +1,11 @@
+{"elements": [
+{"bounds":[524.0,19.0,139.0,210.0],"path":"workspace-tab:write/popup-menu","role":"menu"},
+{"bounds":[528.0,23.0,131.0,26.0],"label":"Rename…","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[528.0,51.0,131.0,26.0],"label":"Change icon","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[528.0,79.0,131.0,26.0],"label":"Places","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[528.0,107.0,131.0,26.0],"label":"Layout","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[524.0,137.0,139.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[528.0,143.0,131.0,26.0],"label":"Duplicate","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[528.0,171.0,131.0,26.0],"label":"Reset","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[528.0,199.0,131.0,26.0],"label":"Hide","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false}
+], "version": 1}

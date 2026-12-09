@@ -1,0 +1,8 @@
+{"elements": [
+{"bounds":[1358.0,42.0,74.0,24.0],"label":"Export","path":"gpui_base::button::Button/canvas-export","role":"button"},
+{"bounds":[1089.0,42.0,73.0,24.0],"label":"Group","path":"gpui_base::button::Button/canvas-group","role":"button"},
+{"bounds":[1015.0,42.0,70.0,24.0],"label":"Sticky","path":"gpui_base::button::Button/canvas-sticky","role":"button"},
+{"bounds":[1166.0,42.0,102.0,24.0],"label":"Arrange","path":"gpui_base::button::Button/canvas-arrange","role":"button"},
+{"bounds":[72.0,42.0,163.0,24.0],"label":"Morning readings","path":"gpui_base::button::Button/canvas-switcher","role":"button"},
+{"bounds":[1272.0,42.0,82.0,24.0],"label":"View","path":"gpui_base::button::Button/canvas-view","role":"button"}
+], "version": 1}

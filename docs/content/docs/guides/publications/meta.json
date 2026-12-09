@@ -1,0 +1,10 @@
+{
+  "title": "Publications",
+  "icon": "Library",
+  "pages": [
+    "start-a-publication",
+    "arrange",
+    "preview-and-publish",
+    "version-history"
+  ]
+}

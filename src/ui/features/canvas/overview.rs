@@ -88,7 +88,7 @@ impl CanvasPanel {
             let (rect, depth) = (group.rect, spec.group_depth(group.id));
             let count = spec.posts_in(&rect).len();
             let indent = theme.outline_indent * depth as f32;
-            div().id(dev_ids::item(dev_ids::CANVAS_OUTLINE, &group.id.to_string())).pl(indent).py(theme.spacing_2xs).flex().gap(theme.inline_gap).cursor_pointer().rounded(theme.radius_sm).hover(|d| d.bg(theme.bg_app))
+            div().dev_id(dev_ids::item(dev_ids::CANVAS_OUTLINE, &group.id.to_string())).pl(indent).py(theme.spacing_2xs).flex().gap(theme.inline_gap).cursor_pointer().rounded(theme.radius_sm).hover(|d| d.bg(theme.bg_app))
                 .child(div().flex_1().min_w_0().truncate().text_size(theme.font_size_sm).text_color(theme.text_primary).child(group.label.clone()))
                 .child(div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(count.to_string()))
                 .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| this.zoom_to(Some(rect), cx)))

@@ -1,5 +1,5 @@
 {"elements": [
-{"bounds":[0.0,0.0,1440.0,900.0],"path":"gpui_base::dialog::Dialog/dialog-13","role":"alert_dialog"},
+{"bounds":[0.0,0.0,1440.0,900.0],"path":"gpui_base::dialog::Dialog/dialog-2","role":"alert_dialog"},
 {"bounds":[796.0,193.0,63.0,32.0],"label":"Cancel","path":"gpui_base::button::Button/cancel","role":"button"},
 {"bounds":[867.0,193.0,60.0,32.0],"label":"Delete","path":"gpui_base::button::Button/ok","role":"button"},
 {"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
@@ -20,5 +20,7 @@
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

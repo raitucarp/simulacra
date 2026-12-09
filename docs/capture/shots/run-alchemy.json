@@ -1,0 +1,88 @@
+[
+  {"id": "alchemy-gallery", "page": "guides/alchemy/index.mdx", "fixture": "alchemy",
+   "subject": "The Alchemy screen with no graph open: the bench picture and its line, Start from a recipe with the illustrated recipes and Empty bench, then Your graphs with the three demo graphs.",
+   "actions": [
+     {"do": "nav", "tab": "alchemy"},
+     {"do": "wait", "ms": 1000},
+     {"do": "snapshot", "id": "alchemy-gallery", "of": "element", "target": "alchemy-gallery", "padding": 0}
+   ]},
+  {"id": "alchemy-bench", "page": "guides/alchemy/build-a-recipe.mdx", "fixture": "alchemy",
+   "subject": "The Cut-up graph on the bench with its Clauses node selected: the run bar, the five nodes in a row with their previews, the minimap, and the sidebar for Clauses; then the sidebar alone.",
+   "actions": [
+     {"do": "nav", "tab": "alchemy"},
+     {"do": "wait", "ms": 800},
+     {"do": "click", "target": "alchemy-saved:demo_alchemy_cut_up"},
+     {"do": "wait", "ms": 1000},
+     {"do": "click", "target": "alchemy-node:1"},
+     {"do": "wait", "ms": 500},
+     {"do": "snapshot", "id": "alchemy-bench", "of": "element", "target": "alchemy", "padding": 0},
+     {"do": "snapshot", "id": "alchemy-sidebar", "of": "element", "target": "alchemy-sidebar", "padding": 0}
+   ]},
+  {"id": "alchemy-add-menu", "page": "guides/alchemy/build-a-recipe.mdx", "fixture": "alchemy",
+   "subject": "The Add menu over the Cut-up graph: the search field, the nine families, and Dissolve open on Into units and By marks.",
+   "actions": [
+     {"do": "nav", "tab": "alchemy"},
+     {"do": "wait", "ms": 800},
+     {"do": "click", "target": "alchemy-saved:demo_alchemy_cut_up"},
+     {"do": "wait", "ms": 1000},
+     {"do": "click", "target": "alchemy-canvas"},
+     {"do": "key", "keys": "shift-a"},
+     {"do": "wait", "ms": 400},
+     {"do": "hover", "role": "menu_item", "label": "Dissolve"},
+     {"do": "wait", "ms": 400},
+     {"do": "snapshot", "id": "alchemy-add-menu", "of": "window"},
+     {"do": "key", "keys": "escape"},
+     {"do": "key", "keys": "escape"}
+   ]},
+  {"id": "alchemy-node-menu", "page": "guides/alchemy/build-a-recipe.mdx", "fixture": "alchemy",
+   "subject": "The menu of the Shuffle node: Mute, Bypass, Duplicate and Group, then Delete.",
+   "actions": [
+     {"do": "nav", "tab": "alchemy"},
+     {"do": "wait", "ms": 800},
+     {"do": "click", "target": "alchemy-saved:demo_alchemy_cut_up"},
+     {"do": "wait", "ms": 1000},
+     {"do": "click", "target": "alchemy-fit"},
+     {"do": "wait", "ms": 500},
+     {"do": "right_click", "target": "alchemy-node:2"},
+     {"do": "wait", "ms": 400},
+     {"do": "snapshot", "id": "alchemy-node-menu", "of": "menu", "padding": 12},
+     {"do": "key", "keys": "escape"}
+   ]},
+  {"id": "alchemy-ask", "page": "guides/alchemy/build-a-recipe.mdx", "fixture": "alchemy",
+   "subject": "The Summarize and contrast graph: a thread and a search feed two Summarize nodes waiting for an agent, a Rewrite node waiting for its inputs, and the run bar saying how many nodes wait, with Ask agents.",
+   "actions": [
+     {"do": "nav", "tab": "alchemy"},
+     {"do": "wait", "ms": 800},
+     {"do": "click", "target": "alchemy-saved:demo_alchemy_contrast"},
+     {"do": "wait", "ms": 1200},
+     {"do": "snapshot", "id": "alchemy-ask", "of": "element", "target": "alchemy", "padding": 0}
+   ]},
+  {"id": "alchemy-frame-source", "page": "guides/alchemy/sources.mdx", "fixture": "alchemy",
+   "subject": "The booklet graph with its Frame node selected: the frame's text with each place's name above its pieces, feeding Add to publication and a word count into a preview; then the same graph with Add to publication selected, its publication picked in the sidebar and Write outputs in the run bar.",
+   "actions": [
+     {"do": "nav", "tab": "alchemy"},
+     {"do": "wait", "ms": 800},
+     {"do": "click", "target": "alchemy-saved:demo_alchemy_booklet"},
+     {"do": "wait", "ms": 1200},
+     {"do": "click", "target": "alchemy-fit"},
+     {"do": "wait", "ms": 500},
+     {"do": "click", "target": "alchemy-node:0"},
+     {"do": "wait", "ms": 500},
+     {"do": "snapshot", "id": "alchemy-frame-source", "of": "element", "target": "alchemy", "padding": 0},
+     {"do": "click", "target": "alchemy-node:1"},
+     {"do": "wait", "ms": 500},
+     {"do": "snapshot", "id": "alchemy-outputs", "of": "element", "target": "alchemy", "padding": 0}
+   ]},
+  {"id": "alchemy-post-menu", "page": "guides/alchemy/sources.mdx", "fixture": "alchemy",
+   "subject": "A post's … menu open on Think with AI, with Open in Alchemy among the entries.",
+   "actions": [
+     {"do": "reveal", "post": "demo_p36"},
+     {"do": "wait", "ms": 800},
+     {"do": "click", "target": "post-overflow-btn-demo_p36", "index": 0},
+     {"do": "hover", "role": "menu_item", "label": "Think with AI"},
+     {"do": "wait", "ms": 400},
+     {"do": "snapshot", "id": "alchemy-post-menu", "of": "menu", "padding": 12},
+     {"do": "key", "keys": "escape"},
+     {"do": "key", "keys": "escape"}
+   ]}
+]

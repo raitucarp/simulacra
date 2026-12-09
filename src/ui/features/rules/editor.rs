@@ -72,7 +72,7 @@ fn footer(draft: &DraftView<'_>, on_event: &RulesAction, theme: &ThemeTokens) ->
         move |_: &ClickEvent, window: &mut Window, cx: &mut App| send(window, cx)
     };
     let try_it = Button::new(dev_ids::RULE_TRY).outline().small().icon(Icon::new(LucideIcon::FlaskConical)).label(t!("rules.editor.try").to_string()).on_click(click(DraftEvent::Try));
-    let cancel = Button::new("rule-cancel").ghost().small().label(t!("rules.editor.cancel").to_string()).on_click(click(DraftEvent::Cancel));
+    let cancel = Button::new(dev_ids::RULE_CANCEL).ghost().small().label(t!("rules.editor.cancel").to_string()).on_click(click(DraftEvent::Cancel));
     let save = Button::new(dev_ids::RULE_SAVE).primary().small().label(t!("rules.editor.save").to_string()).disabled(draft.preview.is_err()).on_click(click(DraftEvent::Save));
     let right = div().ml_auto().flex().items_center().gap(theme.control_gap).child(cancel).child(save);
     div().pt(theme.spacing_xs).flex().items_center().gap(theme.control_gap).child(try_it).children(coach_mark(CoachMark::RuleTry, theme)).child(right)

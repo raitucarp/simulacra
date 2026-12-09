@@ -1,0 +1,8 @@
+{"elements": [
+{"bounds":[604.0,358.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_week_1","role":"button"},
+{"bounds":[604.0,298.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_week_2","role":"button"},
+{"bounds":[613.0,250.0,20.0,20.0],"description":"Ask an agent to fill this in","path":"gpui_base::button::Button/frame-slot-ask:do","role":"button"},
+{"bounds":[603.0,437.0,30.0,20.0],"label":"Add","path":"gpui_base::button::Button/frame-write-add","role":"button"},
+{"bounds":[551.0,437.0,44.0,20.0],"label":"Cancel","path":"gpui_base::button::Button/frame-write-cancel","role":"button"},
+{"bounds":[278.0,411.0,346.0,20.0],"label":"One short sentence","path":"input/input-state","placeholder":"One short sentence","role":"text_input","value":"Return the library books"}
+], "version": 1}

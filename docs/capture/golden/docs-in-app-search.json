@@ -1,6 +1,6 @@
 {"elements": [
 {"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
-{"bounds":[240.0,38.0,1200.0,862.0],"path":"center-Docs/docs-root","role":"main"},
+{"bounds":[240.0,38.0,1200.0,862.0],"path":"center-Docs-write/docs-root","role":"main"},
 {"bounds":[624.0,127.0,680.0,65.0],"path":"docs-results/docs-result:0","role":"link","selected":true},
 {"bounds":[624.0,200.0,680.0,105.0],"path":"docs-results/docs-result:1","role":"link","selected":false},
 {"bounds":[624.0,313.0,680.0,105.0],"path":"docs-results/docs-result:2","role":"link","selected":false},
@@ -14,11 +14,12 @@
 {"bounds":[1411.0,53.0,12.0,12.0],"label":"Clear","path":"gpui_base::button::Button/clean","role":"button"},
 {"bounds":[240.0,82.0,248.0,818.0],"path":"docs-root/docs-tree","role":"navigation"},
 {"bounds":[248.0,90.0,231.0,30.0],"label":"Welcome to Simulacra","path":"docs-tree-scroll/docs-page:","role":"tree_item","selected":true},
-{"bounds":[248.0,214.0,231.0,30.0],"expanded":false,"label":"Big ideas","path":"docs-tree-scroll/docs-page:concepts","role":"tree_item","selected":false},
+{"bounds":[248.0,244.0,231.0,30.0],"expanded":false,"label":"Big ideas","path":"docs-tree-scroll/docs-page:concepts","role":"tree_item","selected":false},
 {"bounds":[248.0,152.0,231.0,30.0],"expanded":false,"label":"Start here","path":"docs-tree-scroll/docs-page:getting-started","role":"tree_item","selected":false},
-{"bounds":[248.0,306.0,231.0,30.0],"expanded":false,"label":"Guides","path":"docs-tree-scroll/docs-page:guides","role":"tree_item","selected":false},
-{"bounds":[248.0,368.0,231.0,30.0],"expanded":false,"label":"Look it up","path":"docs-tree-scroll/docs-page:reference","role":"tree_item","selected":false},
-{"bounds":[248.0,244.0,231.0,30.0],"expanded":false,"label":"Tutorials","path":"docs-tree-scroll/docs-page:tutorials","role":"tree_item","selected":false},
+{"bounds":[248.0,336.0,231.0,30.0],"expanded":false,"label":"Guides","path":"docs-tree-scroll/docs-page:guides","role":"tree_item","selected":false},
+{"bounds":[248.0,398.0,231.0,30.0],"expanded":false,"label":"Look it up","path":"docs-tree-scroll/docs-page:reference","role":"tree_item","selected":false},
+{"bounds":[248.0,274.0,231.0,30.0],"expanded":false,"label":"Tutorials","path":"docs-tree-scroll/docs-page:tutorials","role":"tree_item","selected":false},
+{"bounds":[248.0,182.0,231.0,30.0],"label":"What's new","path":"docs-tree-scroll/docs-page:whats-new","role":"tree_item","selected":false},
 {"bounds":[248.0,47.0,24.0,24.0],"description":"Back","disabled":true,"path":"gpui_base::button::Button/docs-back-btn","role":"button"},
 {"bounds":[276.0,47.0,24.0,24.0],"description":"Forward","disabled":true,"path":"gpui_base::button::Button/docs-forward-btn","role":"button"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
@@ -26,5 +27,7 @@
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

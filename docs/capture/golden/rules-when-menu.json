@@ -1,0 +1,22 @@
+{"elements": [
+{"bounds":[473.0,233.0,172.0,489.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[477.0,237.0,164.0,23.0],"label":"Something happens","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[477.0,262.0,164.0,26.0],"label":"A post is written","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":false},
+{"bounds":[477.0,491.0,164.0,26.0],"label":"Gets a tag","path":"gpui_component::menu::menu_item::MenuItemElement/10","role":"menu_item","selected":false},
+{"bounds":[477.0,519.0,164.0,26.0],"label":"Is marked","path":"gpui_component::menu::menu_item::MenuItemElement/11","role":"menu_item","selected":false},
+{"bounds":[477.0,547.0,164.0,26.0],"label":"Grows to","path":"gpui_component::menu::menu_item::MenuItemElement/12","role":"menu_item","selected":false},
+{"bounds":[477.0,575.0,164.0,26.0],"label":"Is filed in","path":"gpui_component::menu::menu_item::MenuItemElement/13","role":"menu_item","selected":false},
+{"bounds":[473.0,605.0,172.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/14","role":"menu_item","selected":false},
+{"bounds":[477.0,611.0,164.0,23.0],"label":"Time passes","path":"gpui_component::menu::menu_item::MenuItemElement/15","role":"menu_item","selected":false},
+{"bounds":[477.0,636.0,164.0,26.0],"label":"Gets no reply for","path":"gpui_component::menu::menu_item::MenuItemElement/16","role":"menu_item","selected":false},
+{"bounds":[477.0,664.0,164.0,26.0],"label":"Reaches an age of","path":"gpui_component::menu::menu_item::MenuItemElement/17","role":"menu_item","selected":false},
+{"bounds":[477.0,692.0,164.0,26.0],"label":"At a date and time","path":"gpui_component::menu::menu_item::MenuItemElement/18","role":"menu_item","selected":false},
+{"bounds":[477.0,290.0,164.0,26.0],"checked":true,"label":"Gets a reply","path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[477.0,318.0,164.0,26.0],"label":"Is quoted","path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[477.0,346.0,164.0,26.0],"label":"Is linked to","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[477.0,374.0,164.0,26.0],"label":"Its question is answered","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[477.0,402.0,164.0,26.0],"label":"Is liked","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false},
+{"bounds":[477.0,430.0,164.0,26.0],"label":"Is edited","path":"gpui_component::menu::menu_item::MenuItemElement/7","role":"menu_item","selected":false},
+{"bounds":[473.0,460.0,172.0,2.0],"path":"gpui_component::menu::menu_item::MenuItemElement/8","role":"menu_item","selected":false},
+{"bounds":[477.0,466.0,164.0,23.0],"label":"Something changes","path":"gpui_component::menu::menu_item::MenuItemElement/9","role":"menu_item","selected":false}
+], "version": 1}

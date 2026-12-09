@@ -21,12 +21,14 @@
 {"bounds":[1325.0,419.0,86.0,24.0],"label":"Suggest","path":"gpui_base::button::Button/forge-suggest-handle","role":"button"},
 {"bounds":[1050.0,156.0,133.0,24.0],"description":"Each field has examples and a typical range. Let the AI suggest values that fit, or fill the empty ones with sensible defaults.","label":"Suggest with AI","path":"gpui_base::button::Button/forge-suggest-step","role":"button"},
 {"bounds":[1065.0,421.0,241.0,20.0],"path":"input/input-state","role":"text_input","value":""},
-{"bounds":[1065.0,522.0,331.0,20.0],"path":"input/input-state#2","role":"text_input","value":"Socratic Gadfly"},
-{"bounds":[1065.0,291.0,331.0,20.0],"path":"input/input-state#3","role":"text_input","value":""},
+{"bounds":[1065.0,291.0,331.0,20.0],"path":"input/input-state#2","role":"text_input","value":""},
+{"bounds":[1065.0,522.0,331.0,20.0],"path":"input/input-state#3","role":"text_input","value":"Socratic Gadfly"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

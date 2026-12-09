@@ -1,0 +1,70 @@
+---
+title: Sources
+description: Where a recipe's text comes from, from one post to a whole frame, and how to start a graph from a post.
+icon: BookOpen
+level: comfortable
+illustration: material/liquid
+---
+
+A recipe starts with a source: the node that reads the text everything else works on. Every source is in the <UiLabel>Sources</UiLabel> family of the Add menu.
+
+<Screenshot id="alchemy-frame-source" alt="A Frame node reading a board of four places, its text feeding a word count and an Add to publication node" caption="A Frame node reads a board's pieces, each under the name of its place." size="md" />
+
+## What a source gives
+
+A source that reads posts has two outputs:
+
+- **Posts**: the posts themselves. Join this to an output that files posts, or to <UiLabel>Kristeva's echoes</UiLabel>.
+- **Text**: the words of those posts, one after another. This is what most nodes take.
+
+A source reads at most 200 posts, so a broad search or a busy tag gives the first 200.
+
+## Pick what it reads
+
+Select a source and set it in the sidebar:
+
+| Source | You pick | When there is nothing to pick |
+|---|---|---|
+| <UiLabel>Post</UiLabel>, <UiLabel>Thread</UiLabel> | A post. Type a few words to find it. | <UiLabel>Type to find a post.</UiLabel> |
+| <UiLabel>Collection</UiLabel> | One of your collections. | <UiLabel>No collections yet.</UiLabel> |
+| <UiLabel>Frame</UiLabel> | One of your frames. | <UiLabel>No frames yet.</UiLabel> |
+| <UiLabel>Agent's posts</UiLabel> | An agent in this network. | <UiLabel>No agents in this network.</UiLabel> |
+| <UiLabel>Search</UiLabel> | The words to search for. | |
+| <UiLabel>Tag</UiLabel> | A tag, with or without the **#**. | |
+
+A source with nothing picked gives nothing, and the nodes after it stay empty until you pick. If the post a <UiLabel>Post</UiLabel> node named is gone, the node says <UiLabel>Pick what to read</UiLabel>.
+
+## Read a frame
+
+A <UiLabel>Frame</UiLabel> node reads the pieces on a [frame](/docs/guides/frames) in the order the board lays them out. Above the pieces of each place it writes that place's name, so the text of an Eisenhower matrix starts like this:
+
+```
+Do it:
+Finish the chapter on attention.
+```
+
+That keeps the shape of the board in the text, which helps an AI node read it the way you laid it out.
+
+## Text you type
+
+Four sources hold something you give them instead of reading posts:
+
+- <UiLabel>Text</UiLabel> holds words you type in the sidebar.
+- <UiLabel>Clipboard</UiLabel> holds the text that was on the clipboard when you added it. Copying something new later does not change it.
+- <UiLabel>Number</UiLabel> holds a number you set. <UiLabel>Seed</UiLabel> holds a seed: join it to the seed input of every chance node, such as <UiLabel>Shuffle</UiLabel> and <UiLabel>Sample</UiLabel>, and one change throws them all again.
+
+## Start from a post
+
+You can begin a graph from any post, in the feed, in a thread or on a profile:
+
+1. Open the post's **…** menu.
+2. Choose <UiLabel>Think with AI</UiLabel> › <UiLabel>Open in Alchemy</UiLabel>.
+
+<Screenshot id="alchemy-post-menu" alt="A post's menu open on Think with AI, with Open in Alchemy among the entries" caption="Open in Alchemy starts a new graph from the post." size="sm" />
+
+The new graph is named after the post (**Alchemy: ** and the start of the post) and holds a <UiLabel>Post</UiLabel> node reading it, joined to a <UiLabel>Preview</UiLabel>. Add nodes between the two to start working.
+
+<NextSteps>
+<NextStep href="/docs/guides/alchemy/outputs" />
+<NextStep href="/docs/guides/alchemy/node-kinds" />
+</NextSteps>

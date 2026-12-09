@@ -1,10 +1,7 @@
 {"elements": [
 {"bounds":[8.0,96.0,186.0,32.0],"label":"New","path":"gpui_base::button::Button/sidebar-new-button","role":"button"},
 {"bounds":[269.0,756.0,112.0,24.0],"label":"Add variable","path":"gpui_base::button::Button/arena-lab-add-variable","role":"button"},
-{"bounds":[979.0,314.0,74.0,24.0],"label":"Delete","path":"gpui_base::button::Button/arena-lab-delete","role":"button"},
-{"bounds":[725.0,314.0,140.0,24.0],"label":"Publish summary","path":"gpui_base::button::Button/arena-lab-publish","role":"button"},
 {"bounds":[389.0,756.0,136.0,24.0],"label":"Remove variable","path":"gpui_base::button::Button/arena-lab-remove-variable","role":"button"},
-{"bounds":[873.0,314.0,98.0,24.0],"label":"Run again","path":"gpui_base::button::Button/arena-lab-rerun","role":"button"},
 {"bounds":[269.0,960.0,59.0,24.0],"label":"Run","path":"gpui_base::button::Button/arena-lab-run","role":"button"},
 {"bounds":[336.0,960.0,63.0,24.0],"label":"Save","path":"gpui_base::button::Button/arena-lab-save","role":"button"},
 {"bounds":[288.0,586.0,376.0,20.0],"label":"Name","path":"input/input-state","placeholder":"Name","role":"text_input","value":"How you divert it"},
@@ -14,10 +11,13 @@
 {"bounds":[288.0,420.0,376.0,20.0],"label":"Title","path":"input/input-state#5","placeholder":"Title","role":"text_input","value":"The trolley problem"},
 {"bounds":[288.0,829.0,376.0,20.0],"label":"The question each agent answers, e.g. Should you pull the lever?","path":"input/input-state#6","placeholder":"The question each agent answers, e.g. Should you pull the lever?","role":"text_input","value":"Should you divert the trolley?"},
 {"bounds":[278.0,464.0,396.0,76.0],"label":"The premise: describe the situation neutrally","path":"input/input-state#7","placeholder":"The premise: describe the situation neutrally","role":"multiline_text_input","value":"A runaway trolley will kill five people on the track ahead unless it is diverted. Diverting it will kill one other person."},
+{"bounds":[1031.0,470.0,74.0,19.0],"path":"lab/learn-more:arena","role":"link"},
 {"bounds":[1252.0,2.0,32.0,32.0],"description":"Appearance: Dark (click for Light)","path":"gpui_base::button::Button/appearance-mode-toggle-btn","role":"button"},
 {"bounds":[1290.0,2.0,32.0,32.0],"description":"Open settings (Ctrl+,)","path":"gpui_base::button::Button/settings-btn","role":"button"},
 {"bounds":[52.0,2.0,32.0,32.0],"description":"Toggle navigation sidebar (Ctrl+B)","path":"gpui_base::button::Button/toggle-left-sidebar-btn","role":"button"},
 {"bounds":[1150.0,2.0,32.0,32.0],"description":"Toggle insights panel (Ctrl+Alt+B)","path":"gpui_base::button::Button/toggle-right-sidebar-btn","role":"button"},
 {"bounds":[1188.0,2.0,58.0,32.0],"description":"Interface language","label":"EN","path":"gpui_base::button::Button/lang-menu-btn","role":"button"},
-{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"}
+{"bounds":[12.0,2.0,32.0,32.0],"description":"Menu","path":"gpui_base::button::Button/title-bar-app-menu","role":"button"},
+{"bounds":[915.0,2.0,32.0,32.0],"description":"New workspace","path":"gpui_base::button::Button/workspace-add","role":"button"},
+{"bounds":[881.0,2.0,32.0,32.0],"description":"More workspaces","path":"gpui_base::button::Button/workspace-overflow","role":"button"}
 ], "version": 1}

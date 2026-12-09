@@ -157,7 +157,7 @@ fn the_tree_folds_and_the_arrow_keys_walk_it() {
     assert_eq!(tree_move(&rows, "guides/shell/keyboard", TreeKey::Left), TreeMove::To("guides/shell".into()));
     assert_eq!(tree_move(&rows, "guides/shell", TreeKey::Left), TreeMove::Toggle("guides/shell".into()));
     assert_eq!(tree_move(&rows, "concepts", TreeKey::Right), TreeMove::Toggle("concepts".into()));
-    assert_eq!(tree_move(&rows, "guides/shell", TreeKey::Right), TreeMove::To("guides/shell/command-palette".into()));
+    assert_eq!(tree_move(&rows, "guides/shell", TreeKey::Right), TreeMove::To("guides/shell/workspaces".into()));
     assert_eq!(tree_move(&rows, "", TreeKey::Up), TreeMove::Stay);
     assert_eq!(tree_move(&rows, "gone", TreeKey::Down), TreeMove::To("".into()), "a folded row is left for the first one");
     assert_eq!(tree_move(&rows, "", TreeKey::Last), TreeMove::To(rows.iter().rev().find_map(|row| row.key()).unwrap_or_default().into()));

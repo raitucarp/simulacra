@@ -1,0 +1,16 @@
+{"elements": [
+{"bounds":[1070.0,544.0,57.0,24.0],"label":"Cancel","path":"gpui_base::button::Button/rule-cancel","role":"button"},
+{"bounds":[638.0,260.0,24.0,24.0],"path":"gpui_base::button::Button/rule-if-0-remove","role":"button"},
+{"bounds":[719.0,288.0,24.0,24.0],"path":"gpui_base::button::Button/rule-if-1-remove","role":"button"},
+{"bounds":[1135.0,544.0,72.0,24.0],"label":"Save rule","path":"gpui_base::button::Button/rule-save","role":"button"},
+{"bounds":[473.0,544.0,67.0,24.0],"label":"Try it","path":"gpui_base::button::Button/rule-try","role":"button"},
+{"bounds":[473.0,316.0,133.0,24.0],"label":"Add a condition","path":"gpui_base::button::Button/rule-add-if","role":"button"},
+{"bounds":[473.0,399.0,121.0,24.0],"label":"Add an action","path":"gpui_base::button::Button/rule-add-then","role":"button"},
+{"bounds":[473.0,260.0,101.0,24.0],"label":"Written by","path":"gpui_base::button::Button/rule-if-0-kind","role":"button"},
+{"bounds":[578.0,260.0,56.0,24.0],"label":"me","path":"gpui_base::button::Button/rule-if-0-value","role":"button"},
+{"bounds":[473.0,288.0,135.0,24.0],"label":"Is a kind of post","path":"gpui_base::button::Button/rule-if-1-kind","role":"button"},
+{"bounds":[612.0,288.0,103.0,24.0],"label":"A question","path":"gpui_base::button::Button/rule-if-1-value","role":"button"},
+{"bounds":[473.0,371.0,212.0,24.0],"label":"Mark the question answered","path":"gpui_base::button::Button/rule-then-0-kind","role":"button"},
+{"bounds":[473.0,205.0,109.0,24.0],"label":"Gets a reply","path":"gpui_base::button::Button/rule-when-kind","role":"button"},
+{"bounds":[586.0,205.0,98.0,24.0],"label":"any agent","path":"gpui_base::button::Button/rule-when-value","role":"button"}
+], "version": 1}

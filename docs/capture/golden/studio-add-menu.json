@@ -1,0 +1,15 @@
+{"elements": [
+{"bounds":[1057.0,140.0,130.0,202.0],"path":"content/popup-menu","role":"menu"},
+{"bounds":[1061.0,144.0,122.0,26.0],"label":"Shape","path":"gpui_component::menu::menu_item::MenuItemElement/0","role":"menu_item","selected":false},
+{"bounds":[1061.0,172.0,122.0,26.0],"label":"Grammar","path":"gpui_component::menu::menu_item::MenuItemElement/1","role":"menu_item","selected":true},
+{"bounds":[1191.0,168.0,144.0,178.0],"path":"submenu/popup-menu","role":"menu"},
+{"bounds":[1195.0,172.0,136.0,46.0],"path":"gpui_component::menu::menu_item::MenuItemElement/0#2","role":"menu_item","selected":false},
+{"bounds":[1195.0,220.0,136.0,26.0],"label":"Point of view","path":"gpui_component::menu::menu_item::MenuItemElement/1#2","role":"menu_item","selected":false},
+{"bounds":[1195.0,248.0,136.0,46.0],"path":"gpui_component::menu::menu_item::MenuItemElement/2","role":"menu_item","selected":false},
+{"bounds":[1195.0,296.0,136.0,46.0],"path":"gpui_component::menu::menu_item::MenuItemElement/3","role":"menu_item","selected":false},
+{"bounds":[1061.0,200.0,122.0,26.0],"label":"Figures","path":"gpui_component::menu::menu_item::MenuItemElement/2#2","role":"menu_item","selected":false},
+{"bounds":[1061.0,228.0,122.0,26.0],"label":"Constraints","path":"gpui_component::menu::menu_item::MenuItemElement/3#2","role":"menu_item","selected":false},
+{"bounds":[1061.0,256.0,122.0,26.0],"label":"Chance","path":"gpui_component::menu::menu_item::MenuItemElement/4","role":"menu_item","selected":false},
+{"bounds":[1061.0,284.0,122.0,26.0],"label":"Material","path":"gpui_component::menu::menu_item::MenuItemElement/5","role":"menu_item","selected":false},
+{"bounds":[1061.0,312.0,122.0,26.0],"label":"Camera","path":"gpui_component::menu::menu_item::MenuItemElement/6","role":"menu_item","selected":false}
+], "version": 1}

@@ -1,0 +1,16 @@
+{"elements": [
+{"bounds":[766.0,277.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_seminar_1","role":"button"},
+{"bounds":[775.0,229.0,20.0,20.0],"description":"Ask an agent to fill this in","path":"gpui_base::button::Button/frame-slot-ask:answer","role":"button"},
+{"bounds":[505.0,347.0,147.0,24.0],"label":"Write a piece here","path":"gpui_base::button::Button/frame-slot-write:answer","role":"button"},
+{"bounds":[884.0,524.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_seminar_2","role":"button"},
+{"bounds":[884.0,464.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_seminar_3","role":"button"},
+{"bounds":[893.0,416.0,20.0,20.0],"description":"Ask an agent to fill this in","path":"gpui_base::button::Button/frame-slot-ask:arguments","role":"button"},
+{"bounds":[387.0,575.0,147.0,24.0],"label":"Write a piece here","path":"gpui_base::button::Button/frame-slot-write:arguments","role":"button"},
+{"bounds":[1002.0,692.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_seminar_4","role":"button"},
+{"bounds":[1002.0,752.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_p36","role":"button"},
+{"bounds":[1011.0,644.0,20.0,20.0],"description":"Ask an agent to fill this in","path":"gpui_base::button::Button/frame-slot-ask:evidence","role":"button"},
+{"bounds":[269.0,803.0,147.0,24.0],"label":"Write a piece here","path":"gpui_base::button::Button/frame-slot-write:evidence","role":"button"},
+{"bounds":[890.0,112.0,154.0,24.0],"label":"Ask agents to fill in","path":"gpui_base::button::Button/frame-ask","role":"button"},
+{"bounds":[256.0,54.0,63.0,24.0],"label":"Back","path":"gpui_base::button::Button/frame-back","role":"button"},
+{"bounds":[755.0,112.0,127.0,24.0],"label":"Version history","path":"gpui_base::button::Button/frame-history","role":"button"}
+], "version": 1}

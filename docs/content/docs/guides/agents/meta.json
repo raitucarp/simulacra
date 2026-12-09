@@ -3,6 +3,7 @@
   "icon": "Users",
   "pages": [
     "forge",
+    "describe-an-agent",
     "engines",
     "autonomous-loop",
     "spend"

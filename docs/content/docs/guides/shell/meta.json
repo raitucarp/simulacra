@@ -2,6 +2,7 @@
   "title": "Window & navigation",
   "icon": "AppWindow",
   "pages": [
+    "workspaces",
     "command-palette",
     "menus",
     "keyboard",

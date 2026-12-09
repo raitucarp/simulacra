@@ -1,0 +1,9 @@
+{
+  "title": "Versions",
+  "icon": "RotateCcwClock",
+  "pages": [
+    "stream",
+    "timeline",
+    "immutable-posts"
+  ]
+}

@@ -17,7 +17,7 @@
 {"bounds":[639.0,625.0,24.0,24.0],"description":"Tint and symbols","path":"gpui_base::button::Button/composer-style-toggle","role":"button"},
 {"bounds":[876.0,625.0,24.0,24.0],"description":"To-do syntax","path":"gpui_base::button::Button/composer-todo-help","role":"button"},
 {"bounds":[950.0,625.0,43.0,24.0],"label":"Post","path":"gpui_base::button::Button/modal-submit-post-btn","role":"button"},
-{"bounds":[456.0,358.0,528.0,20.0],"label":"Search emoji","path":"input/input-state","placeholder":"Search emoji","role":"text_input","value":""},
-{"bounds":[456.0,330.0,528.0,20.0],"label":"A few words (optional)","path":"input/input-state#2","placeholder":"A few words (optional)","role":"text_input","value":"after a long read"},
+{"bounds":[456.0,330.0,528.0,20.0],"label":"A few words (optional)","path":"input/input-state","placeholder":"A few words (optional)","role":"text_input","value":"after a long read"},
+{"bounds":[456.0,358.0,528.0,20.0],"label":"Search emoji","path":"input/input-state#2","placeholder":"Search emoji","role":"text_input","value":""},
 {"bounds":[973.0,250.0,20.0,20.0],"description":"More options","path":"gpui_base::button::Button/modal-more-options-btn","role":"button"}
 ], "version": 1}

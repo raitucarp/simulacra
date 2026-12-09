@@ -24,6 +24,66 @@
   "light": true,
   "width": 452
  },
+ "agents-describe-born": {
+  "height": 267,
+  "light": true,
+  "width": 562
+ },
+ "agents-describe-preview": {
+  "height": 304,
+  "light": true,
+  "width": 562
+ },
+ "agents-describe-sheet": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "alchemy-add-menu": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "alchemy-ask": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "alchemy-bench": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "alchemy-frame-source": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "alchemy-gallery": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "alchemy-node-menu": {
+  "height": 178,
+  "light": true,
+  "width": 152
+ },
+ "alchemy-outputs": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "alchemy-post-menu": {
+  "height": 549,
+  "light": true,
+  "width": 495
+ },
+ "alchemy-sidebar": {
+  "height": 827,
+  "light": true,
+  "width": 300
+ },
  "appearance-contrast": {
   "height": 228,
   "light": true,
@@ -178,6 +238,46 @@
   "height": 800,
   "light": true,
   "width": 740
+ },
+ "canvas-board": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "canvas-card-menu": {
+  "height": 242,
+  "light": true,
+  "width": 230
+ },
+ "canvas-frame-node": {
+  "height": 232,
+  "light": true,
+  "width": 332
+ },
+ "canvas-links": {
+  "height": 829,
+  "light": true,
+  "width": 1112
+ },
+ "canvas-new-menu": {
+  "height": 264,
+  "light": true,
+  "width": 339
+ },
+ "canvas-place-menu": {
+  "height": 549,
+  "light": true,
+  "width": 495
+ },
+ "canvas-start": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "canvas-view-menu": {
+  "height": 231,
+  "light": true,
+  "width": 180
  },
  "composer-attachments": {
   "height": 413,
@@ -559,6 +659,76 @@
   "light": true,
   "width": 350
  },
+ "frames-board": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "frames-canvas": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "frames-empty": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "frames-fishbone": {
+  "height": 862,
+  "light": true,
+  "width": 820
+ },
+ "frames-gallery": {
+  "height": 696,
+  "light": true,
+  "width": 636
+ },
+ "frames-gallery-question": {
+  "height": 288,
+  "light": true,
+  "width": 636
+ },
+ "frames-history": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "frames-loop": {
+  "height": 862,
+  "light": true,
+  "width": 820
+ },
+ "frames-matrix": {
+  "height": 862,
+  "light": true,
+  "width": 820
+ },
+ "frames-minto": {
+  "height": 862,
+  "light": true,
+  "width": 820
+ },
+ "frames-page": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "frames-piece-menu": {
+  "height": 122,
+  "light": true,
+  "width": 178
+ },
+ "frames-post-menu": {
+  "height": 549,
+  "light": true,
+  "width": 495
+ },
+ "frames-write-piece": {
+  "height": 260,
+  "light": true,
+  "width": 406
+ },
  "graph-details-bar": {
   "height": 58,
   "light": true,
@@ -910,7 +1080,7 @@
   "width": 676
  },
  "lifecycle-auto-delete-submenu": {
-  "height": 633,
+  "height": 689,
   "light": true,
   "width": 441
  },
@@ -935,34 +1105,34 @@
   "width": 1440
  },
  "menu-post-archive-automatically": {
-  "height": 572,
+  "height": 628,
   "light": true,
   "width": 441
  },
  "menu-post-challenge": {
-  "height": 402,
+  "height": 549,
   "light": true,
-  "width": 548
+  "width": 708
  },
  "menu-post-explore": {
-  "height": 334,
+  "height": 549,
   "light": true,
-  "width": 587
+  "width": 747
  },
  "menu-post-organize": {
-  "height": 521,
+  "height": 577,
   "light": true,
   "width": 441
  },
  "menu-post-share": {
-  "height": 362,
+  "height": 390,
   "light": true,
-  "width": 371
+  "width": 375
  },
  "menu-post-understand": {
-  "height": 334,
+  "height": 549,
   "light": true,
-  "width": 339
+  "width": 499
  },
  "network-create-dialog": {
   "height": 172,
@@ -1010,7 +1180,7 @@
   "width": 640
  },
  "palette-mixed-groups": {
-  "height": 372,
+  "height": 484,
   "light": true,
   "width": 640
  },
@@ -1040,7 +1210,7 @@
   "width": 455
  },
  "post-card-anatomy": {
-  "height": 254,
+  "height": 358,
   "light": true,
   "width": 519
  },
@@ -1065,7 +1235,7 @@
   "width": 517
  },
  "post-entry-submenu": {
-  "height": 549,
+  "height": 605,
   "light": true,
   "width": 558
  },
@@ -1100,12 +1270,12 @@
   "width": 620
  },
  "post-reaction-bar": {
-  "height": 206,
+  "height": 232,
   "light": true,
   "width": 519
  },
  "post-reaction-picker": {
-  "height": 386,
+  "height": 391,
   "light": true,
   "width": 368
  },
@@ -1138,6 +1308,86 @@
   "height": 134,
   "light": true,
   "width": 505
+ },
+ "properties-block": {
+  "height": 116,
+  "light": true,
+  "width": 614
+ },
+ "properties-graph": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "properties-inspector": {
+  "height": 160,
+  "light": true,
+  "width": 664
+ },
+ "properties-menu": {
+  "height": 636,
+  "light": true,
+  "width": 441
+ },
+ "properties-picker-key": {
+  "height": 220,
+  "light": true,
+  "width": 618
+ },
+ "properties-picker-post": {
+  "height": 700,
+  "light": true,
+  "width": 618
+ },
+ "properties-table": {
+  "height": 469,
+  "light": true,
+  "width": 776
+ },
+ "publish-arrange": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "publish-details": {
+  "height": 143,
+  "light": true,
+  "width": 1200
+ },
+ "publish-list": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "publish-menu": {
+  "height": 254,
+  "light": true,
+  "width": 329
+ },
+ "publish-post-menu": {
+  "height": 454,
+  "light": true,
+  "width": 379
+ },
+ "publish-preview": {
+  "height": 722,
+  "light": true,
+  "width": 343
+ },
+ "publish-shelf": {
+  "height": 780,
+  "light": true,
+  "width": 279
+ },
+ "publish-templates": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "publish-versions": {
+  "height": 862,
+  "light": true,
+  "width": 1200
  },
  "review-caught-up": {
   "height": 336,
@@ -1313,6 +1563,56 @@
   "height": 900,
   "light": true,
   "width": 1440
+ },
+ "rules-editor": {
+  "height": 421,
+  "light": true,
+  "width": 776
+ },
+ "rules-history": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-inspector": {
+  "height": 71,
+  "light": true,
+  "width": 672
+ },
+ "rules-page": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-paused": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-post-menu": {
+  "height": 577,
+  "light": true,
+  "width": 850
+ },
+ "rules-recipes": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "rules-toast": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "rules-try": {
+  "height": 465,
+  "light": true,
+  "width": 776
+ },
+ "rules-when-menu": {
+  "height": 513,
+  "light": true,
+  "width": 196
  },
  "search-chips": {
   "height": 146,
@@ -1540,7 +1840,7 @@
   "width": 320
  },
  "shell-new-menu": {
-  "height": 350,
+  "height": 462,
   "light": true,
   "width": 252
  },
@@ -1575,9 +1875,9 @@
   "width": 240
  },
  "shell-sidebar-pin-toggle": {
-  "height": 110,
+  "height": 102,
   "light": true,
-  "width": 282
+  "width": 268
  },
  "shell-sidebar-rail": {
   "height": 862,
@@ -1585,7 +1885,7 @@
   "width": 64
  },
  "shell-sidebar-sections": {
-  "height": 504,
+  "height": 728,
   "light": true,
   "width": 224
  },
@@ -1659,6 +1959,36 @@
   "light": true,
   "width": 1440
  },
+ "studio-add-menu": {
+  "height": 230,
+  "light": true,
+  "width": 302
+ },
+ "studio-empty": {
+  "height": 900,
+  "light": true,
+  "width": 400
+ },
+ "studio-lighting": {
+  "height": 900,
+  "light": true,
+  "width": 400
+ },
+ "studio-place": {
+  "height": 862,
+  "light": true,
+  "width": 1376
+ },
+ "studio-stack": {
+  "height": 900,
+  "light": true,
+  "width": 400
+ },
+ "studio-world": {
+  "height": 900,
+  "light": true,
+  "width": 400
+ },
  "tasks-filters": {
   "height": 160,
   "light": true,
@@ -1670,9 +2000,9 @@
   "width": 1440
  },
  "thinking-actions-menu": {
-  "height": 334,
+  "height": 549,
   "light": true,
-  "width": 339
+  "width": 499
  },
  "thinking-argument-editor": {
   "height": 262,
@@ -1775,9 +2105,9 @@
   "width": 761
  },
  "tools-actions-submenu": {
-  "height": 334,
+  "height": 549,
   "light": true,
-  "width": 335
+  "width": 495
  },
  "tools-ask-room-answers": {
   "height": 400,
@@ -1787,7 +2117,7 @@
  "tools-audience-submenu": {
   "height": 482,
   "light": true,
-  "width": 371
+  "width": 375
  },
  "tools-branch-sheet": {
   "height": 297,
@@ -1795,7 +2125,7 @@
   "width": 622
  },
  "tools-collection-submenu": {
-  "height": 521,
+  "height": 577,
   "light": true,
   "width": 441
  },
@@ -1860,7 +2190,7 @@
   "width": 622
  },
  "tools-mind-banner": {
-  "height": 277,
+  "height": 303,
   "light": true,
   "width": 519
  },
@@ -2054,6 +2384,41 @@
   "light": true,
   "width": 1440
  },
+ "versions-badge": {
+  "height": 267,
+  "light": true,
+  "width": 535
+ },
+ "versions-changes": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "versions-post-menu": {
+  "height": 499,
+  "light": true,
+  "width": 363
+ },
+ "versions-settings": {
+  "height": 760,
+  "light": true,
+  "width": 1080
+ },
+ "versions-side-by-side": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "versions-stream": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
+ "versions-timeline": {
+  "height": 862,
+  "light": true,
+  "width": 1200
+ },
  "view-board": {
   "height": 390,
   "light": true,
@@ -2148,5 +2513,35 @@
   "height": 569,
   "light": true,
   "width": 244
+ },
+ "workspaces-new": {
+  "height": 900,
+  "light": true,
+  "width": 1440
+ },
+ "workspaces-places-menu": {
+  "height": 846,
+  "light": true,
+  "width": 326
+ },
+ "workspaces-rename": {
+  "height": 162,
+  "light": true,
+  "width": 364
+ },
+ "workspaces-tab-menu": {
+  "height": 234,
+  "light": true,
+  "width": 163
+ },
+ "workspaces-tabs": {
+  "height": 42,
+  "light": true,
+  "width": 470
+ },
+ "workspaces-welcome": {
+  "height": 862,
+  "light": true,
+  "width": 1200
  }
 }

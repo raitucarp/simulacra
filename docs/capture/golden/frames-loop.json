@@ -1,0 +1,19 @@
+{"elements": [
+{"bounds":[560.0,288.0,20.0,20.0],"description":"Draw a link from here","path":"gpui_base::button::Button/frame-map-link:demo_frame_loop_1","role":"button"},
+{"bounds":[737.0,465.0,20.0,20.0],"description":"Draw a link from here","path":"gpui_base::button::Button/frame-map-link:demo_frame_loop_2","role":"button"},
+{"bounds":[560.0,642.0,20.0,20.0],"description":"Draw a link from here","path":"gpui_base::button::Button/frame-map-link:demo_frame_loop_3","role":"button"},
+{"bounds":[383.0,465.0,20.0,20.0],"description":"Draw a link from here","path":"gpui_base::button::Button/frame-map-link:demo_frame_loop_4","role":"button"},
+{"bounds":[624.0,364.0,19.0,20.0],"description":"Change this link","label":"+","path":"gpui_base::button::Button/frame-map-chip:1","role":"button"},
+{"bounds":[624.0,560.0,19.0,20.0],"description":"Change this link","label":"+","path":"gpui_base::button::Button/frame-map-chip:2","role":"button"},
+{"bounds":[390.0,560.0,19.0,20.0],"description":"Change this link","label":"+","path":"gpui_base::button::Button/frame-map-chip:3","role":"button"},
+{"bounds":[390.0,364.0,19.0,20.0],"description":"Change this link","label":"+","path":"gpui_base::button::Button/frame-map-chip:4","role":"button"},
+{"bounds":[1002.0,482.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_loop_1","role":"button"},
+{"bounds":[1002.0,422.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_loop_2","role":"button"},
+{"bounds":[1002.0,362.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_loop_3","role":"button"},
+{"bounds":[1002.0,302.0,20.0,20.0],"path":"gpui_base::button::Button/frame-piece-menu:demo_frame_loop_4","role":"button"},
+{"bounds":[1011.0,246.0,20.0,20.0],"description":"Ask an agent to fill this in","path":"gpui_base::button::Button/frame-slot-ask:variable","role":"button"},
+{"bounds":[797.0,533.0,147.0,24.0],"label":"Write a piece here","path":"gpui_base::button::Button/frame-slot-write:variable","role":"button"},
+{"bounds":[890.0,130.0,154.0,24.0],"label":"Ask agents to fill in","path":"gpui_base::button::Button/frame-ask","role":"button"},
+{"bounds":[256.0,54.0,63.0,24.0],"label":"Back","path":"gpui_base::button::Button/frame-back","role":"button"},
+{"bounds":[755.0,130.0,127.0,24.0],"label":"Version history","path":"gpui_base::button::Button/frame-history","role":"button"}
+], "version": 1}

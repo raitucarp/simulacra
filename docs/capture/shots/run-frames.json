@@ -1,0 +1,152 @@
+[
+  {
+    "id": "frames-page",
+    "page": "guides/frames/index.mdx",
+    "subject": "The Frames screen: the title with \"5 frames\" and New frame, then the frames, the one changed last first, each with its question, when it changed and its card (the tool's picture, name and piece count).",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-page", "of": "element", "target": "frames-screen", "padding": 0 }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-empty",
+    "page": "guides/frames/index.mdx",
+    "subject": "The Frames screen with no frame yet: its picture, No frames yet and the hint about New frame.",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-empty", "of": "element", "target": "frames-screen", "padding": 0 }
+    ],
+    "fixture": "empty"
+  },
+  {
+    "id": "frames-gallery",
+    "page": "guides/frames/index.mdx",
+    "subject": "The Think it through gallery on its Decide tab: the four family tabs and a card per tool with its picture, name and one line; then the question step of the Eisenhower matrix with a question typed, Back and Start.",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "click", "target": "frames-new" },
+      { "do": "wait", "ms": 400 },
+      { "do": "snapshot", "id": "frames-gallery", "of": "element", "target": "frame-gallery", "padding": 8 },
+      { "do": "click", "target": "frame-gallery-card:eisenhower" },
+      { "do": "wait", "ms": 300 },
+      { "do": "type", "text": "What should I read next month?" },
+      { "do": "wait", "ms": 200 },
+      { "do": "snapshot", "id": "frames-gallery-question", "of": "element", "target": "frame-gallery", "padding": 8 },
+      { "do": "key", "keys": "escape" },
+      { "do": "wait", "ms": 250 }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-post-menu",
+    "page": "guides/frames/index.mdx",
+    "subject": "A post's … menu at Think with AI › Decide › Prioritise: the Think it through section with Decide, Solve, See the system and Say it clearly, and Eisenhower matrix and Impact–effort matrix.",
+    "actions": [
+      { "do": "reveal", "post": "demo_p38" },
+      { "do": "click", "target": "post-overflow-btn-demo_p38", "index": 0 },
+      { "do": "hover", "role": "menu_item", "label": "Think with AI" },
+      { "do": "hover", "role": "menu_item", "label": "Decide" },
+      { "do": "hover", "role": "menu_item", "label": "Prioritise" },
+      { "do": "wait", "ms": 300 },
+      { "do": "snapshot", "id": "frames-post-menu", "of": "menu", "padding": 12 },
+      { "do": "key", "keys": "escape" },
+      { "do": "wait", "ms": 250 },
+      { "do": "key", "keys": "escape" },
+      { "do": "wait", "ms": 250 },
+      { "do": "key", "keys": "escape" },
+      { "do": "wait", "ms": 250 },
+      { "do": "key", "keys": "escape" },
+      { "do": "wait", "ms": 250 }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-board",
+    "page": "guides/frames/work-on-a-board.mdx",
+    "subject": "The Eisenhower board of \"What should I work on this week?\" with the inspector beside it: Back, the tool, the question and \"6 pieces\", Version history and Ask agents to fill in, the four boxes with their pieces (one a linked post); then the … menu of the linked piece; then Do it with its field open and a piece typed; then the board's version timeline in Versions.",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "click", "target": "frames-row:demo_frame_week" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-board", "of": "window" },
+      { "do": "click", "target": "frame-piece-menu:demo_p26" },
+      { "do": "wait", "ms": 300 },
+      { "do": "snapshot", "id": "frames-piece-menu", "of": "menu", "padding": 12 },
+      { "do": "key", "keys": "escape" },
+      { "do": "wait", "ms": 250 },
+      { "do": "click", "target": "frame-slot-write:do" },
+      { "do": "wait", "ms": 300 },
+      { "do": "type", "text": "Return the library books" },
+      { "do": "wait", "ms": 200 },
+      { "do": "snapshot", "id": "frames-write-piece", "of": "element", "target": "frame-slot:do", "padding": 8 },
+      { "do": "click", "target": "frame-write-cancel" },
+      { "do": "wait", "ms": 250 },
+      { "do": "click", "target": "frame-history" },
+      { "do": "wait", "ms": 600 },
+      { "do": "snapshot", "id": "frames-history", "of": "window" }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-matrix",
+    "page": "guides/frames/decide.mdx",
+    "subject": "The decision matrix of \"Which translation should the group read?\": three options, three criteria with their weights, a score and its reason in every cell, the totals, and Curley marked Best.",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "click", "target": "frames-row:demo_frame_translation" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-matrix", "of": "element", "target": "frame-board", "padding": 0 }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-fishbone",
+    "page": "guides/frames/solve.mdx",
+    "subject": "The fishbone of \"Why does the reading group stall in Part II?\": the problem as the head, six bones, causes on five of them and a deeper cause under Half the group joins late.",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "click", "target": "frames-row:demo_frame_reading" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-fishbone", "of": "element", "target": "frame-board", "padding": 0 }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-loop",
+    "page": "guides/frames/see-the-system.mdx",
+    "subject": "The reinforcing loop of \"Why do I read more when I write more?\": four variables round a ring joined by + arrows, the R badge at the centre and the line saying it is a reinforcing loop.",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "click", "target": "frames-row:demo_frame_loop" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-loop", "of": "element", "target": "frame-board", "padding": 0 }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-minto",
+    "page": "guides/frames/say-it-clearly.mdx",
+    "subject": "The Minto pyramid of \"What do I tell the group about Part III?\": the answer on top, two arguments, and the evidence (one a linked post) widening below.",
+    "actions": [
+      { "do": "nav", "tab": "frames" },
+      { "do": "click", "target": "frames-row:demo_frame_seminar" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-minto", "of": "element", "target": "frame-board", "padding": 0 }
+    ],
+    "fixture": "frames"
+  },
+  {
+    "id": "frames-canvas",
+    "page": "guides/frames/work-on-a-board.mdx",
+    "subject": "The Morning readings canvas with the frame \"What should I work on this week?\" placed beside the readings: its card shows the Eisenhower picture, the tool's name and its piece count.",
+    "actions": [
+      { "do": "nav", "tab": "canvas" },
+      { "do": "wait" },
+      { "do": "snapshot", "id": "frames-canvas", "of": "window" }
+    ],
+    "fixture": "frames"
+  }
+]

@@ -88,7 +88,7 @@ fn render_row_body(row: ItemRow, callbacks: &SidebarCallbacks, theme: &ThemeToke
         .child(render_pin_toggle(&row, callbacks, theme))
 }
 
-fn render_pin_toggle(row: &ItemRow, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Stateful<Div> {
+fn render_pin_toggle(row: &ItemRow, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> impl IntoElement {
     let (on_toggle, reference) = (callbacks.on_toggle_pin.clone(), row.reference.clone());
     let (icon, label_key) = if row.is_pinned { (LucideIcon::PinOff, "sidebar.unpin") } else { (LucideIcon::Pin, "sidebar.pin") };
     let accent = theme.accent_brand;
@@ -105,5 +105,5 @@ fn render_pin_toggle(row: &ItemRow, callbacks: &SidebarCallbacks, theme: &ThemeT
             on_toggle(reference.clone(), window, cx);
         })
         .child(Icon::new(icon).size(theme.icon_size_xs));
-    with_tooltip(toggle, t!(label_key).to_string(), None)
+    observed(with_tooltip(toggle, t!(label_key).to_string(), None)) // the developer API finds it as `<row>-pin`
 }

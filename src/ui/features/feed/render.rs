@@ -19,5 +19,6 @@ pub fn render_main_feed<C: IntoElement>(params: FeedParams<'_, C>) -> impl IntoE
         .flex()
         .flex_col()
         .bg(theme.bg_app)
-        .when(state.active_tab == NavigationTab::Timeline, |this| this.child(timeline))
+        // The Frames screen routes here only while a board it opened is showing.
+        .when(matches!(state.active_tab, NavigationTab::Timeline | NavigationTab::Frames), |this| this.child(timeline))
 }

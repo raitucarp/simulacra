@@ -1,0 +1,10 @@
+{"elements": [
+{"bounds":[1270.0,230.0,57.0,24.0],"label":"Cancel","path":"gpui_base::button::Button/publish-meta-cancel","role":"button"},
+{"bounds":[1331.0,198.0,93.0,24.0],"label":"Choose…","path":"gpui_base::button::Button/publish-meta-cover","role":"button"},
+{"bounds":[1335.0,230.0,89.0,24.0],"label":"Save details","path":"gpui_base::button::Button/publish-meta-save","role":"button"},
+{"bounds":[1049.0,149.0,366.0,20.0],"path":"input/input-state","role":"text_input","value":"Arya Wiratama"},
+{"bounds":[265.0,200.0,366.0,20.0],"path":"input/input-state#2","role":"text_input","value":"en"},
+{"bounds":[657.0,200.0,366.0,20.0],"path":"input/input-state#3","role":"text_input","value":""},
+{"bounds":[657.0,149.0,366.0,20.0],"path":"input/input-state#4","role":"text_input","value":"Notes on attention"},
+{"bounds":[265.0,149.0,366.0,20.0],"path":"input/input-state#5","role":"text_input","value":"Reading slowly"}
+], "version": 1}

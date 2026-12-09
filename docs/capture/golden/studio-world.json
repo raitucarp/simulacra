@@ -1,0 +1,16 @@
+{"elements": [
+{"bounds":[1404.0,27.0,20.0,20.0],"description":"Close the Text studio","label":"Close the Text studio","path":"gpui_base::button::Button/text-studio-close","role":"button"},
+{"bounds":[1070.0,559.0,20.0,20.0],"description":"Moves the world on (click to mark as not)","label":"Moves the world on (click to mark as not)","path":"gpui_base::button::Button/text-studio-lens-text:proposition-0","role":"button"},
+{"bounds":[1254.0,386.0,82.0,24.0],"label":"Who · 2","path":"gpui_base::button::Button/text-studio-lens:enactor","role":"button"},
+{"bounds":[1070.0,411.0,86.0,24.0],"label":"What · 4","path":"gpui_base::button::Button/text-studio-lens:object","role":"button"},
+{"bounds":[1160.0,386.0,93.0,24.0],"label":"Where · 0","path":"gpui_base::button::Button/text-studio-lens:place","role":"button"},
+{"bounds":[1070.0,386.0,89.0,24.0],"label":"When · 0","path":"gpui_base::button::Button/text-studio-lens:time","role":"button"},
+{"bounds":[1351.0,470.0,60.0,24.0],"label":"Add","path":"gpui_base::button::Button/text-studio-world-add","role":"button"},
+{"bounds":[1079.0,472.0,255.0,20.0],"label":"Add a time, place, person or thing…","path":"input/input-state","placeholder":"Add a time, place, person or thing…","role":"text_input","value":""},
+{"bounds":[1135.0,73.0,24.0,24.0],"description":"Camera","label":"Camera","path":"gpui_base::button::Button/text-studio-tab:camera","role":"button"},
+{"bounds":[1110.0,73.0,24.0,24.0],"description":"Lighting","label":"Lighting","path":"gpui_base::button::Button/text-studio-tab:lighting","role":"button"},
+{"bounds":[1085.0,73.0,24.0,24.0],"description":"Material","label":"Material","path":"gpui_base::button::Button/text-studio-tab:material","role":"button"},
+{"bounds":[1060.0,73.0,24.0,24.0],"description":"Modifiers","label":"Modifiers","path":"gpui_base::button::Button/text-studio-tab:modifiers","role":"button"},
+{"bounds":[1233.0,73.0,24.0,24.0],"description":"Overlays","label":"Overlays","path":"gpui_base::button::Button/text-studio-tab:overlays","role":"button"},
+{"bounds":[1160.0,73.0,72.0,24.0],"description":"World","label":"World","path":"gpui_base::button::Button/text-studio-tab:world","role":"button"}
+], "version": 1}

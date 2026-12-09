@@ -64,7 +64,7 @@ fn examples(sheet: &ConjureSheet, on_event: &ConjureAction, theme: &ThemeTokens)
         let picked = sheet.example == Some(chip);
         let hover = theme.hover_bg;
         div()
-            .id(dev_ids::item(dev_ids::CONJURE_EXAMPLE, chip.key()))
+            .dev_id(dev_ids::item(dev_ids::CONJURE_EXAMPLE, chip.key()))
             .w(theme.conjure_chip_width)
             .p(theme.spacing_2xs)
             .flex()

@@ -1,0 +1,4 @@
+{"elements": [
+{"bounds":[931.0,158.0,86.0,20.0],"label":"Change key","path":"gpui_base::button::Button/property-picker-back","role":"button"},
+{"bounds":[434.0,219.0,572.0,20.0],"label":"Find a post by its words","path":"input/input-state","placeholder":"Find a post by its words","role":"text_input","value":""}
+], "version": 1}

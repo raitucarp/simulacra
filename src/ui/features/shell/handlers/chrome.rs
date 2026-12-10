@@ -43,15 +43,16 @@ impl AppView {
     }
 
     /// Toggles the settings modal, closing the network menu. An opened modal takes the
-    /// keyboard focus (its rail), so Escape closes it at once.
+    /// keyboard focus (its rail), so Escape closes it at once. Closing asks first while AI
+    /// changes are unsaved (U-03).
     pub(crate) fn toggle_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.revert_settings_draft(window, cx);
-        let chrome = &mut self.chrome;
-        chrome.is_settings_open = !chrome.is_settings_open;
-        chrome.workspace_menu.close();
-        if chrome.is_settings_open {
-            window.focus(&self.settings_ui.rail_focus, cx);
+        if self.chrome.is_settings_open {
+            return self.request_close_settings(window, cx);
         }
+        self.revert_settings_draft(window, cx);
+        self.chrome.is_settings_open = true;
+        self.chrome.workspace_menu.close();
+        window.focus(&self.settings_ui.rail_focus, cx);
         cx.notify();
     }
 

@@ -1,6 +1,7 @@
 //! The window frame: a scrim over the app and the dialog, sized to fit inside the window
 //! (never larger than the window minus an inset), holding the resizable rail | content split
-//! (a fixed icon rail in a compact window). Escape closes it.
+//! (a fixed icon rail in a compact window). Escape asks to close it; a click on the scrim
+//! closes it only when nothing unsaved would be lost (U-03).
 
 use crate::ui::components::DevId;
 use super::super::callbacks::PlainAction;
@@ -34,12 +35,11 @@ fn split(theme: &ThemeTokens, compact: bool, rail: impl IntoElement, content: im
 pub(in crate::ui::features::settings) fn render_frame(
     theme: &ThemeTokens,
     window: &Window,
-    (on_close, compact): (PlainAction, bool),
+    (on_close, on_backdrop, compact): (PlainAction, PlainAction, bool),
     rail: impl IntoElement,
     content: impl IntoElement,
 ) -> impl IntoElement {
     let (width, height) = dialog_size(window.viewport_size(), theme);
-    let (scrim_close, key_close) = (on_close.clone(), on_close);
     div()
         .dev_id(BACKDROP_ID)
         .absolute()
@@ -49,7 +49,7 @@ pub(in crate::ui::features::settings) fn render_frame(
         .flex()
         .items_center()
         .justify_center()
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| scrim_close(window, cx))
+        .on_mouse_down(MouseButton::Left, move |_, window, cx| on_backdrop(window, cx))
         .child(
             div()
                 .dev_id(DIALOG_ID)
@@ -68,7 +68,7 @@ pub(in crate::ui::features::settings) fn render_frame(
                 .on_key_down(move |event: &KeyDownEvent, window, cx| {
                     if event.keystroke.key == KEY_ESCAPE {
                         cx.stop_propagation();
-                        key_close(window, cx);
+                        on_close(window, cx);
                     }
                 })
                 .child(split(theme, compact, rail, content))

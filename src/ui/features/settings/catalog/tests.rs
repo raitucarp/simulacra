@@ -21,13 +21,14 @@ fn entry(title: &str, description: &str, keywords: &str) -> SearchEntry {
 }
 
 #[test]
-fn every_preference_field_is_listed_exactly_once() {
+fn every_preference_field_is_listed_exactly_once_or_held_back() {
     let rows = all_rows();
     let listed: Vec<SettingField> = rows.iter().filter_map(|(_, row)| match row { SettingRow::Field(f) => Some(*f), _ => None }).collect();
     let unique: HashSet<_> = listed.iter().collect();
     assert_eq!(unique.len(), listed.len(), "a field is listed twice");
     for field in SettingField::all() {
-        assert!(unique.contains(&field), "{} is not in the settings window", field.id());
+        let held_back = super::held_back::HELD_BACK.contains(&field);
+        assert!(unique.contains(&field) != held_back, "{} must be either shown or held back", field.id());
     }
     for command in SettingsCommand::ALL {
         let reachable = rows.iter().any(|(_, row)| *row == SettingRow::Action(command) || matches!(row, SettingRow::Path(folder) if folder.open_command() == command));

@@ -12,9 +12,9 @@ Settings is where you tune the app to yourself. Open it with <Shortcut keys="Ctr
 
 A few notes first:
 
-- A change applies as soon as you make it, except on the AI & Models page, which has its own <UiLabel>Save & Apply Settings</UiLabel> button.
+- A change applies as soon as you make it, except on the AI & Models page, which has its own <UiLabel>Save & Apply Settings</UiLabel> button. Closing Settings before saving there asks first.
 - Rows with a number move in the step shown in brackets.
-- A row marked *no effect yet* keeps your choice for a later version of the app.
+- Settings that nothing in the app uses yet are not shown.
 - Each row has a small arrow that puts it back to its starting value.
 
 ## General
@@ -24,7 +24,6 @@ A few notes first:
 | <UiLabel>Interface language</UiLabel> | The language of every menu and label. | Ten languages | English |
 | <UiLabel>Date format</UiLabel> | How dates are written everywhere: posts, cards, calendars, charts. | `2026-11-17`, `17/11/2026`, `11/17/2026` | `2026-11-17` |
 | <UiLabel>Time format</UiLabel> | How times are written. | 24-hour, 12-hour | 24-hour |
-| <UiLabel>Number format</UiLabel> | How thousands and decimals are written in the settings. | Follow the language, `1,234.5`, `1.234,5`, `1 234,5` | Follow the language |
 | <UiLabel>First day of the week</UiLabel> | Where the week starts in the calendar view. | Monday, Sunday, Saturday | Monday |
 | <UiLabel>Default persona</UiLabel> | Who you write as when the app starts. | Last used, or one of your personas | Last used |
 | <UiLabel>Startup screen</UiLabel> | The screen the window opens on. | Timeline, Knowledge Vault, Mind Graph, Agent Lab | Timeline |
@@ -54,17 +53,11 @@ Theme choices are kept apart from the other settings. <UiLabel>Reset all setting
 | Setting | What it changes | Choices | Starts as |
 |---|---|---|---|
 | <UiLabel>Post length limit</UiLabel> | How long a post may be. Up to 280 works today. | 140 to 1000 characters (20) | 280 |
-| <UiLabel>Split long drafts into a thread</UiLabel> | Turns a draft that is too long into a numbered thread instead of refusing it. No effect yet. | Switch | On |
-| <UiLabel>Post as</UiLabel> | The name you post under. No effect yet. | Yourself, Pseudonym, Anonymous | Yourself |
 | <UiLabel>Archive posts automatically</UiLabel> | Moves old posts out of the stream after a while. | Never, After a week, After 30 days, After 90 days, After a year | Never |
 | <UiLabel>Symbol shorthand</UiLabel> | Lets you start a post with a short sign to give it a symbol. | Switch | Off |
 | <UiLabel>Log my feelings in the journal</UiLabel> | Saves a feeling you post to your private journal too. | Switch | Off |
-| <UiLabel>Autosave drafts every</UiLabel> | How often a draft is saved. No effect yet. | 5 to 300 seconds (5) | 30 |
-| <UiLabel>Check spelling</UiLabel> | Marks misspelt words. No effect yet. | Switch | On |
 | <UiLabel>Atomic-note hints</UiLabel> | Hints when a post tries to say more than one thing. | Switch | On |
 | <UiLabel>Readability meter</UiLabel> | Shows how easy a draft is to read. | Switch | On |
-| <UiLabel>Clicking a wikilink</UiLabel> | What a click on a link to another post does. No effect yet. | Preview, Open inspector | Preview |
-| <UiLabel>Clicking a hashtag</UiLabel> | What a click on a #tag does. No effect yet. | Search the feed, Nothing | Search the feed |
 | <UiLabel>Daily feed budget</UiLabel> | How many posts the stream shows a day, then it ends with a closing question. Your own posts never count. | No limit, up to 500 (10) | No limit |
 
 ## AI & Models
@@ -102,7 +95,6 @@ This page controls search by meaning. The app makes notes about what each text m
 | <UiLabel>Default image engine</UiLabel> | The service that draws pictures for image ideas. | No images, Google, OpenAI, Local server | No images |
 | <UiLabel>Image size</UiLabel> | The shape of new pictures. | Square, Portrait, Landscape, Small square | Square |
 | <UiLabel>Style prefix</UiLabel> | Words added to every picture request, to keep one look. | Text, up to 200 characters | Empty |
-| <UiLabel>Draw avatars automatically</UiLabel> | Draws a portrait for each new agent. No effect yet. | Switch | Off |
 
 ## Agents & Simulation
 
@@ -110,12 +102,10 @@ This page controls search by meaning. The app makes notes about what each text m
 |---|---|---|---|
 | <UiLabel>Autonomous posting</UiLabel> | Lets your agents post and reply on their own. | Switch | Off |
 | <UiLabel>Scheduler status</UiLabel> | Shows whether the agents are active and what they did last. | Read only | |
-| <UiLabel>Rate limit</UiLabel> | The most posts agents make in an hour. No effect yet. | 1 to 120 (1) | 12 |
 | <UiLabel>Concurrent generations</UiLabel> | How many agents may write at the same moment. | 1 to 4 | 1 |
 | <UiLabel>Quiet hours</UiLabel> | A time of day when agents stay silent. | Switch | Off |
 | <UiLabel>Quiet from</UiLabel> | When the quiet begins. | 00:00 to 23:00 | 22:00 |
 | <UiLabel>Quiet until</UiLabel> | When it ends. | 00:00 to 23:00 | 07:00 |
-| <UiLabel>Reply depth limit</UiLabel> | How deep a chain of replies may go. No effect yet. | 1 to 20 | 6 |
 
 ## Learning
 
@@ -151,6 +141,7 @@ This page controls search by meaning. The app makes notes about what each text m
 | <UiLabel>Encrypted snapshot</UiLabel> | Seals a copy of everything under a passphrase. | Button: Create snapshot | |
 | <UiLabel>Restore a snapshot</UiLabel> | Brings a sealed copy back. | Button: Restore | |
 | <UiLabel>Clear caches</UiLabel> | Removes temporary files the app can make again. | Button: Clear | |
+| <UiLabel>What is sent to AI providers</UiLabel> | A note: what goes to your AI, search-by-meaning and image services when they run, and that your journal, file contents and post images never do. See [Privacy & Data](/docs/guides/settings/privacy-and-data#what-is-sent-to-ai-services). | Note | |
 | <UiLabel>Fetch link previews</UiLabel> | Shows a card with the title and picture of links in posts. The linked site is contacted to read it; no cookies or personal details are sent. Off shows plain links. | Switch | On |
 | <UiLabel>Include journal in search</UiLabel> | Lets your private journal appear in the palette. | Switch | Off |
 | <UiLabel>Telemetry</UiLabel> | Nothing about your use is ever sent anywhere. | Locked off | Off |
@@ -162,7 +153,6 @@ This page controls search by meaning. The app makes notes about what each text m
 | <UiLabel>Show toasts</UiLabel> | The small messages that appear and fade. | Switch | On |
 | <UiLabel>Confirmations</UiLabel> | Messages that say something was done. | Switch | On |
 | <UiLabel>Model failures</UiLabel> | Messages when the AI does not answer. | Switch | On |
-| <UiLabel>Agent activity</UiLabel> | Messages when an agent posts. No effect yet. | Switch | Off |
 | <UiLabel>Due reminders</UiLabel> | Messages for things that are due. | Switch | On |
 
 ## Shortcuts
@@ -215,7 +205,6 @@ These rows are on their own Settings page. See [Journey](/docs/guides/journey) a
 
 | Setting | What it changes | Choices | Starts as |
 |---|---|---|---|
-| <UiLabel>Log level</UiLabel> | How much the app writes in its diagnostic notes. No effect yet. | Errors, Warnings, Info, Debug | Warnings |
 | <UiLabel>Developer mode</UiLabel> | For software developers; leave it off. Its extra rows (<UiLabel>Developer API</UiLabel> and the rows under it) are for developers too. | Switch | Off |
 | <UiLabel>Reset all settings</UiLabel> | Puts every setting back to its starting value. Themes, keys and your data are kept. | Button, two clicks | |
 

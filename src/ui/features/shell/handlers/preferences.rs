@@ -30,7 +30,7 @@ impl AppView {
                 self.settings_ui.sync_inputs(self.state.preferences(), window, cx);
             }
             SettingRow::Theme(scale) => self.reset_theme_scale(scale, window, cx),
-            SettingRow::Action(_) | SettingRow::Path(_) | SettingRow::Embedded(_) => {}
+            SettingRow::Action(_) | SettingRow::Path(_) | SettingRow::Embedded(_) | SettingRow::Note(_) => {}
         }
     }
 

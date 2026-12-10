@@ -66,3 +66,43 @@ pub fn credential_from_form(
         None => Credential::new(edit.kind, label, secret, endpoint),
     }
 }
+
+/// Whether the open form holds something closing would lose (U-03): a typed key, or a label,
+/// endpoint or service that differs from the stored credential (or is filled in on a new one).
+pub fn form_has_changes(edit: &CredentialEdit, existing: Option<&Credential>, (label, secret, endpoint): &(String, String, String)) -> bool {
+    if !secret.is_empty() {
+        return true;
+    }
+    match existing {
+        Some(stored) => edit.kind != stored.kind || label != stored.label.trim() || endpoint != stored.endpoint.trim(),
+        None => !label.is_empty() || !endpoint.is_empty(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{form_has_changes, CredentialEdit};
+    use crate::agent::credentials::{Credential, CredentialKind};
+
+    fn values(label: &str, secret: &str, endpoint: &str) -> (String, String, String) {
+        (label.into(), secret.into(), endpoint.into())
+    }
+
+    #[test]
+    fn a_blank_new_form_has_nothing_to_lose() {
+        let edit = CredentialEdit { id: None, kind: CredentialKind::default() };
+        assert!(!form_has_changes(&edit, None, &values("", "", "")));
+        assert!(form_has_changes(&edit, None, &values("", "sk-pasted", "")), "a pasted key is work");
+        assert!(form_has_changes(&edit, None, &values("Work", "", "")));
+    }
+
+    #[test]
+    fn an_edit_counts_once_it_differs_from_the_stored_credential() {
+        let stored = Credential::new(CredentialKind::default(), "Work", "sk-stored", "");
+        let edit = CredentialEdit { id: Some(stored.id.clone()), kind: stored.kind };
+        assert!(!form_has_changes(&edit, Some(&stored), &values("Work", "", "")), "the opened form is unchanged");
+        assert!(form_has_changes(&edit, Some(&stored), &values("Home", "", "")));
+        assert!(form_has_changes(&edit, Some(&stored), &values("Work", "sk-new", "")));
+        assert!(form_has_changes(&edit, Some(&stored), &values("Work", "", "http://localhost:1234")));
+    }
+}

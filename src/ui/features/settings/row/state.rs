@@ -42,6 +42,6 @@ pub(in crate::ui::features::settings) fn is_modified(row: SettingRow, data: &Set
         SettingRow::Field(field) => field.is_modified(&data.prefs),
         SettingRow::Theme(ThemeScale::Density) => data.density != Density::default(),
         SettingRow::Theme(ThemeScale::FontSize) => data.type_scale != TypeScale::default(),
-        SettingRow::Action(_) | SettingRow::Path(_) | SettingRow::Embedded(_) => false,
+        SettingRow::Action(_) | SettingRow::Path(_) | SettingRow::Embedded(_) | SettingRow::Note(_) => false,
     }
 }

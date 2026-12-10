@@ -120,6 +120,6 @@ impl RenderOnce for SettingsModal {
             )
             .child(render_footer(theme, &actions, data.ai_dirty, show_save));
         let rail = RailView { active: active_tab, data: &data, inputs: &inputs, hits: &hits, on_select: actions.on_select.clone(), compact };
-        render_frame(theme, window, (actions.on_close.clone(), compact), render_rail(theme, rail), content)
+        render_frame(theme, window, (actions.on_close.clone(), actions.on_backdrop.clone(), compact), render_rail(theme, rail), content)
     }
 }

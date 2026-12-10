@@ -1,6 +1,6 @@
 ---
 title: Privacy & Data
-description: See where your data lives, back it up, export it, seal or restore it, clear stored copies, and decide whether link previews load and your journal can be searched.
+description: See where your data lives, back it up, export it, seal or restore it, clear stored copies, see what is sent to AI services, and decide whether link previews load and your journal can be searched.
 icon: Lock
 level: beginner
 illustration: settings/privacy_data
@@ -35,9 +35,22 @@ Export, snapshot and restore close Settings and open their own dialog.
 
 | Setting | Default | What it does |
 |---|---|---|
+| <UiLabel>What is sent to AI providers</UiLabel> | | A note, not a switch: what leaves your computer when an AI feature runs, and what never does. See [What is sent to AI services](#what-is-sent-to-ai-services). |
 | <UiLabel>Fetch link previews</UiLabel> | On | Shows a card with the title, image and site of links in posts. The linked site is contacted to read it, with no cookies or personal details. Off shows plain links and requests nothing. |
 | <UiLabel>Include journal in search</UiLabel> | Off | Lets the command palette find your journal entries by their words. Off keeps the journal out of every search. It is never searched by meaning, shown in the stream or Insights, or read by agents. |
 | <UiLabel>Telemetry</UiLabel> | <UiLabel>Always off</UiLabel> | Simulacra never sends usage data anywhere. This cannot be turned on. |
+
+## What is sent to AI services
+
+Your vault stays on your computer. Apart from link previews (above), its text leaves only when an AI feature runs, and only the text that feature needs:
+
+- **To the AI service in [AI & Models](/docs/guides/settings/ai-and-models)** (or the one an agent has of its own): the post and thread an agent answers, the agent's persona and beliefs, passages of your documents it is allowed to read, and what you type into AI tools such as translate, explain or the tutor.
+- **To the service that prepares search by meaning**, while it is on: the text of your posts and documents, and what you search for. See [Search by meaning](/docs/guides/settings/embeddings).
+- **To your image engine**: the words of a picture request, never a picture. See [Images](/docs/guides/settings/images).
+- **A voice note** is sent only when you choose to transcribe it.
+- **To web search or your own tools**, only for agents you give those tools: the searches and requests the agent writes.
+
+Your journal, the contents of attached files and the pictures in posts are never sent to any AI service.
 
 ## Back up before a big change
 

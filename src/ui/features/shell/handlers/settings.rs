@@ -1,5 +1,6 @@
 //! Settings and theme handlers: tabs, theme palette, LLM provider/model and persistence.
-//! Provider and model picks live in `chrome.settings_draft` until Save; closing reverts them.
+//! Provider and model picks live in `chrome.settings_draft` until Save; closing reverts them
+//! (the window asks first, see `settings_close.rs`).
 
 use super::super::settings_draft::provider_key;
 use super::super::view::AppView;
@@ -75,7 +76,8 @@ impl AppView {
         cx.notify();
     }
 
-    /// Closes the modal, discarding unsaved provider/model picks and typed values.
+    /// Closes the modal, discarding unsaved provider/model picks and typed values (the user's
+    /// own ways to close go through `request_close_settings`, which asks first).
     pub(crate) fn close_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.revert_settings_draft(window, cx);
         self.cancel_credential(window, cx);

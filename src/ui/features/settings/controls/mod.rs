@@ -21,6 +21,7 @@ pub(super) fn render_control(ctx: &RowContext, row: SettingRow, enabled: bool) -
         SettingRow::Action(command) => action::render(ctx, row, command),
         SettingRow::Path(folder) => path::render(ctx, row, folder),
         SettingRow::Embedded(pane) => simple::go_to(ctx, row, home_tab(pane)),
+        SettingRow::Note(_) => div().into_any_element(),
     }
 }
 

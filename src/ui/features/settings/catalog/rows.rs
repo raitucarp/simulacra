@@ -1,5 +1,5 @@
-//! What one settings row shows: a typed preference, a theme scale, an action, a data folder
-//! or a pane hosted inside the row list. Pure ids and text keys only.
+//! What one settings row shows: a typed preference, a theme scale, an action, a data folder,
+//! a pane hosted inside the row list, or a note. Pure ids and text keys only.
 
 use super::commands::SettingsCommand;
 use crate::domain::preferences::SettingField;
@@ -56,6 +56,13 @@ pub enum EmbeddedPane {
     About,
 }
 
+/// A row that only explains something: a title and description, no control.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Note {
+    /// What leaves the device when an AI feature runs, and what never does (U-18).
+    AiData,
+}
+
 /// One row of the settings window.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum SettingRow {
@@ -64,6 +71,7 @@ pub enum SettingRow {
     Action(SettingsCommand),
     Path(DataFolder),
     Embedded(EmbeddedPane),
+    Note(Note),
 }
 
 impl SettingRow {
@@ -77,6 +85,7 @@ impl SettingRow {
             Self::Path(DataFolder::Database) => "path.database".into(),
             Self::Path(DataFolder::Media) => "path.media".into(),
             Self::Embedded(pane) => format!("pane.{}", pane_key(pane)),
+            Self::Note(Note::AiData) => "note.ai_data".into(),
         }
     }
 

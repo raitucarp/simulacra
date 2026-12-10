@@ -28,7 +28,10 @@ pub struct SettingsActions {
     pub on_reset: RowAction,
     pub on_command: CommandAction,
     pub on_select: TabAction,
+    /// Close, Esc and the gear: asks first while AI changes are unsaved (U-03).
     pub on_close: PlainAction,
+    /// A click on the scrim: closes only when nothing would be lost.
+    pub on_backdrop: PlainAction,
     /// Persists the AI provider draft.
     pub on_save: PlainAction,
 }

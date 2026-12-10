@@ -7,7 +7,7 @@ use super::callbacks::{CardMode, PostCallbacks};
 use super::load_more::render_load_more;
 use super::params::LoadMoreCallback;
 use super::threadline::compute_stream_threadline_style;
-use crate::domain::Post;
+use crate::domain::{Post, PostId};
 use crate::state::AppState;
 use crate::theme::ThemeTokens;
 use crate::ui::components::{art_state, ArtState};
@@ -15,7 +15,6 @@ use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, list, AnyElement, App, IntoElement, ListState, ParentElement, Styled, Window};
-use rust_i18n::t;
 use std::rc::Rc;
 
 /// Read access to the store and theme while the list lays out its visible rows.
@@ -68,38 +67,55 @@ pub struct StreamInputs {
     pub reader: FeedReader,
     /// N4: what the closing card shows and does (`None`: a card without the answer field).
     pub end: Option<super::end_card::EndCard>,
+    /// Why the stream would be empty (a tag, a search, a day, a tab or an empty network).
+    pub empty: super::filter::EmptyCause,
+    /// The post open in the Thread Inspector, marked in the stream so you keep your place.
+    pub inspected: Option<PostId>,
 }
 
-/// Renders stream `row`: a post card (with its threadline joins) or the load-more trigger.
-fn render_row(
-    row: usize,
-    rows: &StreamRows,
-    reader: &FeedReader,
-    callbacks: &PostCallbacks,
-    on_load_more: &Option<Rc<LoadMoreCallback>>,
-    end: Option<&super::end_card::EndCard>,
-    cx: &App,
-) -> AnyElement {
-    let (state, theme) = reader(cx);
-    let Some(post) = rows.post(state, row) else {
-        return match rows.ends_with_card() {
-            true => super::end_card::render_end_card(state.preferences().writing.feed_budget, end, theme), // N4
-            false => render_load_more(rows.shown, rows.positions.len(), theme, on_load_more.clone()),
+/// Everything a stream row is rendered from, owned by the list's row closure.
+struct RowSource {
+    rows: StreamRows,
+    reader: FeedReader,
+    callbacks: PostCallbacks,
+    on_load_more: Option<Rc<LoadMoreCallback>>,
+    end: Option<super::end_card::EndCard>,
+    inspected: Option<PostId>,
+}
+
+impl RowSource {
+    /// Renders stream `row`: a post card (with its threadline joins) or the load-more trigger.
+    fn render(&self, row: usize, cx: &App) -> AnyElement {
+        let (rows, (state, theme)) = (&self.rows, (self.reader)(cx));
+        let Some(post) = rows.post(state, row) else {
+            return match rows.ends_with_card() {
+                true => super::end_card::render_end_card(state.preferences().writing.feed_budget, self.end.as_ref(), theme), // N4
+                false => render_load_more(rows.shown, rows.positions.len(), theme, self.on_load_more.clone()),
+            };
         };
-    };
-    let neighbours: Vec<&Post> = [row.checked_sub(1), Some(row), Some(row + 1)]
-        .into_iter()
-        .flatten()
-        .filter_map(|r| rows.post(state, r))
-        .collect();
-    let at = usize::from(row > 0);
-    let style = compute_stream_threadline_style(&neighbours, at);
-    let mode = CardMode { is_focused: false, style, selectable: true };
-    let card = callbacks.render_post(post, state, theme, mode);
-    div().w_full().child(card).into_any_element()
+        let neighbours: Vec<&Post> = [row.checked_sub(1), Some(row), Some(row + 1)]
+            .into_iter()
+            .flatten()
+            .filter_map(|r| rows.post(state, r))
+            .collect();
+        let style = compute_stream_threadline_style(&neighbours, usize::from(row > 0));
+        let inspected = self.inspected.as_ref().is_some_and(|id| *id == post.id || id == post.action_target_id());
+        let card = self.callbacks.render_post(post, state, theme, CardMode { is_focused: inspected, style, selectable: true });
+        match inspected {
+            true => mark_inspected(card, theme),
+            false => div().w_full().child(card).into_any_element(),
+        }
+    }
 }
 
-/// Virtualized stream body with an empty-state fallback.
+/// The card open in the inspector: the elevated surface plus an accent bar down its leading
+/// edge, so the mark does not rest on colour alone.
+fn mark_inspected(card: AnyElement, theme: &ThemeTokens) -> AnyElement {
+    let bar = div().absolute().top_0().bottom_0().left_0().w(theme.nav_active_bar_width).bg(theme.accent_brand);
+    div().relative().w_full().child(card).child(bar).into_any_element()
+}
+
+/// Virtualized stream body with an empty state that names why it is empty.
 pub(crate) fn render_stream_list(
     stream: StreamInputs,
     callbacks: PostCallbacks,
@@ -108,11 +124,9 @@ pub(crate) fn render_stream_list(
 ) -> impl IntoElement {
     let is_empty = stream.rows.row_count() == 0;
     let scrollbar_handle = stream.list.clone();
-    let (rows, reader, end) = (stream.rows, stream.reader, stream.end);
-    let body = list(stream.list, move |row, _: &mut Window, cx: &mut App| {
-        render_row(row, &rows, &reader, &callbacks, &on_load_more, end.as_ref(), cx)
-    })
-    .size_full();
+    let empty = stream.empty;
+    let source = RowSource { rows: stream.rows, reader: stream.reader, callbacks, on_load_more, end: stream.end, inspected: stream.inspected };
+    let body = list(stream.list, move |row, _: &mut Window, cx: &mut App| source.render(row, cx)).size_full();
     div()
         .relative()
         .flex_1()
@@ -120,8 +134,10 @@ pub(crate) fn render_stream_list(
         .min_h_0()
         .overflow_hidden()
         .when(is_empty, |this| {
-            let art = Illustration::empty(EmptyKey::NoPosts).width(theme.art_empty_width);
-            let state = ArtState::titled(art, t!("feed.no_posts").to_string(), t!("art.feed_empty_hint").to_string());
+            let key = if empty.is_filtered() { EmptyKey::NoResults } else { EmptyKey::NoPosts };
+            let art = Illustration::empty(key).width(theme.art_empty_width);
+            let (title, hint) = empty.text();
+            let state = ArtState::titled(art, title, hint);
             this.p(theme.panel_padding).flex().items_center().justify_center().child(art_state(state, theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Timeline, theme)))
         })
         .when(!is_empty, |this| this.child(body).vertical_scrollbar(&scrollbar_handle))

@@ -4,7 +4,7 @@ use super::callbacks::PostCallbacks;
 use super::consts::{TIMELINE_BOARD_ID, TIMELINE_BOARD_STACKED_ID, TIMELINE_RESIZABLE_ID, TIMELINE_STACKED_ID};
 use super::inputs::TimelineInputs;
 use super::inspector::{render_inspector_pane, InspectorContext};
-use super::stream::render_stream_list;
+use super::stream::{render_stream_list, StreamInputs};
 use super::stream_header::render_stream_header;
 use crate::state::AppState;
 use crate::theme::ThemeTokens;
@@ -47,7 +47,8 @@ pub(crate) fn render_timeline<C: IntoElement>(
         return board_panes(board, inspector, inputs.layout.stacks_inspector(), theme); // frames
     }
     let header = render_stream_header(theme, inputs.feed_tab, Rc::new(inputs.on_select_feed_tab), inputs.on_run_command, &inputs.discovery);
-    let stream = render_stream_list(inputs.stream, callbacks.clone(), on_load_more, theme);
+    let inspected = focused_post.map(|post| post.id.clone()); // marked in the stream
+    let stream = render_stream_list(StreamInputs { inspected, ..inputs.stream }, callbacks.clone(), on_load_more, theme);
     let stacked = inputs.layout.stacks_inspector();
     let stream_pane = render_stream_pane(header, inputs.composer, stream, stacked, theme);
     split_panes(stream_pane, inspector, stacked, theme)

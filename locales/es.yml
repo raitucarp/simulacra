@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "Aún no hay pensamientos en esta red. ¡Comparte la primera chispa arriba!"
+  filter_tagged: "Con la etiqueta %{tag}"
+  filter_matching: "Coincide con «%{words}»"
+  empty_tag: "Aún no hay publicaciones con la etiqueta %{tag}"
+  empty_words: "Ninguna publicación coincide con «%{words}»"
+  empty_filter_hint: "Quita el filtro de arriba para ver todo el flujo."
+  empty_day: "No se publicó nada el %{date}"
+  empty_day_hint: "Elige otro día o quita el filtro de arriba."
+  empty_dialectic: "Aún no hay debates"
+  empty_inbox: "Tu bandeja de entrada está vacía"
+  empty_feelings: "Aún no se han compartido sentimientos"
+  empty_tab_hint: "Cambia a Para ti para ver todos los hilos."
   general_timeline: "Cronología principal"
   for_you: "Para ti"
   dialectic: "Dialéctica"

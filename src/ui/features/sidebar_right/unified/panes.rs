@@ -2,7 +2,7 @@
 
 use super::super::dot_graph::{render_mini_graph, OpenGraphCallback};
 use super::super::heatmap::{render_clickable_heatmap, HeatmapParams};
-use super::super::spark_feed::{pick_sparks, render_random_spark_feed_with_lookup, MAX_SPARK_FEED_ITEMS};
+use super::super::spark_feed::{pick_sparks, render_random_spark_feed_with_lookup, OpenSparkCallback, MAX_SPARK_FEED_ITEMS};
 use super::super::trending::{render_popular_tags_title, render_trending_list};
 use crate::domain::Post;
 use crate::state::graph::GraphScene;
@@ -22,6 +22,8 @@ pub(super) struct MindPaneParams<'a> {
     pub cadence: HeatmapParams<'a>,
     pub graph: Rc<GraphScene>,
     pub on_open_graph: OpenGraphCallback,
+    /// Opens a spark's post in the stream and the inspector.
+    pub on_open_spark: OpenSparkCallback,
     /// WS4: the Journey card, while the Journey is on.
     pub journey: Option<crate::ui::features::journey::widget::JourneyWidget>,
 }
@@ -44,7 +46,7 @@ pub(super) fn render_mind_cadence_pane(params: MindPaneParams<'_>, theme: &Theme
         .child(padded_row(theme).child(render_mini_graph(params.graph, params.on_open_graph, theme)))
         .child(padded_row(theme).child(render_clickable_heatmap(params.cadence, theme)))
         .children(journey)
-        .child(render_random_spark_feed_with_lookup(&sparks, params.state, theme))
+        .child(render_random_spark_feed_with_lookup(&sparks, params.state, theme, Some(params.on_open_spark.clone())))
 }
 
 /// Today's sparks from the active network.

@@ -41,6 +41,7 @@ impl AppView {
             journey: self.journey_widget(bind), // WS4
             graph: self.graph.cache.current(),
             on_open_graph: Rc::new(bind.act(Self::open_mind_graph)),
+            on_open_spark: Rc::new(bind.with(Self::reveal_post)),
             search_input: &self.feed.search_input,
             on_click_topic: Box::new(move |tag, window, cx| {
                 topic_entity.update(cx, |this, cx| this.search_topic(tag, window, cx));

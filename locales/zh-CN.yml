@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "本网络还没有想法。在上方分享第一个火花吧！"
+  filter_tagged: "标签 %{tag}"
+  filter_matching: "匹配“%{words}”"
+  empty_tag: "还没有带 %{tag} 标签的帖子"
+  empty_words: "没有与“%{words}”匹配的帖子"
+  empty_filter_hint: "清除上方的筛选即可查看完整信息流。"
+  empty_day: "%{date} 没有发布任何内容"
+  empty_day_hint: "选择其他日期，或清除上方的筛选。"
+  empty_dialectic: "还没有辩论"
+  empty_inbox: "收件箱是空的"
+  empty_feelings: "还没有人分享心情"
+  empty_tab_hint: "切换到“为你推荐”即可查看所有讨论串。"
   general_timeline: "主时间线"
   for_you: "为你推荐"
   dialectic: "辩证"

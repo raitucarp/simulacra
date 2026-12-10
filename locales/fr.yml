@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "Aucune pensée dans ce réseau pour le moment. Partage la première étincelle ci-dessus !"
+  filter_tagged: "Étiqueté %{tag}"
+  filter_matching: "Correspondant à « %{words} »"
+  empty_tag: "Aucune publication étiquetée %{tag} pour le moment"
+  empty_words: "Aucune publication ne correspond à « %{words} »"
+  empty_filter_hint: "Retire le filtre ci-dessus pour voir tout le fil."
+  empty_day: "Rien n’a été publié le %{date}"
+  empty_day_hint: "Choisis un autre jour, ou retire le filtre ci-dessus."
+  empty_dialectic: "Aucun débat pour le moment"
+  empty_inbox: "Ta boîte de réception est vide"
+  empty_feelings: "Aucun ressenti partagé pour le moment"
+  empty_tab_hint: "Passe à « Pour toi » pour voir tous les fils."
   general_timeline: "Fil principal"
   for_you: "Pour toi"
   dialectic: "Dialectique"

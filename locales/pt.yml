@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "Ainda não há pensamentos nesta rede. Compartilhe a primeira faísca acima!"
+  filter_tagged: "Com a tag %{tag}"
+  filter_matching: "Correspondendo a “%{words}”"
+  empty_tag: "Ainda não há posts com a tag %{tag}"
+  empty_words: "Nenhum post corresponde a “%{words}”"
+  empty_filter_hint: "Remova o filtro acima para ver todo o fluxo."
+  empty_day: "Nada foi publicado em %{date}"
+  empty_day_hint: "Escolha outro dia ou remova o filtro acima."
+  empty_dialectic: "Ainda não há debates"
+  empty_inbox: "Sua caixa de entrada está vazia"
+  empty_feelings: "Nenhum sentimento compartilhado ainda"
+  empty_tab_hint: "Mude para Para você para ver todas as conversas."
   general_timeline: "Linha do tempo principal"
   for_you: "Para você"
   dialectic: "Dialética"

@@ -2,15 +2,14 @@
 
 use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
-use crate::ui::components::{profile_avatar, profile_name_link};
+use crate::ui::components::{profile_avatar, profile_name_link, DevId};
+use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::molecules::post_item::{render_body_tokens, BodyLinks, PostLookup};
 use gpui_kit::base::StyledExt;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
-
-const SPARK_ITEM_ID_PREFIX: &str = "spark-item";
 
 fn render_author(post: &Post, author: &Profile, theme: &ThemeTokens) -> Div {
     div()
@@ -88,27 +87,25 @@ fn render_stats(post: &Post, theme: &ThemeTokens) -> Div {
         .child(render_stat(LucideIcon::GitBranch, links, theme))
 }
 
-/// Renders one spark card with author header, wikilink-aware body and engagement stats.
-pub(super) fn render_spark_item<L: PostLookup>(
-    idx: usize,
-    post: &Post,
-    lookup: L,
-    theme: &ThemeTokens,
-) -> Stateful<Div> {
+/// Renders one spark card with author header, wikilink-aware body and engagement stats; with
+/// `on_open` a click opens the post in the stream and the inspector (only then does it take
+/// the pointer and a hover fill).
+pub(super) fn render_spark_item<L: PostLookup>(post: &Post, lookup: L, theme: &ThemeTokens, on_open: Option<super::OpenSparkCallback>) -> AnyElement {
+    let id = post.id.clone();
     div()
-        .id(ElementId::NamedInteger(SPARK_ITEM_ID_PREFIX.into(), idx as u64))
+        .dev_id(dev_ids::item(dev_ids::SPARK_CARD, post.id.as_str()))
         .w_full()
         .p(theme.card_padding)
         .rounded(theme.radius_md)
         .border(theme.border_width_hairline)
         .border_color(theme.border)
         .bg(theme.bg_app)
-        .cursor_default()
-        .hover(move |s| s.bg(theme.hover_bg))
+        .when_some(on_open, |card, open| card.cursor_pointer().hover(move |s| s.bg(theme.hover_bg)).on_click(move |_, window, cx| open(id.clone(), window, cx)))
         .flex()
         .flex_col()
         .gap(theme.spacing_xs_plus)
         .child(render_item_header(post, lookup.author_of(post), theme))
         .child(div().w_full().child(render_body_tokens(&lookup.body_tokens(post), lookup, theme, &BodyLinks::default().scoped(post.id.to_string()))))
         .child(render_stats(post, theme))
+        .into_any_element()
 }

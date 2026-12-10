@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "No thoughts in this network yet. Share the first spark above!"
+  filter_tagged: "Tagged %{tag}"
+  filter_matching: "Matching “%{words}”"
+  empty_tag: "No posts tagged %{tag} yet"
+  empty_words: "No posts match “%{words}”"
+  empty_filter_hint: "Clear the filter above to see the whole stream."
+  empty_day: "Nothing was posted on %{date}"
+  empty_day_hint: "Pick another day, or clear the filter above."
+  empty_dialectic: "No debates yet"
+  empty_inbox: "Your Inbox is empty"
+  empty_feelings: "No feelings shared yet"
+  empty_tab_hint: "Switch to For you to see every thread."
   general_timeline: "Main Timeline"
   for_you: "For you"
   dialectic: "Dialectic"

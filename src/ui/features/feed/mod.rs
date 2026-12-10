@@ -7,6 +7,7 @@
 mod callbacks;
 mod consts;
 mod end_card; // N4
+pub mod filter; // the chip naming a tag or search filter, and honest empty states
 mod inspector;
 mod inspector_backlinks; // N1
 mod inspector_margin; // N2

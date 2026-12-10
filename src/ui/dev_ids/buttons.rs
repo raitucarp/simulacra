@@ -60,3 +60,7 @@ pub const ABOUT_GUIDE_LINK: &str = "about-guide-link";
 pub const ABOUT_SOURCE_LINK: &str = "about-source-link";
 /// "Turn it on" in the "Autonomous posting is off" notice (Review, the celebration, the inspector).
 pub const AUTONOMY_TURN_ON: &str = "autonomy-turn-on";
+/// The × of the "Tagged #tag" / "Matching words" chip above the stream.
+pub const FEED_FILTER_CLEAR: &str = "feed-filter-clear";
+/// A card of the right sidebar's sparks feed, `spark-card:<post>`: a click opens its post.
+pub const SPARK_CARD: &str = "spark-card";

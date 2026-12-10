@@ -1,16 +1,21 @@
 //! Atomic pill components for Obsidian links and hashtags.
 //! Strictly tokenized via ThemeTokens.
+//!
+//! A pill or tag only looks clickable (pointer, hover fill) when it is `live`: something
+//! happens on click. Inert ones (previews, the spark feed, a link to nothing) stay plain.
 
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
 /// Leading marker of a hashtag.
 const HASHTAG_PREFIX: char = '#';
 
-/// Renders an Obsidian `[[post_id]]` clickable reference pill with tokenized styles.
-pub fn render_obsidian_pill(target_id: &str, theme: &ThemeTokens) -> impl IntoElement {
+/// Renders an Obsidian `[[post_id]]` reference pill with tokenized styles; a link that leads
+/// nowhere (not `live`) is muted and shows no click affordance.
+pub fn render_obsidian_pill(target_id: &str, live: bool, theme: &ThemeTokens) -> impl IntoElement {
     let hover_bg = theme.hover_bg;
     div()
         .flex()
@@ -25,16 +30,15 @@ pub fn render_obsidian_pill(target_id: &str, theme: &ThemeTokens) -> impl IntoEl
         .font_family(theme.font_family_ui.clone())
         .text_size(theme.font_size_xs)
         .font_weight(gpui_kit::FontWeight::MEDIUM)
-        .text_color(theme.accent_user)
-        .cursor_pointer()
-        .hover(move |s| s.bg(hover_bg))
+        .text_color(if live { theme.accent_user } else { theme.text_muted })
+        .when(live, |pill| pill.cursor_pointer().hover(move |s| s.bg(hover_bg)))
         .child(Icon::new(LucideIcon::Link2).size(theme.font_size_xs))
         .child(target_id.trim().to_string())
 }
 
 /// Renders a hashtag as coloured text in the line, the size of the prose around it: a filled
-/// chip per tag turned every post into a row of boxes.
-pub fn render_hashtag_span(tag: &str, theme: &ThemeTokens) -> impl IntoElement {
+/// chip per tag turned every post into a row of boxes. Only a `live` tag takes the pointer.
+pub fn render_hashtag_span(tag: &str, live: bool, theme: &ThemeTokens) -> impl IntoElement {
     let hover_bg = theme.hover_bg;
     let clean_tag = tag.trim_start_matches(HASHTAG_PREFIX);
     div()
@@ -45,7 +49,6 @@ pub fn render_hashtag_span(tag: &str, theme: &ThemeTokens) -> impl IntoElement {
         .line_height(gpui_kit::relative(theme.line_height_body))
         .font_weight(gpui_kit::FontWeight::MEDIUM)
         .text_color(theme.accent_agent)
-        .cursor_pointer()
-        .hover(move |s| s.bg(hover_bg))
+        .when(live, |span| span.cursor_pointer().hover(move |s| s.bg(hover_bg)))
         .child(format!("{HASHTAG_PREFIX}{clean_tag}"))
 }

@@ -111,9 +111,10 @@ pub fn property_chip(parts: ChipParts<'_>, on_open: Option<OpenTarget>, theme: &
     let id = SharedString::from(format!("property-chip-{}", parts.scope));
     let target = parts.target.filter(|target| !target.is_locked()).map(|target| target.id.clone());
     let hover = theme.hover_bg;
-    let mut chip = trigger(&parts, theme).id(id.clone()).cursor_pointer().hover(move |style| style.bg(hover));
+    let mut chip = trigger(&parts, theme).id(id.clone());
     if let (Some(open), Some(target)) = (on_open, target) {
-        chip = chip.on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).on_click(move |_, window, cx| {
+        // Only a chip that opens something takes the pointer and the hover fill.
+        chip = chip.cursor_pointer().hover(move |style| style.bg(hover)).on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).on_click(move |_, window, cx| {
             cx.stop_propagation();
             open(target.clone(), window, cx);
         });

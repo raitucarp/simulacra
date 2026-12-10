@@ -1,5 +1,6 @@
 //! Localized calendar labels for the cadence heatmap, and the dismissible
-//! "Showing <date> ×" chip shown above the feed while it is narrowed to one day.
+//! "Showing <date> ×" chip shown above the feed while it is narrowed to one day (its look is
+//! shared by the other filter chips there).
 
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
@@ -54,8 +55,13 @@ pub fn activity_summary(date: Date, count: u32) -> String {
 
 /// Dismissible chip announcing the active day filter.
 pub fn render_day_filter_chip(day: Date, on_clear: ClearDayFilterCallback, theme: &ThemeTokens) -> impl IntoElement {
-    let clear = div()
-        .id(CLEAR_ID)
+    let clear = chip_clear(theme).id(CLEAR_ID).on_click(move |_, window, cx| on_clear(window, cx));
+    filter_chip(CHIP_ID, LucideIcon::Calendar, t!("cadence.showing", date = format_day(day)).to_string(), clear, theme)
+}
+
+/// The round × that clears a filter chip (given an id and a click by the caller).
+pub fn chip_clear(theme: &ThemeTokens) -> Div {
+    div()
         .w(theme.chip_dismiss_size)
         .h(theme.chip_dismiss_size)
         .flex()
@@ -65,26 +71,32 @@ pub fn render_day_filter_chip(day: Date, on_clear: ClearDayFilterCallback, theme
         .cursor_pointer()
         .text_color(theme.text_muted)
         .hover(|s| s.bg(theme.hover_bg).text_color(theme.text_primary))
-        .on_click(move |_, window, cx| on_clear(window, cx))
-        .child(Icon::new(LucideIcon::X));
-    div().w_full().px(theme.panel_padding).py(theme.spacing_sm).flex().child(
-        div()
-            .id(CHIP_ID)
-            .flex()
-            .items_center()
-            .gap(theme.spacing_sm)
-            .pl(theme.spacing_md)
-            .pr(theme.spacing_xs)
-            .py(theme.spacing_2xs)
-            .rounded(theme.radius_full)
-            .border(theme.border_width_hairline)
-            .border_color(theme.accent_success_border)
-            .bg(theme.accent_success_subtle)
-            .font_family(theme.font_family_ui.clone())
-            .text_size(theme.font_size_xs)
-            .text_color(theme.text_primary)
-            .child(div().w(theme.icon_size_sm).h(theme.icon_size_sm).text_color(theme.accent_success).child(Icon::new(LucideIcon::Calendar)))
-            .child(t!("cadence.showing", date = format_day(day)).to_string())
-            .child(clear),
-    )
+        .child(Icon::new(LucideIcon::X))
+}
+
+/// A chip saying what narrows the feed: `icon`, `label`, then its `clear` button.
+pub fn filter_chip(id: &'static str, icon: LucideIcon, label: String, clear: impl IntoElement, theme: &ThemeTokens) -> Stateful<Div> {
+    div()
+        .id(id)
+        .flex()
+        .items_center()
+        .gap(theme.spacing_sm)
+        .pl(theme.spacing_md)
+        .pr(theme.spacing_xs)
+        .py(theme.spacing_2xs)
+        .rounded(theme.radius_full)
+        .border(theme.border_width_hairline)
+        .border_color(theme.accent_success_border)
+        .bg(theme.accent_success_subtle)
+        .font_family(theme.font_family_ui.clone())
+        .text_size(theme.font_size_xs)
+        .text_color(theme.text_primary)
+        .child(div().w(theme.icon_size_sm).h(theme.icon_size_sm).text_color(theme.accent_success).child(Icon::new(icon)))
+        .child(label)
+        .child(clear)
+}
+
+/// The row of filter chips above the feed, or nothing while no filter is on.
+pub fn filter_chip_row(chips: Vec<AnyElement>, theme: &ThemeTokens) -> Option<Div> {
+    (!chips.is_empty()).then(|| div().w_full().px(theme.panel_padding).py(theme.spacing_sm).flex().flex_wrap().gap(theme.spacing_sm).children(chips))
 }

@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "In diesem Netzwerk gibt es noch keine Gedanken. Teile oben den ersten Funken!"
+  filter_tagged: "Markiert mit %{tag}"
+  filter_matching: "Passend zu „%{words}“"
+  empty_tag: "Noch keine Beiträge mit %{tag}"
+  empty_words: "Keine Beiträge passen zu „%{words}“"
+  empty_filter_hint: "Entferne den Filter oben, um den ganzen Stream zu sehen."
+  empty_day: "Am %{date} wurde nichts gepostet"
+  empty_day_hint: "Wähle einen anderen Tag oder entferne den Filter oben."
+  empty_dialectic: "Noch keine Debatten"
+  empty_inbox: "Dein Eingang ist leer"
+  empty_feelings: "Noch keine Gefühle geteilt"
+  empty_tab_hint: "Wechsle zu „Für dich“, um alle Threads zu sehen."
   general_timeline: "Haupt-Timeline"
   for_you: "Für dich"
   dialectic: "Dialektik"

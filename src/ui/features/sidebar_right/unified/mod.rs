@@ -44,6 +44,8 @@ pub struct UnifiedRightSidebarParams<'a> {
     /// Cached graph scene shared with the full Mind Graph view.
     pub graph: Rc<GraphScene>,
     pub on_open_graph: OpenGraphCallback,
+    /// Opens a spark's post in the stream and the inspector.
+    pub on_open_spark: super::spark_feed::OpenSparkCallback,
     pub search_input: &'a Entity<InputState>,
     pub on_click_topic: Box<dyn Fn(&str, &mut Window, &mut App) + 'static>,
     /// Imports a text file into the active network's vault.
@@ -62,6 +64,7 @@ pub fn render_unified_right_sidebar(params: UnifiedRightSidebarParams<'_>) -> im
         journey: params.journey,
         graph: params.graph,
         on_open_graph: params.on_open_graph,
+        on_open_spark: params.on_open_spark,
     };
 
     div()

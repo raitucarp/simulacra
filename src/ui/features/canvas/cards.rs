@@ -39,6 +39,10 @@ fn byline(info: &CardInfo, theme: &ThemeTokens) -> Div {
     let avatar = info.author.as_ref().map(|profile| crate::ui::components::profile_avatar("canvas", profile, theme.avatar_size_sm, theme));
     let name = div().min_w_0().truncate().text_size(theme.font_size_xs).text_color(theme.text_muted).child(info.author_name.clone());
     let badge = info.badge.map(|key| div().flex_none().px(theme.spacing_xs).rounded(theme.radius_sm).bg(theme.bg_app).text_size(theme.font_size_micro).text_color(theme.text_secondary).child(t!(key).to_string()));
+    let name = match info.author.as_ref() { // the name says who it is too, like the avatar
+        Some(profile) => crate::ui::components::profile_name_link("canvas-name", profile, name, theme),
+        None => name.into_any_element(),
+    };
     div().flex().items_center().gap(theme.inline_gap).children(avatar).child(name).children(badge)
 }
 

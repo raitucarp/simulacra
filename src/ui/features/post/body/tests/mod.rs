@@ -182,3 +182,10 @@ fn highlights_come_from_marks_and_theme_tokens() {
 mod links;
 mod embed; // N1
 mod code_run; // P5
+
+#[test]
+fn a_mention_is_an_atom_with_its_trailing_punctuation() {
+    let tokens = tokenize_post_body("ask @sokrates, then");
+    let items = layout(&tokens);
+    assert!(items.contains(&Item::Mention { handle: "@sokrates", trailing: "," }), "{items:?}");
+}

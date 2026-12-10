@@ -29,6 +29,10 @@ pub trait PostLookup: Copy {
     fn backlinks(&self, _id: &crate::domain::PostId) -> Vec<crate::domain::post::refs::Backlink> {
         Vec::new()
     }
+    /// The profile an `@handle` in a body names (collections know no profiles).
+    fn profile_by_handle(&self, _handle: &str) -> Option<&Profile> {
+        None
+    }
     /// N7–N10: the store behind the lookup, for what a card asks of it (collections have none).
     fn store(&self) -> Option<&crate::state::AppState> {
         None
@@ -119,6 +123,10 @@ impl PostLookup for &crate::state::AppState {
     #[inline]
     fn backlinks(&self, id: &crate::domain::PostId) -> Vec<crate::domain::post::refs::Backlink> {
         crate::state::AppState::backlinks(self, id)
+    }
+    #[inline]
+    fn profile_by_handle(&self, handle: &str) -> Option<&Profile> {
+        crate::state::AppState::profile_by_handle(self, handle)
     }
     #[inline]
     fn store(&self) -> Option<&crate::state::AppState> {

@@ -17,7 +17,7 @@ pub use embed::{embed_markup, pin_embeds, EMBED_OPEN};
 pub use readable::readable_line;
 pub use visible::{embed_targets, visible_len, visible_text, visible_text_len, wikilink_targets};
 
-use super::parse::{HASHTAG_SIGIL, WIKILINK_OPEN};
+use super::parse::{HASHTAG_SIGIL, MENTION_SIGIL, WIKILINK_OPEN};
 
 /// Characters that may start markup: line breaks, mark delimiters and escapes.
 const MARKUP_CHARS: [char; 6] = ['\n', '*', '_', '`', '|', '\\'];
@@ -36,7 +36,7 @@ pub enum BodyToken {
     Embed { target: String, version: Option<crate::domain::data::history::SemVer>, trailing: String },
     /// `#Tag` followed by optional trailing punctuation.
     Hashtag { tag: String, trailing: String },
-    /// `@handle` mention followed by optional trailing punctuation (not produced yet).
+    /// `@handle` mention followed by optional trailing punctuation.
     Mention { handle: String, trailing: String },
     /// `http(s)` address as written, followed by optional trailing punctuation (L1).
     Url { url: String, trailing: String },
@@ -98,9 +98,9 @@ impl BodyToken {
     }
 }
 
-/// True when the content needs tokenized rendering (links, hashtags, marks or line breaks).
+/// True when the content needs tokenized rendering (links, hashtags, mentions, marks or line breaks).
 pub fn has_rich_markup(content: &str) -> bool {
-    content.contains(WIKILINK_OPEN) || content.contains(EMBED_OPEN) || content.contains(HASHTAG_SIGIL) || content.contains(MARKUP_CHARS) || content.contains(URL_SEPARATOR)
+    content.contains(WIKILINK_OPEN) || content.contains(EMBED_OPEN) || content.contains(HASHTAG_SIGIL) || content.contains(MENTION_SIGIL) || content.contains(MARKUP_CHARS) || content.contains(URL_SEPARATOR)
 }
 
 /// Splits post content into ordered tokens: fenced code blocks first, then inline marks,

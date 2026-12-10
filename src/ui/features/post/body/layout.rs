@@ -37,6 +37,8 @@ pub(crate) enum Item<'a> {
     /// N1: another post shown inside this one, at a pinned version; it fills the width.
     Embed { target: &'a str, version: Option<crate::domain::data::history::SemVer>, trailing: &'a str },
     Hashtag { tag: &'a str, trailing: &'a str },
+    /// An `@handle`: a way into the profile it names, when one has it.
+    Mention { handle: &'a str, trailing: &'a str },
     /// A web address as written (L1).
     Url { url: &'a str, trailing: &'a str },
     /// A fenced block; it fills the width, so it sits on its own line.
@@ -79,10 +81,7 @@ impl<'a> Builder<'a> {
         match token {
             BodyToken::Text(text) => self.text(text, marks),
             BodyToken::Url { url, trailing } => self.item(Item::Url { url, trailing }),
-            BodyToken::Mention { handle: text, trailing } => {
-                self.text(text, marks);
-                self.text(trailing, marks);
-            }
+            BodyToken::Mention { handle, trailing } => self.item(Item::Mention { handle, trailing }),
             BodyToken::Code(code) => self.item(Item::Code(code)),
             BodyToken::Wikilink { target, trailing } => self.item(Item::Wikilink { target, trailing }),
             BodyToken::Embed { target, version, trailing } => self.item(Item::Embed { target, version: *version, trailing }),

@@ -85,7 +85,7 @@ pub fn render_scheduled_sheet(rows: &[ScheduledRow], on_event: DataAction, theme
     };
     let (close, closing) = (on_event.clone(), on_event);
     let buttons = footer(theme).child(Button::new(CLOSE_ID).ghost().small().label(tr("data.close")).on_click(move |_, w, cx| close(DataEvent::CloseScheduled, w, cx)));
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::CalendarClock,
         title: tr("data.scheduled.title"),

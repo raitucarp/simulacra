@@ -11,7 +11,6 @@ use crate::state::semantic::hits::shortened;
 use crate::state::store::read_only_history;
 use crate::ui::features::data::{tr, DataEvent, HistorySheet, VersionsMenuEvent};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 
 /// Characters of a post shown as the sheet's subtitle.
@@ -74,7 +73,7 @@ impl AppView {
         };
         match restored {
             Ok(()) => self.toast(ToastKind::Confirmation, Notification::success(tr("data.history.restored")), window, cx),
-            Err(reason) => window.push_notification(Notification::error(rust_i18n::t!("data.history.restore_failed", reason = reason).to_string()), cx),
+            Err(reason) => crate::ui::feedback::failure(rust_i18n::t!("data.history.restore_failed", reason = reason).to_string(), window, cx),
         }
     }
 }
@@ -103,7 +102,7 @@ impl AppView {
                 let text = rust_i18n::t!("data.history.switched", version = crate::ui::features::composer::version_label(head.version)).to_string();
                 self.toast(ToastKind::Confirmation, Notification::success(text), window, cx);
             }
-            Err(err) => window.push_notification(Notification::error(rust_i18n::t!("data.history.switch_failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(rust_i18n::t!("data.history.switch_failed", reason = err.to_string()).to_string(), window, cx),
         }
     }
 }

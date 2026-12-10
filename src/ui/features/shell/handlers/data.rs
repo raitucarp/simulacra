@@ -12,8 +12,14 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 impl AppView {
-    /// Routes one data event to its area.
+    /// Routes one data event to its area; a close that would lose input asks first (U-04).
     pub(crate) fn on_data_event(&mut self, event: DataEvent, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.guard_data_close(&event, window, cx) {
+            self.route_data_event(event, window, cx);
+        }
+    }
+
+    pub(in crate::ui::features::shell) fn route_data_event(&mut self, event: DataEvent, window: &mut Window, cx: &mut Context<Self>) {
         use DataEvent as E;
         let was_open = self.data_sheet_open();
         match event {
@@ -115,12 +121,6 @@ impl AppView {
             self.refresh_export_preview(cx);
             cx.notify();
         }
-    }
-
-    /// An info toast.
-    pub(in crate::ui::features::shell) fn notify_data(&self, text: String, window: &mut Window, cx: &mut Context<Self>) {
-        use gpui_kit::component::WindowExt;
-        window.push_notification(gpui_kit::component::notification::Notification::info(text), cx);
     }
 
     /// The open data sheet, if any.

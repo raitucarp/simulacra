@@ -80,7 +80,7 @@ pub fn render_margin_sheet(dialog: &MarginDialog, on_event: DataAction, theme: &
         .child(Button::new(CANCEL_ID).ghost().small().label(tr("data.cancel")).on_click(send(&on_event, DataEvent::CloseMargin)))
         .child(Button::new(SEND_ID).primary().small().icon(Icon::new(LucideIcon::MessageSquareReply)).label(tr("post.margin.send")).disabled(dialog.picked.is_none()).on_click(send(&on_event, DataEvent::SubmitMargin)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::MessageSquareReply,
         title: tr("post.margin.title"),

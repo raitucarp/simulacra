@@ -28,7 +28,7 @@ mod data_history;
 mod data_legend; // S9
 mod data_margin; // N2
 mod data_branch; // N6
-mod data_quote; mod data_ideas; // N7, N6–N10
+mod data_quote; mod data_ideas; mod toasts; // N7, N6–N10; their toasts
 mod data_question; // N9
 mod data_series; // N10
 mod data_voice; mod data_voice_play; mod data_voice_transcribe; // N11
@@ -46,7 +46,7 @@ mod data_review; // S16
 mod data_saved;
 mod data_scheduled; // Y4
 mod data_shelf;
-mod data_snapshot;
+mod data_snapshot; mod data_guard; // U-04: passphrase sheets ask before closing
 mod entry_state; // S7
 mod todos; // D6: ticking to-dos
 mod escape;

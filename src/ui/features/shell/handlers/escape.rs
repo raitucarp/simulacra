@@ -27,7 +27,7 @@ impl AppView {
             cx.notify();
         } else if self.import.session.is_some() {
             cx.stop_propagation();
-            self.close_import(window, cx);
+            self.request_close_import(window, cx); // U-04: asks first while there are changes
         } else if self.thinking.atomic_sheet.take().is_some() {
             cx.stop_propagation();
             cx.notify();

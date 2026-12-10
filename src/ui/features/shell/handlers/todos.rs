@@ -29,7 +29,7 @@ impl AppView {
         match toggled {
             Ok(_) if came_round => self.say_next_round(id, index, window, cx),
             Ok(_) => {}
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
         cx.notify();
     }

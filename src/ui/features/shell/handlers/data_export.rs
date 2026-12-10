@@ -10,7 +10,6 @@ use crate::ui::features::data::{tr, DataEvent, ExportDialog, ScopeKind};
 use jiff::Timestamp;
 use jiff::civil::Date;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -140,7 +139,7 @@ impl AppView {
                 let note = Notification::success(t!("data.export.done", count = files, path = path.display().to_string()).to_string());
                 self.toast(ToastKind::Confirmation, note, window, cx);
             }
-            Err(err) => window.push_notification(Notification::error(t!("data.export.failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(t!("data.export.failed", reason = err.to_string()).to_string(), window, cx),
         }
     }
 }

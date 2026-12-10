@@ -86,7 +86,7 @@ impl AppView {
         if !detail.is_empty() {
             eprintln!("simulacra: embedding failed ({}): {detail}", kind.key());
         }
-        let note = Notification::warning(self.semantic_failure_text(kind));
+        let note = Notification::warning(self.semantic_failure_text(kind)).autohide(false);
         self.toast(ToastKind::AiFailure, note, window, cx);
     }
 

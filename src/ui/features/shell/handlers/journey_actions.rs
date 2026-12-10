@@ -8,7 +8,6 @@ use crate::ui::features::command_palette::CommandId;
 use crate::ui::features::journey::{JourneyAction, JourneyPanel, JourneyTab};
 use crate::ui::features::settings::{SettingsCommand, SettingsTab};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -68,6 +67,6 @@ impl AppView {
         }
         self.journey.clock.update(cx, |clock, cx| clock.reset(cx));
         self.read_journey(window, cx);
-        window.push_notification(Notification::success(t!("prefs.ui.journey_reset_done").to_string()), cx);
+        crate::ui::feedback::show(crate::domain::preferences::ToastKind::Confirmation, Notification::success(t!("prefs.ui.journey_reset_done").to_string()), window, cx);
     }
 }

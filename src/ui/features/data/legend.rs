@@ -78,6 +78,6 @@ pub fn render_legend_sheet(view: &LegendView, on_event: DataAction, theme: &Them
         .child(heading(tr("symbols.legend.custom"), theme)).child(hint(tr("symbols.legend.custom_hint"), theme)).child(custom_body);
     let (close, closing) = (on_event.clone(), on_event);
     let buttons = footer(theme).child(Button::new(CLOSE_ID).ghost().small().label(tr("data.close")).on_click(move |_, w, cx| close(DataEvent::CloseLegend, w, cx)));
-    let parts = SheetParts { id: SHEET_ID, icon: LucideIcon::BookOpen, title: tr("symbols.legend.title"), subtitle: Some(tr("symbols.legend.subtitle")), body, footer: buttons, on_close: Rc::new(move |w, cx| closing(DataEvent::CloseLegend, w, cx)) };
+    let parts = SheetParts { dirty: false, id: SHEET_ID, icon: LucideIcon::BookOpen, title: tr("symbols.legend.title"), subtitle: Some(tr("symbols.legend.subtitle")), body, footer: buttons, on_close: Rc::new(move |w, cx| closing(DataEvent::CloseLegend, w, cx)) };
     sheet_frame(parts, theme)
 }

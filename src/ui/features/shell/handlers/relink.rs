@@ -7,7 +7,6 @@ use crate::domain::media::FileRef;
 use crate::domain::preferences::ToastKind;
 use crate::ui::features::media::RelinkFile;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::path::PathBuf;
@@ -50,7 +49,7 @@ impl AppView {
                 self.media.watched = None;
                 self.toast(ToastKind::Confirmation, Notification::success(t!("media.file.relinked", name = name).to_string()), window, cx);
             }
-            Err(reason) => window.push_notification(Notification::error(t!("media.file.relink_failed", reason = reason).to_string()), cx),
+            Err(reason) => crate::ui::feedback::failure(t!("media.file.relink_failed", reason = reason).to_string(), window, cx),
         }
         cx.notify();
     }

@@ -34,7 +34,7 @@ impl AppView {
                 self.data.ideas.rechecking = Some(id);
                 self.spawn_thinking_job(job, self.data.ideas.ticket, Self::finish_recheck, cx);
             }
-            Err(failure) => self.notify_soon(t!("posts.still_true.recheck_failed", reason = failure_message(&failure)).to_string(), cx),
+            Err(failure) => self.fail_soon(t!("posts.still_true.recheck_failed", reason = failure_message(&failure)).to_string(), cx),
         }
         cx.notify();
     }
@@ -46,8 +46,8 @@ impl AppView {
                 self.data.ideas.rechecks.retain(|(post, _)| post != &id);
                 self.data.ideas.rechecks.push((id, t!("posts.still_true.verdict", answer = verdict).to_string()));
             }
-            Ok(None) => self.notify_soon(t!("posts.still_true.recheck_failed", reason = tr("posts.distill.empty")).to_string(), cx),
-            Err(failure) => self.notify_soon(t!("posts.still_true.recheck_failed", reason = failure_message(&failure)).to_string(), cx),
+            Ok(None) => self.fail_soon(t!("posts.still_true.recheck_failed", reason = tr("posts.distill.empty")).to_string(), cx),
+            Err(failure) => self.fail_soon(t!("posts.still_true.recheck_failed", reason = failure_message(&failure)).to_string(), cx),
         }
         cx.notify();
     }

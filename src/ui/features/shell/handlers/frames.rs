@@ -50,7 +50,7 @@ impl AppView {
     fn frame_done(&self, result: crate::error::Result<()>, done: Option<&str>, window: &mut Window, cx: &mut Context<Self>) {
         match result {
             Ok(()) => done.into_iter().for_each(|key| self.notify_data(tr(key), window, cx)),
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 
@@ -76,7 +76,7 @@ impl AppView {
                 self.notify_data(tr("frames.notice.started"), window, cx);
                 self.open_frame(id, window, cx);
             }
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 
@@ -103,7 +103,7 @@ impl AppView {
         }
         match self.state.add_piece(&frame, place, &text) {
             Ok(_) => input.update(cx, |field, cx| field.set_value("", window, cx)),
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 
@@ -115,7 +115,7 @@ impl AppView {
                 self.hand_completion_sources(cx);
                 self.composer_modal.update(cx, |panel, cx| panel.open_with_text(ComposerModalMode::Reply(Box::new(target)), text, window, cx));
             }
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 }

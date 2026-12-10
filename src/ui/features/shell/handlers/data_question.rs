@@ -23,7 +23,7 @@ impl AppView {
             QuestionEvent::Ask(id) => self.ask_the_room(&id, window, cx),
             QuestionEvent::Accept(question, answer) => {
                 if self.state.accept_answer(&question, &answer).is_err() {
-                    self.notify_data(tr("posts.question.failed"), window, cx);
+                    self.fail_data(tr("posts.question.failed"), window, cx);
                 }
             }
         }
@@ -53,7 +53,7 @@ impl AppView {
             return;
         }
         if self.state.ask_room(id, asked.clone()).is_err() {
-            return self.notify_data(tr("posts.question.failed"), window, cx);
+            return self.fail_data(tr("posts.question.failed"), window, cx);
         }
         let agents: Vec<_> = asked.iter().filter_map(|a| self.state.user_profiles.iter().find(|p| p.id == a.agent).cloned()).collect();
         let names = agents.iter().map(|agent| agent.name.clone()).collect::<Vec<_>>().join(", ");

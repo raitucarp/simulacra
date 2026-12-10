@@ -43,7 +43,7 @@ impl AppView {
         spec.add_posts(posts);
         match self.state.create_publication(spec) {
             Ok(id) => self.open_publication(id, window, cx),
-            Err(error) => self.toast(ToastKind::Confirmation, Notification::error(error.to_string()), window, cx),
+            Err(error) => crate::ui::feedback::failure(error.to_string(), window, cx),
         }
     }
 
@@ -51,7 +51,7 @@ impl AppView {
     pub(super) fn edit_open(&mut self, change: impl FnOnce(&mut PublicationSpec), window: &mut Window, cx: &mut Context<Self>) {
         let Some(id) = self.publish.open.clone() else { return };
         if let Err(error) = self.state.edit_publication(&id, change) {
-            self.toast(ToastKind::Confirmation, Notification::error(error.to_string()), window, cx);
+            crate::ui::feedback::failure(error.to_string(), window, cx);
         }
     }
 
@@ -90,7 +90,7 @@ impl AppView {
                 self.publish.open = self.publish.open.take().filter(|open| open != id);
                 self.toast(ToastKind::Confirmation, Notification::info(t!("publish.deleted").to_string()), window, cx);
             }
-            Err(error) => self.toast(ToastKind::Confirmation, Notification::error(error.to_string()), window, cx),
+            Err(error) => crate::ui::feedback::failure(error.to_string(), window, cx),
         }
         cx.notify();
     }

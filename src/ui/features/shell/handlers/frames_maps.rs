@@ -49,7 +49,7 @@ impl AppView {
             M::Release => self.release_piece(&frame),
         };
         if let Err(err) = result {
-            self.notify_data(publish_error_message(&err), window, cx);
+            self.fail_data(publish_error_message(&err), window, cx);
         }
     }
 
@@ -59,7 +59,7 @@ impl AppView {
         match self.state.connect_pieces(frame, &from, &to) {
             Ok(Some(_)) => {}
             Ok(None) => self.notify_data(tr("frames.map.already"), window, cx),
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 

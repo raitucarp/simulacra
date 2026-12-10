@@ -8,8 +8,10 @@ use crate::domain::PostId;
 use crate::state::semantic::hits::shortened;
 use crate::ui::features::feed::PostActionCallback;
 use crate::ui::features::post_actions::{ActionChoice, ActionSheet, ActionStatus, SheetEvent};
+use crate::ui::feedback::{request_dismiss, DiscardPrompt, DismissFn};
 use gpui_kit::*;
 use rust_i18n::t;
+use std::rc::Rc;
 
 /// Characters of the thought shown in the sheet's header.
 const SOURCE_CHARS: usize = 72;
@@ -62,7 +64,7 @@ impl AppView {
                 self.close_action_sheet(window, cx);
                 self.open_similar_hit(target, window, cx);
             }
-            SheetEvent::Close => self.close_action_sheet(window, cx),
+            SheetEvent::Close => self.request_close_action_sheet(window, cx),
         }
     }
 
@@ -117,6 +119,19 @@ impl AppView {
             sheet.status = ActionStatus::Failed(t!("post_actions.failure.cancelled").to_string());
         }
         cx.notify();
+    }
+
+    /// Esc and ×: closes at once, or asks first while a model answer would be lost (U-04).
+    fn request_close_action_sheet(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.post_actions.sheet.as_ref().is_some_and(ActionSheet::holds_work) {
+            return self.close_action_sheet(window, cx);
+        }
+        let prompt = DiscardPrompt { description: t!("feedback.discard.answer_desc").to_string(), ..DiscardPrompt::default() };
+        let view = cx.entity().downgrade();
+        let close: DismissFn = Rc::new(move |window, cx| {
+            let _ = view.update(cx, |view, cx| view.close_action_sheet(window, cx));
+        });
+        request_dismiss(true, prompt, close, window, cx);
     }
 
     /// Closes the sheet (stopping its request) and gives the keyboard back to the shell.

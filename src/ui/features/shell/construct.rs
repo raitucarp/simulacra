@@ -108,6 +108,7 @@ impl AppView {
 fn register_render_globals(state: &AppState) {
     crate::i18n::set_locale(state.preferences().general.language);
     crate::ui::format::set_clock(crate::ui::format::Clock::of(&state.preferences().general));
+    crate::ui::feedback::set_toast_prefs(&state.preferences().notifications); // U-41: toasts from anywhere obey Settings
     crate::storage::avatars::register_vault_dir(state.vault_dir());
     let _ = crate::ui::illustration::set_active_palette(&state.theme_settings.effective_palette().colors);
     crate::ui::assets::set_symbol_store(Some(state.symbols_dir())); // S14: custom symbols

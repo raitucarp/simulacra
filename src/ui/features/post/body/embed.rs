@@ -81,5 +81,5 @@ pub(super) fn embed_card<L: PostLookup>(index: usize, target: &str, version: Opt
         .gap(theme.spacing_xs)
         .child(head)
         .child(body);
-    div().w_full().child(clickable(card, target, links.on_wikilink.as_ref())).into_any_element()
+    div().w_full().child(clickable(card, SharedString::from(format!("post-embed-link-{}-{index}", links.scope)), target, links.on_wikilink.as_ref())).into_any_element()
 }

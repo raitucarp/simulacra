@@ -7,10 +7,8 @@
 use super::super::view::AppView;
 use crate::domain::code::{kept_output, CodeRun, DetectedRuntime, RunEnd};
 use crate::domain::PostId;
-use crate::domain::preferences::ToastKind;
 use crate::runner::{run_code, spec_for, Captured, End, Limits};
 use crate::ui::features::post::{needs_confirm, RunRequest};
-use gpui_kit::component::notification::Notification;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -74,7 +72,7 @@ impl AppView {
         let (post, block) = key;
         if let Err(err) = &outcome {
             let note = t!("code.run.failed", runtime = found.runtime.label(), reason = err.to_string()).to_string();
-            self.toast(ToastKind::Confirmation, Notification::error(note), window, cx);
+            crate::ui::feedback::failure(note, window, cx);
         }
         let _ = self.state.save_code_run(&PostId::new(post), saved_run(block, found, &outcome)); // refused for a locked post
         cx.notify();

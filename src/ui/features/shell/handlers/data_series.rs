@@ -19,7 +19,7 @@ impl AppView {
             SeriesEvent::New(id) => self.open_series(id, window, cx),
             SeriesEvent::Leave(id) => match self.state.leave_series(&id) {
                 Ok(()) => self.notify_data(tr("posts.series.left"), window, cx),
-                Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+                Err(err) => self.fail_data(publish_error_message(&err), window, cx),
             },
             SeriesEvent::Submit => self.submit_series(window, cx),
             SeriesEvent::Close => self.close_series(window, cx),
@@ -33,7 +33,7 @@ impl AppView {
                 true
             }
             Err(err) => {
-                self.notify_data(publish_error_message(&err), window, cx);
+                self.fail_data(publish_error_message(&err), window, cx);
                 false
             }
         }

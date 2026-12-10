@@ -21,7 +21,7 @@ impl AppView {
                 self.feed.learned_input.update(cx, |input, cx| input.set_value("", window, cx));
                 self.notify_data(t!("feed.end.posted").to_string(), window, cx);
             }
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
         cx.notify();
     }

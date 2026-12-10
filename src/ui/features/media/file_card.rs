@@ -13,8 +13,7 @@ use crate::ui::features::import::{family_art, family_label, file_size};
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, IllustrationKind};
 use gpui_kit::component::button::{Button, ButtonVariants};
-use gpui_kit::component::notification::Notification;
-use gpui_kit::component::{Icon, Sizable, WindowExt};
+use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::{div, AnyElement, App, Div, FontWeight, InteractiveElement, IntoElement, MouseButton, ParentElement, SharedString, Stateful, Styled, Window};
 use rust_i18n::t;
 use std::path::PathBuf;
@@ -110,6 +109,6 @@ pub(super) fn file_actions(index: usize, path: &str, family: FormatFamily, theme
 pub(super) fn report(result: Result<(), String>, window: &mut Window, cx: &mut App) {
     if let Err(reason) = result {
         let text: SharedString = t!("media.file.open_failed", reason = reason).to_string().into();
-        window.push_notification(Notification::error(text), cx);
+        crate::ui::feedback::failure(text, window, cx);
     }
 }

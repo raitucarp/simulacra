@@ -52,7 +52,10 @@ impl AppView {
 
     /// Shows the tour again from its first step, closing the settings modal.
     pub(crate) fn replay_welcome(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.close_settings(window, cx);
+        if self.chrome.is_settings_open {
+            let then = std::rc::Rc::new(|view: &mut AppView, window: &mut Window, cx: &mut Context<AppView>| view.replay_welcome(window, cx));
+            return self.close_settings_then(Some(then), window, cx); // U-03: unsaved AI changes are asked about first
+        }
         self.chrome.is_onboarding_open = true;
         self.show_tour_step(0, window, cx);
     }

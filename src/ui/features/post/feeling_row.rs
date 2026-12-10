@@ -8,7 +8,7 @@ use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::{Icon, Sizable};
-use gpui_kit::{div, Div, InteractiveElement, IntoElement, MouseButton, ParentElement, Styled};
+use gpui_kit::{div, Div, InteractiveElement, IntoElement, ParentElement, StatefulInteractiveElement, Styled};
 
 /// The five intensity pips, `intensity` of them filled.
 fn pips(intensity: Intensity, theme: &ThemeTokens) -> Div {
@@ -41,7 +41,7 @@ pub fn render_feeling_row(post: &Post, author: &Profile, theme: &ThemeTokens, is
             .bg(background)
             .border_b(theme.border_width_hairline)
             .border_color(theme.border_subtle)
-            .on_mouse_down(MouseButton::Left, move |_, window, cx| on_select(window, cx))
+            .on_click(move |_, window, cx| on_select(window, cx)) // U-29: on a click, not a press
             .flex()
             .items_center()
             .gap(theme.control_gap)

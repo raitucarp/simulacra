@@ -79,7 +79,7 @@ pub fn render_mind_sheet(dialog: &MindDialog, on_event: DataAction, theme: &Them
         .child(Button::new("data-mind-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, MindEvent::Close)))
         .child(Button::new("data-mind-save").primary().small().icon(Icon::new(LucideIcon::RefreshCw)).label(tr("posts.mind.save")).on_click(send(&on_event, MindEvent::Save)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::RefreshCw,
         title: tr("posts.mind.title"),

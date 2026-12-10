@@ -69,7 +69,7 @@ pub fn render_unlock_sheet(dialog: &UnlockDialog, on_event: UnlockAction, theme:
         .child(Button::new(CANCEL_ID).ghost().small().label(tr("data.cancel")).on_click(send(&on_event, UnlockEvent::Close)))
         .child(Button::new(UNLOCK_ID).primary().small().icon(Icon::new(LucideIcon::LockOpen)).label(action).disabled(dialog.busy || dialog.wait.is_some()).on_click(send(&on_event, UnlockEvent::Submit)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::LockKeyhole,
         title: tr("posts.lock.title"),

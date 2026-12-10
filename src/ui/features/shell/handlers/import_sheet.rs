@@ -11,7 +11,6 @@ use crate::import::{DocumentMetadata, Granularity, LoadedFile};
 use crate::state::{FeedTab, NavigationTab};
 use crate::ui::features::import::ImportSession;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::time::Instant;
@@ -25,6 +24,7 @@ impl AppView {
     fn edit_import(&mut self, edit: impl FnOnce(&mut ImportSession), cx: &mut Context<Self>) {
         if let Some(session) = self.import.session.as_mut() {
             edit(session);
+            session.touched = true;
             cx.notify();
         }
     }
@@ -86,14 +86,14 @@ impl AppView {
                 };
                 self.toast(ToastKind::Confirmation, Notification::success(message.to_string()), window, cx);
                 if let Some(reason) = done.original_error {
-                    window.push_notification(Notification::warning(t!("import.original_not_kept", reason = reason).to_string()), cx);
+                    crate::ui::feedback::alert(Notification::warning(t!("import.original_not_kept", reason = reason).to_string()), window, cx);
                 }
                 if done.posts > 0 {
                     self.feed.feed_tab = FeedTab::ForYou;
                     self.select_nav(NavigationTab::Timeline, window, cx);
                 }
             }
-            Err(err) => window.push_notification(Notification::error(t!("import.apply_failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(t!("import.apply_failed", reason = err.to_string()).to_string(), window, cx),
         }
         self.close_import(window, cx);
     }

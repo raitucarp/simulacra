@@ -117,6 +117,6 @@ pub fn render_picker_sheet(dialog: &PickerDialog, on_event: DataAction, theme: &
     let buttons = footer(theme).child(Button::new("property-picker-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, PropertyEvent::Close))).child(Button::new("property-picker-next").primary().small().icon(Icon::new(icon)).label(label).on_click(send(&on_event, next)));
     let closing = on_event.clone();
     let step_name = t!(if dialog.step == PickerStep::Key { "properties.picker.step_key" } else { "properties.picker.step_post" }).to_string();
-    let parts = SheetParts { id: SHEET_ID, icon: LucideIcon::Waypoints, title: tr("properties.picker.title"), subtitle: Some(step_name), body, footer: buttons, on_close: Rc::new(move |window, cx| closing(DataEvent::Property(PropertyEvent::Close), window, cx)) };
+    let parts = SheetParts { dirty: false, id: SHEET_ID, icon: LucideIcon::Waypoints, title: tr("properties.picker.title"), subtitle: Some(step_name), body, footer: buttons, on_close: Rc::new(move |window, cx| closing(DataEvent::Property(PropertyEvent::Close), window, cx)) };
     sheet_frame(parts, theme)
 }

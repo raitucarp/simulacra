@@ -5,7 +5,7 @@ use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::{Icon, WindowExt};
+use gpui_kit::component::Icon;
 use gpui_kit::{
     div, App, ClipboardItem, Div, InteractiveElement, ParentElement, Stateful,
     StatefulInteractiveElement, Styled, Window,
@@ -41,7 +41,7 @@ pub fn share_text(post: &Post, author: &Profile) -> String {
 /// Writes `text` to the system clipboard and confirms with a toast.
 pub(crate) fn copy_with_toast(text: String, toast: String, window: &mut Window, cx: &mut App) {
     cx.write_to_clipboard(ClipboardItem::new_string(text));
-    window.push_notification(Notification::success(toast).id::<ClipboardNotice>(), cx);
+    crate::ui::feedback::show(crate::domain::preferences::ToastKind::Confirmation, Notification::success(toast).id::<ClipboardNotice>(), window, cx);
 }
 
 /// Share icon: copies the share text (thought, author, permalink) to the clipboard.

@@ -8,6 +8,7 @@ use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -78,7 +79,7 @@ pub fn render_similar_sheet(view: &SimilarView, actions: SheetActions, focus: &F
         .flex_col()
         .items_center()
         .pt(theme.palette_top_offset)
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(window, cx))
+        .dismiss_on_click(false, move |window, cx| dismiss(window, cx))
         .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }
 

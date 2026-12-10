@@ -8,6 +8,7 @@ use crate::ui::motion::MotionExt;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Escape, Input, InputState};
 use gpui_kit::component::{Icon, Sizable};
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -46,7 +47,7 @@ impl RenderOnce for CaptureBox {
             .justify_center()
             .items_start()
             .pt(theme.capture_box_top)
-            .on_mouse_down(MouseButton::Left, move |_, window, cx| close_outside(window, cx))
+            .dismiss_on_click(false, move |window, cx| close_outside(window, cx))
             .child(
                 div()
                     .id(BOX_ID)

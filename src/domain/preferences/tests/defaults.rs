@@ -84,6 +84,8 @@ fn toast_kinds_respect_the_master_switch() {
     assert!(!muted.allows(ToastKind::Confirmation) && !muted.allows(ToastKind::AiFailure));
     let quiet_ai = NotificationPrefs { ai_failures: false, ..prefs };
     assert!(!quiet_ai.allows(ToastKind::AiFailure) && quiet_ai.allows(ToastKind::Confirmation));
+    assert!(muted.allows(ToastKind::Failure), "a failure is never silenced");
+    assert!(!muted.allows(ToastKind::Notice) && NotificationPrefs::default().allows(ToastKind::Notice));
 }
 
 #[test]

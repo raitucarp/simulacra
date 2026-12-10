@@ -13,7 +13,6 @@ use crate::ui::features::journey::data::LinkChoice;
 use crate::ui::features::journey::{ClockEvent, JourneyTab, PomodoroClock};
 use crate::ui::features::splash::launch::LaunchMode;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use jiff::Timestamp;
 use rust_i18n::t;
@@ -70,7 +69,7 @@ impl AppView {
         }
         if prefs.period_notices {
             let key = if stage.is_break() { "journey.pomodoro.break_over" } else { "journey.pomodoro.work_over" };
-            window.push_notification(Notification::info(t!(key).to_string()).id::<PeriodNotice>(), cx);
+            crate::ui::feedback::show(crate::domain::preferences::ToastKind::Notice, Notification::info(t!(key).to_string()).id::<PeriodNotice>(), window, cx);
         }
     }
 

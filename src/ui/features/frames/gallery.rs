@@ -90,6 +90,6 @@ pub fn render_gallery(view: GalleryView<'_>, theme: &ThemeTokens) -> Stateful<Di
     };
     let on_event = view.on_event.clone();
     let on_close = Rc::new(move |window: &mut Window, cx: &mut App| on_event(DataEvent::Frame(FrameEvent::CloseGallery), window, cx));
-    let parts = SheetParts { id: dev_ids::FRAME_GALLERY, icon: LucideIcon::LayoutGrid, title: tr("frames.gallery.title"), subtitle: Some(tr("frames.gallery.subtitle")), body, footer: footer(&view, theme), on_close };
+    let parts = SheetParts { dirty: false, id: dev_ids::FRAME_GALLERY, icon: LucideIcon::LayoutGrid, title: tr("frames.gallery.title"), subtitle: Some(tr("frames.gallery.subtitle")), body, footer: footer(&view, theme), on_close };
     sheet_frame(parts, theme)
 }

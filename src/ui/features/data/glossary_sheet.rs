@@ -61,7 +61,7 @@ pub fn render_glossary_sheet(dialog: &GlossaryDialog, on_event: DataAction, them
         .child(Button::new("data-glossary-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, GlossaryEvent::Close)))
         .child(Button::new("data-glossary-save").primary().small().icon(Icon::new(LucideIcon::BookOpen)).label(tr("posts.glossary.save")).on_click(send(&on_event, GlossaryEvent::Save)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::BookOpen,
         title: tr("posts.glossary.title"),

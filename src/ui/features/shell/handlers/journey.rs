@@ -8,7 +8,6 @@ use crate::domain::journey::{Award, EventKind, Gains, JourneyEvent};
 use crate::domain::{Post, PostId};
 use crate::ui::features::journey::celebration::Celebration;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use jiff::Timestamp;
 use rust_i18n::t;
@@ -51,7 +50,7 @@ impl AppView {
             self.tell_gains(&gains, window, cx);
         } else if gains.xp > 0 && self.state.preferences().journey.xp_toasts {
             let text = t!("journey.toast.backfilled", level = self.journey.journey.state.level.level).to_string();
-            window.push_notification(Notification::info(text).id::<JourneyNotice>(), cx);
+            crate::ui::feedback::show(crate::domain::preferences::ToastKind::Notice, Notification::info(text).id::<JourneyNotice>(), window, cx);
         }
         self.journey_changed(cx);
     }
@@ -88,7 +87,7 @@ impl AppView {
     fn tell_gains(&self, gains: &Gains, window: &mut Window, cx: &mut Context<Self>) {
         let prefs = &self.state.preferences().journey;
         if gains.xp > 0 && prefs.xp_toasts {
-            window.push_notification(Notification::success(t!("journey.toast.xp", xp = gains.xp).to_string()).id::<JourneyNotice>(), cx);
+            crate::ui::feedback::show(crate::domain::preferences::ToastKind::Notice, Notification::success(t!("journey.toast.xp", xp = gains.xp).to_string()).id::<JourneyNotice>(), window, cx);
         }
         if prefs.celebrations {
             let level = gains.level.map(|level| Celebration::Level(level, prefs.class));

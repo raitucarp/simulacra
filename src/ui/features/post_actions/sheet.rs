@@ -10,6 +10,7 @@ use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::InputState;
 use gpui_kit::component::{Icon, Sizable};
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -60,7 +61,7 @@ pub fn render_actions_sheet(inputs: SheetInputs<'_>) -> Stateful<Div> {
         .items_center()
         .pt(theme.palette_top_offset)
         .pb(theme.palette_top_offset)
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(SheetEvent::Close, window, cx))
+        .dismiss_on_click(inputs.sheet.holds_work(), move |window, cx| dismiss(SheetEvent::Close, window, cx)) // U-04: ignored while an answer would be lost
         .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }
 

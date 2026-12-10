@@ -72,7 +72,7 @@ pub fn render_ink_sheet(dialog: &InkDialog, on_event: DataAction, theme: &ThemeT
         .child(Button::new("data-ink-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, InkEvent::Close)))
         .child(Button::new("data-ink-send").primary().small().icon(Icon::new(LucideIcon::Send)).label(tr("posts.ink.post")).on_click(send(&on_event, InkEvent::Submit)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::PenTool,
         title: tr("posts.ink.title"),

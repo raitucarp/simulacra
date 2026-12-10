@@ -67,7 +67,7 @@ impl AppView {
                 self.data.ideas.distilling = Some(id);
                 self.spawn_thinking_job(job, self.data.ideas.ticket, Self::finish_distill_summary, cx);
             }
-            Err(failure) => self.notify_soon(t!("posts.distill.no_summary", reason = failure_message(&failure)).to_string(), cx),
+            Err(failure) => self.fail_soon(t!("posts.distill.no_summary", reason = failure_message(&failure)).to_string(), cx),
         }
     }
 
@@ -75,8 +75,8 @@ impl AppView {
         let Some(id) = self.data.ideas.distilling.take().filter(|_| ticket == self.data.ideas.ticket) else { return };
         match outcome.map(|answer| clean_summary(&answer)) {
             Ok(Some(summary)) => self.distill(&id, Some(&summary), cx),
-            Ok(None) => self.notify_soon(t!("posts.distill.no_summary", reason = tr("posts.distill.empty")).to_string(), cx),
-            Err(failure) => self.notify_soon(t!("posts.distill.no_summary", reason = failure_message(&failure)).to_string(), cx),
+            Ok(None) => self.fail_soon(t!("posts.distill.no_summary", reason = tr("posts.distill.empty")).to_string(), cx),
+            Err(failure) => self.fail_soon(t!("posts.distill.no_summary", reason = failure_message(&failure)).to_string(), cx),
         }
         cx.notify();
     }

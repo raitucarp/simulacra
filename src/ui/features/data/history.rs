@@ -95,7 +95,7 @@ pub fn render_history_sheet(sheet: &HistorySheet, on_event: DataAction, theme: &
     let list = version_list_column(sheet, &on_event, theme);
     let body = div().child(div().flex().flex_wrap().items_start().gap(theme.section_gap).child(list).child(div().flex_1().min_w(theme.history_list_width).child(comparison(sheet, theme)))).children(render_edit_log(&sheet.log, theme));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::RotateCcwClock,
         title: tr("data.history.title"),

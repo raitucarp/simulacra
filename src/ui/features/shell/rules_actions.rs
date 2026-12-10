@@ -61,23 +61,22 @@ impl AppView {
     pub(super) fn toggle_rule(&mut self, id: &PostId, window: &mut Window, cx: &mut Context<Self>) {
         let Some(enabled) = self.state.rules.get(id).and_then(|post| post.kind.rule().map(|spec| spec.enabled)) else { return };
         if let Err(error) = self.state.set_rule_enabled(id, !enabled) {
-            self.toast(ToastKind::RuleRan, Notification::error(error.to_string()), window, cx);
+            crate::ui::feedback::failure(error.to_string(), window, cx);
         }
     }
 
     /// From a post's menu: pauses every rule watching `post`, or turns them all back on.
     pub(super) fn rules_on_post(&mut self, post: &PostId, enabled: bool, window: &mut Window, cx: &mut Context<Self>) {
-        let note = match self.state.set_rules_on_post(post, enabled) {
-            Ok(count) => Notification::info(crate::i18n::t_count(if enabled { "rules.resumed_on_post" } else { "rules.paused_on_post" }, count)),
-            Err(error) => Notification::error(error.to_string()),
-        };
-        self.toast(ToastKind::RuleRan, note, window, cx);
+        match self.state.set_rules_on_post(post, enabled) {
+            Ok(count) => self.toast(ToastKind::RuleRan, Notification::info(crate::i18n::t_count(if enabled { "rules.resumed_on_post" } else { "rules.paused_on_post" }, count)), window, cx),
+            Err(error) => crate::ui::feedback::failure(error.to_string(), window, cx),
+        }
     }
 
     pub(super) fn remove_rule(&mut self, id: &PostId, window: &mut Window, cx: &mut Context<Self>) {
         match self.state.delete_rule(id) {
             Ok(()) => self.toast(ToastKind::RuleRan, Notification::info(t!("rules.deleted").to_string()), window, cx),
-            Err(error) => self.toast(ToastKind::RuleRan, Notification::error(error.to_string()), window, cx),
+            Err(error) => crate::ui::feedback::failure(error.to_string(), window, cx),
         }
     }
 
@@ -92,7 +91,7 @@ impl AppView {
                 }
                 self.toast(ToastKind::RuleRan, Notification::info(t!("rules.undone_toast").to_string()), window, cx);
             }
-            Err(error) => self.toast(ToastKind::RuleRan, Notification::error(error.to_string()), window, cx),
+            Err(error) => crate::ui::feedback::failure(error.to_string(), window, cx),
         }
         cx.notify();
     }

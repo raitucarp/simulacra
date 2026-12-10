@@ -35,7 +35,7 @@ impl AppView {
         let policy = RequestPolicy::from_prefs(&self.state.preferences().ai);
         let client = LlmClient::new(self.state.llm_settings.clone()).with_timeout(policy.timeout);
         if !client.has_api_key() {
-            return self.notify_soon(t!("posts.voice.transcribe_failed", reason = failure_message(&ActionFailure::local(ActionFailureKind::NoKey))).to_string(), cx);
+            return self.fail_soon(t!("posts.voice.transcribe_failed", reason = failure_message(&ActionFailure::local(ActionFailureKind::NoKey))).to_string(), cx);
         }
         if !client.can_transcribe() {
             return self.notify_soon(tr("posts.voice.transcribe_unsupported"), cx);
@@ -46,7 +46,7 @@ impl AppView {
         }
         let charge = ActionPrompt { system: String::new(), user: String::new() };
         if let Err(failure) = self.charge_ai_request(&charge, TRANSCRIPT_TOKENS) {
-            return self.notify_soon(t!("posts.voice.transcribe_failed", reason = failure_message(&failure)).to_string(), cx);
+            return self.fail_soon(t!("posts.voice.transcribe_failed", reason = failure_message(&failure)).to_string(), cx);
         }
         self.data.ideas.transcribing = Some(id.clone());
         let task = cx.background_executor().spawn(async move { clip_of(&note).and_then(|clip| run_transcription_blocking(&TranscribeJob { client, clip, policy, cancel: CancelToken::new() })) });

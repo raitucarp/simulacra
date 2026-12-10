@@ -20,7 +20,7 @@ impl AppView {
             CorrectionEvent::Open(id, kind) => self.open_correction(id, kind, window, cx),
             CorrectionEvent::Withdraw(id) => match self.state.withdraw_correction(&id) {
                 Ok(()) => self.notify_data(tr("posts.correction.withdrawn"), window, cx),
-                Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+                Err(err) => self.fail_data(publish_error_message(&err), window, cx),
             },
             CorrectionEvent::Submit => self.submit_correction(window, cx),
             CorrectionEvent::Close => self.close_correction(window, cx),

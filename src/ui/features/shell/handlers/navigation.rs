@@ -28,7 +28,9 @@ impl AppView {
     pub(crate) fn select_nav(&mut self, tab: NavigationTab, window: &mut Window, cx: &mut Context<Self>) {
         let tab = if tab == NavigationTab::Journey && !self.journey_enabled() { NavigationTab::Timeline } else { tab }; // WS4: hidden while off
         if tab == NavigationTab::Appearance {
-            self.revert_settings_draft(window, cx);
+            if !self.chrome.is_settings_open {
+                self.revert_settings_draft(window, cx); // U-03: an open Settings keeps its unsaved AI changes
+            }
             self.chrome.is_settings_open = true;
             self.chrome.active_settings_tab = SettingsTab::Appearance;
             window.focus(&self.settings_ui.rail_focus, cx);

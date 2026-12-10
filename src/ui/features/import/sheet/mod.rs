@@ -16,6 +16,7 @@ use crate::import::Granularity;
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use gpui_kit::component::input::InputState;
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use std::rc::Rc;
 
@@ -60,6 +61,8 @@ pub struct ImportSheet {
     pub actions: ImportSheetActions,
     /// The pseudonym input holds a name.
     pub has_pseudonym: bool,
+    /// Closing would lose a change (U-04): a click on the scrim is then ignored.
+    pub dirty: bool,
 }
 
 impl RenderOnce for ImportSheet {
@@ -74,7 +77,7 @@ impl RenderOnce for ImportSheet {
             .flex()
             .items_center()
             .justify_center()
-            .on_mouse_down(MouseButton::Left, move |_, window, cx| close(window, cx))
+            .dismiss_on_click(self.dirty, move |window, cx| close(window, cx))
             .child(crate::ui::motion::MotionExt::slide_up(self.dialog(), DIALOG_ID, &self.theme))
     }
 }

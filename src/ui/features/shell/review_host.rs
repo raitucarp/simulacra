@@ -16,7 +16,6 @@ use crate::state::AppState;
 use crate::ui::features::review::{LearnSheet, ReviewData, ReviewPanel};
 use jiff::civil::Date;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 
 /// What the page's data was last built from: deck version, network, day, settings, post
@@ -128,7 +127,7 @@ impl AppView {
         let waiting = self.review.due;
         if waiting > 0 {
             let text = crate::i18n::t_count("review.reminder", waiting);
-            window.push_notification(Notification::info(text), cx);
+            crate::ui::feedback::show(crate::domain::preferences::ToastKind::Notice, Notification::info(text), window, cx);
         }
     }
 }

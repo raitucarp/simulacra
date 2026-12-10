@@ -31,7 +31,7 @@ impl AppView {
                 self.data.ideas.playing = Some(VoicePlaying { post: id.clone(), _end: end });
             }
             Ok(Playback::External) => {}
-            Err(reason) => self.notify_data(t!("posts.voice.play_failed", reason = reason).to_string(), window, cx),
+            Err(reason) => self.fail_data(t!("posts.voice.play_failed", reason = reason).to_string(), window, cx),
         }
     }
 

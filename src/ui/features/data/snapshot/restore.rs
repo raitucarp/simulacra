@@ -76,7 +76,7 @@ pub fn render_restore_sheet(dialog: &RestoreDialog, on_event: DataAction, theme:
     let problem = dialog.problem.clone().map(|text| notice(LucideIcon::CircleAlert, text, theme.accent_danger, theme));
     let body = div().child(hint(tr("data.restore.explain"), theme)).child(step).children(problem);
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: dialog.has_input(),
         id: SHEET_ID,
         icon: LucideIcon::ArchiveRestore,
         title: tr("data.restore.title"),

@@ -37,6 +37,11 @@ impl SnapshotDialog {
     pub fn ready(&self) -> bool {
         self.matches && self.long_enough && !self.busy
     }
+
+    /// A passphrase was typed (U-04: closing then asks first).
+    pub fn has_input(&self) -> bool {
+        !matches!(self.strength, Strength::Empty) || self.matches
+    }
 }
 
 /// Where a restore stands.
@@ -61,5 +66,10 @@ pub struct RestoreDialog {
 impl RestoreDialog {
     pub fn new(passphrase: Entity<InputState>) -> Self {
         Self { step: RestoreStep::Choose, file: None, passphrase, busy: false, problem: None }
+    }
+
+    /// A snapshot file was picked (U-04: closing then asks first).
+    pub fn has_input(&self) -> bool {
+        self.file.is_some()
     }
 }

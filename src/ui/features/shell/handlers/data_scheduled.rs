@@ -9,7 +9,6 @@ use crate::state::store::ScheduledEdit;
 use crate::ui::features::composer::publish_error_message;
 use crate::ui::features::data::{tr, DataEvent, ScheduledRow};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use jiff::Timestamp;
 
@@ -31,7 +30,7 @@ impl AppView {
         };
         match done {
             Ok(text) => self.toast(ToastKind::Confirmation, Notification::success(text), window, cx),
-            Err(err) => window.push_notification(Notification::error(publish_error_message(&err)), cx),
+            Err(err) => crate::ui::feedback::failure(publish_error_message(&err), window, cx),
         }
     }
 

@@ -122,4 +122,9 @@ impl AppView {
         self.feed.search_input.update(cx, |input, cx| input.set_value(tag, window, cx));
         cx.notify();
     }
+
+    /// Clears the tag or search narrowing the feed (the × of its chip above the stream).
+    pub(crate) fn clear_stream_filter(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.search_topic("", window, cx);
+    }
 }

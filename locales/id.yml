@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "Belum ada pemikiran di jaringan ini. Mulailah percikan pertama di atas!"
+  filter_tagged: "Bertag %{tag}"
+  filter_matching: "Cocok dengan “%{words}”"
+  empty_tag: "Belum ada postingan bertag %{tag}"
+  empty_words: "Tidak ada postingan yang cocok dengan “%{words}”"
+  empty_filter_hint: "Hapus filter di atas untuk melihat seluruh aliran."
+  empty_day: "Tidak ada yang diposting pada %{date}"
+  empty_day_hint: "Pilih hari lain, atau hapus filter di atas."
+  empty_dialectic: "Belum ada perdebatan"
+  empty_inbox: "Kotak Masuk Anda kosong"
+  empty_feelings: "Belum ada perasaan yang dibagikan"
+  empty_tab_hint: "Beralih ke Aliran Utama untuk melihat semua utas."
   general_timeline: "Linimasa Utama"
   for_you: "Aliran Utama"
   dialectic: "Dialektika"

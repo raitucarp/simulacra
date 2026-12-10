@@ -20,6 +20,8 @@ pub struct StreamList {
     list: ListState,
     rows: StreamRows,
     keys: Vec<RowKey>,
+    /// The trimmed search the rows were last listed for (the chip above the stream names it).
+    query: String,
 }
 
 impl Default for StreamList {
@@ -29,6 +31,7 @@ impl Default for StreamList {
             list: ListState::new(0, ListAlignment::Top, px(STREAM_LIST_OVERDRAW)),
             rows: StreamRows::default(),
             keys: Vec::new(),
+            query: String::new(),
         }
     }
 }
@@ -48,6 +51,9 @@ impl StreamList {
     /// the shown posts that count against it.
     pub fn sync(&mut self, state: &AppState, tab: FeedTab, query: &str, limit: usize, ranking: Option<&FeedRanking>, budget: FeedBudget<'_>) -> Vec<PostId> {
         let (positions, rebuilt) = self.cache.ranked_positions(state, tab, query, ranking);
+        if self.query != query.trim() {
+            self.query = query.trim().to_string();
+        }
         let (rows, counted) = budget.rows(state, positions, limit, !query.trim().is_empty());
         if !rebuilt && rows == self.rows {
             return counted;
@@ -67,6 +73,11 @@ impl StreamList {
         &self.rows
     }
 
+    /// The search the stream was last listed for, trimmed (empty: no search).
+    pub fn query(&self) -> &str {
+        &self.query
+    }
+
     /// Scrolls so that `row` sits at the top of the stream.
     pub fn scroll_to_row(&self, row: usize) {
         self.list.scroll_to(ListOffset { item_ix: row, offset_in_item: Pixels::ZERO });
@@ -84,7 +95,7 @@ impl StreamList {
 
     /// Inputs of the feed's virtualized stream, reading the store through `view`.
     pub fn inputs(&self, view: &Entity<AppView>) -> StreamInputs {
-        StreamInputs { list: self.list.clone(), rows: self.rows.clone(), reader: reader(view.clone()), end: None }
+        StreamInputs { list: self.list.clone(), rows: self.rows.clone(), reader: reader(view.clone()), end: None, empty: Default::default(), inspected: None }
     }
 }
 

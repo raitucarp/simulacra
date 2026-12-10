@@ -20,9 +20,8 @@ use super::consts::LINE_BREAK;
 use super::lookup::PostLookup;
 use crate::domain::post::{tokenize_post_body, BodyToken};
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::{render_hashtag_span, render_obsidian_pill};
 use gpui_kit::{div, AnyElement, App, IntoElement, ParentElement, Styled, Window};
-use inline::{body_text, clickable, with_trailing};
+use inline::{body_text, with_trailing};
 use layout::{blank_line_after, layout, Item};
 use spoiler::{hidden_spoiler, is_revealed, revealed_spoiler, SpoilerKey};
 use std::rc::Rc;
@@ -125,16 +124,10 @@ fn render_item<L: PostLookup>(
             code_block::code_block(index, *lang, code, theme, extras)
         }
         Item::Embed { target, version, .. } if !links.nested => embed::embed_card(index, target, *version, *lookup, theme, links),
-        Item::Wikilink { target, trailing } | Item::Embed { target, trailing, .. } => {
-            let pill = render_obsidian_pill(&lookup.resolve_wikilink(target), theme);
-            with_trailing(clickable(pill, target, links.on_wikilink.as_ref()), trailing, theme)
-        }
+        Item::Wikilink { target, trailing } | Item::Embed { target, trailing, .. } => inline::wikilink(target, trailing, lookup, theme, links),
         Item::Url { url, trailing } => with_trailing(link::link_span(index, url, theme), trailing, theme),
         Item::Mention { handle, trailing } => mention::mention(index, handle, trailing, lookup, theme, links),
-        Item::Hashtag { tag, trailing } => {
-            let span = clickable(render_hashtag_span(tag, theme), tag, links.on_tag.as_ref());
-            with_trailing(span, trailing, theme)
-        }
+        Item::Hashtag { tag, trailing } => inline::hashtag(tag, trailing, theme, links),
         Item::Spoiler { ordinal, text, items: inner } => {
             let key = SpoilerKey { scope: links.scope.clone(), ordinal: *ordinal, text: text.clone() };
             match is_revealed(&key) {

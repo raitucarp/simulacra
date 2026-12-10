@@ -73,7 +73,7 @@ impl CanvasPanel {
         let look = GhostLook { bg: theme.bg_card, edge: theme.accent_brand, ink: theme.text_primary, pad: theme.spacing_sm, hairline: theme.border_width_hairline, width: theme.canvas_shelf_width };
         let dragged = DraggedPost { post: row.post.clone(), text: row.text.clone(), look };
         let post = row.post.clone();
-        let add = div().dev_id(dev_ids::item(dev_ids::CANVAS_SHELF_ADD, row.post.as_str())).flex_none().cursor_pointer().text_color(theme.text_muted).hover(|d| d.text_color(theme.accent_brand)).child(Icon::new(if placed { LucideIcon::Check } else { LucideIcon::Plus }).size(theme.icon_size_sm)).on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
+        let add = div().dev_id(dev_ids::item(dev_ids::CANVAS_SHELF_ADD, row.post.as_str())).flex_none().text_color(theme.text_muted).when(!placed, |d| d.cursor_pointer().hover(|d| d.text_color(theme.accent_brand))).child(Icon::new(if placed { LucideIcon::Check } else { LucideIcon::Plus }).size(theme.icon_size_sm)).on_click(cx.listener(move |this, _: &ClickEvent, _, cx| {
             if !this.spec().is_some_and(|spec| spec.holds(&post)) {
                 this.place_at(post.clone(), this.centre_point(), cx);
             }

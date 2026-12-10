@@ -1,7 +1,8 @@
 //! "Related thoughts" under the conversation: the posts nearest the focused post in meaning,
-//! from other conversations, each focusing its thread when clicked.
+//! from other conversations, each focusing its thread when clicked (a document opens in the vault).
 
 use super::callbacks::PostCallbacks;
+use crate::domain::post::{SourceKind, SourceRef};
 use crate::state::semantic::{HitTarget, SemanticHit};
 use crate::theme::ThemeTokens;
 use crate::ui::features::semantic::{hit_icon, render_scored_row};
@@ -41,6 +42,13 @@ fn row(index: usize, hit: &SemanticHit, callbacks: &PostCallbacks, theme: &Theme
             let (id, on_select) = (id.clone(), callbacks.on_select.clone());
             element.on_click(move |_, window, cx| on_select(id.clone(), window, cx)).into_any_element()
         }
-        HitTarget::Document(_) => element.into_any_element(),
+        // A document opens in the vault, the way a source chip does.
+        HitTarget::Document(id) => match callbacks.links.on_source.clone() {
+            Some(open) => {
+                let source = SourceRef::new(SourceKind::VaultDoc, id.clone(), hit.title.clone());
+                element.on_click(move |_, window, cx| open(source.clone(), window, cx)).into_any_element()
+            }
+            None => element.into_any_element(),
+        },
     }
 }

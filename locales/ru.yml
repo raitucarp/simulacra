@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "В этой сети пока нет мыслей. Поделитесь первой искрой выше!"
+  filter_tagged: "С тегом %{tag}"
+  filter_matching: "Совпадает с «%{words}»"
+  empty_tag: "Постов с тегом %{tag} пока нет"
+  empty_words: "Нет постов, совпадающих с «%{words}»"
+  empty_filter_hint: "Снимите фильтр выше, чтобы увидеть всю ленту."
+  empty_day: "%{date} ничего не публиковалось"
+  empty_day_hint: "Выберите другой день или снимите фильтр выше."
+  empty_dialectic: "Дебатов пока нет"
+  empty_inbox: "Входящие пусты"
+  empty_feelings: "Чувствами пока никто не поделился"
+  empty_tab_hint: "Перейдите в «Для вас», чтобы увидеть все треды."
   general_timeline: "Главная лента"
   for_you: "Для вас"
   dialectic: "Диалектика"

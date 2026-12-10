@@ -3,7 +3,8 @@
 use super::super::binder::Binder;
 use super::super::view::AppView;
 use crate::state::NavigationTab;
-use crate::ui::features::day_filter::render_day_filter_chip;
+use crate::ui::features::day_filter::{filter_chip_row, render_day_filter_chip};
+use crate::ui::features::feed::filter::{render_stream_filter_chip, EmptyCause, StreamFilter};
 use crate::ui::features::feed::inspector_outline::InspectorView;
 use crate::ui::features::feed::{render_main_feed, FeedParams};
 use crate::ui::responsive::LayoutClass;
@@ -58,10 +59,13 @@ impl AppView {
         })
     }
 
-    /// The main feed, topped by the "Showing <date> ×" chip while a day filter is active.
+    /// The main feed, topped by a chip for each filter narrowing it: "Showing <date> ×" for a
+    /// day, "Tagged #tag ×" (or "Matching “words” ×") for a search.
     fn filtered_feed(&self, bind: &Binder, class: LayoutClass) -> impl IntoElement {
         let day = self.state.feed_day_filter.filter(|_| self.state.active_tab == NavigationTab::Timeline);
-        let chip = day.map(|day| render_day_filter_chip(day, bind.boxed_act(Self::clear_day_filter), &self.theme));
+        let day_chip = day.map(|day| render_day_filter_chip(day, bind.boxed_act(Self::clear_day_filter), &self.theme).into_any_element());
+        let search = StreamFilter::of(self.feed.stream.query()).map(|filter| render_stream_filter_chip(&filter, bind.boxed_act(Self::clear_stream_filter), &self.theme));
+        let chip = filter_chip_row(day_chip.into_iter().chain(search).collect(), &self.theme);
         div()
             .size_full()
             .flex()
@@ -85,7 +89,7 @@ impl AppView {
             theme: &self.theme,
             feed_tab: self.feed.feed_tab,
             inspector_expanded: self.feed.inspector_expanded, layout,
-            stream: crate::ui::features::feed::StreamInputs { end: Some(self.end_card(&bind)), ..self.feed.stream.inputs(bind.entity()) }, // N4
+            stream: crate::ui::features::feed::StreamInputs { end: Some(self.end_card(&bind)), empty: EmptyCause::of(self.feed.stream.query(), self.state.feed_day_filter, self.feed.feed_tab), ..self.feed.stream.inputs(bind.entity()) }, // N4
             on_load_more: Some(bind.boxed_act(Self::load_more_posts)),
             on_select_feed_tab: bind.boxed(Self::select_feed_tab),
             on_toggle_replies: bind.boxed_act(Self::toggle_inspector_replies),

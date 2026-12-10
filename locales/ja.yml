@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "このネットワークにはまだ思考がありません。上から最初のひらめきを共有しましょう！"
+  filter_tagged: "タグ %{tag}"
+  filter_matching: "「%{words}」に一致"
+  empty_tag: "%{tag} のタグが付いた投稿はまだありません"
+  empty_words: "「%{words}」に一致する投稿はありません"
+  empty_filter_hint: "上のフィルターを外すと、ストリーム全体が表示されます。"
+  empty_day: "%{date} の投稿はありません"
+  empty_day_hint: "別の日を選ぶか、上のフィルターを外してください。"
+  empty_dialectic: "まだ議論はありません"
+  empty_inbox: "受信箱は空です"
+  empty_feelings: "まだ気持ちは共有されていません"
+  empty_tab_hint: "「おすすめ」に切り替えると、すべてのスレッドが表示されます。"
   general_timeline: "メインタイムライン"
   for_you: "おすすめ"
   dialectic: "弁証法"

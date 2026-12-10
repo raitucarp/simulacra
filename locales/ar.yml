@@ -156,6 +156,17 @@ composer:
 
 feed:
   no_posts: "لا أفكار في هذه الشبكة بعد. شارك الشرارة الأولى أعلاه!"
+  filter_tagged: "الموسومة بـ %{tag}"
+  filter_matching: "المطابقة لـ «%{words}»"
+  empty_tag: "لا توجد منشورات موسومة بـ %{tag} بعد"
+  empty_words: "لا توجد منشورات تطابق «%{words}»"
+  empty_filter_hint: "أزل عامل التصفية في الأعلى لرؤية التدفق كاملًا."
+  empty_day: "لم يُنشر شيء في %{date}"
+  empty_day_hint: "اختر يومًا آخر، أو أزل عامل التصفية في الأعلى."
+  empty_dialectic: "لا توجد نقاشات بعد"
+  empty_inbox: "صندوق الوارد فارغ"
+  empty_feelings: "لم تُشارَك أي مشاعر بعد"
+  empty_tab_hint: "انتقل إلى «لك» لرؤية كل المحادثات."
   general_timeline: "الخط الزمني الرئيسي"
   for_you: "لك"
   dialectic: "الجدل"

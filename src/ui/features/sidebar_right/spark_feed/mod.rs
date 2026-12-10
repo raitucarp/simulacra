@@ -24,6 +24,9 @@ const MAX_GRAPH_SCAN_WINDOW: usize = 128;
 pub const MAX_SPARK_FEED_ITEMS: usize = 4;
 const SPARK_SCROLL_ID: &str = "random-spark-scroll-feed";
 
+/// Opens a spark's post (reveals it in the stream and the inspector).
+pub type OpenSparkCallback = std::rc::Rc<dyn Fn(crate::domain::PostId, &mut Window, &mut App) + 'static>;
+
 fn render_scroll_badge(theme: &ThemeTokens) -> Div {
     div()
         .flex()
@@ -58,20 +61,18 @@ pub fn render_random_spark_feed(posts: &[Post], theme: &ThemeTokens) -> impl Int
     let bounded_lookup = &posts[..posts.len().min(MAX_GRAPH_SCAN_WINDOW)];
     // Instant reposts carry no thought of their own, so they never surface as sparks.
     let sparks: Vec<&Post> = posts.iter().filter(|post| !post.is_instant_repost()).take(MAX_SPARK_FEED_ITEMS).collect();
-    render_random_spark_feed_with_lookup(&sparks, bounded_lookup, theme)
+    render_random_spark_feed_with_lookup(&sparks, bounded_lookup, theme, None)
 }
 
-/// Renders the scrollable feed of `sparks` (see [`pick_sparks`]) using an O(1) `PostLookup`.
+/// Renders the scrollable feed of `sparks` (see [`pick_sparks`]) using an O(1) `PostLookup`;
+/// `on_open` makes each card open its post.
 pub fn render_random_spark_feed_with_lookup<L: PostLookup>(
     sparks: &[&Post],
     lookup: L,
     theme: &ThemeTokens,
+    on_open: Option<OpenSparkCallback>,
 ) -> Div {
-    let spark_elements: Vec<Stateful<Div>> = sparks
-        .iter()
-        .enumerate()
-        .map(|(idx, post)| item::render_spark_item(idx, post, lookup, theme))
-        .collect();
+    let spark_elements: Vec<AnyElement> = sparks.iter().map(|post| item::render_spark_item(post, lookup, theme, on_open.clone())).collect();
 
     div()
         .w_full()

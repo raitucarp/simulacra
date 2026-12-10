@@ -9028,3 +9028,19 @@ about.support.note: "Simulacra 免费，由一个人制作。如果它对你有�
 about.support.button: "在 Ko-fi 上支持"
 palette.cmd.support_simulacra: "支持 Simulacra"
 palette.cmd.support_simulacra_keywords: "支持, 捐助, ko-fi, 咖啡, 谢谢, 关于, 作者"
+# U-01: the writing window asks before it throws work away
+composer.discard.title: "放弃这个串？"
+composer.discard.title_edit: "放弃你的修改？"
+composer.discard.desc: "你在这里写下和附加的内容将会丢失。"
+composer.discard.ok: "放弃"
+composer.discard.keep: "继续编辑"
+# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
+composer.feeling.draft_kept: "只会发布心情：立即发布，不加锁，不带颜色和附件。关闭此栏即可回到你的草稿。"
+composer.feeling.not_now: "发布心情时不可用"
+composer.feeling.no_files: "心情发布时不带文件。关闭心情栏即可附加文件。"
+# U-06: attachments are never dropped without a word
+composer.image_path_missing: "该路径下没有图片。"
+composer.attachments_pending: "附件仍在添加中，添加完成后再发布。"
+# U-08: paste anywhere asks first
+capture.paste.title: "将剪贴板内容保存到收件箱？"
+capture.paste.image: "一张复制的图片。"

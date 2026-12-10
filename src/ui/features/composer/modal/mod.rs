@@ -49,7 +49,7 @@ pub struct DraftEditor {
 /// Every interaction the dialog dispatches back to its owner.
 #[derive(Clone)]
 pub struct ModalCallbacks {
-    pub on_close: ModalCloseCallback,
+    pub on_close: ModalCloseCallback, pub on_backdrop: ModalCloseCallback, // Cancel and Esc ask before discarding; a scrim click only closes an untouched window (U-01)
     pub on_submit: ModalSubmitCallback,
     pub on_toggle_link: ModalActionCallback,
     pub on_toggle_image: ModalActionCallback,

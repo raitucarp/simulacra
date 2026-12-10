@@ -40,6 +40,7 @@ impl ComposerModalPanel {
         if let Some(input) = self.drafts.first().map(|slot| slot.input.clone()) {
             input.update(cx, |state, cx| state.set_value(text, window, cx));
         }
+        self.mark_pristine(cx); // U-01: the version as it stands
         cx.notify();
     }
 

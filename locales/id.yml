@@ -9028,3 +9028,19 @@ about.support.note: "Simulacra gratis dan dibuat oleh satu orang. Jika aplikasi 
 about.support.button: "Dukung di Ko-fi"
 palette.cmd.support_simulacra: "Dukung Simulacra"
 palette.cmd.support_simulacra_keywords: "dukung, donasi, ko-fi, kopi, terima kasih, tentang, pembuat"
+# U-01: the writing window asks before it throws work away
+composer.discard.title: "Buang utas ini?"
+composer.discard.title_edit: "Buang perubahanmu?"
+composer.discard.desc: "Apa yang kamu tulis dan lampirkan di sini akan hilang."
+composer.discard.ok: "Buang"
+composer.discard.keep: "Lanjut menyunting"
+# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
+composer.feeling.draft_kept: "Hanya perasaan yang dikirim: saat ini juga, tanpa kunci, tanpa warna atau lampiran. Tutup bilah ini untuk kembali ke drafmu."
+composer.feeling.not_now: "Tidak saat mengirim perasaan"
+composer.feeling.no_files: "Perasaan dikirim tanpa berkas. Tutup bilah perasaan untuk melampirkannya."
+# U-06: attachments are never dropped without a word
+composer.image_path_missing: "Tidak ada gambar di jalur itu."
+composer.attachments_pending: "Lampiran masih ditambahkan. Kirim setelah semuanya masuk."
+# U-08: paste anywhere asks first
+capture.paste.title: "Simpan isi papan klip ke Kotak Masuk?"
+capture.paste.image: "Gambar yang disalin."

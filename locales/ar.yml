@@ -9028,3 +9028,19 @@ about.support.note: "Simulacra مجاني ويصنعه شخص واحد. إن ك�
 about.support.button: "ادعمه على Ko-fi"
 palette.cmd.support_simulacra: "ادعم Simulacra"
 palette.cmd.support_simulacra_keywords: "دعم، تبرّع، ko-fi، قهوة، شكرًا، حول، المطوّر"
+# U-01: the writing window asks before it throws work away
+composer.discard.title: "تجاهل هذه السلسلة؟"
+composer.discard.title_edit: "تجاهل تعديلاتك؟"
+composer.discard.desc: "سيضيع ما كتبته وأرفقته هنا."
+composer.discard.ok: "تجاهل"
+composer.discard.keep: "متابعة التحرير"
+# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
+composer.feeling.draft_kept: "يُنشر الشعور وحده: فورًا، دون قفل، ودون لون أو مرفقات. أغلق هذا الشريط للعودة إلى مسودتك."
+composer.feeling.not_now: "غير متاح أثناء نشر شعور"
+composer.feeling.no_files: "يُنشر الشعور دون ملفات. أغلق شريط الشعور لإرفاقها."
+# U-06: attachments are never dropped without a word
+composer.image_path_missing: "لا توجد صورة في هذا المسار."
+composer.attachments_pending: "ما زالت المرفقات قيد الإضافة. انشر بعد اكتمالها."
+# U-08: paste anywhere asks first
+capture.paste.title: "حفظ محتوى الحافظة في صندوق الوارد؟"
+capture.paste.image: "صورة منسوخة."

@@ -19,7 +19,7 @@ Rules for the special characters you can type in a post (`#`, `[[`, `**` and so 
 | To write… | Do this |
 |---|---|
 | A single thought | Type in the quick box at the top of the Timeline. |
-| A new thread | Press <Shortcut keys="Ctrl+N" />, choose <UiLabel>New thread</UiLabel> in the <UiLabel>New</UiLabel> menu in the left sidebar, or run <UiLabel>New thread</UiLabel> from the command palette. |
+| A new thread | Press <Shortcut keys="Ctrl+N" />, choose <UiLabel>New thread</UiLabel> in the <UiLabel>New</UiLabel> menu in the left sidebar, or run <UiLabel>New thread</UiLabel> from the command palette. With the window already open, these take you back to it and keep what you wrote. |
 | A reply | Click the reply (speech bubble) button on a post, choose <UiLabel>Reply</UiLabel> in its ⋯ menu (or right-click the post), or click <UiLabel>Reply</UiLabel> in the Thread Inspector's bottom bar. |
 | A quote | Click the quote (pen) button on a post, or choose <UiLabel>Quote</UiLabel> in its ⋯ menu. |
 | A change to your own post | ⋯ › <UiLabel>Edit & history</UiLabel> › <UiLabel>Edit</UiLabel> (see [Post tools](/docs/guides/post-tools)). |
@@ -52,11 +52,11 @@ From top to bottom:
 
 | Part | What it does |
 |---|---|
-| **Header** | <UiLabel>Cancel</UiLabel> closes the window and throws the drafts away. The title says what you are writing (<UiLabel>New thread</UiLabel>, `Reply to @handle`, `Quote @handle` or <UiLabel>Edit post</UiLabel>), and under it who will see the post: <UiLabel>Visible to members of this network</UiLabel>. The ⋯ button (<UiLabel>More options</UiLabel>) opens <UiLabel>Add to thread</UiLabel>, <UiLabel>Attach link</UiLabel>, <UiLabel>Pick image</UiLabel> and <UiLabel>Insert hashtag (#)</UiLabel>. |
+| **Header** | <UiLabel>Cancel</UiLabel> (or <Kbd>Esc</Kbd>) closes the window. Once you have written, attached or changed anything, it asks first: <UiLabel>Discard this thread?</UiLabel> (<UiLabel>Discard your changes?</UiLabel> while editing), with <UiLabel>Discard</UiLabel> and <UiLabel>Keep editing</UiLabel>. The title says what you are writing (<UiLabel>New thread</UiLabel>, `Reply to @handle`, `Quote @handle` or <UiLabel>Edit post</UiLabel>), and under it who will see the post: <UiLabel>Visible to members of this network</UiLabel>. The ⋯ button (<UiLabel>More options</UiLabel>) opens <UiLabel>Add to thread</UiLabel>, <UiLabel>Attach link</UiLabel>, <UiLabel>Pick image</UiLabel> and <UiLabel>Insert hashtag (#)</UiLabel>. |
 | **Reply context** | In a reply, the post you answer: its author and first line, joined to your draft by a thread line. |
 | **Posts** | One editor per post of the thread, each with your handle. The first asks what is on your mind. Later ones say <UiLabel>Say more...</UiLabel>. |
 | **Attachment bar** | Under the first post only: <UiLabel>Pick image</UiLabel>, <UiLabel>Enter Image Path</UiLabel>, <UiLabel>Attach link</UiLabel>, <UiLabel>Insert hashtag (#)</UiLabel> and <UiLabel>Image ideas</UiLabel>. See [Attachments](/docs/guides/composer/attachments). |
-| **Counter row** | Under each post: the counter, <UiLabel>Split into thread</UiLabel> when the post is too long, and <UiLabel>Remove this post</UiLabel> (×) on every post but the first. The hints below wrap onto a second line rather than squeeze each other. |
+| **Counter row** | Under each post: the counter, <UiLabel>Split into thread</UiLabel> when the post is too long (not while editing), and <UiLabel>Remove this post</UiLabel> (×) on every post but the first. The hints below wrap onto a second line rather than squeeze each other. |
 | <UiLabel>Add to thread</UiLabel> | Adds an empty post at the end. It is off until the last post has text. |
 | **Notice** | A red line saying why the thread cannot go out yet, or why posting failed. |
 | <UiLabel>Tint</UiLabel> | Hidden until you click the palette button in the footer (<UiLabel>Tint and symbols</UiLabel>), or while the thread has a tint or symbols. A colour for the posts' cards: <UiLabel>No tint</UiLabel>, <UiLabel>Amber</UiLabel>, <UiLabel>Rose</UiLabel>, <UiLabel>Sky</UiLabel>, <UiLabel>Mint</UiLabel>, <UiLabel>Violet</UiLabel> or <UiLabel>Slate</UiLabel>. It goes on every post of the thread. |
@@ -65,7 +65,7 @@ From top to bottom:
 
 <Screenshot id="composer-footer-tools" alt="The footer of the writing window with its tool buttons and the Post button" caption="The footer tools act on the post that last had the cursor." size="md" />
 
-The main button reads <UiLabel>Post</UiLabel> for one post, <UiLabel>Post all</UiLabel> for a thread, <UiLabel>Schedule</UiLabel> or <UiLabel>Schedule all</UiLabel> once a moment is picked, and <UiLabel>Save changes</UiLabel> while editing. <Shortcut keys="Ctrl+Enter" /> in any post does the same. Clicking outside the window closes it like <UiLabel>Cancel</UiLabel>.
+The main button reads <UiLabel>Post</UiLabel> for one post, <UiLabel>Post all</UiLabel> for a thread, <UiLabel>Schedule</UiLabel> or <UiLabel>Schedule all</UiLabel> once a moment is picked, and <UiLabel>Save changes</UiLabel> while editing. <Shortcut keys="Ctrl+Enter" /> in any post does the same. Clicking outside the window closes it only while nothing is in it. Once it holds your work, a click outside does nothing.
 
 The toolbar buttons, the format shortcuts and <UiLabel>Insert hashtag (#)</UiLabel> act on the post that last had the cursor.
 
@@ -182,6 +182,8 @@ Click <UiLabel>Post</UiLabel>, or press <Shortcut keys="Ctrl+Enter" /> in the no
 
 The bar says what is missing: <UiLabel>Pick at least one emoji.</UiLabel>, `Pick at most 3 emojis.` or `Keep the note to 80 characters.`
 
+While the bar is open, only the feeling goes out: right away, unlocked, with no tint or attachments. The bar says so. Preview, the format buttons, <UiLabel>Tint and symbols</UiLabel>, <UiLabel>Schedule…</UiLabel>, <UiLabel>Lock with password</UiLabel>, <UiLabel>Free compose</UiLabel> and <UiLabel>To-do syntax</UiLabel> are greyed out, the ⋯ menu says <UiLabel>Not while posting a feeling</UiLabel>, and dropped files are turned away. Close the bar to go back to your draft as you left it. Posting the feeling closes the window, draft included.
+
 In the stream a feeling is a shaded one-line row with a heart-pulse mark, the emoji, five dots for the strength, the note, and who felt it and when. Conversations with a feeling gather in the <UiLabel>Feelings</UiLabel> tab (see [The Timeline](/docs/guides/posts/timeline)). With <UiLabel>Log my feelings in the journal</UiLabel> on (Settings › Reading & Writing), each feeling also adds a mood check-in to your private [Journal](/docs/guides/journal).
 
 ## Edit a post
@@ -192,7 +194,7 @@ Choose ⋯ › <UiLabel>Edit & history</UiLabel> › <UiLabel>Edit</UiLabel> on 
 
 The **version row** shows <UiLabel>Version</UiLabel> `v1.0.0 → v1.0.1`, the <UiLabel>Patch</UiLabel>, <UiLabel>Minor</UiLabel> and <UiLabel>Major</UiLabel> buttons with the one your changes suggest (`Suggested: Patch`), and an <UiLabel>Edit note (optional)</UiLabel>. Editing an older version says <UiLabel>You are editing an older version: saving starts a new branch.</UiLabel> <UiLabel>Save changes</UiLabel> keeps the earlier version in the post's history.
 
-While editing, <UiLabel>Add to thread</UiLabel>, <UiLabel>Free compose</UiLabel>, <UiLabel>Post a feeling</UiLabel> and the lock button are not offered. A scheduled post keeps its moment ([Scheduling](/docs/guides/composer/scheduling)). A locked post asks for its password again ([Locked posts](/docs/guides/composer/locked-posts)).
+While editing, <UiLabel>Add to thread</UiLabel>, <UiLabel>Free compose</UiLabel>, <UiLabel>Post a feeling</UiLabel> and the lock button are not offered. Nor are <UiLabel>Split into thread</UiLabel> and the atomic-note hint, because an edit saves one post. A scheduled post keeps its moment ([Scheduling](/docs/guides/composer/scheduling)). A locked post asks for its password again ([Locked posts](/docs/guides/composer/locked-posts)).
 
 ## Writing hints
 
@@ -207,7 +209,7 @@ Turn them off with <UiLabel>Atomic-note hints</UiLabel> and <UiLabel>Readability
 
 - A post holds at most **280 visible characters**. Marks do not count: `**bold**` counts as 4, a `[[link]]` counts as its target, an embedded post counts as nothing.
 - Links, images and files go on the first post of a thread. The tint goes on every post.
-- Closing the window (with <UiLabel>Cancel</UiLabel> or a click outside it) throws the drafts away.
+- <UiLabel>Cancel</UiLabel> and <Kbd>Esc</Kbd> ask before throwing away anything you wrote, and a click outside the window never does. A suggestion list open in a post takes <Kbd>Esc</Kbd> first.
 - Dropping files on the window while it is open attaches them. When it is closed, dropped files go to the import sheet instead.
 
 <NextSteps>

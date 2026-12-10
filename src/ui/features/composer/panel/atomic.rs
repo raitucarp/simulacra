@@ -81,7 +81,7 @@ impl ComposerModalPanel {
 
     /// The hint the dialog draws, if any.
     pub(super) fn atomic_hint_view(&self, cx: &Context<Self>) -> Option<AtomicHintView> {
-        let (draft, report) = self.atomic.report.clone().filter(|_| self.atomic.enabled && !self.atomic.dismissed)?;
+        let (draft, report) = self.atomic.report.clone().filter(|_| self.atomic.enabled && !self.atomic.dismissed && !self.is_editing())?; // U-06: an edit saves one post, so no Split
         let (split, dismiss) = (cx.entity().downgrade(), cx.entity().downgrade());
         Some(AtomicHintView {
             draft,
@@ -100,6 +100,7 @@ impl ComposerModalPanel {
         self.open(mode, window, cx);
         self.replace_draft(0, drafts, window, cx);
         self.focus_draft(0, window, cx);
+        self.mark_pristine(cx); // U-01: the split is where it starts
     }
 
     /// Forgets the hint (a new composition starts).

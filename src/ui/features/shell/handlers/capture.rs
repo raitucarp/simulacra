@@ -1,5 +1,5 @@
-//! Quick capture, paste anywhere and the Inbox: dumped text and images are saved at once,
-//! pasted files go to the import sheet.
+//! Quick capture and the Inbox: text typed into the capture box is saved at once. Paste
+//! anywhere asks first (`capture_paste`).
 
 use super::super::import_state::ImportUi;
 use super::super::view::AppView;
@@ -51,7 +51,7 @@ impl AppView {
     }
 
     /// Saves `text` as a capture, with a toast either way; whether it was saved.
-    fn capture_text(&mut self, text: &str, window: &mut Window, cx: &mut Context<Self>) -> bool {
+    pub(super) fn capture_text(&mut self, text: &str, window: &mut Window, cx: &mut Context<Self>) -> bool {
         self.capture_with_image(text, None, window, cx)
     }
 
@@ -68,21 +68,8 @@ impl AppView {
         saved.is_ok()
     }
 
-    /// Paste with nothing focused: files open the import sheet, an image or text is captured.
-    pub(crate) fn paste_anywhere(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(item) = cx.read_from_clipboard() else { return };
-        let Some(entry) = item.entries().first().cloned() else { return };
-        match entry {
-            ClipboardEntry::ExternalPaths(paths) => self.import_paths(paths.paths().to_vec(), window, cx),
-            ClipboardEntry::Image(image) => self.capture_image(&image, window, cx),
-            ClipboardEntry::String(text) => {
-                self.capture_text(text.text(), window, cx);
-            }
-        }
-    }
-
     /// Stores a pasted image under `<media>/captures/` and captures it as an image post.
-    fn capture_image(&mut self, image: &Image, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn capture_image(&mut self, image: &Image, window: &mut Window, cx: &mut Context<Self>) {
         let hash: String = sha256_hex(&image.bytes).chars().take(NAME_HASH_CHARS).collect();
         let path = self.state.media_dir().join(CAPTURES_DIR).join(format!("{hash}.{}", image_extension(image.format)));
         let written = path.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|()| std::fs::write(&path, &image.bytes));

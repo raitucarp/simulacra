@@ -61,25 +61,32 @@ impl ComposerModalView {
     /// "…" menu: add a post to the thread; attach a link (ticked while its field is open),
     /// pick an image, insert a hashtag.
     fn more_options_button(&self) -> impl IntoElement {
-        let (callbacks, link_open, editing) = (self.callbacks.clone(), self.is_link_input_open, matches!(self.mode, super::ComposerModalMode::Edit(_)));
+        let (callbacks, link_open, editing, feeling) = (self.callbacks.clone(), self.is_link_input_open, matches!(self.mode, super::ComposerModalMode::Edit(_)), self.feeling.is_some());
         Button::new(MODAL_MORE_BTN_ID)
             .ghost()
             .xsmall()
             .icon(Icon::new(LucideIcon::MoreHorizontal))
             .tooltip(t!("composer.more_options").to_string())
-            .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &more_options_spec(&callbacks, link_open, editing), window, cx))
+            .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &more_options_spec(&callbacks, link_open, editing, feeling), window, cx))
     }
 }
 
-/// The composer's "More options" menu.
-pub(super) fn more_options_spec(callbacks: &super::ModalCallbacks, link_open: bool, editing: bool) -> MenuSpec {
-    let thread = MenuSection::new().entry(menu_item("composer.add_to_thread", LucideIcon::Plus, &callbacks.on_add_draft));
+/// The composer's "More options" menu; while a `feeling` is being posted its entries, which act
+/// on the draft set aside, are greyed out (U-05).
+pub(super) fn more_options_spec(callbacks: &super::ModalCallbacks, link_open: bool, editing: bool, feeling: bool) -> MenuSpec {
+    let item = |key, icon, action| draft_item(menu_item(key, icon, action), feeling);
+    let thread = MenuSection::new().entry(item("composer.add_to_thread", LucideIcon::Plus, &callbacks.on_add_draft));
     let attach = MenuSection::new()
-        .entry(menu_item("composer.attach_link", LucideIcon::Link2, &callbacks.on_toggle_link).checked(link_open))
-        .entry(menu_item("composer.pick_image", LucideIcon::Image, &callbacks.on_pick_image))
-        .entry(menu_item("composer.insert_tag", LucideIcon::Hash, &callbacks.on_insert_tag));
+        .entry(item("composer.attach_link", LucideIcon::Link2, &callbacks.on_toggle_link).checked(link_open))
+        .entry(item("composer.pick_image", LucideIcon::Image, &callbacks.on_pick_image))
+        .entry(item("composer.insert_tag", LucideIcon::Hash, &callbacks.on_insert_tag));
     let studio = MenuSection::new().entry_opt(editing.then(|| menu_item("composer.text_studio", LucideIcon::Sliders, &callbacks.on_text_studio)));
     MenuSpec::new().section(thread).section(attach).section(studio)
+}
+
+/// `item`, greyed out with the reason while a feeling is being posted.
+fn draft_item(item: MenuItem, feeling: bool) -> MenuItem {
+    if feeling { item.disabled_because(MenuText::key("composer.feeling.not_now")) } else { item }
 }
 
 fn menu_item(key: &'static str, icon: LucideIcon, action: &ModalActionCallback) -> MenuItem {

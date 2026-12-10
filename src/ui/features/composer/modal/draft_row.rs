@@ -55,7 +55,7 @@ impl ComposerModalView {
         let theme = &self.theme;
         let hint = self.atomic_hint.as_ref().filter(|hint| hint.draft == index).map(|hint| crate::ui::features::thinking::atomic::render_atomic_hint(&hint.report, hint.on_split.clone(), hint.on_dismiss.clone(), theme));
         let meter = self.readability.as_ref().filter(|meter| meter.draft == index).map(|meter| super::super::panel::readability_meter::render_readability_meter(meter, theme));
-        let split = (counted && length > MAX_POST_CHARS).then(|| self.split_button(index));
+        let split = (counted && !self.is_editing() && length > MAX_POST_CHARS).then(|| self.split_button(index)); // U-06: an edit saves one post
         // The notes wrap rather than squeeze one another (the atomic chip ran under "Split").
         let notes = div().flex_1().min_w_0().flex().flex_wrap().items_center().gap_x(theme.spacing_md).gap_y(theme.spacing_2xs).children(split).children(hint).children(meter);
         let count = counted.then(|| div().flex_none().flex().items_center().gap(theme.spacing_sm).child(render_char_meter(length, theme)).when(index > 0, |this| this.child(self.remove_button(index))));

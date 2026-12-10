@@ -13,6 +13,8 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Selectable, Sizable};
 use gpui_kit::{div, App, Div, ParentElement, SharedString, Styled, Window};
 use rust_i18n::t;
+use super::assist::styled_tokens;
+use std::collections::HashMap;
 use std::rc::Rc;
 
 const TOGGLE_ID: &str = dev_ids::COMPOSER_FREE_COMPOSE;
@@ -30,6 +32,8 @@ pub struct FreeComposeView {
     pub lines: Vec<ComposeLine>,
     /// Splits the raw line given over the limit into several (T3).
     pub on_split: SplitLine,
+    /// The opening words of each linked post, by link target, so a link reads as in the editor.
+    pub labels: HashMap<String, String>,
 }
 
 impl FreeComposeView {
@@ -69,11 +73,11 @@ fn split_button(line: usize, on_split: SplitLine) -> Button {
         .on_click(move |_, window, cx| on_split(line, window, cx))
 }
 
-fn line_row(line: &ComposeLine, on_split: &SplitLine, theme: &ThemeTokens) -> Div {
+fn line_row(line: &ComposeLine, view: &FreeComposeView, theme: &ThemeTokens) -> Div {
     let over = line.is_over(MAX_POST_CHARS);
     let count_colour = if over { theme.accent_danger } else { theme.text_muted };
     let count = div().flex_none().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(count_colour).child(t!("composer.char_counter", count = line.chars, max = MAX_POST_CHARS).to_string());
-    let text = div().flex_1().min_w_0().pl(theme.spacing_xs).truncate().text_size(theme.font_size_xs).text_color(theme.text_primary).child(line.text.clone());
+    let text = div().flex_1().min_w_0().pl(theme.spacing_xs).truncate().text_size(theme.font_size_xs).text_color(theme.text_primary).child(styled_tokens(&line.text, &view.labels, theme));
     div()
         .flex()
         .items_center()
@@ -85,7 +89,7 @@ fn line_row(line: &ComposeLine, on_split: &SplitLine, theme: &ThemeTokens) -> Di
         .children(line.symbols.face().map(|face| div().pl(theme.spacing_xs).child(render_symbol_face(&format!("{FACE_ID}-{}", line.line), &face, theme.icon_size_sm, theme)))) // T5: the line's own symbols
         .child(text)
         .child(count)
-        .children(over.then(|| split_button(line.line, on_split.clone()))) // T3: the line is flagged with its fix
+        .children(over.then(|| split_button(line.line, view.on_split.clone()))) // T3: the line is flagged with its fix
 }
 
 /// The preview under the editor: the count, then every post of the split.
@@ -100,7 +104,7 @@ pub(super) fn free_preview(view: &FreeComposeView, theme: &ThemeTokens) -> Div {
         .px(theme.panel_padding)
         .py(theme.spacing_xs)
         .child(div().flex().items_center().justify_between().gap(theme.control_gap).child(heading).child(hint))
-        .children(view.lines.iter().map(|line| line_row(line, &view.on_split, theme)))
+        .children(view.lines.iter().map(|line| line_row(line, view, theme)))
 }
 
 #[cfg(test)]
@@ -110,7 +114,7 @@ mod tests {
 
     #[test]
     fn the_preview_counts_the_posts_the_text_makes() {
-        let view = FreeComposeView { lines: compose_lines("One\n  - a reply\nTwo"), on_split: Rc::new(|_, _, _| {}) };
+        let view = FreeComposeView { lines: compose_lines("One\n  - a reply\nTwo"), on_split: Rc::new(|_, _, _| {}), labels: HashMap::new() };
         assert_eq!(view.count_text(), crate::i18n::t_count("composer.free_posts", 3));
         assert_eq!(view.lines.iter().map(|l| l.depth).collect::<Vec<_>>(), vec![0, 1, 0]);
         let _preview = free_preview(&view, &ThemeTokens::default());
@@ -122,7 +126,7 @@ mod tests {
     #[test]
     fn lines_over_the_limit_are_flagged_by_their_raw_line() {
         let long = "word ".repeat(crate::domain::MAX_POST_CHARS / 4);
-        let view = FreeComposeView { lines: compose_lines(&format!("short\n\n  - {long}")), on_split: Rc::new(|_, _, _| {}) };
+        let view = FreeComposeView { lines: compose_lines(&format!("short\n\n  - {long}")), on_split: Rc::new(|_, _, _| {}), labels: HashMap::new() };
         assert_eq!(view.over_limit(), vec![2]);
         let _preview = free_preview(&view, &ThemeTokens::default());
     }

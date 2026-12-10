@@ -2,6 +2,7 @@
 //! when the thread is posted. Turning it on joins the thread's posts into lines; turning it
 //! off splits the lines back into one editor per post.
 
+use super::super::assist::link_labels;
 use super::super::free_compose::{FreeComposeView, SplitLine};
 use super::super::modal::ComposerModalMode;
 use super::ComposerModalPanel;
@@ -47,11 +48,15 @@ impl ComposerModalPanel {
 
     /// The preview of the split while composing freely.
     pub(super) fn free_view(&self, cx: &mut Context<Self>) -> Option<FreeComposeView> {
+        if !self.free.on {
+            return None;
+        }
         let text = self.drafts.first().map(|slot| slot.input.read(cx).value().to_string())?;
         let entity = cx.entity();
         let on_split: SplitLine = Rc::new(move |line, window, cx| entity.update(cx, |this, cx| this.split_free_line(line, window, cx)));
         let lines = if self.free.shorthand { read_shorthand(compose_lines(&text)) } else { compose_lines(&text) }; // T5
-        self.free.on.then(|| FreeComposeView { lines, on_split })
+        let labels = link_labels(lines.iter().map(|line| line.text.as_str()), cx); // a link reads as in the editor
+        Some(FreeComposeView { lines, on_split, labels })
     }
 
     /// Cuts the free compose line `line` into lines that each fit a post (T3).

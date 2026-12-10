@@ -411,6 +411,114 @@
   ]
  },
  {
+  "id": "composer-assist-mention",
+  "page": "guides/composer/index.mdx",
+  "subject": "Quick box: typing @ opens the suggestion card with the network's agents.",
+  "actions": [
+   {
+    "do": "nav",
+    "tab": "timeline"
+   },
+   {
+    "do": "click",
+    "x": 520,
+    "y": 112
+   },
+   {
+    "do": "type",
+    "text": "Reading the Tractatus with @"
+   },
+   {
+    "do": "wait",
+    "ms": 800
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-assist-mention",
+    "of": "region",
+    "region": [
+     241,
+     84,
+     570,
+     220
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "key",
+    "keys": "ctrl-a"
+   },
+   {
+    "do": "key",
+    "keys": "backspace"
+   }
+  ]
+ },
+ {
+  "id": "composer-assist-tokens",
+  "page": "guides/composer/index.mdx",
+  "subject": "Writing window: a picked mention and tag in colour, and [[ listing posts to link.",
+  "actions": [
+   {
+    "do": "composer"
+   },
+   {
+    "do": "type",
+    "text": "Ask @sok"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "key",
+    "keys": "enter"
+   },
+   {
+    "do": "type",
+    "text": "how #Min"
+   },
+   {
+    "do": "wait",
+    "ms": 500
+   },
+   {
+    "do": "key",
+    "keys": "tab"
+   },
+   {
+    "do": "type",
+    "text": "fits with [["
+   },
+   {
+    "do": "wait",
+    "ms": 1200
+   },
+   {
+    "do": "snapshot",
+    "id": "composer-assist-tokens",
+    "of": "region",
+    "region": [
+     425,
+     296,
+     632,
+     438
+    ]
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   },
+   {
+    "do": "key",
+    "keys": "escape"
+   }
+  ]
+ },
+ {
   "id": "composer-modal-thread",
   "page": "guides/composer/index.mdx",
   "subject": "Thread of three.",

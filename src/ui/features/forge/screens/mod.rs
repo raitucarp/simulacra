@@ -1,6 +1,7 @@
 //! Rendering of the forge screens: resume prompt, class picker, the step-by-step creator and
 //! the celebration. Each screen is an `impl ForgeView` block in its own module.
 
+mod autonomy;
 mod celebrate;
 mod common;
 mod guide;

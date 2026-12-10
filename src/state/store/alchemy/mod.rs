@@ -54,8 +54,12 @@ impl AppState {
         self.change_alchemy(id, |stored| *stored = spec)
     }
 
-    /// Keeps an agent's `answer` to the request cached under `key` in graph `id`.
+    /// Keeps an agent's `answer` to the request cached under `key` in graph `id`. A blank
+    /// answer (a failed call) is never cached, so the node can be asked again.
     pub fn store_alchemy_answer(&mut self, id: &PostId, key: &str, answer: &str) -> Result<()> {
+        if answer.trim().is_empty() {
+            return Ok(());
+        }
         self.change_alchemy(id, |spec| {
             spec.answers.insert(key.to_string(), answer.trim().to_string());
         })

@@ -11,6 +11,7 @@
 mod add_menu;
 mod canvas;
 mod editing;
+mod failure;
 mod gallery;
 mod geometry;
 pub mod icons;

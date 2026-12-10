@@ -42,6 +42,7 @@ impl ForgeView {
                     .child(stage_portrait(profile, theme.forge_portrait_size, theme))
                     .child(title(tr_with(TITLE_KEY, &[(ARG_NAME, profile.name.clone())]), theme).text_center())
                     .child(muted(tr(BODY_KEY), theme))
+                    .children(self.autonomy_notice(handle))
                     .child(guide_bubble(GuideMoment::Celebrating, theme))
                     .child(buttons)
                     .fade_in(ENTER_ID, Speed::Celebrate),

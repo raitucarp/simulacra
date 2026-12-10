@@ -29,6 +29,8 @@ pub enum InspectorCommand {
     Outline { root: PostId, command: OutlineCommand },
     /// W4: show `month` in the calendar of the thread rooted at `root`.
     Month { root: PostId, month: YearMonth },
+    /// "Turn it on" in the grounding callout's "Autonomous posting is off" notice.
+    EnableAutonomy,
 }
 
 /// Sends an inspector command to the shell.

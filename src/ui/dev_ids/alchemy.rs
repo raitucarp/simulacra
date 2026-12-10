@@ -15,6 +15,8 @@ pub const ALCHEMY_PARAM: &str = "alchemy-param";
 pub const ALCHEMY_PICK: &str = "alchemy-pick";
 pub const ALCHEMY_MUTE: &str = "alchemy-mute";
 pub const ALCHEMY_BYPASS: &str = "alchemy-bypass";
+/// A failed agent node's Retry, `alchemy-retry:<node>`.
+pub const ALCHEMY_RETRY: &str = "alchemy-retry";
 /// The run bar.
 pub const ALCHEMY_RUN: &str = "alchemy-run";
 pub const ALCHEMY_WRITE: &str = "alchemy-write";
@@ -32,5 +34,5 @@ pub const ALCHEMY_SAVED: &str = "alchemy-saved";
 pub const ALCHEMY_IDS: &[&str] = &[
     ALCHEMY, ALCHEMY_CANVAS, ALCHEMY_NODE, ALCHEMY_GROUP, ALCHEMY_ADD, ALCHEMY_ADD_MATCH, ALCHEMY_SIDEBAR, ALCHEMY_PARAM, ALCHEMY_PICK, ALCHEMY_MUTE,
     ALCHEMY_BYPASS, ALCHEMY_RUN, ALCHEMY_WRITE, ALCHEMY_ZOOM_IN, ALCHEMY_ZOOM_OUT, ALCHEMY_FIT, ALCHEMY_CLOSE, ALCHEMY_GALLERY, ALCHEMY_RECIPE,
-    ALCHEMY_NEW_EMPTY, ALCHEMY_SAVED,
+    ALCHEMY_NEW_EMPTY, ALCHEMY_SAVED, ALCHEMY_RETRY,
 ];

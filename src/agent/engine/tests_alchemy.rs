@@ -1,5 +1,6 @@
 //! Alchemy: an agent asked by an AI node reads the node's instruction and text, and its reply
-//! (even offline) carries the graph's mark with the key its answer is cached under.
+//! carries the graph's mark with the key its answer is cached under; a failed call brings no
+//! made-up answer.
 
 use super::kind::JobKind;
 use super::*;
@@ -34,5 +35,6 @@ fn the_answer_carries_the_graphs_mark_and_key() {
     let outcome = DialecticEngine::run_engine_job(job);
     let mark = outcome.reply.extras.alchemy.expect("a mark");
     assert_eq!((mark.graph.as_str(), mark.node, mark.key.as_str()), ("post_graph", NodeId(4), "00ff00ff00ff00ff"));
-    assert!(!outcome.reply.content.trim().is_empty());
+    assert!(outcome.llm_error.is_some(), "the failed call is reported");
+    assert!(outcome.reply.content.trim().is_empty(), "no made-up answer stands in for the model's: {}", outcome.reply.content);
 }

@@ -55,6 +55,8 @@ pub enum ForgeEvent {
     Suggest(SuggestJob),
     /// sb D3: open the image ideas sheet for the draft's avatar.
     ImageIdeas,
+    /// Switch autonomous posting on (from the "Autonomous posting is off" notice).
+    EnableAutonomy,
 }
 
 /// The Agent Forge entity.

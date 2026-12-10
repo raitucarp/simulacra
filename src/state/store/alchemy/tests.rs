@@ -18,6 +18,8 @@ fn a_graph_is_a_post_that_saves_its_spec() {
     assert_eq!(state.alchemy(&id).map(|(_, stored)| stored.clone()), Some(spec));
     state.store_alchemy_answer(&id, "00ff", " An answer. ").expect("kept");
     assert_eq!(state.alchemy(&id).unwrap().1.answers.get("00ff").map(String::as_str), Some("An answer."));
+    state.store_alchemy_answer(&id, "0f0f", "  ").expect("refused quietly");
+    assert!(!state.alchemy(&id).unwrap().1.answers.contains_key("0f0f"), "a failed call is never cached as an answer");
 }
 
 #[test]

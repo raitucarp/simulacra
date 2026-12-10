@@ -40,6 +40,28 @@ pub fn render_role_badge(role: &ProfileRole, theme: &ThemeTokens) -> impl IntoEl
             .font_weight(gpui_kit::FontWeight::MEDIUM)
             .text_color(theme.accent_agent)
             .child(Icon::new(LucideIcon::Sparkles).size(theme.font_size_sm))
-            .child(t!("role.agent", name = persona_type).to_string()),
+            .child(agent_label(persona_type)),
+    }
+}
+
+/// An agent's badge text: always marked as AI ("AI · Socratic Gadfly", or "AI" alone).
+pub fn agent_label(persona_type: &str) -> String {
+    match persona_type.trim() {
+        "" => t!("role.ai").to_string(),
+        role => t!("role.agent", name = role).to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use crate::i18n::Language;
+
+    #[test]
+    fn an_agent_badge_says_ai_in_every_language() {
+        for language in Language::ALL {
+            let word = |key: &str| crate::_rust_i18n_try_translate(language.code(), key).map(|text| text.to_string()).unwrap_or_default();
+            let (ai, agent) = (word("role.ai"), word("role.agent"));
+            assert!(!ai.is_empty() && agent.contains(&ai) && agent.contains("%{name}"), "{}: {agent}", language.code());
+        }
     }
 }

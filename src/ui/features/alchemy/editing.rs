@@ -101,6 +101,7 @@ impl AlchemyPanel {
         let requests: Vec<_> = self.evaluation.pending().into_iter().cloned().collect();
         let Some(graph) = self.graph.clone().filter(|_| !requests.is_empty()) else { return };
         self.run = RunState::Asking { asked: requests.len(), answered: 0 };
+        self.failed.clear(); // every waiting node is asked again
         cx.emit(AlchemyEvent::Ask(graph, requests));
         cx.notify();
     }

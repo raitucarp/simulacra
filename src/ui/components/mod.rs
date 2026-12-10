@@ -6,6 +6,7 @@
 //! for plain-text vault documents.
 
 pub mod art_state;
+pub mod autonomy_notice; // U-21: autonomous posting is off, with a switch in place
 pub mod badge;
 pub mod chip;
 pub mod dev_id; // WS1: stable ids for the developer API
@@ -23,6 +24,7 @@ pub mod status_dot;
 pub mod stepper;
 
 pub use art_state::{art_note, art_state, ArtState};
+pub use autonomy_notice::autonomy_off_notice;
 pub use badge::{meta_badge, mono_tag, BadgeColors};
 pub use chip::{chip_row, choice_chip};
 pub use dev_id::{observed, DevId};

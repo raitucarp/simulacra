@@ -94,6 +94,7 @@ impl AppView {
         let SimulationOutcome { reply, thread, llm_error, gate_key, image_error, reactions } = outcome;
         let answered = reply.reply_to_id.clone(); // R8: the post its reactions go to
         let generated = llm_error.is_none(); // sb F1: only a model's reply updates beliefs
+        let reason = llm_error.as_ref().map(super::alchemy::failure_reason);
         match llm_error {
             Some(failure) => self.report_llm_failure(&gate_key, failure, window, cx),
             None => self.scheduler.failures.reset(&gate_key),
@@ -105,6 +106,9 @@ impl AppView {
             return; // immutable posts: a version the agent was asked for, not a reply
         }
         if let Some(mark) = reply.extras.alchemy.clone().filter(|mark| !mark.key.is_empty()) {
+            if let Some(reason) = reason {
+                return self.alchemy_failed(&mark, reason, cx); // never a failure cached as the answer
+            }
             let answer = std::iter::once(&reply).chain(&thread).map(|post| post.content.as_str()).collect::<Vec<_>>().join("\n");
             return self.answer_alchemy(&mark, answer, window, cx); // alchemy: an AI node's answer stays off the feed
         }

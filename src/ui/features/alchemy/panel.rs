@@ -13,7 +13,7 @@ use crate::ui::menus::OpenMenu;
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::*;
 use std::cell::Cell;
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
 
 /// The node editor.
@@ -41,6 +41,8 @@ pub struct AlchemyPanel {
     /// A refused link's reason or a short status line.
     pub(super) notice: Option<String>,
     pub(super) run: RunState,
+    /// Why the call for a request failed, by its key: shown on its node with Retry, never cached.
+    pub(super) failed: BTreeMap<String, String>,
     pub(super) focus: FocusHandle,
     /// The sidebar's text field for the selected node's text setting.
     pub(super) field: Entity<InputState>,
@@ -68,7 +70,7 @@ impl AlchemyPanel {
             graph: None, title: String::new(), spec: AlchemySpec::default(), evaluator: Evaluator::default(), evaluation: Evaluation::default(),
             library: Rc::new(AlchemyLibrary::default()), choices: Choices::default(), theme, view: Viewport::default(), frame: Rc::new(Cell::new(None)),
             selected: BTreeSet::new(), gesture: None, pointer: (0.0, 0.0), menu: OpenMenu::default(), menu_at: None, search, adding: None,
-            notice: None, run: RunState::Idle, focus: cx.focus_handle(), field, field_for: None, _subscriptions: vec![on_search, on_field],
+            notice: None, run: RunState::Idle, failed: BTreeMap::new(), focus: cx.focus_handle(), field, field_for: None, _subscriptions: vec![on_search, on_field],
         }
     }
 
@@ -77,6 +79,7 @@ impl AlchemyPanel {
         (self.graph, self.title, self.spec) = (Some(graph), title, spec);
         (self.library, self.evaluator, self.view) = (Rc::new(library), Evaluator::default(), Viewport::default());
         (self.selected, self.gesture, self.notice, self.run, self.field_for) = (BTreeSet::new(), None, None, RunState::Idle, None);
+        self.failed.clear();
         self.refresh(cx);
     }
 
@@ -114,10 +117,9 @@ impl AlchemyPanel {
         if self.graph.as_ref() != Some(graph) {
             return;
         }
+        self.failed.remove(&key);
         self.spec.answers.insert(key, answer);
-        if let RunState::Asking { asked, answered } = self.run {
-            self.run = RunState::Asking { asked, answered: (answered + 1).min(asked) };
-        }
+        self.returned();
         self.refresh(cx);
     }
 

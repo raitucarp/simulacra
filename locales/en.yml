@@ -9028,3 +9028,19 @@ about.support.note: "Simulacra is free and made by one person. If it helps you, 
 about.support.button: "Support on Ko-fi"
 palette.cmd.support_simulacra: "Support Simulacra"
 palette.cmd.support_simulacra_keywords: "support, donate, ko-fi, coffee, thanks, about, maker"
+# U-01: the writing window asks before it throws work away
+composer.discard.title: "Discard this thread?"
+composer.discard.title_edit: "Discard your changes?"
+composer.discard.desc: "What you wrote and attached here will be lost."
+composer.discard.ok: "Discard"
+composer.discard.keep: "Keep editing"
+# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
+composer.feeling.draft_kept: "Only the feeling is posted: right away, unlocked, with no tint or attachments. Close this bar to go back to your draft."
+composer.feeling.not_now: "Not while posting a feeling"
+composer.feeling.no_files: "A feeling is posted without files. Close the feeling bar to attach them."
+# U-06: attachments are never dropped without a word
+composer.image_path_missing: "No image at that path."
+composer.attachments_pending: "Attachments are still being added. Post once they are in."
+# U-08: paste anywhere asks first
+capture.paste.title: "Save the clipboard to your Inbox?"
+capture.paste.image: "A copied image."

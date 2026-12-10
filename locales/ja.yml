@@ -9028,3 +9028,19 @@ about.support.note: "Simulacra は無料で、ひとりの作者が作ってい�
 about.support.button: "Ko-fi で応援する"
 palette.cmd.support_simulacra: "Simulacra を応援する"
 palette.cmd.support_simulacra_keywords: "応援, 寄付, ko-fi, コーヒー, ありがとう, このアプリについて, 作者"
+# U-01: the writing window asks before it throws work away
+composer.discard.title: "このスレッドを破棄しますか？"
+composer.discard.title_edit: "変更を破棄しますか？"
+composer.discard.desc: "ここで書いた内容と添付したものは失われます。"
+composer.discard.ok: "破棄"
+composer.discard.keep: "編集を続ける"
+# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
+composer.feeling.draft_kept: "投稿されるのは気持ちだけです。すぐに、ロックなしで、色や添付もなしで投稿されます。下書きに戻るにはこのバーを閉じてください。"
+composer.feeling.not_now: "気持ちの投稿中は使えません"
+composer.feeling.no_files: "気持ちはファイルなしで投稿されます。添付するには気持ちのバーを閉じてください。"
+# U-06: attachments are never dropped without a word
+composer.image_path_missing: "そのパスに画像がありません。"
+composer.attachments_pending: "添付をまだ追加しています。揃ってから投稿してください。"
+# U-08: paste anywhere asks first
+capture.paste.title: "クリップボードの内容を受信箱に保存しますか？"
+capture.paste.image: "コピーした画像。"

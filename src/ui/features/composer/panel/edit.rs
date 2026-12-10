@@ -27,6 +27,7 @@ impl ComposerModalPanel {
                 state.focus(window, cx);
             });
         }
+        self.mark_pristine(cx); // U-01: the post as it stands
         cx.notify();
     }
 

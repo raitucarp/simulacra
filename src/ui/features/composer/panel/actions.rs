@@ -1,12 +1,10 @@
-//! Composer modal panel actions: attachment subscriptions, clearing, submission and the link
-//! and typed-path inputs (attached images live in `media`).
+//! Composer modal panel actions: attachment subscriptions, clearing, and the link and
+//! typed-path inputs (attached images live in `media`, submitting in `submit`).
 
-use super::super::consts::{PATH_QUOTE_DOUBLE, PATH_QUOTE_SINGLE};
-use super::{ComposerModalEvent, ComposerModalPanel, ComposerSubmission};
+use super::ComposerModalPanel;
 use crate::ui::components::pick_image_paths;
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::*;
-use std::path::Path;
 use rust_i18n::t;
 
 impl ComposerModalPanel {
@@ -23,12 +21,18 @@ impl ComposerModalPanel {
 
     /// Attaches the typed image path on Enter and empties the field.
     fn on_image_path_event(&mut self, _: &Entity<InputState>, event: &InputEvent, window: &mut Window, cx: &mut Context<Self>) {
+        if matches!(event, InputEvent::Change) {
+            self.error = None; // a corrected path takes its notice away
+        }
         if !matches!(event, InputEvent::PressEnter { .. }) {
             return;
         }
         if let Some(path) = self.typed_image(cx) {
             self.image_input.update(cx, |state, cx| state.set_value("", window, cx));
             self.attach_paths(vec![std::path::PathBuf::from(path)], window, cx);
+        } else if self.typed_image_missing(cx) {
+            self.error = Some(t!("composer.image_path_missing").to_string()); // U-06: said, not dropped
+            cx.notify();
         }
     }
 
@@ -55,32 +59,7 @@ impl ComposerModalPanel {
         if let Some(first) = self.drafts.first() {
             first.input.update(cx, |state, cx| state.set_value("", window, cx));
         }
-    }
-
-    /// Emits the thread for publishing (or scheduling, Y3), or re-renders to explain why it
-    /// cannot be posted.
-    pub fn submit(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let (Ok(publish_at), None, false, Ok(feeling)) = (self.schedule_choice(cx).transpose(), self.submit_problem(cx), self.lock_blocks(cx), self.feeling_choice(cx).transpose()) else {
-            cx.notify();
-            return;
-        };
-        let link_val = self.link_input.read(cx).value().to_string();
-        let link = (!link_val.trim().is_empty()).then(|| link_val.trim().to_string());
-        let images = self.image_attachments(cx);
-        let drafts = self.draft_texts(cx);
-        let (mode, lock) = (self.mode.clone(), self.take_lock_password(window, cx)); // X3: read once, the fields emptied
-        cx.emit(ComposerModalEvent::Submit(ComposerSubmission { mode, drafts, link, images, files: self.files.attached.clone(), tint: self.tint, publish_at, symbols: self.symbols.chosen.clone(), edit: self.version_edit(cx), replies_to: self.free_parents(cx), lock, feeling }));
-    }
-
-    /// A typed image path that points to an existing file.
-    pub(super) fn typed_image(&self, cx: &App) -> Option<String> {
-        let typed = self.image_input.read(cx).value();
-        let manual_img = typed
-            .trim()
-            .trim_matches(PATH_QUOTE_DOUBLE)
-            .trim_matches(PATH_QUOTE_SINGLE)
-            .to_string();
-        (!manual_img.is_empty() && Path::new(&manual_img).exists()).then_some(manual_img)
+        self.mark_pristine(cx); // U-01
     }
 
     /// Shows or hides the link input, focusing it when shown.

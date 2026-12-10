@@ -47,6 +47,9 @@ impl ComposerModalPanel {
     /// Attaches the image files among `paths`, up to a gallery's worth, and any other files as
     /// file chips (L12).
     pub fn attach_paths(&mut self, paths: Vec<PathBuf>, window: &mut Window, cx: &mut Context<Self>) {
+        if self.feeling.open {
+            return self.error = Some(t!("composer.feeling.no_files").to_string()); // U-05: a feeling goes without them
+        }
         let (images, others) = split_media(paths);
         if !others.is_empty() {
             self.attach_files(others, window, cx);

@@ -16,7 +16,7 @@ use gpui_kit::*;
 
 impl RenderOnce for ComposerModalView {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
-        let on_close_backdrop = self.callbacks.on_close.clone();
+        let on_close_backdrop = self.callbacks.on_backdrop.clone();
         div()
             .dev_id(MODAL_BACKDROP_ID)
             .absolute()

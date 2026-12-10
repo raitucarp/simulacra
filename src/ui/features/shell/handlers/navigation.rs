@@ -61,8 +61,12 @@ impl AppView {
         cx.notify();
     }
 
-    /// Opens the composer modal for a new thread.
+    /// Opens the composer modal for a new thread; while it is open, goes back to it instead of
+    /// clearing it (U-01: Ctrl+N used to throw the thread away).
     pub(crate) fn new_thread(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.composer_modal.read(cx).is_open() {
+            return self.composer_modal.update(cx, |panel, cx| panel.focus_open(window, cx));
+        }
         self.open_composer_modal(ComposerModalMode::NewThread, window, cx);
     }
 

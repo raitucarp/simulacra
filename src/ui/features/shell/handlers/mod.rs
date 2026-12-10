@@ -12,7 +12,7 @@ mod arena_spend; // sb P16
 mod arena_sync;
 mod beliefs;
 mod beliefs_material;
-mod capture;
+mod capture; mod capture_paste; // U-08: paste anywhere asks first
 mod chrome;
 mod right_panel;
 mod commands;

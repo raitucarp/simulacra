@@ -33,7 +33,7 @@ fn paste(entity: &Entity<ComposerModalPanel>) -> PasteCallback {
 fn callbacks(entity: &Entity<ComposerModalPanel>) -> ModalCallbacks {
     type P = ComposerModalPanel;
     ModalCallbacks {
-        on_close: act(entity, P::close),
+        on_close: act(entity, P::request_close), on_backdrop: act(entity, P::backdrop_close), // U-01
         on_submit: act(entity, P::submit),
         on_toggle_link: act(entity, P::toggle_link),
         on_toggle_image: act(entity, P::toggle_image),
@@ -96,10 +96,8 @@ fn pick_tint(entity: &Entity<ComposerModalPanel>) -> TintCallback {
 impl Render for ComposerModalPanel {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let problem = self.submit_problem(cx);
-        let notice = self
-            .error
-            .clone()
-            .or_else(|| visible_problem_message(problem, self.drafts.len()));
+        let feeling = self.feeling.open;
+        let notice = self.error.clone().or_else(|| self.pending_notice()).or_else(|| visible_problem_message(problem, self.drafts.len())); // U-06: the button waits for the attachments
         let drafts = self
             .drafts
             .iter()
@@ -121,14 +119,14 @@ impl Render for ComposerModalPanel {
             is_link_input_open: self.is_link_input_open,
             is_image_input_open: self.is_image_input_open,
             notice,
-            can_post: problem.is_none() && !matches!(self.schedule_choice(cx), Some(Err(_))) && !self.lock_blocks(cx) && !matches!(self.feeling_choice(cx), Some(Err(_))),
+            can_post: self.can_post(problem, cx),
             preview: self.preview,
             tint: self.tint,
-            schedule: self.schedule_view(cx), lock: self.lock_view(cx), feeling: self.feeling_view(cx), // X3; M2
+            schedule: self.schedule_view(cx).filter(|_| !feeling), lock: self.lock_view(cx).filter(|_| !feeling), feeling: self.feeling_view(cx), // X3; M2: a feeling goes now and open, so their rows step aside (U-05)
             symbols: self.symbol_view(cx),
             version: self.version_view(cx),
             free: self.free_view(cx),
-            todo_help: self.todo_help_open(), style_open: self.style_shown(), todo_suggest: self.todo_suggest_view(cx), // D1, D11
+            todo_help: self.todo_help_open() && !feeling, style_open: self.style_shown() && !feeling, todo_suggest: self.todo_suggest_view(cx), // D1, D11
             atomic_hint: self.atomic_hint_view(cx),
             readability: self.readability_view(cx),
             callbacks: callbacks(&cx.entity()),

@@ -55,10 +55,7 @@ impl ComposerModalPanel {
     /// Opens the modal in `mode` with `text` in its first post (sb E3: "Turn into a post").
     pub fn open_with_text(&mut self, mode: ComposerModalMode, text: String, window: &mut Window, cx: &mut Context<Self>) {
         self.open(mode, window, cx);
-        if let Some(input) = self.drafts.first().map(|slot| slot.input.clone()) {
-            input.update(cx, |state, cx| state.set_value(text, window, cx));
-        }
-        cx.notify();
+        self.prefill(&text, window, cx);
     }
 
     /// Appends an empty post to the thread and focuses it.
@@ -79,9 +76,10 @@ impl ComposerModalPanel {
         cx.notify();
     }
 
-    /// Replaces an over-long post with limit-sized posts split on sentence/word boundaries.
+    /// Replaces an over-long post with limit-sized posts split on sentence/word boundaries (not
+    /// while editing: an edit saves one post, U-06).
     pub(super) fn split_draft(&mut self, index: usize, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(input) = self.drafts.get(index).map(|slot| slot.input.clone()) else {
+        let Some(input) = self.drafts.get(index).filter(|_| !self.is_editing()).map(|slot| slot.input.clone()) else {
             return;
         };
         let text = input.read(cx).value().to_string();
@@ -119,6 +117,7 @@ impl ComposerModalPanel {
         if let Some(first) = self.drafts.first() {
             first.input.update(cx, |state, cx| state.set_value(text.to_string(), window, cx));
         }
+        self.mark_pristine(cx); // U-01: the given text is where it starts
         cx.notify();
     }
 

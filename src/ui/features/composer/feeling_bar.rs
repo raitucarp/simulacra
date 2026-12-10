@@ -108,6 +108,7 @@ pub(super) fn feeling_row(view: &FeelingView, on_pick: EmojiCallback, on_step: I
         .border_t(theme.border_width_hairline)
         .border_color(theme.border_subtle)
         .child(top)
+        .child(div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!("composer.feeling.draft_kept").to_string())) // U-05: what a feeling leaves out
         .child(note_field(&view.note, on_submit))
         .child(Input::new(&view.search).small().cleanable(true))
         .child(grid)
@@ -120,7 +121,7 @@ mod tests {
 
     #[test]
     fn every_feeling_text_is_translated_and_the_grid_offers_smileys() {
-        for key in ["composer.feeling.button", "composer.feeling.label", "composer.feeling.intensity", "composer.feeling.note_placeholder", "composer.feeling.search_placeholder"] {
+        for key in ["composer.feeling.button", "composer.feeling.label", "composer.feeling.intensity", "composer.feeling.note_placeholder", "composer.feeling.search_placeholder", "composer.feeling.draft_kept", "composer.feeling.not_now", "composer.feeling.no_files"] {
             assert_ne!(rust_i18n::t!(key, locale = "en"), key);
         }
         for problem in [FeelingProblem::NoEmoji, FeelingProblem::TooManyEmojis, FeelingProblem::NoteTooLong] {

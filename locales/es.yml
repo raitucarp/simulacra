@@ -9028,3 +9028,19 @@ about.support.note: "Simulacra es gratis y lo hace una sola persona. Si te ayuda
 about.support.button: "Apoyar en Ko-fi"
 palette.cmd.support_simulacra: "Apoyar Simulacra"
 palette.cmd.support_simulacra_keywords: "apoyar, donar, ko-fi, café, gracias, acerca de, autor"
+# U-01: the writing window asks before it throws work away
+composer.discard.title: "¿Descartar este hilo?"
+composer.discard.title_edit: "¿Descartar tus cambios?"
+composer.discard.desc: "Se perderá lo que escribiste y adjuntaste aquí."
+composer.discard.ok: "Descartar"
+composer.discard.keep: "Seguir editando"
+# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
+composer.feeling.draft_kept: "Solo se publica el sentimiento: ahora mismo, sin candado, sin color ni adjuntos. Cierra esta barra para volver a tu borrador."
+composer.feeling.not_now: "No mientras publicas un sentimiento"
+composer.feeling.no_files: "Un sentimiento se publica sin archivos. Cierra la barra de sentimientos para adjuntarlos."
+# U-06: attachments are never dropped without a word
+composer.image_path_missing: "No hay ninguna imagen en esa ruta."
+composer.attachments_pending: "Los adjuntos aún se están añadiendo. Publica cuando estén listos."
+# U-08: paste anywhere asks first
+capture.paste.title: "¿Guardar el portapapeles en tu bandeja de entrada?"
+capture.paste.image: "Una imagen copiada."

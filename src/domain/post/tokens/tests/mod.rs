@@ -6,6 +6,7 @@ mod embeds; // N1
 mod fences;
 mod inline;
 mod legacy;
+mod mentions;
 mod props;
 mod urls;
 mod visible_length;

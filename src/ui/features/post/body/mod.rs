@@ -13,6 +13,7 @@ mod inline;
 mod layout;
 mod link;
 mod marks;
+mod mention; // @handles as ways into the profile
 mod spoiler;
 
 use super::consts::LINE_BREAK;
@@ -129,6 +130,7 @@ fn render_item<L: PostLookup>(
             with_trailing(clickable(pill, target, links.on_wikilink.as_ref()), trailing, theme)
         }
         Item::Url { url, trailing } => with_trailing(link::link_span(index, url, theme), trailing, theme),
+        Item::Mention { handle, trailing } => mention::mention(index, handle, trailing, lookup, theme, links),
         Item::Hashtag { tag, trailing } => {
             let span = clickable(render_hashtag_span(tag, theme), tag, links.on_tag.as_ref());
             with_trailing(span, trailing, theme)

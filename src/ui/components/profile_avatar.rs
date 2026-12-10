@@ -1,6 +1,7 @@
-//! A profile's avatar that says who it is: resting the pointer on it shows a card with the
-//! portrait, name, handle, role and a few words about the profile, and a click opens the profile
-//! (an agent's or persona's lab) through [`OpenProfile`], which the shell's root handles.
+//! Every way a profile is named says who it is: resting the pointer on its avatar, name, handle or
+//! an @mention of it shows a card with the portrait, name, handle, role and a few words about the
+//! profile, and a click opens the profile (an agent's or persona's lab) through [`OpenProfile`],
+//! which the shell's root handles.
 
 use crate::domain::{Profile, ProfileId};
 use crate::theme::ThemeTokens;
@@ -28,35 +29,32 @@ fn open(id: &ProfileId, window: &mut Window, cx: &mut App) {
 /// `profile`'s avatar at `size`, with its hover card and click. `scope` tells apart the places
 /// one profile appears at once (a post id, a row index), since every card needs its own id.
 pub fn profile_avatar(scope: impl std::fmt::Display, profile: &Profile, size: Pixels, theme: &ThemeTokens) -> AnyElement {
-    let key = SharedString::from(format!("profile-avatar-{scope}-{}", profile.id));
+    let trigger = div().flex_shrink_0().rounded(theme.radius_full).child(render_profile_avatar(profile, size, theme));
+    profile_link(format_args!("avatar-{scope}"), profile, trigger, theme)
+}
+
+/// `content` (a name, a handle, an @mention, an avatar) as a way into `profile`: resting the
+/// pointer on it shows the profile's card, a click opens the profile. Every place a profile is
+/// named behaves the same, as on X or Threads. `scope` must be unique in the window.
+pub fn profile_link(scope: impl std::fmt::Display, profile: &Profile, content: Div, theme: &ThemeTokens) -> AnyElement {
+    let key = SharedString::from(format!("profile-{scope}-{}", profile.id));
     let id = profile.id.clone();
-    let trigger = div()
+    let trigger = content
         .id(key.clone())
-        .flex_shrink_0()
-        .rounded(theme.radius_full)
         .cursor_pointer()
         // The card under it would take the press as "select this post".
         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
         .on_click(move |_, window, cx| {
             cx.stop_propagation();
             open(&id, window, cx);
-        })
-        .child(render_profile_avatar(profile, size, theme));
+        });
     let (profile, theme) = (profile.clone(), theme.clone());
     HoverCard::new(key).anchor(Anchor::TopLeft).trigger(trigger).content(move |_, _, _| profile_card(&profile, &theme)).into_any_element()
 }
 
-/// A profile's name that opens the profile when clicked (the avatar's card already shows the rest).
-pub fn profile_name_link(scope: impl std::fmt::Display, profile: &Profile, name: Div) -> Stateful<Div> {
-    let id = profile.id.clone();
-    name.id(SharedString::from(format!("profile-name-{scope}-{}", profile.id)))
-        .cursor_pointer()
-        .hover(|style| style.underline())
-        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-        .on_click(move |_, window, cx| {
-            cx.stop_propagation();
-            open(&id, window, cx);
-        })
+/// A profile's name or handle as a [`profile_link`], underlined on hover like a link.
+pub fn profile_name_link(scope: impl std::fmt::Display, profile: &Profile, name: Div, theme: &ThemeTokens) -> AnyElement {
+    profile_link(scope, profile, name.hover(|style| style.underline()), theme)
 }
 
 /// "Occupation · place", when the profile has either.
@@ -72,7 +70,7 @@ fn about(profile: &Profile) -> Option<String> {
     [persona.bio.trim(), persona.description.trim()].into_iter().find(|text| !text.is_empty()).map(str::to_string)
 }
 
-/// The card shown while the pointer rests on the avatar.
+/// The card shown while the pointer rests on a profile's avatar, name, handle or mention.
 fn profile_card(profile: &Profile, theme: &ThemeTokens) -> Div {
     let id = profile.id.clone();
     let name = div().min_w_0().truncate().font_family(theme.font_family_display.clone()).text_size(theme.font_size_base).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(profile.name.clone());

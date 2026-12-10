@@ -2,7 +2,7 @@
 
 use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
-use crate::ui::components::profile_avatar;
+use crate::ui::components::{profile_avatar, profile_name_link};
 use crate::ui::icons::LucideIcon;
 use crate::ui::molecules::post_item::{render_body_tokens, BodyLinks, PostLookup};
 use gpui_kit::base::StyledExt;
@@ -19,7 +19,9 @@ fn render_author(post: &Post, author: &Profile, theme: &ThemeTokens) -> Div {
         .items_center()
         .gap(theme.spacing_xs_plus)
         .child(div().flex_none().child(profile_avatar(format_args!("spark-{}", post.id), author, theme.avatar_size_sm, theme)))
-        .child(
+        .child(profile_name_link(
+            format_args!("spark-name-{}", post.id),
+            author,
             div()
                 .min_w_0()
                 .truncate()
@@ -28,8 +30,11 @@ fn render_author(post: &Post, author: &Profile, theme: &ThemeTokens) -> Div {
                 .font_bold()
                 .text_color(theme.text_primary)
                 .child(author.name.clone()),
-        )
-        .child(
+            theme,
+        ))
+        .child(profile_name_link(
+            format_args!("spark-handle-{}", post.id),
+            author,
             div()
                 .min_w_0()
                 .truncate()
@@ -37,7 +42,8 @@ fn render_author(post: &Post, author: &Profile, theme: &ThemeTokens) -> Div {
                 .text_size(theme.font_size_label)
                 .text_color(theme.text_muted)
                 .child(author.handle.clone()),
-        )
+            theme,
+        ))
 }
 
 fn render_item_header(post: &Post, author: &Profile, theme: &ThemeTokens) -> Div {

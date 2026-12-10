@@ -7,7 +7,7 @@ use crate::domain::post::SourceLocator;
 use crate::domain::review::item::{Anchor, Face};
 use crate::domain::Post;
 use crate::theme::ThemeTokens;
-use crate::ui::components::profile_avatar;
+use crate::ui::components::{profile_avatar, profile_name_link};
 use crate::ui::features::post::render_post_body;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -30,8 +30,8 @@ pub fn render_post_face(view: &PostView, theme: &ThemeTokens) -> Div {
         .flex_wrap()
         .items_center()
         .gap_x(theme.spacing_sm)
-        .child(div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(author.name.clone()))
-        .child(div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(author.handle.clone()))
+        .child(profile_name_link(format_args!("review-name-{}", post.id), author, div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(author.name.clone()), theme))
+        .child(profile_name_link(format_args!("review-handle-{}", post.id), author, div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(author.handle.clone()), theme))
         .child(div().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_xs).text_color(theme.text_muted).child(format!("{META_SEPARATOR} {time}")));
     let linked: &[Post] = &view.linked;
     div()

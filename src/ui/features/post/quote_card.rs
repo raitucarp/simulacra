@@ -8,7 +8,7 @@ use super::lookup::PostLookup;
 use crate::domain::{Post, Profile, ProfileRole};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::render_role_badge;
-use crate::ui::components::profile_avatar;
+use crate::ui::components::{profile_avatar, profile_name_link};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
@@ -72,15 +72,18 @@ fn render_quoted_meta(quoted: &Post, author: &Profile, theme: &ThemeTokens) -> D
         .items_center()
         .gap(theme.spacing_sm)
         .child(profile_avatar(format_args!("quote-{}", quoted.id), author, theme.avatar_size_sm, theme))
-        .child(
+        .child(profile_name_link(
+            format_args!("quote-name-{}", quoted.id),
+            author,
             div()
                 .font_family(theme.font_family_display.clone())
                 .text_size(theme.font_size_xs)
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(theme.text_primary)
                 .child(author.name.clone()),
-        )
-        .child(small_meta(theme, theme.font_family_ui.clone()).child(author.handle.clone()))
+            theme,
+        ))
+        .child(profile_name_link(format_args!("quote-handle-{}", quoted.id), author, small_meta(theme, theme.font_family_ui.clone()).child(author.handle.clone()), theme))
         .when(quoted_is_agent, |this| this.child(render_role_badge(&author.role, theme)))
         .child(small_meta(theme, theme.font_family_ui.clone()).child(META_SEPARATOR))
         .child(small_meta(theme, theme.font_family_ui.clone()).child(quoted_time))

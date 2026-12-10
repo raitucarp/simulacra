@@ -1,7 +1,7 @@
-//! Atomic inline tokens: `[[wikilinks]]`, `#hashtags` and web links, each with trailing punctuation.
+//! Atomic inline tokens: `[[wikilinks]]`, `#hashtags`, `@mentions` and web links, each with trailing punctuation.
 
 use super::BodyToken;
-use crate::domain::post::parse::HASHTAG_SIGIL as HASHTAG_MARKER;
+use crate::domain::post::parse::{HASHTAG_SIGIL as HASHTAG_MARKER, MENTION_SIGIL};
 
 /// Opening bracket character of a wikilink delimiter.
 const WIKILINK_OPEN_CHAR: char = '[';
@@ -61,6 +61,22 @@ pub(super) fn scan_hashtag(chars: &[char], i: usize) -> Option<(BodyToken, usize
     let tag: String = chars[i..end].iter().collect();
     let (trailing, next) = scan_trailing(chars, end);
     Some((BodyToken::Hashtag { tag, trailing }, next))
+}
+
+/// Scans an `@handle` mention starting at `i`: it starts a word like a hashtag, and a handle
+/// is letters, digits and underscores, so an e-mail address is never a mention.
+pub(super) fn scan_mention(chars: &[char], i: usize) -> Option<(BodyToken, usize)> {
+    let starts_word = i == 0 || chars[i - 1].is_whitespace() || is_mark_char(chars[i - 1]);
+    if chars[i] != MENTION_SIGIL || !starts_word {
+        return None;
+    }
+    let end = (i + 1..chars.len()).find(|&e| !(chars[e].is_alphanumeric() || chars[e] == UNDERSCORE)).unwrap_or(chars.len());
+    if end <= i + 1 {
+        return None;
+    }
+    let handle: String = chars[i..end].iter().collect();
+    let (trailing, next) = scan_trailing(chars, end);
+    Some((BodyToken::Mention { handle, trailing }, next))
 }
 
 /// Scans an `http(s)` URL that starts a word at `i` (L1), as written; returns the token and

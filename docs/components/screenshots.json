@@ -279,6 +279,16 @@
   "light": true,
   "width": 180
  },
+ "composer-assist-mention": {
+  "height": 220,
+  "light": true,
+  "width": 570
+ },
+ "composer-assist-tokens": {
+  "height": 438,
+  "light": true,
+  "width": 632
+ },
  "composer-attachments": {
   "height": 413,
   "light": true,

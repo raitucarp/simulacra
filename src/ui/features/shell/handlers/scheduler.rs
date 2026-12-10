@@ -45,6 +45,12 @@ impl AppView {
         cx.notify();
     }
 
+    /// "Turn it on" in an "Autonomous posting is off" notice: the same switch as Settings.
+    pub(in crate::ui::features::shell) fn enable_autonomous_posting(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        use crate::domain::preferences::{AgentField, SettingField, SettingValue};
+        self.edit_preference(SettingField::Agents(AgentField::AutonomousPosting), SettingValue::Toggle(true), window, cx);
+    }
+
     /// One heartbeat: enqueue every due agent, then start queued generations. Paused during
     /// quiet hours and while no API key is configured anywhere (one notice); agents whose
     /// engine is backing off after failures, or has no key, are skipped when their turn comes.

@@ -58,3 +58,5 @@ pub const ABOUT_MAKER_LINK: &str = "about-maker-link";
 pub const ABOUT_WEBSITE_LINK: &str = "about-website-link";
 pub const ABOUT_GUIDE_LINK: &str = "about-guide-link";
 pub const ABOUT_SOURCE_LINK: &str = "about-source-link";
+/// "Turn it on" in the "Autonomous posting is off" notice (Review, the celebration, the inspector).
+pub const AUTONOMY_TURN_ON: &str = "autonomy-turn-on";

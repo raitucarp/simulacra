@@ -6,7 +6,7 @@ use super::profile_tabs::{beliefs_column, profile_tabs};
 use super::recommended::recommended_column;
 use crate::domain::{Profile, ProfileId};
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_profile_avatar;
+use crate::ui::atoms::{render_profile_avatar, render_role_badge};
 use crate::ui::components::{meta_badge, mono_tag, BadgeColors};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariant, ButtonVariants};
@@ -42,7 +42,7 @@ fn identity(profile: &Profile, active_persona: bool, theme: &ThemeTokens) -> Div
         .gap(theme.spacing_xs)
         .child(div().text_size(theme.font_size_xl).font_weight(FontWeight::BOLD).child(profile.name.clone()))
         .child(div().text_size(theme.font_size_sm).text_color(theme.text_muted).child(profile.display_handle()))
-        .child(div().flex().gap(theme.spacing_xs).child(mono_tag(profile.config.mbti.code(), accent, theme)).children(active))
+        .child(div().flex().items_center().gap(theme.spacing_xs).children(profile.is_agent().then(|| render_role_badge(&profile.role, theme))).child(mono_tag(profile.config.mbti.code(), accent, theme)).children(active))
         .children((!meta.is_empty()).then(|| div().text_size(theme.font_size_sm).text_color(theme.text_secondary).child(meta.join(META_SEPARATOR))));
     div().flex().items_center().gap(theme.section_gap).child(render_profile_avatar(profile, theme.forge_portrait_size * PORTRAIT_SCALE, theme)).child(text)
 }

@@ -30,6 +30,7 @@ impl AppView {
             guide_hidden: self.state.forge_guide_hidden(),
             prompt: self.prompt_context(&self.state.active_network_id),
             credentials: self.state.credentials.clone(),
+            autonomy: self.state.scheduler_enabled(),
         }
     }
 
@@ -84,19 +85,13 @@ impl AppView {
             ForgeEvent::OpenAiSettings => self.open_ai_settings(window, cx),
             ForgeEvent::Suggest(job) => self.run_forge_suggest(forge, job.clone(), window, cx),
             ForgeEvent::ImageIdeas => self.open_image_ideas_for_forge(window, cx),
+            ForgeEvent::EnableAutonomy => self.enable_autonomous_posting(window, cx),
         }
         cx.notify();
     }
 
     /// Stores the finished profile, selects it in the roster and runs its first turn if asked.
-    fn commit_forged(
-        &mut self,
-        forge: &Entity<ForgeView>,
-        profile: crate::domain::Profile,
-        (bring_to_life, intro_post): (bool, bool),
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
+    fn commit_forged(&mut self, forge: &Entity<ForgeView>, profile: crate::domain::Profile, (bring_to_life, intro_post): (bool, bool), window: &mut Window, cx: &mut Context<Self>) {
         let (id, is_agent) = (profile.id.clone(), profile.is_agent());
         if let Err(err) = self.state.update_profile(profile) {
             self.report_storage_failure(&err, window, cx);
@@ -128,13 +123,14 @@ impl AppView {
         }
     }
 
-    /// Keeps an open forge on the current theme and the stored credentials.
+    /// Keeps an open forge on the current theme, the stored credentials and the autonomy switch.
     pub(super) fn sync_forge_theme(&self, cx: &mut Context<Self>) {
         if let Some(session) = &self.forge {
-            let (theme, credentials) = (self.theme.clone(), self.state.credentials.clone());
+            let (theme, credentials, autonomy) = (self.theme.clone(), self.state.credentials.clone(), self.state.scheduler_enabled());
             session.view.update(cx, |forge, cx| {
                 forge.set_theme(&theme, cx);
                 forge.set_credentials(&credentials, cx);
+                forge.set_autonomy(autonomy, cx);
             });
         }
     }

@@ -71,8 +71,8 @@ impl JobKind {
             Self::NewPost(seed) => DialecticEngine::generate_heuristic_root_text(agent, seed),
             Self::Progress { item, .. } => DialecticEngine::generate_progress_text(agent, item),
             Self::Version { post, task } => DialecticEngine::version_heuristic_text(post, agent, task),
-            Self::Alchemy { request, .. } => request.offline_answer(),
-            Self::TextOp { .. } => String::new(), // never cached: a failed run asks again
+            // never a made-up answer: a failed run shows as failed and asks again
+            Self::Alchemy { .. } | Self::TextOp { .. } => String::new(),
         }
     }
 

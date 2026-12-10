@@ -1,6 +1,7 @@
 //! One node on the bench, drawn at the camera's zoom: a header tinted by its family with its
 //! icon and name, its sockets (coloured by type) with their names, its settings inline, and a
-//! strip previewing its first output live (or why it waits or failed).
+//! strip previewing its first output live (or why it waits or failed; a failed agent call
+//! has its own strip with Retry, see `failure`).
 
 use super::geometry::{socket_rows, to_screen, Sizes};
 use super::icons::{family_color, node_icon, socket_color};
@@ -87,6 +88,8 @@ impl AlchemyPanel {
         let selected = self.selected.contains(&node.id);
         let detailed = self.view.zoom >= DETAIL_ZOOM;
         let rows = socket_rows(node);
+        let strip = detailed.then(|| self.failure_strip(node, cx)).flatten();
+        let failed = self.failure(node).is_some();
         div()
             .dev_id(dev_ids::item(dev_ids::ALCHEMY_NODE, &node.id.0.to_string()))
             .absolute()
@@ -96,12 +99,12 @@ impl AlchemyPanel {
             .rounded(self.scaled(self.theme.radius_md))
             .bg(self.theme.bg_card)
             .border(if selected { self.theme.border_width_threadline } else { self.theme.border_width_hairline })
-            .border_color(if selected { self.theme.accent_brand } else { self.theme.border })
+            .border_color(if selected { self.theme.accent_brand } else if failed { self.theme.accent_danger } else { self.theme.border })
             .when(node.muted, |d| d.opacity(self.theme.graph_dim_opacity))
             .flex()
             .flex_col()
             .child(self.header(node))
-            .when(detailed, |d| d.children((0..rows).map(|row| self.socket_row(node, row))).children(self.param_rows(node, cx)).child(self.preview(node)))
+            .when(detailed, |d| d.children((0..rows).map(|row| self.socket_row(node, row))).children(self.param_rows(node, cx)).child(strip.unwrap_or_else(|| self.preview(node))))
             .when(!detailed, |d| d.h(self.scaled(px(super::geometry::node_height(node, &Sizes::of(&self.theme))))))
     }
 }

@@ -92,4 +92,17 @@ impl AppView {
             host.panel.update(cx, |panel, cx| panel.answered(&graph, key, answer, cx));
         }
     }
+
+    /// An agent's call for an AI node failed: nothing is kept, the node shows why, with Retry.
+    pub(in crate::ui::features::shell) fn alchemy_failed(&mut self, mark: &crate::domain::alchemy::AlchemyMark, reason: String, cx: &mut Context<Self>) {
+        if let Some(host) = &self.alchemy {
+            let (graph, key) = (mark.graph.clone(), mark.key.clone());
+            host.panel.update(cx, |panel, cx| panel.failed(&graph, key, reason, cx));
+        }
+    }
+}
+
+/// The short reason an AI node shows for a failed call.
+pub(super) fn failure_reason(failure: &crate::agent::LlmFailure) -> String {
+    if failure.missing_key { t!("alchemy.node.failed_no_key").to_string() } else { failure.message.clone() }
 }

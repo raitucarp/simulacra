@@ -101,6 +101,6 @@ impl ForgeView {
             });
             ToggleCard::custom(INTRO_ID, tr(INTRO_KEY), self.intro_post, theme, move |on, w, cx| toggle(on, w, cx)).hint(Some(tr(INTRO_HINT_KEY)))
         });
-        card(theme).children(intro).child(button.on_click(move |_, w, cx| go(w, cx)))
+        card(theme).children(self.autonomy_notice(handle)).children(intro).child(button.on_click(move |_, w, cx| go(w, cx)))
     }
 }

@@ -21,6 +21,8 @@ pub struct ForgeContext {
     pub prompt: PromptContext,
     /// Stored keys, for the Engine step's pickers, readiness badges and probes.
     pub credentials: CredentialStore,
+    /// Whether autonomous posting is on (Review and the celebration say so when it is off).
+    pub autonomy: bool,
 }
 
 /// How the forge was opened.

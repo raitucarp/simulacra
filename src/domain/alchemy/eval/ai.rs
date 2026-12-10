@@ -65,10 +65,4 @@ impl AiRequest {
         }
         format!("{}\n\n\"\"\"\n{}\n\"\"\"", self.instruction(), self.input)
     }
-
-    /// The answer used when no model can be reached: the text's opening, plainly kept.
-    pub fn offline_answer(&self) -> String {
-        let opening: Vec<String> = super::super::text::sentences(&self.input).into_iter().take(2).collect();
-        opening.join(" ")
-    }
 }

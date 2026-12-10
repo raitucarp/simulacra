@@ -44,7 +44,7 @@ pub(crate) fn conversation_children(ctx: &InspectorContext<'_>, conversation: &C
     children.extend(super::inspector_answers::render_question_answers(ctx, conversation.focused).map(IntoElement::into_any_element)); // N9
     children.extend(super::inspector_rules::render_rules(ctx, conversation.focused).map(IntoElement::into_any_element)); // if-then posts
     if conversation.branches.is_empty() {
-        children.push(render_grounding_callout(ctx.theme).into_any_element());
+        children.push(render_grounding_callout(ctx).into_any_element());
     }
     for branch in &conversation.branches {
         children.extend(branch_cards(ctx, branch));

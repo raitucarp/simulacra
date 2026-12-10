@@ -31,6 +31,7 @@ impl AlchemyPanel {
         let text = match self.run {
             RunState::Asking { asked, answered } if answered < asked => t!("alchemy.run.asking", answered = answered, asked = asked).to_string(),
             RunState::Wrote(count) => t!("alchemy.run.wrote", count = count).to_string(),
+            _ if self.failed_count() > 0 => return Some((t!("alchemy.run.failed", count = self.failed_count()).to_string(), true)),
             _ if waiting > 0 => t!("alchemy.run.waiting", count = waiting).to_string(),
             _ => return None,
         };

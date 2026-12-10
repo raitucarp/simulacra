@@ -20,6 +20,7 @@ impl AppView {
                 self.inspector.month = Some((root, month));
                 cx.notify();
             }
+            InspectorCommand::EnableAutonomy => self.enable_autonomous_posting(window, cx),
         }
     }
 

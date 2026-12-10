@@ -1,4 +1,4 @@
-//! One roster entry: avatar, name, handle/description and MBTI + status markers.
+//! One roster entry: avatar, name, handle/description and AI, MBTI and status markers.
 
 use crate::domain::Profile;
 use crate::theme::ThemeTokens;
@@ -10,6 +10,7 @@ use crate::ui::menus::render_menu;
 use gpui_kit::component::menu::ContextMenuExt;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
+use rust_i18n::t;
 
 const ROW_ID_PREFIX: &str = dev_ids::ROSTER_ROW;
 
@@ -80,7 +81,7 @@ fn identity(prof: &Profile, selected: bool, theme: &ThemeTokens) -> Div {
         )
 }
 
-/// MBTI code tag plus an "active" marker (dot for running agents, glyph for the in-use persona).
+/// An "AI" tag for agents, the MBTI code tag, and an "active" marker (dot for running agents, glyph for the in-use persona).
 fn markers(prof: &Profile, active_user_persona: bool, theme: &ThemeTokens) -> Div {
     let is_agent = prof.is_agent();
     let code_color = if is_agent { theme.accent_agent } else { theme.accent_user };
@@ -90,7 +91,7 @@ fn markers(prof: &Profile, active_user_persona: bool, theme: &ThemeTokens) -> Di
         .flex_col()
         .items_end()
         .gap(theme.spacing_2xs)
-        .child(mono_tag(prof.config.mbti.code(), code_color, theme).font_weight(FontWeight::SEMIBOLD))
+        .child(div().flex().gap(theme.spacing_2xs).when(is_agent, |s| s.child(mono_tag(t!("role.ai").to_string(), code_color, theme))).child(mono_tag(prof.config.mbti.code(), code_color, theme).font_weight(FontWeight::SEMIBOLD)))
         .when(is_agent && prof.config.is_active, |s| {
             s.child(status_dot(theme.accent_success, theme))
         })

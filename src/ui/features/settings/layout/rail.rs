@@ -12,7 +12,7 @@ use super::super::props::{SettingsData, SettingsInputs};
 use super::super::tabs::SettingsTab;
 use super::rail_parts::{count_badge, render_footer, search_box, tab_label};
 use crate::theme::ThemeTokens;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::Icon;

@@ -8,7 +8,7 @@ use crate::theme::ThemeTokens;
 use crate::ui::components::observed;
 use crate::ui::dev_ids;
 use crate::ui::features::command_palette::CommandId;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::features::settings::{SettingRow, SettingsCommand, SettingsTab};
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::{MenuItem, MenuText};

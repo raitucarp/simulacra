@@ -1,6 +1,7 @@
 //! A goal's detail: its forecast and progress, the measured numbers as tiles, its tasks
 //! (tick, add) and its linked material, with "Mark reached", "Gap radar" and "Delete".
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, count_tile, surface};
@@ -73,7 +74,7 @@ impl ReviewPanel {
             .on_click(cx.listener(move |this, _, _, cx| this.change_goal(|goal| Goal { completed: !completed, ..goal }, cx)));
         let radar_id = goal.id.clone();
         let radar = Button::new(RADAR_ID).ghost().xsmall().icon(Icon::new(LucideIcon::Gauge)).label(tr("learning.goals.radar")).on_click(cx.listener(move |this, _, _, cx| this.open_gaps_for(Some(radar_id.clone()), cx)));
-        let delete = Button::new(DELETE_ID).ghost().xsmall().icon(Icon::new(LucideIcon::Trash)).tooltip(tr("learning.goals.delete")).on_click(cx.listener(move |this, _, _, cx| this.delete_goal(id.clone(), cx)));
+        let delete = Button::new(DELETE_ID).ghost().small().icon(Icon::new(LucideIcon::Trash)).named(tr("learning.goals.delete")).on_click(cx.listener(move |this, _, _, cx| this.delete_goal(id.clone(), cx)));
         control_row(theme).child(back).child(div().flex_1()).child(radar).child(reached).child(delete)
     }
 

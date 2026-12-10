@@ -30,7 +30,7 @@ const MORE: [CommandId; 7] = [C::NewJournalEntry, C::LogMood, C::NewTimeCapsule,
 pub(super) fn render_new_button(is_rail: bool, shell_focus: FocusHandle, theme: &ThemeTokens) -> impl IntoElement {
     let label = t!(NEW_LABEL_KEY).to_string();
     let button = Button::new(NEW_BUTTON_ID).primary().icon(Icon::new(LucideIcon::Plus));
-    let button = if is_rail { button.tooltip(label) } else { button.label(label).dropdown_caret(true).w_full() };
+    let button = if is_rail { button.tooltip(label.clone()).accessibility_label(label) } else { button.label(label).dropdown_caret(true).w_full() };
     let menu_width = theme.new_menu_width;
     button.dropdown_menu(move |menu, window, cx| render_menu(menu, &new_menu_spec().action_context(shell_focus.clone()).min_width(menu_width), window, cx))
 }

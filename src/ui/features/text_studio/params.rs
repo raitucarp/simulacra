@@ -1,6 +1,7 @@
 //! A modifier's parameter controls: a stepper for numbers (with a dice for seeds), a row of
 //! options for choices, and agent chips for a persona voice.
 
+use crate::ui::components::NamedButton;
 use super::{send, tr, StudioEvent, StudioView};
 use crate::domain::text_ops::{Modifier, ParamKind, ParamSpec, ParamValue};
 use crate::ui::dev_ids;
@@ -32,7 +33,7 @@ fn stepper(modifier: &Modifier, spec: &ParamSpec, view: &StudioView) -> Div {
     let ParamKind::Int { min, max, .. } = spec.kind else { return div() };
     let value = modifier.params.int(spec);
     let step = |part: &str, icon: LucideIcon, to: i64, off: bool| {
-        Button::new(control_id(modifier, spec, part)).ghost().xsmall().icon(Icon::new(icon)).disabled(off).on_click(set(view, modifier, spec, ParamValue::Int(to)))
+        Button::new(control_id(modifier, spec, part)).ghost().small().icon(Icon::new(icon)).named(rust_i18n::t!(match part { "down" => "a11y.decrease", "up" => "a11y.increase", _ => "a11y.reroll" }).to_string()).disabled(off).on_click(set(view, modifier, spec, ParamValue::Int(to)))
     };
     let shown = div().min_w(theme.icon_size_2xl).text_center().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_xs).text_color(theme.text_primary).child(value.to_string());
     let dice = (spec.key == SEED).then(|| step("roll", LucideIcon::Dices, rolled(value, max), false).tooltip(tr("studio.reroll")));

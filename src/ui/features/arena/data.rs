@@ -7,7 +7,7 @@ use crate::domain::arena::lab::Experiment;
 use crate::domain::arena::ArenaId;
 use crate::ui::features::arena::ArenaTab;
 use crate::domain::embedding::{BudgetLimits, DailyUsage};
-use crate::domain::{PostId, ProfileId};
+use crate::domain::{PostId, Profile, ProfileId};
 
 /// An agent the page can pick.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -15,6 +15,8 @@ pub struct AgentChoice {
     pub id: ProfileId,
     pub name: String,
     pub handle: String,
+    /// The whole profile, for its avatar and hover card (U-61).
+    pub profile: Profile,
 }
 
 /// What is running.
@@ -71,6 +73,11 @@ pub struct ArenaData {
 impl ArenaData {
     pub fn agent_name(&self, id: &ProfileId) -> String {
         self.agents.iter().find(|agent| &agent.id == id).map(|agent| agent.name.clone()).unwrap_or_else(|| id.to_string())
+    }
+
+    /// The agent `id`, when it is still in the network.
+    pub fn agent(&self, id: &ProfileId) -> Option<&AgentChoice> {
+        self.agents.iter().find(|agent| &agent.id == id)
     }
 
     pub fn debate(&self, id: &ArenaId) -> Option<&Debate> {

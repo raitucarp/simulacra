@@ -7,7 +7,7 @@ use crate::ui::components::{choice_chip, observed, DevId};
 use crate::ui::dev_ids;
 use crate::ui::features::docs::actions::{DocsAction, Send};
 use crate::ui::features::docs::panel::DocsPanel;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;

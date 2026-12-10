@@ -5,7 +5,7 @@ use super::model::Workspace;
 use super::places::place_by_key;
 use super::{display_name, WorkspaceAction, WorkspaceHandler};
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::data::tr;
 use crate::ui::icons::LucideIcon;
@@ -33,7 +33,7 @@ fn place_tile(key: &'static str, index: usize, on: &WorkspaceHandler, theme: &Th
         .bg(theme.bg_card)
         .cursor_pointer()
         .hover(move |style| style.bg(hover_bg))
-        .on_click(move |_, window, cx| on(WorkspaceAction::OpenPlace(key), window, cx))
+        .pressable(theme, t!(place.label_key).to_string(), std::rc::Rc::new(move |window, cx| on(WorkspaceAction::OpenPlace(key), window, cx)))
         .child(div().text_color(theme.accent_brand_text).child(Icon::new(place.icon).size(theme.icon_size_sm)))
         .child(div().text_size(theme.font_size_sm).text_color(theme.text_primary).child(t!(place.label_key).to_string()));
     Some(tile.stagger_in(SharedString::from(format!("workspace-place-{key}")), index, theme).into_any_element())

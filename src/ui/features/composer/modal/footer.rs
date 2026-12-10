@@ -1,6 +1,7 @@
 //! Modal footer: the format toolbar and post options, and the primary post (or
 //! "post all") button.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::super::consts::MODAL_SUBMIT_POST_BTN_ID;
 use super::super::format::format_buttons;
@@ -25,7 +26,7 @@ const STYLE_BTN_ID: &str = dev_ids::COMPOSER_STYLE_TOGGLE;
 
 /// The "Style" button, lit while the tint and symbol rows show.
 fn style_button(open: bool, on_toggle: super::ModalActionCallback) -> Button {
-    Button::new(STYLE_BTN_ID).ghost().small().selected(open).icon(gpui_kit::component::Icon::new(crate::ui::icons::LucideIcon::Palette)).tooltip(t!("composer.style_toggle").to_string()).on_click(move |_, window, cx| on_toggle(window, cx))
+    Button::new(STYLE_BTN_ID).ghost().small().selected(open).icon(gpui_kit::component::Icon::new(crate::ui::icons::LucideIcon::Palette)).named(t!("composer.style_toggle").to_string()).on_click(move |_, window, cx| on_toggle(window, cx))
 }
 
 /// Id scope of the modal's format buttons.

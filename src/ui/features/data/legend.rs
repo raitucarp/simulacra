@@ -1,6 +1,7 @@
 //! The legend page (S9): the core symbols with their fixed meanings, then the custom symbols
 //! the user's posts carry with the meaning the user gave each (editable, one at a time).
 
+use crate::ui::components::NamedButton;
 use super::events::{DataAction, DataEvent};
 use super::sheet::{footer, heading, hint, sheet_frame, SheetParts};
 use super::text::tr;
@@ -63,7 +64,7 @@ fn custom_row(index: usize, (symbol, meaning): &(SymbolRef, String), view: &Lege
     }
     let text = if meaning.is_empty() { tr("symbols.legend.no_meaning") } else { meaning.clone() };
     let (on_edit, edit) = (on_event.clone(), symbol.clone());
-    let button = Button::new(SharedString::from(format!("{EDIT_ID}-{index}"))).ghost().xsmall().icon(LucideIcon::Pencil).tooltip(tr("symbols.legend.edit")).on_click(move |_, w, cx| on_edit(DataEvent::EditMeaning(edit.clone()), w, cx));
+    let button = Button::new(SharedString::from(format!("{EDIT_ID}-{index}"))).ghost().small().icon(LucideIcon::Pencil).named(tr("symbols.legend.edit")).on_click(move |_, w, cx| on_edit(DataEvent::EditMeaning(edit.clone()), w, cx));
     let meaning = div().flex().items_center().gap(theme.spacing_xs).child(div().flex_1().text_size(theme.font_size_xs).text_color(theme.text_muted).child(text)).child(button);
     line(glyph, name, meaning, theme)
 }

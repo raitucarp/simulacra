@@ -2,10 +2,10 @@
 //! ready tool), each tool an illustrated card. Picking one asks the question in one sentence,
 //! then Start opens the new frame's board.
 
-use super::{labels, send, FrameEvent};
+use super::{labels, press, send, FrameEvent};
 use crate::domain::frames::{Family, ToolKey};
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::data::{sheet_footer, sheet_frame, sheet_heading, sheet_hint, tr, DataAction, DataEvent, SheetParts};
 use crate::ui::features::guides::{coach_mark, CoachMark};
@@ -56,7 +56,7 @@ fn tool_card(tool: ToolKey, view: &GalleryView<'_>, theme: &ThemeTokens) -> impl
         .border_color(theme.border_subtle)
         .hover(move |style| style.bg(hover))
         .cursor_pointer()
-        .on_click(send(&view.on_event, FrameEvent::PickTool(Some(tool))))
+        .pressable(theme, labels::tool_name(tool), press(&view.on_event, FrameEvent::PickTool(Some(tool))))
         .flex()
         .flex_col()
         .gap(theme.spacing_xs)

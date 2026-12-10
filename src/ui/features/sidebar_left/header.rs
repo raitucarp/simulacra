@@ -8,7 +8,7 @@ use crate::domain::Network;
 use crate::theme::ThemeTokens;
 use super::icon_button::render_icon_button;
 use crate::ui::features::command_palette::CommandId;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
@@ -70,7 +70,7 @@ fn render_badge(name: &str, theme: &ThemeTokens) -> Div {
 }
 
 /// The collapse (expanded) or expand (rail) button.
-pub(super) fn render_collapse_toggle(is_rail: bool, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Stateful<Div> {
+pub(super) fn render_collapse_toggle(is_rail: bool, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> crate::ui::components::FocusTip {
     let icon = if is_rail { LucideIcon::PanelLeftOpen } else { LucideIcon::PanelLeftClose };
     let label_key = if is_rail { "sidebar.expand" } else { "sidebar.collapse" };
     render_icon_button(COLLAPSE_ID, icon, t!(label_key).to_string(), CommandId::ToggleSidebar, callbacks, theme)

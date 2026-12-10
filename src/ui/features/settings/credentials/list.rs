@@ -1,5 +1,6 @@
 //! The credentials list: one row per stored key with edit / remove actions.
 
+use crate::ui::components::NamedButton;
 use super::super::panes::common::{card, field_title, muted_note, section, section_label, spaced_row};
 use super::editor::render_editor;
 use super::props::{CredentialIdAction, CredentialRowView, CredentialsPaneProps};
@@ -55,17 +56,17 @@ fn render_row(theme: &ThemeTokens, row: &CredentialRowView, on_edit: &Credential
         .child(
             Button::new(format!("{EDIT_BUTTON_PREFIX}{}", row.id))
                 .ghost()
-                .xsmall()
+                .small()
                 .icon(LucideIcon::Edit)
-                .tooltip(t!("settings.credentials_edit").to_string())
+                .named(t!("settings.credentials_edit").to_string())
                 .on_click(move |_, window, cx| on_edit(edit_id.clone(), window, cx)),
         )
         .child(
             Button::new(format!("{REMOVE_BUTTON_PREFIX}{}", row.id))
                 .ghost()
-                .xsmall()
+                .small()
                 .icon(LucideIcon::Trash)
-                .tooltip(t!("settings.credentials_remove").to_string())
+                .named(t!("settings.credentials_remove").to_string())
                 .on_click(move |_, window, cx| on_remove(remove_id.clone(), window, cx)),
         );
     spaced_row()

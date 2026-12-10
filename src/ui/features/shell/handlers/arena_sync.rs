@@ -21,7 +21,7 @@ impl AppView {
     }
 
     fn arena_data(&self) -> ArenaData {
-        let agents = self.state.current_network_agents().into_iter().map(|agent| AgentChoice { id: agent.id.clone(), name: agent.name.clone(), handle: agent.display_handle() }).collect();
+        let agents = self.state.current_network_agents().into_iter().map(|agent| AgentChoice { id: agent.id.clone(), name: agent.name.clone(), handle: agent.display_handle(), profile: agent.clone() }).collect();
         let open_thread = self.feed.selected_thread_post_id.as_ref().and_then(|id| self.state.get_post(id)).map(|post| OpenThread { post: post.id.clone(), text: post.content.clone() });
         ArenaData {
             agents,

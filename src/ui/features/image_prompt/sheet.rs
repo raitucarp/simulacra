@@ -1,6 +1,7 @@
 //! The image ideas sheet: a scrim and an elevated card with the picks on the left and the
 //! prompt, the AI's ideas and the results on the right.
 
+use crate::ui::components::NamedButton;
 use super::labels::{subtitle, tr};
 use super::model::{IdeasEvent, IdeasSheet};
 use super::picks::render_picks;
@@ -88,9 +89,9 @@ fn header(sheet: &IdeasSheet, on_event: IdeasAction, theme: &ThemeTokens) -> Div
         .child(div().truncate().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(subtitle(sheet.context.target, &sheet.about)));
     let close = Button::new(CLOSE_ID)
         .ghost()
-        .xsmall()
+        .small()
         .icon(Icon::new(LucideIcon::X))
-        .tooltip(tr("close"))
+        .named(tr("close"))
         .on_click(move |_, window, cx| on_event(IdeasEvent::Close, window, cx));
     div()
         .flex()

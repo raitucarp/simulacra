@@ -6,6 +6,7 @@ mod ai_chips;
 mod step_bar;
 mod why_card;
 
+use crate::ui::components::NamedButton;
 use super::super::common::message;
 use crate::state::forge::suggest::ai::SuggestScope;
 use crate::state::forge::suggest::{picks_for, range_hint, suggestions_for, FieldSuggestions, Param, SuggestContext};
@@ -48,10 +49,10 @@ impl ForgeView {
         let sparkle = param.ai_capable().then(|| {
             Button::new(SharedString::from(format!("{ID_PREFIX}-ai-{}", param.path())))
                 .ghost()
-                .xsmall()
+                .small()
                 .icon(LucideIcon::Sparkles)
                 .loading(running)
-                .tooltip(tr(SUGGEST_FIELD_KEY))
+                .named(tr(SUGGEST_FIELD_KEY))
                 .on_click(move |_, w, cx| ask(w, cx))
         });
         div().flex().items_center().gap(theme.spacing_2xs).child(why).children(sparkle)

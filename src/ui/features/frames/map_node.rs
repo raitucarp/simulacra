@@ -2,11 +2,12 @@
 //! Clicking a card shows its thread, or, while a link is being drawn, ends the link there
 //! (clicking the card it starts from stops drawing). On a concept map a card can be dragged.
 
+use crate::ui::components::NamedButton;
 use super::board::BoardView;
 use super::map::{MapEvent, Placed};
 use super::{send, FrameEvent};
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::data::tr;
 use crate::ui::icons::LucideIcon;
@@ -27,7 +28,7 @@ pub fn click_event(placed: &Placed<'_>, board: &BoardView<'_>) -> FrameEvent {
 fn handle(placed: &Placed<'_>, board: &BoardView<'_>) -> Button {
     let id = &placed.piece.id;
     let event = FrameEvent::Map(MapEvent::StartLink(id.clone()));
-    Button::new(dev_ids::item(dev_ids::FRAME_MAP_LINK, id.as_str())).ghost().xsmall().icon(Icon::new(LucideIcon::Link2)).tooltip(tr("frames.map.link_from")).on_click(send(&board.on_event, event))
+    Button::new(dev_ids::item(dev_ids::FRAME_MAP_LINK, id.as_str())).ghost().small().icon(Icon::new(LucideIcon::Link2)).named(tr("frames.map.link_from")).on_click(send(&board.on_event, event))
 }
 
 fn edge_colour(placed: &Placed<'_>, board: &BoardView<'_>, theme: &ThemeTokens) -> Rgba {
@@ -60,7 +61,7 @@ pub fn node_card(placed: &Placed<'_>, board: &BoardView<'_>, theme: &ThemeTokens
         .border_color(edge_colour(placed, board, theme))
         .hover(move |style| style.bg(hover))
         .cursor_pointer()
-        .on_click(send(&board.on_event, click_event(placed, board)))
+        .pressable(theme, crate::ui::components::keyboard_stop::spoken_excerpt(&placed.piece.text), super::press(&board.on_event, click_event(placed, board)))
         .flex()
         .items_center()
         .gap(theme.inline_gap)

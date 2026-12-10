@@ -43,7 +43,8 @@ impl ArenaPanel {
             return column.child(caption(tr("arena.debate.need_agents"), theme));
         }
         for (index, agent) in self.data.agents.iter().enumerate() {
-            let name = div().flex_1().min_w_0().truncate().text_size(theme.font_size_sm).text_color(theme.text_primary).child(agent.name.clone());
+            let style = div().text_size(theme.font_size_sm).text_color(theme.text_primary);
+            let name = div().flex_1().min_w_0().flex().child(self.person(format_args!("debater-{index}"), &agent.id, style));
             let chips: Vec<Stateful<Div>> = self.sides().iter().map(|side| self.side_chip(index, &agent.id, *side, cx)).collect();
             column = column.child(div().w_full().flex().items_center().gap(theme.control_gap).child(name).child(chip_row(theme).children(chips)));
         }

@@ -9,7 +9,7 @@ use crate::domain::insights::lenses::readability::ReadabilityReport;
 use crate::domain::insights::lenses::LensReport;
 use crate::domain::readability::{Band, Readability};
 use crate::domain::PostId;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::features::day_filter::format_day;
 use crate::ui::features::insights::chart::columns::{Column, ColumnChart};
 use crate::ui::features::insights::chart::legend::{legend, LegendEntry};

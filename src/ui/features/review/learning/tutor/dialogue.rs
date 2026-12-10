@@ -2,6 +2,7 @@
 //! each answer as the learner's bubble with its assessment, then the answer box, the request
 //! status or the summary.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{caption, control_row, surface};
@@ -38,7 +39,7 @@ impl ReviewPanel {
             cx.notify();
         }));
         let id = session.id.clone();
-        let delete = Button::new(DELETE_ID).ghost().xsmall().icon(Icon::new(LucideIcon::Trash)).tooltip(tr("learning.tutor.delete")).on_click(cx.listener(move |this, _, _, cx| {
+        let delete = Button::new(DELETE_ID).ghost().small().icon(Icon::new(LucideIcon::Trash)).named(tr("learning.tutor.delete")).on_click(cx.listener(move |this, _, _, cx| {
             this.learning.tutor_open = None;
             this.emit_learning(LearningEvent::DeleteSession(id.clone()), cx);
         }));

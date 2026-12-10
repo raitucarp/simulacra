@@ -1,12 +1,29 @@
-//! Keyboard reachability for the forge's custom controls: a tab stop with the theme's
-//! focus ring (shown only while navigating by keyboard) that runs its action on Enter / Space.
+//! Keyboard reachability for custom controls (U-24): a tab stop with the theme's focus ring
+//! (shown only while navigating by keyboard) that runs its action on Enter / Space, and
+//! [`KeyboardStop::pressable`], which also names the control for screen readers and wires the
+//! click, so mouse, keyboard and assistive technology all press it the same way.
+//!
+//! `tests/focus_stops.rs` fails on a new custom element that takes `.on_click(` without one.
 
-use super::ActionCallback;
 use crate::theme::ThemeTokens;
-use crate::ui::features::forge::logic::ACTIVATE_KEYS;
 use gpui_kit::*;
+use std::rc::Rc;
 
-/// Tab order of the forge's custom controls: document order, like the kit's own widgets.
+/// A shared callback without arguments: what a control does when pressed.
+pub type Activate = Rc<dyn Fn(&mut Window, &mut App)>;
+
+/// Keys that press the focused control.
+pub const ACTIVATE_KEYS: [&str; 2] = ["enter", "space"];
+
+/// How much of a card's text names it for screen readers (a post card, a quote).
+pub const NAME_EXCERPT_CHARS: usize = 80;
+
+/// The accessible name of a card that shows `text`: its first [`NAME_EXCERPT_CHARS`] characters.
+pub fn spoken_excerpt(text: &str) -> String {
+    text.chars().take(NAME_EXCERPT_CHARS).collect()
+}
+
+/// Tab order of custom controls: document order, like the kit's own widgets.
 const TAB_ORDER: isize = 0;
 
 /// The focus ring as an inset band along the element's edge (painted over its background, so
@@ -36,12 +53,22 @@ pub trait KeyboardStop: StatefulInteractiveElement + Styled + Sized {
     }
 
     /// Makes the element a tab stop with the focus ring; Enter / Space run `on_activate`.
-    fn keyboard_stop(self, theme: &ThemeTokens, on_activate: ActionCallback) -> Self {
+    fn keyboard_stop(self, theme: &ThemeTokens, on_activate: Activate) -> Self {
         self.tab_stop_ring(theme).on_key_down(move |event: &KeyDownEvent, window, cx| {
             if is_activation(event) {
                 cx.stop_propagation();
                 on_activate(window, cx);
             }
+        })
+    }
+
+    /// A complete custom button: a tab stop with the focus ring, announced as a button named
+    /// `label`, pressed by a click (which never reaches the card under it) or Enter / Space.
+    fn pressable(self, theme: &ThemeTokens, label: impl Into<SharedString>, on_activate: Activate) -> Self {
+        let on_click = on_activate.clone();
+        self.role(Role::Button).aria_label(label).keyboard_stop(theme, on_activate).on_click(move |_, window, cx| {
+            cx.stop_propagation();
+            on_click(window, cx);
         })
     }
 }

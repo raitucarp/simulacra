@@ -1,5 +1,6 @@
 //! Left brand breadcrumb and right action-button cluster of the title bar.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::appearance_toggle::render_appearance_toggle;
 use super::window_controls::render_window_controls;
@@ -47,7 +48,7 @@ fn ghost_icon_button(id: &'static str, icon: LucideIcon, tooltip: String, action
         .ghost()
         .compact()
         .icon(Icon::new(icon))
-        .tooltip(tooltip)
+        .named(tooltip)
         .on_click(move |_, window, cx| {
             action(window, cx);
         })

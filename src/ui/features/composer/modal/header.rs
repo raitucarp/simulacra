@@ -3,12 +3,11 @@
 
 use super::super::consts::{MODAL_CANCEL_BTN_ID, MODAL_MORE_BTN_ID};
 use super::{ComposerModalView, ModalActionCallback};
+use crate::ui::components::{icon_button, KeyboardStop};
 use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
-use gpui_kit::component::button::{Button, ButtonVariants};
 use crate::ui::menus::{render_menu, MenuItem, MenuSection, MenuSpec, MenuText};
 use gpui_kit::component::menu::DropdownMenu;
-use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -52,9 +51,10 @@ impl ComposerModalView {
             .text_size(theme.font_size_sm)
             .text_color(theme.text_secondary)
             .hover(move |s| s.text_color(theme.text_primary))
-            .on_click(move |_, window, cx| {
-                (on_close_cancel)(window, cx);
-            })
+            .min_h(theme.hit_target_min)
+            .flex()
+            .items_center()
+            .pressable(theme, t!("composer.cancel").to_string(), on_close_cancel)
             .child(t!("composer.cancel").to_string())
     }
 
@@ -62,11 +62,7 @@ impl ComposerModalView {
     /// pick an image, insert a hashtag.
     fn more_options_button(&self) -> impl IntoElement {
         let (callbacks, link_open, editing, feeling) = (self.callbacks.clone(), self.is_link_input_open, matches!(self.mode, super::ComposerModalMode::Edit(_)), self.feeling.is_some());
-        Button::new(MODAL_MORE_BTN_ID)
-            .ghost()
-            .xsmall()
-            .icon(Icon::new(LucideIcon::MoreHorizontal))
-            .tooltip(t!("composer.more_options").to_string())
+        icon_button(MODAL_MORE_BTN_ID, LucideIcon::MoreHorizontal, t!("composer.more_options").to_string())
             .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &more_options_spec(&callbacks, link_open, editing, feeling), window, cx))
     }
 }

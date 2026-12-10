@@ -13,13 +13,14 @@ mod tests;
 
 pub(super) use preview::step_group;
 
+use crate::ui::components::NamedButton;
 use super::common::{heading, muted, title};
 use crate::state::forge::ForgeKind;
 use crate::theme::ThemeTokens;
 use crate::ui::components::{persisted_h_resizable, segment_pill, segmented_track, Segment, SplitPane};
 use crate::ui::features::forge::text::tr;
 use crate::ui::features::forge::view::{ForgeHandle, ForgeView};
-use crate::ui::features::forge::widgets::{KeyboardHint, KeyboardStop};
+use crate::ui::features::forge::widgets::KeyboardHint;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::scroll::ScrollableElement;
@@ -107,7 +108,7 @@ impl ForgeView {
                     .gap(theme.control_gap)
                     .child(kind_switch(self.start.kind, handle, theme))
                     .child(KeyboardHint::button(theme))
-                    .child(Button::new(CLOSE_ID).ghost().icon(LucideIcon::X).tooltip(tr(CLOSE_KEY)).on_click(move |_, w, cx| close(w, cx))),
+                    .child(Button::new(CLOSE_ID).ghost().icon(LucideIcon::X).named(tr(CLOSE_KEY)).on_click(move |_, w, cx| close(w, cx))),
             )
     }
 }
@@ -123,8 +124,7 @@ fn kind_switch(current: ForgeKind, handle: &ForgeHandle, theme: &ThemeTokens) ->
             active: kind == current,
             active_icon_color: theme.accent_brand,
         };
-        let click = pick.clone();
-        segment_pill(segment, theme, move |window, cx| click(window, cx)).keyboard_stop(theme, pick)
+        segment_pill(segment, theme, move |window, cx| pick(window, cx))
     });
     div().w(theme.forge_preview_width).child(segmented_track(theme).children(pills))
 }

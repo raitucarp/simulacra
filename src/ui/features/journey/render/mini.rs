@@ -1,6 +1,7 @@
 //! The title bar's small timer: the period's icon, what is left, and play / pause. Clicking
 //! the time opens the Pomodoro tab.
 
+use crate::ui::components::NamedButton;
 use super::super::clock::{ClockEvent, PomodoroClock};
 use super::super::text::{stage_name, tr};
 use crate::ui::components::{observed, DevId};
@@ -30,7 +31,7 @@ impl Render for PomodoroClock {
             .on_click(cx.listener(|_, _, _, cx| cx.emit(ClockEvent::Open)))
             .child(Icon::new(LucideIcon::Timer).size(theme.icon_size_sm).text_color(colour))
             .child(div().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_xs).text_color(theme.text_primary).child(self.time_text()));
-        let toggle = Button::new(dev_ids::TITLE_BAR_POMODORO_TOGGLE).ghost().compact().xsmall().icon(Icon::new(icon)).tooltip(tr(label)).on_click(cx.listener(|clock, _, _, cx| clock.toggle(cx)));
+        let toggle = Button::new(dev_ids::TITLE_BAR_POMODORO_TOGGLE).ghost().compact().small().icon(Icon::new(icon)).named(tr(label)).on_click(cx.listener(|clock, _, _, cx| clock.toggle(cx)));
         div()
             .dev_id(dev_ids::TITLE_BAR_POMODORO)
             .flex()

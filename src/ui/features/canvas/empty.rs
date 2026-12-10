@@ -5,7 +5,7 @@
 use super::events::CanvasEvent;
 use super::panel::CanvasPanel;
 use crate::domain::canvas::Template;
-use crate::ui::components::{art_note, art_state, ArtState, DevId};
+use crate::ui::components::{art_note, art_state, Activate, ArtState, DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::data::tr;
 use crate::ui::illustration::{CanvasArt, EmptyKey, GuideKey, Illustration};
@@ -16,6 +16,10 @@ impl CanvasPanel {
     /// One picture card that sends `event`.
     fn start_card(&self, key: &str, art: Illustration, name: String, event: CanvasEvent, cx: &mut Context<Self>) -> Stateful<Div> {
         let theme = &self.theme;
+        let entity = cx.entity().downgrade();
+        let press: Activate = std::rc::Rc::new(move |_, cx| {
+            let _ = entity.update(cx, |_, cx| cx.emit(event.clone()));
+        });
         div()
             .id(dev_ids::item(dev_ids::CANVAS_TEMPLATE, key))
             .w(theme.canvas_template_card_width)
@@ -31,8 +35,8 @@ impl CanvasPanel {
             .cursor_pointer()
             .hover(|d| d.border_color(theme.accent_brand))
             .child(art.height(theme.canvas_template_art_height))
+            .pressable(theme, name.clone(), press)
             .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(name))
-            .on_click(cx.listener(move |_, _: &ClickEvent, _, cx| cx.emit(event.clone())))
     }
 
     /// The starter boards, a blank canvas, then the canvases already made.

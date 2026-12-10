@@ -3,7 +3,7 @@
 //! Clicking an hour moves the start there; Shift-clicking moves the end. The strip is one tab
 //! stop (Left / Right move the start, Up / Down the end); the steppers are tab stops too.
 
-use super::focus_ring::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use super::{ActionCallback, ValueCallback};
 use crate::agent::schedule::{HourWindow, HOURS_PER_DAY};
 use crate::domain::agent_config::AgentConfig;
@@ -71,8 +71,7 @@ impl HourRangePicker {
             let on_change = self.on_change.clone();
             let id = SharedString::from(format!("{STEP_ID_PREFIX}-{}-{label}", field.path()));
             let step: ActionCallback = Rc::new(move |window, cx| on_change((field, next), window, cx));
-            let click = step.clone();
-            mini_step_button(id, label, theme, move |window, cx| click(window, cx)).keyboard_stop(theme, step)
+            mini_step_button(id, label, theme, move |window, cx| step(window, cx))
         };
         let previous = if value == 0 { MAX_HOUR } else { value - 1 };
         let next = if value >= MAX_HOUR { 0 } else { value + 1 };

@@ -10,6 +10,7 @@ use super::SidebarCallbacks;
 use crate::state::AppState;
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::render_profile_avatar;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::*;
@@ -92,7 +93,7 @@ pub(super) fn render_rail_pins(state: &AppState, sidebar: &SidebarState, callbac
             .rounded(theme.radius_md)
             .cursor_pointer()
             .hover(move |style| style.bg(hover_bg))
-            .on_click(move |_, window, cx| on_open(reference.clone(), window, cx))
+            .pressable(theme, resolved.label.clone(), std::rc::Rc::new(move |window, cx| on_open(reference.clone(), window, cx)))
             .child(glyph);
         with_tooltip(button, resolved.label, None)
     }).collect()

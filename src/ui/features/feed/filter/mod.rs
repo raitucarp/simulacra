@@ -4,7 +4,7 @@
 
 use crate::state::FeedTab;
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::day_filter::{chip_clear, filter_chip, format_day, ClearDayFilterCallback};
 use crate::ui::icons::LucideIcon;
@@ -92,7 +92,7 @@ pub fn render_stream_filter_chip(filter: &StreamFilter, on_clear: ClearDayFilter
         StreamFilter::Tag(_) => LucideIcon::Hash,
         StreamFilter::Words(_) => LucideIcon::Search,
     };
-    let clear = chip_clear(theme).dev_id(dev_ids::FEED_FILTER_CLEAR).on_click(move |_, window, cx| on_clear(window, cx));
+    let clear = chip_clear(theme).dev_id(dev_ids::FEED_FILTER_CLEAR).pressable(theme, t!("a11y.clear_filter").to_string(), std::rc::Rc::new(move |window, cx| on_clear(window, cx)));
     filter_chip(CHIP_ID, icon, filter.label(), clear, theme).into_any_element()
 }
 

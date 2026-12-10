@@ -1,6 +1,7 @@
 //! The content header: the category (or search) title and subtitle, the category's header
 //! illustration and the close button.
 
+use crate::ui::components::NamedButton;
 use super::super::callbacks::PlainAction;
 use super::super::consts::CLOSE_BUTTON_ID;
 use super::super::tabs::SettingsTab;
@@ -53,7 +54,7 @@ pub(in crate::ui::features::settings) fn render_header(theme: &ThemeTokens, subj
             Button::new(CLOSE_BUTTON_ID)
                 .ghost()
                 .icon(Icon::new(LucideIcon::X).size(theme.icon_size_lg))
-                .tooltip(t!("prefs.ui.close_hint").to_string())
+                .named(t!("prefs.ui.close_hint").to_string())
                 .on_click(move |_, window, cx| on_close(window, cx)),
         )
 }

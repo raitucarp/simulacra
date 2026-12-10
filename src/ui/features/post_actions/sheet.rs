@@ -1,6 +1,7 @@
 //! The actions sheet: a scrim and an elevated card with the action rail on the left and the
 //! chosen action (its choices, the answer and the answer's buttons) on the right.
 
+use crate::ui::components::NamedButton;
 use super::answer::render_answer_pane;
 use super::model::{ActionSheet, SheetEvent};
 use super::rail::render_rail;
@@ -96,9 +97,9 @@ fn render_header(source: &str, on_event: SheetAction, theme: &ThemeTokens) -> Di
         .child(div().truncate().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(t!("post_actions.subtitle", source = source).to_string()));
     let close = Button::new(CLOSE_ID)
         .ghost()
-        .xsmall()
+        .small()
         .icon(Icon::new(LucideIcon::X))
-        .tooltip(t!("post_actions.close").to_string())
+        .named(t!("post_actions.close").to_string())
         .on_click(move |_, window, cx| on_event(SheetEvent::Close, window, cx));
     div()
         .flex()

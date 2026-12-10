@@ -2,6 +2,7 @@
 //! it, newest first, each with its author and opening words; a click focuses its thread. A
 //! locked thought shows only its placeholder excerpt.
 
+use crate::ui::components::KeyboardStop;
 use super::inspector::InspectorContext;
 use crate::domain::post::refs::Backlink;
 use crate::domain::Post;
@@ -46,7 +47,7 @@ fn row(ctx: &InspectorContext<'_>, link: &Backlink) -> Stateful<Div> {
         .rounded(theme.radius_sm)
         .cursor_pointer()
         .hover(move |row| row.bg(hover))
-        .on_click(move |_, window, cx| on_select(id.clone(), window, cx))
+        .pressable(theme, format!("{author}: {label}"), std::rc::Rc::new(move |window, cx| on_select(id.clone(), window, cx)))
         .flex()
         .items_center()
         .gap(theme.inline_gap)

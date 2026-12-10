@@ -1,6 +1,7 @@
 //! The panel's frame: docked on the right, a header (title, what it works on, the cross), the
 //! tab strip, the scrolling body of the open tab, and the Modifiers tab's footer.
 
+use crate::ui::components::NamedButton;
 use super::tabs::tab_strip;
 use super::{lenses, modifiers, readings, send, tr, world, StudioEvent, StudioTab, StudioView};
 use crate::ui::atoms::ElevationExt;
@@ -24,7 +25,7 @@ fn header(view: &StudioView) -> Div {
     let theme = &view.theme;
     let title = div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_md).font_weight(FontWeight::BOLD).text_color(theme.text_primary).child(tr("studio.title"));
     let subtitle = div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(tr(subtitle_key(view)));
-    let close = Button::new(dev_ids::STUDIO_CLOSE).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("studio.close")).accessibility_label(tr("studio.close")).on_click(send(&view.on_event, StudioEvent::Close));
+    let close = Button::new(dev_ids::STUDIO_CLOSE).ghost().xsmall().icon(Icon::new(LucideIcon::X)).named(tr("studio.close")).on_click(send(&view.on_event, StudioEvent::Close));
     let icon = div().flex_none().text_color(theme.accent_brand_text).child(Icon::new(LucideIcon::Sliders).size(theme.icon_size_lg));
     let titles = div().flex_1().min_w_0().flex().flex_col().child(title).child(subtitle);
     div().w_full().flex().items_center().gap(theme.control_gap).child(icon).child(titles).child(close)

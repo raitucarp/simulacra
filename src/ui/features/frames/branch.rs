@@ -2,6 +2,7 @@
 //! a piece under it, ask an agent for one, fold its branches), then its children to the
 //! right, joined by a line. Other shapes draw the plain card.
 
+use crate::ui::components::NamedButton;
 use super::board::{BoardView, PieceView};
 use super::{labels, send, FrameEvent};
 use crate::domain::frames::tree::{can_grow, child_key, children, under, TreePiece, MAX_DEPTH};
@@ -38,12 +39,12 @@ fn controls(piece: &PieceView, kids: usize, open: bool, board: &BoardView<'_>, t
     let grows = can_grow(board.tool, &board.pieces, &piece.place);
     let name = child_key(board.tool).map(|key| labels::region_name(board.tool, key)).unwrap_or_default();
     let (add_tip, ask_tip) = (rust_i18n::t!("frames.tree.add_under", name = name.clone()).to_string(), rust_i18n::t!("frames.tree.ask_under", name = name).to_string());
-    let add = grows.then(|| Button::new(dev_ids::item(dev_ids::FRAME_NODE_ADD, piece.id.as_str())).ghost().xsmall().icon(Icon::new(LucideIcon::Plus)).tooltip(add_tip).on_click(send(&board.on_event, FrameEvent::WriteIn(under(piece.id.clone())))));
+    let add = grows.then(|| Button::new(dev_ids::item(dev_ids::FRAME_NODE_ADD, piece.id.as_str())).ghost().small().icon(Icon::new(LucideIcon::Plus)).named(add_tip).on_click(send(&board.on_event, FrameEvent::WriteIn(under(piece.id.clone())))));
     let ask_event = FrameEvent::AskAgents { frame: board.frame.clone(), place: Some(under(piece.id.clone())) };
-    let ask = grows.then(|| Button::new(dev_ids::item(dev_ids::FRAME_NODE_ASK, piece.id.as_str())).ghost().xsmall().icon(Icon::new(LucideIcon::Sparkles)).tooltip(ask_tip).disabled(!board.can_ask).on_click(send(&board.on_event, ask_event)));
+    let ask = grows.then(|| Button::new(dev_ids::item(dev_ids::FRAME_NODE_ASK, piece.id.as_str())).ghost().small().icon(Icon::new(LucideIcon::Sparkles)).named(ask_tip).disabled(!board.can_ask).on_click(send(&board.on_event, ask_event)));
     let fold = (kids > 0).then(|| {
         let (icon, key) = if open { (LucideIcon::ChevronDown, "frames.tree.fold") } else { (LucideIcon::ChevronRight, "frames.tree.unfold") };
-        let button = Button::new(dev_ids::item(dev_ids::FRAME_NODE_FOLD, piece.id.as_str())).ghost().xsmall().icon(Icon::new(icon)).tooltip(tr(key));
+        let button = Button::new(dev_ids::item(dev_ids::FRAME_NODE_FOLD, piece.id.as_str())).ghost().small().icon(Icon::new(icon)).named(tr(key));
         let button = if open { button } else { button.label(kids.to_string()) };
         button.on_click(send(&board.on_event, FrameEvent::Toggle(piece.id.clone())))
     });

@@ -7,7 +7,7 @@ mod paint;
 use super::common::{card, card_title, option_chip, option_group, tr};
 use super::Room;
 use crate::domain::insights::InsightsReport;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::features::insights::chart::legend::{legend, LegendEntry, ToggleCallback};
 use crate::ui::features::insights::chart::palette::{kind_colour, series, SERIES_COUNT};
 use crate::ui::features::insights::chart::projection::{fit_of, project, rect_of, ProjectionKey};

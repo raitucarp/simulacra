@@ -2,6 +2,7 @@
 //! finding on one line, with "Split" (more than one claim) and a dismiss button. Muted on
 //! purpose: it informs and never blocks posting.
 
+use crate::ui::components::NamedButton;
 use super::super::labels::{finding_text, tr};
 use super::score_colour;
 use crate::domain::thinking::atomic::{AtomicReport, Finding};
@@ -51,7 +52,7 @@ pub fn render_atomic_hint(report: &AtomicReport, on_split: HintAction, on_dismis
         .children(first.map(|finding| div().min_w_0().truncate().text_color(theme.text_muted).child(finding)))
         .when(!findings.is_empty(), |label| label.tooltip(move |window, cx| Tooltip::new(all.clone()).build(window, cx)));
     let split = (claims > 1).then(|| Button::new(SPLIT_ID).ghost().xsmall().icon(Icon::new(LucideIcon::Split)).label(tr("thinking.atomic.split_short")).on_click(move |_, window, cx| on_split(window, cx)));
-    let dismiss = Button::new(DISMISS_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("thinking.atomic.dismiss")).on_click(move |_, window, cx| on_dismiss(window, cx));
+    let dismiss = Button::new(DISMISS_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("thinking.atomic.dismiss")).on_click(move |_, window, cx| on_dismiss(window, cx));
     // Its own width first (it wraps to a line of its own in a wrapping row), shrinking only when
     // even that line is too narrow; then the finding is cut, never the headline under "Split".
     div().flex_auto().min_w_0().flex().items_center().gap(theme.spacing_3xs).child(label).children(split).child(dismiss)

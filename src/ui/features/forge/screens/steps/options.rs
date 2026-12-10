@@ -1,6 +1,7 @@
 //! The right-hand options panel: Mnemo, any notice, then the current step's page. Its scroll
 //! position is keyed by step, so changing step starts at the top.
 
+use crate::ui::components::NamedButton;
 use super::super::common::message;
 use crate::state::forge::ForgeStep;
 use crate::ui::features::forge::logic::options_scroll_id;
@@ -83,6 +84,6 @@ impl ForgeView {
                     .child(div().text_size(theme.font_size_sm).text_color(color).child(notice.text.clone()))
                     .children(notice.details.iter().map(|line| message(line.clone(), theme.text_muted, theme))),
             )
-            .child(Button::new(NOTICE_CLOSE_ID).ghost().xsmall().icon(LucideIcon::X).on_click(move |_, w, cx| dismiss(w, cx)))
+            .child(Button::new(NOTICE_CLOSE_ID).ghost().small().icon(LucideIcon::X).named(rust_i18n::t!("a11y.close").to_string()).on_click(move |_, w, cx| dismiss(w, cx)))
     }
 }

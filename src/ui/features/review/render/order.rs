@@ -1,5 +1,6 @@
 //! Put it back in order: move the pieces up and down, check, see which sit right.
 
+use crate::ui::components::NamedButton;
 use super::super::panel::ReviewPanel;
 use super::super::text::tr;
 use super::common::{block_title, caption, control_row, surface};
@@ -46,9 +47,9 @@ impl ReviewPanel {
             (true, true) => theme.accent_success,
             (true, false) => theme.accent_danger,
         };
-        let up = Button::new(ElementId::NamedInteger(UP_ID_PREFIX.into(), slot as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::ChevronUp)).disabled(puzzle.checked || slot == 0)
+        let up = Button::new(ElementId::NamedInteger(UP_ID_PREFIX.into(), slot as u64)).ghost().small().icon(Icon::new(LucideIcon::ChevronUp)).named(t!("a11y.move_up").to_string()).disabled(puzzle.checked || slot == 0)
             .on_click(cx.listener(move |this, _, _, cx| this.move_piece(slot, true, cx)));
-        let down = Button::new(ElementId::NamedInteger(DOWN_ID_PREFIX.into(), slot as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::ChevronDown)).disabled(puzzle.checked || slot == last)
+        let down = Button::new(ElementId::NamedInteger(DOWN_ID_PREFIX.into(), slot as u64)).ghost().small().icon(Icon::new(LucideIcon::ChevronDown)).named(t!("a11y.move_down").to_string()).disabled(puzzle.checked || slot == last)
             .on_click(cx.listener(move |this, _, _, cx| this.move_piece(slot, false, cx)));
         div()
             .flex()

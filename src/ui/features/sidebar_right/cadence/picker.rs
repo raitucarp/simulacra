@@ -1,5 +1,6 @@
 //! The view menu on the cadence card: every view, the current one ticked.
 
+use crate::ui::components::NamedButton;
 use crate::domain::preferences::{CadenceView, Choice};
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
@@ -49,9 +50,9 @@ pub(in crate::ui::features::sidebar_right) fn render_view_picker(current: Cadenc
     Button::new(dev_ids::CADENCE_VIEW_PICKER)
         .ghost()
         .compact()
-        .xsmall()
+        .small()
         .icon(Icon::new(icon(current)))
-        .tooltip(t!("cadence.pick_view").to_string())
+        .named(t!("cadence.pick_view").to_string())
         .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &view_menu_spec(current, &on_pick), window, cx))
         .into_any_element()
 }

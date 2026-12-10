@@ -3,6 +3,7 @@
 //! grid (the R5 picker's emoji, the smileys first). While it is open the composer posts one
 //! feeling.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::modal::ModalActionCallback;
 use crate::domain::emoji::{EmojiGroup, PickerMemory};
@@ -58,7 +59,7 @@ pub fn problem_text(problem: FeelingProblem) -> String {
 
 /// The footer's feeling toggle, highlighted while the bar is open.
 pub(super) fn feeling_button(open: bool, on_toggle: ModalActionCallback) -> Button {
-    Button::new(BUTTON_ID).ghost().small().selected(open).icon(Icon::new(LucideIcon::HeartPulse)).tooltip(t!("composer.feeling.button").to_string()).on_click(move |_, window, cx| on_toggle(window, cx))
+    Button::new(BUTTON_ID).ghost().small().selected(open).icon(Icon::new(LucideIcon::HeartPulse)).named(t!("composer.feeling.button").to_string()).on_click(move |_, window, cx| on_toggle(window, cx))
 }
 
 fn emoji_cell(id: SharedString, glyph: &str, on_pick: &EmojiCallback, theme: &ThemeTokens) -> Stateful<Div> {

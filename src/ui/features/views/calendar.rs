@@ -2,6 +2,7 @@
 //! day listing the start of the posts written on it (a click opens one). The header steps a
 //! month back or forward, or back to this month.
 
+use crate::ui::components::NamedButton;
 use super::common::section_heading;
 use super::input::ViewInput;
 use crate::domain::views::calendar::{column_weekdays, month_grid, CalendarDay, YearMonth};
@@ -48,7 +49,7 @@ fn render_header(input: &ViewInput<'_>, month: YearMonth, today: Date) -> Div {
     let theme = input.theme;
     let step = |part: &str, icon: LucideIcon, key: &str, target: YearMonth| {
         let on_month = input.on_month.clone();
-        Button::new(input.id(part)).ghost().xsmall().icon(Icon::new(icon)).tooltip(t!(key).to_string()).on_click(move |_, window, cx| on_month(target, window, cx))
+        Button::new(input.id(part)).ghost().small().icon(Icon::new(icon)).named(t!(key).to_string()).on_click(move |_, window, cx| on_month(target, window, cx))
     };
     let on_today = input.on_month.clone();
     let this_month = YearMonth::of(today);

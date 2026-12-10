@@ -2,6 +2,7 @@
 //! background queue embeds ("Indexing 120 of 800" with a thin progress bar and a stop
 //! button), or after it paused on a failure (click to open the Embeddings settings).
 
+use crate::ui::components::NamedButton;
 use crate::theme::{Gradient, ThemeTokens};
 use crate::ui::components::progress_line;
 use crate::ui::atoms::ElevationExt;
@@ -89,9 +90,9 @@ fn render_text(badge: &IndexingBadge, theme: &ThemeTokens) -> Div {
 fn stop_button(on_stop: BadgeAction) -> Button {
     Button::new(STOP_ID)
         .ghost()
-        .xsmall()
+        .small()
         .icon(Icon::new(LucideIcon::X))
-        .tooltip(t!("semantic.indexing.cancel").to_string())
+        .named(t!("semantic.indexing.cancel").to_string())
         .on_click(move |_, window, cx| {
             cx.stop_propagation();
             on_stop(window, cx);

@@ -2,7 +2,7 @@
 //! here and asks what the reader learned; the answer goes out as a one-line post (Enter or
 //! "Post"), and the card then shows it for the rest of the day.
 
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::domain::PostId;
 use crate::i18n::t_count;
@@ -35,7 +35,7 @@ fn answer_row(end: &EndCard, theme: &ThemeTokens) -> AnyElement {
     if let Some((id, text)) = end.answer.clone() {
         let (on_open, hover) = (end.on_open.clone(), theme.hover_bg);
         let line = div().text_size(theme.font_size_sm).text_color(theme.text_primary).child(t!("feed.end.answered", answer = text).to_string());
-        return div().id(ANSWER_ID).px(theme.spacing_sm).py(theme.spacing_xs).rounded(theme.radius_sm).cursor_pointer().hover(move |row| row.bg(hover)).on_click(move |_, window, cx| on_open(id.clone(), window, cx)).child(line).into_any_element();
+        return div().id(ANSWER_ID).px(theme.spacing_sm).py(theme.spacing_xs).rounded(theme.radius_sm).cursor_pointer().hover(move |row| row.bg(hover)).pressable(theme, t!("feed.end.answered", answer = text).to_string(), Rc::new(move |window, cx| on_open(id.clone(), window, cx))).child(line).into_any_element();
     }
     let on_answer = end.on_answer.clone();
     let post = Button::new(POST_ID).primary().small().icon(Icon::new(LucideIcon::Send)).label(t!("feed.end.post").to_string()).on_click(move |_, window, cx| on_answer(window, cx));

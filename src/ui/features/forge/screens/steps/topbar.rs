@@ -1,6 +1,7 @@
 //! Top bar: close, undo / redo, "Step n of N · title" with the tagline, the guide button,
 //! Back / Next.
 
+use crate::ui::components::NamedButton;
 use super::super::common::muted;
 use crate::ui::features::forge::text::{tr, tr_with};
 use crate::ui::features::forge::view::{ForgeHandle, ForgeView};
@@ -54,12 +55,12 @@ impl ForgeView {
             .flex()
             .items_center()
             .gap(self.theme.spacing_2xs)
-            .child(Button::new(CLOSE_ID).ghost().icon(LucideIcon::X).tooltip(tr(CLOSE_KEY)).on_click(move |_, w, cx| close(w, cx)))
+            .child(Button::new(CLOSE_ID).ghost().icon(LucideIcon::X).named(tr(CLOSE_KEY)).on_click(move |_, w, cx| close(w, cx)))
             .child(
                 Button::new(UNDO_ID)
                     .ghost()
                     .icon(LucideIcon::Undo2)
-                    .tooltip(tr(UNDO_KEY))
+                    .named(tr(UNDO_KEY))
                     .disabled(!self.draft.can_undo())
                     .on_click(move |_, w, cx| undo(w, cx)),
             )
@@ -67,7 +68,7 @@ impl ForgeView {
                 Button::new(REDO_ID)
                     .ghost()
                     .icon(LucideIcon::Redo2)
-                    .tooltip(tr(REDO_KEY))
+                    .named(tr(REDO_KEY))
                     .disabled(!self.draft.can_redo())
                     .on_click(move |_, w, cx| redo(w, cx)),
             )

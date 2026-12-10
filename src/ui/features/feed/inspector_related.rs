@@ -4,6 +4,7 @@
 use super::callbacks::PostCallbacks;
 use crate::domain::post::{SourceKind, SourceRef};
 use crate::state::semantic::{HitTarget, SemanticHit};
+use crate::ui::components::KeyboardStop;
 use crate::theme::ThemeTokens;
 use crate::ui::features::semantic::{hit_icon, render_scored_row};
 use gpui_kit::*;
@@ -40,13 +41,13 @@ fn row(index: usize, hit: &SemanticHit, callbacks: &PostCallbacks, theme: &Theme
     match &hit.target {
         HitTarget::Post(id) => {
             let (id, on_select) = (id.clone(), callbacks.on_select.clone());
-            element.on_click(move |_, window, cx| on_select(id.clone(), window, cx)).into_any_element()
+            element.pressable(theme, hit.title.clone(), std::rc::Rc::new(move |window, cx| on_select(id.clone(), window, cx))).into_any_element()
         }
         // A document opens in the vault, the way a source chip does.
         HitTarget::Document(id) => match callbacks.links.on_source.clone() {
             Some(open) => {
                 let source = SourceRef::new(SourceKind::VaultDoc, id.clone(), hit.title.clone());
-                element.on_click(move |_, window, cx| open(source.clone(), window, cx)).into_any_element()
+                element.pressable(theme, hit.title.clone(), std::rc::Rc::new(move |window, cx| open(source.clone(), window, cx))).into_any_element()
             }
             None => element.into_any_element(),
         },

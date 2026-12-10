@@ -1,6 +1,7 @@
 //! Overview card of the selected profile, as wide as its other tabs: portrait beside the
 //! identity, the biography and the actions (Edit in Forge, use persona / run a turn, remove).
 
+use crate::ui::components::NamedButton;
 use super::params::{ProfileCallback, ProfileTab, RosterCallbacks, RosterParams};
 use super::profile_tabs::{beliefs_column, profile_tabs};
 use super::recommended::recommended_column;
@@ -64,7 +65,7 @@ fn actions(profile: &Profile, callbacks: &RosterCallbacks) -> Div {
         .flex_wrap()
         .child(Button::new(EDIT_ID).primary().icon(LucideIcon::Edit).label(t!("lab.edit_in_forge").to_string()).on_click(move |_, w, cx| edit(edit_id.clone(), w, cx)))
         .child(primary)
-        .child(Button::new(DELETE_ID).ghost().icon(LucideIcon::Trash).tooltip(t!("lab.delete_tooltip").to_string()).on_click(move |_, w, cx| confirm_remove(name.clone(), delete_id.clone(), delete.clone(), w, cx)))
+        .child(Button::new(DELETE_ID).ghost().icon(LucideIcon::Trash).named(t!("lab.delete_tooltip").to_string()).on_click(move |_, w, cx| confirm_remove(name.clone(), delete_id.clone(), delete.clone(), w, cx)))
 }
 
 /// Asks before removing a profile: it leaves the roster for good (its posts stay).

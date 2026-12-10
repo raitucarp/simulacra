@@ -2,6 +2,7 @@
 //! (or why a link was refused), Ask agents with the count waiting, Write outputs with the
 //! count ready, and the zoom controls.
 
+use crate::ui::components::NamedButton;
 use super::labels::tr;
 use super::panel::{AlchemyPanel, RunState};
 use crate::ui::dev_ids;
@@ -38,8 +39,8 @@ impl AlchemyPanel {
         Some((text, false))
     }
 
-    fn icon_button(&self, id: &'static str, icon: LucideIcon, cx: &mut Context<Self>, run: impl Fn(&mut Self, &mut Context<Self>) + 'static) -> Button {
-        Button::new(id).ghost().small().icon(Icon::new(icon)).on_click(cx.listener(move |this, _, _, cx| run(this, cx)))
+    fn icon_button(&self, id: &'static str, (icon, label): (LucideIcon, &str), cx: &mut Context<Self>, run: impl Fn(&mut Self, &mut Context<Self>) + 'static) -> Button {
+        Button::new(id).ghost().small().icon(Icon::new(icon)).named(rust_i18n::t!(label).to_string()).on_click(cx.listener(move |this, _, _, cx| run(this, cx)))
     }
 
     /// The bar over the canvas.
@@ -54,10 +55,10 @@ impl AlchemyPanel {
         let zoom = div()
             .flex()
             .items_center()
-            .child(self.icon_button(dev_ids::ALCHEMY_ZOOM_OUT, LucideIcon::Minus, cx, |this, cx| this.zoom_by(ZOOM_STEP.recip(), cx)))
+            .child(self.icon_button(dev_ids::ALCHEMY_ZOOM_OUT, (LucideIcon::Minus, "a11y.zoom_out"), cx, |this, cx| this.zoom_by(ZOOM_STEP.recip(), cx)))
             .child(div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(format!("{:.0}%", self.view.zoom * 100.0)))
-            .child(self.icon_button(dev_ids::ALCHEMY_ZOOM_IN, LucideIcon::Plus, cx, |this, cx| this.zoom_by(ZOOM_STEP, cx)))
-            .child(self.icon_button(dev_ids::ALCHEMY_FIT, LucideIcon::Maximize2, cx, Self::fit_view));
+            .child(self.icon_button(dev_ids::ALCHEMY_ZOOM_IN, (LucideIcon::Plus, "a11y.zoom_in"), cx, |this, cx| this.zoom_by(ZOOM_STEP, cx)))
+            .child(self.icon_button(dev_ids::ALCHEMY_FIT, (LucideIcon::Maximize2, "a11y.fit"), cx, Self::fit_view));
         div()
             .flex()
             .flex_none()

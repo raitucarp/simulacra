@@ -3,6 +3,7 @@
 //! gathers the palette's commands where a desktop app keeps them, for people who browse
 //! rather than type.
 
+use crate::ui::components::NamedButton;
 use crate::domain::frames::Family;
 use crate::ui::features::command_palette::CommandId;
 use crate::ui::features::frames::commands::TOOL_COMMANDS;
@@ -107,6 +108,6 @@ pub(super) fn render_app_menu(shell_focus: FocusHandle, journey: bool) -> impl I
         .ghost()
         .compact()
         .icon(Icon::new(LucideIcon::Menu))
-        .tooltip(t!("menus.app.tooltip").to_string())
+        .named(t!("menus.app.tooltip").to_string())
         .dropdown_menu(move |menu, window, cx| render_menu(menu, &app_menu_spec(journey).action_context(shell_focus.clone()), window, cx))
 }

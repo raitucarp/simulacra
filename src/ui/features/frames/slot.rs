@@ -3,6 +3,7 @@
 //! shows the empty-slot picture and what the place waits for; a piece dropped on a slot moves
 //! there.
 
+use crate::ui::components::NamedButton;
 use super::board::BoardView;
 use super::{labels, send, FrameEvent};
 use crate::domain::frames::Region;
@@ -23,7 +24,7 @@ fn head(region: &Region, board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let hint = div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(labels::region_hint(board.tool, region.key));
     let words = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(name).child(hint);
     let event = FrameEvent::AskAgents { frame: board.frame.clone(), place: Some(region.place.clone()) };
-    let ask = Button::new(dev_ids::item(dev_ids::FRAME_SLOT_ASK, region.key)).ghost().xsmall().icon(Icon::new(LucideIcon::Sparkles)).tooltip(tr("frames.board.ask_slot")).disabled(!board.can_ask).on_click(send(&board.on_event, event));
+    let ask = Button::new(dev_ids::item(dev_ids::FRAME_SLOT_ASK, region.key)).ghost().small().icon(Icon::new(LucideIcon::Sparkles)).named(tr("frames.board.ask_slot")).disabled(!board.can_ask).on_click(send(&board.on_event, event));
     div().flex().items_center().gap(theme.control_gap).child(picture).child(words).child(ask)
 }
 

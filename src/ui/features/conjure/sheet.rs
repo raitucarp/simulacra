@@ -1,6 +1,7 @@
 //! The sheet: a scrim and an elevated card, the prompt on the left and what came of it on the
 //! right (a preview card, a panel row, an explainer or a celebration). Wide, not tall.
 
+use crate::ui::components::NamedButton;
 use super::labels::tr;
 use super::model::{ConjureEvent, ConjureMode, ConjureSheet};
 use super::preview_pane::render_preview_pane;
@@ -105,7 +106,7 @@ fn header(sheet: &ConjureSheet, on_event: &ConjureAction, theme: &ThemeTokens) -
         .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(tr("title")))
         .child(div().truncate().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(tr("subtitle")));
     let close = send(on_event, ConjureEvent::Close);
-    let close = Button::new(CLOSE_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("close")).on_click(move |_, window, cx| close(window, cx));
+    let close = Button::new(CLOSE_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("close")).on_click(move |_, window, cx| close(window, cx));
     div()
         .flex()
         .items_center()

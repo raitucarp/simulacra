@@ -3,6 +3,7 @@
 //! 'source' by 3 posts"), each group expanding to its posts. Each part without anything shows
 //! its small picture. Nothing on a locked post.
 
+use crate::ui::components::NamedButton;
 use super::chip::{property_chip, ChipParts, OpenTarget};
 use super::keys::{key_icon, key_label, kind_icon, target_title};
 use super::picker::send;
@@ -37,7 +38,7 @@ fn open_target(on_event: &DataAction) -> OpenTarget {
 
 fn header(post: &Post, on_event: &DataAction, theme: &ThemeTokens) -> Div {
     let add = Button::new("inspector-property-add").ghost().xsmall().icon(Icon::new(LucideIcon::Plus)).label(tr("properties.menu.add")).on_click(send(on_event, PropertyEvent::Add(post.id.clone(), None)));
-    let manage = Button::new("inspector-property-manage").ghost().xsmall().icon(Icon::new(LucideIcon::Sliders)).tooltip(tr("properties.menu.manage")).on_click(send(on_event, PropertyEvent::Manage(post.id.clone())));
+    let manage = Button::new("inspector-property-manage").ghost().small().icon(Icon::new(LucideIcon::Sliders)).named(tr("properties.menu.manage")).on_click(send(on_event, PropertyEvent::Manage(post.id.clone())));
     let title = div().flex_1().text_size(theme.font_size_xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(tr("properties.menu.title"));
     div().flex().items_center().gap(theme.inline_gap).child(Icon::new(LucideIcon::Waypoints).size(theme.icon_size_sm).text_color(theme.accent_brand)).child(title).child(add).child(manage)
 }

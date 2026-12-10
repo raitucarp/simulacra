@@ -52,7 +52,7 @@ theme_tokens! {
         #[doc = "Inset of a card or tile surface; pairs with `stack_gap` inside it."] card_padding,
         #[doc = "Gap between adjacent controls: buttons in a toolbar, chips in a strip, field and button."] control_gap,
         #[doc = "Height of the blank line between paragraphs of post prose."] paragraph_break_height,
-        dot_size_xs, dot_size_sm, chip_dismiss_size, heatmap_month_row_height, // Indicator dots, the chip dismiss button and the cadence heatmap month row
+        dot_size_xs, dot_size_sm, chip_dismiss_size, heatmap_month_row_height, hit_target_min, // Indicator dots, the chip dismiss button, the cadence heatmap month row and the 24 px minimum hit target (WCAG 2.5.8)
         radius_xs, radius_sm, radius_md, radius_lg, radius_xl, radius_full, // Radii Tokens
         border_width_hairline, border_width_threadline, focus_ring_width, // Border Widths
         shadow_offset_y, shadow_blur, // Elevation shadow geometry

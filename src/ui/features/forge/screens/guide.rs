@@ -1,5 +1,6 @@
 //! Mnemo the guide owl: pose by context, a speech bubble with the tip, dismissible.
 
+use crate::ui::components::NamedButton;
 use crate::theme::ThemeTokens;
 use crate::ui::features::forge::logic::{guide_pose, guide_tip_key, GuideMoment};
 use crate::ui::features::forge::text::tr;
@@ -38,9 +39,9 @@ impl ForgeView {
         let hide = handle.act(|this, window, cx| this.set_guide_hidden(true, window, cx));
         let close = Button::new(HIDE_ID)
             .ghost()
-            .xsmall()
+            .small()
             .icon(LucideIcon::X)
-            .tooltip(tr(HIDE_KEY))
+            .named(tr(HIDE_KEY))
             .on_click(move |_, window, cx| hide(window, cx));
         Some(guide_bubble(moment, &self.theme).child(div().flex_shrink_0().child(close)))
     }
@@ -56,7 +57,7 @@ impl ForgeView {
                 .ghost()
                 .small()
                 .icon(LucideIcon::HelpCircle)
-                .tooltip(tr(SHOW_KEY))
+                .named(tr(SHOW_KEY))
                 .on_click(move |_, window, cx| show(window, cx)),
         )
     }

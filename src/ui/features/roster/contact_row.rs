@@ -2,8 +2,7 @@
 
 use crate::domain::Profile;
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_profile_avatar;
-use crate::ui::components::{mono_tag, observed, selectable_row, status_dot, status_glyph};
+use crate::ui::components::{mono_tag, observed, profile_avatar, selectable_row, status_dot, status_glyph, truncated, KeyboardStop};
 use crate::ui::dev_ids;
 use super::params::RosterCallbacks;
 use crate::ui::menus::render_menu;
@@ -33,17 +32,18 @@ pub(super) fn render_contact_row(
     let row_id = format!("{}-{}-{}", ROW_ID_PREFIX, idx, prof.id);
     let menu = super::profile_menu::profile_menu_spec(prof, callbacks);
     let row = selectable_row(row_id, state.selected, theme.accent_brand, theme)
-        .on_click(move |_, w, cx| on_select(prof_id.clone(), w, cx))
+        .pressable(theme, prof.name.clone(), std::rc::Rc::new(move |w, cx| on_select(prof_id.clone(), w, cx)))
+        .aria_selected(state.selected)
         .flex()
         .items_center()
         .justify_between()
         .gap(theme.spacing_sm)
-        .child(identity(prof, state.selected, theme))
+        .child(identity(idx, prof, state.selected, theme))
         .child(markers(prof, state.active_user_persona, theme));
     observed(row).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx)) // M1
 }
 
-fn identity(prof: &Profile, selected: bool, theme: &ThemeTokens) -> Div {
+fn identity(idx: usize, prof: &Profile, selected: bool, theme: &ThemeTokens) -> Div {
     let subtitle = if !prof.config.description.is_empty() {
         format!("{} · {}", prof.display_handle(), prof.config.description)
     } else {
@@ -55,7 +55,7 @@ fn identity(prof: &Profile, selected: bool, theme: &ThemeTokens) -> Div {
         .gap(theme.spacing_sm)
         .min_w_0()
         .flex_1()
-        .child(render_profile_avatar(prof, theme.contact_avatar_size, theme))
+        .child(profile_avatar(format_args!("roster-{idx}"), prof, theme.contact_avatar_size, theme))
         .child(
             div()
                 .flex_1()
@@ -64,12 +64,10 @@ fn identity(prof: &Profile, selected: bool, theme: &ThemeTokens) -> Div {
                 .flex_col()
                 .gap(theme.spacing_3xs)
                 .child(
-                    div()
+                    truncated(SharedString::from(format!("roster-name-{idx}")), prof.name.clone())
                         .text_size(theme.font_size_sm)
                         .font_weight(if selected { FontWeight::BOLD } else { FontWeight::SEMIBOLD })
-                        .text_color(theme.text_primary)
-                        .truncate()
-                        .child(prof.name.clone()),
+                        .text_color(theme.text_primary),
                 )
                 .child(
                     div()

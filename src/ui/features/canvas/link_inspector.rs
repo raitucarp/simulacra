@@ -2,6 +2,7 @@
 //! direction, line, colour and label, its "why" note (written or opened), flipping its ends
 //! and removing it.
 
+use crate::ui::components::NamedButton;
 use super::events::CanvasEvent;
 use super::link_controls::{DASHES, DIRECTIONS, ROUTES, WEIGHTS};
 use super::panel::CanvasPanel;
@@ -64,8 +65,8 @@ impl CanvasPanel {
                 move |this, _, _, cx| this.ask(cx, |canvas| CanvasEvent::WriteWhy(canvas, id))
             })),
         };
-        let flip = Button::new("canvas-link-flip").small().ghost().icon(Icon::new(LucideIcon::ArrowLeftRight)).tooltip(t!("canvas.link.flip").to_string()).on_click(cx.listener(|this, _, _, cx| this.restyle(cx, |link| std::mem::swap(&mut link.from, &mut link.to))));
-        let remove = Button::new("canvas-link-remove").small().ghost().icon(Icon::new(LucideIcon::Trash)).tooltip(t!("canvas.link.remove").to_string()).on_click(cx.listener(|this, _, _, cx| this.remove_selected(cx)));
+        let flip = Button::new("canvas-link-flip").small().ghost().icon(Icon::new(LucideIcon::ArrowLeftRight)).named(t!("canvas.link.flip").to_string()).on_click(cx.listener(|this, _, _, cx| this.restyle(cx, |link| std::mem::swap(&mut link.from, &mut link.to))));
+        let remove = Button::new("canvas-link-remove").small().ghost().icon(Icon::new(LucideIcon::Trash)).named(t!("canvas.link.remove").to_string()).on_click(cx.listener(|this, _, _, cx| this.remove_selected(cx)));
         div().flex().items_center().gap(theme.control_gap).child(why).child(div().ml_auto().flex().gap(theme.spacing_xs).child(flip).child(remove))
     }
 

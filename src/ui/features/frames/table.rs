@@ -4,6 +4,7 @@
 //! empty or new, a field to write in and an "Ask an agent" button. The decision matrix is
 //! drawn by [`super::matrix_view`], the Zwicky box by [`super::zwicky_view`].
 
+use crate::ui::components::NamedButton;
 use super::board::BoardView;
 use super::shape::ShapeRenderer;
 use super::{labels, send, FrameEvent};
@@ -79,7 +80,7 @@ pub fn cell_foot(place: &Place, label: &str, board: &BoardView<'_>, theme: &Them
     }
     let write = Button::new(cell_id(dev_ids::FRAME_CELL_WRITE, place)).ghost().xsmall().icon(Icon::new(LucideIcon::Plus)).label(tr(label)).on_click(send(&board.on_event, FrameEvent::WriteIn(place.clone())));
     let event = FrameEvent::AskAgents { frame: board.frame.clone(), place: Some(place.clone()) };
-    let ask = Button::new(cell_id(dev_ids::FRAME_CELL_ASK, place)).ghost().xsmall().icon(Icon::new(LucideIcon::Sparkles)).tooltip(tr("frames.board.ask_slot")).disabled(!board.can_ask).on_click(send(&board.on_event, event));
+    let ask = Button::new(cell_id(dev_ids::FRAME_CELL_ASK, place)).ghost().small().icon(Icon::new(LucideIcon::Sparkles)).named(tr("frames.board.ask_slot")).disabled(!board.can_ask).on_click(send(&board.on_event, event));
     div().flex().flex_wrap().items_center().gap(theme.inline_gap).child(write).child(ask).into_any_element()
 }
 
@@ -105,8 +106,8 @@ pub fn kind_heading(region: &str, board: &BoardView<'_>, theme: &ThemeTokens) ->
 /// A "−  n  +" stepper of 1–5: `down` and `up` send their events, each off at its end.
 pub fn stepper(ids: (ElementId, ElementId), value: Option<u8>, events: (FrameEvent, FrameEvent), board: &BoardView<'_>, theme: &ThemeTokens) -> Div {
     let top = crate::domain::frames::matrix::TOP;
-    let down = Button::new(ids.0).ghost().xsmall().icon(Icon::new(LucideIcon::Minus)).disabled(value.is_none_or(|value| value <= 1)).on_click(send(&board.on_event, events.0));
-    let up = Button::new(ids.1).ghost().xsmall().icon(Icon::new(LucideIcon::Plus)).disabled(value.is_some_and(|value| value >= top)).on_click(send(&board.on_event, events.1));
+    let down = Button::new(ids.0).ghost().small().icon(Icon::new(LucideIcon::Minus)).named(rust_i18n::t!("a11y.decrease").to_string()).disabled(value.is_none_or(|value| value <= 1)).on_click(send(&board.on_event, events.0));
+    let up = Button::new(ids.1).ghost().small().icon(Icon::new(LucideIcon::Plus)).named(rust_i18n::t!("a11y.increase").to_string()).disabled(value.is_some_and(|value| value >= top)).on_click(send(&board.on_event, events.1));
     let shown = value.map_or_else(|| tr("frames.table.unscored"), |value| value.to_string());
     let number = div().w(theme.frame_score_width).flex().justify_center().text_size(theme.font_size_lg).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(shown);
     div().flex().items_center().gap(theme.spacing_3xs).child(down).child(number).child(up)

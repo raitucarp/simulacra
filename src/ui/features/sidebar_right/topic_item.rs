@@ -2,6 +2,7 @@
 
 use crate::domain::TrendingTopic;
 use crate::theme::ThemeTokens;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::base::StyledExt;
 use gpui_kit::prelude::FluentBuilder;
@@ -60,9 +61,7 @@ pub fn render_topic_item(
         .rounded(theme.radius_sm)
         .hover(move |s| s.bg(hover_bg))
         .cursor_pointer()
-        .on_click(move |_, window, cx| {
-            on_click(&tag, window, cx);
-        })
+        .pressable(theme, format!("{HASH_PREFIX}{}", topic.tag), std::rc::Rc::new(move |window, cx| on_click(&tag, window, cx)))
         .child(render_rank_and_tag(topic, rank, theme))
         .child(
             div()

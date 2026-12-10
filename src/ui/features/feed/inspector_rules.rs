@@ -1,6 +1,7 @@
 //! "Rules on this post" in the inspector (if-then posts): the rules watching the focused post
 //! and the latest runs on it. A rule opens in the editor.
 
+use crate::ui::components::KeyboardStop;
 use super::inspector::InspectorContext;
 use crate::domain::rules::title_of;
 use crate::domain::Post;
@@ -30,8 +31,9 @@ pub(super) fn render_rules(ctx: &InspectorContext<'_>, post: &Post) -> Option<im
     let rules = watching.into_iter().map(|rule| {
         let (on_event, event, hover) = (source.on_event.clone(), DataEvent::Rule(post.id.clone(), Some(rule.id.clone())), theme.hover_bg);
         let icon = Icon::new(LucideIcon::Zap).size(theme.icon_size_xs).text_color(theme.accent_brand);
-        let words = div().flex_1().min_w_0().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(title_of(&rule.content));
-        div().id(SharedString::from(format!("{RULE_ID_PREFIX}{}", rule.id))).p(theme.spacing_xs).rounded(theme.radius_sm).cursor_pointer().hover(move |style| style.bg(hover)).flex().items_start().gap(theme.inline_gap).child(icon).child(words).on_click(move |_, window, cx| on_event(event.clone(), window, cx))
+        let name = title_of(&rule.content);
+        let words = div().flex_1().min_w_0().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(name.clone());
+        div().id(SharedString::from(format!("{RULE_ID_PREFIX}{}", rule.id))).p(theme.spacing_xs).rounded(theme.radius_sm).cursor_pointer().hover(move |style| style.bg(hover)).flex().items_start().gap(theme.inline_gap).child(icon).child(words).pressable(theme, name, std::rc::Rc::new(move |window, cx| on_event(event.clone(), window, cx)))
     });
     let runs = runs.into_iter().map(|run| {
         let did = run.done.iter().map(|a| action(&names, a)).collect::<Vec<_>>().join(&t!("rules.then_join"));

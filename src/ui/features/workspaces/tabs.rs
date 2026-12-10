@@ -9,14 +9,13 @@ use super::overflow::overflow_menu_spec;
 use super::prefs::WorkspacePrefs;
 use super::{display_name, WorkspaceAction, WorkspaceHandler};
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::{icon_button, tipped_icon_button, DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::keymap::{RunCommand, SHELL_KEY_CONTEXT};
 use crate::ui::menus::render_menu;
 use crate::ui::motion::{MotionExt, Speed};
 use crate::ui::responsive::LayoutClass;
-use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::menu::{ContextMenuExt, DropdownMenu};
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::component::Icon;
@@ -73,7 +72,10 @@ fn render_tab(ws: &Workspace, is_active: bool, can_hide: bool, on: &WorkspaceHan
         .child(Icon::new(workspace_icon(ws)).size(theme.icon_size_sm))
         .child(label)
         .children(is_active.then(|| underline(&ws.id, theme)))
-        .on_click(move |_, window, cx| switch(WorkspaceAction::Switch(id.clone()), window, cx))
+        .min_h(theme.hit_target_min)
+        .pressable(theme, tip.clone(), std::rc::Rc::new(move |window, cx| switch(WorkspaceAction::Switch(id.clone()), window, cx)))
+        .role(Role::Tab)
+        .aria_selected(is_active)
         .tooltip(move |window, cx| {
             let tooltip = Tooltip::new(tip.clone());
             match command {
@@ -94,25 +96,17 @@ pub fn render_workspace_tabs(prefs: &WorkspacePrefs, class: LayoutClass, on: &Wo
     let add = on.clone();
     div()
         .dev_id(dev_ids::WORKSPACE_TABS)
+        .role(Role::TabList)
         .flex_none()
         .flex()
         .items_center()
         .gap(theme.spacing_2xs)
         .children(tabs)
         .child(
-            Button::new(dev_ids::WORKSPACE_OVERFLOW)
-                .ghost()
-                .compact()
-                .icon(Icon::new(LucideIcon::ChevronDown))
-                .tooltip(t!("workspaces.overflow").to_string())
+            icon_button(dev_ids::WORKSPACE_OVERFLOW, LucideIcon::ChevronDown, t!("workspaces.overflow").to_string())
                 .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &overflow, window, cx)),
         )
         .child(
-            Button::new(dev_ids::WORKSPACE_ADD)
-                .ghost()
-                .compact()
-                .icon(Icon::new(LucideIcon::Plus))
-                .tooltip(t!("workspaces.add").to_string())
-                .on_click(move |_, window, cx| add(WorkspaceAction::Add, window, cx)),
+            tipped_icon_button(dev_ids::WORKSPACE_ADD, LucideIcon::Plus, t!("workspaces.add").to_string(), move |button| button.on_click(move |_, window, cx| add(WorkspaceAction::Add, window, cx))),
         )
 }

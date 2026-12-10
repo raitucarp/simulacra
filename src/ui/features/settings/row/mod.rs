@@ -8,6 +8,7 @@ mod state;
 pub(super) use highlight::highlighted;
 pub(super) use state::{element_id as element_id_of, is_modified, RowContext, RowHighlight};
 
+use crate::ui::components::NamedButton;
 use super::catalog::{is_enabled, SettingRow};
 use super::controls::render_control;
 use super::tabs::{DESCRIPTION, TITLE};
@@ -73,9 +74,9 @@ fn reset_button(ctx: &RowContext, row: SettingRow) -> AnyElement {
     let on_reset = ctx.actions.on_reset.clone();
     Button::new(state::element_id(row, RESET_PART))
         .ghost()
-        .xsmall()
+        .small()
         .icon(Icon::new(LucideIcon::Undo2).size(ctx.theme.icon_size_sm))
-        .tooltip(t!("prefs.ui.reset_to_default").to_string())
+        .named(t!("prefs.ui.reset_to_default").to_string())
         .on_click(move |_, window, cx| on_reset(row, window, cx))
         .into_any_element()
 }

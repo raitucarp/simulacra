@@ -1,7 +1,7 @@
 //! Keyboard cursor of an option grid laid out in rows of a fixed number of columns.
 
 /// Keys that pick the option under the cursor.
-pub const ACTIVATE_KEYS: [&str; 2] = ["enter", "space"];
+pub use crate::ui::components::keyboard_stop::ACTIVATE_KEYS;
 
 /// A cursor movement key.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

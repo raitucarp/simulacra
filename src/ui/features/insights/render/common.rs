@@ -5,7 +5,6 @@ use super::super::panel::InsightsPanel;
 use super::super::state::PageState;
 use super::Room;
 use crate::theme::ThemeTokens;
-use crate::ui::features::forge::widgets::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::Icon;
@@ -90,8 +89,7 @@ pub fn pair(room: Room, first: impl IntoElement, second: impl IntoElement, theme
 
 /// A small selectable option (filters and chart choices), reachable by keyboard.
 pub fn option_chip(id: ElementId, label: String, selected: bool, theme: &ThemeTokens, on_pick: Rc<dyn Fn(&mut Window, &mut App)>) -> Stateful<Div> {
-    let pick = Rc::clone(&on_pick);
-    crate::ui::components::choice_chip(id, &label, selected, theme, move |window, cx| pick(window, cx)).keyboard_stop(theme, on_pick)
+    crate::ui::components::choice_chip(id, &label, selected, theme, move |window, cx| on_pick(window, cx))
 }
 
 /// A labelled row of option chips.

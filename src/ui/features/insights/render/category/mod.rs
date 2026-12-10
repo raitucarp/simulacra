@@ -9,7 +9,7 @@ use super::common::{card, card_title, pair, tr};
 use super::Room;
 use crate::domain::insights::category::{MorphismKind, Square};
 use crate::domain::insights::InsightsReport;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::features::insights::chart::palette::series;
 use crate::ui::features::insights::chart::ranked::{ranked_list, RankedRow};
 use crate::ui::features::insights::chart::summary::summary_line;

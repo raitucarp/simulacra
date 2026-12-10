@@ -1,6 +1,7 @@
 //! [`SliderHint`]: everything a slider shows about its suggestions — "Why?" and "Suggest" in
 //! its header, the typical band and any AI values under its track.
 
+use crate::ui::components::NamedButton;
 use super::super::{ActionCallback, ValueCallback};
 use super::band::typical_band;
 use super::chips::{ChipSpec, HintChips};
@@ -37,10 +38,10 @@ impl SliderHint {
         let ask = self.ask.clone().map(|(ask, running)| {
             Button::new(SharedString::from(format!("{id}-{ASK_SUFFIX}")))
                 .ghost()
-                .xsmall()
+                .small()
                 .icon(LucideIcon::Sparkles)
                 .loading(running)
-                .tooltip(tr(SUGGEST_FIELD_KEY))
+                .named(tr(SUGGEST_FIELD_KEY))
                 .on_click(move |_, w, cx| ask(w, cx))
         });
         div().flex().items_center().gap(theme.spacing_2xs).child(why).children(ask)

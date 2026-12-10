@@ -4,12 +4,16 @@ use std::rc::Rc;
 
 use super::{RightSidebarTab, SelectTabCallback};
 use crate::theme::ThemeTokens;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::base::StyledExt;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
+
+/// Id of the tab list (both tabs as one group for screen readers).
+const TABLIST_ID: &str = "right-sidebar-tabs";
 
 /// Static description of one segmented tab.
 struct TabSpec {
@@ -68,9 +72,9 @@ fn render_tab(
         })
         .when(!is_active, |s| s.text_color(theme.text_muted))
         .hover(move |s| s.text_color(theme.text_primary))
-        .on_click(move |_, window, cx| {
-            on_select(tab, window, cx);
-        })
+        .pressable(theme, t!(spec.label_key).to_string(), Rc::new(move |window, cx| on_select(tab, window, cx)))
+        .role(Role::Tab)
+        .aria_selected(is_active)
         .child(div().w(theme.icon_size_lg).h(theme.icon_size_lg).child(Icon::new(spec.icon)))
         .child(render_tab_label(spec, theme))
 }
@@ -90,6 +94,8 @@ pub(super) fn render_tab_switcher(
         .pt(theme.panel_padding_compact)
         .child(
             div()
+                .id(TABLIST_ID)
+                .role(Role::TabList)
                 .w_full()
                 .p(theme.spacing_xs)
                 .rounded(theme.radius_lg)

@@ -1,6 +1,7 @@
 //! Sheet header: the format family card, the file name, its facts and the parser's notes;
 //! the reading progress and failure bodies.
 
+use crate::ui::components::NamedButton;
 use super::super::labels::{family_art, family_label, file_size, note_text};
 use super::super::session::ImportStage;
 use super::ImportSheet;
@@ -68,7 +69,7 @@ impl ImportSheet {
                 Button::new(CLOSE_ID)
                     .ghost()
                     .icon(Icon::new(LucideIcon::X).size(theme.icon_size_lg))
-                    .tooltip(t!("import.close").to_string())
+                    .named(t!("import.close").to_string())
                     .on_click(move |_, window, cx| close(window, cx)),
             )
     }

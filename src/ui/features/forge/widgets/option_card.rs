@@ -1,7 +1,7 @@
 //! One illustrated, selectable card: art on top, a label and an optional short description,
 //! a brand ring when selected and the theme's focus ring when the keyboard cursor is on it.
 
-use super::focus_ring::focus_ring_shadow;
+use crate::ui::components::keyboard_stop::focus_ring_shadow;
 use super::suggest::suggested_badge;
 use crate::theme::ThemeTokens;
 use gpui_kit::prelude::FluentBuilder;

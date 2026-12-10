@@ -3,11 +3,11 @@
 //! tool's picture, name and pieces). Clicking a frame opens its board; New frame opens the
 //! gallery. With no frame yet, a picture says what a frame is for.
 
-use super::{frame_card, send, FrameEvent};
+use super::{frame_card, press, send, FrameEvent};
 use crate::domain::Post;
 use crate::state::store::FrameListing;
 use crate::theme::ThemeTokens;
-use crate::ui::components::{art_state, hero_band, ArtState, DevId};
+use crate::ui::components::{art_state, hero_band, ArtState, DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::data::{tr, DataAction};
 use crate::ui::icons::LucideIcon;
@@ -65,7 +65,7 @@ fn frame_row(row: &FrameRow<'_>, on_event: &DataAction, theme: &ThemeTokens) -> 
         .border_color(theme.border_subtle)
         .hover(move |style| style.bg(hover))
         .cursor_pointer()
-        .on_click(send(on_event, FrameEvent::Open(row.listing.id.clone())))
+        .pressable(theme, row.listing.question.clone(), press(on_event, FrameEvent::Open(row.listing.id.clone())))
         .flex()
         .flex_col()
         .gap(theme.spacing_xs)

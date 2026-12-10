@@ -7,6 +7,7 @@ use crate::domain::{Profile, ProfileRole};
 use crate::theme::ThemeTokens;
 use gpui_kit::*;
 use super::avatar_cache::resolve_avatar;
+use super::monogram::render_monogram;
 use crate::ui::illustration::render_avatar_mode;
 
 /// Past the medium cap an initial fills this share of the circle, so a large profile avatar
@@ -62,7 +63,7 @@ pub fn render_avatar(
 
 /// Renders a profile avatar: the chosen [`AvatarMode`](crate::domain::portrait::AvatarMode)
 /// (`profile.config.avatar`) if it can be drawn, else the uploaded image at
-/// `profile.avatar_path`, else the role-colored initial badge.
+/// `profile.avatar_path`, else its initial on a hue of its own ([`render_monogram`]).
 pub fn render_profile_avatar(
     profile: &Profile,
     size: Pixels,
@@ -93,5 +94,5 @@ pub fn render_profile_avatar(
             );
     }
 
-    render_avatar(&profile.avatar_initial, &profile.role, size, theme)
+    render_monogram(&profile.avatar_initial, profile.id.as_str(), size, initial_size(size, theme), theme)
 }

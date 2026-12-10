@@ -2,6 +2,7 @@
 //! template cards or metadata sheet when open, then the Shelf, the Chain and the Preview side
 //! by side.
 
+use crate::ui::components::NamedButton;
 use super::{send, ArrangeView, PublishAction, PublishEvent};
 use crate::theme::ThemeTokens;
 use crate::ui::dev_ids;
@@ -20,7 +21,7 @@ fn button(id: &'static str, icon: LucideIcon, key: &str, event: PublishEvent, on
 }
 
 fn top_bar(view: &ArrangeView<'_>, on_event: &PublishAction, theme: &ThemeTokens) -> Div {
-    let back = Button::new(dev_ids::PUBLISH_BACK).ghost().small().icon(LucideIcon::ArrowLeft.icon()).tooltip(t!("publish.back").to_string()).on_click({
+    let back = Button::new(dev_ids::PUBLISH_BACK).ghost().small().icon(LucideIcon::ArrowLeft.icon()).named(t!("publish.back").to_string()).on_click({
         let send = send(on_event, PublishEvent::Close);
         move |_, window, cx| send(window, cx)
     });

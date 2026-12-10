@@ -1,6 +1,7 @@
 //! Editing one belief: its wording in a field and its credence stepped by 0.05, saved as a
 //! revision by the user (or cancelled).
 
+use crate::ui::components::NamedButton;
 use super::super::events::BeliefsEvent;
 use super::super::{BeliefEdit, BeliefsPanel};
 use super::text::{credence_text, tr};
@@ -51,7 +52,7 @@ impl BeliefsPanel {
         // click after the editor opens registers (a plain div stepper here missed it).
         let step = |id: &'static str, icon: LucideIcon, delta: i32| {
             let entity = cx.entity().downgrade();
-            Button::new(id).ghost().xsmall().icon(Icon::new(icon)).on_click(move |_, _, cx| {
+            Button::new(id).ghost().small().icon(Icon::new(icon)).named(rust_i18n::t!(if delta < 0 { "a11y.decrease" } else { "a11y.increase" }).to_string()).on_click(move |_, _, cx| {
                 let _ = entity.update(cx, |panel, cx| panel.step(delta, cx));
             })
         };

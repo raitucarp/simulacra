@@ -4,7 +4,7 @@
 use super::paint::NetworkPainter;
 use crate::domain::insights::graph::metrics::Measure;
 use crate::domain::insights::InsightsReport;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::features::insights::chart::projection::{fit_of, project, rect_of, ProjectionKey};
 use crate::ui::features::insights::chart::ticks::{compact, percent};
 use crate::ui::features::insights::chart::tooltip::{floating_tooltip, tooltip_card};

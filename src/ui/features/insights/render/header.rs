@@ -6,7 +6,7 @@ use super::super::view::InsightsView;
 use super::common::tr;
 use super::Room;
 use crate::ui::components::{hero_band, segment_pill, segmented_track, Segment};
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::features::guides::{coach_mark, CoachMark};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;

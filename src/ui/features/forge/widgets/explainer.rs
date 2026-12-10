@@ -4,7 +4,7 @@
 
 use super::explainer_card::{card, Explainer, EXPLAIN_ROOT};
 use super::explainer_state::{generation, set_open, PinState};
-use super::focus_ring::{is_activation, KeyboardStop};
+use crate::ui::components::keyboard_stop::{is_activation, KeyboardStop};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;

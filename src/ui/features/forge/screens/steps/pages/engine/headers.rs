@@ -1,6 +1,7 @@
 //! An editable list of HTTP headers (custom requests, custom image requests, custom tools):
 //! one name / value row each, a remove button per row and "Add header".
 
+use crate::ui::components::NamedButton;
 use super::kit::engine_id;
 use crate::domain::engine::{HeaderPair, API_KEY_PLACEHOLDER};
 use crate::domain::EngineConfig;
@@ -60,7 +61,7 @@ impl ForgeView {
                 list.remove(row);
             }
         });
-        let button = Button::new(engine_id(format!("{name}-header-{row}-remove"))).ghost().xsmall().icon(LucideIcon::X);
+        let button = Button::new(engine_id(format!("{name}-header-{row}-remove"))).ghost().small().icon(LucideIcon::X).named(rust_i18n::t!("a11y.remove").to_string());
         div()
             .flex()
             .items_center()

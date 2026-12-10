@@ -8,7 +8,6 @@ use crate::domain::embedding::{content_hash, plan_index, ChunkSpec, IndexPlan, P
 use crate::domain::preferences::ToastKind;
 use crate::state::semantic::{index_sources, IndexKey};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -94,7 +93,7 @@ impl AppView {
         self.semantic.queue = std::mem::take(&mut self.semantic.queue).cancelled();
         self.semantic.badge_dismissed = true;
         let key = if was_running { "semantic.indexing.cancelled" } else { "semantic.indexing.nothing" };
-        window.push_notification(Notification::info(t!(key).to_string()), cx);
+        crate::ui::feedback::show(crate::domain::preferences::ToastKind::Confirmation, Notification::info(t!(key).to_string()), window, cx);
         cx.notify();
     }
 }

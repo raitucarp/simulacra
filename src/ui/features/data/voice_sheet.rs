@@ -89,7 +89,7 @@ pub fn render_voice_sheet(dialog: &VoiceDialog, on_event: DataAction, theme: &Th
         .child(Button::new("data-voice-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, VoiceEvent::Close)))
         .child(Button::new("data-voice-send").primary().small().icon(Icon::new(LucideIcon::Send)).label(tr("posts.voice.post")).disabled(!ready).on_click(send(&on_event, VoiceEvent::Submit)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::Mic,
         title: tr("posts.voice.title"),

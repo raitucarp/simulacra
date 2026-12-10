@@ -34,7 +34,7 @@ impl AppView {
         if let Some(to) = choice.state() {
             match self.state.set_entry_state(&task, to, Timestamp::now()) {
                 Ok(_) => *self.data.revision_counts.entry(task.as_str().to_string()).or_default() += 1,
-                Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+                Err(err) => self.fail_data(publish_error_message(&err), window, cx),
             }
         }
         if let Some(review) = self.data.review.as_mut() {
@@ -50,7 +50,7 @@ impl AppView {
         let text = tally_text("symbols.review.summary_post", ReviewChoice::ALL.map(|choice| review.count(choice)));
         match self.state.submit_post(&text) {
             Ok(id) => self.reveal_post(id, window, cx),
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 

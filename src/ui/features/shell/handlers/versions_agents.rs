@@ -108,7 +108,7 @@ impl AppView {
                 self.notify_data(text, window, cx);
             }
             Ok(None) => {}
-            Err(err) => self.notify_data(err.to_string(), window, cx),
+            Err(err) => self.fail_data(err.to_string(), window, cx),
         }
         true
     }

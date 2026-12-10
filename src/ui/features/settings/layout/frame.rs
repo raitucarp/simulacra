@@ -49,7 +49,7 @@ pub(in crate::ui::features::settings) fn render_frame(
         .flex()
         .items_center()
         .justify_center()
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| on_backdrop(window, cx))
+        .on_click(move |_, window, cx| on_backdrop(window, cx)) // U-29: a click, not a press
         .child(
             div()
                 .dev_id(DIALOG_ID)

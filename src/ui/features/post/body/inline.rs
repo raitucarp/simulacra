@@ -5,17 +5,20 @@ use super::super::lookup::PostLookup;
 use super::OpenTextAction;
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::{render_hashtag_span, render_obsidian_pill};
-use gpui_kit::{div, relative, AnyElement, Div, InteractiveElement, IntoElement, MouseButton, ParentElement, Styled};
+use gpui_kit::{div, relative, AnyElement, Div, ElementId, InteractiveElement, IntoElement, MouseButton, ParentElement, SharedString, StatefulInteractiveElement, Styled};
 
-/// Makes an inline link dispatch `action(value)` on press without selecting the card.
-pub(super) fn clickable(element: impl IntoElement, value: &str, action: Option<&OpenTextAction>) -> AnyElement {
+/// Makes an inline link dispatch `action(value)` on a click (U-29: a press that slides off is
+/// cancelled) without selecting the card; `id` keeps its click state from frame to frame.
+pub(super) fn clickable(element: impl IntoElement, id: impl Into<ElementId>, value: &str, action: Option<&OpenTextAction>) -> AnyElement {
     let Some(action) = action.cloned() else {
         return element.into_any_element();
     };
     let value = value.to_string();
     div()
+        .id(id)
         .child(element)
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| {
+        .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+        .on_click(move |_, window, cx| {
             cx.stop_propagation();
             action(value.clone(), window, cx);
         })
@@ -46,16 +49,18 @@ pub(super) fn with_trailing(element: AnyElement, trailing: &str, theme: &ThemeTo
 }
 
 /// A `#tag` in the line: clickable only when the body has a tag handler.
-pub(super) fn hashtag(tag: &str, trailing: &str, theme: &ThemeTokens, links: &super::BodyLinks) -> AnyElement {
+pub(super) fn hashtag(index: usize, tag: &str, trailing: &str, theme: &ThemeTokens, links: &super::BodyLinks) -> AnyElement {
     let span = render_hashtag_span(tag, links.on_tag.is_some(), theme);
-    with_trailing(clickable(span, tag, links.on_tag.as_ref()), trailing, theme)
+    let id = SharedString::from(format!("body-tag-{}-{index}", links.scope));
+    with_trailing(clickable(span, id, tag, links.on_tag.as_ref()), trailing, theme)
 }
 
 /// A `[[wikilink]]` pill: clickable only when the body has a handler and the link resolves to
 /// a post or document (a link to nothing stays muted and inert).
-pub(super) fn wikilink<L: PostLookup>(target: &str, trailing: &str, lookup: &L, theme: &ThemeTokens, links: &super::BodyLinks) -> AnyElement {
+pub(super) fn wikilink<L: PostLookup>(index: usize, target: &str, trailing: &str, lookup: &L, theme: &ThemeTokens, links: &super::BodyLinks) -> AnyElement {
     let resolves = lookup.store().is_none_or(|store| store.resolve_wikilink_target(target).is_some());
     let action = links.on_wikilink.as_ref().filter(|_| resolves);
     let pill = render_obsidian_pill(&lookup.resolve_wikilink(target), action.is_some(), theme);
-    with_trailing(clickable(pill, target, action), trailing, theme)
+    let id = SharedString::from(format!("body-wikilink-{}-{index}", links.scope));
+    with_trailing(clickable(pill, id, target, action), trailing, theme)
 }

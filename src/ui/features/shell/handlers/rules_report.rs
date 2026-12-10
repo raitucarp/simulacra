@@ -7,30 +7,25 @@ use crate::domain::preferences::ToastKind;
 use crate::state::store::RuleOutcome;
 use crate::state::NavigationTab;
 use crate::ui::features::rules::RulesTab;
-use gpui_kit::component::button::{Button, ButtonVariants};
+use crate::ui::feedback::{undo_toast, UndoToast};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::Sizable;
 use gpui_kit::*;
 use rust_i18n::t;
+use std::rc::Rc;
 
-const UNDO_ID: &str = "rule-toast-undo";
-
-/// A toast for one run, with Undo while the run can be taken back.
-fn one_run(view: &AppView, outcome: &RuleOutcome, cx: &mut Context<AppView>) -> Notification {
+/// One run: the shared Undo toast while the run can be taken back, else a plain notice.
+fn report_one_run(view: &AppView, outcome: &RuleOutcome, window: &mut Window, cx: &mut Context<AppView>) {
     let words = view.state.rules.get(&outcome.rule).map(|rule| crate::domain::rules::title_of(&rule.content)).unwrap_or_default();
-    let note = Notification::info(t!("rules.ran", rule = words).to_string());
+    let message = t!("rules.ran", rule = words).to_string();
     let undoable = view.state.rules.log().all().iter().any(|run| run.id == outcome.run && run.can_undo());
     if !undoable {
-        return note;
+        return view.toast(ToastKind::RuleRan, Notification::info(message), window, cx);
     }
     let (shell, run) = (cx.entity().downgrade(), outcome.run.clone());
-    let with_undo = note.action(move |_, _, _| {
-        let (shell, run) = (shell.clone(), run.clone());
-        Button::new(UNDO_ID).small().ghost().label(t!("rules.undo").to_string()).on_click(move |_, window, cx| {
-            let _ = shell.update(cx, |view, cx| view.undo_rule_run_now(&run, window, cx));
-        })
+    let on_undo = Rc::new(move |window: &mut Window, cx: &mut App| {
+        let _ = shell.update(cx, |view, cx| view.undo_rule_run_now(&run, window, cx));
     });
-    with_undo.autohide(true)
+    undo_toast(ToastKind::RuleRan, UndoToast { message, text_size: view.theme.font_size_sm, on_undo }, window, cx);
 }
 
 /// A toast for several runs at once; a click opens the History tab.
@@ -46,10 +41,12 @@ fn many_runs(count: usize, cx: &mut Context<AppView>) -> Notification {
 
 /// Toasts what `outcomes` did.
 pub(super) fn report_rule_runs(view: &mut AppView, outcomes: &[RuleOutcome], window: &mut Window, cx: &mut Context<AppView>) {
-    let note = match outcomes {
-        [] => return,
-        [one] => one_run(view, one, cx),
-        many => many_runs(many.len(), cx),
-    };
-    view.toast(ToastKind::RuleRan, note, window, cx);
+    match outcomes {
+        [] => {}
+        [one] => report_one_run(view, one, window, cx),
+        many => {
+            let note = many_runs(many.len(), cx);
+            view.toast(ToastKind::RuleRan, note, window, cx);
+        }
+    }
 }

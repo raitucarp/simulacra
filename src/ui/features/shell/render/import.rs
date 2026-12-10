@@ -13,7 +13,7 @@ impl AppView {
     pub(super) fn import_sheet(&self, bind: &Binder, cx: &App) -> Option<ImportSheet> {
         let session = self.import.session.clone()?;
         let actions = ImportSheetActions {
-            on_close: Rc::new(bind.act(Self::close_import)),
+            on_close: Rc::new(bind.act(Self::request_close_import)), // U-04: asks first while there are changes
             on_granularity: Rc::new(bind.with(Self::select_import_granularity)),
             on_toggle: Rc::new(bind.with(Self::toggle_import_unit)),
             on_select_all: Rc::new(bind.with(Self::select_all_import_units)),
@@ -22,7 +22,7 @@ impl AppView {
             on_apply: Rc::new(bind.with(Self::apply_import_sheet)),
         };
         let has_pseudonym = self.import.has_pseudonym(cx);
-        Some(ImportSheet { theme: self.theme.clone(), session, inputs: self.import.inputs.clone(), actions, has_pseudonym })
+        Some(ImportSheet { theme: self.theme.clone(), session, inputs: self.import.inputs.clone(), actions, has_pseudonym, dirty: self.import_has_changes(cx) })
     }
 
     /// The quick-capture box, while open.

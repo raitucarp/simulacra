@@ -75,6 +75,6 @@ pub fn render_manage_sheet(dialog: &ManageDialog, on_event: DataAction, theme: &
     let add = Button::new("property-manage-add").primary().small().icon(Icon::new(LucideIcon::Plus)).label(tr("properties.menu.add")).on_click(send(&on_event, PropertyEvent::Add(dialog.post_id.clone(), None)));
     let buttons = footer(theme).child(Button::new("property-manage-done").ghost().small().label(tr("properties.manage.done")).on_click(send(&on_event, PropertyEvent::Close))).child(add);
     let closing = on_event.clone();
-    let parts = SheetParts { id: SHEET_ID, icon: LucideIcon::Waypoints, title: tr("properties.manage.title"), subtitle: Some(crate::i18n::t_count("properties.manage.count", dialog.rows.len())), body, footer: buttons, on_close: Rc::new(move |window, cx| closing(DataEvent::Property(PropertyEvent::Close), window, cx)) };
+    let parts = SheetParts { dirty: false, id: SHEET_ID, icon: LucideIcon::Waypoints, title: tr("properties.manage.title"), subtitle: Some(crate::i18n::t_count("properties.manage.count", dialog.rows.len())), body, footer: buttons, on_close: Rc::new(move |window, cx| closing(DataEvent::Property(PropertyEvent::Close), window, cx)) };
     sheet_frame(parts, theme)
 }

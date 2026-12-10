@@ -7,8 +7,6 @@ use crate::domain::portrait::AvatarMode;
 use crate::domain::ProfileId;
 use crate::ui::features::image_prompt::{CandidatesStatus, IdeasDestination};
 use crate::ui::illustration::forget_stored_photo;
-use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::path::PathBuf;
@@ -58,7 +56,7 @@ impl AppView {
             }
             Err(err) => {
                 let text = t!("portrait.import_failed", error = err.to_string()).to_string();
-                window.push_notification(Notification::error(text), cx);
+                crate::ui::feedback::failure(text, window, cx);
             }
         }
     }

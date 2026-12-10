@@ -61,7 +61,7 @@ pub fn render_export_sheet(dialog: &ExportDialog, on_event: DataAction, theme: &
     let buttons = footer(theme)
         .child(Button::new(CANCEL_ID).ghost().small().label(tr("data.cancel")).on_click(move |_, w, cx| cancel(DataEvent::CloseExport, w, cx)))
         .child(Button::new(RUN_ID).primary().small().icon(Icon::new(LucideIcon::Download)).label(label).disabled(dialog.counts.is_none() || dialog.busy).on_click(move |_, w, cx| run(DataEvent::RunExport, w, cx)));
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::Package,
         title: tr("data.export.title"),

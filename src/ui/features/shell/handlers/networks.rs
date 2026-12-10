@@ -73,7 +73,7 @@ impl AppView {
     fn create_network_named(&mut self, name: &str, window: &mut Window, cx: &mut Context<Self>) -> Result<(), String> {
         let id = self.state.create_network(name).map_err(|err| network_name_message(&err))?;
         let note = t!("workspace.created", name = name.trim()).to_string();
-        window.push_notification(Notification::success(note).id::<CreateNetworkNotice>(), cx);
+        crate::ui::feedback::show(crate::domain::preferences::ToastKind::Confirmation, Notification::success(note).id::<CreateNetworkNotice>(), window, cx);
         self.select_network(id, window, cx);
         Ok(())
     }

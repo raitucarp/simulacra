@@ -51,6 +51,11 @@ impl ActionSheet {
             _ => None,
         }
     }
+
+    /// Whether closing would lose a model answer, finished or still being written (U-04).
+    pub fn holds_work(&self) -> bool {
+        matches!(self.status, ActionStatus::Running | ActionStatus::Done(_))
+    }
 }
 
 /// A choice clicked in the sheet.

@@ -3,14 +3,12 @@
 
 use super::rules_draft::{first_action, RuleDraft};
 use super::view::AppView;
-use crate::domain::preferences::ToastKind;
 use crate::domain::rules::{RecipeKey, RuleLimits, RuleScope, RuleSpec, Trigger};
 use crate::domain::PostId;
 use crate::state::NavigationTab;
 use crate::ui::features::rules::choices::{condition_text, same_kind, trigger_text};
 use crate::ui::features::rules::sentence::{names_of, sentence};
 use crate::ui::features::rules::DraftEvent;
-use gpui_kit::component::notification::Notification;
 use gpui_kit::*;
 use jiff::Timestamp;
 use rust_i18n::t;
@@ -85,7 +83,7 @@ impl AppView {
         match saved {
             Ok(()) => self.rules.tab = crate::ui::features::rules::RulesTab::Mine,
             Err(error) => {
-                self.toast(ToastKind::RuleRan, Notification::error(t!("rules.save_failed", error = error.to_string()).to_string()), window, cx);
+                crate::ui::feedback::failure(t!("rules.save_failed", error = error.to_string()).to_string(), window, cx);
                 self.rules.draft = Some(draft);
             }
         }

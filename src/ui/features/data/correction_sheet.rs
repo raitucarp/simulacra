@@ -55,7 +55,7 @@ pub fn render_correction_sheet(dialog: &CorrectionDialog, on_event: DataAction, 
         .child(Button::new("data-correction-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, CorrectionEvent::Close)))
         .child(Button::new(crate::ui::dev_ids::DATA_CORRECTION_SEND).primary().small().icon(Icon::new(icon)).label(key("send")).on_click(send(&on_event, CorrectionEvent::Submit)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon,
         title: key("title"),

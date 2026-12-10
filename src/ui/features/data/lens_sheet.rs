@@ -81,7 +81,7 @@ pub fn render_lens_sheet(dialog: &LensDialog, on_event: DataAction, theme: &Them
         .child(Button::new("data-lens-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, LensEvent::Close)))
         .child(Button::new("data-lens-send").primary().small().icon(Icon::new(LucideIcon::Send)).label(tr("posts.lens.send")).on_click(send(&on_event, LensEvent::Send)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::Layers,
         title: tr("posts.lens.title"),

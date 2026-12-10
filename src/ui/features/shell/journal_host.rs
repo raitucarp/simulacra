@@ -9,7 +9,6 @@ use crate::domain::journal::{journal_day, JournalBook};
 use crate::ui::features::journal::{JournalData, JournalPanel};
 use jiff::civil::Date;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 
 /// What the page's data was last built from: records version, day, post revision, review
@@ -68,7 +67,7 @@ impl AppView {
             return;
         }
         let text = crate::i18n::t_count("journal.capsule.notice", ready.len());
-        window.push_notification(Notification::info(text), cx);
+        crate::ui::feedback::show(crate::domain::preferences::ToastKind::Notice, Notification::info(text), window, cx);
         for capsule in ready {
             self.save_journal_capsule(capsule);
         }

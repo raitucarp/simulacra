@@ -66,7 +66,7 @@ impl AppView {
                 let title = self.state.publications.get(publication).map(|p| title_of(&p.content)).unwrap_or_default();
                 self.toast(ToastKind::Confirmation, Notification::success(t!("publish.added", count = added, title = title).to_string()), window, cx);
             }
-            Err(error) => self.toast(ToastKind::Confirmation, Notification::error(error.to_string()), window, cx),
+            Err(error) => crate::ui::feedback::failure(error.to_string(), window, cx),
         }
     }
 }

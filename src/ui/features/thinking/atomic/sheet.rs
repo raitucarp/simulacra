@@ -12,6 +12,7 @@ use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::prelude::FluentBuilder;
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -95,6 +96,6 @@ pub fn render_atomic_sheet(sheet: &AtomicSheet, on_event: SheetAction, theme: &T
         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
         .child(header).child(body(sheet, theme)).child(footer);
     div().id(BACKDROP_ID).absolute().inset_0().occlude().bg(theme.overlay).flex().flex_col().items_center().pt(theme.palette_top_offset)
-        .on_mouse_down(MouseButton::Left, move |_, w, cx| dismiss(AtomicSheetEvent::Close, w, cx))
+        .dismiss_on_click(false, move |w, cx| dismiss(AtomicSheetEvent::Close, w, cx))
         .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }

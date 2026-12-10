@@ -101,7 +101,7 @@ impl AppView {
                 let key = if on { "versions.locked" } else { "versions.unlocked" };
                 match self.state.set_post_immutable(&id, on) {
                     Ok(_) => self.notify_data(tr(key), window, cx),
-                    Err(err) => self.notify_data(err.to_string(), window, cx),
+                    Err(err) => self.fail_data(err.to_string(), window, cx),
                 }
             }
             VersionsMenuEvent::Revise(id, focus) => self.ask_for_revision(&id, focus, window, cx),

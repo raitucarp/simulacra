@@ -6,7 +6,6 @@ use crate::domain::preferences::{Preferences, SettingField, SettingValue, ToastK
 use crate::theme::{Density, TypeScale};
 use crate::ui::features::settings::{SettingRow, SettingsTab, ThemeScale};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 
 impl AppView {
@@ -44,6 +43,7 @@ impl AppView {
             crate::i18n::set_locale(current.general.language);
         }
         crate::ui::format::set_clock(crate::ui::format::Clock::of(&current.general));
+        crate::ui::feedback::set_toast_prefs(&current.notifications);
         crate::ui::motion::apply_reduced_motion(current.appearance.reduced_motion, cx);
         crate::ui::features::guides::set_guides_visible(current.appearance.guides);
         self.scheduler.queue.set_max_in_flight(current.agents.max_concurrent as usize);
@@ -92,11 +92,9 @@ impl AppView {
         cx.notify();
     }
 
-    /// Shows `note` unless the user silenced toasts of `kind`.
+    /// Shows `note` unless the user silenced toasts of `kind` (through the shared
+    /// [`crate::ui::feedback::show`], which reads the same preferences).
     pub(crate) fn toast(&self, kind: ToastKind, note: Notification, window: &mut Window, cx: &mut App) {
-        if self.state.preferences().notifications.allows(kind) {
-            crate::devapi::hooks::toast(&format!("{kind:?}")); // WS1: reported to developer API subscribers
-            window.push_notification(note, cx);
-        }
+        crate::ui::feedback::show(kind, note, window, cx);
     }
 }

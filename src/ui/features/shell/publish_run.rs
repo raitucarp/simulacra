@@ -120,11 +120,11 @@ impl AppView {
     fn published(&mut self, job: PublishJob, outcome: Result<String, String>, window: &mut Window, cx: &mut Context<Self>) {
         let place = match outcome {
             Ok(place) => place,
-            Err(error) => return self.toast(ToastKind::Confirmation, Notification::error(t!("publish.failed", error = error).to_string()), window, cx),
+            Err(error) => return crate::ui::feedback::failure(t!("publish.failed", error = error).to_string(), window, cx),
         };
         match self.state.record_release(&job.id, job.target, job.format, &place, Timestamp::now()) {
             Ok(version) => self.toast(ToastKind::Confirmation, Notification::success(t!("publish.done", version = version.to_string(), place = place.clone()).to_string()), window, cx),
-            Err(error) => self.toast(ToastKind::Confirmation, Notification::error(error.to_string()), window, cx),
+            Err(error) => crate::ui::feedback::failure(error.to_string(), window, cx),
         }
         if job.format == FormatKey::Print {
             let _ = crate::media::files::open_file(std::path::Path::new(&place)); // the system's viewer prints it

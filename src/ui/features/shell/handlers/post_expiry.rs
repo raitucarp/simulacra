@@ -47,7 +47,7 @@ impl AppView {
                 let text = at.map_or_else(|| tr("data.auto_delete.cleared"), |at| t!("data.auto_delete.set", when = format_time(at)).to_string());
                 self.toast(ToastKind::Confirmation, Notification::success(text), window, cx);
             }
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 

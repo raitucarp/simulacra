@@ -95,6 +95,33 @@ impl AppView {
         }
     }
 
+    /// Whether closing the sheet would lose a choice or an edited detail (U-04): a read file
+    /// whose units, split or author changed, or whose title, creators, language or date differ
+    /// from what the file said.
+    pub(crate) fn import_has_changes(&self, cx: &App) -> bool {
+        let Some(session) = &self.import.session else { return false };
+        let Some(file) = &session.loaded else { return false };
+        let (meta, inputs) = (&file.doc.metadata, &self.import.inputs);
+        let differs = |input, read: String| ImportUi::text(input, cx) != read.trim();
+        session.touched
+            || differs(&inputs.title, meta.title.clone().unwrap_or_default())
+            || differs(&inputs.creators, meta.creators.join(CREATOR_SEPARATOR))
+            || differs(&inputs.language, meta.language.clone().unwrap_or_default())
+            || differs(&inputs.date, meta.date.clone().unwrap_or_default())
+    }
+
+    /// Cancel, × and Esc: closes at once, or asks first while there are changes to lose.
+    pub(crate) fn request_close_import(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.import_has_changes(cx) {
+            return self.close_import(window, cx);
+        }
+        let view = cx.entity().downgrade();
+        let close: crate::ui::feedback::DismissFn = std::rc::Rc::new(move |window, cx| {
+            let _ = view.update(cx, |view, cx| view.close_import(window, cx));
+        });
+        crate::ui::feedback::request_dismiss(true, crate::ui::feedback::DiscardPrompt::default(), close, window, cx);
+    }
+
     /// Closes the sheet (a read in progress is cancelled) and opens the next queued file.
     pub(crate) fn close_import(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.import.task = None;

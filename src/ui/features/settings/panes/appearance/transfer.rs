@@ -7,7 +7,7 @@ use super::AppearancePanel;
 use crate::theme::ThemePalette;
 use gpui_kit::component::button::Button;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::{Sizable, WindowExt};
+use gpui_kit::component::Sizable;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -34,8 +34,14 @@ pub(super) fn render(pane: &AppearancePanel, handle: &PanelHandle) -> Div {
     section(section_label(theme, t!("appearance.transfer_title").to_string()), body, theme)
 }
 
-fn toast(window: &mut Window, cx: &mut App, note: Notification) {
-    window.push_notification(note.id::<ThemeTransferNotice>(), cx);
+/// A confirmation, silenced with Settings › Notifications › Confirmations.
+fn done(window: &mut Window, cx: &mut App, text: String) {
+    crate::ui::feedback::show(crate::domain::preferences::ToastKind::Confirmation, Notification::success(text).id::<ThemeTransferNotice>(), window, cx);
+}
+
+/// A failure, kept until closed.
+fn failed(window: &mut Window, cx: &mut App, text: String) {
+    crate::ui::feedback::alert(Notification::error(text).id::<ThemeTransferNotice>(), window, cx);
 }
 
 impl AppearancePanel {
@@ -46,13 +52,13 @@ impl AppearancePanel {
 
     fn copy_json(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         cx.write_to_clipboard(ClipboardItem::new_string(self.export_json()));
-        toast(window, cx, Notification::success(t!("appearance.copied").to_string()));
+        done(window, cx, t!("appearance.copied").to_string());
     }
 
     fn paste_json(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         match cx.read_from_clipboard().and_then(|item| item.text()) {
             Some(json) => self.import_json(&json, window, cx),
-            None => toast(window, cx, Notification::error(t!("appearance.clipboard_empty").to_string())),
+            None => failed(window, cx, t!("appearance.clipboard_empty").to_string()),
         }
     }
 
@@ -64,11 +70,11 @@ impl AppearancePanel {
                 self.edit(window, cx, |s| {
                     s.import(palette);
                 });
-                toast(window, cx, Notification::success(note));
+                done(window, cx, note);
             }
             Err(err) => {
                 let note = t!("appearance.import_failed", error = err.to_string()).to_string();
-                toast(window, cx, Notification::error(note));
+                failed(window, cx, note);
             }
         }
     }
@@ -82,8 +88,8 @@ impl AppearancePanel {
             let Some(file) = dialog.save_file().await else { return };
             let written = std::fs::write(file.path(), json);
             let _ = pane.update_in(cx, |_, window, cx| match written {
-                Ok(()) => toast(window, cx, Notification::success(t!("appearance.saved").to_string())),
-                Err(err) => toast(window, cx, Notification::error(err.to_string())),
+                Ok(()) => done(window, cx, t!("appearance.saved").to_string()),
+                Err(err) => failed(window, cx, err.to_string()),
             });
         })
         .detach();
@@ -97,7 +103,7 @@ impl AppearancePanel {
             let read = std::fs::read_to_string(file.path());
             let _ = pane.update_in(cx, |pane, window, cx| match read {
                 Ok(json) => pane.import_json(&json, window, cx),
-                Err(err) => toast(window, cx, Notification::error(err.to_string())),
+                Err(err) => failed(window, cx, err.to_string()),
             });
         })
         .detach();

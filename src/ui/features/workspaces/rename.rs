@@ -8,10 +8,12 @@ use crate::ui::components::DevId;
 use crate::ui::dev_ids;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::{Input, InputState};
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
 const ESCAPE_KEY: &str = "escape";
+const SCRIM_ID: &str = "workspace-rename-scrim";
 
 /// A button sending `action`.
 fn button(id: &'static str, label_key: &str, action: WorkspaceAction, on: &WorkspaceHandler) -> Button {
@@ -30,7 +32,7 @@ fn actions(on: &WorkspaceHandler, theme: &ThemeTokens) -> Div {
 }
 
 /// The dialog over the whole window, editing `input`.
-pub fn render_rename(input: &Entity<InputState>, on: &WorkspaceHandler, theme: &ThemeTokens) -> Div {
+pub fn render_rename(input: &Entity<InputState>, on: &WorkspaceHandler, theme: &ThemeTokens) -> Stateful<Div> {
     let (dismiss, escape) = (on.clone(), on.clone());
     let actions = actions(on, theme);
     let card = div()
@@ -56,6 +58,7 @@ pub fn render_rename(input: &Entity<InputState>, on: &WorkspaceHandler, theme: &
         .child(Input::new(input))
         .child(actions);
     div()
+        .id(SCRIM_ID)
         .absolute()
         .inset_0()
         .occlude()
@@ -63,6 +66,6 @@ pub fn render_rename(input: &Entity<InputState>, on: &WorkspaceHandler, theme: &
         .flex()
         .justify_center()
         .items_start()
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(WorkspaceAction::RenameCancel, window, cx))
+        .dismiss_on_click(false, move |window, cx| dismiss(WorkspaceAction::RenameCancel, window, cx))
         .child(card)
 }

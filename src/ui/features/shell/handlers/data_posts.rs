@@ -75,14 +75,14 @@ impl AppView {
                 let text = if archived { tr("data.archived") } else { tr("data.unarchived") };
                 self.toast(ToastKind::Confirmation, Notification::success(text), window, cx);
             }
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
     }
 
     /// Says why a post action failed; a success shows itself on the card.
     fn report_data_error<T>(&self, result: crate::error::Result<T>, window: &mut Window, cx: &mut Context<Self>) {
         if let Err(err) = result {
-            self.notify_data(publish_error_message(&err), window, cx);
+            self.fail_data(publish_error_message(&err), window, cx);
         }
     }
 

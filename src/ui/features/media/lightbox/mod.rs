@@ -10,6 +10,7 @@ use crate::theme::ThemeTokens;
 use crate::ui::keymap::LIGHTBOX_KEY_CONTEXT;
 use chrome::{caption, close_button, step_button};
 use gpui_kit::prelude::FluentBuilder;
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -53,7 +54,7 @@ impl RenderOnce for Lightbox {
             .on_action(move |_: &CloseLightbox, window, cx| close_key(window, cx))
             .on_action(move |_: &PreviousImage, window, cx| previous_key(Step::Previous, window, cx))
             .on_action(move |_: &NextImage, window, cx| next_key(Step::Next, window, cx))
-            .on_mouse_down(MouseButton::Left, move |_, window, cx| on_close(window, cx))
+            .dismiss_on_click(false, move |window, cx| on_close(window, cx))
             .child(stage(&image, window.viewport_size(), theme))
             .child(close_button(self.actions.on_close.clone(), theme))
             .when(count > 1, |this| {

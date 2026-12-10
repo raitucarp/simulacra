@@ -40,7 +40,7 @@ pub fn render_questions_sheet(list: AnyElement, count: usize, on_event: DataActi
     let body = div().flex().flex_col().gap(theme.stack_gap).child(hint(tr("posts.open_question.page_explain"), theme)).child(list);
     let buttons = footer(theme).child(Button::new("data-open-questions-close").ghost().small().label(tr("data.close")).on_click(send(&on_event, QuestionsEvent::Close)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::HelpCircle,
         title: tr("posts.open_question.page_title"),

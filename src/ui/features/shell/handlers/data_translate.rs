@@ -46,7 +46,7 @@ impl AppView {
                 thoughts.translating = Some(id);
                 self.spawn_thinking_job(job, self.data.ideas.thoughts.translate_ticket, Self::finish_translation, cx);
             }
-            Err(failure) => self.notify_soon(t!("posts.translation.failed", reason = failure_message(&failure)).to_string(), cx),
+            Err(failure) => self.fail_soon(t!("posts.translation.failed", reason = failure_message(&failure)).to_string(), cx),
         }
         cx.notify();
     }
@@ -62,7 +62,7 @@ impl AppView {
         }));
         match kept {
             Ok(_) => self.data.ideas.thoughts.translated.push(id),
-            Err(reason) => self.notify_soon(t!("posts.translation.failed", reason = reason).to_string(), cx),
+            Err(reason) => self.fail_soon(t!("posts.translation.failed", reason = reason).to_string(), cx),
         }
         cx.notify();
     }

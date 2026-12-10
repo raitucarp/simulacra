@@ -9,6 +9,7 @@ use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
 use crate::ui::motion::MotionExt;
 use gpui_kit::component::Icon;
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -69,7 +70,7 @@ impl RenderOnce for ShortcutSheet {
             .flex()
             .items_center()
             .justify_center()
-            .on_mouse_down(MouseButton::Left, move |_, window, cx| on_scrim(window, cx))
+            .dismiss_on_click(false, move |window, cx| on_scrim(window, cx))
             .child(card.slide_up(CARD_ID, theme))
     }
 }

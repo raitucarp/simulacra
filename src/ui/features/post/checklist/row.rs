@@ -42,7 +42,8 @@ pub(super) fn todo_box(entry: &TodoEntry, context: &RowContext<'_>) -> Stateful<
         .tooltip(move |window, cx| Tooltip::new(label.clone()).build(window, cx));
     let Some(toggle) = context.toggle.clone() else { return tickable };
     let index = entry.index;
-    tickable.cursor_pointer().hover(move |style| style.bg(hover)).on_mouse_down(MouseButton::Left, move |_, window, cx| {
+    // U-29: ticks on a click, so a press that slides off is cancelled; the press never selects the card.
+    tickable.cursor_pointer().hover(move |style| style.bg(hover)).on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation()).on_click(move |_, window, cx| {
         cx.stop_propagation();
         toggle(index, window, cx);
     })

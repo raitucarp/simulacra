@@ -51,20 +51,7 @@ impl AppView {
         match self.state.set_audience(id, audience) {
             Ok(true) => self.notify_data(tr(key), window, cx),
             Ok(false) => {}
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
-    }
-}
-
-impl AppView {
-    /// An info toast from where no window is at hand (a request that finished in the background).
-    pub(in crate::ui::features::shell) fn notify_soon(&self, text: String, cx: &mut Context<Self>) {
-        let handle = self.spend.window;
-        cx.defer(move |cx| {
-            let _ = handle.update(cx, |_, window, cx| {
-                use gpui_kit::component::WindowExt;
-                window.push_notification(gpui_kit::component::notification::Notification::info(text), cx);
-            });
-        });
     }
 }

@@ -3,7 +3,6 @@
 use super::super::view::AppView;
 use crate::domain::PostId;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use crate::domain::preferences::ToastKind;
 use gpui_kit::*;
 use rust_i18n::t;
@@ -26,7 +25,7 @@ impl AppView {
         }
         match deleted {
             Ok(()) => self.toast(ToastKind::Confirmation, Notification::success(t!("post.deleted").to_string()), window, cx),
-            Err(err) => window.push_notification(Notification::error(t!("post.delete_failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(t!("post.delete_failed", reason = err.to_string()).to_string(), window, cx),
         }
         cx.notify();
     }

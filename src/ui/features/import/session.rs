@@ -29,6 +29,8 @@ pub struct ImportSession {
     pub identity: PostIdentity,
     pub post_limit: usize,
     pub counts: DryRun,
+    /// The user changed a choice in the sheet (U-04: closing then asks first).
+    pub touched: bool,
 }
 
 impl ImportSession {
@@ -44,6 +46,7 @@ impl ImportSession {
             identity,
             post_limit,
             counts: DryRun::default(),
+            touched: false,
         }
     }
 

@@ -26,9 +26,7 @@ impl RenderOnce for ComposerModalView {
             .flex()
             .items_center()
             .justify_center()
-            .on_mouse_down(MouseButton::Left, move |_ev, window, cx| {
-                (on_close_backdrop)(window, cx);
-            })
+            .on_click(move |_, window, cx| (on_close_backdrop)(window, cx)) // U-29: a click, not a press; the composer ignores it while it holds work
             .child(crate::ui::motion::MotionExt::slide_up(crate::ui::components::observed(self.dialog()), MODAL_DIALOG_ID, &self.theme))
     }
 }

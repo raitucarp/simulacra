@@ -104,7 +104,7 @@ pub fn render_quote_sheet(dialog: &QuoteDialog, on_event: DataAction, theme: &Th
         .child(Button::new(CANCEL_ID).ghost().small().label(tr("data.cancel")).on_click(send(&on_event, QuoteEvent::Close)))
         .child(Button::new(SEND_ID).primary().small().icon(Icon::new(LucideIcon::Quote)).label(tr("posts.pinned.send")).disabled(dialog.picked.is_none()).on_click(send(&on_event, QuoteEvent::Submit)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::Quote,
         title: tr("posts.pinned.title"),

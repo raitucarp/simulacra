@@ -72,6 +72,6 @@ pub fn render_review_sheet(view: &ReviewView, on_event: DataAction, theme: &Them
     let buttons = footer(theme)
         .when(finished, |row| row.child(Button::new(SUMMARY_ID).primary().small().label(tr("symbols.review.post_summary")).on_click(move |_, w, cx| summary(DataEvent::ReviewSummary, w, cx))))
         .child(Button::new(CLOSE_ID).ghost().small().label(tr("symbols.review.close")).on_click(move |_, w, cx| close(DataEvent::CloseReview, w, cx)));
-    let parts = SheetParts { id: SHEET_ID, icon: LucideIcon::ListChecks, title: tr("symbols.review.title"), subtitle: Some(tr("symbols.review.subtitle")), body, footer: buttons, on_close: Rc::new(move |w, cx| closing(DataEvent::CloseReview, w, cx)) };
+    let parts = SheetParts { dirty: false, id: SHEET_ID, icon: LucideIcon::ListChecks, title: tr("symbols.review.title"), subtitle: Some(tr("symbols.review.subtitle")), body, footer: buttons, on_close: Rc::new(move |w, cx| closing(DataEvent::CloseReview, w, cx)) };
     sheet_frame(parts, theme)
 }

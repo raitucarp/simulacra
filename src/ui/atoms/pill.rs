@@ -44,7 +44,7 @@ pub fn render_hashtag_span(tag: &str, live: bool, theme: &ThemeTokens) -> impl I
     div()
         .px(theme.spacing_3xs)
         .rounded(theme.radius_xs)
-        .font_family(theme.font_family_ui.clone())
+        .font_family(theme.font_family_body.clone()) // U-29: the prose typeface, not a switch to the UI face mid-sentence
         .text_size(theme.font_size_md)
         .line_height(gpui_kit::relative(theme.line_height_body))
         .font_weight(gpui_kit::FontWeight::MEDIUM)

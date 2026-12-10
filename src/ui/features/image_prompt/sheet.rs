@@ -11,6 +11,7 @@ use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::TextareaState;
 use gpui_kit::component::{Icon, Sizable};
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use std::rc::Rc;
 
@@ -53,7 +54,7 @@ pub fn render_ideas_sheet(inputs: IdeasInputs<'_>) -> Stateful<Div> {
         .flex()
         .items_center()
         .justify_center()
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(IdeasEvent::Close, window, cx))
+        .dismiss_on_click(false, move |window, cx| dismiss(IdeasEvent::Close, window, cx))
         .child(crate::ui::motion::MotionExt::slide_up(card, CARD_ID, theme))
 }
 

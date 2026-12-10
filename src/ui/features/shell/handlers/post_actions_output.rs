@@ -10,7 +10,6 @@ use crate::state::semantic::hits::shortened;
 use crate::state::{ThreadAnchor, ThreadDraft};
 use crate::ui::features::post_actions::kind_title;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -49,7 +48,7 @@ impl AppView {
                 }
                 self.toast(ToastKind::Confirmation, Notification::success(t!("post_actions.replied").to_string()), window, cx);
             }
-            Err(err) => window.push_notification(Notification::error(t!("post_actions.reply_failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(t!("post_actions.reply_failed", reason = err.to_string()).to_string(), window, cx),
         }
     }
 
@@ -66,7 +65,7 @@ impl AppView {
                 self.push_vault_data(cx);
                 self.toast(ToastKind::Confirmation, Notification::success(t!("post_actions.saved", title = title).to_string()), window, cx);
             }
-            Err(_) => window.push_notification(Notification::error(t!("post_actions.save_failed").to_string()), cx),
+            Err(_) => crate::ui::feedback::failure(t!("post_actions.save_failed").to_string(), window, cx),
         }
     }
 }

@@ -19,7 +19,7 @@ impl AppView {
     }
 
     /// The rename dialog, while open.
-    pub(super) fn workspace_rename(&self, bind: &Binder) -> Option<Div> {
+    pub(super) fn workspace_rename(&self, bind: &Binder) -> Option<Stateful<Div>> {
         self.workspaces.renaming.as_ref()?;
         Some(render_rename(&self.workspaces.rename_input, &self.workspace_handler(bind), &self.theme))
     }

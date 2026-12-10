@@ -4,6 +4,7 @@ pub mod assets;
 pub mod atoms;
 pub mod components;
 pub mod dev_ids; // WS1: stable element ids for the developer API
+pub mod feedback; // U-41, U-29: toasts, the Undo toast and guarded dismiss
 pub mod features;
 pub mod format;
 pub mod icons;

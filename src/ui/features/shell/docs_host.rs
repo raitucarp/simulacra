@@ -34,7 +34,9 @@ impl AppView {
 
     /// Opens the docs where they were left, or with the cursor in their search box.
     pub(crate) fn open_docs(&mut self, search: bool, window: &mut Window, cx: &mut Context<Self>) {
-        self.close_settings_for_docs(window, cx);
+        if self.settings_first(move |view, window, cx| view.open_docs(search, window, cx), window, cx) {
+            return;
+        }
         self.select_nav(NavigationTab::Docs, window, cx);
         if search {
             self.docs_panel(window, cx).update(cx, |panel, cx| panel.focus_search(window, cx));
@@ -43,7 +45,10 @@ impl AppView {
 
     /// Opens page `slug`, at `anchor` when it names a section.
     pub(crate) fn open_docs_at(&mut self, slug: &str, anchor: Option<&str>, window: &mut Window, cx: &mut Context<Self>) {
-        self.close_settings_for_docs(window, cx);
+        let (page, at) = (slug.to_string(), anchor.map(str::to_string));
+        if self.settings_first(move |view, window, cx| view.open_docs_at(&page, at.as_deref(), window, cx), window, cx) {
+            return;
+        }
         self.docs_panel(window, cx).update(cx, |panel, cx| panel.open(slug, anchor, cx));
         self.select_nav(NavigationTab::Docs, window, cx);
     }
@@ -54,11 +59,15 @@ impl AppView {
         self.open_docs_at(topic.slug(), topic.anchor(), window, cx);
     }
 
-    /// The docs show in the window, so Settings must not be over it.
-    fn close_settings_for_docs(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.chrome.is_settings_open {
-            self.close_settings(window, cx);
+    /// The docs show in the window, so Settings must not be over it: closes it first, asking
+    /// about unsaved AI changes (U-03), and opens the docs with `then` once it has closed.
+    /// Whether Settings was open (the docs then wait for `then`).
+    fn settings_first(&mut self, then: impl Fn(&mut AppView, &mut Window, &mut Context<AppView>) + 'static, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        if !self.chrome.is_settings_open {
+            return false;
         }
+        self.close_settings_then(Some(std::rc::Rc::new(then)), window, cx);
+        true
     }
 
     /// The docs became the open place: the reader gets the keyboard.

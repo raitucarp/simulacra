@@ -4,7 +4,6 @@
 
 use super::super::view::AppView;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -38,7 +37,7 @@ impl AppView {
         let title = t!("storage.load_failed_title").to_string();
         let note = Notification::error(message).title(title).autohide(false).id::<VaultLoadNotice>();
         cx.spawn_in(window, async move |_, cx| {
-            let _ = cx.update(|window, cx| window.push_notification(note, cx));
+            let _ = cx.update(|window, cx| crate::ui::feedback::alert(note, window, cx));
         })
         .detach();
     }

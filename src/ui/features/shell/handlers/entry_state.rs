@@ -21,7 +21,7 @@ impl AppView {
                 let text = t!("symbols.state_saved", state = state_label(to)).to_string();
                 self.toast(ToastKind::Confirmation, Notification::success(text), window, cx);
             }
-            Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(publish_error_message(&err), window, cx),
         }
         cx.notify();
     }

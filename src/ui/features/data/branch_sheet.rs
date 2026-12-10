@@ -60,7 +60,7 @@ pub fn render_branch_sheet(dialog: &BranchDialog, on_event: DataAction, theme: &
         .child(Button::new(CANCEL_ID).ghost().small().label(tr("data.cancel")).on_click(send(&on_event, BranchEvent::Close)))
         .child(Button::new(SEND_ID).primary().small().icon(Icon::new(LucideIcon::GitBranch)).label(tr("posts.branch.send")).on_click(send(&on_event, BranchEvent::Submit)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::GitBranch,
         title: tr("posts.branch.title"),

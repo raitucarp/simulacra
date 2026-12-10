@@ -64,7 +64,7 @@ pub fn render_snapshot_sheet(dialog: &SnapshotDialog, on_event: DataAction, them
     let buttons = footer(theme)
         .child(Button::new(CANCEL_ID).ghost().small().label(tr("data.cancel")).on_click(move |_, w, cx| cancel(DataEvent::CloseSnapshot, w, cx)))
         .child(Button::new(CREATE_ID).primary().small().icon(Icon::new(LucideIcon::LockKeyhole)).label(label).disabled(!dialog.ready()).on_click(move |_, w, cx| create(DataEvent::CreateSnapshot, w, cx)));
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: dialog.has_input(),
         id: SHEET_ID,
         icon: LucideIcon::LockKeyhole,
         title: tr("data.snapshot.title"),

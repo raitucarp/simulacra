@@ -124,10 +124,10 @@ fn render_item<L: PostLookup>(
             code_block::code_block(index, *lang, code, theme, extras)
         }
         Item::Embed { target, version, .. } if !links.nested => embed::embed_card(index, target, *version, *lookup, theme, links),
-        Item::Wikilink { target, trailing } | Item::Embed { target, trailing, .. } => inline::wikilink(target, trailing, lookup, theme, links),
+        Item::Wikilink { target, trailing } | Item::Embed { target, trailing, .. } => inline::wikilink(index, target, trailing, lookup, theme, links),
         Item::Url { url, trailing } => with_trailing(link::link_span(index, url, theme), trailing, theme),
         Item::Mention { handle, trailing } => mention::mention(index, handle, trailing, lookup, theme, links),
-        Item::Hashtag { tag, trailing } => inline::hashtag(tag, trailing, theme, links),
+        Item::Hashtag { tag, trailing } => inline::hashtag(index, tag, trailing, theme, links),
         Item::Spoiler { ordinal, text, items: inner } => {
             let key = SpoilerKey { scope: links.scope.clone(), ordinal: *ordinal, text: text.clone() };
             match is_revealed(&key) {

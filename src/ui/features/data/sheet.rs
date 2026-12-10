@@ -1,5 +1,6 @@
 //! The frame every data sheet shares: a scrim, an elevated card with a header (icon, title,
-//! subtitle), a scrolling body and a footer of buttons. Clicking the scrim closes it.
+//! subtitle), a scrolling body and a footer of buttons. A click on the scrim closes it, unless
+//! the sheet holds input that would be lost (U-04, guarded dismiss).
 
 use super::events::{DataAction, DataEvent};
 use crate::theme::ThemeTokens;
@@ -8,6 +9,7 @@ use crate::ui::components::observed;
 use crate::ui::icons::LucideIcon;
 use crate::ui::motion::MotionExt;
 use gpui_kit::component::Icon;
+use crate::ui::feedback::ScrimExt;
 use gpui_kit::*;
 use std::rc::Rc;
 
@@ -27,6 +29,8 @@ pub(crate) struct SheetParts {
     pub body: Div,
     pub footer: Div,
     pub on_close: SheetCallback,
+    /// Closing would lose what was typed: the scrim then ignores clicks.
+    pub dirty: bool,
 }
 
 /// A small upper-case heading inside a sheet.
@@ -96,7 +100,7 @@ fn header(parts: &SheetParts, theme: &ThemeTokens) -> Div {
 /// The sheet over its scrim.
 pub(crate) fn sheet_frame(parts: SheetParts, theme: &ThemeTokens) -> Stateful<Div> {
     let id = parts.id;
-    let dismiss = parts.on_close.clone();
+    let (dismiss, dirty) = (parts.on_close.clone(), parts.dirty);
     let head = header(&parts, theme);
     let body = div().id(SharedString::from(format!("{id}-scroll"))).flex_1().min_h_0().overflow_y_scroll().child(parts.body.flex().flex_col().gap(theme.section_gap).p(theme.card_padding));
     let card = div()
@@ -127,7 +131,7 @@ pub(crate) fn sheet_frame(parts: SheetParts, theme: &ThemeTokens) -> Stateful<Di
         .items_center()
         .px(theme.panel_padding_compact)
         .pt(theme.palette_top_offset)
-        .on_mouse_down(MouseButton::Left, move |_, window, cx| dismiss(window, cx))
+        .dismiss_on_click(dirty, move |window, cx| dismiss(window, cx)) // U-29: a click, not a press
         .child(observed(div().id(id).max_w_full().child(card.slide_up(SharedString::from(format!("{id}-rise")), theme)))) // the developer API crops to `<id>`
 }
 

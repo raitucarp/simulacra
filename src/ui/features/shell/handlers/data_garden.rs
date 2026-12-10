@@ -24,7 +24,7 @@ impl AppView {
                 self.notify_data(text, window, cx);
                 self.feed.stream.remeasure();
             }
-            Err(err) => self.notify_data(crate::ui::features::composer::publish_error_message(&err), window, cx),
+            Err(err) => self.fail_data(crate::ui::features::composer::publish_error_message(&err), window, cx),
         }
     }
 }

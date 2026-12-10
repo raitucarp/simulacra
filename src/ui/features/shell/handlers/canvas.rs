@@ -11,7 +11,6 @@ use crate::error::Result;
 use crate::ui::features::canvas::CanvasEvent;
 use crate::ui::features::data::tr;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -45,7 +44,7 @@ impl AppView {
             }
         };
         if let Err(err) = done {
-            window.push_notification(Notification::error(t!("canvas.failed", reason = err.to_string()).to_string()), cx);
+            crate::ui::feedback::failure(t!("canvas.failed", reason = err.to_string()).to_string(), window, cx);
         }
         self.canvas_changed(cx);
     }
@@ -115,7 +114,7 @@ impl AppView {
                 self.show_canvas(Some(id));
                 self.canvas_changed(cx);
             }
-            Err(err) => window.push_notification(Notification::error(t!("canvas.failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(t!("canvas.failed", reason = err.to_string()).to_string(), window, cx),
         }
     }
 
@@ -126,8 +125,10 @@ impl AppView {
             let Some(file) = dialog.save_file().await else { return };
             let written = std::fs::write(file.path(), svg);
             let _ = cx.update(|window, cx| match written {
-                Ok(()) => window.push_notification(Notification::success(t!("canvas.exported").to_string()), cx),
-                Err(err) => window.push_notification(Notification::error(err.to_string()), cx),
+                Ok(()) => {
+                    crate::ui::feedback::show(crate::domain::preferences::ToastKind::Confirmation, Notification::success(t!("canvas.exported").to_string()), window, cx);
+                }
+                Err(err) => crate::ui::feedback::failure(err.to_string(), window, cx),
             });
         })
         .detach();

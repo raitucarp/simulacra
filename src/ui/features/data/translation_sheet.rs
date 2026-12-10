@@ -72,7 +72,7 @@ pub fn render_words_sheet(dialog: &WordsDialog, on_event: DataAction, theme: &Th
         .child(Button::new("data-study-words-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, TranslateEvent::CloseWords)))
         .child(Button::new("data-study-words-send").primary().small().icon(Icon::new(LucideIcon::GraduationCap)).label(label).on_click(send(&on_event, TranslateEvent::SendWords)));
     let closing = on_event.clone();
-    let parts = SheetParts {
+    let parts = SheetParts { dirty: false,
         id: SHEET_ID,
         icon: LucideIcon::Languages,
         title: tr("posts.translation.words_title"),

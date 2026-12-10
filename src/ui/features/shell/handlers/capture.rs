@@ -7,7 +7,6 @@ use crate::domain::preferences::ToastKind;
 use crate::import::parse::sha256_hex;
 use crate::state::{FeedTab, NavigationTab};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -62,7 +61,7 @@ impl AppView {
         let saved = self.state.capture(text, image);
         match &saved {
             Ok(_) => self.toast(ToastKind::Confirmation, Notification::success(t!("capture.saved").to_string()), window, cx),
-            Err(err) => window.push_notification(Notification::error(t!("capture.failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(t!("capture.failed", reason = err.to_string()).to_string(), window, cx),
         }
         cx.notify();
         saved.is_ok()
@@ -77,7 +76,7 @@ impl AppView {
             Ok(()) => {
                 self.capture_with_image("", Some(path.display().to_string()), window, cx);
             }
-            Err(err) => window.push_notification(Notification::error(t!("capture.failed", reason = err.to_string()).to_string()), cx),
+            Err(err) => crate::ui::feedback::failure(t!("capture.failed", reason = err.to_string()).to_string(), window, cx),
         }
     }
 

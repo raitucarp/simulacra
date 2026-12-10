@@ -9,7 +9,6 @@ use crate::domain::document::NewDocument;
 use crate::state::{AppState, NavigationTab};
 use crate::ui::features::vault::{EditorSubmission, VaultData, VaultEvent, VaultPanel};
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -109,7 +108,7 @@ impl AppView {
             Ok(id) => {
                 self.push_vault_data(cx);
                 self.vault.panel.update(cx, |panel, cx| panel.saved(&id, cx));
-                window.push_notification(Notification::success(t!("vault.saved", title = submission.title).to_string()), cx);
+                crate::ui::feedback::show(crate::domain::preferences::ToastKind::Confirmation, Notification::success(t!("vault.saved", title = submission.title).to_string()), window, cx);
             }
             Err(problems) => self.vault.panel.update(cx, |panel, cx| panel.save_failed(problems, cx)),
         }

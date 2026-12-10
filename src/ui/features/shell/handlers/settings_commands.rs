@@ -5,7 +5,6 @@ use crate::domain::preferences::{Preferences, ToastKind};
 use crate::ui::features::data::DataEvent;
 use crate::ui::features::settings::SettingsCommand;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::path::{Path, PathBuf};
@@ -45,14 +44,14 @@ impl AppView {
     fn open_folder(&self, folder: Option<PathBuf>, window: &mut Window, cx: &mut App) {
         let opened = folder.ok_or_else(|| t!("prefs.ui.no_vault").to_string()).and_then(|folder| crate::media::files::open_folder(&folder));
         if let Err(reason) = opened {
-            window.push_notification(Notification::error(t!("prefs.ui.open_failed", reason = reason).to_string()), cx);
+            crate::ui::feedback::failure(t!("prefs.ui.open_failed", reason = reason).to_string(), window, cx);
         }
     }
 
     /// Writes a consistent copy of the vault into `backups/` beside it.
     fn backup_vault(&self, window: &mut Window, cx: &mut App) {
         let (Some(db), Some(dir)) = (self.state.db.as_ref(), self.state.vault_dir()) else {
-            window.push_notification(Notification::error(t!("prefs.ui.no_vault").to_string()), cx);
+            crate::ui::feedback::failure(t!("prefs.ui.no_vault").to_string(), window, cx);
             return;
         };
         let path = dir.join(BACKUP_DIR).join(crate::time::local_now().strftime(BACKUP_FILE_FORMAT).to_string());
@@ -62,7 +61,7 @@ impl AppView {
             .and_then(|()| db.read(move |db| db.backup_to(&target)).map_err(|err| err.to_string()));
         match written {
             Ok(()) => self.toast(ToastKind::Confirmation, Notification::success(saved_to(&path)), window, cx),
-            Err(reason) => window.push_notification(Notification::error(t!("prefs.ui.backup_failed", reason = reason).to_string()), cx),
+            Err(reason) => crate::ui::feedback::failure(t!("prefs.ui.backup_failed", reason = reason).to_string(), window, cx),
         }
     }
 

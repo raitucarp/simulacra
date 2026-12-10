@@ -13,7 +13,7 @@ impl AppView {
         match event {
             CheckEvent::Confirm(id) => match self.state.confirm_still_true(&id, jiff::Timestamp::now()) {
                 Ok(check) => self.notify_data(t!("posts.still_true.confirmed", days = wait_days(check.streak)).to_string(), window, cx),
-                Err(err) => self.notify_data(publish_error_message(&err), window, cx),
+                Err(err) => self.fail_data(publish_error_message(&err), window, cx),
             },
             CheckEvent::Recheck(id) => self.recheck_claim(id, cx),
         }

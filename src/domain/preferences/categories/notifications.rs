@@ -1,5 +1,6 @@
 //! Notifications: the in-app toast switch and which kinds of toast are shown. Errors that
-//! put data at risk (a failed vault write) are always shown.
+//! put data at risk (a failed vault write) and failures of what the user asked for are always
+//! shown.
 
 use serde::{Deserialize, Serialize};
 
@@ -16,6 +17,11 @@ pub enum ToastKind {
     DueReminder,
     /// A rule ran (if-then posts).
     RuleRan,
+    /// A notice with its own switch elsewhere (a Pomodoro period, a review reminder, XP) or
+    /// none: only the master switch silences it.
+    Notice,
+    /// Something the user asked for failed. Never silenced: a missed failure is lost work.
+    Failure,
 }
 
 /// Toast preferences.
@@ -48,13 +54,15 @@ impl NotificationPrefs {
 
     /// Whether a toast of `kind` may be shown.
     pub fn allows(&self, kind: ToastKind) -> bool {
-        self.toasts
-            && match kind {
+        kind == ToastKind::Failure
+            || (self.toasts && match kind {
                 ToastKind::Confirmation => self.confirmations,
                 ToastKind::AiFailure => self.ai_failures,
                 ToastKind::AgentActivity => self.agent_activity,
                 ToastKind::DueReminder => self.due_reminders,
                 ToastKind::RuleRan => self.rule_runs,
-            }
+                ToastKind::Notice => true,
+                ToastKind::Failure => true,
+            })
     }
 }

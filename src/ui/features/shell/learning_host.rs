@@ -10,7 +10,6 @@ use crate::state::AppState;
 use crate::ui::features::review::learning::TutorStatus;
 use jiff::civil::Date;
 use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
 use gpui_kit::*;
 
 /// The learning records and the tutor's request.
@@ -52,6 +51,6 @@ impl AppView {
             return;
         }
         self.review.learning.weekly_shown_on = Some(today);
-        window.push_notification(Notification::info(rust_i18n::t!("learning.weekly.reminder").to_string()), cx);
+        crate::ui::feedback::show(crate::domain::preferences::ToastKind::Notice, Notification::info(rust_i18n::t!("learning.weekly.reminder").to_string()), window, cx);
     }
 }

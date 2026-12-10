@@ -52,7 +52,7 @@ pub fn render_answers(question: &PostId, rows: &[AnswerRow], own: bool, on_event
 fn render_row(question: &PostId, row: &AnswerRow, own: bool, on_event: &DataAction, on_open: &OpenAnswer, theme: &ThemeTokens) -> Stateful<Div> {
     let author = div().flex_1().min_w_0().truncate().font_weight(FontWeight::MEDIUM).text_color(theme.text_primary).child(row.author.clone());
     let text = div().min_w_0().line_clamp(EXCERPT_LINES).text_ellipsis().text_color(theme.text_secondary).child(row.excerpt.clone());
-    let badge = row.accepted.then(|| div().flex().items_center().gap(theme.inline_gap).text_color(theme.accent_success).child(Icon::new(LucideIcon::Check).xsmall().text_color(theme.accent_success)).child(tr("posts.question.accepted")));
+    let badge = row.accepted.then(|| div().flex().items_center().gap(theme.inline_gap).text_color(theme.accent_success_text).child(Icon::new(LucideIcon::Check).xsmall().text_color(theme.accent_success_text)).child(tr("posts.question.accepted")));
     let accept = (own && !row.accepted).then(|| {
         let (on_event, event) = (on_event.clone(), DataEvent::Question(QuestionEvent::Accept(question.clone(), row.post.clone())));
         // Accepting is not opening: the click stays on the button.

@@ -51,7 +51,7 @@ fn row(dialog: &ManageDialog, at: usize, item: &ManageRow, on_event: &DataAction
     let up = button("up", LucideIcon::ArrowUp, PropertyEvent::Move(post.clone(), at, at.saturating_sub(1)), at > 0);
     let down = button("down", LucideIcon::ArrowDown, PropertyEvent::Move(post.clone(), at, at + 1), at + 1 < dialog.rows.len());
     let remove = button("remove", LucideIcon::X, PropertyEvent::Remove(post.clone(), at), true);
-    let key = div().flex().flex_none().items_center().gap(theme.spacing_3xs).child(Icon::new(key_icon(&item.key)).size(theme.icon_size_xs).text_color(theme.accent_brand)).child(div().text_size(theme.font_size_xs).font_weight(FontWeight::MEDIUM).text_color(theme.text_secondary).child(key_label(&item.key)));
+    let key = div().flex().flex_none().items_center().gap(theme.spacing_3xs).child(Icon::new(key_icon(&item.key)).size(theme.icon_size_xs).text_color(theme.accent_brand_text)).child(div().text_size(theme.font_size_xs).font_weight(FontWeight::MEDIUM).text_color(theme.text_secondary).child(key_label(&item.key)));
     let target = div().id(SharedString::from(format!("property-row-target-{at}"))).flex_1().min_w_0().flex().items_center().gap(theme.spacing_3xs).cursor_pointer().on_click(send(on_event, PropertyEvent::Open(item.target.clone()))).child(Icon::new(item.icon).size(theme.icon_size_xs).text_color(theme.text_muted)).child(div().min_w_0().truncate().text_size(theme.font_size_xs).text_color(theme.text_primary).child(item.title.clone()));
     let pinned = item.pinned.map(|version| div().flex_none().text_size(theme.font_size_2xs).font_family(theme.font_family_mono.clone()).text_color(theme.accent_brand_text).child(version_badge(version)));
     div().flex().items_center().gap(theme.inline_gap).px(theme.spacing_sm).py(theme.spacing_xs).rounded(theme.radius_md).bg(theme.bg_card).border(theme.border_width_hairline).border_color(theme.border_subtle).child(key).child(target).children(pinned).child(up).child(down).child(remove)
@@ -60,7 +60,7 @@ fn row(dialog: &ManageDialog, at: usize, item: &ManageRow, on_event: &DataAction
 /// "How properties work": the picture and three points, each beside its icon.
 pub fn guide_card(theme: &ThemeTokens) -> Div {
     let art = div().flex_none().p(theme.spacing_sm).rounded(theme.radius_md).bg(theme.gradient(Gradient::Backdrop)).child(Illustration::scene(GuideKey::Properties).width(theme.art_spot_width));
-    let points = GUIDE_POINTS.iter().map(|(icon, key)| div().flex().items_start().gap(theme.inline_gap).child(Icon::new(*icon).size(theme.icon_size_sm).text_color(theme.accent_brand)).child(div().flex_1().min_w_0().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(tr(key))));
+    let points = GUIDE_POINTS.iter().map(|(icon, key)| div().flex().items_start().gap(theme.inline_gap).child(Icon::new(*icon).size(theme.icon_size_sm).text_color(theme.accent_brand_text)).child(div().flex_1().min_w_0().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(tr(key))));
     let words = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_xs).child(heading(tr("properties.guide.title"), theme)).children(points);
     div().flex().flex_wrap().items_center().gap(theme.stack_gap).p(theme.spacing_sm).rounded(theme.radius_md).border(theme.border_width_hairline).border_color(theme.border_subtle).child(art).child(words)
 }

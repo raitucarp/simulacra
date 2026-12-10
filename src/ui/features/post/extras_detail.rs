@@ -7,7 +7,6 @@ use crate::domain::post::{PostExtras, SourceKind, SourceRef, ToolUse};
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
-use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, Div, FontWeight, IntoElement, ParentElement, Styled};
 use rust_i18n::t;
 
@@ -21,13 +20,12 @@ fn block(caption: String, body: impl IntoElement, theme: &ThemeTokens) -> Div {
 fn tool_line(tool: &ToolUse, theme: &ThemeTokens) -> Div {
     let icon = if tool.failed { LucideIcon::CircleAlert } else { tool_icon(&tool.name) };
     let color = if tool.failed { theme.accent_danger } else { theme.accent_brand };
-    let status = tool.failed.then(|| div().text_color(theme.accent_danger).child(t!("post.extras_failed").to_string()));
+    let status = tool.failed.then(|| div().text_color(theme.accent_danger_text).child(t!("post.extras_failed").to_string()));
     div()
         .flex()
         .items_start()
         .gap(theme.spacing_xs)
         .text_size(theme.font_size_xs)
-        .when(tool.failed, |line| line.opacity(theme.post_failed_tool_opacity))
         .child(div().text_color(color).child(Icon::new(icon).size(theme.icon_size_sm)))
         .child(
             div()

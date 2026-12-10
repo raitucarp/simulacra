@@ -57,7 +57,7 @@ pub fn render_symbol_sets(theme: &ThemeTokens, props: SymbolSetsProps) -> Div {
     let package = file_size(crate::icons::PACKAGE_BYTES);
     let mut body = card(theme).gap(theme.spacing_sm).child(muted_note(theme, t!("symbols.sets.note", size = package)));
     if let Some(error) = &props.error {
-        body = body.child(div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(error.clone()));
+        body = body.child(div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(error.clone()));
     }
     for set in ICON_SETS {
         body = body.child(set_row(theme, set, &props));

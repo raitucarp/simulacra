@@ -1,5 +1,5 @@
-//! What the engine recorded on an agent post: the author's mood, the tools it called (failed
-//! calls dimmed) and the sources it drew on, as chips under the body. Source chips open what
+//! What the engine recorded on an agent post: the author's mood, the tools it called (a failed
+//! call says so) and the sources it drew on, as chips under the body. Source chips open what
 //! they name: the vault document, the post, the profile or the web page.
 
 use crate::domain::engine::ToolKind;
@@ -8,7 +8,6 @@ use crate::theme::ThemeTokens;
 use crate::domain::TraitOption;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
-use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, App, Div, FontWeight, InteractiveElement, MouseButton, ParentElement, Rgba, Styled, Window};
 use rust_i18n::t;
 use std::rc::Rc;
@@ -63,19 +62,23 @@ fn chip(icon: LucideIcon, text: String, color: Rgba, theme: &ThemeTokens) -> Div
 
 /// The author's mood while posting.
 pub fn mood_chip(mood: &str, theme: &ThemeTokens) -> Div {
-    chip(LucideIcon::Sparkles, mood.to_string(), theme.accent_agent, theme).font_weight(FontWeight::MEDIUM)
+    chip(LucideIcon::Sparkles, mood.to_string(), theme.accent_agent_text, theme).font_weight(FontWeight::MEDIUM)
 }
 
-/// One tool call: its icon and name, with the arguments as a tooltip-like suffix.
+/// One tool call: its icon and name. A failed call says so in words, behind a warning icon in
+/// the danger colour, instead of fading out (U-32).
 pub fn tool_chip(tool: &ToolUse, theme: &ThemeTokens) -> Div {
-    let icon = if tool.failed { LucideIcon::CircleAlert } else { tool_icon(&tool.name) };
-    chip(icon, tool_name(&tool.name), theme.text_secondary, theme).when(tool.failed, |chip| chip.opacity(theme.post_failed_tool_opacity))
+    if !tool.failed {
+        return chip(tool_icon(&tool.name), tool_name(&tool.name), theme.text_secondary, theme);
+    }
+    let label = t!("post.extras_tool_failed", tool = tool_name(&tool.name)).to_string();
+    chip(LucideIcon::CircleAlert, label, theme.accent_danger_text, theme)
 }
 
 /// A source chip; clicking it runs `on_open` (without selecting the card).
 pub fn source_chip(source: &SourceRef, theme: &ThemeTokens, on_open: Option<OpenSourceAction>) -> Div {
     let title = if source.title.trim().is_empty() { source.id.clone() } else { source.title.clone() };
-    let base = chip(source_icon(source.kind), title, theme.accent_brand, theme);
+    let base = chip(source_icon(source.kind), title, theme.accent_brand_text, theme);
     let Some(on_open) = on_open else { return base };
     let (source, hover) = (source.clone(), theme.border_strong);
     base.cursor_pointer().border(theme.border_width_hairline).border_color(theme.border_subtle).hover(move |s| s.border_color(hover)).on_mouse_down(

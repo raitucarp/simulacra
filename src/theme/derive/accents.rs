@@ -6,8 +6,7 @@ use crate::theme::ThemeTokens;
 
 /// Accent alpha of the quote/callout tint.
 const CALLOUT_ALPHA: f32 = 0.07;
-/// Brand badge fill / outline alphas.
-const BRAND_SUBTLE_ALPHA: f32 = 0.125;
+/// Brand badge outline alpha (its fill is the selected tint, see `controls`).
 const BRAND_BORDER_ALPHA: f32 = 0.165;
 /// Success badge fill / outline alphas.
 const SUCCESS_SUBTLE_ALPHA: f32 = 0.08;
@@ -32,11 +31,10 @@ pub(super) fn apply_accents(t: &mut ThemeTokens, palette: &ThemePalette) {
     set_tokens!(t {
         accent_brand: c.accent, accent_user: c.accent_2, accent_agent: c.agent,
         accent_alt: c.warning, accent_dialectic: c.warning, accent_success: c.success,
-        accent_danger: c.danger, warning: c.warning, info: c.info, selection: c.selection,
+        accent_danger: c.danger, warning: c.warning, info: c.info,
         bg_window_control_close_hover: c.danger,
 
         bg_callout: with_alpha(c.accent, CALLOUT_ALPHA),
-        accent_brand_subtle: with_alpha(c.accent, BRAND_SUBTLE_ALPHA),
         accent_brand_border: with_alpha(c.accent, BRAND_BORDER_ALPHA),
         accent_success_subtle: with_alpha(c.success, SUCCESS_SUBTLE_ALPHA),
         accent_success_border: with_alpha(c.success, SUCCESS_BORDER_ALPHA),

@@ -64,7 +64,7 @@ fn button(id: &'static str, icon: LucideIcon, label: &str, on_event: &DataAction
 fn take_row(dialog: &VoiceDialog, on_event: &DataAction, theme: &ThemeTokens) -> Div {
     let row = div().flex().flex_wrap().items_center().gap(theme.inline_gap).text_size(theme.font_size_sm).text_color(theme.text_primary);
     if let Some(ms) = dialog.recording_ms {
-        let live = div().flex().items_center().gap(theme.inline_gap).text_color(theme.accent_danger).child(Icon::new(LucideIcon::Mic).small()).child(t!("posts.voice.recording", time = duration_label(ms)).to_string());
+        let live = div().flex().items_center().gap(theme.inline_gap).text_color(theme.accent_danger_text).child(Icon::new(LucideIcon::Mic).small()).child(t!("posts.voice.recording", time = duration_label(ms)).to_string());
         return row.child(live).child(button("data-voice-stop", LucideIcon::CircleStop, "posts.voice.stop", on_event, VoiceEvent::Stop).primary());
     }
     if let Some(note) = &dialog.note {

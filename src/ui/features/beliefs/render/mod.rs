@@ -42,7 +42,7 @@ impl BeliefsPanel {
             .child(caption(tr("beliefs.hint"), theme))
             .child(control_row(theme).child(switch).child(read))
             .child(caption(status, theme))
-            .children(data.notice.clone().map(|notice| caption(notice, theme).text_color(theme.warning)))
+            .children(data.notice.clone().map(|notice| caption(notice, theme).text_color(theme.warning_text)))
     }
 
     fn render_empty(&self) -> Div {

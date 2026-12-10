@@ -78,7 +78,7 @@ impl AlchemyPanel {
             .overflow_hidden()
             .bg(self.theme.bg_elevated)
             .text_size(self.scaled(self.theme.font_size_2xs))
-            .text_color(if failed { self.theme.accent_danger } else { self.theme.text_muted })
+            .text_color(if failed { self.theme.accent_danger_text } else { self.theme.text_muted })
             .child(text)
     }
 

@@ -35,7 +35,7 @@ pub(super) fn render_pinned_quote<L: PostLookup>(post: &Post, lookup: L, theme: 
     let edge = if view.flag.is_some() { theme.warning } else { theme.accent_brand };
     let passage = div().italic().text_size(theme.font_size_sm).line_height(relative(theme.line_height_body)).text_color(theme.text_primary).child(t!("post.margin.quote", quote = view.passage).to_string());
     let source = div().flex().items_center().gap(theme.inline_gap).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(Icon::new(LucideIcon::Quote).xsmall().text_color(theme.text_muted)).child(view.source);
-    let flag = view.flag.map(|text| div().flex().items_center().gap(theme.inline_gap).text_size(theme.font_size_2xs).text_color(theme.warning).child(Icon::new(LucideIcon::CircleAlert).xsmall().text_color(theme.warning)).child(text));
+    let flag = view.flag.map(|text| div().flex().items_center().gap(theme.inline_gap).text_size(theme.font_size_2xs).text_color(theme.warning_text).child(Icon::new(LucideIcon::CircleAlert).xsmall().text_color(theme.warning_text)).child(text));
     let card = div()
         .w_full()
         .p(theme.spacing_sm)

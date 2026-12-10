@@ -1,5 +1,5 @@
-//! Pieces of the category rail: the search box, a button's label, the match-count badge and
-//! the privacy footer.
+//! Pieces of the category rail: the search box, a button's label, the open category's accent
+//! bar, the match-count and unsaved badges and the privacy footer.
 
 use super::super::props::SettingsInputs;
 use super::super::tabs::SettingsTab;
@@ -27,6 +27,31 @@ pub(super) fn tab_label(theme: &ThemeTokens, tab: SettingsTab, active: bool) -> 
         .child(tab.title())
 }
 
+/// The accent bar on the open category's leading edge: the open state shows by shape, not by a
+/// faint fill alone (U-36).
+pub(super) fn active_bar(theme: &ThemeTokens) -> Div {
+    let bar = div().w(theme.nav_active_bar_width).h(theme.nav_active_bar_height).rounded(theme.radius_full).bg(theme.border_selected);
+    div().absolute().left_0().top_0().bottom_0().flex().items_center().child(bar)
+}
+
+/// Unsaved AI changes: an "Unsaved" badge in words (U-32), or a dot where a compact rail
+/// has no room for them.
+pub(super) fn unsaved_mark(theme: &ThemeTokens, compact: bool) -> Div {
+    if compact {
+        return div().size(theme.dot_size_sm).rounded(theme.radius_full).bg(theme.warning);
+    }
+    div()
+        .flex_none()
+        .px(theme.spacing_xs)
+        .rounded(theme.radius_full)
+        .border(theme.border_width_hairline)
+        .border_color(theme.accent_dialectic_border)
+        .text_size(theme.font_size_2xs)
+        .font_weight(FontWeight::SEMIBOLD)
+        .text_color(theme.warning_text)
+        .child(t!("settings.rail_unsaved").to_string())
+}
+
 /// Matches in a category while searching.
 pub(super) fn count_badge(theme: &ThemeTokens, count: usize) -> Div {
     div()
@@ -35,7 +60,7 @@ pub(super) fn count_badge(theme: &ThemeTokens, count: usize) -> Div {
         .bg(theme.accent_dialectic_subtle)
         .text_size(theme.font_size_2xs)
         .font_weight(FontWeight::SEMIBOLD)
-        .text_color(theme.accent_dialectic)
+        .text_color(theme.accent_dialectic_text)
         .child(count.to_string())
 }
 

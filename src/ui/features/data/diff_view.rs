@@ -7,9 +7,9 @@ use std::ops::Range;
 
 /// The text of `ops` and the styled range of each insertion and deletion.
 fn styled_runs(ops: &[DiffOp], theme: &ThemeTokens) -> (String, Vec<(Range<usize>, HighlightStyle)>) {
-    let added = HighlightStyle { color: Some(theme.accent_success.into()), background_color: Some(theme.accent_success_subtle.into()), ..HighlightStyle::default() };
+    let added = HighlightStyle { color: Some(theme.accent_success_text.into()), background_color: Some(theme.accent_success_subtle.into()), ..HighlightStyle::default() };
     let strike = StrikethroughStyle { thickness: theme.border_width_hairline, color: Some(theme.accent_danger.into()) };
-    let removed = HighlightStyle { color: Some(theme.accent_danger.into()), strikethrough: Some(strike), ..HighlightStyle::default() };
+    let removed = HighlightStyle { color: Some(theme.accent_danger_text.into()), strikethrough: Some(strike), ..HighlightStyle::default() };
     ops.iter().enumerate().fold((String::new(), Vec::new()), |(mut text, mut runs), (at, op)| {
         let (run, style) = match op {
             DiffOp::Same(t) => (t, None),

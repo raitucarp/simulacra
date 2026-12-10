@@ -60,7 +60,7 @@ fn swatch(tint: Option<Tint>, selected: bool, on_pick: TintCallback, theme: &The
         .bg(fill)
         .cursor_pointer()
         .border(if selected { theme.border_width_threadline } else { theme.border_width_hairline })
-        .border_color(if selected { theme.border_focus } else { edge })
+        .border_color(if selected { theme.border_selected } else { edge })
         .when(tint.is_none(), |dot| dot.text_color(theme.text_muted).child(Icon::new(LucideIcon::X).size(theme.icon_size_xs)))
         .tooltip(move |window, cx| Tooltip::new(name.clone()).build(window, cx))
         .on_click(move |_, window, cx| on_pick(tint, window, cx))

@@ -3,7 +3,7 @@
 //! buttons that draw a new support or attack edge from it.
 
 use crate::ui::components::NamedButton;
-use super::super::labels::{edge_colour, edge_label, role_colour, role_label, standing_colour, standing_label, tr};
+use super::super::labels::{edge_colour, edge_label, role_colour, role_label, standing_icon, standing_label, standing_text_colour, tr};
 use super::{ArgumentPanel, EditorMode};
 use crate::domain::thinking::argument::{ArgEdge, EdgeKind, NodeRole};
 use crate::ui::components::choice_chip;
@@ -85,7 +85,7 @@ impl ArgumentPanel {
         let thread = self.thread.as_ref()?;
         let index = thread.map.index_of(id)?;
         let standing = *self.report.standing.get(index)?;
-        let badge = div().flex().items_center().gap(theme.spacing_xs).text_size(theme.font_size_2xs).text_color(standing_colour(standing, theme)).child(Icon::new(LucideIcon::Scale).size(theme.icon_size_xs)).child(standing_label(standing));
+        let badge = div().flex().items_center().gap(theme.spacing_xs).text_size(theme.font_size_2xs).text_color(standing_text_colour(standing, theme)).child(Icon::new(standing_icon(standing)).size(theme.icon_size_xs)).child(standing_label(standing));
         let edges: Vec<AnyElement> = thread.map.edges.iter().filter(|e| e.from == id || e.to == id).enumerate().map(|(i, e)| self.edge_row(i, e, cx).into_any_element()).collect();
         let link = |slot: usize, kind: EdgeKind, icon: LucideIcon| {
             Button::new(ACTION_IDS[slot]).ghost().xsmall().selected(self.linking == Some(kind)).icon(Icon::new(icon).text_color(edge_colour(kind, theme))).label(tr(&format!("thinking.argument.link_{}", kind.key()))).on_click(cx.listener(move |panel, _, _, cx| panel.toggle_linking(kind, cx)))

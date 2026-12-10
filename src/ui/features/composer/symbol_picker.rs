@@ -77,7 +77,7 @@ fn chip(choice: &SymbolChoice, place: usize, chosen: &PostSymbols, on_pick: Symb
         .rounded(theme.radius_full)
         .cursor_pointer()
         .border(if selected { theme.border_width_threadline } else { theme.border_width_hairline })
-        .border_color(if selected { theme.border_focus } else { theme.bg_transparent })
+        .border_color(if selected { theme.border_selected } else { theme.bg_transparent })
         .child(render_glyph(&choice_glyph(choice), theme.icon_size_md, theme))
         .tooltip(move |window, cx| Tooltip::new(name.clone()).build(window, cx))
         .on_click(move |_, window, cx| on_pick(picked.clone(), window, cx))

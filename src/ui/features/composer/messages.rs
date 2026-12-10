@@ -63,7 +63,7 @@ pub(super) fn render_notice(notice: String, theme: &ThemeTokens) -> Div {
         .items_center()
         .gap(theme.spacing_xs)
         .text_size(theme.font_size_xs)
-        .text_color(theme.accent_danger)
+        .text_color(theme.accent_danger_text)
         .child(Icon::new(LucideIcon::Info).size(theme.font_size_sm))
         .child(div().flex_1().min_w_0().child(notice))
 }

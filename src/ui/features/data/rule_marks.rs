@@ -31,7 +31,7 @@ fn opens(element: Stateful<Div>, on_event: &DataAction, post: &PostId, rule: &Po
 /// One rule in the card: ⚡ and its sentence, muted while it is paused.
 fn rule_line(rule: &WatchingRule, on_event: &DataAction, post: &PostId, theme: &ThemeTokens) -> Stateful<Div> {
     let tone = if rule.enabled { theme.text_primary } else { theme.text_muted };
-    let icon = Icon::new(LucideIcon::Zap).size(theme.icon_size_xs).text_color(if rule.enabled { theme.accent_brand } else { theme.text_muted });
+    let icon = Icon::new(LucideIcon::Zap).size(theme.icon_size_xs).text_color(if rule.enabled { theme.accent_brand_text } else { theme.text_muted });
     let words = div().flex_1().min_w_0().text_size(theme.font_size_sm).text_color(tone).line_clamp(2).child(rule.words.clone());
     let line = div().id(SharedString::from(format!("{CARD_RULE_ID_PREFIX}{post}-{}", rule.id))).w_full().gap(theme.spacing_xs).px(theme.spacing_xs).py(theme.spacing_2xs).rounded(theme.radius_sm);
     let hover_bg = theme.hover_bg;
@@ -51,7 +51,7 @@ fn watched_card(rules: &[WatchingRule], on_event: &DataAction, post: &PostId, th
 fn watched_mark(post: &Post, controls: &DataControls, theme: &ThemeTokens) -> Option<AnyElement> {
     let first = controls.facts.rules.first()?;
     let key = SharedString::from(format!("{WATCHED_ID_PREFIX}{}", post.id));
-    let icon = Icon::new(LucideIcon::Zap).size(theme.icon_size_xs).text_color(theme.accent_brand);
+    let icon = Icon::new(LucideIcon::Zap).size(theme.icon_size_xs).text_color(theme.accent_brand_text);
     let trigger = opens(div().id(key.clone()), &controls.on_event, &post.id, &first.id, theme.text_secondary).child(icon);
     let (rules, on_event, id, theme) = (controls.facts.rules.clone(), controls.on_event.clone(), post.id.clone(), theme.clone());
     Some(HoverCard::new(key).anchor(Anchor::TopLeft).trigger(trigger).content(move |_, _, _| watched_card(&rules, &on_event, &id, &theme)).into_any_element())

@@ -18,7 +18,7 @@ pub(super) fn mention<L: PostLookup>(index: usize, handle: &str, trailing: &str,
         .px(theme.spacing_3xs)
         .rounded(theme.radius_xs)
         .font_weight(FontWeight::MEDIUM)
-        .text_color(theme.accent_agent)
+        .text_color(theme.accent_agent_text)
         .hover(move |style| style.bg(hover_bg))
         .child(handle.to_string());
     let scope = format_args!("mention-{}-{index}", links.scope);

@@ -96,7 +96,7 @@ impl ReviewPanel {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .children((!cue.is_empty()).then(|| div().text_size(theme.font_size_sm).text_color(theme.accent_dialectic).child(t!("learning.palace.cue_is", cue = cue).to_string())))
+            .children((!cue.is_empty()).then(|| div().text_size(theme.font_size_sm).text_color(theme.accent_dialectic_text).child(t!("learning.palace.cue_is", cue = cue).to_string())))
             .children(image.map(|path| img(std::path::PathBuf::from(path)).size(theme.learning_cue_image_size).rounded(theme.radius_md)))
             .child(face)
             .child(render_grade_buttons(intervals, None, on_grade, theme))

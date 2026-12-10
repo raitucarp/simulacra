@@ -98,7 +98,7 @@ pub(super) fn feeling_row(view: &FeelingView, on_pick: EmojiCallback, on_step: I
     let top = div().flex().items_center().gap(theme.control_gap).child(label(t!("composer.feeling.label").to_string(), theme)).child(div().flex().children(picked)).child(div().flex_1()).child(label(t!("composer.feeling.intensity").to_string(), theme)).child(steps(view.intensity, &on_step));
     let cells = offered_emoji(&view.query).into_iter().enumerate().map(|(index, glyph)| emoji_cell(SharedString::from(format!("{CELL_ID}-{index}")), &glyph, &on_pick, theme));
     let grid = div().id(GRID_ID).h(theme.emoji_picker_grid_height).overflow_y_scrollbar().child(div().flex().flex_wrap().children(cells));
-    let problem = view.problem.map(|problem| div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(problem_text(problem)));
+    let problem = view.problem.map(|problem| div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(problem_text(problem)));
     div()
         .w_full()
         .flex()

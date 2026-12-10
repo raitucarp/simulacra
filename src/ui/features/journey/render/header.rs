@@ -45,7 +45,7 @@ impl JourneyPanel {
             .flex()
             .items_start()
             .gap(theme.inline_gap)
-            .child(Icon::new(LucideIcon::Lock).size(theme.icon_size_xs).text_color(theme.accent_success))
+            .child(Icon::new(LucideIcon::Lock).size(theme.icon_size_xs).text_color(theme.accent_success_text))
             .child(caption(tr("journey.privacy_note"), theme).flex_1().min_w_0())
     }
 

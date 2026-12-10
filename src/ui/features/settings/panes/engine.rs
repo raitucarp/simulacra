@@ -52,6 +52,6 @@ fn render_status_badge(theme: &ThemeTokens, enabled: bool) -> Div {
 fn render_last_error(theme: &ThemeTokens, (provider, message): &(String, String)) -> Div {
     div()
         .text_size(theme.font_size_hint)
-        .text_color(theme.accent_danger)
+        .text_color(theme.accent_danger_text)
         .child(t!("scheduler.last_error", provider = provider, message = message).to_string())
 }

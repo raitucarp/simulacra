@@ -74,7 +74,7 @@ impl BeliefsPanel {
         let color = if belief.pinned { theme.accent_dialectic } else { theme.accent_agent };
         let text = div().flex_1().min_w_0().text_size(theme.font_size_sm).line_height(relative(theme.line_height_body)).text_color(theme.text_primary).child(belief.proposition.clone());
         let value = div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(color).child(credence_text(belief.credence));
-        let pinned = belief.pinned.then(|| gpui_kit::component::Icon::new(LucideIcon::Pin).size(theme.icon_size_xs).text_color(theme.accent_dialectic));
+        let pinned = belief.pinned.then(|| gpui_kit::component::Icon::new(LucideIcon::Pin).size(theme.icon_size_xs).text_color(theme.accent_dialectic_text));
         let meta = div()
             .flex()
             .items_center()

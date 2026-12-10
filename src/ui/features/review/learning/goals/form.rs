@@ -56,7 +56,7 @@ impl ReviewPanel {
             }))
         }).collect::<Vec<_>>();
         let draft = self.goal_draft(cx);
-        let problem = goal_problem(&draft, self.data.today).filter(|_| self.learning.goal_tried).map(|problem| caption(tr(problem.message_key()), theme).text_color(theme.warning));
+        let problem = goal_problem(&draft, self.data.today).filter(|_| self.learning.goal_tried).map(|problem| caption(tr(problem.message_key()), theme).text_color(theme.warning_text));
         let create = Button::new(CREATE_ID).primary().small().icon(Icon::new(LucideIcon::Check)).label(tr("learning.goals.create")).on_click(cx.listener(|this, _, window, cx| this.create_goal(window, cx)));
         let cancel = Button::new(CANCEL_ID).ghost().small().label(tr("learning.cancel")).on_click(cx.listener(|this, _, _, cx| this.show_goals(GoalsScreen::List, cx)));
         surface(theme)

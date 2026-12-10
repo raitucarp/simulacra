@@ -112,3 +112,20 @@ fn radius_scale_reaches_the_kit_radii() {
     let round = kit_theme_config(&scaled_tokens(TypeScale::default(), RadiusScale::Round));
     assert!(sharp.radius < round.radius && sharp.radius_lg < round.radius_lg);
 }
+
+#[test]
+fn kit_rows_outlines_and_links_use_the_contrast_safe_tokens() {
+    let color = |value: &Option<SharedString>| value.as_deref().and_then(parse_hex).expect("a hex color");
+    for palette in ThemeRegistry::global().all() {
+        let tokens = derive_default_tokens(palette);
+        let c = kit_theme_config(&tokens).colors;
+        assert_eq!((c.input.clone(), c.switch.clone(), c.link.clone()), (hex(tokens.border_control), hex(tokens.border_control), hex(tokens.link_text)), "{}", palette.id);
+        assert_eq!(c.list_active_border, hex(tokens.border_selected), "{}", palette.id);
+        for (row, fill) in [("menu highlight", &c.accent), ("list hover", &c.list_hover), ("selected row", &c.list_active)] {
+            for (name, text) in [("text", tokens.text_primary), ("muted", tokens.text_muted)] {
+                let ratio = contrast_ratio(text, color(fill));
+                assert!(ratio >= AA_TEXT_CONTRAST, "{}: {name} on the {row} = {ratio:.2}", palette.id);
+            }
+        }
+    }
+}

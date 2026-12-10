@@ -80,7 +80,7 @@ fn render_author_meta(post: &Post, author: &Profile, is_instant_repost: bool, th
         .children(edited.map(|mark| div().flex_none().flex().items_center().gap(theme.spacing_sm).child(meta_text(theme, theme.font_size_xs).child(META_SEPARATOR)).child(mark)))
         .when(is_agent, |this| this.child(div().flex_none().child(render_role_badge(&author.role, theme))))
         .when(is_instant_repost, |this| {
-            this.child(meta_text(theme, theme.font_size_2xs).text_color(theme.accent_agent).child(t!("post.original_marker").to_string()))
+            this.child(meta_text(theme, theme.font_size_2xs).text_color(theme.accent_agent_text).child(t!("post.original_marker").to_string()))
         })
         .when(post.lifecycle.is_archived(), |this| this.child(meta_text(theme, theme.font_size_2xs).child(t!("data.archived_mark").to_string()))) // Y5: found by search
 }

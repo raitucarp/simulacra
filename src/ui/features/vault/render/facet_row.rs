@@ -34,7 +34,7 @@ impl VaultPanel {
                 div()
                     .font_family(theme.font_family_mono.clone())
                     .text_size(theme.font_size_2xs)
-                    .text_color(if row.selected { theme.accent_brand } else { theme.text_muted })
+                    .text_color(if row.selected { theme.accent_brand_text } else { theme.text_muted })
                     .child(row.count.to_string()),
             )
             .into_any_element()

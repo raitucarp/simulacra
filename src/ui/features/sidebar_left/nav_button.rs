@@ -73,7 +73,7 @@ fn render_active_bar(theme: &ThemeTokens) -> Div {
         .bottom_0()
         .flex()
         .items_center()
-        .child(div().w(theme.nav_active_bar_width).h(theme.nav_active_bar_height).rounded(theme.radius_full).bg(theme.accent_brand))
+        .child(div().w(theme.nav_active_bar_width).h(theme.nav_active_bar_height).rounded(theme.radius_full).bg(theme.border_selected))
 }
 
 fn render_count(count: usize, theme: &ThemeTokens) -> Div {

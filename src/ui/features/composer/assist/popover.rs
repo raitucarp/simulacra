@@ -98,7 +98,7 @@ impl ComposeAssist {
             (Some(profile), _) => render_profile_avatar(profile, size, theme).flex_none(),
             (None, kind) => {
                 let icon = if kind == TriggerKind::Hashtag { LucideIcon::Hash } else { LucideIcon::Link2 };
-                div().flex_none().size(size).flex().items_center().justify_center().rounded(theme.radius_full).bg(theme.bg_elevated).border(theme.border_width_hairline).border_color(theme.border_subtle).text_color(theme.accent_agent).child(Icon::new(icon).size(theme.font_size_md))
+                div().flex_none().size(size).flex().items_center().justify_center().rounded(theme.radius_full).bg(theme.bg_elevated).border(theme.border_width_hairline).border_color(theme.border_subtle).text_color(theme.accent_agent_text).child(Icon::new(icon).size(theme.font_size_md))
             }
         }
     }

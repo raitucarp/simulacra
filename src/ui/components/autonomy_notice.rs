@@ -31,7 +31,7 @@ pub fn autonomy_off_notice(theme: &ThemeTokens, turn_on: impl Fn(&mut Window, &m
         .flex_wrap()
         .items_center()
         .gap(theme.spacing_sm)
-        .child(div().flex_none().text_color(theme.warning).child(Icon::new(LucideIcon::Pause).size(theme.font_size_md)))
+        .child(div().flex_none().text_color(theme.warning_text).child(Icon::new(LucideIcon::Pause).size(theme.font_size_md)))
         .child(text)
         .child(button)
 }

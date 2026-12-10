@@ -59,7 +59,7 @@ fn render_card(card: &BoardCard, input: &ViewInput<'_>) -> Stateful<Div> {
     };
     let due = card.due.map(|due| t!("views.board.due", date = crate::ui::features::day_filter::format_day(due)).to_string());
     let priority = card.priority.map(|level| PRIORITY_MARK.repeat(usize::from(level)));
-    let meta = div().flex().gap(theme.inline_gap).text_size(theme.font_size_2xs).text_color(theme.text_muted).children(priority.map(|mark| div().text_color(theme.accent_danger).child(mark))).children(due);
+    let meta = div().flex().gap(theme.inline_gap).text_size(theme.font_size_2xs).text_color(theme.text_muted).children(priority.map(|mark| div().text_color(theme.accent_danger_text).child(mark))).children(due);
     let part = format!("board-{}-{}", card.post_id, card.todo.map_or_else(|| "post".to_string(), |index| index.to_string()));
     let hover = theme.hover_bg;
     div()

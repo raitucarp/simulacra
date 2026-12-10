@@ -27,8 +27,8 @@ fn place(key: &str, here: Option<&Place>, board: &BoardView<'_>, theme: &ThemeTo
 
 /// The mark between the two wants.
 fn conflict_mark(theme: &ThemeTokens) -> Div {
-    let icon = Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_danger);
-    let words = div().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_danger).child(tr("frames.steps.conflict"));
+    let icon = Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_danger_text);
+    let words = div().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_danger_text).child(tr("frames.steps.conflict"));
     div().w_full().flex().items_center().justify_center().gap(theme.inline_gap).child(icon).child(words)
 }
 

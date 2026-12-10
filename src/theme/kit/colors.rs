@@ -1,6 +1,6 @@
 //! Field-by-field mapping of [`ThemeTokens`] onto gpui-component's theme colors.
 
-use crate::theme::color::{contrast_ratio, mix, readable_on, to_hex, AA_UI_CONTRAST, BLACK, TRANSPARENT, WHITE};
+use crate::theme::color::{composite, contrast_ratio, mix, readable_on, to_hex, AA_UI_CONTRAST, BLACK, TRANSPARENT, WHITE};
 use crate::theme::ThemeTokens;
 use gpui_kit::component::ThemeConfigColors;
 use gpui_kit::{Rgba, SharedString};
@@ -8,10 +8,8 @@ use gpui_kit::{Rgba, SharedString};
 /// How far a hovered / pressed fill moves toward the foreground.
 const HOVER_MIX: f32 = 0.12;
 const ACTIVE_MIX: f32 = 0.2;
-/// How far a menu / list highlight moves from the elevated surface toward the foreground.
+/// How far a ghost button hover moves from the elevated surface toward the foreground.
 const HIGHLIGHT_MIX: f32 = 0.08;
-/// How far a selected list row is tinted with the accent.
-const LIST_ACTIVE_MIX: f32 = 0.16;
 
 fn hex(color: Rgba) -> Option<SharedString> {
     Some(to_hex(color).into())
@@ -50,12 +48,12 @@ pub(super) fn apply_base(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     c.background = hex(t.bg_app);
     c.foreground = hex(t.text_primary);
     c.border = hex(t.border);
-    c.input = hex(t.border_strong);
+    c.input = hex(t.border_control); // field, checkbox and radio outlines at 3:1
     c.ring = hex(t.focus_ring);
     c.muted = hex(t.bg_elevated);
     c.muted_foreground = hex(t.text_muted);
     c.caret = hex(t.accent_brand);
-    c.link = hex(t.accent_user);
+    c.link = hex(t.link_text);
     c.selection = hex(t.selection);
     c.overlay = hex(t.overlay);
     c.window_border = hex(t.border);
@@ -82,7 +80,7 @@ pub(super) fn apply_buttons(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     c.button_foreground = hex(t.text_primary);
     c.button_hover = hex(mix(t.bg_elevated, t.text_primary, HIGHLIGHT_MIX));
     c.button_active = hex(mix(t.bg_elevated, t.text_primary, HOVER_MIX));
-    c.accent = hex(mix(t.bg_elevated, t.text_primary, HIGHLIGHT_MIX));
+    c.accent = hex(composite(t.hover_bg, t.bg_elevated)); // the menu row highlight: the app hover, which text is repaired against
     c.accent_foreground = hex(t.text_primary);
 }
 
@@ -107,14 +105,14 @@ pub(super) fn apply_statuses(c: &mut ThemeConfigColors, t: &ThemeTokens) {
 
 /// Popovers, lists, tables, sidebars, tabs and scrollbars.
 pub(super) fn apply_surfaces(c: &mut ThemeConfigColors, t: &ThemeTokens) {
-    let highlight = hex(mix(t.bg_elevated, t.text_primary, HIGHLIGHT_MIX));
-    let row_active = hex(mix(t.bg_card, t.accent_brand, LIST_ACTIVE_MIX));
+    let highlight = hex(composite(t.hover_bg, t.bg_elevated));
+    let row_active = hex(composite(t.selected_bg, t.bg_card));
     c.popover = hex(t.bg_elevated);
     c.popover_foreground = hex(t.text_primary);
     (c.list, c.list_even, c.list_head) = (hex(t.bg_card), hex(t.bg_card), hex(t.bg_elevated));
-    (c.list_hover, c.list_active, c.list_active_border) = (highlight.clone(), row_active.clone(), hex(t.accent_brand));
+    (c.list_hover, c.list_active, c.list_active_border) = (highlight.clone(), row_active.clone(), hex(t.border_selected));
     (c.table, c.table_even, c.table_head) = (hex(t.bg_card), hex(t.bg_card), hex(t.bg_elevated));
-    (c.table_hover, c.table_active, c.table_active_border) = (highlight.clone(), row_active, hex(t.accent_brand));
+    (c.table_hover, c.table_active, c.table_active_border) = (highlight.clone(), row_active, hex(t.border_selected));
     (c.table_head_foreground, c.table_row_border) = (hex(t.text_muted), hex(t.border_subtle));
     (c.sidebar, c.sidebar_foreground, c.sidebar_border) = (hex(t.bg_sidebar), hex(t.text_primary), hex(t.border));
     (c.sidebar_accent, c.sidebar_accent_foreground) = (highlight, hex(t.text_primary));
@@ -123,7 +121,7 @@ pub(super) fn apply_surfaces(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     (c.tab_foreground, c.tab_active_foreground) = (hex(t.text_muted), hex(t.text_primary));
     (c.scrollbar, c.scrollbar_thumb, c.scrollbar_thumb_hover) =
         (hex(TRANSPARENT), hex(t.scrollbar), hex(t.scrollbar_hover));
-    (c.switch, c.slider_bar, c.progress_bar) = (hex(t.border_strong), hex(t.accent_brand), hex(t.accent_brand));
+    (c.switch, c.slider_bar, c.progress_bar) = (hex(t.border_control), hex(t.accent_brand), hex(t.accent_brand));
     (c.skeleton, c.accordion, c.group_box) = (hex(t.bg_elevated), hex(t.bg_card), hex(t.bg_card));
 }
 

@@ -70,7 +70,7 @@ fn row_frame(id: String, selected: bool, theme: &ThemeTokens) -> Stateful<Div> {
 }
 
 fn suggestion(key: &str, on_event: &DataAction, theme: &ThemeTokens) -> Stateful<Div> {
-    let icon = Icon::new(key_icon(key)).size(theme.icon_size_xs).text_color(theme.accent_brand);
+    let icon = Icon::new(key_icon(key)).size(theme.icon_size_xs).text_color(theme.accent_brand_text);
     let label = div().text_size(theme.font_size_xs).text_color(theme.text_primary).child(key_label(key));
     row_frame(format!("property-key-{}", key.replace(' ', "_")), false, theme).rounded(theme.radius_full).child(icon).child(label).on_click(send(on_event, PropertyEvent::PickKey(key.to_string())))
 }
@@ -83,7 +83,7 @@ fn key_step(dialog: &PickerDialog, on_event: &DataAction, theme: &ThemeTokens) -
 }
 
 fn candidate(item: &Candidate, chosen: bool, on_event: &DataAction, theme: &ThemeTokens) -> Stateful<Div> {
-    let icon = Icon::new(if chosen { LucideIcon::CircleCheck } else { item.icon }).size(theme.icon_size_sm).text_color(if chosen { theme.accent_success } else { theme.text_muted });
+    let icon = Icon::new(if chosen { LucideIcon::CircleCheck } else { item.icon }).size(theme.icon_size_sm).text_color(if chosen { theme.accent_success_text } else { theme.text_muted });
     let title = div().text_size(theme.font_size_xs).text_color(theme.text_primary).line_clamp(2).text_ellipsis().child(item.title.clone());
     let version = item.version.map(version_badge).unwrap_or_default();
     let meta = div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(format!("{} {version}", item.author));
@@ -91,7 +91,7 @@ fn candidate(item: &Candidate, chosen: bool, on_event: &DataAction, theme: &Them
 }
 
 fn target_step(dialog: &PickerDialog, on_event: &DataAction, theme: &ThemeTokens) -> Div {
-    let key = div().flex().items_center().gap(theme.inline_gap).child(Icon::new(key_icon(&dialog.key)).size(theme.icon_size_sm).text_color(theme.accent_brand)).child(div().flex_1().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(key_label(&dialog.key))).child(Button::new("property-picker-back").ghost().xsmall().icon(Icon::new(LucideIcon::ArrowLeft)).label(tr("properties.picker.change_key")).on_click(send(on_event, PropertyEvent::BackToKey)));
+    let key = div().flex().items_center().gap(theme.inline_gap).child(Icon::new(key_icon(&dialog.key)).size(theme.icon_size_sm).text_color(theme.accent_brand_text)).child(div().flex_1().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(key_label(&dialog.key))).child(Button::new("property-picker-back").ghost().xsmall().icon(Icon::new(LucideIcon::ArrowLeft)).label(tr("properties.picker.change_key")).on_click(send(on_event, PropertyEvent::BackToKey)));
     let rows = dialog.candidates.iter().map(|item| candidate(item, dialog.chosen.as_ref() == Some(&item.id), on_event, theme));
     let empty = dialog.candidates.is_empty().then(|| hint(tr("properties.picker.no_posts"), theme));
     let find = div().flex().flex_col().gap(theme.spacing_xs).child(heading(tr("properties.picker.post_label"), theme)).child(Input::new(&dialog.find_input)).children(rows).children(empty);

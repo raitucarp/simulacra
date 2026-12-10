@@ -27,7 +27,7 @@ pub(super) fn missing_file(index: usize, file: &FileRef, found: Option<&str>, ho
         .flex_col()
         .gap(theme.spacing_2xs)
         .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_muted).line_through().truncate().child(file.name().to_string()))
-        .child(div().text_size(theme.font_size_xs).text_color(theme.warning).child(t!("media.file.missing").to_string()))
+        .child(div().text_size(theme.font_size_xs).text_color(theme.warning_text).child(t!("media.file.missing").to_string()))
         .child(relink_actions(index, found, host, theme));
     card_frame(index, theme).child(div().flex_none().opacity(theme.file_missing_opacity).child(art)).child(text).into_any_element()
 }

@@ -30,7 +30,7 @@ fn status_badge(item: &RailItem, theme: &ThemeTokens) -> Option<Div> {
                 .text_color(theme.on_danger)
                 .child(count.to_string()),
         ),
-        RailStatus::Complete => Some(div().text_color(theme.accent_success).child(Icon::new(LucideIcon::CircleCheck).size(theme.font_size_md))),
+        RailStatus::Complete => Some(div().text_color(theme.accent_success_text).child(Icon::new(LucideIcon::CircleCheck).size(theme.font_size_md))),
         RailStatus::Pending if item.is_current => {
             Some(div().size(theme.dot_size_sm).rounded(theme.radius_full).bg(theme.accent_brand))
         }

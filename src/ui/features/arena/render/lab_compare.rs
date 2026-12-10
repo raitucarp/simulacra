@@ -15,8 +15,8 @@ use rust_i18n::t;
 /// The badge colours of a stance.
 pub(super) fn stance_colors(stance: Stance, theme: &ThemeTokens) -> BadgeColors {
     match stance {
-        Stance::Yes => BadgeColors::new(theme.accent_success, theme.accent_success_subtle, theme.accent_success_border),
-        Stance::No => BadgeColors::new(theme.accent_dialectic, theme.accent_dialectic_subtle, theme.accent_dialectic_border),
+        Stance::Yes => BadgeColors::new(theme.accent_success_text, theme.accent_success_subtle, theme.accent_success_border),
+        Stance::No => BadgeColors::new(theme.accent_dialectic_text, theme.accent_dialectic_subtle, theme.accent_dialectic_border),
         Stance::Undecided => BadgeColors::new(theme.text_secondary, theme.bg_elevated, theme.border_subtle),
     }
 }

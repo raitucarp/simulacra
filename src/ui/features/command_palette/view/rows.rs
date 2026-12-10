@@ -68,7 +68,7 @@ pub(super) fn render_result_row(
 
 fn render_title(item: &PaletteItem, positions: &[usize], theme: &ThemeTokens) -> Div {
     let style = HighlightStyle {
-        color: Some(theme.accent_brand.into()),
+        color: Some(theme.accent_brand_text.into()),
         font_weight: Some(FontWeight::SEMIBOLD),
         ..Default::default()
     };

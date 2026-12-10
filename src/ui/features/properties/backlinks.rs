@@ -40,7 +40,7 @@ fn header(post: &Post, on_event: &DataAction, theme: &ThemeTokens) -> Div {
     let add = Button::new("inspector-property-add").ghost().xsmall().icon(Icon::new(LucideIcon::Plus)).label(tr("properties.menu.add")).on_click(send(on_event, PropertyEvent::Add(post.id.clone(), None)));
     let manage = Button::new("inspector-property-manage").ghost().small().icon(Icon::new(LucideIcon::Sliders)).named(tr("properties.menu.manage")).on_click(send(on_event, PropertyEvent::Manage(post.id.clone())));
     let title = div().flex_1().text_size(theme.font_size_xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(tr("properties.menu.title"));
-    div().flex().items_center().gap(theme.inline_gap).child(Icon::new(LucideIcon::Waypoints).size(theme.icon_size_sm).text_color(theme.accent_brand)).child(title).child(add).child(manage)
+    div().flex().items_center().gap(theme.inline_gap).child(Icon::new(LucideIcon::Waypoints).size(theme.icon_size_sm).text_color(theme.accent_brand_text)).child(title).child(add).child(manage)
 }
 
 fn chips(state: &AppState, post: &Post, on_event: &DataAction, theme: &ThemeTokens) -> Div {
@@ -62,7 +62,7 @@ fn group(state: &AppState, group: &PropertyBacklinks, open: bool, on_event: &Dat
     let label = t!(plural.as_str(), key = key_label(&group.key), count = count).to_string();
     let chevron = if open { LucideIcon::ChevronDown } else { LucideIcon::ChevronRight };
     let hover = theme.hover_bg;
-    let toggle = div().id(SharedString::from(format!("property-backlinks-{}", group.key.replace(' ', "_")))).flex().items_center().gap(theme.inline_gap).px(theme.spacing_xs).py(theme.spacing_3xs).rounded(theme.radius_sm).cursor_pointer().hover(move |row| row.bg(hover)).on_click(send(on_event, PropertyEvent::ToggleBacklinks(group.key.clone()))).child(Icon::new(chevron).size(theme.icon_size_xs).text_color(theme.text_muted)).child(Icon::new(key_icon(&group.key)).size(theme.icon_size_xs).text_color(theme.accent_brand)).child(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(label));
+    let toggle = div().id(SharedString::from(format!("property-backlinks-{}", group.key.replace(' ', "_")))).flex().items_center().gap(theme.inline_gap).px(theme.spacing_xs).py(theme.spacing_3xs).rounded(theme.radius_sm).cursor_pointer().hover(move |row| row.bg(hover)).on_click(send(on_event, PropertyEvent::ToggleBacklinks(group.key.clone()))).child(Icon::new(chevron).size(theme.icon_size_xs).text_color(theme.text_muted)).child(Icon::new(key_icon(&group.key)).size(theme.icon_size_xs).text_color(theme.accent_brand_text)).child(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(label));
     let posts = group.posts.iter().filter(|_| open).filter_map(|id| state.get_post(id)).map(|post| {
         let author = state.author_of(post).name.clone();
         let line = div().flex_1().min_w_0().truncate().text_color(theme.text_muted).child(target_title(Some(post)));

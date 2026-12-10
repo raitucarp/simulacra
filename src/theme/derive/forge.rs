@@ -27,6 +27,6 @@ pub(super) fn apply_forge_layout(t: &mut ThemeTokens) {
         // Engine step: the "Test image" result and the sample-answer editor
         forge_probe_image_size: px(220.0), forge_sample_height: px(180.0),
 
-        forge_disabled_opacity: 0.45, forge_backdrop_opacity: 0.35, post_failed_tool_opacity: 0.55,
+        forge_disabled_opacity: 0.45, forge_backdrop_opacity: 0.35,
     });
 }

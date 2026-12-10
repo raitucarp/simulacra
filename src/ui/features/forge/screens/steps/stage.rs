@@ -27,7 +27,7 @@ pub(in crate::ui::features::forge::screens) fn stage_portrait(profile: &Profile,
 
 /// A gold badge naming the palette (or class) the draft started from.
 pub(in crate::ui::features::forge::screens) fn palette_badge(palette: &Palette, theme: &ThemeTokens) -> Div {
-    let colors = BadgeColors::new(theme.accent_dialectic, theme.accent_dialectic_subtle, theme.accent_dialectic_border);
+    let colors = BadgeColors::new(theme.accent_dialectic_text, theme.accent_dialectic_subtle, theme.accent_dialectic_border);
     meta_badge(&tr(&palette.label_key()), colors, theme)
 }
 
@@ -79,7 +79,7 @@ impl ForgeView {
         let theme = &self.theme;
         let profile = self.draft.profile();
         let name = self.display_name();
-        let kind_colors = BadgeColors::new(theme.accent_brand, theme.accent_brand_subtle, theme.accent_brand_border);
+        let kind_colors = BadgeColors::new(theme.accent_brand_text, theme.accent_brand_subtle, theme.accent_brand_border);
         let badges = div()
             .flex()
             .gap(theme.spacing_xs)

@@ -20,7 +20,7 @@ fn render_title(theme: &ThemeTokens) -> Div {
             div()
                 .w(theme.font_size_base)
                 .h(theme.font_size_base)
-                .text_color(theme.accent_agent)
+                .text_color(theme.accent_agent_text)
                 .child(Icon::new(LucideIcon::Cpu)),
         )
         .child(
@@ -69,7 +69,7 @@ pub(super) fn render_agent_pill(agent: &Profile, theme: &ThemeTokens) -> Div {
         .bg(theme.hover_bg)
         .text_size(theme.font_size_2xs)
         .font_medium()
-        .text_color(theme.accent_agent)
+        .text_color(theme.accent_agent_text)
         .child(profile_avatar("roster-pill", agent, theme.avatar_size_sm, theme))
         .child(format!("{}{COUNT_SEPARATOR}{}", agent.name, agent.config.mbti_full_code()))
 }

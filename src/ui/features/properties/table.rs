@@ -96,8 +96,8 @@ fn header_cell(view: &TableView, key: &str, on_event: &TableAction, theme: &Them
     let sort = view.spec.sort.as_ref().filter(|sort| sort.key == key).map(|sort| if sort.descending { LucideIcon::ArrowDown } else { LucideIcon::ArrowUp });
     let filtered = view.spec.filter.as_ref().is_some_and(|filter| filter.key == key);
     let id = key.replace(' ', "_");
-    let label = div().id(SharedString::from(format!("property-sort-{id}"))).flex_1().min_w_0().flex().items_center().gap(theme.spacing_3xs).cursor_pointer().on_click(send(on_event, TableEvent::Sort(key.to_string()))).child(Icon::new(key_icon(key)).size(theme.icon_size_xs).text_color(theme.accent_brand)).child(div().truncate().child(key_label(key))).child(Icon::new(sort.unwrap_or(LucideIcon::ArrowUpDown)).size(theme.icon_size_xs).text_color(if sort.is_some() { theme.accent_brand } else { theme.text_muted }));
-    let funnel = div().id(SharedString::from(format!("property-filter-{id}"))).cursor_pointer().on_click(send(on_event, TableEvent::Filter(key.to_string()))).child(Icon::new(LucideIcon::Filter).size(theme.icon_size_xs).text_color(if filtered { theme.accent_brand } else { theme.text_muted }));
+    let label = div().id(SharedString::from(format!("property-sort-{id}"))).flex_1().min_w_0().flex().items_center().gap(theme.spacing_3xs).cursor_pointer().on_click(send(on_event, TableEvent::Sort(key.to_string()))).child(Icon::new(key_icon(key)).size(theme.icon_size_xs).text_color(theme.accent_brand_text)).child(div().truncate().child(key_label(key))).child(Icon::new(sort.unwrap_or(LucideIcon::ArrowUpDown)).size(theme.icon_size_xs).text_color(if sort.is_some() { theme.accent_brand_text } else { theme.text_muted }));
+    let funnel = div().id(SharedString::from(format!("property-filter-{id}"))).cursor_pointer().on_click(send(on_event, TableEvent::Filter(key.to_string()))).child(Icon::new(LucideIcon::Filter).size(theme.icon_size_xs).text_color(if filtered { theme.accent_brand_text } else { theme.text_muted }));
     div().w(theme.saved_chip_max_width).flex_none().flex().items_center().gap(theme.spacing_3xs).child(label).child(funnel)
 }
 

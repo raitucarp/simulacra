@@ -94,7 +94,7 @@ impl ReviewPanel {
             let icon = if ticked { LucideIcon::CircleCheck } else { LucideIcon::Minus };
             div().id(ElementId::NamedInteger(ACTION_ID_PREFIX.into(), index as u64)).flex().items_center().gap(theme.inline_gap).cursor_pointer()
                 .on_click(cx.listener(move |this, _, _, cx| this.toggle_weekly_action(index, cx)))
-                .child(Icon::new(icon).size(theme.icon_size_sm).text_color(if ticked { theme.accent_success } else { theme.text_muted }))
+                .child(Icon::new(icon).size(theme.icon_size_sm).text_color(if ticked { theme.accent_success_text } else { theme.text_muted }))
                 .child(div().text_size(theme.font_size_sm).text_color(theme.text_primary).child(action_label(action)))
         }).collect::<Vec<_>>();
         let ticked = (0..actions.len()).filter(|i| !self.learning.weekly_unticked.contains(i)).count();

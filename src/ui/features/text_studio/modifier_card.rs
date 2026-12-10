@@ -29,7 +29,7 @@ fn header(modifier: &Modifier, index: usize, view: &StudioView) -> Div {
     let op = get(&modifier.op);
     let (icon, ai) = op.map_or((LucideIcon::WandSparkles, false), |op| (op_icon(op.icon()), op.is_ai()));
     let name = div().flex_1().min_w_0().truncate().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(tr(&format!("studio.op.{}.name", modifier.op)));
-    let badge = ai.then(|| div().flex_none().text_color(theme.accent_agent).child(Icon::new(LucideIcon::Bot).size(theme.icon_size_xs)));
+    let badge = ai.then(|| div().flex_none().text_color(theme.accent_agent_text).child(Icon::new(LucideIcon::Bot).size(theme.icon_size_xs)));
     let last = index + 1 == view.studio.stack.modifiers.len();
     let (fold_icon, switch_icon) = (if modifier.collapsed { LucideIcon::ChevronRight } else { LucideIcon::ChevronDown }, if modifier.enabled { LucideIcon::Eye } else { LucideIcon::EyeOff });
     div()

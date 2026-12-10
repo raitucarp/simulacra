@@ -22,7 +22,7 @@ pub fn render_role_badge(role: &ProfileRole, theme: &ThemeTokens) -> impl IntoEl
             .border_color(theme.border_subtle)
             .font_family(theme.font_family_ui.clone())
             .text_size(theme.font_size_xs)
-            .text_color(theme.accent_alt)
+            .text_color(theme.warning_text)
             .child(t!("role.user_alt").to_string()),
 
         ProfileRole::Agent { persona_type } => div()
@@ -38,7 +38,7 @@ pub fn render_role_badge(role: &ProfileRole, theme: &ThemeTokens) -> impl IntoEl
             .font_family(theme.font_family_ui.clone())
             .text_size(theme.font_size_xs)
             .font_weight(gpui_kit::FontWeight::MEDIUM)
-            .text_color(theme.accent_agent)
+            .text_color(theme.accent_agent_text)
             .child(Icon::new(LucideIcon::Sparkles).size(theme.font_size_sm))
             .child(agent_label(persona_type)),
     }

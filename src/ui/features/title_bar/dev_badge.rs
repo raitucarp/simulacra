@@ -18,6 +18,6 @@ pub(super) fn render_dev_badge(text: String, theme: &ThemeTokens) -> impl IntoEl
         .border_color(theme.accent_brand)
         .text_size(theme.font_size_2xs)
         .font_weight(FontWeight::SEMIBOLD)
-        .text_color(theme.accent_brand)
+        .text_color(theme.accent_brand_text)
         .child(text)
 }

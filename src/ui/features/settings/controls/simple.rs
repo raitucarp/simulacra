@@ -56,8 +56,8 @@ pub(super) fn locked(ctx: &RowContext) -> AnyElement {
         .border(theme.border_width_hairline)
         .border_color(theme.accent_success_border)
         .bg(theme.accent_success_subtle)
-        .child(Icon::new(LucideIcon::Lock).size(theme.icon_size_xs).text_color(theme.accent_success))
-        .child(div().text_size(theme.font_size_hint).text_color(theme.accent_success).child(t!("prefs.ui.always_off").to_string()))
+        .child(Icon::new(LucideIcon::Lock).size(theme.icon_size_xs).text_color(theme.accent_success_text))
+        .child(div().text_size(theme.font_size_hint).text_color(theme.accent_success_text).child(t!("prefs.ui.always_off").to_string()))
         .into_any_element()
 }
 

@@ -23,7 +23,7 @@ pub(super) fn open_run_confirm(view: WeakEntity<AppView>, ask: RunAsk, theme: Th
     let pending = Rc::new(RefCell::new(Some((request, found))));
     window.open_alert_dialog(cx, move |alert, _, _| {
         let (code, lang) = pending.borrow().as_ref().map(|(request, found)| (request.code.clone(), found.runtime.key())).unwrap_or_default();
-        let warning = div().text_color(theme.accent_danger).child(t!("code.confirm.warning").to_string());
+        let warning = div().text_color(theme.accent_danger_text).child(t!("code.confirm.warning").to_string());
         let body = div().flex().flex_col().gap(theme.stack_gap).child(intro.clone()).child(warning).child(render_code_block(0, Some(lang), &code, &theme));
         let (accepted, view) = (pending.clone(), view.clone());
         alert

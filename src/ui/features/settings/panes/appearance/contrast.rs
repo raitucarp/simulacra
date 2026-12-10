@@ -1,7 +1,8 @@
-//! Live WCAG contrast checks of the edited palette and their badges.
+//! Live WCAG contrast checks of the colors the app actually draws from the edited palette, and
+//! their badges.
 
 use super::consts::{GRADE_AA, GRADE_AAA, RATIO_SUFFIX};
-use crate::theme::color::{contrast_ratio, AAA_TEXT_CONTRAST, AA_TEXT_CONTRAST};
+use crate::theme::color::{contrast_ratio, to_hex, AAA_TEXT_CONTRAST, AA_TEXT_CONTRAST, AA_UI_CONTRAST};
 use crate::theme::{ThemePalette, ThemeTokens};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, Div, FontWeight, ParentElement, Rgba, Styled};
@@ -28,7 +29,8 @@ impl ContrastGrade {
     }
 }
 
-/// One foreground/background pair with its measured ratio and grade.
+/// One drawn color on the surface where it reads worst, with the ratio, its grade and whether the
+/// app moved it away from the palette color to get there.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ContrastCheck {
     /// i18n keys of the foreground and background roles.
@@ -36,40 +38,65 @@ pub struct ContrastCheck {
     pub bg_role: &'static str,
     pub ratio: f32,
     pub grade: ContrastGrade,
+    pub adjusted: bool,
 }
 
-fn text_check(fg_role: &'static str, fg: Rgba, bg_role: &'static str, bg: Rgba) -> ContrastCheck {
-    let ratio = contrast_ratio(fg, bg);
-    ContrastCheck { fg_role, bg_role, ratio, grade: ContrastGrade::of(ratio, AA_TEXT_CONTRAST, AAA_TEXT_CONTRAST) }
+/// Contrast minimums of a check: text (AA 4.5, AAA 7) or a control outline (AA 3, AAA 4.5).
+#[derive(Clone, Copy)]
+struct Minimums(f32, f32);
+
+const TEXT: Minimums = Minimums(AA_TEXT_CONTRAST, AAA_TEXT_CONTRAST);
+const UI: Minimums = Minimums(AA_UI_CONTRAST, AA_TEXT_CONTRAST);
+
+/// `fg` on the background of `backgrounds` it contrasts least with; `raw` is the palette color it
+/// was derived from, when there is one.
+fn worst_check(fg_role: &'static str, fg: Rgba, raw: Option<Rgba>, backgrounds: &[(&'static str, Rgba)], min: Minimums) -> ContrastCheck {
+    let (bg_role, ratio) = backgrounds
+        .iter()
+        .map(|&(role, bg)| (role, contrast_ratio(fg, bg)))
+        .fold(("", f32::INFINITY), |worst, next| if next.1 < worst.1 { next } else { worst });
+    let adjusted = raw.is_some_and(|raw| to_hex(raw) != to_hex(fg));
+    ContrastCheck { fg_role, bg_role, ratio, grade: ContrastGrade::of(ratio, min.0, min.1), adjusted }
 }
 
-/// Text and muted text on every surface of the raw palette (what the user picked), plus the
-/// derived button label on the derived button fill (graded as text: AA 4.5, AAA 7.0).
+/// Every derived text color on its worst surface, the button labels on their fills (all graded as
+/// text) and the control outline and focus ring on their worst surface (graded as UI, 3:1).
 pub fn contrast_checks(palette: &ThemePalette, tokens: &ThemeTokens) -> Vec<ContrastCheck> {
     let c = &palette.colors;
-    let surfaces = [("appearance.role_bg", c.bg), ("appearance.role_surface", c.surface), ("appearance.role_elevated", c.elevated)];
-    let texts = [("appearance.role_fg", c.fg), ("appearance.role_fg_muted", c.fg_muted)];
-    let mut checks: Vec<ContrastCheck> = texts
-        .iter()
-        .flat_map(|&(fg_role, fg)| surfaces.iter().map(move |&(bg_role, bg)| text_check(fg_role, fg, bg_role, bg)))
-        .collect();
-    checks.push(text_check("appearance.role_on_accent", tokens.on_accent, "appearance.role_accent", tokens.accent_brand_fill));
+    let surfaces = [("appearance.role_bg", tokens.bg_app), ("appearance.role_surface", tokens.bg_card), ("appearance.role_elevated", tokens.bg_elevated)];
+    let texts = [
+        ("appearance.role_fg", tokens.text_primary, Some(c.fg)),
+        ("appearance.role_fg_secondary", tokens.text_secondary, None),
+        ("appearance.role_fg_muted", tokens.text_muted, Some(c.fg_muted)),
+        ("appearance.role_link", tokens.link_text, Some(c.accent)),
+        ("appearance.role_tag", tokens.tag_text, Some(c.accent_2)),
+        ("appearance.role_success", tokens.accent_success_text, Some(c.success)),
+        ("appearance.role_warning", tokens.warning_text, Some(c.warning)),
+        ("appearance.role_danger", tokens.accent_danger_text, Some(c.danger)),
+    ];
+    let mut checks: Vec<ContrastCheck> = texts.iter().map(|&(role, fg, raw)| worst_check(role, fg, raw, &surfaces, TEXT)).collect();
+    checks.push(worst_check("appearance.role_on_accent", tokens.on_accent, None, &[("appearance.role_accent", tokens.accent_brand_fill)], TEXT));
+    checks.push(worst_check("appearance.role_on_danger", tokens.on_danger, None, &[("appearance.role_danger_fill", tokens.accent_danger_fill)], TEXT));
+    let fields = [surfaces.as_slice(), &[("appearance.role_input", tokens.input_bg)]].concat();
+    checks.push(worst_check("appearance.role_border_control", tokens.border_control, Some(c.border), &fields, UI));
+    checks.push(worst_check("appearance.role_focus_ring", tokens.focus_ring, Some(c.info), &fields, UI));
     checks
 }
 
 /// Badge color and label of a grade (chrome drawn with the app's own tokens).
 fn grade_style(grade: ContrastGrade, theme: &ThemeTokens) -> (Rgba, Rgba, String) {
     match grade {
-        ContrastGrade::Aaa => (theme.accent_success_subtle, theme.accent_success, GRADE_AAA.to_string()),
-        ContrastGrade::Aa => (theme.accent_brand_subtle, theme.accent_brand, GRADE_AA.to_string()),
-        ContrastGrade::Fail => (theme.accent_dialectic_subtle, theme.accent_danger, t!("appearance.contrast_fail").to_string()),
+        ContrastGrade::Aaa => (theme.accent_success_subtle, theme.accent_success_text, GRADE_AAA.to_string()),
+        ContrastGrade::Aa => (theme.accent_brand_subtle, theme.accent_brand_text, GRADE_AA.to_string()),
+        ContrastGrade::Fail => (theme.accent_dialectic_subtle, theme.accent_danger_text, t!("appearance.contrast_fail").to_string()),
     }
 }
 
-/// One row: "Text on background", the ratio and the grade badge.
+/// One row: "Muted text on elevated (adjusted)", the ratio and the grade badge.
 pub fn render_check(check: &ContrastCheck, theme: &ThemeTokens) -> Div {
     let (fill, ink, label) = grade_style(check.grade, theme);
     let pair = t!("appearance.contrast_pair", fg = t!(check.fg_role), bg = t!(check.bg_role)).to_string();
+    let pair = if check.adjusted { t!("appearance.contrast_adjusted", pair = pair).to_string() } else { pair };
     div()
         .flex()
         .items_center()

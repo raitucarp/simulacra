@@ -53,7 +53,7 @@ impl ReviewPanel {
             on_point: Some(on_point),
             theme: theme.clone(),
         };
-        let problem = editor.problem.map(|problem| div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(tr(problem.message_key())));
+        let problem = editor.problem.map(|problem| div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(tr(problem.message_key())));
         surface(theme)
             .child(block_title(LucideIcon::Share2, theme.accent_brand, tr(if editor.existing.is_some() { "review.map.edit_title" } else { "review.map.new_title" }), theme))
             .child(caption(tr("review.map.intro"), theme))

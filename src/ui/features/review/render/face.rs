@@ -61,7 +61,7 @@ pub fn render_passage_face(title: &str, locator: Option<&SourceLocator>, text: &
         .when(!text.trim().is_empty(), |quote| {
             quote.child(div().text_size(theme.font_size_md).line_height(relative(theme.line_height_reading)).text_color(theme.text_primary).child(text.trim().to_string()))
         })
-        .child(div().text_size(theme.font_size_xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_dialectic).child(caption))
+        .child(div().text_size(theme.font_size_xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_dialectic_text).child(caption))
 }
 
 /// The learner's own text: the prompt large, the answer emphasised.

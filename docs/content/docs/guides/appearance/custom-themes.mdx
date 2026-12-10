@@ -55,11 +55,11 @@ Every edit is saved at once. Duplicating a custom theme copies its current colou
 | <UiLabel>Background</UiLabel> | The app background and the sidebars |
 | <UiLabel>Surface</UiLabel> | Cards |
 | <UiLabel>Elevated</UiLabel> | Dialogs, menus and other raised surfaces |
-| <UiLabel>Border</UiLabel> | Outlines and dividers |
+| <UiLabel>Border</UiLabel> | Outlines and dividers; field outlines are drawn stronger, to stay visible |
 | <UiLabel>Text</UiLabel> | Main text |
 | <UiLabel>Muted text</UiLabel> | Secondary text and hints; the Slate tint |
-| <UiLabel>Accent</UiLabel> | The brand colour: main buttons, the active item, focused fields |
-| <UiLabel>Second accent</UiLabel> | The accent of your personas |
+| <UiLabel>Accent</UiLabel> | The brand colour: main buttons, links, the selected item |
+| <UiLabel>Second accent</UiLabel> | The accent of your personas and of hashtags |
 | <UiLabel>Agent</UiLabel> | The accent of agents |
 | <UiLabel>Success</UiLabel> | Confirmations; the Mint tint |
 | <UiLabel>Warning</UiLabel> | Warnings; the Amber tint |
@@ -69,17 +69,18 @@ Every edit is saved at once. Duplicating a custom theme copies its current colou
 
 ## Contrast checks
 
-<Screenshot id="appearance-contrast" alt="The contrast list of a Nord copy whose muted text is nearly the background colour: Text on background 10.84:1 AAA, the three Muted text pairs at 1.69:1, 1.90:1 and 1.36:1 each marked Fail, Accent label on accent 10.50:1 AAA" caption="Each pair with its ratio and grade." size="md" />
+<Screenshot id="appearance-contrast" alt="The contrast list of a theme: each kind of text, the two button labels, the field outline and the focus ring, each with the surface it reads worst on, its ratio and its grade" caption="Each colour on its hardest surface, with its ratio and grade." size="md" />
 
-Contrast is how clearly one colour stands out from another. Text on a similar colour is hard to read. The list measures your colours with the standard web-accessibility ratio (for example `4.50:1`) and grades each pair:
+Contrast is how clearly one colour stands out from another. Text on a similar colour is hard to read. The list measures the colours the app actually draws with the standard web-accessibility ratio (for example `4.50:1`). Each row shows a colour on the surface where it is hardest to read, and grades it:
 
-| Pair | AA from | AAA from |
+| Row | AA from | AAA from |
 |---|---|---|
-| Text on background, on surface, on elevated | 4.5:1 | 7:1 |
-| Muted text on background, on surface, on elevated | 4.5:1 | 7:1 |
-| Accent label on accent (the text on filled buttons) | 3:1 | 4.5:1 |
+| <UiLabel>Text</UiLabel>, <UiLabel>Secondary text</UiLabel>, <UiLabel>Muted text</UiLabel> | 4.5:1 | 7:1 |
+| <UiLabel>Links</UiLabel>, <UiLabel>Tags</UiLabel>, <UiLabel>Success text</UiLabel>, <UiLabel>Warning text</UiLabel>, <UiLabel>Danger text</UiLabel> | 4.5:1 | 7:1 |
+| <UiLabel>Accent label</UiLabel> and <UiLabel>Danger label</UiLabel> (the text on filled buttons) | 4.5:1 | 7:1 |
+| <UiLabel>Field outline</UiLabel> and <UiLabel>Focus ring</UiLabel> | 3:1 | 4.5:1 |
 
-Below AA the badge reads <UiLabel>Fail</UiLabel>, outlined in red. The grades are advice: nothing stops you from keeping a failing colour.
+When a colour you picked would be too faint, the app draws it a little lighter (dark themes) or darker (light themes), just enough to pass, and the row adds <UiLabel>(adjusted)</UiLabel>. Below AA the badge reads <UiLabel>Fail</UiLabel>, outlined in red. The grades are advice: nothing stops you from keeping a failing colour.
 
 ## Reset or delete
 

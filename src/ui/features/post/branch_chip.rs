@@ -41,8 +41,8 @@ pub(super) fn render_branch_chip(post: &Post, theme: &ThemeTokens) -> Option<Div
         .items_center()
         .gap(theme.inline_gap)
         .text_size(theme.font_size_2xs)
-        .text_color(theme.accent_dialectic)
-        .child(Icon::new(LucideIcon::GitBranch).xsmall().text_color(theme.accent_dialectic))
+        .text_color(theme.accent_dialectic_text)
+        .child(Icon::new(LucideIcon::GitBranch).xsmall().text_color(theme.accent_dialectic_text))
         .child(div().min_w_0().truncate().child(text));
     Some(chip)
 }

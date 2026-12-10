@@ -51,7 +51,7 @@ impl ReviewPanel {
         let ideas = Button::new(IDEAS_ID).ghost().xsmall().icon(Icon::new(LucideIcon::WandSparkles)).label(tr("learning.palace.image_ideas")).on_click(cx.listener(move |this, _, _, cx| this.emit_learning(LearningEvent::LocusImage(palace_id.clone(), room_id.clone(), slot), cx)));
         let no_image = Button::new(NO_IMAGE_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("learning.palace.remove_image")).on_click(cx.listener(move |this, _, _, cx| this.change_palace(|p| with_image(p, &image_room, slot, None), cx)));
         let kind = match placement.target { PlacedTarget::Item { .. } => "learning.palace.placed_item", PlacedTarget::Post { .. } => "learning.palace.placed_post" };
-        let cue = (!placement.cue.is_empty()).then(|| div().text_size(theme.font_size_sm).text_color(theme.accent_dialectic).child(t!("learning.palace.cue_is", cue = placement.cue.clone()).to_string()));
+        let cue = (!placement.cue.is_empty()).then(|| div().text_size(theme.font_size_sm).text_color(theme.accent_dialectic_text).child(t!("learning.palace.cue_is", cue = placement.cue.clone()).to_string()));
         let picture = placement.image.clone().map(|path| control_row(theme).child(img(PathBuf::from(path)).size(theme.learning_cue_image_size).rounded(theme.radius_md)).child(no_image));
         div()
             .flex()

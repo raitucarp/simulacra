@@ -43,7 +43,7 @@ impl ImportSheet {
         let theme = &self.theme;
         let close = self.actions.on_close.clone();
         let notes = self.session.loaded.iter().flat_map(|file| file.doc.notes.iter()).map(|note| {
-            div().text_size(theme.font_size_xs).text_color(theme.warning).child(note_text(note))
+            div().text_size(theme.font_size_xs).text_color(theme.warning_text).child(note_text(note))
         });
         let text = div()
             .flex_1()
@@ -99,6 +99,6 @@ impl ImportSheet {
             .flex()
             .flex_col()
             .gap(theme.stack_gap)
-            .child(div().text_size(theme.font_size_sm).text_color(theme.accent_danger).child(t!("import.failed", reason = reason).to_string()))
+            .child(div().text_size(theme.font_size_sm).text_color(theme.accent_danger_text).child(t!("import.failed", reason = reason).to_string()))
     }
 }

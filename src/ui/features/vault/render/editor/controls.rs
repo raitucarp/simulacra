@@ -26,7 +26,7 @@ fn validated_as(field: TextField) -> Option<RecordField> {
 pub fn labelled(label: String, hint: Option<String>, problem: Option<FieldProblem>, control: impl IntoElement, theme: &ThemeTokens) -> Div {
     // A problem takes the hint's place: the two said nearly the same thing one under the other.
     let note = match problem {
-        Some(p) => Some(div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(problem_message(p))),
+        Some(p) => Some(div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(problem_message(p))),
         None => hint.map(|hint| div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(hint)),
     };
     div()

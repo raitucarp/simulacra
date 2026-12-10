@@ -12,6 +12,7 @@ mod binder;
 mod cadence_host; // WS4
 mod consts;
 mod construct;
+mod compose_sources; // the composer suggestion popover
 mod credential_state;
 mod data_host; // sb F2
 mod docs_host; // WS6

@@ -16,5 +16,8 @@ pub const TASK_CARD: &str = "tasks-card";
 /// A chip of the saved view (`saved-chip--<n>`) and its rows (`saved-row-<n>`).
 pub const SAVED_CHIP: &str = "saved-chip-";
 pub const SAVED_ROW: &str = "saved-row";
+/// The suggestion popover of a post editor (`@`, `#`, `[[`) and its rows (`composer-assist-row:<n>`).
+pub const COMPOSER_ASSIST: &str = "composer-assist";
+pub const COMPOSER_ASSIST_ROW: &str = "composer-assist-row";
 /// The composer's More menu.
 pub const COMPOSER_MORE: &str = "modal-more-options-btn";

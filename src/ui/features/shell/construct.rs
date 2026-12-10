@@ -44,7 +44,7 @@ impl AppView {
         let initial_lang = state.preferences().general.language;
         register_render_globals(&state);
         crate::ui::components::persisted_split::init_panel_layouts(state.db.as_ref(), cx);
-        let feed = FeedState::new(&state, window, cx);
+        Self::install_compose_sources(cx); let feed = FeedState::new(&state, window, cx); // the composers' suggestion popover reads the store
         let profile = state.current_profile().cloned();
         let composer_modal = cx.new(|cx| ComposerModalPanel::new(state.theme_tokens.clone(), profile, window, cx));
         let ((graph, graph_subscription), (vault, vault_subscription)) = (GraphState::new(&state, window, cx), VaultHost::new(&state, window, cx));

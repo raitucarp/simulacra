@@ -3,7 +3,7 @@
 
 use super::super::todo_suggest::TodoSuggestView;
 use super::ComposerModalPanel;
-use crate::domain::todo::complete::{complete, suggestions, typing_at, CompletionSources};
+use crate::domain::todo::complete::{complete, suggestions, typing_at, CompletionKind, CompletionSources};
 use gpui_kit::*;
 use std::rc::Rc;
 
@@ -36,7 +36,8 @@ impl ComposerModalPanel {
     /// The suggestions for the word at the cursor of the active draft; `None` when there are none.
     pub(super) fn todo_suggest_view(&self, cx: &mut Context<Self>) -> Option<TodoSuggestView> {
         let input = self.drafts.get(self.active_draft)?.input.read(cx);
-        let typing = typing_at(input.value().as_ref(), input.cursor())?;
+        // `@` is left to the suggestion popover, which offers the same agents.
+        let typing = typing_at(input.value().as_ref(), input.cursor()).filter(|typing| typing.kind != CompletionKind::Delegate)?;
         let today = crate::time::local_now().date();
         let items = suggestions(&typing, &self.todo.sources, today);
         let entity = cx.entity();

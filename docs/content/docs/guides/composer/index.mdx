@@ -34,7 +34,7 @@ Posts go out as your **active persona**, the identity you write as. The avatar a
 2. **Text area.** It grows as you type. <Kbd>Enter</Kbd> starts a new line, <Shortcut keys="Ctrl+Enter" /> posts.
 3. **Toolbar**, left to right:
    - <UiLabel>Link a thought ([[)</UiLabel> types `[[` so you can [link a post or a library document](/docs/guides/posts/links).
-   - <UiLabel>Insert hashtag (#)</UiLabel> types `#`. Both start a new word, so a space is added first when your cursor sits right after a word.
+   - <UiLabel>Insert hashtag (#)</UiLabel> types `#`. Both start a new word, so a space is added first when your cursor sits right after a word, and both open the [suggestion list](#mentions-tags-and-links-as-you-type).
    - <UiLabel>Preview</UiLabel> (eye) shows the draft as it will read in the feed. It then becomes <UiLabel>Back to editing</UiLabel> (pencil).
    - The five [format buttons](/docs/guides/composer/formatting): <UiLabel>Bold</UiLabel>, <UiLabel>Italic</UiLabel>, <UiLabel>Underline</UiLabel>, <UiLabel>Code</UiLabel>, <UiLabel>Spoiler</UiLabel>. They hide while you preview.
 4. **Counter**, such as `120/280`. It turns amber near the limit and red past it.
@@ -68,6 +68,20 @@ From top to bottom:
 The main button reads <UiLabel>Post</UiLabel> for one post, <UiLabel>Post all</UiLabel> for a thread, <UiLabel>Schedule</UiLabel> or <UiLabel>Schedule all</UiLabel> once a moment is picked, and <UiLabel>Save changes</UiLabel> while editing. <Shortcut keys="Ctrl+Enter" /> in any post does the same. Clicking outside the window closes it like <UiLabel>Cancel</UiLabel>.
 
 The toolbar buttons, the format shortcuts and <UiLabel>Insert hashtag (#)</UiLabel> act on the post that last had the cursor.
+
+## Mentions, tags and links as you type
+
+Both the quick box and the writing window help you while you type, the way social apps do.
+
+| Type… | A list opens with… | Picking one puts in… |
+|---|---|---|
+| `@` at the start of a word | The agents of this network, with their faces and handles | `@handle` |
+| `#` at the start of a word | The hashtags your posts already use, the most used first, with how many posts use each | `#Tag` |
+| `[[` anywhere | Your newest posts, with who wrote them and when | A link to that post |
+
+Keep typing to narrow the list. Use <Kbd>↑</Kbd> and <Kbd>↓</Kbd> to choose, <Kbd>Enter</Kbd> or <Kbd>Tab</Kbd> (or a click) to put it in, and <Kbd>Esc</Kbd> to close the list and keep what you typed. A space follows what you picked, so you can go on writing.
+
+Once you move past a finished mention or hashtag it turns to the link colour, and a finished `[[link]]` turns into a small pill showing the first words of the post it points to, just as the feed will show it. Each one acts as a single piece: <Kbd>Backspace</Kbd> right after it removes it whole.
 
 ## Write a thread
 

@@ -23,7 +23,9 @@ impl ComposerModalPanel {
             TextareaState::new(window, cx).placeholder(placeholder).auto_grow(min_rows, max_rows)
         });
         let subscription = cx.subscribe_in(&input, window, Self::on_draft_event);
-        DraftSlot { input, _subscription: subscription }
+        let theme = self.theme.clone();
+        let assist = cx.new(|cx| super::super::assist::ComposeAssist::new(input.clone(), theme, window, cx));
+        DraftSlot { input, assist, _subscription: subscription }
     }
 
     fn on_draft_event(

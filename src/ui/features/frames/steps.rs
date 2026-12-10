@@ -37,7 +37,7 @@ pub enum Connector {
 /// A step's number, filled with the accent while it is the step to work on.
 fn marker(number: usize, here: bool, theme: &ThemeTokens) -> Div {
     let dot = div().flex_none().size(theme.frame_step_marker_size).rounded(theme.radius_full).flex().items_center().justify_center().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD);
-    let dot = if here { dot.bg(theme.accent_brand).text_color(theme.on_accent) } else { dot.bg(theme.bg_elevated).border(theme.border_width_hairline).border_color(theme.border_subtle).text_color(theme.text_muted) };
+    let dot = if here { dot.bg(theme.accent_brand_fill).text_color(theme.on_accent) } else { dot.bg(theme.bg_elevated).border(theme.border_width_hairline).border_color(theme.border_subtle).text_color(theme.text_muted) };
     dot.child(number.to_string())
 }
 

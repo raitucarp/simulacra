@@ -1,7 +1,7 @@
 //! Live WCAG contrast checks of the edited palette and their badges.
 
 use super::consts::{GRADE_AA, GRADE_AAA, RATIO_SUFFIX};
-use crate::theme::color::{contrast_ratio, AAA_TEXT_CONTRAST, AA_TEXT_CONTRAST, AA_UI_CONTRAST};
+use crate::theme::color::{contrast_ratio, AAA_TEXT_CONTRAST, AA_TEXT_CONTRAST};
 use crate::theme::{ThemePalette, ThemeTokens};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, Div, FontWeight, ParentElement, Rgba, Styled};
@@ -44,7 +44,7 @@ fn text_check(fg_role: &'static str, fg: Rgba, bg_role: &'static str, bg: Rgba) 
 }
 
 /// Text and muted text on every surface of the raw palette (what the user picked), plus the
-/// derived accent label on the accent (graded as large text / UI: AA 3.0, AAA 4.5).
+/// derived button label on the derived button fill (graded as text: AA 4.5, AAA 7.0).
 pub fn contrast_checks(palette: &ThemePalette, tokens: &ThemeTokens) -> Vec<ContrastCheck> {
     let c = &palette.colors;
     let surfaces = [("appearance.role_bg", c.bg), ("appearance.role_surface", c.surface), ("appearance.role_elevated", c.elevated)];
@@ -53,13 +53,7 @@ pub fn contrast_checks(palette: &ThemePalette, tokens: &ThemeTokens) -> Vec<Cont
         .iter()
         .flat_map(|&(fg_role, fg)| surfaces.iter().map(move |&(bg_role, bg)| text_check(fg_role, fg, bg_role, bg)))
         .collect();
-    let ratio = contrast_ratio(tokens.on_accent, c.accent);
-    checks.push(ContrastCheck {
-        fg_role: "appearance.role_on_accent",
-        bg_role: "appearance.role_accent",
-        ratio,
-        grade: ContrastGrade::of(ratio, AA_UI_CONTRAST, AA_TEXT_CONTRAST),
-    });
+    checks.push(text_check("appearance.role_on_accent", tokens.on_accent, "appearance.role_accent", tokens.accent_brand_fill));
     checks
 }
 

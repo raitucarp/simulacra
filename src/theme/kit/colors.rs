@@ -1,6 +1,6 @@
 //! Field-by-field mapping of [`ThemeTokens`] onto gpui-component's theme colors.
 
-use crate::theme::color::{mix, readable_on, to_hex, AA_UI_CONTRAST, BLACK, TRANSPARENT, WHITE};
+use crate::theme::color::{contrast_ratio, mix, readable_on, to_hex, AA_UI_CONTRAST, BLACK, TRANSPARENT, WHITE};
 use crate::theme::ThemeTokens;
 use gpui_kit::component::ThemeConfigColors;
 use gpui_kit::{Rgba, SharedString};
@@ -34,6 +34,13 @@ fn fill(color: Rgba, foreground: Rgba, t: &ThemeTokens) -> Fill {
     }
 }
 
+/// A labelled button (primary, danger): hovered and pressed fills move away from the label (toward
+/// whichever of the page and the text contrasts more with it), so they never lose contrast.
+fn button_fill(color: Rgba, label: Rgba, t: &ThemeTokens) -> Fill {
+    let away = if contrast_ratio(label, t.text_primary) > contrast_ratio(label, t.bg_app) { t.text_primary } else { t.bg_app };
+    Fill { base: hex(color), foreground: hex(label), hover: hex(mix(color, away, HOVER_MIX)), active: hex(mix(color, away, ACTIVE_MIX)) }
+}
+
 fn status_fill(color: Rgba, t: &ThemeTokens) -> Fill {
     fill(color, readable_on(color, WHITE, BLACK, AA_UI_CONTRAST), t)
 }
@@ -59,11 +66,15 @@ pub(super) fn apply_base(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     c.status_bar_border = hex(t.border);
 }
 
-/// Primary (accent), secondary and ghost/default button colors plus menu highlights.
+/// Primary (accent), secondary and ghost/default button colors plus menu highlights; the filled
+/// primary button takes the contrast-safe brand fill.
 pub(super) fn apply_buttons(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     let primary = fill(t.accent_brand, t.on_accent, t);
     (c.primary, c.primary_foreground, c.primary_hover, c.primary_active) =
         (primary.base, primary.foreground, primary.hover, primary.active);
+    let button = button_fill(t.accent_brand_fill, t.on_accent, t);
+    (c.button_primary, c.button_primary_foreground, c.button_primary_hover, c.button_primary_active) =
+        (button.base, button.foreground, button.hover, button.active);
     let secondary = fill(t.bg_elevated, t.text_primary, t);
     (c.secondary, c.secondary_foreground, c.secondary_hover, c.secondary_active) =
         (secondary.base, secondary.foreground, secondary.hover, secondary.active);
@@ -75,11 +86,15 @@ pub(super) fn apply_buttons(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     c.accent_foreground = hex(t.text_primary);
 }
 
-/// Danger, success, warning and info fills with readable foregrounds.
+/// Danger, success, warning and info fills with readable foregrounds; the filled danger button
+/// takes the contrast-safe danger fill.
 pub(super) fn apply_statuses(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     let danger = fill(t.accent_danger, t.on_danger, t);
     (c.danger, c.danger_foreground, c.danger_hover, c.danger_active) =
         (danger.base, danger.foreground, danger.hover, danger.active);
+    let button = button_fill(t.accent_danger_fill, t.on_danger, t); // a solid fill, not the kit's faint tint with red text
+    (c.button_danger, c.button_danger_foreground, c.button_danger_hover, c.button_danger_active) =
+        (button.base, button.foreground, button.hover, button.active);
     let success = status_fill(t.accent_success, t);
     (c.success, c.success_foreground, c.success_hover, c.success_active) =
         (success.base, success.foreground, success.hover, success.active);
@@ -103,7 +118,7 @@ pub(super) fn apply_surfaces(c: &mut ThemeConfigColors, t: &ThemeTokens) {
     (c.table_head_foreground, c.table_row_border) = (hex(t.text_muted), hex(t.border_subtle));
     (c.sidebar, c.sidebar_foreground, c.sidebar_border) = (hex(t.bg_sidebar), hex(t.text_primary), hex(t.border));
     (c.sidebar_accent, c.sidebar_accent_foreground) = (highlight, hex(t.text_primary));
-    (c.sidebar_primary, c.sidebar_primary_foreground) = (hex(t.accent_brand), hex(t.on_accent));
+    (c.sidebar_primary, c.sidebar_primary_foreground) = (hex(t.accent_brand_fill), hex(t.on_accent));
     (c.tab_bar, c.tab, c.tab_active) = (hex(t.bg_card), hex(TRANSPARENT), hex(t.bg_elevated));
     (c.tab_foreground, c.tab_active_foreground) = (hex(t.text_muted), hex(t.text_primary));
     (c.scrollbar, c.scrollbar_thumb, c.scrollbar_thumb_hover) =

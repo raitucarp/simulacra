@@ -15,6 +15,11 @@ use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
 
+/// Most title lines a card shows far out (title only) and at a glance (summary); close in, the
+/// title wraps as far as the card's height allows.
+const FAR_TITLE_LINES: usize = 2;
+const SUMMARY_TITLE_LINES: usize = 3;
+
 /// How a card is drawn this frame.
 struct CardLook<'a> {
     item: &'a CanvasItem,
@@ -46,9 +51,19 @@ fn byline(info: &CardInfo, theme: &ThemeTokens) -> Div {
     div().flex().items_center().gap(theme.inline_gap).children(avatar).child(name).children(badge)
 }
 
+/// How many lines the title wraps to: as many as fit the card under the byline (at least one),
+/// capped by the level of detail.
+fn title_lines(look: &CardLook<'_>, theme: &ThemeTokens) -> usize {
+    let cap = match look.detail { Detail::Full => usize::MAX, Detail::Summary => SUMMARY_TITLE_LINES, _ => FAR_TITLE_LINES };
+    let line = theme.font_size_sm.as_f32() * theme.line_height_body;
+    let byline = if look.detail.shows_byline() { theme.avatar_size_sm.as_f32() + theme.spacing_xs.as_f32() } else { 0.0 };
+    let room = look.rect.3 - theme.spacing_sm.as_f32() * 2.0 - byline;
+    ((room / line).floor().max(1.0) as usize).min(cap)
+}
+
 fn content(look: &CardLook<'_>, theme: &ThemeTokens) -> Div {
     let Some(info) = look.info.filter(|_| look.detail.shows_text()) else { return div() };
-    let title = div().truncate().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(info.title.clone());
+    let title = div().line_height(relative(theme.line_height_body)).line_clamp(title_lines(look, theme)).text_ellipsis().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(info.title.clone());
     let body = match look.detail.body_lines() {
         Some(0) => None,
         Some(lines) => Some(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).line_clamp(lines).child(info.body.clone())),

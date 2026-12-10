@@ -25,7 +25,7 @@ theme_tokens! {
         accent_brand_text, // The brand accent as text or icon: readable on every surface, selected (brand-tinted) ones included
         accent_user, accent_alt, accent_agent, accent_brand, accent_dialectic, accent_success, // Accents & Semantic Indicators
         accent_danger, warning, info, selection,
-        on_accent, on_danger, on_overlay, // Readable foregrounds on filled accent, danger and scrim surfaces
+        accent_brand_fill, accent_danger_fill, on_accent, on_danger, on_overlay, // Brand and danger button fills (the accents nudged until their labels read at 4.5:1), the labels on them, and the foreground on scrims
         pressed_bg, input_bg, scrollbar, scrollbar_hover, overlay, shadow, // Interaction overlays, inputs, scrollbars, modal overlays and drop shadows
         bg_window_control_hover, bg_window_control_close_hover, bg_transparent, bg_tab_active, // Window Controls & Modal Interactivity
         bg_scrim,

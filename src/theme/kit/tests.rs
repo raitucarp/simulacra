@@ -1,5 +1,5 @@
 use super::*;
-use crate::theme::color::to_hex;
+use crate::theme::color::{contrast_ratio, parse_hex, to_hex, AA_TEXT_CONTRAST};
 use crate::theme::derive::{derive_default_tokens, derive_tokens, Density, RadiusScale, TypeScale};
 use crate::theme::registry::ThemeRegistry;
 use gpui_kit::component::try_parse_color;
@@ -47,6 +47,24 @@ fn every_preset_applies_to_a_kit_theme_without_a_window() {
         assert_eq!(theme.background, hsla(tokens.bg_app), "{}", palette.id);
         assert_eq!(theme.foreground, hsla(tokens.text_primary), "{}", palette.id);
         assert_eq!(theme.popover, hsla(tokens.bg_elevated), "{}", palette.id);
+    }
+}
+
+#[test]
+fn filled_button_labels_read_at_text_contrast_idle_hovered_and_pressed() {
+    let color = |value: &Option<SharedString>| value.as_deref().and_then(parse_hex).expect("a hex color");
+    for palette in ThemeRegistry::global().all() {
+        let c = kit_theme_config(&derive_default_tokens(palette)).colors;
+        let buttons = [
+            ("primary", &c.button_primary_foreground, [&c.button_primary, &c.button_primary_hover, &c.button_primary_active]),
+            ("danger", &c.button_danger_foreground, [&c.button_danger, &c.button_danger_hover, &c.button_danger_active]),
+        ];
+        for (name, label, fills) in buttons {
+            for (state, fill) in ["idle", "hover", "active"].into_iter().zip(fills) {
+                let ratio = contrast_ratio(color(label), color(fill));
+                assert!(ratio >= AA_TEXT_CONTRAST, "{}: {name} {state} label = {ratio:.2}", palette.id);
+            }
+        }
     }
 }
 

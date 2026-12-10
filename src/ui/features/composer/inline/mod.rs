@@ -6,6 +6,7 @@ mod layout;
 mod preview;
 mod render;
 
+use super::assist::ComposeAssist;
 use super::keys::{SubmitPostDraft, INPUT_KEY_CONTEXT, SUBMIT_BINDING_CMD, SUBMIT_BINDING_CTRL};
 use super::messages::thread_problem_message;
 use crate::domain::{first_thread_problem, Profile};
@@ -22,6 +23,8 @@ pub type SubmitPostCallback =
 pub struct PostComposerView {
     profile: Option<Profile>,
     composer_input: Entity<TextareaState>,
+    /// Live tokens and the `@` / `#` / `[[` suggestion popover of the draft.
+    assist: Entity<ComposeAssist>,
     theme: ThemeTokens,
     /// Trimmed character count of the draft.
     draft_length: usize,
@@ -48,9 +51,11 @@ impl PostComposerView {
             KeyBinding::new(SUBMIT_BINDING_CMD, SubmitPostDraft, Some(INPUT_KEY_CONTEXT)),
         ]);
         let sub = cx.subscribe_in(&composer_input, window, Self::on_input_event);
+        let assist = cx.new(|cx| ComposeAssist::new(composer_input.clone(), theme.clone(), window, cx));
         Self {
             profile,
             composer_input,
+            assist,
             theme,
             draft_length: initial_len,
             error: None,
@@ -116,6 +121,7 @@ impl PostComposerView {
     pub fn set_theme(&mut self, theme: &ThemeTokens, cx: &mut Context<Self>) {
         if &self.theme != theme {
             self.theme = theme.clone();
+            self.assist.update(cx, |assist, cx| assist.set_theme(theme, cx));
             cx.notify();
         }
     }

@@ -58,7 +58,7 @@ struct ComposerImage {
 
 /// One post editor of the thread, with the subscription that keeps the panel in sync.
 struct DraftSlot {
-    input: Entity<TextareaState>,
+    input: Entity<TextareaState>, assist: Entity<super::assist::ComposeAssist>, // live tokens and the `@` / `#` / `[[` suggestion popover of this post
     _subscription: Subscription,
 }
 

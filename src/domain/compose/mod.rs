@@ -10,6 +10,7 @@
 //!   attaches to the nearest shallower line.
 //! - `\r\n` line endings are handled; text is trimmed of surrounding whitespace.
 
+pub mod assist; // live syntax: the token at the caret, finished tokens, ranked suggestions
 mod lines;
 mod outline; // T2: the preview of the split
 mod split_line; // T3: "split this line"

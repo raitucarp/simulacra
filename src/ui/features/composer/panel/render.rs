@@ -106,7 +106,7 @@ impl Render for ComposerModalPanel {
             .map(|slot| {
                 let text = slot.input.read(cx).value().to_string();
                 let length = crate::domain::post::visible_text_len(&text);
-                DraftEditor { input: slot.input.clone(), length, text }
+                DraftEditor { input: slot.input.clone(), assist: slot.assist.clone(), length, text }
             })
             .collect();
         ComposerModalView {

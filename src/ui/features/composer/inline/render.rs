@@ -1,5 +1,6 @@
 //! Render implementation of the isolated inline composer view.
 
+use super::super::assist::{assist_keys, assist_token};
 use super::super::avatar::composer_avatar;
 use super::super::consts::{
     HASHTAG_TOKEN, INLINE_FALLBACK_INITIAL, INLINE_TEXTAREA_WRAPPER_ID, INSERT_LINK_BTN_ID,
@@ -70,7 +71,8 @@ impl PostComposerView {
 
     /// Textarea wrapper that submits on the action binding or a Ctrl/Cmd+Enter keystroke.
     pub(super) fn textarea(&self, cx: &mut Context<Self>) -> Stateful<Div> {
-        handle_format_actions(div().id(INLINE_TEXTAREA_WRAPPER_ID), &self.composer_input)
+        let wrapper = handle_format_actions(div().id(INLINE_TEXTAREA_WRAPPER_ID), &self.composer_input);
+        assist_keys(wrapper, &self.assist)
             .w_full()
             .on_action(cx.listener(|this, _: &SubmitPostDraft, window, cx| {
                 this.submit(window, cx);
@@ -82,7 +84,8 @@ impl PostComposerView {
                     this.submit(window, cx);
                 }
             }))
-            .child(Textarea::new(&self.composer_input).bordered(false).context_menu(super::super::text_menu::composer_text_menu(&self.composer_input)))
+            .child(Textarea::new(&self.composer_input).bordered(false).token(assist_token(&self.theme)).context_menu(super::super::text_menu::composer_text_menu(&self.composer_input)))
+            .child(self.assist.clone())
     }
 }
 

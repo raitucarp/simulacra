@@ -40,7 +40,7 @@ pub enum ComposerModalMode {
 /// One post editor of the thread with its current (trimmed) character count.
 #[derive(Clone)]
 pub struct DraftEditor {
-    pub input: Entity<TextareaState>,
+    pub input: Entity<TextareaState>, pub assist: Entity<super::assist::ComposeAssist>, // live tokens and the suggestion popover of this post
     pub length: usize,
     /// The draft text (what the preview renders).
     pub text: String,

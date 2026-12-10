@@ -22,6 +22,9 @@ impl ComposerModalPanel {
     pub fn set_theme(&mut self, theme: &ThemeTokens, cx: &mut Context<Self>) {
         if &self.theme != theme {
             self.theme = theme.clone();
+            for slot in &self.drafts {
+                slot.assist.update(cx, |assist, cx| assist.set_theme(theme, cx));
+            }
             cx.notify();
         }
     }

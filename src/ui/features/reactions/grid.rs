@@ -6,6 +6,7 @@ use super::{send, PickerTab, ReactionAction, ReactionEvent};
 use crate::domain::emoji::{group_emoji, SkinTone};
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::scroll::ScrollableElement;
@@ -34,7 +35,7 @@ fn cell(index: usize, post: &PostId, glyph: &str, on_event: &ReactionAction, the
         .cursor_pointer()
         .text_size(theme.font_size_lg)
         .hover(move |style| style.bg(hover))
-        .on_click(move |_, window, cx| pick(window, cx))
+        .pressable(theme, glyph.to_string(), std::rc::Rc::new(pick))
         .child(glyph.to_string())
 }
 

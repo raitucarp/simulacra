@@ -1,6 +1,7 @@
 //! The title bar's appearance toggle: a sun, moon or sun-and-moon icon cycling Dark, Light
 //! and System.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::TitleBarAction;
 use crate::theme::AppearanceMode;
@@ -38,6 +39,6 @@ pub(super) fn render_appearance_toggle(mode: AppearanceMode, on_cycle: TitleBarA
         .ghost()
         .compact()
         .icon(Icon::new(mode_icon(mode)))
-        .tooltip(t!("appearance.toggle_tooltip", current = current, next = next).to_string())
+        .named(t!("appearance.toggle_tooltip", current = current, next = next).to_string())
         .on_click(move |_, window, cx| on_cycle(window, cx))
 }

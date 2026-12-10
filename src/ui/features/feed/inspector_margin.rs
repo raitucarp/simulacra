@@ -2,6 +2,7 @@
 //! the order of those passages, each with the words it answers and its own opening words; a
 //! click focuses the reply. A locked post's notes show only the placeholder.
 
+use crate::ui::components::KeyboardStop;
 use super::inspector::InspectorContext;
 use crate::domain::post::anchor::AnchorPlace;
 use crate::domain::Post;
@@ -36,6 +37,7 @@ fn render_note(ctx: &InspectorContext<'_>, note: &MarginNote) -> Stateful<Div> {
     let reply = ctx.state.get_post(&note.reply);
     let author = reply.map(|reply| ctx.state.author_of(reply).name.clone()).unwrap_or_default();
     let excerpt = ctx.state.resolve_wikilink_fast(note.reply.as_str());
+    let spoken = format!("{author}: {excerpt}");
     let quote_colour = if note.place == AnchorPlace::Gone { theme.border_subtle } else { theme.accent_dialectic };
     let quote = div().pl(theme.spacing_xs).border_l(theme.border_width_threadline).border_color(quote_colour).italic().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(t!("post.margin.quote", quote = note.quote.clone()).to_string());
     let changed = (note.place == AnchorPlace::Gone).then(|| div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(t!("post.margin.changed").to_string()));
@@ -48,7 +50,7 @@ fn render_note(ctx: &InspectorContext<'_>, note: &MarginNote) -> Stateful<Div> {
         .bg(theme.bg_callout)
         .cursor_pointer()
         .hover(move |row| row.bg(hover))
-        .on_click(move |_, window, cx| on_select(id.clone(), window, cx))
+        .pressable(theme, spoken, std::rc::Rc::new(move |window, cx| on_select(id.clone(), window, cx)))
         .flex()
         .flex_col()
         .gap(theme.spacing_3xs)

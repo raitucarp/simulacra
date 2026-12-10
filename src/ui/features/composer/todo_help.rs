@@ -2,6 +2,7 @@
 //! each piece of a to-do is typed (boxes, nesting, due, repeat, priority, context, estimate,
 //! delegate) next to what it does.
 
+use crate::ui::components::NamedButton;
 use crate::domain::todo::syntax::{SyntaxRow, SyntaxTopic, SYNTAX_ROWS};
 use crate::theme::ThemeTokens;
 use crate::ui::features::data::tr;
@@ -34,7 +35,7 @@ pub(super) fn todo_help_button(open: bool, on_toggle: TodoHelpToggle) -> Button 
         .small()
         .selected(open)
         .icon(Icon::new(LucideIcon::ListChecks))
-        .tooltip(t!("todo.help.open").to_string())
+        .named(t!("todo.help.open").to_string())
         .on_click(move |_, window, cx| on_toggle(window, cx))
 }
 

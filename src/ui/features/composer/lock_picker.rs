@@ -2,6 +2,7 @@
 //! typed twice, with the strength meter and its tip, and the plain warning that a forgotten
 //! password cannot be recovered. Every post of the thread is sealed with it.
 
+use crate::ui::components::NamedButton;
 use super::modal::ModalActionCallback;
 use crate::domain::data::snapshot::Strength;
 use crate::domain::post::lock::{LockProblem, MIN_LOCK_PASSWORD_CHARS};
@@ -43,7 +44,7 @@ pub(super) fn lock_button(open: bool, on_toggle: ModalActionCallback) -> Button 
         .small()
         .selected(open)
         .icon(Icon::new(LucideIcon::LockKeyhole))
-        .tooltip(t!("composer.lock.button").to_string())
+        .named(t!("composer.lock.button").to_string())
         .on_click(move |_, window, cx| on_toggle(window, cx))
 }
 

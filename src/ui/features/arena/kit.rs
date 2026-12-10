@@ -1,6 +1,7 @@
 //! Building blocks of the Arena page and the profile's Beliefs tab: cards, titles, captions,
 //! framed text fields, buttons, side badges and value bars.
 
+use crate::ui::components::NamedButton;
 use crate::domain::arena::debate::Side;
 use crate::theme::ThemeTokens;
 use crate::ui::components::{meta_badge, BadgeColors};
@@ -90,7 +91,7 @@ pub fn ghost_button(id: impl Into<ElementId>, icon: LucideIcon, label: String) -
 
 /// An icon-only ghost button with a tooltip.
 pub fn icon_button(id: impl Into<ElementId>, icon: LucideIcon, tooltip: String) -> Button {
-    Button::new(id).small().ghost().icon(Icon::new(icon)).tooltip(tooltip)
+    Button::new(id).small().ghost().icon(Icon::new(icon)).named(tooltip)
 }
 
 /// The accent of a side: brand for, dialectic gold against, muted when open.

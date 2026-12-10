@@ -4,6 +4,7 @@
 use super::model::{ConceptHits, SheetEvent};
 use super::sheet::SheetAction;
 use crate::state::semantic::SemanticHit;
+use crate::ui::components::KeyboardStop;
 use crate::theme::ThemeTokens;
 use crate::ui::features::semantic::{hit_icon, render_scored_row};
 use gpui_kit::*;
@@ -32,6 +33,6 @@ fn section(id: &'static str, title: String, empty: String, hits: &[SemanticHit],
 fn row(index: usize, hit: &SemanticHit, on_event: SheetAction, theme: &ThemeTokens) -> AnyElement {
     let target = hit.target.clone();
     render_scored_row(index, hit_icon(&hit.target), &hit.title, &hit.detail, &hit.excerpt, hit.score, false, theme)
-        .on_click(move |_, window, cx| on_event(SheetEvent::OpenHit(target.clone()), window, cx))
+        .pressable(theme, hit.title.clone(), std::rc::Rc::new(move |window, cx| on_event(SheetEvent::OpenHit(target.clone()), window, cx)))
         .into_any_element()
 }

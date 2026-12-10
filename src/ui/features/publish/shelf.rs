@@ -1,6 +1,7 @@
 //! The Shelf: posts to pick from a collection, a search, a tag or a thread. Each post adds
 //! with its + or drags onto the chain; a collection's posts drag in as one block.
 
+use crate::ui::components::NamedButton;
 use super::{send, ChainEvent, PublishAction, PublishEvent, ShelfRow, ShelfSource, ShelfView};
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
@@ -67,7 +68,7 @@ fn row(item: &ShelfRow, on_event: &PublishAction, theme: &ThemeTokens) -> impl I
     let meta = div().text_size(theme.font_size_2xs).text_color(theme.text_muted).truncate().child(item.meta.clone());
     let add = send(on_event, PublishEvent::Chain(ChainEvent::Add(item.id.clone())));
     let icon = if item.added { LucideIcon::Check } else { LucideIcon::Plus };
-    let button = Button::new(SharedString::from(format!("publish-shelf-add-{}", item.id))).ghost().small().icon(icon.icon()).disabled(item.added).tooltip(t!("publish.shelf.add").to_string()).on_click(move |_, window, cx| add(window, cx));
+    let button = Button::new(SharedString::from(format!("publish-shelf-add-{}", item.id))).ghost().small().icon(icon.icon()).disabled(item.added).named(t!("publish.shelf.add").to_string()).on_click(move |_, window, cx| add(window, cx));
     let words = div().flex_1().min_w_0().flex().flex_col().child(title).child(meta);
     let body = div().id(dev_ids::item(dev_ids::PUBLISH_SHELF_ROW, item.id.as_str())).w_full().px(theme.spacing_sm).py(theme.spacing_xs).rounded(theme.radius_sm).hover(|s| s.bg(theme.hover_bg)).flex().items_center().gap(theme.inline_gap).child(LucideIcon::GripVertical.icon().size(theme.icon_size_sm).text_color(theme.text_muted)).child(words).child(button);
     let dragged = DraggedPost { post: Some(item.id.clone()), title: item.title.clone(), theme: theme.clone() };

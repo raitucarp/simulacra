@@ -3,12 +3,13 @@
 use super::consts::{LOAD_MORE_BUTTON_ID, LOAD_MORE_CONTAINER_ID};
 use super::params::LoadMoreCallback;
 use crate::theme::ThemeTokens;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{
     div, AnyElement, Div, FontWeight, InteractiveElement, IntoElement, ParentElement, Stateful,
-    StatefulInteractiveElement, Styled,
+    Styled,
 };
 use crate::i18n::t_count;
 use rust_i18n::t;
@@ -56,7 +57,7 @@ fn render_load_more_button(
         .border_color(theme.border_subtle)
         .hover(move |s| s.bg(hover_bg).border_color(hover_border))
         .cursor_pointer()
-        .when_some(on_load_more, |this, cb| this.on_click(move |_, window, cx| cb(window, cx)))
+        .when_some(on_load_more, |this, cb| this.pressable(theme, t_count("feed.show_more", remaining), Rc::new(move |window, cx| cb(window, cx))))
         .flex()
         .items_center()
         .gap(theme.spacing_sm)

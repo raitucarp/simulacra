@@ -2,6 +2,7 @@
 //! lanes on the left, then what it is (current, original, earlier), its number and when it
 //! was replaced.
 
+use crate::ui::components::NamedButton;
 use super::events::{DataAction, DataEvent};
 use super::history::HistorySheet;
 use super::sheet::heading;
@@ -42,10 +43,10 @@ fn compare_button(index: usize, compared: bool, on_event: &DataAction) -> Button
     let on_event = on_event.clone();
     Button::new(SharedString::from(format!("{B_ID_PREFIX}{index}")))
         .ghost()
-        .xsmall()
+        .small()
         .selected(compared)
         .icon(Icon::new(LucideIcon::GitCompareArrows))
-        .tooltip(tr("data.history.compare_with"))
+        .named(tr("data.history.compare_with"))
         .on_click(move |_, window, cx| on_event(DataEvent::CompareWith(index), window, cx))
 }
 

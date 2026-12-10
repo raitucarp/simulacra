@@ -2,7 +2,7 @@
 //! static swatch row.
 
 use crate::theme::ThemeTokens;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use std::rc::Rc;

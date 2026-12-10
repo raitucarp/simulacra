@@ -1,6 +1,7 @@
 //! One shelf row: the grip to drag it, the item's kind, title and byline, its note (or the
 //! note editor), and open / remove. Bookmarks have neither grip nor note.
 
+use crate::ui::components::NamedButton;
 use super::super::events::{DataAction, DataEvent};
 use super::super::text::tr;
 use super::{SavedItemView, SavedView};
@@ -80,8 +81,8 @@ pub(super) fn item_row(view: &SavedView, index: usize, item: &SavedItemView, on_
         .child(div().truncate().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(item.subtitle.clone()))
         .children(view.reorderable.then(|| note_block(view, index, item, on_event, theme)));
     let actions = div().flex_none().flex().gap(theme.spacing_2xs)
-        .child(Button::new((OPEN_ID, index)).ghost().xsmall().icon(Icon::new(LucideIcon::ExternalLink)).tooltip(tr("data.saved.open")).on_click(send(on_event, DataEvent::OpenItem(item.item.clone()))))
-        .child(Button::new((REMOVE_ID, index)).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("data.saved.remove")).on_click(send(on_event, DataEvent::RemoveItem(item.item.clone()))));
+        .child(Button::new((OPEN_ID, index)).ghost().small().icon(Icon::new(LucideIcon::ExternalLink)).named(tr("data.saved.open")).on_click(send(on_event, DataEvent::OpenItem(item.item.clone()))))
+        .child(Button::new((REMOVE_ID, index)).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("data.saved.remove")).on_click(send(on_event, DataEvent::RemoveItem(item.item.clone()))));
     let row = div()
         .id((ROW_ID, index))
         .w_full()

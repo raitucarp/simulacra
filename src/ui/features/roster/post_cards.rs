@@ -2,6 +2,8 @@
 //! symbol or the author's portrait, when it was written, its text with marks and to-dos),
 //! a click opening it in the timeline. A locked post shows only its placeholder.
 
+use crate::ui::components::keyboard_stop::spoken_excerpt;
+use crate::ui::components::KeyboardStop;
 use super::recommended::OpenPostCallback;
 use crate::domain::{Post, Profile};
 use crate::state::AppState;
@@ -39,7 +41,7 @@ fn card(post: &Post, profile: &Profile, state: &AppState, on_open: &OpenPostCall
         .border_color(theme.border_subtle)
         .cursor_pointer()
         .hover(move |card| card.bg(hover))
-        .on_click(move |_, window, cx| on_open(id.clone(), window, cx))
+        .pressable(theme, spoken_excerpt(&post.content), std::rc::Rc::new(move |window, cx| on_open(id.clone(), window, cx)))
         .child(head)
         .child(body(post, state, theme))
 }

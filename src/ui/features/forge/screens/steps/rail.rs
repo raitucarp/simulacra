@@ -6,7 +6,7 @@ use crate::theme::ThemeTokens;
 use crate::ui::features::forge::logic::{rail_items, RailItem, RailStatus};
 use crate::ui::features::forge::text::tr;
 use crate::ui::features::forge::view::{ForgeHandle, ForgeView};
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::Illustration;
 use gpui_kit::component::scroll::ScrollableElement;

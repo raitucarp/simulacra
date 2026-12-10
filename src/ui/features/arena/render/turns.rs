@@ -13,10 +13,10 @@ use gpui_kit::*;
 use rust_i18n::t;
 
 impl ArenaPanel {
-    fn render_turn(&self, turn: &Turn) -> Div {
+    fn render_turn(&self, index: usize, turn: &Turn) -> Div {
         let theme = &self.theme;
         let slot = &turn.slot;
-        let speaker = div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(self.data.agent_name(&slot.speaker));
+        let speaker = self.person(format_args!("turn-{index}"), &slot.speaker, self.speaker_style());
         let role = if slot.round == 0 { role_label(slot.role) } else { format!("{} · {}", role_label(slot.role), t!("arena.debate.round", round = slot.round)) };
         let head = div()
             .flex()
@@ -47,7 +47,7 @@ impl ArenaPanel {
         let empty = (debate.turns.is_empty() && speaking.is_none()).then(|| art_note(Illustration::spot(SpotKey::Debate), tr("arena.debate.no_turns"), theme));
         surface(theme)
             .child(block_title(LucideIcon::MessageSquare, theme.text_secondary, tr("arena.debate.transcript"), theme))
-            .children(debate.turns.iter().map(|turn| self.render_turn(turn)))
+            .children(debate.turns.iter().enumerate().map(|(index, turn)| self.render_turn(index, turn)))
             .children(speaking.map(|line| caption(line, theme).italic()))
             .children(empty)
     }

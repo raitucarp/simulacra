@@ -1,6 +1,7 @@
 //! The post card's menu (M1): the ghost "…" button that opens it, the right-click menu on the
 //! card that shows the same spec, and Delete with its confirmation.
 
+use crate::ui::components::NamedButton;
 use super::super::consts::OVERFLOW_BTN_ID_PREFIX;
 use super::handlers::{PostAction, PostCardHandlers};
 use super::post_menu::{post_menu_spec, PostMenuSource};
@@ -18,9 +19,9 @@ pub(crate) fn render_overflow_menu(post: &Post, handlers: &PostCardHandlers) -> 
     let source = PostMenuSource::of(post, handlers);
     Button::new(format!("{OVERFLOW_BTN_ID_PREFIX}{}", post.id))
         .ghost()
-        .xsmall()
+        .small()
         .icon(Icon::new(LucideIcon::Ellipsis))
-        .tooltip(t!("post.menu_tooltip").to_string())
+        .named(t!("post.menu_tooltip").to_string())
         .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &post_menu_spec(&source), window, cx))
 }
 

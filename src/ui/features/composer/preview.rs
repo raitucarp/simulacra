@@ -1,6 +1,7 @@
 //! Composer preview: a draft rendered by the feed's own body renderer (marks, spoilers,
 //! code blocks, links), and the button that switches between editing and previewing.
 
+use crate::ui::components::NamedButton;
 use crate::domain::Post;
 use crate::theme::ThemeTokens;
 use crate::ui::features::post::render_post_body;
@@ -34,7 +35,7 @@ pub(super) fn preview_button(scope: &'static str, previewing: bool, on_toggle: P
         .small()
         .selected(previewing)
         .icon(Icon::new(icon))
-        .tooltip(tooltip.to_string())
+        .named(tooltip.to_string())
         .on_click(move |_, window, cx| on_toggle(window, cx))
 }
 

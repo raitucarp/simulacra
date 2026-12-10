@@ -1,6 +1,7 @@
 //! "My rules": each rule as its sentence, with a switch, when it last ran and how often (a
 //! click shows its own runs under it), and a menu to edit, quote, file or delete it.
 
+use crate::ui::components::NamedButton;
 use super::{send, RulesAction, RulesEvent, RulesView, RunRow};
 use crate::domain::document::CollectionId;
 use crate::domain::PostId;
@@ -47,13 +48,13 @@ fn status_line(row: &RuleRow) -> String {
 fn rule_card(row: &RuleRow, collections: &[(CollectionId, String)], on_event: &RulesAction, theme: &ThemeTokens) -> impl IntoElement {
     let id = dev_ids::item(dev_ids::RULE_CARD, row.id.as_str());
     let toggle = send(on_event, RulesEvent::Toggle(row.id.clone()));
-    let switch = Switch::new(SharedString::from(format!("rule-switch-{}", row.id))).checked(row.enabled).small().on_click(move |_, window, cx| toggle(window, cx));
+    let switch = Switch::new(SharedString::from(format!("rule-switch-{}", row.id))).checked(row.enabled).small().accessibility_label(t!("a11y.rule_on").to_string()).on_click(move |_, window, cx| toggle(window, cx));
     let tone = if row.enabled { theme.text_primary } else { theme.text_muted };
     let sentence = div().flex_1().min_w_0().text_size(theme.font_size_sm).text_color(tone).child(row.sentence.clone());
     let watched = row.watched.as_ref().map(|first| div().text_size(theme.font_size_xs).text_color(theme.text_muted).truncate().child(t!("rules.on_post", post = first).to_string()));
     let status = super::rule_runs::runs_toggle(row, status_line(row), on_event, theme);
     let edit = send(on_event, RulesEvent::Edit(row.id.clone()));
-    let edit = Button::new(SharedString::from(format!("rule-edit-{}", row.id))).ghost().small().icon(LucideIcon::Pencil.icon()).on_click(move |_, window, cx| edit(window, cx));
+    let edit = Button::new(SharedString::from(format!("rule-edit-{}", row.id))).ghost().small().icon(LucideIcon::Pencil.icon()).named(t!("a11y.edit").to_string()).on_click(move |_, window, cx| edit(window, cx));
     let top = div().flex().items_start().gap(theme.control_gap).child(div().pt(theme.spacing_3xs).child(gpui_kit::component::Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_brand))).child(sentence).child(edit).child(switch);
     let body = div().flex().flex_col().gap(theme.spacing_3xs).child(top).children(watched).child(status).children(super::rule_runs::render_rule_runs(row, on_event, theme));
     let menu = super::rule_menu::rule_menu(row, collections, on_event);

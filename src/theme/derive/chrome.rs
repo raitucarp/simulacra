@@ -26,6 +26,8 @@ pub(super) fn apply_chrome_layout(t: &mut ThemeTokens) {
         avatar_initial_small_max: px(24.0), avatar_initial_medium_max: px(36.0),
         // Status and legend dots, and the round dismiss button of a filter chip
         dot_size_xs: px(4.0), dot_size_sm: px(8.0), chip_dismiss_size: px(16.0),
+        // WCAG 2.5.8: the smallest side of anything pressable (fixed: density never shrinks it)
+        hit_target_min: px(24.0),
     });
 }
 

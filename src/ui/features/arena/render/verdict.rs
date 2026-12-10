@@ -19,7 +19,7 @@ impl ArenaPanel {
             .flex_wrap()
             .items_center()
             .gap(theme.inline_gap)
-            .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).child(self.data.agent_name(&score.agent)))
+            .child(self.person(format_args!("score-{}-{}", debate.id, score.agent), &score.agent, self.speaker_style()))
             .children(side.filter(|side| *side != Side::Open).map(|side| side_badge(side, side_label(side), theme)))
             .child(caption(total, theme));
         let rows = Criterion::ALL.iter().map(|criterion| {
@@ -37,7 +37,7 @@ impl ArenaPanel {
         let theme = &self.theme;
         let judge = match &verdict.judged_by {
             Judge::GlobalModel => tr("arena.debate.judge_global"),
-            Judge::Agent(agent) => self.data.agent_name(agent),
+            Judge::Agent(agent) => self.data.agent_name(agent), // inside a sentence: plain text
         };
         let leading = match verdict.leading_side(&debate.setup) {
             Some(side) => t!("arena.verdict.leads", side = side_label(side)).to_string(),

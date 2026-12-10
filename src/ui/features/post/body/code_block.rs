@@ -1,6 +1,7 @@
 //! The code block card: a header with the language label and a copy button, over the code
 //! in the mono face, one row per line, syntax-colored from the theme's `code_*` tokens.
 
+use crate::ui::components::NamedButton;
 use crate::domain::post::highlight::{highlight_lines, CodeHighlight, CodeStyle};
 use crate::theme::ThemeTokens;
 use super::code_run::RunButton;
@@ -92,9 +93,9 @@ fn header(index: usize, lang: Option<&str>, code: &str, run: Option<RunButton>, 
     let code = code.to_string();
     let copy = Button::new((COPY_BUTTON_ID, index))
         .ghost()
-        .xsmall()
+        .small()
         .icon(Icon::new(LucideIcon::Copy))
-        .tooltip(t!("post.code_copy").to_string())
+        .named(t!("post.code_copy").to_string())
         .on_click(move |_, window, cx| {
             cx.stop_propagation();
             copy_with_toast(code.clone(), t!("post.code_copied").to_string(), window, cx);

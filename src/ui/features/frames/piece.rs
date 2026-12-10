@@ -2,11 +2,12 @@
 //! selected one outlined. Clicking shows its thread in the inspector; dragging it onto another
 //! place moves it; its "…" menu moves it, turns it into a to-do or takes it off the board.
 
+use crate::ui::components::NamedButton;
 use super::board::{BoardView, PieceView};
 use super::drag::DraggedPiece;
-use super::{send, FrameEvent};
+use super::{press, FrameEvent};
 use crate::theme::ThemeTokens;
-use crate::ui::components::observed;
+use crate::ui::components::{observed, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::menus::render_menu;
@@ -18,7 +19,7 @@ use gpui_kit::*;
 fn menu_button(piece: &PieceView, board: &BoardView<'_>) -> impl IntoElement {
     let target = super::menus::PieceTarget { frame: board.frame.clone(), tool: board.tool, piece: piece.id.clone(), place: piece.place.clone(), output: piece.output };
     let on_event = board.on_event.clone();
-    Button::new(dev_ids::item(dev_ids::FRAME_PIECE_MENU, piece.id.as_str())).ghost().xsmall().icon(Icon::new(LucideIcon::Ellipsis)).dropdown_menu(move |menu, window, cx| render_menu(menu, &super::menus::piece_menu(&target, &on_event), window, cx))
+    Button::new(dev_ids::item(dev_ids::FRAME_PIECE_MENU, piece.id.as_str())).ghost().small().icon(Icon::new(LucideIcon::Ellipsis)).named(rust_i18n::t!("a11y.more_actions").to_string()).dropdown_menu(move |menu, window, cx| render_menu(menu, &super::menus::piece_menu(&target, &on_event), window, cx))
 }
 
 fn byline(piece: &PieceView, theme: &ThemeTokens) -> Div {
@@ -43,7 +44,8 @@ pub fn piece_card(piece: &PieceView, board: &BoardView<'_>, theme: &ThemeTokens)
         .border_color(if selected { theme.accent_brand } else { theme.border_subtle })
         .hover(move |style| style.bg(hover))
         .cursor_pointer()
-        .on_click(send(&board.on_event, FrameEvent::Select(piece.id.clone())))
+        .pressable(theme, piece.text.clone(), press(&board.on_event, FrameEvent::Select(piece.id.clone())))
+        .aria_selected(selected)
         .flex()
         .items_start()
         .gap(theme.inline_gap)

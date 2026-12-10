@@ -1,6 +1,7 @@
 //! The tweak chips under a preview ("warmer", "older", "more contrarian", "shorter
 //! sentences", "different era") and a one-line box for the user's own tweak.
 
+use crate::ui::components::NamedButton;
 use super::labels::{section, tr};
 use super::model::{ConjureEvent, ConjureSheet, ConjureStatus};
 use super::sheet::{send, ConjureAction};
@@ -45,7 +46,7 @@ pub(super) fn render_tweaks(sheet: &ConjureSheet, input: &Entity<TextareaState>,
             .on_click(move |_, window, cx| run(window, cx))
     });
     let apply = send(on_event, ConjureEvent::TweakFree);
-    let free = Button::new(FREE_ID).ghost().xsmall().icon(Icon::new(icon(&Tweak::Free(String::new())))).tooltip(tr("tweak.free")).disabled(running.is_some()).on_click(move |_, window, cx| apply(window, cx));
+    let free = Button::new(FREE_ID).ghost().small().icon(Icon::new(icon(&Tweak::Free(String::new())))).named(tr("tweak.free")).disabled(running.is_some()).on_click(move |_, window, cx| apply(window, cx));
     let field = div()
         .flex_1()
         .min_w_0()

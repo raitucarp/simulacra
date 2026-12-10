@@ -3,6 +3,7 @@
 
 use crate::domain::{PostId, Profile};
 use crate::state::semantic::{HitTarget, SemanticHit};
+use crate::ui::components::KeyboardStop;
 use crate::theme::ThemeTokens;
 use crate::ui::components::art_note;
 use crate::ui::features::semantic::{hit_icon, render_scored_row};
@@ -29,7 +30,7 @@ fn row(index: usize, hit: &SemanticHit, on_open: &OpenPostCallback, theme: &Them
     match &hit.target {
         HitTarget::Post(id) => {
             let (id, on_open) = (id.clone(), on_open.clone());
-            element.on_click(move |_, window, cx| on_open(id.clone(), window, cx)).into_any_element()
+            element.pressable(theme, hit.title.clone(), std::rc::Rc::new(move |window, cx| on_open(id.clone(), window, cx))).into_any_element()
         }
         HitTarget::Document(_) => element.into_any_element(),
     }

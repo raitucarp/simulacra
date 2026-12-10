@@ -1,6 +1,7 @@
 //! The toolbar: the tree drawer's button (where the tree is not a pane), back and forward, the
 //! screen's title and the search box.
 
+use crate::ui::components::NamedButton;
 use crate::ui::components::DevId;
 use crate::ui::dev_ids;
 use crate::ui::features::docs::actions::{DocsAction, Send};
@@ -16,7 +17,7 @@ use rust_i18n::t;
 /// A toolbar button sending `action`.
 fn button(id: &'static str, icon: LucideIcon, key: &'static str, action: DocsAction, send: &Send) -> Button {
     let send = send.clone();
-    Button::new(id).ghost().small().icon(Icon::new(icon)).tooltip(t!(key).to_string()).on_click(move |_, window, cx| send(action.clone(), window, cx))
+    Button::new(id).ghost().small().icon(Icon::new(icon)).named(t!(key).to_string()).on_click(move |_, window, cx| send(action.clone(), window, cx))
 }
 
 impl DocsPanel {

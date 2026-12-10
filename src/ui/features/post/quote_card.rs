@@ -8,13 +8,13 @@ use super::lookup::PostLookup;
 use crate::domain::{Post, Profile, ProfileRole};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::render_role_badge;
-use crate::ui::components::{profile_avatar, profile_name_link};
+use crate::ui::components::{profile_avatar, profile_name_link, KeyboardStop};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{
     div, AnyElement, Div, FontWeight, InteractiveElement, IntoElement, ParentElement, Stateful,
-    StatefulInteractiveElement, Styled,
+    Styled,
 };
 
 /// Quoted thought embed, resolving the quote through `lookup`; clicking it opens the quote.
@@ -43,7 +43,7 @@ fn render_quoted_card<L: PostLookup>(
     div()
         .id(format!("{QUOTE_CARD_ID_PREFIX}{}", quoted.id))
         .cursor_pointer()
-        .on_click(move |_, window, cx| on_open(quoted_id.clone(), window, cx))
+        .pressable(theme, crate::ui::components::keyboard_stop::spoken_excerpt(&quoted.content), std::rc::Rc::new(move |window, cx| on_open(quoted_id.clone(), window, cx)))
         .w_full()
         .p(theme.card_padding)
         .rounded(theme.radius_md)

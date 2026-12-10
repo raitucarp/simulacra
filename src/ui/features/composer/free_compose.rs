@@ -3,6 +3,7 @@
 //! the split: every post in thread order, indented under the post it replies to, with its
 //! length against the per-post limit.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use crate::domain::compose::ComposeLine;
 use crate::domain::MAX_POST_CHARS;
@@ -58,7 +59,7 @@ pub(super) fn free_button(on: bool, on_toggle: FreeToggle) -> Button {
         .small()
         .selected(on)
         .icon(Icon::new(LucideIcon::ListTree))
-        .tooltip(tooltip)
+        .named(tooltip)
         .on_click(move |_, window, cx| on_toggle(window, cx))
 }
 

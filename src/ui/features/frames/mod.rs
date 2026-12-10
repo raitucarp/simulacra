@@ -119,3 +119,9 @@ pub(crate) fn send(on_event: &DataAction, event: FrameEvent) -> impl Fn(&ClickEv
     let on_event = on_event.clone();
     move |_, window, cx| on_event(DataEvent::Frame(event.clone()), window, cx)
 }
+
+/// What pressing a custom control does: sends `event` to the shell (click, Enter or Space).
+pub(crate) fn press(on_event: &DataAction, event: FrameEvent) -> crate::ui::components::Activate {
+    let on_event = on_event.clone();
+    std::rc::Rc::new(move |window, cx| on_event(DataEvent::Frame(event.clone()), window, cx))
+}

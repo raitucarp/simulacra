@@ -2,6 +2,7 @@
 //! for an existing node its standing, its links (flip support/attack, remove) and the
 //! buttons that draw a new support or attack edge from it.
 
+use crate::ui::components::NamedButton;
 use super::super::labels::{edge_colour, edge_label, role_colour, role_label, standing_colour, standing_label, tr};
 use super::{ArgumentPanel, EditorMode};
 use crate::domain::thinking::argument::{ArgEdge, EdgeKind, NodeRole};
@@ -27,7 +28,7 @@ impl ArgumentPanel {
             EditorMode::Node(id) => (self.thread.as_ref()?.map.node(id)?.role, tr("thinking.argument.edit_title")),
         };
         let heading = div().flex().items_center().gap(theme.inline_gap).child(Icon::new(LucideIcon::Edit).size(theme.icon_size_sm).text_color(theme.accent_brand_text)).child(div().flex_1().text_size(theme.font_size_xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(title));
-        let close = Button::new(ACTION_IDS[4]).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("thinking.close")).on_click(cx.listener(|panel, _, _, cx| panel.close_editor(cx)));
+        let close = Button::new(ACTION_IDS[4]).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("thinking.close")).on_click(cx.listener(|panel, _, _, cx| panel.close_editor(cx)));
         let field = div().flex().items_center().gap(theme.control_gap).child(div().flex_1().min_w_0().child(Input::new(&self.input).small())).child(Button::new(ACTION_IDS[0]).primary().xsmall().label(tr("thinking.save")).on_click(cx.listener(|panel, _, _, cx| panel.save_text(cx))));
         let card = div()
             .w_full()
@@ -101,8 +102,8 @@ impl ArgumentPanel {
         let label = format!("{} → {}", text(&edge.from), text(&edge.to));
         let (from, to, kind) = (edge.from.clone(), edge.to.clone(), edge.kind);
         let (from2, to2) = (from.clone(), to.clone());
-        let flip = Button::new(ElementId::NamedInteger(EDGE_ID.into(), slot as u64 * 2)).ghost().xsmall().icon(Icon::new(LucideIcon::ArrowLeftRight)).tooltip(tr("thinking.argument.flip")).on_click(cx.listener(move |panel, _, _, cx| panel.flip_edge(from.clone(), to.clone(), kind, cx)));
-        let cut = Button::new(ElementId::NamedInteger(EDGE_ID.into(), slot as u64 * 2 + 1)).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("thinking.argument.unlink")).on_click(cx.listener(move |panel, _, _, cx| panel.remove_edge(from2.clone(), to2.clone(), cx)));
+        let flip = Button::new(ElementId::NamedInteger(EDGE_ID.into(), slot as u64 * 2)).ghost().small().icon(Icon::new(LucideIcon::ArrowLeftRight)).named(tr("thinking.argument.flip")).on_click(cx.listener(move |panel, _, _, cx| panel.flip_edge(from.clone(), to.clone(), kind, cx)));
+        let cut = Button::new(ElementId::NamedInteger(EDGE_ID.into(), slot as u64 * 2 + 1)).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("thinking.argument.unlink")).on_click(cx.listener(move |panel, _, _, cx| panel.remove_edge(from2.clone(), to2.clone(), cx)));
         let tag = div().flex_none().px(theme.spacing_xs).rounded(theme.radius_sm).bg(edge_colour(kind, theme)).text_color(theme.on_accent).child(edge_label(kind));
         div().w_full().flex().items_center().gap(theme.spacing_xs).text_size(theme.font_size_2xs).child(tag).child(div().flex_1().min_w_0().truncate().text_color(theme.text_secondary).child(label)).child(flip).child(cut)
     }

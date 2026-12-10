@@ -10,12 +10,16 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use crate::state::FeedTab;
 use crate::theme::ThemeTokens;
+use crate::ui::components::{tipped_icon_button, KeyboardStop};
 use gpui_kit::{
-    div, Div, FontWeight, InteractiveElement, ParentElement, Stateful,
+    div, Div, FontWeight, InteractiveElement, ParentElement, Role, Stateful,
     StatefulInteractiveElement, Styled,
 };
 use rust_i18n::t;
 use std::rc::Rc;
+
+/// Id of the tab list (the stream tabs as one group for screen readers).
+const STREAM_TABLIST_ID: &str = "stream-tabs";
 
 /// Header row of the stream pane: the stream tabs.
 pub(crate) fn render_stream_header(
@@ -39,7 +43,7 @@ pub(crate) fn render_stream_header(
         .flex()
         .items_center()
         .justify_between()
-        .child(div().flex().items_center().gap(theme.spacing_xl).h_full().children(tabs).children(coach_mark(CoachMark::FeedTabs, theme)))
+        .child(div().id(STREAM_TABLIST_ID).role(Role::TabList).flex().items_center().gap(theme.spacing_xl).h_full().children(tabs).children(coach_mark(CoachMark::FeedTabs, theme)))
         .child(div().flex().items_center().gap(theme.inline_gap).children(order).child(render_header_commands(theme, on_command)))
 }
 
@@ -63,11 +67,8 @@ fn render_order_switch(theme: &ThemeTokens, discovery: &FeedDiscovery) -> Button
 fn render_header_commands(theme: &ThemeTokens, on_command: RunCommandCallback) -> Div {
     let buttons = [(CommandId::NewNote, LucideIcon::Feather), (CommandId::ImportFile, LucideIcon::FileUp)].map(|(command, icon)| {
         let run = on_command.clone();
-        Button::new(command.wire_key())
-            .ghost()
-            .icon(Icon::new(icon).size(theme.icon_size_md))
-            .tooltip(spec(command).title())
-            .on_click(move |_, window, cx| run(command, window, cx))
+        let label = spec(command).title();
+        tipped_icon_button(command.wire_key(), icon, label, move |button| button.with_size(gpui_kit::component::Size::Medium).on_click(move |_, window, cx| run(command, window, cx)))
     });
     div().flex().items_center().gap(theme.inline_gap).children(buttons)
 }
@@ -82,7 +83,8 @@ fn tab_label_text(tab: FeedTab) -> String {
     .to_string()
 }
 
-/// A clickable tab; the active one is bold with the brand underline indicator.
+/// A tab, pressed by click, Enter or Space and announced with its selected state; the active
+/// one is bold with the brand underline indicator.
 fn render_tab(
     theme: &ThemeTokens,
     tab: FeedTab,
@@ -99,8 +101,11 @@ fn render_tab(
         .h_full()
         .justify_between()
         .pt(theme.spacing_sm)
+        .min_w(theme.hit_target_min)
         .cursor_pointer()
-        .on_click(move |_, window, cx| on_select(tab, window, cx))
+        .pressable(theme, tab_label_text(tab), Rc::new(move |window, cx| on_select(tab, window, cx)))
+        .role(Role::Tab)
+        .aria_selected(is_active)
         .child(render_tab_label(theme, tab, is_active))
         .child(
             div()

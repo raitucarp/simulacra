@@ -1,6 +1,7 @@
 //! The selected locus: its landmark, what is placed there (a review item or a post), its
 //! vivid cue (text, and a picture from image ideas), or the ways to place something.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, surface};
@@ -48,7 +49,7 @@ impl ReviewPanel {
         let (clear_room, image_room) = (room.id.clone(), room.id.clone());
         let clear = Button::new(CLEAR_ID).ghost().xsmall().icon(Icon::new(LucideIcon::Eraser)).label(tr("learning.palace.clear")).on_click(cx.listener(move |this, _, _, cx| this.change_palace(|p| cleared(p, &clear_room, slot), cx)));
         let ideas = Button::new(IDEAS_ID).ghost().xsmall().icon(Icon::new(LucideIcon::WandSparkles)).label(tr("learning.palace.image_ideas")).on_click(cx.listener(move |this, _, _, cx| this.emit_learning(LearningEvent::LocusImage(palace_id.clone(), room_id.clone(), slot), cx)));
-        let no_image = Button::new(NO_IMAGE_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("learning.palace.remove_image")).on_click(cx.listener(move |this, _, _, cx| this.change_palace(|p| with_image(p, &image_room, slot, None), cx)));
+        let no_image = Button::new(NO_IMAGE_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("learning.palace.remove_image")).on_click(cx.listener(move |this, _, _, cx| this.change_palace(|p| with_image(p, &image_room, slot, None), cx)));
         let kind = match placement.target { PlacedTarget::Item { .. } => "learning.palace.placed_item", PlacedTarget::Post { .. } => "learning.palace.placed_post" };
         let cue = (!placement.cue.is_empty()).then(|| div().text_size(theme.font_size_sm).text_color(theme.accent_dialectic).child(t!("learning.palace.cue_is", cue = placement.cue.clone()).to_string()));
         let picture = placement.image.clone().map(|path| control_row(theme).child(img(PathBuf::from(path)).size(theme.learning_cue_image_size).rounded(theme.radius_md)).child(no_image));

@@ -4,7 +4,7 @@
 use super::super::common::{card, card_title, tr};
 use super::group_order;
 use crate::domain::insights::InsightsReport;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::features::insights::chart::palette::series;
 use crate::ui::features::insights::chart::ranked::{ranked_list, RankedRow};
 use crate::ui::features::insights::chart::summary::summary_line;

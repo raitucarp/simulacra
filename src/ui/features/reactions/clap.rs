@@ -7,10 +7,12 @@ use super::{ReactionAction, ReactionEvent};
 use crate::domain::reaction::{PostReactions, CLAP};
 use crate::domain::{PostId, ProfileId};
 use crate::theme::ThemeTokens;
+use crate::ui::components::KeyboardStop;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
+use std::rc::Rc;
 
 const CLAP_ID_PREFIX: &str = "reaction-clap-";
 
@@ -37,19 +39,27 @@ pub fn clap_view(set: Option<&PostReactions>, acting: &ProfileId, name_of: &dyn 
 
 /// The button, pressed and released through `on_event`.
 pub fn render_clap_button(post: &PostId, view: &ClapView, on_event: &ReactionAction, theme: &ThemeTokens) -> Stateful<Div> {
-    let (press, release, release_out) = (on_event.clone(), on_event.clone(), on_event.clone());
+    let (press, release, release_out, key) = (on_event.clone(), on_event.clone(), on_event.clone(), on_event.clone());
+    let key_id = post.clone();
     let (press_id, release_id, out_id) = (post.clone(), post.clone(), post.clone());
     let colour = if view.mine > 0 { theme.accent_brand } else { theme.text_muted };
     let (hover_bg, tooltip) = (theme.hover_bg, view.tooltip.clone());
     div()
         .id(SharedString::from(format!("{CLAP_ID_PREFIX}{post}")))
+        .min_h(theme.hit_target_min)
         .flex()
         .items_center()
         .gap(theme.spacing_xs)
         .px(theme.spacing_xs)
-        .py(theme.spacing_2xs)
         .rounded(theme.radius_sm)
         .cursor_pointer()
+        .role(Role::Button)
+        .aria_label(t!("a11y.clap", count = view.total).to_string())
+        // Enter / Space clap once, as a click does.
+        .keyboard_stop(theme, Rc::new(move |window, cx| {
+            key(ReactionEvent::ClapPress(key_id.clone(), false), window, cx);
+            key(ReactionEvent::ClapRelease(key_id.clone()), window, cx);
+        }))
         .text_size(theme.font_size_xs)
         .font_weight(FontWeight::MEDIUM)
         .text_color(colour)

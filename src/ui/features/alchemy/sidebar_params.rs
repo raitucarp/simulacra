@@ -2,6 +2,7 @@
 //! text field, and pickers for a post (search the library), a collection, a frame, a
 //! publication, an agent or an operator.
 
+use crate::ui::components::NamedButton;
 use super::labels::{option_name, param_name, tr};
 use super::panel::AlchemyPanel;
 use crate::domain::alchemy::transmute::operators;
@@ -40,7 +41,7 @@ impl AlchemyPanel {
         let value = node.number(key);
         let button = |icon: LucideIcon, by: f64, cx: &mut Context<Self>| {
             let element = dev_ids::item(dev_ids::ALCHEMY_PARAM, &format!("{key}-{}", if by < 0.0 { "less" } else { "more" }));
-            Button::new(element).ghost().xsmall().icon(Icon::new(icon)).on_click(cx.listener(move |this, _, _, cx| this.set_param(id, key, ParamValue::Number(value + by), cx)))
+            Button::new(element).ghost().small().icon(Icon::new(icon)).named(rust_i18n::t!(if by < 0.0 { "a11y.decrease" } else { "a11y.increase" }).to_string()).on_click(cx.listener(move |this, _, _, cx| this.set_param(id, key, ParamValue::Number(value + by), cx)))
         };
         let less = button(LucideIcon::Minus, -step, cx);
         let more = button(LucideIcon::Plus, step, cx);

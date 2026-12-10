@@ -5,7 +5,7 @@
 use super::request::{Granularity, LearnSource, Passage};
 use super::LearnSheet;
 use crate::domain::review::AnchorSide;
-use crate::ui::components::{segment_pill, segmented_track, Segment};
+use crate::ui::components::{segment_pill, segmented_track, NamedButton, Segment};
 use crate::ui::features::review::render::face::{render_passage_face, render_post_face};
 use crate::ui::features::review::text::{passage_place, tr};
 use crate::ui::icons::LucideIcon;
@@ -135,7 +135,7 @@ impl LearnSheet {
     fn render_pending(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = &self.theme;
         let rows = self.pending.iter().enumerate().map(|(index, draft)| {
-            let remove = Button::new(ElementId::NamedInteger(REMOVE_ID_PREFIX.into(), index as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("review.learn.remove"))
+            let remove = Button::new(ElementId::NamedInteger(REMOVE_ID_PREFIX.into(), index as u64)).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("review.learn.remove"))
                 .on_click(cx.listener(move |this, _, _, cx| this.remove_pending(index, cx)));
             div()
                 .flex()

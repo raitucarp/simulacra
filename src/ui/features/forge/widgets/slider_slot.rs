@@ -3,7 +3,7 @@
 //! release so one drag is one undo step. While dragging, the live value is exposed so the
 //! label can follow the thumb. [`keyboard_slider`] makes it reachable and movable by keyboard.
 
-use super::focus_ring::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use super::ValueCallback;
 use crate::theme::ThemeTokens;
 use crate::ui::features::forge::logic::slider_key_value;

@@ -1,6 +1,7 @@
 //! Formatting toolbar of the composers: bold, italic, underline, code and spoiler buttons
 //! that wrap the selection of a draft (or unwrap it when it is already wrapped).
 
+use crate::ui::components::NamedButton;
 use crate::domain::post::format::{toggle_mark, FormatMark};
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
@@ -68,7 +69,7 @@ pub(super) fn format_buttons(scope: &'static str, on_format: FormatCallback, the
             .ghost()
             .small()
             .icon(Icon::new(format_icon(mark)))
-            .tooltip(format_tooltip(mark))
+            .named(format_tooltip(mark))
             .on_click(move |_, window, cx| on_format(mark, window, cx))
     });
     div().flex().items_center().gap(theme.control_gap).children(buttons)

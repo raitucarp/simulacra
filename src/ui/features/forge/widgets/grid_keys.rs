@@ -2,7 +2,7 @@
 //! (previewing the cell it lands on), Enter / Space pick the cell under it.
 
 use super::card_grid::GridFocus;
-use super::focus_ring::is_activation;
+use crate::ui::components::keyboard_stop::is_activation;
 use super::ActionCallback;
 use crate::ui::features::forge::logic::{GridCursor, NavKey};
 use gpui_kit::*;

@@ -1,5 +1,6 @@
 //! One post of the thread: avatar with threadline, editor, and its meter / split / remove row.
 
+use crate::ui::components::NamedButton;
 use super::super::avatar::composer_avatar;
 use super::super::consts::{MODAL_FALLBACK_INITIAL, MODAL_REMOVE_DRAFT_BTN_ID, MODAL_SPLIT_DRAFT_BTN_ID};
 use super::{ComposerModalView, DraftEditor};
@@ -84,9 +85,9 @@ impl ComposerModalView {
         let on_remove = self.callbacks.on_remove_draft.clone();
         Button::new((MODAL_REMOVE_DRAFT_BTN_ID, index))
             .ghost()
-            .xsmall()
+            .small()
             .icon(Icon::new(LucideIcon::X))
-            .tooltip(t!("composer.remove_post").to_string())
+            .named(t!("composer.remove_post").to_string())
             .on_click(move |_, window, cx| (on_remove)(index, window, cx))
     }
 }

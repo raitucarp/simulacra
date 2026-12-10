@@ -10,7 +10,7 @@ use crate::state::{AppState, NavigationTab};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::render_profile_avatar;
 use crate::ui::features::command_palette::{spec, CommandId};
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
@@ -43,8 +43,8 @@ pub(super) fn render_footer(state: &AppState, is_rail: bool, callbacks: &Sidebar
     footer.child(preferences).child(render_interactive_user_card(
         state.current_profile(),
         theme,
-        move |_, window, cx| nav(NavigationTab::PersonaLab, window, cx),
-        move |_, window, cx| switch(CommandId::SwitchPersona, window, cx),
+        move |window, cx| nav(NavigationTab::PersonaLab, window, cx),
+        move |window, cx| switch(CommandId::SwitchPersona, window, cx),
     ))
 }
 
@@ -78,6 +78,7 @@ fn render_rail_avatar(state: &AppState, callbacks: &SidebarCallbacks, theme: &Th
         .id(RAIL_AVATAR_ID)
         .p(theme.spacing_xs)
         .cursor_pointer()
-        .on_click(move |_, window, cx| nav(NavigationTab::PersonaLab, window, cx))
+        .rounded(theme.radius_md)
+        .pressable(theme, t!("a11y.open_persona_lab", name = state.current_profile().map(|p| p.name.as_str()).unwrap_or_default()).to_string(), Rc::new(move |window, cx| nav(NavigationTab::PersonaLab, window, cx)))
         .when_some(state.current_profile(), |button, profile| button.child(render_profile_avatar(profile, theme.avatar_size_sm, theme)))
 }

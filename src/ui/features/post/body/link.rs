@@ -4,6 +4,7 @@
 
 use super::inline::body_text;
 use crate::theme::ThemeTokens;
+use crate::ui::components::KeyboardStop;
 use gpui_kit::component::tooltip::Tooltip;
 use gpui_kit::{AnyElement, InteractiveElement, IntoElement, MouseButton, ParentElement, StatefulInteractiveElement, Styled};
 
@@ -35,9 +36,10 @@ pub(super) fn link_span(index: usize, url: &str, theme: &ThemeTokens) -> AnyElem
         .text_color(theme.link_text)
         .cursor_pointer()
         .hover(|style| style.underline())
+        .pressable(theme, full.clone(), std::rc::Rc::new(move |_, cx| cx.open_url(&target)))
+        .role(gpui_kit::Role::Link)
         .tooltip(move |window, cx| Tooltip::new(full.clone()).build(window, cx))
         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-        .on_click(move |_, _, cx| cx.open_url(&target))
         .child(shown_url(url))
         .into_any_element()
 }

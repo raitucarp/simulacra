@@ -1,5 +1,6 @@
 //! Render implementation of the isolated inline composer view.
 
+use crate::ui::components::NamedButton;
 use super::super::assist::{assist_keys, assist_token};
 use super::super::avatar::composer_avatar;
 use super::super::consts::{
@@ -109,6 +110,6 @@ fn insert_token_button(
         .ghost()
         .small()
         .icon(Icon::new(icon))
-        .tooltip(tooltip)
+        .named(tooltip)
         .on_click(move |_, window, cx| insert_token(&entity, token, window, cx))
 }

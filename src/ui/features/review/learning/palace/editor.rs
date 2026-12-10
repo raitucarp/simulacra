@@ -33,7 +33,7 @@ impl ReviewPanel {
     fn room_row(&self, index: usize, room: &Room, cx: &mut Context<Self>) -> Stateful<Div> {
         let theme = &self.theme;
         let selected = self.learning.palace_room.as_deref() == Some(room.id.as_str());
-        let icon = |prefix: &'static str, icon: LucideIcon| Button::new(ElementId::NamedInteger(prefix.into(), index as u64)).ghost().xsmall().icon(Icon::new(icon));
+        let icon = |prefix: &'static str, icon: LucideIcon| Button::new(ElementId::NamedInteger(prefix.into(), index as u64)).ghost().small().icon(Icon::new(icon));
         let (open, up, down, remove) = (room.id.clone(), room.id.clone(), room.id.clone(), room.id.clone());
         let placed = room.loci.iter().filter(|l| l.placement.is_some()).count();
         div()

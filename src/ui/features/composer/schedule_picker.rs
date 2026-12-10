@@ -2,6 +2,7 @@
 //! field (local time, `2026-11-22 09:00`), one-click presets, and a line saying when the
 //! thread goes out or why the typed moment cannot be used.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use crate::domain::post::schedule::{format_moment, SchedulePreset, ScheduleProblem};
 use crate::theme::ThemeTokens;
@@ -81,7 +82,7 @@ fn preset_button(preset: SchedulePreset, on_preset: PresetCallback) -> Button {
 /// The picker row: field, presets and status.
 pub(super) fn schedule_row(view: &ScheduleView, theme: &ThemeTokens) -> Div {
     let on_clear = view.on_clear.clone();
-    let clear = Button::new(CLEAR_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(t!("composer.schedule.clear").to_string()).on_click(move |_, window, cx| on_clear(window, cx));
+    let clear = Button::new(CLEAR_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(t!("composer.schedule.clear").to_string()).on_click(move |_, window, cx| on_clear(window, cx));
     let label = div().flex_none().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!("composer.schedule.label").to_string());
     let field = div().flex().items_center().gap(theme.control_gap).child(label).child(div().flex_1().child(Input::new(&view.input).small())).child(clear);
     let presets = div().flex().flex_wrap().items_center().gap(theme.spacing_xs).children(SchedulePreset::ALL.map(|preset| preset_button(preset, view.on_preset.clone())));

@@ -2,6 +2,7 @@
 //! stacked under it and "Add a value" at the foot, then "Add a part". Picking one value per
 //! column builds a combination, shown under the box with "Save as a post".
 
+use crate::ui::components::NamedButton;
 use super::board::{BoardView, PieceView};
 use super::table::{cell_box, cell_foot, kind_heading, written_or_foot};
 use super::{send, FrameEvent};
@@ -30,7 +31,7 @@ fn values<'a>(col: u8, board: &'a BoardView<'_>) -> Vec<&'a PieceView> {
 /// One value: its pick button (on when picked) beside its card.
 fn value(col: u8, piece: &PieceView, picked: bool, board: &BoardView<'_>, theme: &ThemeTokens) -> AnyElement {
     let edit = TableEdit::Pick { col, piece: (!picked).then(|| piece.id.clone()) };
-    let pick = Button::new(dev_ids::item(dev_ids::FRAME_PICK, piece.id.as_str())).xsmall().icon(Icon::new(LucideIcon::CircleCheck)).tooltip(tr("frames.table.pick")).on_click(send(&board.on_event, FrameEvent::Table { frame: board.frame.clone(), edit }));
+    let pick = Button::new(dev_ids::item(dev_ids::FRAME_PICK, piece.id.as_str())).small().icon(Icon::new(LucideIcon::CircleCheck)).named(tr("frames.table.pick")).on_click(send(&board.on_event, FrameEvent::Table { frame: board.frame.clone(), edit }));
     let pick = if picked { pick.primary() } else { pick.ghost() };
     let (background, border) = if picked { (theme.accent_brand_subtle, theme.accent_brand_border) } else { (theme.bg_transparent, theme.bg_transparent) };
     let card = div().flex_1().min_w_0().child(super::piece::piece_card(piece, board, theme));

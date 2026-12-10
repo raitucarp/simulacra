@@ -1,6 +1,7 @@
 //! One line of the editor: the chip naming the kind, a chip for a value from a list, a field
 //! for typed words, and a button to remove the line.
 
+use crate::ui::components::NamedButton;
 use super::editor::DraftView;
 use super::labels::{action_label, action_value, condition_label, condition_value, trigger_label, trigger_value};
 use super::menus::{action_menu, condition_menu, trigger_menu, value_menu};
@@ -44,7 +45,7 @@ pub(super) fn render_line(line: ChipLine, on_event: &RulesAction, theme: &ThemeT
     let field = line.field.map(|field| div().w(theme.rule_field_width).child(Input::new(&field).small()));
     let remove = line.remove.map(|event| {
         let remove = send(on_event, RulesEvent::Draft(event));
-        Button::new(SharedString::from(format!("{}-remove", line.id))).ghost().small().icon(Icon::new(LucideIcon::X)).on_click(move |_, window, cx| remove(window, cx))
+        Button::new(SharedString::from(format!("{}-remove", line.id))).ghost().small().icon(Icon::new(LucideIcon::X)).named(rust_i18n::t!("a11y.remove").to_string()).on_click(move |_, window, cx| remove(window, cx))
     });
     let kind = chip(format!("{}-kind", line.id), line.kind.0, line.kind.1);
     div().flex().flex_wrap().items_center().gap(theme.spacing_xs).child(kind).children(value).children(field).children(remove)

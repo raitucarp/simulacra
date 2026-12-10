@@ -8,7 +8,7 @@ use crate::theme::ThemeTokens;
 use crate::ui::features::docs::actions::{DocsAction, Send};
 use crate::ui::features::docs::icons::docs_icon;
 use crate::ui::features::docs::panel::DocsPanel;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::components::hero_band;
 use crate::ui::icons::LucideIcon;
 use crate::ui::motion::{MotionExt, Speed};

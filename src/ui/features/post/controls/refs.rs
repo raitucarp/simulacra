@@ -63,11 +63,12 @@ pub(crate) fn render_refs_button(
     let (replies, self_id) = (post.replies_count, post.id.clone());
     Button::new(format!("{REFS_BTN_ID_PREFIX}{}", post.id))
         .ghost()
-        .xsmall()
-        .text_color(theme.text_muted) // like the other actions of the row
+        .small() // U-28: 24 px, like the other actions of the row
+        .text_color(theme.text_muted)
         .icon(Icon::new(LucideIcon::GitBranch))
         .when(count > 0, |this| this.label(count.to_string()))
         .tooltip(t!("post.refs_tooltip").to_string())
+        .accessibility_label(if count > 0 { t!("a11y.with_count", label = t!("post.refs_tooltip"), count = count).to_string() } else { t!("post.refs_tooltip").to_string() })
         .dropdown_menu(move |menu, window, cx| render_menu(menu, &refs_menu_spec(&refs, replies, &self_id, &on_open), window, cx))
 }
 

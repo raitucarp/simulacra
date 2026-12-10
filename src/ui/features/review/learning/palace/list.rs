@@ -1,6 +1,7 @@
 //! The palaces: a card per palace (its rooms as thumbnails, what is placed) with edit, walk
 //! and delete, and the form for a new one (a name and the first room's kind).
 
+use crate::ui::components::NamedButton;
 use super::super::super::panel::ReviewPanel;
 use super::super::super::render::common::{block_title, caption, control_row, surface};
 use super::super::super::text::tr;
@@ -30,7 +31,7 @@ impl ReviewPanel {
         let (edit_id, walk_id, delete_id) = (palace.id.clone(), palace.id.clone(), palace.id.clone());
         let edit = button(EDIT_ID_PREFIX, LucideIcon::Edit, "learning.palace.edit").on_click(cx.listener(move |this, _, _, cx| this.edit_palace(edit_id.clone(), cx)));
         let walk = button(WALK_ID_PREFIX, LucideIcon::Play, "learning.palace.walk").on_click(cx.listener(move |this, _, window, cx| this.start_walk(walk_id.clone(), window, cx)));
-        let delete = Button::new(ElementId::NamedInteger(DELETE_ID_PREFIX.into(), index as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::Trash)).tooltip(tr("learning.palace.delete"))
+        let delete = Button::new(ElementId::NamedInteger(DELETE_ID_PREFIX.into(), index as u64)).ghost().small().icon(Icon::new(LucideIcon::Trash)).named(tr("learning.palace.delete"))
             .on_click(cx.listener(move |this, _, _, cx| this.emit_learning(LearningEvent::DeletePalace(delete_id.clone()), cx)));
         let thumbs = palace.rooms.iter().take(THUMBNAILS).map(|room| div().rounded(theme.radius_sm).overflow_hidden().child(room_art(room.kind, theme.learning_room_thumb_width)));
         let line = format!("{} · {}", t_count("learning.palace.rooms", palace.rooms.len()), t!("learning.palace.placed", placed = palace.placed(), total = palace.loci()));

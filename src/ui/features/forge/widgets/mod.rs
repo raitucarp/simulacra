@@ -8,7 +8,7 @@
 //!   [`trait_option_grid`] does the same for a runtime [`TraitField`](crate::state::forge::TraitField).
 //! - [`MultiSelectGrid`]: toggleable illustrated cards for a multi-select (`OptionSet`);
 //!   [`trait_set_grid`] for a runtime [`TraitSet`](crate::state::forge::TraitSet).
-//! - [`KeyboardStop`]: tab stop + theme focus ring + Enter / Space for custom controls.
+//! - [`KeyboardStop`] (re-exported from `ui::components`): tab stop + focus ring + Enter / Space.
 //! - [`ScoreSlider`]: kit slider for a `ScoreField`, with level name and budget clamp.
 //! - [`NumberSlider`]: a labeled slider over any whole-number range (age, photo zoom).
 //! - [`HourRangePicker`]: a 24-hour strip plus start / end steppers.
@@ -22,7 +22,6 @@ mod card_grid;
 mod explainer;
 mod explainer_card;
 mod explainer_state;
-mod focus_ring;
 mod grid_cell;
 mod grid_keys;
 mod hour_range;
@@ -43,7 +42,7 @@ pub use card_grid::CardGrid;
 pub use grid_cell::GridCell;
 pub use explainer::{close_explainers, CardBody, ExplainerButton};
 pub use explainer_card::Explainer;
-pub use focus_ring::{focus_ring_shadow, is_activation, KeyboardStop};
+pub use crate::ui::components::keyboard_stop::{focus_ring_shadow, is_activation, KeyboardStop};
 pub use hour_range::{hour_keys, HourRangePicker};
 pub use keyboard_hint::KeyboardHint;
 pub use multi_grid::{trait_set_grid, MultiSelectGrid};

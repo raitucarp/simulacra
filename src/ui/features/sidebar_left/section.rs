@@ -4,7 +4,7 @@
 use super::prefs::SidebarSection;
 use super::SidebarCallbacks;
 use crate::theme::ThemeTokens;
-use crate::ui::features::forge::widgets::KeyboardStop;
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
 use gpui_kit::prelude::FluentBuilder;
@@ -58,6 +58,9 @@ fn render_header(section: SidebarSection, is_collapsed: bool, total: usize, call
         .cursor_pointer()
         .text_color(theme.text_muted)
         .hover(move |style| style.text_color(hover_text))
+        .role(Role::Button)
+        .aria_label(t!(section.title_key()).to_string())
+        .aria_expanded(!is_collapsed)
         .keyboard_stop(theme, Rc::new(move |window, cx| on_key(section, window, cx)))
         .on_click(move |_, window, cx| on_click(section, window, cx))
         .child(Icon::new(chevron).size(theme.icon_size_xs))
@@ -76,6 +79,6 @@ fn render_show_all(section: SidebarSection, is_showing_all: bool, total: usize, 
         .text_size(theme.font_size_2xs)
         .text_color(theme.text_muted)
         .hover(move |style| style.text_color(accent))
-        .on_click(move |_, window, cx| on_click(section, window, cx))
+        .pressable(theme, label.clone(), Rc::new(move |window, cx| on_click(section, window, cx)))
         .child(label)
 }

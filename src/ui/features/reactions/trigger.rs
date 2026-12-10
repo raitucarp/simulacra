@@ -18,9 +18,10 @@ pub fn render_add_reaction(controls: &ReactionControls, theme: &ThemeTokens) -> 
     let post = &controls.post_id;
     let trigger = Button::new(SharedString::from(format!("{BUTTON_ID_PREFIX}{post}")))
         .ghost()
-        .xsmall()
+        .small() // U-28: 24 px
         .icon(Icon::new(LucideIcon::FaceSlightlySmilingPlus).text_color(theme.text_muted))
-        .tooltip(t!("reactions.add").to_string());
+        .tooltip(t!("reactions.add").to_string())
+        .accessibility_label(t!("reactions.add").to_string());
     let (on_event, post_id, content, content_theme) = (controls.on_event.clone(), post.clone(), controls.clone(), theme.clone());
     Popover::new(SharedString::from(format!("{POPOVER_ID_PREFIX}{post}")))
         .anchor(Anchor::TopLeft)

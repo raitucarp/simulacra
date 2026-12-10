@@ -6,7 +6,7 @@ use super::panel::CanvasPanel;
 use super::paint::faded;
 use crate::domain::canvas::{BoardRect, CanvasSpec};
 use crate::theme::ThemeTokens;
-use crate::ui::components::DevId;
+use crate::ui::components::{Activate, DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use gpui_kit::*;
 use rust_i18n::t;
@@ -84,6 +84,7 @@ impl CanvasPanel {
             return None;
         }
         let theme = &self.theme;
+        let panel = cx.entity().downgrade();
         let rows = spec.groups.iter().map(|group| {
             let (rect, depth) = (group.rect, spec.group_depth(group.id));
             let count = spec.posts_in(&rect).len();
@@ -91,7 +92,7 @@ impl CanvasPanel {
             div().dev_id(dev_ids::item(dev_ids::CANVAS_OUTLINE, &group.id.to_string())).pl(indent).py(theme.spacing_2xs).flex().gap(theme.inline_gap).cursor_pointer().rounded(theme.radius_sm).hover(|d| d.bg(theme.bg_app))
                 .child(div().flex_1().min_w_0().truncate().text_size(theme.font_size_sm).text_color(theme.text_primary).child(group.label.clone()))
                 .child(div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(count.to_string()))
-                .on_click(cx.listener(move |this, _: &ClickEvent, _, cx| this.zoom_to(Some(rect), cx)))
+                .pressable(theme, group.label.clone(), zoom_to(panel.clone(), rect))
         });
         let rows: Vec<_> = rows.collect();
         let empty = rows.is_empty().then(|| div().text_size(theme.font_size_sm).text_color(theme.text_muted).child(t!("canvas.outline.empty").to_string()));
@@ -101,4 +102,11 @@ impl CanvasPanel {
             .child(title).children(rows).children(empty);
         Some(panel.into_any_element())
     }
+}
+
+/// Zooming `panel` to `rect`, as a keyboard-or-click activation.
+fn zoom_to(panel: WeakEntity<CanvasPanel>, rect: BoardRect) -> Activate {
+    std::rc::Rc::new(move |_, cx| {
+        let _ = panel.update(cx, |this, cx| this.zoom_to(Some(rect), cx));
+    })
 }

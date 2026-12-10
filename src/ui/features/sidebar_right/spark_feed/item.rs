@@ -2,7 +2,7 @@
 
 use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
-use crate::ui::components::{profile_avatar, profile_name_link, DevId};
+use crate::ui::components::{profile_avatar, profile_name_link, DevId, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::molecules::post_item::{render_body_tokens, BodyLinks, PostLookup};
@@ -100,7 +100,7 @@ pub(super) fn render_spark_item<L: PostLookup>(post: &Post, lookup: L, theme: &T
         .border(theme.border_width_hairline)
         .border_color(theme.border)
         .bg(theme.bg_app)
-        .when_some(on_open, |card, open| card.cursor_pointer().hover(move |s| s.bg(theme.hover_bg)).on_click(move |_, window, cx| open(id.clone(), window, cx)))
+        .when_some(on_open, |card, open| card.cursor_pointer().hover(move |s| s.bg(theme.hover_bg)).pressable(theme, crate::ui::components::keyboard_stop::spoken_excerpt(&post.content), std::rc::Rc::new(move |window, cx| open(id.clone(), window, cx))))
         .flex()
         .flex_col()
         .gap(theme.spacing_xs_plus)

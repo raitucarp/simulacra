@@ -1,6 +1,7 @@
 //! One modifier of the stack: its header (order, icon, name, switch, fold, remove) and, unfolded,
 //! its hint, parameters, how its stage went and what it changed.
 
+use crate::ui::components::NamedButton;
 use super::diff::stage_diff;
 use super::params::param_rows;
 use super::{op_icon, send, tr, StudioEvent, StudioView};
@@ -20,7 +21,7 @@ fn id_of(modifier: &Modifier, part: &str) -> ElementId {
 
 fn icon_button(modifier: &Modifier, part: &str, icon: LucideIcon, tip: &str, event: StudioEvent, view: &StudioView) -> Button {
     let tip = tr(tip);
-    Button::new(id_of(modifier, part)).ghost().xsmall().icon(Icon::new(icon)).tooltip(tip.clone()).accessibility_label(tip).on_click(send(&view.on_event, event))
+    Button::new(id_of(modifier, part)).ghost().xsmall().icon(Icon::new(icon)).named(tip).on_click(send(&view.on_event, event))
 }
 
 fn header(modifier: &Modifier, index: usize, view: &StudioView) -> Div {

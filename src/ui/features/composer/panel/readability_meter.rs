@@ -3,6 +3,7 @@
 //! the formula with its value (and the grade level for English) and its source; and a dismiss
 //! button. Muted on purpose, and it never pushes the composer down when it appears (Q12).
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::super::modal::ModalActionCallback;
 use crate::domain::readability::Readability;
@@ -45,7 +46,7 @@ pub fn render_readability_meter(view: &ReadabilityMeterView, theme: &ThemeTokens
 {}
 {}", score_detail(score), t!("insight.meter.source", source = formula_source(score.formula)));
     let on_dismiss = view.on_dismiss.clone();
-    let dismiss = Button::new(DISMISS_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(t!("insight.meter.dismiss").to_string()).on_click(move |_, window, cx| on_dismiss(window, cx));
+    let dismiss = Button::new(DISMISS_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(t!("insight.meter.dismiss").to_string()).on_click(move |_, window, cx| on_dismiss(window, cx));
     let text = div().flex_none().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_secondary).child(band_label(score.band));
     div()
         .id(ROW_ID)

@@ -2,6 +2,7 @@
 //! date, tags and source, with edit, suspend / resume and delete (after a confirmation).
 //! Items whose post was deleted are listed last as retired.
 
+use crate::ui::components::NamedButton;
 use super::super::events::ReviewEvent;
 use super::super::panel::ReviewPanel;
 use super::super::text::{due_label, kind_label, tr};
@@ -60,13 +61,13 @@ impl ReviewPanel {
         let theme = &self.theme;
         let (id, suspended, is_map) = (item.id.clone(), item.suspended, item.subject.map().is_some());
         let edit_id = item.id.clone();
-        let edit = Button::new(ElementId::NamedInteger(EDIT_ID_PREFIX.into(), index as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::Edit)).tooltip(tr("review.items.edit"))
+        let edit = Button::new(ElementId::NamedInteger(EDIT_ID_PREFIX.into(), index as u64)).ghost().small().icon(Icon::new(LucideIcon::Edit)).named(tr("review.items.edit"))
             .on_click(cx.listener(move |this, _, window, cx| if is_map { this.edit_map(&edit_id, window, cx) } else { cx.emit(ReviewEvent::EditItem(edit_id.clone())) }));
         let toggle = Button::new(ElementId::NamedInteger(SUSPEND_ID_PREFIX.into(), index as u64))
             .ghost()
-            .xsmall()
+            .small()
             .icon(Icon::new(if suspended { LucideIcon::Play } else { LucideIcon::Pause }))
-            .tooltip(tr(if suspended { "review.items.resume" } else { "review.items.suspend" }))
+            .named(tr(if suspended { "review.items.resume" } else { "review.items.suspend" }))
             .on_click(cx.listener(move |_, _, _, cx| cx.emit(ReviewEvent::SetSuspended(id.clone(), !suspended))));
         let menu = self.item_menu(item, cx);
         let row = div()
@@ -95,7 +96,7 @@ impl ReviewPanel {
 
     fn delete_button(&self, index: usize, id: ItemId, cx: &mut Context<Self>) -> impl IntoElement {
         let panel = cx.entity().downgrade();
-        Button::new(ElementId::NamedInteger(DELETE_ID_PREFIX.into(), index as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::Trash)).tooltip(tr("review.items.delete")).on_click(move |_, window, cx| confirm_delete(panel.clone(), id.clone(), window, cx))
+        Button::new(ElementId::NamedInteger(DELETE_ID_PREFIX.into(), index as u64)).ghost().small().icon(Icon::new(LucideIcon::Trash)).named(tr("review.items.delete")).on_click(move |_, window, cx| confirm_delete(panel.clone(), id.clone(), window, cx))
     }
 
     /// M1: an item's right-click menu: the row's own buttons (edit, suspend or resume, stop

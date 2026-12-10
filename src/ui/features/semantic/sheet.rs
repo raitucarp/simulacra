@@ -1,8 +1,10 @@
 //! The "find similar" sheet: the items closest in meaning to a post or document, each with
 //! its score and best passage, and a button to keep exploring from that item.
 
+use crate::ui::components::NamedButton;
 use super::row::render_scored_row;
 use crate::state::semantic::{HitTarget, SemanticHit};
+use crate::ui::components::KeyboardStop;
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
@@ -108,7 +110,7 @@ fn render_header(source: &str, on_close: impl Fn(&mut Window, &mut App) + 'stati
         .gap(theme.spacing_3xs)
         .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(t!("semantic.similar.title").to_string()))
         .child(div().truncate().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(t!("semantic.similar.subtitle", source = source).to_string()));
-    let close = Button::new(CLOSE_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(t!("semantic.similar.close").to_string()).on_click(move |_, window, cx| on_close(window, cx));
+    let close = Button::new(CLOSE_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(t!("semantic.similar.close").to_string()).on_click(move |_, window, cx| on_close(window, cx));
     div()
         .flex()
         .items_center()
@@ -128,12 +130,12 @@ fn render_hit(index: usize, hit: &SemanticHit, actions: &SheetActions, theme: &T
     let row = render_scored_row(index, hit_icon(&hit.target), &hit.title, &hit.detail, &hit.excerpt, hit.score, false, theme)
         .flex_1()
         .min_w_0()
-        .on_click(move |_, window, cx| open(open_target.clone(), window, cx));
+        .pressable(theme, hit.title.clone(), std::rc::Rc::new(move |window, cx| open(open_target.clone(), window, cx)));
     let more = Button::new(SharedString::from(format!("{AGAIN_ID_PREFIX}{index}")))
         .ghost()
-        .xsmall()
+        .small()
         .icon(Icon::new(LucideIcon::Compass))
-        .tooltip(t!("semantic.similar.again").to_string())
+        .named(t!("semantic.similar.again").to_string())
         .on_click(move |_, window, cx| again(again_target.clone(), window, cx));
     div().flex().items_center().gap(theme.spacing_xs).child(row).child(more).into_any_element()
 }

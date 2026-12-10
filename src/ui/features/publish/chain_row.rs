@@ -1,6 +1,7 @@
 //! One row of the chain: a grip, its outline number, its title, its role chip (a menu of
 //! roles), its pin (a menu of the post's versions), indent and outdent, and remove.
 
+use crate::ui::components::NamedButton;
 use super::chain::drop_target;
 use super::menus::{pin_menu, role_menu};
 use super::{send, ChainEvent, ChainRow, PublishAction, PublishEvent, RowKind};
@@ -33,7 +34,7 @@ impl Render for DraggedEntry {
 
 fn icon_button(id: String, icon: LucideIcon, tip: &str, event: ChainEvent, on_event: &PublishAction) -> Button {
     let send = send(on_event, PublishEvent::Chain(event));
-    Button::new(SharedString::from(id)).ghost().xsmall().icon(icon.icon()).tooltip(t!(tip).to_string()).on_click(move |_, window, cx| send(window, cx))
+    Button::new(SharedString::from(id)).ghost().small().icon(icon.icon()).named(t!(tip).to_string()).on_click(move |_, window, cx| send(window, cx))
 }
 
 fn title_of(row: &ChainRow, theme: &ThemeTokens) -> Div {
@@ -62,7 +63,7 @@ fn pin_chip(row: &ChainRow, on_event: &PublishAction) -> Option<impl IntoElement
             Some(version) => (LucideIcon::Pin, t!("publish.chain.pinned", version = version.to_string()).to_string()),
             None => (LucideIcon::PinOff, t!("publish.chain.follows").to_string()),
         };
-        Button::new(SharedString::from(format!("publish-pin-{}", row.index))).ghost().xsmall().icon(icon.icon()).tooltip(tip).dropdown_menu(move |menu, window, cx| render_menu(menu, &spec, window, cx))
+        Button::new(SharedString::from(format!("publish-pin-{}", row.index))).ghost().small().icon(icon.icon()).named(tip).dropdown_menu(move |menu, window, cx| render_menu(menu, &spec, window, cx))
     })
 }
 

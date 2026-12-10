@@ -1,6 +1,7 @@
 //! The editor's lists: every reference connection ("A — B", "A → B", with its relation)
 //! with direction and remove buttons, and every point with a remove button.
 
+use crate::ui::components::NamedButton;
 use super::super::panel::{MapEditor, ReviewPanel};
 use super::super::text::tr;
 use super::common::caption;
@@ -49,15 +50,15 @@ impl ReviewPanel {
             Some(label) => format!("{} {link} {} · {label}", name(edge.from), name(edge.to)),
             None => format!("{} {link} {}", name(edge.from), name(edge.to)),
         };
-        let direction = Button::new(ElementId::NamedInteger(DIRECTION_ID_PREFIX.into(), index as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::ArrowLeftRight)).tooltip(tr("review.map.direction"))
+        let direction = Button::new(ElementId::NamedInteger(DIRECTION_ID_PREFIX.into(), index as u64)).ghost().small().icon(Icon::new(LucideIcon::ArrowLeftRight)).named(tr("review.map.direction"))
             .on_click(cx.listener(move |this, _, _, cx| this.cycle_edge(index, cx)));
-        let remove = Button::new(ElementId::NamedInteger(REMOVE_EDGE_ID_PREFIX.into(), index as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("review.map.remove_connection"))
+        let remove = Button::new(ElementId::NamedInteger(REMOVE_EDGE_ID_PREFIX.into(), index as u64)).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("review.map.remove_connection"))
             .on_click(cx.listener(move |this, _, _, cx| this.remove_edge(index, cx)));
         self.list_row(text).child(direction).child(remove)
     }
 
     fn point_row(&self, index: usize, title: &str, cx: &mut Context<Self>) -> impl IntoElement {
-        let remove = Button::new(ElementId::NamedInteger(REMOVE_POINT_ID_PREFIX.into(), index as u64)).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("review.map.remove_point"))
+        let remove = Button::new(ElementId::NamedInteger(REMOVE_POINT_ID_PREFIX.into(), index as u64)).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("review.map.remove_point"))
             .on_click(cx.listener(move |this, _, _, cx| this.remove_point(index, cx)));
         self.list_row(title.to_string()).child(remove)
     }

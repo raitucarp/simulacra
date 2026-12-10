@@ -2,6 +2,7 @@
 //! down or remove it; "Add property…"; the guide card of how properties work. A post without
 //! properties shows the empty properties picture instead.
 
+use crate::ui::components::NamedButton;
 use super::keys::{key_icon, key_label, version_badge};
 use super::picker::send;
 use super::PropertyEvent;
@@ -46,7 +47,7 @@ pub struct ManageDialog {
 
 fn row(dialog: &ManageDialog, at: usize, item: &ManageRow, on_event: &DataAction, theme: &ThemeTokens) -> Div {
     let post = &dialog.post_id;
-    let button = |name: &str, icon: LucideIcon, event: PropertyEvent, enabled: bool| Button::new(SharedString::from(format!("property-{name}-{at}"))).ghost().xsmall().icon(Icon::new(icon)).disabled(!enabled).on_click(send(on_event, event));
+    let button = |name: &str, icon: LucideIcon, event: PropertyEvent, enabled: bool| Button::new(SharedString::from(format!("property-{name}-{at}"))).ghost().small().icon(Icon::new(icon)).named(rust_i18n::t!(match name { "up" => "a11y.move_up", "down" => "a11y.move_down", _ => "a11y.remove" }).to_string()).disabled(!enabled).on_click(send(on_event, event));
     let up = button("up", LucideIcon::ArrowUp, PropertyEvent::Move(post.clone(), at, at.saturating_sub(1)), at > 0);
     let down = button("down", LucideIcon::ArrowDown, PropertyEvent::Move(post.clone(), at, at + 1), at + 1 < dialog.rows.len());
     let remove = button("remove", LucideIcon::X, PropertyEvent::Remove(post.clone(), at), true);

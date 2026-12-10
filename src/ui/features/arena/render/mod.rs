@@ -12,6 +12,7 @@ mod lab_compare;
 mod lab_form;
 mod lab_results;
 mod lab_variables;
+mod people;
 mod saved;
 mod turns;
 mod verdict;

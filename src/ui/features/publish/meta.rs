@@ -1,5 +1,6 @@
 //! The metadata sheet: title, subtitle, author line, language, licence and the cover picture.
 
+use crate::ui::components::NamedButton;
 use super::{send, MetaInputs, PublishAction, PublishEvent};
 use crate::ui::components::DevId;
 use crate::theme::ThemeTokens;
@@ -23,7 +24,7 @@ fn cover(meta: &MetaInputs, on_event: &PublishAction, theme: &ThemeTokens) -> Di
         let send = send(on_event, PublishEvent::PickCover);
         move |_, window, cx| send(window, cx)
     });
-    let clear = meta.cover.is_some().then(|| Button::new("publish-meta-cover-clear").ghost().small().icon(LucideIcon::X.icon()).on_click({
+    let clear = meta.cover.is_some().then(|| Button::new("publish-meta-cover-clear").ghost().small().icon(LucideIcon::X.icon()).named(t!("a11y.remove").to_string()).on_click({
         let send = send(on_event, PublishEvent::ClearCover);
         move |_, window, cx| send(window, cx)
     }));

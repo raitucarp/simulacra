@@ -1,6 +1,7 @@
 //! The learn sheet's frame: a scrim, the elevated sheet with its header (what is being
 //! learnt), the body and the footer.
 
+use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use super::request::LearnSource;
 use super::LearnSheet;
@@ -76,7 +77,7 @@ impl LearnSheet {
             (false, LearnSource::Post(_)) => tr("review.learn.post_title"),
             (false, LearnSource::Document { .. }) => tr("review.learn.passages_title"),
         };
-        let close = Button::new(CLOSE_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).tooltip(tr("review.learn.close")).on_click(cx.listener(|this, _, _, cx| this.close(cx)));
+        let close = Button::new(CLOSE_ID).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("review.learn.close")).on_click(cx.listener(|this, _, _, cx| this.close(cx)));
         div()
             .flex()
             .items_center()

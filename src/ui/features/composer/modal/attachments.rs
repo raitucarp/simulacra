@@ -1,6 +1,7 @@
 //! Attachment UI: link and image path input rows and the action bar (attached images are
 //! listed by `media_tray`).
 
+use crate::ui::components::NamedButton;
 use super::super::consts::{
     MODAL_BROWSE_IMAGE_BTN_ID, MODAL_CLEAR_IMAGE_INPUT_BTN_ID, MODAL_CLEAR_LINK_BTN_ID,
     MODAL_IMAGE_IDEAS_BTN_ID, MODAL_IMAGE_INPUT_ROW_ID, MODAL_PICK_IMAGE_BTN_ID, MODAL_TAG_BTN_ID,
@@ -36,7 +37,7 @@ impl ComposerModalView {
                     .ghost()
                     .small()
                     .icon(Icon::new(LucideIcon::Folder))
-                    .tooltip(t!("composer.pick_image").to_string())
+                    .named(t!("composer.pick_image").to_string())
                     .on_click(move |_, window, cx| (on_pick_image_browse)(window, cx)),
             )
             .child(clear_button(MODAL_CLEAR_IMAGE_INPUT_BTN_ID, self.callbacks.on_clear_image.clone(), theme))
@@ -56,27 +57,27 @@ impl ComposerModalView {
             .pt(self.theme.spacing_xs)
             .child(
                 attachment_button(MODAL_PICK_IMAGE_BTN_ID, LucideIcon::Image)
-                    .tooltip(t!("composer.pick_image").to_string())
+                    .named(t!("composer.pick_image").to_string())
                     .on_click(move |_, window, cx| (pick_image)(window, cx)),
             )
             .child(
                 attachment_button(MODAL_TOGGLE_IMAGE_INPUT_BTN_ID, LucideIcon::Folder)
-                    .tooltip(t!("composer.toggle_image_input").to_string())
+                    .named(t!("composer.toggle_image_input").to_string())
                     .on_click(move |_, window, cx| (toggle_image)(window, cx)),
             )
             .child(
                 attachment_button(MODAL_TOGGLE_LINK_BTN_ID, LucideIcon::Link2)
-                    .tooltip(t!("composer.attach_link").to_string())
+                    .named(t!("composer.attach_link").to_string())
                     .on_click(move |_, window, cx| (toggle_link)(window, cx)),
             )
             .child(
                 attachment_button(MODAL_TAG_BTN_ID, LucideIcon::Hash)
-                    .tooltip(t!("composer.insert_tag").to_string())
+                    .named(t!("composer.insert_tag").to_string())
                     .on_click(move |_, window, cx| (insert_tag)(window, cx)),
             )
             .child(
                 attachment_button(MODAL_IMAGE_IDEAS_BTN_ID, LucideIcon::Sparkles)
-                    .tooltip(t!("image_ideas.open").to_string())
+                    .named(t!("image_ideas.open").to_string())
                     .on_click(move |_, window, cx| (image_ideas)(window, cx)),
             )
     }

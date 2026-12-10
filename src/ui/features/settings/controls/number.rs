@@ -1,6 +1,7 @@
 //! A number stepper: minus, the readout in its unit, plus. Each button moves one step and
 //! is disabled at its end of the range.
 
+use crate::ui::components::NamedButton;
 use super::super::catalog::SettingRow;
 use super::super::row::{element_id_of, RowContext};
 use super::labels::number_readout;
@@ -23,9 +24,9 @@ pub(super) fn render(ctx: &RowContext, row: SettingRow, field: SettingField, spe
         let tooltip = if steps < 0 { t!("prefs.ui.decrease") } else { t!("prefs.ui.increase") };
         Button::new(element_id_of(row, part))
             .ghost()
-            .xsmall()
+            .small()
             .icon(Icon::new(icon).size(theme.icon_size_sm))
-            .tooltip(tooltip.to_string())
+            .named(tooltip.to_string())
             .disabled(!enabled || next == value)
             .on_click(move |_, window, cx| on_edit(field, SettingValue::Number(next), window, cx))
     });

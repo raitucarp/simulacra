@@ -1,5 +1,5 @@
 use super::*;
-use crate::theme::color::{composite, contrast_ratio, relative_luminance, AA_TEXT_CONTRAST, AA_UI_CONTRAST};
+use crate::theme::color::{composite, contrast_ratio, relative_luminance, AA_TEXT_CONTRAST, WHITE};
 use crate::theme::palette::PaletteMode;
 use crate::theme::registry::{ThemeRegistry, DEFAULT_PALETTE_ID};
 use gpui_kit::{px, rgb, rgba, Rgba};
@@ -64,10 +64,21 @@ fn every_preset_passes_the_contrast_guard() {
                 assert!(ratio >= AA_TEXT_CONTRAST, "{}: {role} on {surface} = {ratio:.2}", palette.id);
             }
         }
-        let on_accent = contrast_ratio(t.on_accent, t.accent_brand);
-        assert!(on_accent >= AA_UI_CONTRAST, "{}: on_accent = {on_accent:.2}", palette.id);
-        assert!(contrast_ratio(t.on_danger, t.accent_danger) >= AA_UI_CONTRAST, "{}", palette.id);
+        for (role, label, fill) in [("on_accent", t.on_accent, t.accent_brand_fill), ("on_danger", t.on_danger, t.accent_danger_fill)] {
+            let ratio = contrast_ratio(label, fill);
+            assert!(ratio >= AA_TEXT_CONTRAST, "{}: {role} = {ratio:.2}", palette.id);
+        }
     }
+}
+
+#[test]
+fn button_fills_keep_the_accent_when_its_label_already_reads() {
+    let light = derive_default_tokens(palette("github-light"));
+    assert_eq!((light.accent_brand_fill, light.accent_danger_fill), (light.accent_brand, light.accent_danger));
+    let dark = derive_default_tokens(palette(DEFAULT_PALETTE_ID));
+    assert_eq!((dark.on_accent, dark.on_danger), (WHITE, WHITE), "the default keeps white labels");
+    assert!(relative_luminance(dark.accent_brand_fill) < relative_luminance(dark.accent_brand), "violet darkens a little for white");
+    assert_close("accent_brand_fill", dark.accent_brand_fill, dark.accent_brand);
 }
 
 #[test]

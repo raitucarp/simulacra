@@ -82,7 +82,7 @@ fn action_row(p: &ThemeTokens) -> Div {
         .justify_between()
         .text_size(p.font_size_2xs)
         .child(pill(p.accent_brand_subtle, p.accent_brand, t!("appearance.preview_chip").to_string()))
-        .child(pill(p.accent_brand, p.on_accent, t!("composer.post_button").to_string()).font_weight(FontWeight::SEMIBOLD))
+        .child(pill(p.accent_brand_fill, p.on_accent, t!("composer.post_button").to_string()).font_weight(FontWeight::SEMIBOLD))
 }
 
 /// Name, credit and the Active / Custom badges, in the app's own chrome colors.

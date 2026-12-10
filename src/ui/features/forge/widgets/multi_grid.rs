@@ -88,7 +88,7 @@ impl<T: TraitOption> MultiSelectGrid<T> {
             .right(theme.spacing_xs)
             .p(theme.spacing_3xs)
             .rounded(theme.radius_full)
-            .bg(theme.accent_brand)
+            .bg(theme.accent_brand_fill)
             .text_color(theme.on_accent)
             .child(Icon::new(LucideIcon::Check).size(theme.font_size_xs));
         div().relative().child(Illustration::trait_card(option).width(self.card_width)).when(chosen, |art| art.child(badge))

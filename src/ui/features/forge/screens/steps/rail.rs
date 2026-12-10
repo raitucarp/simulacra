@@ -24,7 +24,7 @@ fn status_badge(item: &RailItem, theme: &ThemeTokens) -> Option<Div> {
             div()
                 .px(theme.spacing_xs)
                 .rounded(theme.radius_full)
-                .bg(theme.accent_danger)
+                .bg(theme.accent_danger_fill)
                 .text_size(theme.font_size_2xs)
                 .font_weight(FontWeight::BOLD)
                 .text_color(theme.on_danger)

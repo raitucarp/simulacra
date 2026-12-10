@@ -52,7 +52,7 @@ fn point_button(point: u8, chosen: bool, theme: &ThemeTokens, on_pick: ValueCall
     let (x, y) = point_center(point, theme.forge_wheel_size, dot);
     let corner = dot.as_f32() * HALF;
     let (bg, fg, ring) = if chosen {
-        (theme.accent_brand, theme.on_accent, theme.accent_brand)
+        (theme.accent_brand_fill, theme.on_accent, theme.accent_brand)
     } else {
         (theme.bg_card, theme.text_primary, theme.border_strong)
     };

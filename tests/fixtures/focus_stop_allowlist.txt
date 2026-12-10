@@ -3,6 +3,8 @@
 # click) and when it has fewer (lower or delete the line, so the list only shrinks).
 # Fix one with `.pressable(theme, name, activate)` from ui::components::KeyboardStop,
 # or with a kit Button, then lower its count.
+# Backdrops and scrims (command_palette/view/render.rs, composer/modal/render.rs,
+# settings/layout/frame.rs, feedback/guard.rs) stay mouse-only on purpose: Esc closes them.
 src/ui/features/alchemy/gallery.rs 1
 src/ui/features/alchemy/overlay.rs 1
 src/ui/features/arena/render/saved.rs 1
@@ -10,12 +12,13 @@ src/ui/features/beliefs/render/row.rs 1
 src/ui/features/canvas/link_controls.rs 1
 src/ui/features/canvas/link_picker.rs 1
 src/ui/features/canvas/shelf.rs 2
-src/ui/features/command_palette/view/render.rs 1
+src/ui/features/command_palette/view/render.rs 2
 src/ui/features/command_palette/view/semantic.rs 1
 src/ui/features/composer/feeling_bar.rs 1
 src/ui/features/composer/modal/attachments.rs 1
 src/ui/features/composer/modal/file_tray.rs 1
 src/ui/features/composer/modal/media_tray.rs 1
+src/ui/features/composer/modal/render.rs 1
 src/ui/features/composer/symbol_picker.rs 2
 src/ui/features/composer/tint_picker.rs 1
 src/ui/features/conjure/knobs.rs 1
@@ -70,6 +73,9 @@ src/ui/features/media/lightbox/chrome.rs 1
 src/ui/features/media/link_card.rs 1
 src/ui/features/mind_graph/details.rs 1
 src/ui/features/onboarding/footer.rs 1
+src/ui/features/post/body/inline.rs 1
+src/ui/features/post/checklist/row.rs 1
+src/ui/features/post/feeling_row.rs 1
 src/ui/features/post_actions/choices.rs 1
 src/ui/features/post_actions/rail.rs 1
 src/ui/features/properties/backlinks.rs 2
@@ -109,6 +115,7 @@ src/ui/features/rules/rule_runs.rs 1
 src/ui/features/search/rows.rs 1
 src/ui/features/search/saved_row.rs 1
 src/ui/features/semantic/indicator.rs 1
+src/ui/features/settings/layout/frame.rs 1
 src/ui/features/settings/panes/appearance/preview_card.rs 1
 src/ui/features/settings/panes/illustration_packs/card.rs 1
 src/ui/features/shell/render/drawer.rs 1
@@ -143,5 +150,6 @@ src/ui/features/views/open_questions.rs 1
 src/ui/features/views/rapid_log.rs 1
 src/ui/features/views/series.rs 1
 src/ui/features/views/still_true.rs 1
+src/ui/feedback/guard.rs 1
 src/ui/keymap/sheet.rs 1
 src/ui/menus/render.rs 1

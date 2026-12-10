@@ -11,11 +11,13 @@ mod keys;
 mod live; // finished mentions, tags and links as tokens
 mod popover;
 mod source;
+mod styled; // tokens in read-only text: the free compose preview
 mod tokens;
 
 pub use keys::assist_keys;
 pub use source::{AssistSource, AssistSources};
 use source::{LINK_TOKEN, MENTION_TOKEN, TAG_TOKEN};
+pub use styled::{link_labels, styled_tokens};
 pub use tokens::assist_token;
 
 use crate::domain::compose::assist::{rank, Candidate, Trigger, TriggerKind};

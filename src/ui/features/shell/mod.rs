@@ -34,6 +34,7 @@ mod journal_host;
 mod journey_host; // WS4
 mod inspector_state;
 mod lab_state;
+mod failed_runs; // U-13: runs whose model call failed
 mod lens_host; // sb F3
 mod learning_host;
 mod media_state;

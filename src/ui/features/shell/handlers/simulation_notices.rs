@@ -1,22 +1,23 @@
 //! User-facing toasts for generation failures (LLM errors and worker failures).
 //!
-//! The heuristic reply is still inserted; these notices make sure the user knows it
-//! was a fallback and why. Messages are already redacted by [`LlmFailure`]. Each distinct
-//! failure cause is shown once until the settings change or a generation succeeds.
+//! Nothing is posted when a model call fails (U-13): the run is shown as failed where its post
+//! would have been, and these toasts say why. They stay until closed and can't be silenced
+//! ([`crate::ui::feedback::alert`]); each carries Retry or "Open AI settings" (see
+//! `failure_toast`). Messages are already redacted by [`LlmFailure`]. A cause the scheduler
+//! keeps hitting is told once until the settings change or a call succeeds, unless the user
+//! asked for the run.
 
+use super::super::scheduler_state::LastAiError;
 use super::super::view::AppView;
+use super::failure_toast::{FailureToast, ToastAction};
 use crate::agent::runtime::GLOBAL_GATE_KEY;
 use crate::agent::schedule::FailureCause;
 use crate::agent::LlmFailure;
-use crate::domain::preferences::ToastKind;
-use jiff::Timestamp;
 use crate::error::AppError;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::*;
+use jiff::Timestamp;
 use rust_i18n::t;
-
-/// Notification id type for LLM failures; one toast per provider replaces the last.
-struct LlmFailureNotice;
 
 /// Notification id type for simulation worker failures.
 struct WorkerFailureNotice;
@@ -25,23 +26,17 @@ struct WorkerFailureNotice;
 struct StorageFailureNotice;
 
 impl AppView {
-    /// Records `failure` against the engine `gate_key` and backs its agents off; logs it and
-    /// shows it as a toast (provider + short message) only the first time its cause is seen
-    /// since the last reset.
-    pub(super) fn report_llm_failure(&mut self, gate_key: &str, failure: LlmFailure, window: &mut Window, cx: &mut Context<Self>) {
+    /// Records `failure` against the engine `gate_key` (its agents back off) and as the last AI
+    /// error, logs it and shows it as a toast: the first time its cause is seen since the last
+    /// reset, or whenever `toast.forced` (the user asked for the run).
+    pub(super) fn report_llm_failure(&mut self, gate_key: &str, failure: LlmFailure, toast: FailureToast, window: &mut Window, cx: &mut Context<Self>) {
         let first = self.scheduler.failures.gate_mut(gate_key).record_failure(FailureCause::of(&failure), Timestamp::now());
-        if first {
-            eprintln!("simulacra: {} request failed: {}", failure.provider, failure.message);
-            let provider = failure.provider.to_string();
-            let title = t!("simulation.llm_failed_title", provider = provider).to_string();
-            let note = if failure.missing_key {
-                Notification::warning(t!("simulation.llm_missing_key").to_string())
-            } else {
-                Notification::error(t!("simulation.llm_failed_body", error = failure.message).to_string())
-            };
-            self.toast(ToastKind::AiFailure, note.title(title).id1::<LlmFailureNotice>(failure.provider.id_str()).autohide(false), window, cx);
+        eprintln!("simulacra: {} request failed: {}", failure.provider, failure.message);
+        if first || toast.forced {
+            let note = self.llm_failure_note(&failure, toast.retry, cx);
+            crate::ui::feedback::alert(note, window, cx);
         }
-        self.scheduler.last_error = Some(failure);
+        self.scheduler.last_error = Some(LastAiError { failure, at: Timestamp::now() });
     }
 
     /// Tells the user, once, that autonomous posting waits for an API key.
@@ -53,9 +48,10 @@ impl AppView {
         let title = t!("scheduler.paused_title").to_string();
         let body = t!("scheduler.paused_no_key", provider = provider.to_string()).to_string();
         eprintln!("simulacra: {title}: {body}");
-        let note = Notification::warning(body.clone()).title(title).id1::<LlmFailureNotice>(provider.id_str()).autohide(false);
-        self.toast(ToastKind::AiFailure, note, window, cx);
-        self.scheduler.last_error = Some(LlmFailure::new(provider, &body, "", true));
+        let note = self.with_toast_action(Notification::warning(body.clone()).title(title), provider.id_str(), ToastAction::Settings, cx);
+        crate::ui::feedback::alert(note, window, cx);
+        let failure = LlmFailure::new(provider, &body, "", true).with_model(&self.state.llm_settings.model);
+        self.scheduler.last_error = Some(LastAiError { failure, at: Timestamp::now() });
     }
 
     /// Forgets every shown failure notice and backoff (settings or credentials changed), so

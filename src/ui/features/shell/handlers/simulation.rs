@@ -2,12 +2,15 @@
 //!
 //! Both the manual "run agent" action and the scheduler heartbeat go through
 //! [`AppView::spawn_generation`], so every generation reports LLM failures and frees
-//! its slot in the scheduler's generation queue when it finishes.
+//! its slot in the scheduler's generation queue when it finishes. A failed call posts nothing
+//! (U-13): the run is kept as failed, with Retry (see `failed_runs`).
 
 use super::super::view::AppView;
+use super::failed_runs::Asked;
 use crate::agent::{DialecticEngine, JobKind, SimulationOutcome};
 use crate::domain::post::TriggerMode;
 use crate::domain::{NetworkId, Post, Profile, ProfileId};
+use crate::ui::feedback::reason_text;
 use gpui_kit::*;
 use tokio::sync::oneshot::error::RecvError;
 
@@ -41,47 +44,43 @@ impl AppView {
     }
 
     /// Generates `agent`'s post of `kind` (a reply or a new post) off the UI thread, then
-    /// inserts it, reports any LLM failure and releases the agent's queue slot. The caller
-    /// must already have marked the agent in flight.
-    pub(super) fn spawn_generation(
-        &mut self,
-        agent: Profile,
-        kind: JobKind,
-        network: NetworkId,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
+    /// inserts it (or, when the model failed, keeps the run as failed and posts nothing) and
+    /// releases the agent's queue slot. The caller must already have marked the agent in flight.
+    pub(super) fn spawn_generation(&mut self, agent: Profile, kind: JobKind, network: NetworkId, window: &mut Window, cx: &mut Context<Self>) {
+        self.spawn_generation_as(agent, Asked { kind, network, retry: false }, window, cx);
+    }
+
+    /// [`Self::spawn_generation`] of what was `asked`.
+    pub(super) fn spawn_generation_as(&mut self, agent: Profile, asked: Asked, window: &mut Window, cx: &mut Context<Self>) {
         let agent_id = agent.id.clone();
-        if kind.parent().is_some_and(|parent| self.state.get_post(&parent.post.id).is_none_or(|post| !self.state.may_read(&agent_id, post))) {
+        if asked.kind.parent().is_some_and(|parent| self.state.get_post(&parent.post.id).is_none_or(|post| !self.state.may_read(&agent_id, post))) {
             return self.scheduler.queue.complete(&agent_id); // N8: never answer a post outside the agent's scope
         }
-        let job = self.engine_job(agent, kind, network);
+        let job = self.engine_job(agent, asked.kind.clone(), asked.network.clone());
         let rx = DialecticEngine::spawn_engine_simulation(job);
         cx.spawn_in(window, async move |entity, cx| {
             let outcome = rx.await;
             let _ = entity.update_in(cx, |this, window, cx| {
-                this.finish_generation(&agent_id, outcome, window, cx);
+                this.finish_generation(&agent_id, asked, outcome, window, cx);
             });
         })
         .detach();
     }
 
-    /// Applies a finished generation and starts the next queued one.
-    fn finish_generation(
-        &mut self,
-        agent_id: &ProfileId,
-        outcome: Result<SimulationOutcome, RecvError>,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) {
+    /// Applies a finished generation (or its failure) and starts the next queued one.
+    fn finish_generation(&mut self, agent_id: &ProfileId, asked: Asked, outcome: Result<SimulationOutcome, RecvError>, window: &mut Window, cx: &mut Context<Self>) {
         self.scheduler.queue.complete(agent_id);
-        match outcome {
-            // A5: a run the user cancelled while it was writing is dropped here.
-            Ok(outcome) if self.lab.runs.finished(agent_id, Some(outcome.reply.id.clone()), false) => self.apply_generation(agent_id, outcome, window, cx),
-            Ok(_) => {}
-            Err(_) => {
-                self.lab.runs.finished(agent_id, None, true);
-                self.report_worker_failure(window, cx);
+        let result = match &outcome {
+            Ok(SimulationOutcome { llm_error: None, reply, .. }) => Ok(Some(reply.id.clone())),
+            Ok(SimulationOutcome { llm_error: Some(failure), .. }) => Err(reason_text(Some(failure.kind))),
+            Err(_) => Err(reason_text(None)),
+        };
+        // A5: a run the user cancelled while it was writing is dropped here.
+        if self.lab.runs.finished(agent_id, result) {
+            match outcome {
+                Ok(SimulationOutcome { llm_error: Some(failure), gate_key, .. }) => self.generation_failed(agent_id, asked, Some(failure), &gate_key, window, cx),
+                Ok(outcome) => self.apply_generation(agent_id, outcome, window, cx),
+                Err(_) => self.generation_failed(agent_id, asked, None, "", window, cx),
             }
         }
         self.pump_generation_queue(window, cx);
@@ -89,15 +88,13 @@ impl AppView {
         cx.notify();
     }
 
-    /// Reports the outcome's failures, updates beliefs and inserts its posts and reactions.
+    /// Updates beliefs and inserts a written post, its thread and its reactions.
     fn apply_generation(&mut self, agent_id: &ProfileId, outcome: SimulationOutcome, window: &mut Window, cx: &mut Context<Self>) {
-        let SimulationOutcome { reply, thread, llm_error, gate_key, image_error, reactions } = outcome;
+        let SimulationOutcome { reply, thread, gate_key, image_error, reactions, .. } = outcome;
         let answered = reply.reply_to_id.clone(); // R8: the post its reactions go to
-        let generated = llm_error.is_none(); // sb F1: only a model's reply updates beliefs
-        let reason = llm_error.as_ref().map(super::alchemy::failure_reason);
-        match llm_error {
-            Some(failure) => self.report_llm_failure(&gate_key, failure, window, cx),
-            None => self.scheduler.failures.reset(&gate_key),
+        self.scheduler.failures.reset(&gate_key);
+        if self.lab.failed.clear_agent(agent_id) {
+            self.feed.stream.remeasure(); // its earlier failed run is answered now
         }
         if let Some(err) = image_error {
             eprintln!("simulacra: image generation failed: {err}");
@@ -106,15 +103,10 @@ impl AppView {
             return; // immutable posts: a version the agent was asked for, not a reply
         }
         if let Some(mark) = reply.extras.alchemy.clone().filter(|mark| !mark.key.is_empty()) {
-            if let Some(reason) = reason {
-                return self.alchemy_failed(&mark, reason, cx); // never a failure cached as the answer
-            }
             let answer = std::iter::once(&reply).chain(&thread).map(|post| post.content.as_str()).collect::<Vec<_>>().join("\n");
             return self.answer_alchemy(&mark, answer, window, cx); // alchemy: an AI node's answer stays off the feed
         }
-        if generated {
-            self.update_beliefs_from_reply(&reply, cx);
-        }
+        self.update_beliefs_from_reply(&reply, cx); // sb F1: only a model's reply updates beliefs
         for post in std::iter::once(reply).chain(thread) {
             self.insert_simulated_reply(post, window, cx);
         }

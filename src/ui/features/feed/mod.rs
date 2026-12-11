@@ -7,6 +7,7 @@
 mod callbacks;
 mod consts;
 mod end_card; // N4
+mod failed_run; // U-13: runs whose model call failed
 pub mod filter; // the chip naming a tag or search filter, and honest empty states
 mod inspector;
 mod inspector_backlinks; // N1
@@ -42,5 +43,6 @@ pub use render::render_main_feed;
 #[cfg(test)]
 pub(crate) use inspector_views::thread_posts; // epic W: the views tests build threads
 pub use end_card::EndCard; // N4
+pub use failed_run::{FailedRows, FailedRunAction, FailedRunEvent, FailedRunRow};
 pub use stream::{FeedReader, StreamInputs, StreamRows};
 pub use threadline::compute_stream_threadline_style;

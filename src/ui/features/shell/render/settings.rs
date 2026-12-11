@@ -6,7 +6,7 @@ use super::super::view::AppView;
 use crate::ui::features::guides::GuideScreen;
 use crate::ui::responsive::LayoutClass;
 use crate::ui::features::settings::{
-    AiPaneProps, CredentialEditorView, CredentialRowView, CredentialsPaneProps, PersonaOption, SchedulerStatus, SettingsActions,
+    AiPaneProps, CredentialEditorView, CredentialRowView, CredentialsPaneProps, LastAiErrorView, PersonaOption, SchedulerStatus, SettingsActions,
     SettingsData, SettingsModal,
 };
 use gpui_kit::App;
@@ -67,7 +67,7 @@ impl AppView {
             heartbeat_seconds: HEARTBEAT_INTERVAL.as_secs(),
             running: scheduler.queue.in_flight_len(),
             queued: scheduler.queue.pending_len(),
-            last_error: scheduler.last_error.as_ref().map(|e| (e.provider.to_string(), e.message.clone())),
+            last_error: self.last_error_view(),
         }
     }
 
@@ -80,7 +80,17 @@ impl AppView {
             endpoint: self.llm_inputs.endpoint.clone(),
             on_select_provider: Box::new(bind.with(Self::select_provider)),
             on_select_preset: Box::new(bind.with(Self::select_preset_model)),
+            last_error: self.last_error_view(),
         }
+    }
+
+    /// U-13: the latest failed model call, for the Last AI error row.
+    fn last_error_view(&self) -> Option<LastAiErrorView> {
+        let error = self.scheduler.last_error.as_ref()?;
+        let failure = &error.failure;
+        let source = if failure.model.is_empty() { failure.provider.to_string() } else { format!("{} · {}", failure.provider, failure.model) };
+        let at = crate::time::local(error.at).strftime("%Y-%m-%d %H:%M").to_string();
+        Some(LastAiErrorView { at, source, reason: crate::ui::feedback::reason_text(Some(failure.kind)), detail: failure.message.clone() })
     }
 
     /// Stored credentials (masked), the open form and its callbacks.

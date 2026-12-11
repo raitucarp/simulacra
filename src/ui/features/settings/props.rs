@@ -22,8 +22,28 @@ pub struct SchedulerStatus {
     pub heartbeat_seconds: u64,
     pub running: usize,
     pub queued: usize,
-    /// The most recent model failure as `(provider, message)`, already redacted.
-    pub last_error: Option<(String, String)>,
+    /// The most recent model failure, already redacted.
+    pub last_error: Option<LastAiErrorView>,
+}
+
+/// The latest failed model call, for the Last AI error row (U-13).
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct LastAiErrorView {
+    /// When it failed, in local time.
+    pub at: String,
+    /// The provider, and the model when known ("OpenAI · gpt-4o").
+    pub source: String,
+    /// The plain reason.
+    pub reason: String,
+    /// The provider's own message, with every key redacted.
+    pub detail: String,
+}
+
+impl LastAiErrorView {
+    /// The text Copy puts on the clipboard.
+    pub fn report(&self) -> String {
+        [self.at.as_str(), self.source.as_str(), self.reason.as_str(), self.detail.as_str()].join("\n")
+    }
 }
 
 /// The developer API's state for its Settings row (WS1).
@@ -76,4 +96,6 @@ pub struct AiPaneProps {
     pub endpoint: Entity<InputState>,
     pub on_select_provider: SelectProviderCallback,
     pub on_select_preset: SelectPresetModelCallback,
+    /// The Last AI error row (U-13).
+    pub last_error: Option<LastAiErrorView>,
 }

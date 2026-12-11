@@ -15,13 +15,15 @@ pub struct LabState {
     pub posts: crate::ui::features::roster::ProfilePosts,
     /// A5: the runs the user started from agents' profiles.
     pub runs: crate::agent::schedule::ManualRuns,
+    /// U-13: runs whose model call failed (nothing was posted), kept with Retry.
+    pub failed: super::failed_runs::FailedRuns,
 }
 
 impl LabState {
     /// Selects the first network agent (or the first profile).
     pub(super) fn new(state: &AppState) -> Self {
         let first = state.current_network_agents().first().copied().or_else(|| state.user_profiles.first());
-        Self { selected_profile_id: first.map(|profile| profile.id.clone()), posts: Default::default(), runs: Default::default() }
+        Self { selected_profile_id: first.map(|profile| profile.id.clone()), posts: Default::default(), runs: Default::default(), failed: Default::default() }
     }
 }
 

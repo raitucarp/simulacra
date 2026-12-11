@@ -47,9 +47,10 @@ fn an_agents_node_waits_then_reads_its_cached_answer() {
     assert!(pending[0].prompt().contains("A long story about a key."));
     assert_eq!(evaluation.state(preview), Some(&NodeState::Blocked));
     let key = pending[0].key.clone();
-    spec.answers.insert(key, "A key.".to_string());
+    spec.answers.insert(key.clone(), "A key.".to_string());
     let evaluation = evaluator.evaluate(&spec, &Shelf);
     assert!(evaluation.pending().is_empty());
+    assert_eq!(evaluation.answered.get(&summary).map(|request| request.key.as_str()), Some(key.as_str()), "Redo can ask again");
     assert_eq!(evaluation.writings[0].texts, vec!["A key.".to_string()]);
 }
 

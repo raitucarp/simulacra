@@ -43,15 +43,4 @@ impl DialecticEngine {
             ),
         }
     }
-
-    /// The offline text of a version job: the post with a closing thought, or a plain note.
-    pub(super) fn version_heuristic_text(post: &AuthoredPost, agent: &Profile, task: &VersionTask) -> String {
-        match task {
-            VersionTask::Revise(_) => {
-                let text = format!("{} Though I hold it less tightly now.\n{CHANGELOG_LABEL} Softened the claim after the replies.", post.post.content.trim());
-                super::heuristic::styled(agent, text)
-            }
-            VersionTask::Note { .. } => "Reworded and extended the thought.".to_string(),
-        }
-    }
 }

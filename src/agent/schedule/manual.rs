@@ -16,8 +16,8 @@ pub enum RunStatus {
     Writing,
     /// Its post landed.
     Done { post: Option<PostId> },
-    /// The model failed (the shell has said why).
-    Failed,
+    /// The model failed: nothing was posted. `reason` says why, in plain words.
+    Failed { reason: String },
     /// The user cancelled it; a reply still landing is dropped.
     Cancelled,
 }
@@ -79,18 +79,33 @@ impl ManualRuns {
         Some(run.mode.clone())
     }
 
-    /// The writing run of `agent` ended with `post` (or failed); `false` when the user
-    /// cancelled it, so its post must be dropped. Generations the user did not start pass.
-    pub fn finished(&mut self, agent: &ProfileId, post: Option<PostId>, failed: bool) -> bool {
+    /// The writing run of `agent` ended with `post` (or failed, with the reason); `false` when
+    /// the user cancelled it, so its post must be dropped. Generations the user did not start pass.
+    pub fn finished(&mut self, agent: &ProfileId, outcome: Result<Option<PostId>, String>) -> bool {
         let Some(run) = self.runs.get_mut(agent) else { return true };
         if run.discard {
             run.discard = false;
             return false;
         }
         if run.status == RunStatus::Writing {
-            run.status = if failed { RunStatus::Failed } else { RunStatus::Done { post } };
+            run.status = match outcome {
+                Ok(post) => RunStatus::Done { post },
+                Err(reason) => RunStatus::Failed { reason },
+            };
         }
         true
+    }
+
+    /// Retry: `agent`'s failed run is writing again; whether there was one.
+    pub fn restart(&mut self, agent: &ProfileId) -> bool {
+        let Some(run) = self.runs.get_mut(agent).filter(|run| matches!(run.status, RunStatus::Failed { .. })) else { return false };
+        run.status = RunStatus::Writing;
+        true
+    }
+
+    /// What `agent`'s latest run asked for.
+    pub fn mode(&self, agent: &ProfileId) -> Option<&TriggerMode> {
+        self.runs.get(agent).map(|run| &run.mode)
     }
 
     /// The user cancelled `agent`'s run.

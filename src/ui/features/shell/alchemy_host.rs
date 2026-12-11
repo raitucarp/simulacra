@@ -9,7 +9,7 @@ use crate::domain::PostId;
 use crate::state::AlchemyLibrary;
 use crate::ui::features::alchemy::{AlchemyPanel, Choices};
 use gpui_kit::*;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 /// What the library was last built from: the post revision, the collection entries and the
 /// publications.
@@ -19,6 +19,8 @@ type Stamp = (u64, usize, usize);
 pub struct AlchemyHost {
     pub panel: Entity<AlchemyPanel>,
     stamp: Option<Stamp>,
+    /// The requests out for an answer, as `(graph, key)`; Stop forgets a graph's (U-14).
+    pub asked: HashSet<(PostId, String)>,
     _subscription: Subscription,
 }
 
@@ -31,7 +33,7 @@ impl AppView {
         let theme = self.theme.clone();
         let panel = cx.new(|cx| AlchemyPanel::new(theme, window, cx));
         let subscription = cx.subscribe_in(&panel, window, Self::on_alchemy_event);
-        self.alchemy = Some(AlchemyHost { panel: panel.clone(), stamp: None, _subscription: subscription });
+        self.alchemy = Some(AlchemyHost { panel: panel.clone(), stamp: None, asked: HashSet::new(), _subscription: subscription });
         self.sync_alchemy(cx);
         panel
     }

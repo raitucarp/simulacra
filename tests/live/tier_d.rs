@@ -74,14 +74,14 @@ fn d04_embedding_unknown_model_is_model_not_found() {
 
 #[test]
 #[ignore = "live: calls the real Gemini API (cargo live)"]
-fn d05_engine_job_falls_back_with_a_redacted_failure() {
-    run(Tier::D, "engine job fake key: heuristic post, redacted notice", Model::Text, Key::NotNeeded, |live| {
+fn d05_engine_job_fails_with_a_redacted_failure() {
+    run(Tier::D, "engine job fake key: nothing posted, redacted notice", Model::Text, Key::NotNeeded, |live| {
         let mut job = job(live, JobKind::Reply(parent()), &EngineConfig::default());
         job.plan = simulacra::agent::runtime::EnginePlan::from_client(LlmClient::new(fake_settings(live)));
         let outcome = DialecticEngine::run_engine_job(job);
-        let failure = outcome.llm_error.ok_or("a fake key produced a model post")?;
+        let failure = outcome.llm_error.clone().ok_or("a fake key produced a model post")?;
         ensure(!failure.message.contains(FAKE_KEY), || "the fake key leaked into the notice".to_string())?;
-        ensure(!outcome.reply.content.trim().is_empty(), || "no heuristic post".to_string())?;
+        ensure(outcome.reply.content.trim().is_empty(), || "a made-up post stood in for the model".to_string())?;
         pass(format!("notice: {}", failure.message))
     });
 }

@@ -1,5 +1,6 @@
 //! Per-agent engine generations: an [`EngineJob`] runs on a worker thread and yields a
-//! [`SimulationOutcome`] (the heuristic post plus the failure when the engine fails).
+//! [`SimulationOutcome`]: the written post, or the failure when the engine fails (nothing is
+//! written in the agent's name then).
 
 use super::kind::JobKind;
 use super::outcome::SimulationOutcome;
@@ -56,8 +57,7 @@ impl DialecticEngine {
             Ok(result) => Self::engine_outcome(job, result),
             Err(raw) => {
                 let failure = job.plan.transport.describe_failure(&raw, &job.plan.credentials.secrets());
-                let text = job.kind.heuristic_text(&job.agent);
-                let reply = job.kind.post(job.agent, job.network, text, Default::default());
+                let reply = job.kind.post(job.agent, job.network, String::new(), Default::default()); // the empty draft: never posted
                 SimulationOutcome { reply, thread: Vec::new(), llm_error: Some(failure), gate_key: job.plan.gate_key, image_error: None, reactions: Vec::new() }
             }
         }

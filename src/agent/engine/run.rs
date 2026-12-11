@@ -1,7 +1,7 @@
-//! Generation entry points: LLM (async, blocking, background thread) and heuristic.
+//! Generation entry points: LLM (async, blocking, background thread).
 //!
-//! Every LLM path keeps the offline heuristic reply as a fallback, but never hides the
-//! failure: it is returned alongside the reply in a [`SimulationOutcome`]. The background
+//! No path makes up a reply when the model fails: the failure comes back in the
+//! [`SimulationOutcome`] with an empty draft, and nothing is posted in the agent's name. The background
 //! paths run through the per-agent engine runtime ([`super::job`]).
 
 use super::job::EngineJob;
@@ -12,13 +12,12 @@ use super::reply::build_reply;
 use super::DialecticEngine;
 use crate::agent::llm::LlmClient;
 use crate::agent::runtime::{EnginePlan, GLOBAL_GATE_KEY};
-use crate::domain::post::ResolvedSeed;
-use crate::domain::{AuthoredPost, NetworkId, Post, Profile};
+use crate::domain::{AuthoredPost, NetworkId, Profile};
 use tokio::sync::oneshot;
 
 impl DialecticEngine {
-    /// Asynchronously generates a persona reply using the configured LLM provider,
-    /// falling back to heuristic text (and reporting why) when the request fails.
+    /// Asynchronously generates a persona reply using the configured LLM provider; when the
+    /// request fails, the outcome carries the failure and an empty draft.
     pub async fn generate_llm_response(
         parent_post: &AuthoredPost,
         agent_profile: &Profile,
@@ -29,7 +28,7 @@ impl DialecticEngine {
         let user_prompt = Self::persona_user_prompt(parent_post, agent_profile);
         let (content, llm_error) = match client.generate(&system_prompt, &user_prompt).await {
             Ok(text) => (text, None),
-            Err(raw) => (Self::generate_heuristic_text(parent_post, agent_profile), Some(client.describe_failure(&raw))),
+            Err(raw) => (String::new(), Some(client.describe_failure(&raw))),
         };
         let reply = build_reply(parent_post, agent_profile.clone(), network_id.clone(), content);
         SimulationOutcome { reply, thread: Vec::new(), llm_error, gate_key: GLOBAL_GATE_KEY.to_string(), image_error: None, reactions: Vec::new() }
@@ -57,8 +56,8 @@ impl DialecticEngine {
         Self::spawn_engine_simulation(Self::classic_job(parent_post, agent_profile, network_id, client, context))
     }
 
-    /// Synchronously generates a classic persona reply, falling back to heuristic text
-    /// (and reporting why) when the request fails.
+    /// Synchronously generates a classic persona reply (an empty draft and the failure when
+    /// the request fails).
     pub fn generate_llm_response_sync(
         parent_post: &AuthoredPost,
         agent_profile: &Profile,
@@ -67,24 +66,6 @@ impl DialecticEngine {
     ) -> SimulationOutcome {
         let job = Self::classic_job(parent_post.clone(), agent_profile.clone(), network_id.clone(), client, PromptContext::default());
         Self::run_engine_job(job)
-    }
-
-    /// Generates an autonomous persona reply to a newly published thought (synchronous heuristic mode).
-    pub fn generate_response(
-        parent_post: &AuthoredPost,
-        agent_profile: &Profile,
-        network_id: &NetworkId,
-    ) -> Post {
-        let response_text = Self::generate_heuristic_text(parent_post, agent_profile);
-        build_reply(parent_post, agent_profile.clone(), network_id.clone(), response_text)
-    }
-
-    /// Generates a new top-level persona post from `seed` (synchronous heuristic mode, used
-    /// when no model is configured).
-    pub fn generate_root_post(agent_profile: &Profile, network_id: &NetworkId, seed: &ResolvedSeed) -> Post {
-        let kind = JobKind::NewPost(seed.clone());
-        let text = kind.heuristic_text(agent_profile);
-        kind.post(agent_profile.clone(), network_id.clone(), text, Default::default())
     }
 
     /// A job for the classic engine: `client`, free text, no tools, no image.

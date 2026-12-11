@@ -1,5 +1,6 @@
 //! Changing the graph: adding, deleting, duplicating, muting, bypassing and grouping nodes,
-//! linking sockets (a refused link says why), setting a node's settings, running and writing.
+//! linking sockets (a refused link says why), setting a node's settings, running (Stop, and
+//! Redo of an answer) and writing.
 
 use super::labels;
 use super::panel::{AlchemyPanel, RunState};
@@ -104,6 +105,21 @@ impl AlchemyPanel {
         self.failed.clear(); // every waiting node is asked again
         cx.emit(AlchemyEvent::Ask(graph, requests));
         cx.notify();
+    }
+
+    /// Stop: stops waiting for the answers asked; any that still arrive are not kept.
+    pub(super) fn stop(&mut self, cx: &mut Context<Self>) {
+        let Some(graph) = self.graph.clone() else { return };
+        (self.run, self.notice) = (RunState::Idle, Some(labels::tr("alchemy.run.stopped")));
+        cx.emit(AlchemyEvent::Stop(graph));
+        cx.notify();
+    }
+
+    /// Redo: asks again for node `node`'s answer; the earlier one stays until a new one comes.
+    pub(super) fn redo(&mut self, node: NodeId, cx: &mut Context<Self>) {
+        if let Some(request) = self.evaluation.answered.get(&node).cloned() {
+            self.retry(request, cx);
+        }
     }
 
     /// Writes every output as posts.

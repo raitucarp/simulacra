@@ -64,19 +64,9 @@ impl JobKind {
         }
     }
 
-    /// The offline text used when no model could be reached.
-    pub(super) fn heuristic_text(&self, agent: &Profile) -> String {
-        match self {
-            Self::Reply(parent) | Self::Lens { parent, .. } | Self::Frame { parent, .. } => DialecticEngine::generate_heuristic_text(parent, agent),
-            Self::NewPost(seed) => DialecticEngine::generate_heuristic_root_text(agent, seed),
-            Self::Progress { item, .. } => DialecticEngine::generate_progress_text(agent, item),
-            Self::Version { post, task } => DialecticEngine::version_heuristic_text(post, agent, task),
-            // never a made-up answer: a failed run shows as failed and asks again
-            Self::Alchemy { .. } | Self::TextOp { .. } => String::new(),
-        }
-    }
-
-    /// The post carrying `content` and `extras`; a new post also cites its seed document.
+    /// The post carrying `content` and `extras`; a new post also cites its seed document. When
+    /// the model failed, the shell gets this post with empty `content` as the draft that names
+    /// what was asked (parent, marks), and never posts it.
     pub(super) fn post(&self, agent: Profile, network: NetworkId, content: String, extras: PostExtras) -> Post {
         let (content, suggests) = match self {
             Self::Frame { tool, known, .. } => split_reply(*tool, &content, &known.iter().map(|(id, _)| id.clone()).collect::<Vec<_>>()),

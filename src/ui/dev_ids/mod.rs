@@ -12,11 +12,11 @@ mod buttons; mod canvas; mod guides; // research canvases
 mod journey; mod rows; // WS4; WS2
 mod conjure; pub use conjure::*; // agent from a description
 mod frame_maps; pub use frame_maps::*; // frames: map-shaped boards
-mod rules; mod frames; mod frames_tree; mod publish; mod workspaces; mod studio; mod properties; mod alchemy; mod versions; // if-then posts; frames; publications; the title bar's workspace tabs; the Text studio; post properties; alchemy; immutable posts
+mod rules; mod frames; mod frames_tree; mod publish; mod workspaces; mod studio; mod properties; mod alchemy; mod versions; mod failures; // if-then posts; frames; publications; the title bar's workspace tabs; the Text studio; post properties; alchemy; immutable posts; failed model calls
 pub use buttons::*; pub use canvas::*; pub use guides::*;
 pub use journey::*;
 pub use rows::*;
-pub use rules::*; pub use frames::*; pub use frames_tree::*; pub use publish::*; pub use workspaces::*; pub use studio::*; pub use properties::*; pub use alchemy::*; pub use versions::*;
+pub use rules::*; pub use frames::*; pub use frames_tree::*; pub use publish::*; pub use workspaces::*; pub use studio::*; pub use properties::*; pub use alchemy::*; pub use versions::*; pub use failures::*;
 
 // Shell regions.
 pub const SHELL: &str = "shell";

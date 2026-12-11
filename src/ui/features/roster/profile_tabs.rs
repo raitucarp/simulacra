@@ -28,7 +28,7 @@ pub(super) fn profile_tabs(active: ProfileTab, is_agent: bool, theme: &ThemeToke
         .child(pill(ProfileTab::Profile, PROFILE_ID, LucideIcon::User, "beliefs.tab.profile"))
         .child(pill(ProfileTab::Posts, POSTS_ID, LucideIcon::List, "roster.posts.tab"))
         .child(pill(ProfileTab::Beliefs, BELIEFS_ID, LucideIcon::Brain, "beliefs.tab.beliefs"))
-        .child(pill(ProfileTab::Recommended, RECOMMENDED_ID, LucideIcon::Sparkles, "roster.recommended.tab"))
+        .child(pill(ProfileTab::Recommended, RECOMMENDED_ID, LucideIcon::Star, "roster.recommended.tab"))
         .children(coach_mark(CoachMark::AgentTabs, theme))
 }
 

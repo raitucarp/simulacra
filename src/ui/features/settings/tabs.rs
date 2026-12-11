@@ -91,7 +91,7 @@ impl SettingsTab {
             Self::Notifications => LucideIcon::Volume2,
             Self::Shortcuts => LucideIcon::Keyboard,
             Self::Code => LucideIcon::Code,
-            Self::Symbols => LucideIcon::Sparkles,
+            Self::Symbols => LucideIcon::Shapes,
             Self::Licences => LucideIcon::Scale,
             Self::Advanced => LucideIcon::Terminal,
             Self::About => LucideIcon::Info,

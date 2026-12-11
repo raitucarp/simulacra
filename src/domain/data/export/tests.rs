@@ -100,8 +100,19 @@ fn thread_markdown_has_front_matter_and_keeps_wikilinks() {
     assert!(thread.contains("tags: [\"#mind\"]"));
     assert!(thread.contains("authors: [\"@ada\",\"@socrates\"]
 "), "{thread}");
-    assert!(thread.contains("### Socrates (@socrates) · 2026-11-03 12:00 UTC"));
+    assert!(thread.contains("### Socrates (@socrates) · AI agent · 2026-11-03 12:00 UTC")); // U-16: an agent is named as AI
     assert!(thread.contains("[[mirror]]"));
+}
+
+/// U-15: text AI wrote under the user's name says so in the export, with its model.
+#[test]
+fn ai_text_under_the_users_name_is_marked_in_markdown() {
+    use crate::domain::post::{AiAsk, MadeWithAi, ModelRef};
+    let mut source = source();
+    source.posts[0].extras.made = Some(Box::new(MadeWithAi::of(AiAsk::Summary).on(Some(ModelRef::new("Gemini", "gemini-2.5-flash")))));
+    let files = bundle_files(&plan_export(&source, &options(ExportScope::Everything)), &source);
+    let thread = text_of(&files, "threads/2026-11-02-is-the-mind-a-mirror-mind");
+    assert!(thread.contains("### Ada (@ada) · made with AI (Gemini · gemini-2.5-flash) · 2026-11-02"), "{thread}");
 }
 
 /// A thread exported as Markdown and imported again (paragraph units) gives back every

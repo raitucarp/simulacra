@@ -9,7 +9,7 @@ mod output;
 mod run;
 
 pub use ai::{AiRequest, AiTask};
-pub use output::{OutputAction, Writing};
+pub use output::{ai_upstream, OutputAction, Writing};
 
 use super::graph::NodeId;
 use super::value::Value;

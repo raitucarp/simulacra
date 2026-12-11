@@ -10,6 +10,7 @@ use super::DialecticEngine;
 use crate::agent::runtime::{run_engine, EnginePlan, EngineResult};
 use crate::agent::tools::ToolContext;
 use crate::domain::image_prompt::subject_from_config;
+use crate::domain::post::MadeWithAi;
 use crate::domain::{NetworkId, Profile};
 use tokio::sync::oneshot;
 
@@ -67,6 +68,8 @@ impl DialecticEngine {
     fn engine_outcome(job: EngineJob, result: EngineResult) -> SimulationOutcome {
         let author = job.agent.id.clone();
         let mut reply = job.kind.post(job.agent, job.network, result.draft.body(), result.extras());
+        let made = job.kind.asked().map(|asked| Box::new(MadeWithAi::of(asked).on(Some(job.plan.transport.model_ref())))); // U-17
+        reply.extras.made = made.clone();
         reply.image_path = result.image_path.clone();
         if let Some(feeling) = result.draft.feeling.clone() {
             reply.kind = feeling; // M5: an agent allowed to post feelings gave one
@@ -76,6 +79,7 @@ impl DialecticEngine {
             let previous = thread.last().unwrap_or(&reply);
             let mut followup = build_followup(previous, author.clone(), part.trim().to_string());
             followup.extras.tint = reply.extras.tint; // sb C4: a tinted thread is tinted throughout
+            followup.extras.made = made.clone();
             thread.push(followup);
         }
         let reactions = if matches!(job.kind, JobKind::Reply(_) | JobKind::Progress { .. } | JobKind::Lens { .. }) { result.draft.reactions.clone() } else { Vec::new() };

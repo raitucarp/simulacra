@@ -39,7 +39,7 @@ pub fn suggested_badge(theme: &ThemeTokens, compact: bool) -> Div {
         .text_size(theme.font_size_2xs)
         .font_weight(FontWeight::SEMIBOLD)
         .text_color(theme.accent_dialectic_text)
-        .child(Icon::new(LucideIcon::Sparkles).size(theme.font_size_2xs));
+        .child(Icon::new(LucideIcon::Star).size(theme.font_size_2xs));
     if compact {
         pill
     } else {

@@ -39,6 +39,8 @@ pub struct PostFacts {
     pub rules: Vec<WatchingRule>,
     /// Frames: the post is a frame, or a piece of one.
     pub frame: Option<crate::ui::features::frames::post_menu::FrameFacts>,
+    /// U-17: an agent wrote it and can be asked again for the same thing.
+    pub ask_again: bool,
 }
 
 impl PostFacts {
@@ -58,6 +60,7 @@ impl PostFacts {
             changed_mind: post.extras.mind_change.is_some(),
             translation: !post.is_locked() && post.extras.translation.is_some(),
             frame: crate::ui::features::frames::post_menu::frame_facts(post, state),
+            ask_again: state.author_of(post).is_agent() && crate::domain::post::repeat_ask(post).is_some(),
             rules: state.rules.watching(&post.id).map(WatchingRule::of).collect(),
             answers: post.reply_to_id.as_ref().and_then(|parent| state.get_post(parent)).filter(|parent| !parent.is_locked() && crate::domain::post::open_question::is_open(parent) && state.author_of(parent).is_human_persona()).map(|parent| parent.id.clone()),
         }

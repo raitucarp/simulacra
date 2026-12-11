@@ -40,7 +40,7 @@ impl Family {
         match self {
             Self::Shape => "pencil-ruler",
             Self::Grammar => "type",
-            Self::Figure => "sparkles",
+            Self::Figure => "book-open-text",
             Self::Constraint => "puzzle",
             Self::Chance => "dices",
             Self::Material => "palette",

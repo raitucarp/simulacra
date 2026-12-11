@@ -49,6 +49,7 @@ fn a_run_writes_marked_posts_linked_to_their_sources() {
     let post = state.get_post(&written[0]).expect("the new post");
     assert!(post.linked_posts.contains(&source));
     assert_eq!(post.extras.alchemy.as_ref().map(|mark| mark.graph.clone()), Some(graph));
+    assert!(post.extras.made.is_none(), "U-15: no agent answered for it");
 }
 
 #[test]
@@ -103,4 +104,18 @@ fn a_publication_output_adds_what_it_wrote_to_the_publication() {
     assert_eq!(state.publish_alchemy(&elsewhere, &written).expect("nothing to add"), None);
     let gone = Writing { action: OutputAction::Publication(PostId::from("gone")), ..writing };
     assert!(state.publish_alchemy(&gone, &written).is_err());
+}
+
+#[test]
+fn an_output_an_agent_answered_for_is_marked_as_made_with_ai() {
+    use crate::domain::post::{AiAsk, MadeWithAi};
+    let mut state = AppState::new_in_memory();
+    let source = state.submit_post("Cities should be for walking.").expect("posted");
+    let spec = recipe(RecipeKey::SummarizeContrast, Some(source));
+    let output = spec.nodes.iter().find(|node| node.kind.is_output()).expect("an output").id;
+    let graph = state.start_alchemy("Contrast", spec).expect("started");
+    let writing = Writing { node: output, action: OutputAction::NewPost, texts: vec!["A contrast.".into()], sources: Vec::new() };
+    let written = state.write_alchemy(&graph, &writing).expect("written");
+    let post = state.get_post(&written[0]).expect("the new post");
+    assert_eq!(post.extras.made.as_deref(), Some(&MadeWithAi::of(AiAsk::Alchemy)));
 }

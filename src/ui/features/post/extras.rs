@@ -62,7 +62,7 @@ fn chip(icon: LucideIcon, text: String, color: Rgba, theme: &ThemeTokens) -> Div
 
 /// The author's mood while posting.
 pub fn mood_chip(mood: &str, theme: &ThemeTokens) -> Div {
-    chip(LucideIcon::Sparkles, mood.to_string(), theme.accent_agent_text, theme).font_weight(FontWeight::MEDIUM)
+    chip(LucideIcon::HeartPulse, mood.to_string(), theme.accent_agent_text, theme).font_weight(FontWeight::MEDIUM)
 }
 
 /// One tool call: its icon and name. A failed call says so in words, behind a warning icon in

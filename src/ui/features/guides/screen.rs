@@ -54,12 +54,12 @@ guide_screens! {
     Arena => "arena", GuideArt::Spot(SpotKey::Debate), [I::Swords, I::FlaskConical, I::Cpu];
     Agents => "agents", GuideArt::Settings("agents"), [I::UserPlus, I::Users, I::Zap];
     Personas => "personas", GuideArt::Spot(SpotKey::Ideas), [I::UserCheck, I::Repeat, I::UserPlus];
-    Forge => "forge", GuideArt::Guide(GuideKey::Forge), [I::Dices, I::ListOrdered, I::Sparkles];
+    Forge => "forge", GuideArt::Guide(GuideKey::Forge), [I::Dices, I::ListOrdered, I::Rocket];
     Insights => "insights", GuideArt::Guide(GuideKey::Insights), [I::ChartColumn, I::Eye, I::Filter];
     Tasks => "tasks", GuideArt::Guide(GuideKey::Tasks), [I::ListChecks, I::Calendar, I::Check];
     MindGraph => "mind_graph", GuideArt::Spot(SpotKey::Connections), [I::Share2, I::Maximize2, I::ExternalLink];
     Search => "search", GuideArt::Guide(GuideKey::Search), [I::Search, I::Filter, I::Bookmark];
-    Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Sparkles, I::Undo2]; // if-then posts
+    Rules => "rules", GuideArt::Guide(GuideKey::Rules), [I::Zap, I::Scroll, I::Undo2]; // if-then posts
     Canvas => "canvas", GuideArt::Guide(GuideKey::Canvas), [I::PanelLeft, I::Waypoints, I::LayoutGrid]; // research canvases
     TextStudio => "text_studio", GuideArt::Guide(GuideKey::TextStudio), [I::Layers, I::Sun, I::Check]; // the Text studio
     Workspaces => "workspaces", GuideArt::Guide(GuideKey::Workspaces), [I::LayoutGrid, I::Pencil, I::Plus]; // the title bar's workspaces

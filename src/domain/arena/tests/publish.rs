@@ -11,7 +11,7 @@ fn a_debate_becomes_one_continuous_thread_by_its_speakers() {
     let setup = setup(DebateFormat::Oxford, &[("a", Side::For), ("b", Side::Against)], 1);
     let long = "word ".repeat(80);
     let debate = Debate::new(ArenaId::new("d"), setup, now()).with_turn(&long, now()).with_turn("Short reply.", now());
-    let root = ThreadPart { author: agent("me"), text: "Motion: ban cars".into() };
+    let root = ThreadPart { author: agent("me"), text: "Motion: ban cars".into(), made: None };
     let parts = split_parts(&debate_parts(&debate, root, None), 120);
     assert!(parts.len() > 3, "the long turn continues in follow-ups");
     assert!(parts[1..parts.len() - 1].iter().all(|part| part.author == agent("a")));
@@ -44,4 +44,19 @@ fn the_summary_counts_stances_and_names_the_pivot() {
     assert!(text.starts_with("Experiment: T\nAct?"));
     assert!(text.contains("a: yes 1 · no 1"));
     assert!(text.ends_with("Turns on Means"));
+}
+
+#[test]
+fn ai_text_keeps_its_mark_on_every_post_it_is_split_into() {
+    use crate::domain::post::{AiAsk, MadeWithAi};
+    let verdict = ThreadPart { author: agent("me"), text: "word ".repeat(60), made: Some(MadeWithAi::of(AiAsk::Verdict)) };
+    let root = ThreadPart { author: agent("me"), text: "Motion".into(), made: None };
+    let mut next = 0;
+    let posts = build_thread(&split_parts(&[root, verdict], 120), &NetworkId::new("n"), now(), || {
+        next += 1;
+        PostId::new(format!("p{next}"))
+    })
+    .expect("posts");
+    assert!(posts.len() > 2 && posts[0].extras.made.is_none());
+    assert!(posts[1..].iter().all(|post| post.extras.made.as_deref() == Some(&MadeWithAi::of(AiAsk::Verdict))), "U-15: the verdict is marked as AI");
 }

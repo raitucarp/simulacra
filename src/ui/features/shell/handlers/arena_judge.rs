@@ -7,6 +7,8 @@ use super::super::arena_host::{ArenaRun, RunStep};
 use super::super::view::AppView;
 use crate::agent::post_actions::{ActionFailure, CancelToken};
 use crate::domain::arena::debate::{effective_judge, judge_prompt, judge_task, parse_verdict, turn_posts, Debate, Judge, Verdict, JUDGE_ANSWER_TOKENS};
+use crate::agent::runtime::EnginePlan;
+use crate::domain::post::ModelRef;
 use crate::domain::post_actions::ActionFailureKind;
 use crate::domain::thinking::argument::{extraction_prompt, parse_extraction, ArgumentMap, EXTRACT_ANSWER_TOKENS};
 use crate::domain::ProfileId;
@@ -42,6 +44,19 @@ impl AppView {
         }
     }
 
+    /// The provider and model `judge` answers through.
+    fn judge_model(&self, judge: &Judge) -> ModelRef {
+        let settings = &self.state.llm_settings;
+        let agent = match judge {
+            Judge::Agent(agent) => self.profile_of(agent),
+            Judge::GlobalModel => None,
+        };
+        match agent {
+            Some(agent) => EnginePlan::resolve(&agent.config.engine, settings, &self.state.credentials, self.state.media_dir()).transport.model_ref(),
+            None => ModelRef::new(settings.provider.to_string(), settings.provider.served_model(&settings.model)),
+        }
+    }
+
     /// The running debate, while `ticket` is current.
     fn judged_debate(&self, ticket: u64) -> Option<Debate> {
         let run = self.arena.run.as_ref().filter(|run| run.ticket == ticket)?;
@@ -52,8 +67,9 @@ impl AppView {
     fn finish_judge(&mut self, ticket: u64, outcome: Result<String, ActionFailure>, cx: &mut Context<Self>) {
         let Some(debate) = self.judged_debate(ticket) else { return };
         let judge = effective_judge(&debate.setup);
+        let model = Some(self.judge_model(&judge)); // U-17: which model judged
         match outcome.and_then(|raw| parse_verdict(&raw, &debate.setup, judge).ok_or(ActionFailure::local(ActionFailureKind::Empty))) {
-            Ok(verdict) => self.map_debate(&debate, verdict, cx),
+            Ok(verdict) => self.map_debate(&debate, Verdict { model, ..verdict }, cx),
             Err(failure) => self.arena_failed(failure),
         }
         self.arena_changed(cx);

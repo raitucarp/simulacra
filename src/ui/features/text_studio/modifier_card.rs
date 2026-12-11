@@ -74,7 +74,8 @@ fn body(modifier: &Modifier, stage: &Stage, view: &StudioView) -> Div {
     let hint = div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(tr(&format!("studio.op.{}.hint", modifier.op)));
     let done = stage.status == StageStatus::Done && stage.input != stage.output;
     let apply = done.then(|| {
-        Button::new(id_of(modifier, "apply")).ghost().xsmall().icon(Icon::new(LucideIcon::Check)).label(tr("studio.apply_here")).on_click(send(&view.on_event, StudioEvent::Apply(Some(modifier.id))))
+        let label = if view.agent_post && !view.from_editor { tr("studio.quote_here") } else { tr("studio.apply_here") }; // U-15: says it posts
+        Button::new(id_of(modifier, "apply")).ghost().xsmall().icon(Icon::new(LucideIcon::Check)).label(label).on_click(send(&view.on_event, StudioEvent::Apply(Some(modifier.id))))
     });
     div()
         .flex()

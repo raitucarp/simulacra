@@ -81,6 +81,16 @@ impl Transport {
         }
     }
 
+    /// The provider and model a reply comes from (U-17: recorded on the post it writes).
+    pub fn model_ref(&self) -> crate::domain::post::ModelRef {
+        let provider = self.provider();
+        let model = match self {
+            Self::Native(client) => provider.served_model(&client.settings().model).to_string(),
+            Self::Custom(custom) => custom.settings.model.trim().to_string(),
+        };
+        crate::domain::post::ModelRef::new(provider.to_string(), model)
+    }
+
     /// Whether the transport can be used (native providers need a key; custom requests
     /// carry their own authentication).
     pub fn is_ready(&self) -> bool {

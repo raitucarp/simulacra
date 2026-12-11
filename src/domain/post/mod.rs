@@ -20,6 +20,7 @@ mod extras;
 mod kind;
 mod lifecycle;
 pub mod lock; // X2: password-locked posts
+pub mod made_with; #[cfg(test)] mod made_with_tests; // U-15, U-17: what AI had a hand in a post
 pub mod pinned; // N7: pinned quotes
 pub mod properties; // post properties: key → post attributes
 pub mod question; // N9: ask the room
@@ -42,6 +43,7 @@ pub use authored::AuthoredPost;
 pub use extras::{PostExtras, SourceKind, SourceRef, ToolUse};
 pub use kind::{FeelingProblem, Intensity, KindKey, PostKind, MAX_FEELING_EMOJIS, MAX_FEELING_NOTE_CHARS}; // M1: feelings
 pub use lifecycle::{PostLifecycle, PostStatus};
+pub use made_with::{repeat_ask, AiAsk, MadeWithAi, ModelRef};
 pub use parse::{HASHTAG_SIGIL, MENTION_SIGIL, WIKILINK_CLOSE, WIKILINK_OPEN};
 pub use provenance::{PostOrigin, SourceLocator};
 pub use seed::{PostSeed, ResolvedSeed, SeedDocument, TriggerMode};

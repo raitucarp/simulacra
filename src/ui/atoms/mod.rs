@@ -10,7 +10,7 @@ pub mod pill;
 
 pub use avatar::{render_avatar, render_profile_avatar};
 pub use avatar_cache::forget_avatar;
-pub use badge::render_role_badge;
+pub use badge::{agent_label, ai_label, render_role_badge};
 pub use char_meter::{render_char_meter, render_char_meter_of};
 pub use elevation::ElevationExt;
 pub use monogram::{monogram_tint, render_monogram};

@@ -48,7 +48,7 @@ fn actions(sheet: &ConjureSheet, on_event: &ConjureAction, theme: &ThemeTokens) 
     let create_label = if sheet.mode == ConjureMode::Panel { tr("create_panel") } else { tr("create") };
     let create = send(on_event, ConjureEvent::Create);
     let forge = send(on_event, ConjureEvent::OpenInForge);
-    let create = Button::new(dev_ids::CONJURE_CREATE).primary().small().icon(Icon::new(LucideIcon::Sparkles)).label(create_label).disabled(busy).on_click(move |_, window, cx| create(window, cx));
+    let create = Button::new(dev_ids::CONJURE_CREATE).primary().small().icon(Icon::new(LucideIcon::UserPlus)).label(create_label).disabled(busy).on_click(move |_, window, cx| create(window, cx));
     let forge = Button::new(dev_ids::CONJURE_OPEN_FORGE).outline().small().icon(Icon::new(LucideIcon::Hammer)).label(tr("open_forge")).tooltip(tr("open_forge_hint")).disabled(busy).on_click(move |_, window, cx| forge(window, cx));
     div().flex().flex_wrap().justify_end().gap(theme.control_gap).child(forge).child(create)
 }

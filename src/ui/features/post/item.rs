@@ -101,7 +101,7 @@ fn render_content_column<L: PostLookup>(
         )
         .children(crate::ui::features::properties::render_property_block(effective, lookup, theme, &handlers)).children(crate::ui::features::frames::frame_card(effective, lookup.store().map_or(0, |store| store.frame_pieces(&effective.id).len()), handlers.data.as_ref().map(|data| &data.on_event), theme)) // frames; post properties
         .children(super::pinned_card::render_pinned_quote(effective, lookup, theme)) // N7
-        .children(super::media_lines::media_lines(effective, theme, &handlers)) // N11, N12
+        .children(super::media_lines::media_lines(effective, theme, &handlers)).children(super::made_chip::made_chip(effective, &lookup, theme, &handlers)) // N11, N12; U-15: AI text in a post of the user's
         .children(render_post_extras(&effective.extras, theme, handlers.links.on_source.as_ref()))
         .children(render_post_media(effective, lookup, theme, handlers.links.on_media.as_ref(), handlers.links.on_relink.as_ref()))
         .when_some(effective.quote_id.as_ref(), |this, quote_id| {

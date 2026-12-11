@@ -66,7 +66,7 @@ pub(super) fn arrange_spec(panel: &Panel) -> MenuSpec {
     MenuSpec::new().section(
         MenuSection::new()
             .entry(act("canvas.arrange.grid", "canvas.arrange.grid", LucideIcon::LayoutGrid, panel, |this, cx| this.arrange(Arrange::Grid, cx)))
-            .entry(act("canvas.arrange.tidy", "canvas.arrange.tidy", LucideIcon::Sparkles, panel, |this, cx| this.arrange(Arrange::Tidy, cx)))
+            .entry(act("canvas.arrange.tidy", "canvas.arrange.tidy", LucideIcon::LayoutGrid, panel, |this, cx| this.arrange(Arrange::Tidy, cx)))
             .entry(act("canvas.arrange.radial", "canvas.arrange.radial", LucideIcon::Atom, panel, |this, cx| this.arrange(Arrange::Radial, cx))),
     )
 }

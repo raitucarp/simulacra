@@ -108,9 +108,8 @@ pub struct PostExtras {
     /// N20: its text in the language the user is learning.
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "lenient::lenient")]
     pub translation: Option<Box<super::translation::Translation>>,
-    /// The rule that wrote this post (if-then posts).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub by_rule: Option<crate::domain::PostId>,
+    #[serde(default, skip_serializing_if = "Option::is_none")] pub by_rule: Option<crate::domain::PostId>, // the rule that wrote this post (if-then posts)
+    #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "lenient::lenient")] pub made: Option<Box<super::made_with::MadeWithAi>>, // U-15, U-17: what AI had a hand in it (older posts: none)
     #[serde(default, skip_serializing_if = "std::ops::Not::not")] pub immutable: bool, // immutable posts: every change is a new version; retracted, never deleted
     /// Alchemy: the graph (and its output node) that wrote this post.
     #[serde(default, skip_serializing_if = "Option::is_none")]

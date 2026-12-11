@@ -21,7 +21,7 @@ fn controls(own: bool, recent: &[&str], locked: bool) -> DataControls {
 #[test]
 fn starter_keys_have_their_icons_and_are_translated_everywhere() {
     assert_eq!(key_icon("source"), LucideIcon::BookOpen);
-    assert_eq!(key_icon("inspired by"), LucideIcon::Sparkles);
+    assert_eq!(key_icon("inspired by"), LucideIcon::Lightbulb);
     assert_eq!(key_icon("a key of my own"), LucideIcon::Tag, "a free key gets the tag");
     assert_eq!(key_label("a key of my own"), "a key of my own", "a free key shows as typed");
     let slugs = STARTER_KEYS.map(|key| crate::domain::post::properties::starter_key(key).expect("a starter").slug);

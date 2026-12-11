@@ -14,6 +14,7 @@ pub(in crate::ui::features::settings) struct EmbeddedPanes {
     pub appearance: Option<Entity<AppearancePanel>>,
     pub scheduler: SchedulerStatus,
     pub dev_api: DevApiView,
+    pub usage: super::super::props::UsageView, // P12
     pub symbols: Option<super::super::panes::SymbolSetsProps>,
     pub licences: Option<Vec<super::super::panes::LicenceView>>,
     pub runtimes: Option<super::super::panes::RuntimesProps>, // P1
@@ -23,7 +24,7 @@ pub(in crate::ui::features::settings) struct EmbeddedPanes {
 impl EmbeddedPanes {
     /// Whether `pane` brings its own section headings (it is not wrapped in a card).
     pub const fn is_block(pane: EmbeddedPane) -> bool {
-        !matches!(pane, EmbeddedPane::SchedulerStatus | EmbeddedPane::DevApiStatus)
+        !matches!(pane, EmbeddedPane::SchedulerStatus | EmbeddedPane::DevApiStatus | EmbeddedPane::Usage)
     }
 
     /// The element of `pane` (the first time only).
@@ -38,6 +39,7 @@ impl EmbeddedPanes {
             EmbeddedPane::IllustrationPacks => self.packs.take().map(|props| super::super::panes::render_illustration_packs(theme, props).into_any_element()),
             EmbeddedPane::SchedulerStatus => Some(render_scheduler_status(theme, &self.scheduler).into_any_element()),
             EmbeddedPane::DevApiStatus => Some(render_dev_api_status(theme, &self.dev_api).into_any_element()),
+            EmbeddedPane::Usage => Some(super::super::panes::render_usage(theme, &self.usage).into_any_element()),
             EmbeddedPane::About => Some(super::super::panes::render_about(theme).into_any_element()),
         }
     }

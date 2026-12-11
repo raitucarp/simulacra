@@ -4,7 +4,7 @@
 //! `Database` is a single type whose `impl` blocks are spread across the sibling
 //! modules by table (networks, profiles, posts, trending, settings, documents).
 
-mod arena;
+mod ai_usage; mod arena; // P12: the usage ledger
 mod arena_schema;
 mod beliefs;
 mod catalogue;

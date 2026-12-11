@@ -12,6 +12,7 @@ use crate::ui::features::guides::{coach_mark, CoachMark};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::base::Disableable;
 use gpui_kit::*;
+use rust_i18n::t;
 
 const THREAD_ID: &str = "arena-motion-from-thread";
 const START_ID: &str = dev_ids::ARENA_START_DEBATE;
@@ -46,7 +47,21 @@ impl ArenaPanel {
             .child(self.render_moderator(cx))
             .child(self.render_judges(cx))
             .children(problem.map(|problem| caption(setup_problem_text(problem), theme)))
+            .children(problem.is_none().then(|| caption(self.debate_preview_line(cx), theme))) // P12: its cost before it runs
             .child(control_row(theme).child(start))
+    }
+
+    /// What starting the debate would send (U-20): every request and about its tokens, against
+    /// what today's budget has left.
+    fn debate_preview_line(&self, cx: &App) -> String {
+        let estimate = crate::domain::spend::debate_estimate(&self.current_setup(cx));
+        let line = t!("arena.debate.preview", requests = estimate.requests, tokens = crate::ui::format::count(estimate.tokens)).to_string();
+        let Some(limits) = self.data.limits else { return line };
+        let spent = self.data.usage.on(&self.data.today);
+        let left = (limits.daily_requests > 0).then(|| limits.daily_requests.saturating_sub(spent.requests));
+        let fits = self.data.usage.allows(limits, &self.data.today, estimate.requests, estimate.tokens);
+        let left = left.map_or_else(|| tr("arena.lab.preview_unlimited"), |left| t!("arena.lab.preview_left", left = left).to_string());
+        if fits { format!("{line} · {left}") } else { format!("{line} · {left} · {}", tr("arena.lab.preview_over_budget")) }
     }
 
     fn render_formats(&self, cx: &mut Context<Self>) -> Div {

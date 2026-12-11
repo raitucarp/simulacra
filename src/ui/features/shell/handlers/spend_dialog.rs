@@ -1,6 +1,7 @@
-//! The "Ask before spending" confirm (sb P16): how many AI requests the action sends, what is
-//! left of today's budget, and "Don't ask again this session". It reuses the app's alert
-//! dialog, like the delete confirmations.
+//! The "Ask before spending" confirm (sb P16, P12): how many AI requests the action sends, about
+//! how many tokens and to which model, what is left of today's budget, and "Don't ask again
+//! this session" for actions of up to this size. It reuses the app's alert dialog, like the
+//! delete confirmations.
 
 use super::super::view::AppView;
 use super::spend::SpendResume;
@@ -27,12 +28,19 @@ pub(super) struct SpendAsk {
     pub decline: Option<SpendResume>,
 }
 
-/// The sentence under the title: the request count, then what today's budget has left.
-pub(super) fn spend_summary(estimate: SpendEstimate, left: Option<u32>) -> String {
+/// The sentence under the title: the request count, the tokens and model, then what today's
+/// budget has left.
+pub(super) fn spend_summary(estimate: &SpendEstimate, left: Option<u32>) -> String {
     let requests = t_count("spend.confirm.requests", estimate.requests as usize);
+    let model = estimate.model.as_str();
+    let target = match estimate.tokens {
+        0 => t!("spend.confirm.model", model = model).to_string(),
+        tokens => t!("spend.confirm.tokens", tokens = crate::ui::format::count(tokens), model = model).to_string(),
+    };
+    let line = if model.is_empty() { requests } else { format!("{requests} {target}") };
     match left {
-        Some(left) => format!("{requests} {}", t_count("spend.confirm.left", left as usize)),
-        None => requests,
+        Some(left) => format!("{line} {}", t_count("spend.confirm.left", left as usize)),
+        None => line,
     }
 }
 
@@ -40,11 +48,11 @@ pub(super) fn spend_summary(estimate: SpendEstimate, left: Option<u32>) -> Strin
 pub(super) fn open_spend_dialog(view: WeakEntity<AppView>, ask: SpendAsk, window: &mut Window, cx: &mut App) {
     let SpendAsk { estimate, left, gap, resume, decline } = ask;
     let (remember, resume, decline) = (Rc::new(Cell::new(false)), Rc::new(RefCell::new(Some(resume))), Rc::new(RefCell::new(decline)));
-    let summary = spend_summary(estimate, left);
+    let (summary, size) = (spend_summary(&estimate, left), estimate.requests as usize);
     window.open_alert_dialog(cx, move |alert, _, _| {
         let (ok_view, close_view, accepted, pending, declined) = (view.clone(), view.clone(), resume.clone(), resume.clone(), decline.clone());
-        let (tick, checked) = (remember.clone(), remember.clone());
-        let remember_box = Checkbox::new(REMEMBER_ID).checked(checked.get()).label(t!("spend.confirm.remember").to_string()).on_click(move |on, window, _| {
+        let (tick, checked, estimate) = (remember.clone(), remember.clone(), estimate.clone());
+        let remember_box = Checkbox::new(REMEMBER_ID).checked(checked.get()).label(t_count("spend.confirm.remember", size)).on_click(move |on, window, _| {
             tick.set(*on);
             window.refresh();
         });
@@ -59,7 +67,7 @@ pub(super) fn open_spend_dialog(view: WeakEntity<AppView>, ask: SpendAsk, window
             .on_ok(move |_, window, cx| {
                 if let Some(resume) = accepted.borrow_mut().take() {
                     let remembered = checked.get();
-                    let _ = ok_view.update(cx, |this, cx| this.accept_spend(estimate, remembered, resume, window, cx));
+                    let _ = ok_view.update(cx, |this, cx| this.accept_spend(&estimate, remembered, resume, window, cx));
                 }
                 true
             })

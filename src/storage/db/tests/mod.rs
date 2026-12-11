@@ -1,5 +1,6 @@
 //! Unit tests for the SQLite persistence layer.
 
+mod ai_usage; // P12
 mod arena;
 mod catalogue;
 mod embeddings;

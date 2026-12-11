@@ -6,7 +6,6 @@
 use super::super::view::AppView;
 use crate::agent::JobKind;
 use crate::domain::post::correction::CorrectionKind;
-use crate::domain::spend::SpendEstimate;
 use crate::domain::PostId;
 use crate::ui::features::composer::publish_error_message;
 use crate::ui::features::data::{tr, CorrectionDialog, CorrectionEvent};
@@ -69,7 +68,8 @@ impl AppView {
             return;
         }
         let resume = id.clone();
-        if self.confirm_spend(SpendEstimate::requests(agents.len() as u32), Box::new(move |this, window, cx| this.tell_citers(&resume, window, cx)), cx) {
+        let estimate = self.asks_estimate(&agents.iter().map(|agent| (agent.clone(), JobKind::Reply(parent.clone()))).collect::<Vec<_>>(), &network);
+        if self.confirm_spend(estimate, Box::new(move |this, window, cx| this.tell_citers(&resume, window, cx)), cx) {
             return;
         }
         let told: Vec<_> = agents.iter().map(|agent| agent.id.clone()).collect();

@@ -40,6 +40,8 @@ pub enum EmbeddedPane {
     Credentials,
     /// Queue status and the last model failure.
     SchedulerStatus,
+    /// What was spent today and this month, by agent (P12).
+    Usage,
     /// The theme gallery, palette editor and layout scales.
     Themes,
     /// The icon sets of Settings › Symbols (S13).
@@ -106,6 +108,7 @@ const fn pane_key(pane: EmbeddedPane) -> &'static str {
         EmbeddedPane::AiProvider => "ai_provider",
         EmbeddedPane::Credentials => "credentials",
         EmbeddedPane::SchedulerStatus => "scheduler_status",
+        EmbeddedPane::Usage => "usage",
         EmbeddedPane::Themes => "themes",
         EmbeddedPane::SymbolSets => "symbol_sets",
         EmbeddedPane::Licences => "licences",

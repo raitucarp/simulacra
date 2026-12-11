@@ -4,6 +4,7 @@
 //! migrations that rewrite data and must run exactly once per vault. Each unit owns its
 //! version number; [`MIGRATIONS`] lists them in order, so new ones are added as new rows.
 
+use super::ai_usage::AI_USAGE_VERSION;
 use super::embeddings_schema::EMBEDDING_MODEL_VERSION;
 use super::journey_schema::JOURNEY_VERSION;
 use super::review_migration::REVIEW_ITEMS_VERSION;
@@ -27,7 +28,7 @@ pub(super) const CATALOGUE_VERSION: i64 = 2;
 type MigrationStep = fn(&Database) -> Result<()>;
 
 /// Every versioned migration, in ascending version order.
-const MIGRATIONS: [(i64, MigrationStep); 11] = [
+const MIGRATIONS: [(i64, MigrationStep); 12] = [
     (AUTHOR_ID_VERSION, Database::migrate_author_ids),
     (CATALOGUE_VERSION, Database::migrate_catalogue_records),
     (EMBEDDING_MODEL_VERSION, Database::migrate_embedding_model),
@@ -39,6 +40,7 @@ const MIGRATIONS: [(i64, MigrationStep); 11] = [
     (REVISIONS_FTS_VERSION, Database::migrate_revisions_index), // Q6
     (JOURNEY_VERSION, Database::migrate_journey_tables), // WS4
     (RULES_VERSION, Database::migrate_rules_tables), // if-then posts
+    (AI_USAGE_VERSION, Database::migrate_ai_usage), // P12: what was spent
 ];
 
 /// The version a fully migrated vault is at.

@@ -2,7 +2,10 @@
 //! with the draft's own compiled system prompt, on the background executor (the same way
 //! "describe them in words" runs), and keeps the reply or a friendly failure.
 
+use super::paid::PaidCall;
 use super::ForgeView;
+use crate::agent::runtime::model_label;
+use crate::domain::post_actions::ActionPrompt;
 use crate::agent::{DialecticEngine, LlmClient};
 use crate::ui::features::forge::text::tr;
 use gpui_kit::*;
@@ -44,13 +47,13 @@ fn request(client: &LlmClient, system: &str, user: &str) -> Result<String, Strin
 }
 
 impl ForgeView {
-    /// Asks the AI for one sample post in the draft's voice (or explains why it cannot).
-    pub fn hear_them_speak(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    /// Asks the AI for one sample post in the draft's voice (or explains why it cannot), after
+    /// the host's spend check (P12).
+    pub fn hear_them_speak(&mut self, _: &mut Window, cx: &mut Context<Self>) {
         if self.hear == HearStatus::Waiting {
             return;
         }
-        let client = LlmClient::new(self.context.llm.clone());
-        if !client.has_api_key() {
+        if !LlmClient::new(self.context.llm.clone()).has_api_key() {
             self.hear = HearStatus::NoKey;
             cx.notify();
             return;
@@ -58,9 +61,19 @@ impl ForgeView {
         self.hear = HearStatus::Waiting;
         self.guide.thinking = true;
         cx.notify();
+        let (system, user) = self.hear_request();
+        self.ask_to_pay(PaidCall::Hear, ActionPrompt { system, user }, (model_label(&self.context.llm), self.context.llm.max_tokens), cx);
+    }
+
+    /// The draft's compiled system prompt and the sample request.
+    fn hear_request(&self) -> (String, String) {
         let profile = self.draft.normalized();
-        let system = DialecticEngine::system_prompt_in(&profile, &self.context.prompt);
-        let user = hear_prompt(&profile.config.preferred_topics);
+        (DialecticEngine::system_prompt_in(&profile, &self.context.prompt), hear_prompt(&profile.config.preferred_topics))
+    }
+
+    /// Sends the sample request, once the host allowed it.
+    pub(super) fn send_hear(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let (client, (system, user)) = (LlmClient::new(self.context.llm.clone()), self.hear_request());
         let task = cx.background_executor().spawn(async move { request(&client, &system, &user) });
         cx.spawn_in(window, async move |this, cx| {
             let reply = task.await;

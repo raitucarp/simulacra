@@ -23,7 +23,7 @@ impl AppView {
     }
 
     /// The display name of `id` (its id when the profile is gone).
-    pub(super) fn name_of(&self, id: &ProfileId) -> String {
+    pub(in crate::ui::features::shell) fn name_of(&self, id: &ProfileId) -> String {
         self.profile_of(id).map(|profile| profile.name.clone()).unwrap_or_else(|| id.to_string())
     }
 
@@ -49,7 +49,7 @@ impl AppView {
         if !plan.is_ready() {
             return Err(ActionFailure::local(ActionFailureKind::NoKey));
         }
-        self.charge_ai_request(&prompt, answer_tokens)?;
+        self.charge_ai_request_as(crate::domain::spend::UsageSource::Agent(agent.id.clone()), &prompt, answer_tokens)?; // P12: counted as the agent's
         Ok(EngineCall::new(plan, prompt, policy, cancel))
     }
 

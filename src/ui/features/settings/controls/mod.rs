@@ -41,7 +41,7 @@ fn field_control(ctx: &RowContext, row: SettingRow, field: SettingField, enabled
 /// The category that hosts a pane (search results link to it).
 const fn home_tab(pane: EmbeddedPane) -> SettingsTab {
     match pane {
-        EmbeddedPane::AiProvider | EmbeddedPane::Credentials => SettingsTab::AiIntelligence,
+        EmbeddedPane::AiProvider | EmbeddedPane::Credentials | EmbeddedPane::Usage => SettingsTab::AiIntelligence,
         EmbeddedPane::SchedulerStatus => SettingsTab::Agents,
         EmbeddedPane::Themes | EmbeddedPane::IllustrationPacks => SettingsTab::Appearance,
         EmbeddedPane::SymbolSets => SettingsTab::Symbols,

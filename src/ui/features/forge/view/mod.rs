@@ -13,6 +13,7 @@ mod handle;
 mod hear;
 mod keys;
 mod lifecycle;
+mod paid; // P12
 mod reveal;
 mod state;
 mod suggest;
@@ -20,6 +21,7 @@ mod suggest;
 pub use engine::{CallReply, EngineUi, Probe};
 pub use handle::ForgeHandle;
 pub use hear::HearStatus;
+pub use paid::{PaidAsk, PaidCall};
 pub use keys::{Dismiss, Redo, Undo, FORGE_KEY_CONTEXT};
 pub use suggest::{SuggestJob, SuggestStatus, SuggestUi};
 pub use state::{DescribeStatus, ForgeContext, ForgeOpen, ForgeScreen, GuideState, Notice, StartState};
@@ -57,6 +59,9 @@ pub enum ForgeEvent {
     ImageIdeas,
     /// Switch autonomous posting on (from the "Autonomous posting is off" notice).
     EnableAutonomy,
+    /// P12: run the spend check for this paid call, then call [`ForgeView::paid_allowed`] or
+    /// [`ForgeView::paid_refused`].
+    Pay(PaidAsk),
 }
 
 /// The Agent Forge entity.

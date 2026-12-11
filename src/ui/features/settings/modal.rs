@@ -38,7 +38,7 @@ impl SettingsModal {
         actions: SettingsActions,
         appearance: Entity<AppearancePanel>,
     ) -> Self {
-        let panes = EmbeddedPanes { ai: None, credentials: None, appearance: Some(appearance), scheduler: data.scheduler.clone(), dev_api: data.dev_api.clone(), symbols: None, licences: None, runtimes: None, packs: None };
+        let panes = EmbeddedPanes { ai: None, credentials: None, appearance: Some(appearance), scheduler: data.scheduler.clone(), dev_api: data.dev_api.clone(), usage: data.usage.clone(), symbols: None, licences: None, runtimes: None, packs: None };
         Self { theme, active_tab, data, inputs, actions, panes, guide: None }
     }
 

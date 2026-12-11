@@ -26,6 +26,8 @@ pub(in crate::ui::features::shell) struct Asked {
     pub network: NetworkId,
     /// The user pressed Retry: its failure is told again even if seen before.
     pub retry: bool,
+    /// Who started it, which decides what it is charged against (P12).
+    pub origin: super::spend_agents::SpendOrigin,
 }
 
 /// The version ask a retried version job stands for.
@@ -39,7 +41,7 @@ fn version_ask(kind: &JobKind) -> Option<VersionAsk> {
 }
 
 /// The mark of an Alchemy node's job: its answer (or failure) belongs on the bench.
-fn alchemy_mark(kind: &JobKind) -> Option<AlchemyMark> {
+pub(super) fn alchemy_mark(kind: &JobKind) -> Option<AlchemyMark> {
     let JobKind::Alchemy { parent, request } = kind else { return None };
     Some(AlchemyMark { graph: parent.post.id.clone(), node: request.node, key: request.key.clone() }).filter(|mark| !mark.key.is_empty())
 }
@@ -80,6 +82,9 @@ impl AppView {
 
     /// Retry: asks failed run `id`'s agent again for the same thing.
     pub(in crate::ui::features::shell) fn retry_failed_run(&mut self, id: u64, window: &mut Window, cx: &mut Context<Self>) {
+        if self.confirm_retry(id, cx) {
+            return; // P12: a retry is a new request, asked like any other
+        }
         let Some(run) = self.lab.failed.take(id) else { return };
         self.feed.stream.remeasure();
         let Some(agent) = self.state.user_profiles.iter().find(|p| p.id == run.agent && p.is_agent()).cloned() else { return cx.notify() };
@@ -91,7 +96,7 @@ impl AppView {
         if let Some(ask) = version_ask(&run.kind) {
             self.versions.asks.insert(agent.id.clone(), ask);
         }
-        self.spawn_generation_as(agent, Asked { kind: run.kind, network: run.network, retry: true }, window, cx);
+        self.spawn_generation_as(agent, Asked { kind: run.kind, network: run.network, retry: true, origin: super::spend_agents::SpendOrigin::Asked }, window, cx);
         cx.notify();
     }
 
@@ -101,7 +106,7 @@ impl AppView {
             Some(id) => self.retry_failed_run(id, window, cx),
             None => {
                 if let Some(mode) = self.lab.runs.mode(&agent).cloned() {
-                    self.start_manual_trigger(agent, mode, window, cx);
+                    self.retry_manual_trigger(agent, mode, window, cx);
                 }
             }
         }

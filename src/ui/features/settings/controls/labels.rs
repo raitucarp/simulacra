@@ -12,6 +12,8 @@ const OPTION_PREFIX: &str = "prefs.option";
 /// Prefix of the unit readout keys (`prefs.unit.<unit>`).
 const UNIT_PREFIX: &str = "prefs.unit";
 const UNLIMITED_KEY: &str = "prefs.unit.unlimited";
+/// The readout of "Don't ask for small actions" at 0 (P12).
+const ALWAYS_ASK_KEY: &str = "prefs.unit.always_ask";
 
 /// The option-label group of a choice field (`None` for the language, shown natively).
 fn option_group(field: SettingField) -> Option<&'static str> {
@@ -53,6 +55,9 @@ pub(super) fn option_label(field: SettingField, key: &str) -> String {
 pub(super) fn number_readout(spec: NumberSpec, value: i64, prefs: &Preferences) -> String {
     if spec.zero_is_unlimited && value == 0 {
         return t!(UNLIMITED_KEY).to_string();
+    }
+    if spec.unit == NumberUnit::RequestsEach && value == 0 {
+        return t!(ALWAYS_ASK_KEY).to_string();
     }
     let general = &prefs.general;
     let count = group_thousands(value, general.number_format.thousands_separator(general.language));

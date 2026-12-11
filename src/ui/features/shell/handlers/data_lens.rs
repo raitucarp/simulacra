@@ -6,7 +6,6 @@
 use super::super::view::AppView;
 use crate::agent::JobKind;
 use crate::domain::post::lens::assign;
-use crate::domain::spend::SpendEstimate;
 use crate::state::store::agent_knowledge;
 use crate::ui::features::data::{lens_name, tr, LensDialog, LensEvent};
 use gpui_kit::*;
@@ -50,7 +49,8 @@ impl AppView {
         if fan.is_empty() {
             return self.lens_problem("posts.lens.nobody");
         }
-        if self.confirm_spend(SpendEstimate::requests(fan.len() as u32), Box::new(|this, window, cx| this.send_lens_fan(window, cx)), cx) {
+        let asks: Vec<_> = fan.iter().filter_map(|entry| Some((self.profile_of(&entry.agent)?.clone(), JobKind::Lens { parent: parent.clone(), lens: entry.lens }))).collect();
+        if self.confirm_spend(self.asks_estimate(&asks, &network), Box::new(|this, window, cx| this.send_lens_fan(window, cx)), cx) {
             return;
         }
         if self.state.fan_out(&id, fan.clone(), jiff::Timestamp::now()).is_err() {

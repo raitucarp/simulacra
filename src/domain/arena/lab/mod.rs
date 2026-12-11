@@ -19,7 +19,7 @@ pub mod record;
 pub mod scenario;
 pub mod summary;
 
-pub use budget::{preview, RunPreview, MAX_LAB_REQUESTS};
+pub use budget::{preview, RunPreview, DOSSIER_TOKEN_ESTIMATE, MAX_LAB_REQUESTS};
 pub use compare::{disagreements, flips, pairwise, PairAgreement, VariableFlips};
 pub use presets::{preset_scenario, PresetKey};
 pub use prompt::{cell_prompt, parse_cell_answer, CELL_ANSWER_TOKENS};

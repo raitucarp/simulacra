@@ -105,12 +105,16 @@ impl AppView {
     fn ask_for_rule(&mut self, ask: RuleAsk, window: &mut Window, cx: &mut Context<Self>) {
         let Some(post) = self.state.get_post(&ask.post).cloned() else { return };
         let quiet = self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32);
-        let agents = if quiet { Vec::new() } else { self.agents_for(&ask) };
+        if !self.within_reply_depth(&post) {
+            return; // P12: a thread this deep is left for the user
+        }
+        let held = quiet || !self.pace_has_room(); // P12: the rate limit
+        let agents = if held { Vec::new() } else { self.agents_for(&ask) };
         let Some(agent) = agents.into_iter().find(|agent| self.scheduler.queue.start_now(&agent.id)) else {
             return self.state.rules.wait_ask(ask);
         };
         self.state.rules.expect_reply(agent.id.clone(), ask.post.clone(), ask.cause);
         let parent = self.state.authored(&post);
-        self.spawn_generation(agent, JobKind::Reply(parent), post.network_id, window, cx);
+        self.spawn_standing(agent, JobKind::Reply(parent), post.network_id, window, cx);
     }
 }

@@ -5,6 +5,9 @@
 
 use super::super::versions_host::VersionAsk;
 use super::super::view::AppView;
+use super::failed_runs::Asked;
+use super::spend_agents::SpendOrigin;
+use super::SpendResume;
 use crate::agent::{JobKind, VersionTask};
 use crate::domain::data::history::stream::split_changelog;
 use crate::domain::{AuthoredPost, Post, PostId, Profile, ProfileId};
@@ -26,16 +29,32 @@ fn without_leading_mentions(text: &str) -> String {
 }
 
 impl AppView {
-    /// Starts `agent`'s version job on `post`; `false` when the agent is busy, has no engine
-    /// ready or may not read the post.
-    fn launch_version_job(&mut self, agent: Profile, post: &Post, task: VersionTask, ask: VersionAsk, window: &mut Window, cx: &mut Context<Self>) -> bool {
+    /// Starts `agent`'s version job on `post`, started by `origin`: `None` when the agent is
+    /// busy, has no engine ready or may not read the post; `Some(false)` when the job was
+    /// refused before it ran (P12: already told why).
+    fn launch_version_job(&mut self, agent: Profile, post: &Post, (task, ask): (VersionTask, VersionAsk), origin: SpendOrigin, window: &mut Window, cx: &mut Context<Self>) -> Option<bool> {
         if !self.engine_allowed(&agent) || !self.state.may_read(&agent.id, post) || !self.scheduler.queue.start_now(&agent.id) {
-            return false;
+            return None;
         }
         let authored = AuthoredPost::new(post.clone(), self.state.author_of(post).clone());
         self.versions.asks.insert(agent.id.clone(), ask);
-        self.spawn_generation(agent, JobKind::Version { post: authored, task }, post.network_id.clone(), window, cx);
-        true
+        Some(self.spawn_generation_as(agent, Asked { kind: JobKind::Version { post: authored, task }, network: post.network_id.clone(), retry: false, origin }, window, cx))
+    }
+
+    /// A version the user asked `agent` for: asked like any request first (P12), then started,
+    /// with a notice saying so (`asked_key`) or that the agent is busy.
+    fn ask_for_version(&mut self, agent: Profile, post: &Post, job: (VersionTask, VersionAsk), (asked_key, again): (&str, SpendResume), window: &mut Window, cx: &mut Context<Self>) {
+        let kind = JobKind::Version { post: AuthoredPost::new(post.clone(), self.state.author_of(post).clone()), task: job.0.clone() };
+        if self.confirm_spend(self.agent_estimate(&agent, &kind, &post.network_id), again, cx) {
+            return;
+        }
+        let name = agent.name.clone();
+        let text = match self.launch_version_job(agent, post, job, SpendOrigin::Asked, window, cx) {
+            Some(true) => t!(asked_key, name = name.as_str()).to_string(),
+            Some(false) => return,
+            None => t!("versions.agent_busy", name = name.as_str()).to_string(),
+        };
+        self.notify_data(text, window, cx);
     }
 
     /// "Ask author to revise ›": the post's agent writes a revised version with `focus`.
@@ -45,10 +64,9 @@ impl AppView {
         if !agent.is_agent() {
             return;
         }
-        let ask = VersionAsk::Revise { post: id.clone(), focus };
-        let started = self.launch_version_job(agent.clone(), &post, VersionTask::Revise(focus.key().to_string()), ask, window, cx);
-        let text = if started { t!("versions.asked_revise", name = agent.name.as_str()).to_string() } else { t!("versions.agent_busy", name = agent.name.as_str()).to_string() };
-        self.notify_data(text, window, cx);
+        let job = (VersionTask::Revise(focus.key().to_string()), VersionAsk::Revise { post: id.clone(), focus });
+        let again = id.clone();
+        self.ask_for_version(agent, &post, job, ("versions.asked_revise", Box::new(move |this, window, cx| this.ask_for_revision(&again, focus, window, cx))), window, cx);
     }
 
     /// An agent (the post's own, else the network's first) writes the missing note of the
@@ -60,9 +78,9 @@ impl AppView {
         let network = &self.state.active_network_id;
         let author = Some(self.state.author_of(&post).clone()).filter(Profile::is_agent);
         let Some(agent) = author.or_else(|| self.state.user_profiles.iter().find(|p| p.is_agent() && p.network_id.as_ref().is_none_or(|n| n == network)).cloned()) else { return };
-        let started = self.launch_version_job(agent.clone(), &post, VersionTask::Note { before }, VersionAsk::Note { post: id.clone() }, window, cx);
-        let text = if started { t!("versions.asked_note", name = agent.name.as_str()).to_string() } else { t!("versions.agent_busy", name = agent.name.as_str()).to_string() };
-        self.notify_data(text, window, cx);
+        let again = id.clone();
+        let job = (VersionTask::Note { before }, VersionAsk::Note { post: id.clone() });
+        self.ask_for_version(agent, &post, job, ("versions.asked_note", Box::new(move |this, window, cx| this.ask_for_note(&again, window, cx))), window, cx);
     }
 
     /// With "Agents revise their own posts" on, the due agent `id` now and then rethinks one
@@ -77,7 +95,8 @@ impl AppView {
         let Some(post) = self.state.revisable_post(id, now).and_then(|post| self.state.get_post(&post).cloned()) else { return false };
         self.scheduler.queue.complete(id); // its heartbeat slot becomes the revision's
         self.versions.revised_at.insert(id.clone(), now);
-        self.launch_version_job(agent, &post, VersionTask::Revise(ReviseFocus::Answer.key().to_string()), VersionAsk::Revise { post: post.id.clone(), focus: ReviseFocus::Answer }, window, cx)
+        let job = (VersionTask::Revise(ReviseFocus::Answer.key().to_string()), VersionAsk::Revise { post: post.id.clone(), focus: ReviseFocus::Answer });
+        self.launch_version_job(agent, &post, job, SpendOrigin::Standing, window, cx) == Some(true)
     }
 
     /// Applies `reply` as the version `agent_id` was asked for; `false` when it was not asked

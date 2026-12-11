@@ -8,7 +8,6 @@ use super::super::view::AppView;
 use crate::agent::JobKind;
 use crate::domain::embedding::{centroid, EmbeddingOwner};
 use crate::domain::post::question::{route_by_meaning, route_by_words, Asked};
-use crate::domain::spend::SpendEstimate;
 use crate::domain::{Post, PostId, ProfileId};
 use crate::state::recommend::Recommender;
 use crate::state::store::agent_knowledge;
@@ -49,7 +48,8 @@ impl AppView {
             return self.notify_data(tr("posts.question.nobody"), window, cx);
         }
         let resume = id.clone();
-        if self.confirm_spend(SpendEstimate::requests(asked.len() as u32), Box::new(move |this, window, cx| this.on_question_event(QuestionEvent::Ask(resume), window, cx)), cx) {
+        let asks: Vec<_> = asked.iter().filter_map(|a| Some((self.profile_of(&a.agent)?.clone(), JobKind::Reply(parent.clone())))).collect();
+        if self.confirm_spend(self.asks_estimate(&asks, &network), Box::new(move |this, window, cx| this.on_question_event(QuestionEvent::Ask(resume), window, cx)), cx) {
             return;
         }
         if self.state.ask_room(id, asked.clone()).is_err() {

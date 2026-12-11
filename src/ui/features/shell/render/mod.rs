@@ -15,6 +15,7 @@ mod post_actions;
 mod semantic;
 mod settings;
 mod sidebars;
+mod usage; // P12: the usage meter
 mod workspace;
 mod workspaces; // the welcome and the rename dialog
 

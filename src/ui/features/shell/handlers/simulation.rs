@@ -1,12 +1,14 @@
 //! Autonomous agent simulation: background LLM synthesis and post insertion.
 //!
-//! Both the manual "run agent" action and the scheduler heartbeat go through
-//! [`AppView::spawn_generation`], so every generation reports LLM failures and frees
-//! its slot in the scheduler's generation queue when it finishes. A failed call posts nothing
-//! (U-13): the run is kept as failed, with Retry (see `failed_runs`).
+//! Every generation, whoever started it, goes through [`AppView::spawn_generation_as`]: it is
+//! charged first (P12: today's budget, "Ask before spending" for what the user asked for, the
+//! rate and depth limits for what agents write on their own), then reports LLM failures and
+//! frees its slot in the scheduler's generation queue when it finishes. A failed call posts
+//! nothing (U-13): the run is kept as failed, with Retry (see `failed_runs`).
 
 use super::super::view::AppView;
 use super::failed_runs::Asked;
+use super::spend_agents::SpendOrigin;
 use crate::agent::{DialecticEngine, JobKind, SimulationOutcome};
 use crate::domain::post::TriggerMode;
 use crate::domain::{NetworkId, Post, Profile, ProfileId};
@@ -15,17 +17,11 @@ use gpui_kit::*;
 use tokio::sync::oneshot::error::RecvError;
 
 impl AppView {
-    /// Triggers an autonomous synthesis for a specific network member agent (or the
-    /// first active agent in the current network): by default a reply to the network's
-    /// top post, or with [`TriggerMode::NewPost`] a new top-level post from its seed.
+    /// Triggers a synthesis for a specific network member agent (or the first active agent in
+    /// the current network): by default a reply to the network's top post, or with
+    /// [`TriggerMode::NewPost`] a new top-level post from its seed, started by `origin`.
     /// Returns whether a generation started.
-    pub fn trigger_simulation_for_agent(
-        &mut self,
-        agent_id: Option<ProfileId>,
-        mode: TriggerMode,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) -> bool {
+    pub(super) fn trigger_simulation_for_agent(&mut self, agent_id: Option<ProfileId>, mode: TriggerMode, origin: SpendOrigin, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let kind = self.trigger_job_kind(mode);
         let (Some(agent), Some(kind)) = (self.simulation_agent(agent_id.as_ref()), kind) else {
             return false;
@@ -34,29 +30,34 @@ impl AppView {
             return false;
         }
         let network = self.state.active_network_id.clone();
-        self.spawn_generation(agent, kind, network, window, cx);
-        true
+        self.spawn_generation_as(agent, Asked { kind, network, retry: false, origin }, window, cx)
     }
 
-    /// Triggers an autonomous dialectic heartbeat simulation in the current network.
-    pub fn trigger_simulation(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.trigger_simulation_for_agent(None, TriggerMode::Reply, window, cx);
+    /// Generates `agent`'s post of `kind` (a reply or a new post) that the user asked for, off
+    /// the UI thread, then inserts it (or, when the model failed, keeps the run as failed and
+    /// posts nothing) and releases the agent's queue slot. The caller must already have marked
+    /// the agent in flight. Whether it started (it may be refused: see `charge_generation`).
+    pub(super) fn spawn_generation(&mut self, agent: Profile, kind: JobKind, network: NetworkId, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        self.spawn_generation_as(agent, Asked { kind, network, retry: false, origin: SpendOrigin::Asked }, window, cx)
     }
 
-    /// Generates `agent`'s post of `kind` (a reply or a new post) off the UI thread, then
-    /// inserts it (or, when the model failed, keeps the run as failed and posts nothing) and
-    /// releases the agent's queue slot. The caller must already have marked the agent in flight.
-    pub(super) fn spawn_generation(&mut self, agent: Profile, kind: JobKind, network: NetworkId, window: &mut Window, cx: &mut Context<Self>) {
-        self.spawn_generation_as(agent, Asked { kind, network, retry: false }, window, cx);
+    /// [`Self::spawn_generation`] of something the agent writes on its own.
+    pub(super) fn spawn_standing(&mut self, agent: Profile, kind: JobKind, network: NetworkId, window: &mut Window, cx: &mut Context<Self>) -> bool {
+        self.spawn_generation_as(agent, Asked { kind, network, retry: false, origin: SpendOrigin::Standing }, window, cx)
     }
 
     /// [`Self::spawn_generation`] of what was `asked`.
-    pub(super) fn spawn_generation_as(&mut self, agent: Profile, asked: Asked, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn spawn_generation_as(&mut self, agent: Profile, asked: Asked, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let agent_id = agent.id.clone();
         if asked.kind.parent().is_some_and(|parent| self.state.get_post(&parent.post.id).is_none_or(|post| !self.state.may_read(&agent_id, post))) {
-            return self.scheduler.queue.complete(&agent_id); // N8: never answer a post outside the agent's scope
+            self.scheduler.queue.complete(&agent_id); // N8: never answer a post outside the agent's scope
+            return false;
         }
         let job = self.engine_job(agent, asked.kind.clone(), asked.network.clone());
+        if let Err(refused) = self.charge_generation(&job, asked.origin) {
+            self.generation_refused(&agent_id, asked, refused, window, cx);
+            return false;
+        }
         let rx = DialecticEngine::spawn_engine_simulation(job);
         cx.spawn_in(window, async move |entity, cx| {
             let outcome = rx.await;
@@ -65,6 +66,7 @@ impl AppView {
             });
         })
         .detach();
+        true
     }
 
     /// Applies a finished generation (or its failure) and starts the next queued one.

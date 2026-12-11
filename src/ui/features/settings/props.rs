@@ -26,6 +26,18 @@ pub struct SchedulerStatus {
     pub last_error: Option<LastAiErrorView>,
 }
 
+/// What was spent on AI, for the usage meter (P12), already written out.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct UsageView {
+    /// "12 requests · about 14,016 tokens".
+    pub today: String,
+    pub month: String,
+    /// Today's share of the tighter daily cap, 0–1 (`None` without a cap).
+    pub today_share: Option<f32>,
+    /// Each agent (or the tools, the search index) this month: its name and its spend.
+    pub sources: Vec<(String, String)>,
+}
+
 /// The latest failed model call, for the Last AI error row (U-13).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct LastAiErrorView {
@@ -66,6 +78,8 @@ pub struct SettingsData {
     pub media_path: String,
     pub scheduler: SchedulerStatus,
     pub dev_api: DevApiView,
+    /// The usage meter (P12).
+    pub usage: UsageView,
     /// The search box text.
     pub query: String,
     /// The AI provider draft differs from the saved settings.

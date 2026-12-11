@@ -55,6 +55,8 @@ pub struct EditorState {
     pub choices: EditorDraft,
     pub open: HashSet<EditorSection>,
     pub problems: Vec<FieldProblem>,
+    /// What the form held when it was loaded or last saved (U-04: leaving asks while it differs).
+    clean: EditorDraft,
 }
 
 fn textarea<V: 'static>(rows: (usize, usize), placeholder: String, window: &mut Window, cx: &mut Context<V>) -> Entity<TextareaState> {
@@ -74,6 +76,7 @@ impl EditorState {
             choices: EditorDraft::default(),
             open: HashSet::new(),
             problems: Vec::new(),
+            clean: EditorDraft::default(),
         }
     }
 
@@ -106,6 +109,17 @@ impl EditorState {
         self.choices = draft;
         self.open.clear();
         self.problems.clear();
+        self.mark_clean(cx);
+    }
+
+    /// Whether the form holds edits that were not saved (U-04).
+    pub fn is_dirty(&self, cx: &App) -> bool {
+        self.read(cx) != self.clean
+    }
+
+    /// What the form holds now counts as kept (loaded, saved or discarded on purpose).
+    pub fn mark_clean(&mut self, cx: &App) {
+        self.clean = self.read(cx);
     }
 
     /// Opens the sections holding `problems` so every message is visible.

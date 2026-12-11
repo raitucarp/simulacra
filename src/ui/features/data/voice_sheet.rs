@@ -51,6 +51,13 @@ pub struct VoiceDialog {
     pub problem: Option<String>,
 }
 
+impl VoiceDialog {
+    /// Whether closing would lose a take: one recorded or chosen, being recorded or stored (U-04).
+    pub fn holds_take(&self) -> bool {
+        self.note.is_some() || self.recording_ms.is_some() || self.storing
+    }
+}
+
 fn send(on_event: &DataAction, event: VoiceEvent) -> impl Fn(&ClickEvent, &mut Window, &mut App) + 'static {
     let on_event = on_event.clone();
     move |_, window, cx| on_event(DataEvent::Voice(event.clone()), window, cx)
@@ -89,7 +96,7 @@ pub fn render_voice_sheet(dialog: &VoiceDialog, on_event: DataAction, theme: &Th
         .child(Button::new("data-voice-cancel").ghost().small().label(tr("data.cancel")).on_click(send(&on_event, VoiceEvent::Close)))
         .child(Button::new("data-voice-send").primary().small().icon(Icon::new(LucideIcon::Send)).label(tr("posts.voice.post")).disabled(!ready).on_click(send(&on_event, VoiceEvent::Submit)));
     let closing = on_event.clone();
-    let parts = SheetParts { dirty: false,
+    let parts = SheetParts { dirty: dialog.holds_take(), // U-04: a click on the scrim never drops a take
         id: SHEET_ID,
         icon: LucideIcon::Mic,
         title: tr("posts.voice.title"),

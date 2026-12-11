@@ -8,6 +8,9 @@ use gpui_kit::component::input::InputState;
 use gpui_kit::*;
 use rust_i18n::t;
 
+/// Seconds after the last change to the AI pane before it saves itself (U-03).
+const AI_AUTOSAVE_SECONDS: u32 = 1;
+
 /// The profile selected in the roster.
 pub struct LabState {
     pub selected_profile_id: Option<ProfileId>,
@@ -34,6 +37,8 @@ pub struct LlmInputs {
     pub endpoint: Entity<InputState>,
     /// The credentials form below the global provider.
     pub credential: CredentialInputs,
+    /// U-03: the pane saves itself shortly after the typing stops.
+    pub autosave: crate::ui::components::Autosaver,
 }
 
 impl LlmInputs {
@@ -50,6 +55,7 @@ impl LlmInputs {
             model: input(&settings.model, t!("settings.model_placeholder").to_string(), false),
             endpoint: input(&settings.custom_endpoint, LLM_ENDPOINT_PLACEHOLDER.to_string(), false),
             credential: CredentialInputs::new(window, cx),
+            autosave: crate::ui::components::Autosaver::with_seconds(AI_AUTOSAVE_SECONDS),
         }
     }
 

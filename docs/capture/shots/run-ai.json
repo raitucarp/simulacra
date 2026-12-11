@@ -1366,8 +1366,8 @@
     "text": "http://127.0.0.1:8765/slow/v1/chat/completions"
    },
    {
-    "do": "click",
-    "label": "Save & Apply Settings"
+    "do": "wait",
+    "ms": 1500
    },
    {
     "do": "wait",

@@ -47,6 +47,8 @@ fn the_composer_submit_chord_is_kept() {
     let submit = SHORTCUTS.iter().find(|s| s.target == ShortcutTarget::SubmitPost).expect("submit chord");
     assert_eq!((submit.keys, submit.scope), ("secondary-enter", KeyScope::Input));
     assert_eq!(context_of(KeyScope::Input), "Input");
+    let save = SHORTCUTS.iter().find(|s| s.target == ShortcutTarget::SaveDocument).expect("U-04: the vault form saves on Ctrl+S");
+    assert_eq!((save.keys, context_of(save.scope)), ("secondary-s", "VaultEditor"));
 }
 
 #[test]

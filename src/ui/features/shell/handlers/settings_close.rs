@@ -1,7 +1,8 @@
-//! Guarded closing of Settings (U-03): the AI provider, model, endpoint and key wait for
-//! Save, and an open credential form for its own Save, so Close, Esc and the gear ask before
-//! throwing them away, and a click on the scrim leaves the window open while they wait. When
-//! the app itself moves on (a docs link, replaying the tour) it asks the same way.
+//! Guarded closing of Settings (U-03): the AI pane saves itself (`settings_autosave.rs`), but
+//! an open credential form waits for its own Save, so Close, Esc and the gear ask before
+//! throwing a credential being typed away, and a click on the scrim leaves the window open
+//! while it waits. When the app itself moves on (a docs link, replaying the tour) it asks the
+//! same way.
 
 use super::super::credential_state::form_has_changes;
 use super::super::view::AppView;
@@ -21,15 +22,8 @@ const SAVE_ID: &str = "btn-settings-unsaved-save";
 pub(crate) type AfterClose = Rc<dyn Fn(&mut AppView, &mut Window, &mut Context<AppView>) + 'static>;
 
 impl AppView {
-    /// Whether closing Settings now would lose an AI change or a credential being typed.
-    fn settings_have_unsaved(&self, cx: &App) -> bool {
-        self.ai_draft_unsaved(cx) || self.credential_form_unsaved(cx)
-    }
-
-    fn ai_draft_unsaved(&self, cx: &App) -> bool {
-        self.chrome.settings_draft.is_unsaved(&self.state.llm_settings, self.llm_inputs.values(cx))
-    }
-
+    /// Whether closing Settings now would lose a credential being typed (the AI pane's own
+    /// fields are saved on the way out).
     fn credential_form_unsaved(&self, cx: &App) -> bool {
         let form = &self.llm_inputs.credential;
         form.editing.as_ref().is_some_and(|edit| {
@@ -46,7 +40,7 @@ impl AppView {
     /// Closes Settings as [`Self::request_close_settings`] does, then runs `then`. "Keep
     /// editing" leaves Settings open and `then` undone.
     pub(crate) fn close_settings_then(&mut self, then: Option<AfterClose>, window: &mut Window, cx: &mut Context<Self>) {
-        if !self.settings_have_unsaved(cx) {
+        if !self.credential_form_unsaved(cx) {
             self.close_settings(window, cx);
             return then.into_iter().for_each(|then| then(self, window, cx));
         }
@@ -65,7 +59,7 @@ impl AppView {
             let keep = Button::new(KEEP_ID).ghost().label(t!("prefs.ui.unsaved.keep").to_string()).on_click(|_, window, cx| window.close_dialog(cx));
             alert
                 .title(t!("prefs.ui.unsaved.title").to_string())
-                .description(t!("prefs.ui.unsaved.desc").to_string())
+                .description(t!("prefs.ui.unsaved.credential_desc").to_string())
                 .footer(
                     DialogFooter::new()
                         .child(keep)
@@ -77,17 +71,14 @@ impl AppView {
 
     /// A click on the scrim closes Settings only when nothing would be lost.
     pub(crate) fn backdrop_close_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if !self.settings_have_unsaved(cx) {
+        if !self.credential_form_unsaved(cx) {
             self.close_settings(window, cx);
         }
     }
 
-    /// The answer to "Discard unsaved changes?": saves the AI changes and the open credential
-    /// first when `save`, then closes and runs `then`.
+    /// The answer to "Discard unsaved changes?": saves the open credential first when `save`,
+    /// then closes (keeping the AI pane) and runs `then`.
     fn finish_close_settings(&mut self, save: bool, then: Option<AfterClose>, window: &mut Window, cx: &mut Context<Self>) {
-        if save && self.ai_draft_unsaved(cx) {
-            self.save_settings(window, cx);
-        }
         if save && self.credential_form_unsaved(cx) {
             self.commit_credential(window, cx);
         }

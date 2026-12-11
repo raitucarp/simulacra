@@ -2032,8 +2032,8 @@
     "do": "wait"
    },
    {
-    "do": "click",
-    "label": "Save & Apply Settings"
+    "do": "wait",
+    "ms": 1500
    },
    {
     "do": "wait"

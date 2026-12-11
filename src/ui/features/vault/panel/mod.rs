@@ -6,9 +6,11 @@
 mod actions;
 mod editing;
 mod events;
+mod guard; // U-04: leaving the form asks first; Ctrl+S saves
 mod search;
 
 pub use events::{EditorSubmission, VaultEvent};
+pub use guard::{SaveDocument, VAULT_EDITOR_KEY_CONTEXT};
 
 use super::data::VaultData;
 use super::editor::fields::TextField;
@@ -62,9 +64,10 @@ impl VaultPanel {
             }
         });
         let editor = EditorState::new(window, cx);
-        let list_inputs = [TextField::Subjects, TextField::Collections].map(|field| editor.input(field).clone());
+        let inputs = TextField::ALL.map(|field| editor.input(field).clone()); // the term chips and the unsaved note follow the typing
         let mut subscriptions = vec![subscription];
-        subscriptions.extend(list_inputs.iter().map(|input| cx.subscribe(input, |_: &mut Self, _, _: &InputEvent, cx| cx.notify())));
+        subscriptions.extend(inputs.iter().map(|input| cx.subscribe(input, |_: &mut Self, _, _: &InputEvent, cx| cx.notify())));
+        subscriptions.extend([&editor.description, &editor.content].map(|area| cx.subscribe(area, |_: &mut Self, _, _: &InputEvent, cx| cx.notify())));
         let query = CatalogueQuery::new(data.network_id.clone());
         let mut panel = Self {
             theme,
@@ -94,6 +97,7 @@ impl VaultPanel {
         if data.network_id != self.data.network_id {
             self.query = CatalogueQuery::new(data.network_id.clone());
             self.nav = Navigation::home();
+            self.editor.mark_clean(cx); // the form of the other network is gone with its history
         }
         self.data = data;
         if &self.theme != theme {

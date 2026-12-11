@@ -11,8 +11,13 @@ use crate::ui::features::journal::text::tr;
 use gpui_kit::{Context, Window};
 
 impl JournalPanel {
-    /// Opens the editor on a new entry for today (with today's prompt, or a template).
+    /// Opens the editor on a new entry for today (with today's prompt, or a template), asking
+    /// first while the open entry holds unsaved text (U-04).
     pub fn new_entry(&mut self, template: Option<Template>, with_prompt: bool, window: &mut Window, cx: &mut Context<Self>) {
+        self.replace_editor(window, cx, move |this, window, cx| this.start_entry(template, with_prompt, window, cx));
+    }
+
+    fn start_entry(&mut self, template: Option<Template>, with_prompt: bool, window: &mut Window, cx: &mut Context<Self>) {
         let body = template.map(|t| template_body(&t.section_keys().iter().map(|k| tr(k)).collect::<Vec<_>>())).unwrap_or_default();
         let prompt = with_prompt.then(|| self.current_prompt());
         self.editor = Some(EntryEditor { id: None, prompt, template, preview: false });
@@ -24,8 +29,19 @@ impl JournalPanel {
         self.edit_entry(id, window, cx);
     }
 
-    /// Opens the editor on the entry `id`.
+    /// Opens the editor on the entry `id` (asking first, as [`Self::new_entry`]); the entry
+    /// already open stays as it is.
     pub(in crate::ui::features::journal) fn edit_entry(&mut self, id: &RecordId, window: &mut Window, cx: &mut Context<Self>) {
+        if self.editor.as_ref().and_then(|editor| editor.id.as_ref()) == Some(id) {
+            self.tab = JournalTab::Journal;
+            cx.notify();
+            return self.fields.entry.update(cx, |state, cx| state.focus(window, cx));
+        }
+        let id = id.clone();
+        self.replace_editor(window, cx, move |this, window, cx| this.load_entry(&id, window, cx));
+    }
+
+    fn load_entry(&mut self, id: &RecordId, window: &mut Window, cx: &mut Context<Self>) {
         let Some(entry) = find(&self.data.book.entries, id).cloned() else { return };
         self.editor = Some(EntryEditor { id: Some(entry.id), prompt: entry.prompt, template: entry.template, preview: false });
         self.open_editor_with(entry.body, window, cx);

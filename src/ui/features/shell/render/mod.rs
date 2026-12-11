@@ -63,7 +63,7 @@ impl Render for AppView {
             .children(self.palette.palette.clone())
             .children(self.shortcut_sheet(&bind))
             .children(self.import_sheet(&bind, cx))
-            .children(self.capture_box(&bind))
+            .children(self.capture_box(&bind)).children(self.paste_chip(&bind)) // U-08: a paste waits for Save or Dismiss
             .children(self.learn_sheet(cx))
             .children(self.drop_hint(cx))
             .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)) // sb F2; X4

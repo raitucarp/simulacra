@@ -118,7 +118,7 @@ mod post_search; // Q4
 mod search_table; // post properties: the results as a table
 mod code_run; mod code_confirm; // P5
 mod semantic_similar;
-mod settings; mod settings_close; // U-03: asks before dropping unsaved AI changes
+mod settings; mod settings_close; mod settings_autosave; // U-03: the AI pane saves as you type; closing asks while a credential waits
 mod sidebar_nav;
 mod simulation;
 mod simulation_job;

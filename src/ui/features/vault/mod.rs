@@ -18,6 +18,6 @@ mod screen;
 mod text;
 
 pub use data::{BacklinkPreview, VaultData};
-pub use panel::{EditorSubmission, VaultEvent, VaultPanel};
+pub use panel::{EditorSubmission, SaveDocument, VaultEvent, VaultPanel, VAULT_EDITOR_KEY_CONTEXT};
 pub use render::{EMPTY_VAULT_ART, NO_MATCHES_ART, SUBJECT_INDEX_ART};
 pub use text::problem_message;

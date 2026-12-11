@@ -9,6 +9,7 @@ mod entries;
 mod fields;
 mod focus;
 mod restore; // U-02: offering it back
+mod switch; // U-04: opening another entry over unsaved text asks first
 
 pub use capsules::CapsuleForm;
 pub use draft::{JournalDraft, JournalDraftNote};

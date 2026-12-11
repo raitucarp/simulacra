@@ -13,6 +13,8 @@ use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::text::kind_label;
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{Illustration, IllustrationKind};
+use crate::ui::features::vault::panel::{SaveDocument, VAULT_EDITOR_KEY_CONTEXT};
+use crate::ui::keymap::{chord_for, chord_text, ShortcutTarget};
 use controls::{frame, labelled};
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::input::Textarea;
@@ -38,17 +40,16 @@ impl VaultPanel {
             .gap(theme.section_gap)
             .child(self.render_editor_bar(title, cx))
             .child(self.render_basics(compact, cx))
-            .children(self.render_sections(compact, cx))
-            .child(self.render_editor_footer(cx));
+            .children(self.render_sections(compact, cx));
+        let scroll = div().dev_id(EDITOR_SCROLL_ID).flex_1().min_h_0().overflow_y_scrollbar().p(theme.panel_padding).flex().flex_col().items_center().child(column);
         div()
-            .dev_id(EDITOR_SCROLL_ID)
             .size_full()
-            .overflow_y_scrollbar()
-            .p(theme.panel_padding)
             .flex()
             .flex_col()
-            .items_center()
-            .child(column)
+            .key_context(VAULT_EDITOR_KEY_CONTEXT)
+            .on_action(cx.listener(|this, _: &SaveDocument, _, cx| this.save_editor(cx))) // U-04: Ctrl+S
+            .child(scroll)
+            .child(self.render_editor_footer(cx))
             .into_any_element()
     }
 
@@ -87,14 +88,20 @@ impl VaultPanel {
         div().flex().items_center().gap(self.theme.stack_gap).child(art).child(chips.flex_1())
     }
 
+    /// The footer under the form, always in view (U-04): whether edits wait, Cancel and Save.
     fn render_editor_footer(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let cancel = Button::new(CANCEL_ID).ghost().small().label(t!("composer.cancel").to_string()).on_click(cx.listener(|this, _, _, cx| this.back(cx)));
-        let save = Button::new(SAVE_ID)
-            .primary()
-            .icon(Icon::new(LucideIcon::Check))
-            .label(t!("vault.save").to_string())
-            .on_click(cx.listener(|this, _, _, cx| this.save_editor(cx)));
-        div().flex().justify_end().gap(self.theme.control_gap).child(cancel).child(save.small())
+        let theme = &self.theme;
+        let dirty = self.editor.is_dirty(cx);
+        let keys = chord_for(ShortcutTarget::SaveDocument).map(chord_text).unwrap_or_default();
+        let status = if dirty { t!("vault.editor.unsaved", keys = keys) } else { t!("vault.editor.save_hint", keys = keys) }.to_string();
+        let tone = if dirty { theme.text_secondary } else { theme.text_muted };
+        let dot = dirty.then(|| div().flex_none().size(theme.dot_size_sm).rounded(theme.radius_full).bg(theme.warning));
+        let note = div().flex_1().min_w_0().flex().items_center().gap(theme.inline_gap).text_size(theme.font_size_hint).text_color(tone).children(dot).child(div().min_w_0().truncate().child(status));
+        let cancel = Button::new(CANCEL_ID).ghost().small().label(t!("composer.cancel").to_string()).on_click(cx.listener(|this, _, window, cx| this.go_back(window, cx)));
+        let save = Button::new(SAVE_ID).primary().small().icon(Icon::new(LucideIcon::Check)).label(t!("vault.save").to_string()).on_click(cx.listener(|this, _, _, cx| this.save_editor(cx)));
+        let row = div().w_full().max_w(theme.vault_editor_width).flex().items_center().gap(theme.control_gap).child(note).child(cancel).child(save);
+        let bar = div().dev_id(dev_ids::VAULT_EDITOR_FOOTER).flex_none().w_full().px(theme.panel_padding).py(theme.spacing_sm);
+        bar.border_t(theme.border_width_hairline).border_color(theme.border).bg(theme.bg_elevated).flex().justify_center().child(row)
     }
 }
 

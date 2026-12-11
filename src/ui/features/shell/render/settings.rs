@@ -126,6 +126,5 @@ fn settings_actions(bind: &Binder) -> SettingsActions {
         on_select: Rc::new(bind.with(AppView::select_settings_tab)),
         on_close: Rc::new(bind.act(AppView::request_close_settings)),
         on_backdrop: Rc::new(bind.act(AppView::backdrop_close_settings)),
-        on_save: Rc::new(bind.act(AppView::save_settings)),
     }
 }

@@ -37,7 +37,7 @@ impl ShortcutGroup {
 pub fn group_of(target: ShortcutTarget) -> ShortcutGroup {
     match target {
         ShortcutTarget::Command(id) => command_group(id),
-        ShortcutTarget::SubmitPost | ShortcutTarget::Format(_) => ShortcutGroup::Writing,
+        ShortcutTarget::SubmitPost | ShortcutTarget::Format(_) | ShortcutTarget::SaveDocument => ShortcutGroup::Writing,
         ShortcutTarget::ForgeUndo | ShortcutTarget::ForgeRedo | ShortcutTarget::ForgeDismiss => ShortcutGroup::Forge,
         ShortcutTarget::Palette(_) => ShortcutGroup::Palette,
         ShortcutTarget::CloseSheet | ShortcutTarget::Lightbox(_) => ShortcutGroup::General,
@@ -70,6 +70,7 @@ pub const fn target_label_key(target: ShortcutTarget) -> Option<&'static str> {
     Some(match target {
         ShortcutTarget::Command(_) => return None,
         ShortcutTarget::SubmitPost => "keymap.target.submit_post",
+        ShortcutTarget::SaveDocument => "keymap.target.save_document",
         ShortcutTarget::ForgeUndo => "keymap.target.forge_undo",
         ShortcutTarget::ForgeRedo => "keymap.target.forge_redo",
         ShortcutTarget::ForgeDismiss => "keymap.target.forge_dismiss",

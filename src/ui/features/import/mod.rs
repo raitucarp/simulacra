@@ -4,6 +4,7 @@
 
 mod capture_box;
 mod drop_overlay;
+mod paste_chip; // U-08
 pub mod keys;
 mod labels;
 mod session;
@@ -14,6 +15,7 @@ mod tests;
 
 pub use capture_box::{CaptureAction, CaptureBox};
 pub use drop_overlay::render_drop_overlay;
+pub use paste_chip::{PasteChip, PastePreview};
 pub use labels::{family_art, family_label, file_size};
 pub use session::{ImportSession, ImportStage};
 pub use sheet::{ImportInputs, ImportSheet, ImportSheetActions, SheetAction, SheetHandler};

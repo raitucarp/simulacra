@@ -38,7 +38,7 @@ impl AvatarKind {
         match self {
             Self::Portrait => LucideIcon::User,
             Self::Form => LucideIcon::Boxes,
-            Self::Emblem => LucideIcon::Sparkles,
+            Self::Emblem => LucideIcon::Shield,
             Self::Photo => LucideIcon::Image,
         }
     }

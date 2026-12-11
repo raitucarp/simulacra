@@ -3,6 +3,7 @@
 //! as a new version of the user's own post, or as a new post of the user's quoting an agent's.
 
 use super::AppState;
+use crate::domain::post::MadeWithAi;
 use crate::domain::text_ops::TextStudio;
 use crate::domain::PostId;
 use crate::error::{AppError, Result};
@@ -58,16 +59,30 @@ impl AppState {
     }
 
     /// Bakes `text` in (the version noted `note`): a new version of the user's own post `id`, or, for an agent's post
-    /// (never edited), a new post of the user's that quotes it.
-    pub fn bake_text_studio(&mut self, id: &PostId, text: &str, note: &str, now: Timestamp) -> Result<Baked> {
+    /// (never edited), a new post of the user's that quotes it. Text an agent rewrote keeps `made` (U-15).
+    pub fn bake_text_studio(&mut self, id: &PostId, text: &str, (note, made): (&str, Option<MadeWithAi>), now: Timestamp) -> Result<Baked> {
         let post = self.get_post(id).ok_or_else(|| AppError::DatabaseError(format!("post '{id}' not found")))?;
         if post.is_locked() {
             return Err(AppError::PostLocked);
         }
         if self.author_of(post).is_human_persona() {
             let edit = super::PostEdit { note: note.to_string(), ..super::PostEdit::text(text) };
-            return self.edit_post_version(id, &edit, now).map(|revision| Baked::Version(revision.is_some()));
+            let baked = self.edit_post_version(id, &edit, now)?.is_some();
+            self.mark_made(id, made.filter(|_| baked))?;
+            return Ok(Baked::Version(baked));
         }
-        self.submit_quote(id, text, None, None).map(Baked::Quote)
+        let quote = self.submit_quote(id, text, None, None)?;
+        self.mark_made(&quote, made)?;
+        Ok(Baked::Quote(quote))
+    }
+
+    /// Records that AI wrote (some of) post `id` (nothing when `made` is `None`).
+    fn mark_made(&mut self, id: &PostId, made: Option<MadeWithAi>) -> Result<()> {
+        let (Some(made), Some(position)) = (made, self.post_position(id)) else { return Ok(()) };
+        self.posts[position].extras.made = Some(Box::new(made));
+        match &self.db {
+            Some(db) => db.save_post(&self.posts[position]),
+            None => Ok(()),
+        }
     }
 }

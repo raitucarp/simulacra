@@ -67,7 +67,7 @@ fn link(scope: impl std::fmt::Display, profile: &Profile, content: Div, focusabl
         .cursor_pointer()
         // The card under it would take the press as "select this post".
         .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-        .pressable(theme, profile.name.clone(), Rc::new(move |window, cx| open(&id, window, cx)))
+        .pressable(theme, spoken_name(profile), Rc::new(move |window, cx| open(&id, window, cx)))
         .role(Role::Link)
         .when(!focusable, |trigger| trigger.tab_stop(false));
     let (profile, theme) = (profile.clone(), theme.clone());
@@ -111,4 +111,9 @@ fn profile_card(profile: &Profile, theme: &ThemeTokens) -> Div {
                 .primary()
                 .on_click(move |_, window, cx| open(&id, window, cx)),
         )
+}
+
+/// What a screen reader says for a link to `profile`: an agent is named as AI (U-16).
+fn spoken_name(profile: &Profile) -> String {
+    if profile.is_agent() { t!("role.agent_link", name = profile.name.as_str()).to_string() } else { profile.name.clone() }
 }

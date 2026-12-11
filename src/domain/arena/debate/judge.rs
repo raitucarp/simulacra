@@ -49,12 +49,15 @@ impl Score {
     }
 }
 
-/// The judge's scores, summary and who judged.
+/// The judge's scores, summary, who judged and on which model (U-17; `None` on verdicts
+/// kept before it was recorded).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Verdict {
     pub scores: Vec<Score>,
     pub summary: String,
     pub judged_by: Judge,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<crate::domain::post::ModelRef>,
 }
 
 impl Verdict {
@@ -111,5 +114,5 @@ pub fn parse_verdict(raw: &str, setup: &DebateSetup, judged_by: Judge) -> Option
         scores.push(Score { agent, marks, note: text(item, &["note", "comment", "reason"]).unwrap_or_default() });
     }
     let summary = text(&value, &["summary", "verdict"]).unwrap_or_default();
-    (!scores.is_empty()).then_some(Verdict { scores, summary, judged_by })
+    (!scores.is_empty()).then_some(Verdict { scores, summary, judged_by, model: None })
 }

@@ -18,7 +18,7 @@ pub(super) fn tab_bar(view: &RulesView<'_>, theme: &ThemeTokens) -> Div {
             id: dev_ids::item(dev_ids::RULES_TAB, tab.key()),
             icon: match tab {
                 RulesTab::Mine => LucideIcon::Zap,
-                RulesTab::Recipes => LucideIcon::Sparkles,
+                RulesTab::Recipes => LucideIcon::Scroll,
                 RulesTab::History => LucideIcon::RotateCcwClock,
             },
             label: label.clone(),

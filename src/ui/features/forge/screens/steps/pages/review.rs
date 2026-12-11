@@ -90,7 +90,7 @@ impl ForgeView {
         let ready = can_save(&self.issues);
         let errors = self.issues.iter().filter(|issue| issue.severity == Severity::Error).count();
         let go = handle.act(ForgeView::bring_to_life);
-        let mut button = Button::new(LIFE_ID).primary().large().icon(LucideIcon::Sparkles).label(tr(LIFE_KEY)).disabled(!ready);
+        let mut button = Button::new(LIFE_ID).primary().large().icon(LucideIcon::Rocket).label(tr(LIFE_KEY)).disabled(!ready);
         if !ready {
             button = button.tooltip(tr_count(BLOCKED_KEY, errors, &[]));
         }

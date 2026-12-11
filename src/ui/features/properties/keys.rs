@@ -15,7 +15,7 @@ pub fn key_icon(key: &str) -> LucideIcon {
         Some("evidence") => LucideIcon::FlaskConical,
         Some("counterargument") => LucideIcon::Swords,
         Some("example") => LucideIcon::Lightbulb,
-        Some("inspired_by") => LucideIcon::Sparkles,
+        Some("inspired_by") => LucideIcon::Lightbulb,
         Some("answers") => LucideIcon::MessageSquareReply,
         Some("next") => LucideIcon::ArrowRight,
         Some("previous") => LucideIcon::ArrowLeft,

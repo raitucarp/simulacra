@@ -71,5 +71,5 @@ pub(super) fn render_agent_pill(agent: &Profile, theme: &ThemeTokens) -> Div {
         .font_medium()
         .text_color(theme.accent_agent_text)
         .child(profile_avatar("roster-pill", agent, theme.avatar_size_sm, theme))
-        .child(format!("{}{COUNT_SEPARATOR}{}", agent.name, agent.config.mbti_full_code()))
+        .child(format!("{}{COUNT_SEPARATOR}{}{COUNT_SEPARATOR}{}", agent.name, t!("role.ai"), agent.config.mbti_full_code())) // U-16: named as AI
 }

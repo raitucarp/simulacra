@@ -56,7 +56,8 @@ fn agents(state: &AppState) -> Vec<Candidate> {
         .into_iter()
         .map(|agent| {
             let handle = agent.display_handle();
-            Candidate { kind: TriggerKind::Mention, insert: handle.clone(), title: agent.name.clone(), detail: handle, keys: vec![agent.handle.clone(), agent.name.clone()], avatar: Some(agent.clone()) }
+            let detail = crate::ui::atoms::ai_label(&agent.role).map_or_else(|| handle.clone(), |label| format!("{handle}{}{label}", crate::i18n::COUNT_SEPARATOR)); // U-16: named as AI
+            Candidate { kind: TriggerKind::Mention, insert: handle.clone(), title: agent.name.clone(), detail, keys: vec![agent.handle.clone(), agent.name.clone()], avatar: Some(agent.clone()) }
         })
         .collect()
 }

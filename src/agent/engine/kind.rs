@@ -6,7 +6,7 @@ use super::DialecticEngine;
 use crate::domain::alchemy::{AiRequest, AlchemyMark};
 use crate::domain::frames::{agent_line, split_reply, FillContext, Place, Slot, ToolKey};
 use crate::domain::post::lens::Lens;
-use crate::domain::post::{PostExtras, ResolvedSeed, SourceKind, SourceRef};
+use crate::domain::post::{AiAsk, PostExtras, ResolvedSeed, SourceKind, SourceRef};
 use crate::domain::{AuthoredPost, NetworkId, Post, Profile};
 
 /// The kind of post an [`super::EngineJob`] produces.
@@ -44,6 +44,20 @@ impl JobKind {
             Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::Alchemy { parent, .. } | Self::TextOp { source: parent, .. } | Self::Version { post: parent, .. } => Some(parent),
             Self::NewPost(_) => None,
         }
+    }
+
+    /// What the agent was asked, as its post records it (`None`: a version or a studio answer,
+    /// which is never a post of its own).
+    pub fn asked(&self) -> Option<AiAsk> {
+        Some(match self {
+            Self::Reply(_) => AiAsk::Reply,
+            Self::NewPost(seed) => AiAsk::NewPost { topic: seed.topic.trim().to_string(), document: seed.document.as_ref().map(|doc| doc.id.clone()) },
+            Self::Progress { item, .. } => AiAsk::Progress { item: item.clone() },
+            Self::Lens { .. } => AiAsk::Lens,
+            Self::Frame { .. } => AiAsk::Frame,
+            Self::Alchemy { .. } => AiAsk::Alchemy,
+            Self::Version { .. } | Self::TextOp { .. } => return None,
+        })
     }
 
     /// The user turn for `agent`.

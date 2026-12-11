@@ -71,7 +71,7 @@ fn section_rows(section: SidebarSection, state: &AppState, sidebar: &SidebarStat
         }).collect(),
         SidebarSection::Members => state.current_network_agents().into_iter().enumerate().map(|(at, profile)| {
             let reference = NavRef::Profile(profile.id.clone());
-            ItemRow { id: row_id("member", at), is_pinned: prefs.is_pinned(&reference), reference, label: profile.name.clone(), detail: None, leading: Leading::Avatar(Box::new(profile.clone())) }
+            ItemRow { id: row_id("member", at), is_pinned: prefs.is_pinned(&reference), reference, label: profile.name.clone(), detail: profile.is_agent().then(|| rust_i18n::t!("role.ai").to_string()), leading: Leading::Avatar(Box::new(profile.clone())) } // U-16: named as AI
         }).collect(),
     }
 }

@@ -98,7 +98,7 @@ impl ForgeView {
             .items_center()
             .gap(theme.spacing_xs)
             .child(div().flex_1().child(self.text_input(TextField::Handle, handle)))
-            .child(Button::new(SUGGEST_ID).outline().small().icon(LucideIcon::Sparkles).label(tr(SUGGEST_KEY)).on_click(move |_, w, cx| suggest(w, cx)));
+            .child(Button::new(SUGGEST_ID).outline().small().icon(LucideIcon::Dices).label(tr(SUGGEST_KEY)).on_click(move |_, w, cx| suggest(w, cx)));
         let control = self.text_with_examples(TextField::Handle, input_row, handle);
         self.hinted(Param::Text(TextField::Handle), control, handle).children(self.issue_lines(path)).children(available)
     }

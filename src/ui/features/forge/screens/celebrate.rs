@@ -29,7 +29,7 @@ impl ForgeView {
             .flex()
             .gap(theme.spacing_sm)
             .child(Button::new(DONE_ID).primary().icon(LucideIcon::Check).label(tr(DONE_KEY)).on_click(move |_, w, cx| done(w, cx)))
-            .child(Button::new(AGAIN_ID).outline().icon(LucideIcon::Sparkles).label(tr(AGAIN_KEY)).on_click(move |_, w, cx| again(w, cx)));
+            .child(Button::new(AGAIN_ID).outline().icon(LucideIcon::UserPlus).label(tr(AGAIN_KEY)).on_click(move |_, w, cx| again(w, cx)));
         div()
             .size_full()
             .flex()

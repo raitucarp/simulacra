@@ -54,7 +54,7 @@ impl TourOverlay {
             return row.children(back).child(next);
         }
         let start = actions.on_start.clone();
-        row.children(back).child(Button::new(START_ID).primary().icon(LucideIcon::Sparkles).label(tr("onboarding.start")).on_click(move |_, w, cx| start(w, cx)))
+        row.children(back).child(Button::new(START_ID).primary().icon(LucideIcon::Rocket).label(tr("onboarding.start")).on_click(move |_, w, cx| start(w, cx)))
     }
 
     /// Skip (or, at the end, explore first) on the left, the dots, then the way forward.

@@ -21,7 +21,7 @@ const fn icon(view: CadenceView) -> LucideIcon {
         CadenceView::Forest => LucideIcon::Sprout,
         CadenceView::Garden => LucideIcon::Sun,
         CadenceView::Skyline => LucideIcon::ChartColumn,
-        CadenceView::Constellation => LucideIcon::Sparkles,
+        CadenceView::Constellation => LucideIcon::Orbit,
         CadenceView::Rings => LucideIcon::Target,
     }
 }

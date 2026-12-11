@@ -88,3 +88,25 @@ pub fn sources(spec: &AlchemySpec, evaluation: &Evaluation, node: NodeId) -> Vec
     }
     found
 }
+
+/// U-15: whether an agent's answer feeds output `node` (an AI node, or a Transmute node with
+/// an AI operator, upstream), and then the agent named on one of them (`Some(None)`: any agent).
+pub fn ai_upstream(spec: &AlchemySpec, node: NodeId) -> Option<Option<String>> {
+    let (mut stack, mut seen, mut found, mut agent) = (vec![node], BTreeSet::new(), false, None);
+    while let Some(at) = stack.pop() {
+        if !seen.insert(at) {
+            continue;
+        }
+        if let Some(asks) = spec.node(at).filter(|node| asks_agent(node)) {
+            found = true;
+            agent = agent.or_else(|| Some(asks.text("agent")).filter(|named| !named.is_empty()));
+        }
+        stack.extend(spec.upstream(at));
+    }
+    found.then_some(agent)
+}
+
+/// Whether `node` asks an agent when the graph runs.
+fn asks_agent(node: &Node) -> bool {
+    node.kind.is_ai() || (node.kind == NodeKind::Transmute && crate::domain::text_ops::get(&node.text("operator")).is_some_and(|op| op.is_ai()))
+}

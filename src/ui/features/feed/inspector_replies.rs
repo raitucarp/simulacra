@@ -4,13 +4,17 @@ use super::callbacks::CardMode;
 use super::consts::{MAX_INSPECTOR_NESTED_REPLIES, MAX_INSPECTOR_REPLIES, TOGGLE_REPLIES_BUTTON_ID};
 use super::inspector::InspectorContext;
 use super::inspector_grounding::render_grounding_callout;
-use crate::domain::Post;
+use crate::domain::post::repeat_ask;
+use crate::domain::{Post, ProfileId};
+use crate::ui::components::Activate;
+use crate::ui::features::data::DataEvent;
 use crate::state::{Conversation, ReplyBranch};
-use crate::ui::features::post::{render_extras_detail, ThreadlineStyle};
+use crate::ui::features::post::{render_extras_detail, BehindPost, ThreadlineStyle};
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
-use gpui_kit::{div, AnyElement, IntoElement, ParentElement, Styled};
+use gpui_kit::{div, AnyElement, App, IntoElement, ParentElement, Styled, Window};
+use std::rc::Rc;
 use crate::i18n::t_count;
 use rust_i18n::t;
 
@@ -63,9 +67,22 @@ fn focused_card(ctx: &InspectorContext<'_>, conversation: &Conversation<'_>) -> 
         .w_full()
         .bg(ctx.theme.bg_elevated)
         .child(ctx.callbacks.render_post(conversation.focused, ctx.state, ctx.theme, mode))
-        .children(render_extras_detail(&conversation.focused.extras, ctx.theme, ctx.callbacks.links.on_source.as_ref()))
+        .children(behind_card(ctx, conversation.focused))
         .children(super::inspector_depth::render_depth(ctx, conversation.focused)) // N5
         .into_any_element()
+}
+
+/// "Behind this post" (U-17), with "Ask <agent> again" on an agent's post that can be asked again.
+fn behind_card(ctx: &InspectorContext<'_>, post: &Post) -> Option<impl IntoElement> {
+    let author = ctx.state.author_of(post);
+    let name_of = |id: &ProfileId| ctx.state.user_profiles.iter().find(|profile| &profile.id == id).map(|profile| profile.name.clone());
+    let askable = author.is_agent() && repeat_ask(post).is_some();
+    let ask_again = ctx.callbacks.data.as_ref().filter(|_| askable).map(|data| {
+        let (on_event, id) = (data.on_event.clone(), post.id.clone());
+        Rc::new(move |window: &mut Window, cx: &mut App| on_event(DataEvent::AskAgain(id.clone()), window, cx)) as Activate
+    });
+    let view = BehindPost { post, author, name_of: &name_of, ask_again };
+    render_extras_detail(&view, ctx.theme, ctx.callbacks.links.on_source.as_ref())
 }
 
 /// A direct reply threaded to its own (one level) replies.

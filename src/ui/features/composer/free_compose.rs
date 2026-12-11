@@ -69,7 +69,7 @@ fn split_button(line: usize, on_split: SplitLine) -> Button {
     Button::new(SharedString::from(format!("{SPLIT_ID}-{line}")))
         .ghost()
         .xsmall()
-        .icon(Icon::new(LucideIcon::Sparkles))
+        .icon(Icon::new(LucideIcon::Split))
         .tooltip(t!("composer.char_warning").to_string())
         .label(t!("composer.split_line").to_string())
         .on_click(move |_, window, cx| on_split(line, window, cx))

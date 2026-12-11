@@ -35,3 +35,19 @@ fn without_a_model_no_progress_update_is_made_up() {
     assert_eq!(outcome.reply.author_id.as_str(), "agent_ada");
     assert!(outcome.reply.content.is_empty(), "{}", outcome.reply.content);
 }
+
+#[test]
+fn a_written_progress_reply_records_what_was_asked_and_the_model() {
+    use crate::agent::mock_server::{MockReply, MockServer};
+    use crate::domain::post::{AiAsk, ModelRef};
+    let reply = MockReply::json(serde_json::json!({ "choices": [{ "message": { "role": "assistant", "content": "The notes are half written." } }] }));
+    let server = MockServer::start(vec![reply]);
+    let settings = LlmSettings { provider: crate::agent::LlmProvider::OpenAi, api_key: "test-key-not-real".into(), model: "mock-model".into(), ..LlmSettings::default() };
+    let plan = EnginePlan::from_client(LlmClient::new(settings).with_endpoint(&server.url));
+    let job = EngineJob { kind: kind(), agent: agent(), network: NetworkId::new("net_work"), context: PromptContext::default(), plan, tools: None, roll: 0 };
+    let outcome = DialecticEngine::run_engine_job(job);
+    assert!(outcome.llm_error.is_none(), "{:?}", outcome.llm_error);
+    let made = outcome.reply.extras.made.expect("U-17: the run is recorded");
+    assert_eq!(made.asked, AiAsk::Progress { item: "write the notes".into() });
+    assert_eq!(made.model, Some(ModelRef::new(crate::agent::LlmProvider::OpenAi.to_string(), "mock-model")));
+}

@@ -31,7 +31,7 @@ pub mod value;
 #[cfg(test)]
 mod tests;
 
-pub use eval::{AiRequest, AiTask, Evaluation, Evaluator, NodeState, OutputAction, Problem, Writing};
+pub use eval::{ai_upstream, AiRequest, AiTask, Evaluation, Evaluator, NodeState, OutputAction, Problem, Writing};
 pub use family::{Family, Shelf};
 pub use graph::{AlchemySpec, Group, Link, Node, NodeId, Pin};
 pub use kind::NodeKind;

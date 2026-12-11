@@ -48,7 +48,7 @@ fn render_scroll_badge(theme: &ThemeTokens) -> Div {
 
 fn render_feed_header(theme: &ThemeTokens) -> Div {
     let title = render_section_title(
-        LucideIcon::Sparkles,
+        LucideIcon::Lightbulb,
         theme.accent_alt,
         t!("sidebar.sparks_feed_title").to_string(),
         theme,

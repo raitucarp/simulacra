@@ -51,7 +51,7 @@ pub(crate) fn render_stream_header(
 fn render_order_switch(theme: &ThemeTokens, discovery: &FeedDiscovery) -> Button {
     let (icon, label, tooltip) = match discovery.order {
         FeedOrder::Latest => (LucideIcon::Clock, t!("feed.order.latest"), t!("feed.order.latest_hint")),
-        FeedOrder::Recommended => (LucideIcon::Sparkles, t!("feed.order.recommended"), t!("feed.order.recommended_hint")),
+        FeedOrder::Recommended => (LucideIcon::Star, t!("feed.order.recommended"), t!("feed.order.recommended_hint")),
     };
     let (next, on_select) = (discovery.order.toggled(), discovery.on_select_order.clone());
     Button::new(FEED_ORDER_ID)

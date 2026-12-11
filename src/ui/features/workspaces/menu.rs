@@ -47,7 +47,7 @@ fn places_menu(ws: &Workspace, on: &WorkspaceHandler) -> MenuSpec {
 
 const fn preset_icon(preset: LayoutPreset) -> LucideIcon {
     match preset {
-        LayoutPreset::Follow => LucideIcon::Sparkles,
+        LayoutPreset::Follow => LucideIcon::Footprints,
         LayoutPreset::Full => LucideIcon::LayoutGrid,
         LayoutPreset::Standard => LucideIcon::PanelLeft,
         LayoutPreset::Focus => LucideIcon::Maximize2,

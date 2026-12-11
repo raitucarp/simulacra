@@ -14,6 +14,9 @@ const TITLE_CHARS: usize = 72;
 const SLUG_CHARS: usize = 48;
 const SLUG_FALLBACK: &str = "untitled";
 const TIME_FORMAT: &str = "%Y-%m-%d %H:%M UTC";
+/// U-15, U-16: how an export marks an agent author, and text AI wrote (exports are in English).
+const AI_AGENT: &str = "AI agent";
+const AI_MADE: &str = "made with AI";
 
 fn front_matter(fields: Vec<(&str, Value)>) -> String {
     let lines: String = fields.into_iter().filter(|(_, v)| !v.is_null() && v.as_str() != Some("") && v.as_array().is_none_or(|a| !a.is_empty())).map(|(key, value)| format!("{key}: {value}\n")).collect();
@@ -41,7 +44,10 @@ pub fn slug(text: &str) -> String {
 fn author_line(post: &Post, source: &ExportSource) -> String {
     let (name, handle) = source.authors.get(&post.author_id).map_or_else(|| (post.author_id.to_string(), String::new()), |p| (p.name.clone(), p.handle.clone()));
     let who = if handle.is_empty() { name } else { format!("{name} ({handle})") };
-    format!("### {who} · {}\n\n", post.created_at.strftime(TIME_FORMAT))
+    let ai = source.authors.get(&post.author_id).is_some_and(|p| p.is_agent()).then(|| AI_AGENT.to_string()); // U-16: an agent is named as AI
+    let made = post.extras.made.as_ref().map(|made| made.model.as_ref().map_or_else(|| AI_MADE.to_string(), |model| format!("{AI_MADE} ({})", model.label()))); // U-15
+    let marks: String = [ai, made].into_iter().flatten().map(|mark| format!(" · {mark}")).collect();
+    format!("### {who}{marks} · {}\n\n", post.created_at.strftime(TIME_FORMAT))
 }
 
 /// N7, N10: a post's place in a series and its pinned quote, as Markdown; nothing for a locked

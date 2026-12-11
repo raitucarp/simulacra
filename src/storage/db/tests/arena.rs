@@ -54,3 +54,19 @@ fn belief_changes_and_settings_persist() {
     db.save_belief_settings(&agent, &BeliefSettings::default().switched(false)).unwrap();
     assert!(!db.load_belief_settings().unwrap()[&agent].updates_enabled);
 }
+
+#[test]
+fn a_verdict_keeps_its_model_and_older_verdicts_load_without_one() {
+    use crate::domain::arena::debate::{Score, Verdict};
+    use crate::domain::post::ModelRef;
+    let db = Database::in_memory().unwrap();
+    let score = Score { agent: ProfileId::new("a"), marks: vec![7, 6, 5, 8], note: String::new() };
+    let verdict = Verdict { scores: vec![score], summary: "Close.".into(), judged_by: Judge::GlobalModel, model: Some(ModelRef::new("Gemini", "gemini-2.5-flash")) };
+    let judged = debate("d1", 1).with_verdict(verdict.clone(), None, Timestamp::now());
+    db.save_arena_record(&judged).unwrap();
+    assert_eq!(db.load_arena_records::<Debate>().unwrap()[0].verdict, Some(verdict.clone()), "U-17: the model reloads");
+    db.conn.execute("UPDATE arena_debates SET record_json = replace(record_json, ',\"model\":{\"provider\":\"Gemini\",\"model\":\"gemini-2.5-flash\"}', '')", []).unwrap();
+    let older = db.load_arena_records::<Debate>().unwrap();
+    assert_eq!(older.len(), 1, "a verdict kept before the model was recorded still loads");
+    assert_eq!(older[0].verdict, Some(Verdict { model: None, ..verdict }));
+}

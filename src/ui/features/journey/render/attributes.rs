@@ -28,7 +28,7 @@ impl JourneyPanel {
         let radar = div().relative().flex_none().size(theme.journey_radar_size).mx_auto().child(radar_canvas(series, labels, theme.clone()));
         let rows = ranks.iter().map(|(attribute, rank)| self.rank_row(*attribute, *rank));
         surface(theme)
-            .child(block_title(LucideIcon::Sparkles, theme.accent_brand, tr("journey.attributes.title"), theme))
+            .child(block_title(LucideIcon::Gauge, theme.accent_brand, tr("journey.attributes.title"), theme))
             .child(radar)
             .child(div().w_full().flex().flex_wrap().gap(theme.control_gap).children(rows))
             .child(caption(tr("journey.attributes.hint"), theme))

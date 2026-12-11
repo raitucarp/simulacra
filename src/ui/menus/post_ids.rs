@@ -15,6 +15,7 @@ pub const FIND_SIMILAR: &str = "post.find_similar";
 pub const BRANCH: &str = "post.branch";
 pub const OPEN_IN_ALCHEMY: &str = "post.open_in_alchemy"; // alchemy: a graph reading the post
 pub const DESIGN_AGENT: &str = "post.design_agent"; // agent from a description
+pub const ASK_AGAIN: &str = "post.ask_again"; // U-17: ask an agent's post again
 
 pub const STUDY: &str = "post.study";
 pub const LEARN_ADD_QUESTION: &str = "post.learn.add_question";

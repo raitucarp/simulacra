@@ -27,6 +27,7 @@ mod countdown; // Y7
 mod excerpt;
 mod extras;
 mod extras_detail;
+mod behind_run; mod made_chip; mod made_text; // U-15, U-17: what AI had a hand in a post
 mod feeling_row; // M3
 mod header;
 mod host;
@@ -45,6 +46,7 @@ pub use controls::{post_permalink, share_text, LearnAction, LearnControls, Learn
 pub use excerpt::resolve_wikilink_excerpt;
 pub use extras::{mood_chip, source_chip, tool_chip, OpenSourceAction};
 pub(crate) use extras_detail::render_extras_detail;
+pub(crate) use behind_run::BehindPost;
 pub(crate) use attachments::missing_image;
 pub(crate) use branch_chip::what_if_text;
 pub(crate) use voice_card::voice_label;

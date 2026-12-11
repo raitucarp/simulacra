@@ -75,7 +75,7 @@ impl ComposerModalView {
         Button::new((MODAL_SPLIT_DRAFT_BTN_ID, index))
             .ghost()
             .xsmall()
-            .icon(Icon::new(LucideIcon::Sparkles))
+            .icon(Icon::new(LucideIcon::Split))
             .label(t!("composer.split_into_thread").to_string())
             .on_click(move |_, window, cx| (on_split)(index, window, cx))
     }

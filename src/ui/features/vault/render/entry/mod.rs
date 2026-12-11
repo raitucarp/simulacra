@@ -67,7 +67,7 @@ impl VaultPanel {
             .small()
             .icon(Icon::new(LucideIcon::ArrowLeft))
             .label(t!("vault.back").to_string())
-            .on_click(cx.listener(|this, _, _, cx| this.back(cx)));
+            .on_click(cx.listener(|this, _, window, cx| this.go_back(window, cx)));
         div().flex().child(button)
     }
 

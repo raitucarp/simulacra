@@ -33,7 +33,7 @@ fn long_paths_keep_their_folder_and_file() {
 
 #[test]
 fn chrome_texts_resolve_next_to_nested_blocks() {
-    assert_eq!(t!("settings.save_apply", locale = "en"), "Save & Apply Settings");
+    assert_eq!(t!("prefs.ui.autosaved", locale = "en"), "Changes are saved as you make them.");
     for tab in SettingsTab::ALL {
         let key = tab.text_key("title");
         assert_ne!(t!(key.as_str(), locale = "id"), key);

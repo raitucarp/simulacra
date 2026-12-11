@@ -96,7 +96,6 @@ impl RenderOnce for SettingsModal {
         let ctx = RowContext { theme, data: &data, inputs: &inputs, actions: &actions };
         let subject = if searching { HeaderSubject::Search(hits.len()) } else { HeaderSubject::Tab(active_tab) };
         let body = if searching { render_search(&ctx, &hits) } else { render_category(&ctx, active_tab, panes) };
-        let show_save = !searching && active_tab == SettingsTab::AiIntelligence;
         let compact = LayoutClass::of_window(window, theme).is_compact();
         let top_search = compact.then(|| div().flex_none().px(theme.panel_padding).pt(theme.panel_padding_compact).child(search_box(theme, &inputs)));
         let content = div()
@@ -118,7 +117,7 @@ impl RenderOnce for SettingsModal {
                     .p(theme.panel_padding)
                     .child(div().w_full().child(body).slide_up(if searching { "search" } else { active_tab.id() }, theme)),
             )
-            .child(render_footer(theme, &actions, data.ai_dirty, show_save));
+            .child(render_footer(theme, &actions, data.ai_dirty));
         let rail = RailView { active: active_tab, data: &data, inputs: &inputs, hits: &hits, on_select: actions.on_select.clone(), compact };
         render_frame(theme, window, (actions.on_close.clone(), actions.on_backdrop.clone(), compact), render_rail(theme, rail), content)
     }

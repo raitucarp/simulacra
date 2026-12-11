@@ -30,7 +30,7 @@ The window is a dialog over the app.
 3. **The list's footer.** A lock and <UiLabel>Local Epistemic Sovereignty</UiLabel>, a reminder that everything stays on this computer.
 4. **The header.** The category's picture, title and one-line description, and the **×** button.
 5. **The body.** The category's cards. Each card has a title in capitals (<UiLabel>LANGUAGE & REGION</UiLabel>, <UiLabel>STARTUP</UiLabel>) and a list of rows. Larger panes, such as the theme gallery or the AI provider buttons, have their own headings.
-6. **The footer.** How changes are saved, <UiLabel>Close</UiLabel>, and on **AI & Models** the <UiLabel>Save & Apply Settings</UiLabel> button.
+6. **The footer.** How changes are saved, and <UiLabel>Close</UiLabel>.
 
 <Screenshot id="settings-rail" alt="The category rail: the search box, eighteen category buttons from General to About, and the lock footer" caption="The category list." size="sm" />
 
@@ -88,12 +88,12 @@ Each row has its title and a short description on the left and its control on th
 
 The footer says <UiLabel>Changes are saved as you make them.</UiLabel> Every switch, chip, step and keystroke is checked, kept within its allowed range and saved straight away.
 
-One pane waits: on **AI & Models**, the provider, its key, a custom address and the default model are saved only when you press <UiLabel>Save & Apply Settings</UiLabel>. There the footer reads <UiLabel>Provider, key and model changes apply when you save.</UiLabel> Once you change one of them, the footer shows <UiLabel>Unsaved provider changes</UiLabel> with an amber dot, the same dot appears on **AI & Models** in the list, and the save button stays in the footer whichever category you open.
+On **AI & Models**, the provider, its key, a custom address and the default model are saved a moment after you stop typing. Until then the footer reads <UiLabel>Saving…</UiLabel> and a dot shows on **AI & Models** in the list. Closing Settings saves them at once.
 
-<Screenshot id="settings-footer-unsaved" alt="The footer with an amber dot, Unsaved provider changes, Close and Save & Apply Settings" caption="Unsaved provider changes." size="md" />
+<Screenshot id="settings-footer-unsaved" alt="The footer reading Saving… beside Close, a moment after a change on AI & Models" caption="A change on AI & Models being saved." size="md" />
 
 <Callout type="info" title="Closing asks first">
-While provider changes, or a key typed into a new or edited credential, wait to be saved, closing Settings (with <Kbd>Esc</Kbd>, the **×**, <UiLabel>Close</UiLabel>, the gear or <Shortcut keys="Ctrl+," />) asks <UiLabel>Discard unsaved changes?</UiLabel> <UiLabel>Save and close</UiLabel> saves them and closes, <UiLabel>Discard</UiLabel> puts them back as they were saved and closes, and <UiLabel>Keep editing</UiLabel> leaves Settings open. A click on the dimmed window around Settings does nothing until they are saved or discarded. Every other setting is already saved.
+While a key typed into a new or edited credential waits for <UiLabel>Save credential</UiLabel>, closing Settings (with <Kbd>Esc</Kbd>, the **×**, <UiLabel>Close</UiLabel>, the gear or <Shortcut keys="Ctrl+," />) asks <UiLabel>Discard unsaved changes?</UiLabel> <UiLabel>Save and close</UiLabel> saves it and closes, <UiLabel>Discard</UiLabel> drops it and closes, and <UiLabel>Keep editing</UiLabel> leaves Settings open. A click on the dimmed window around Settings does nothing meanwhile. Every other setting is already saved.
 </Callout>
 
 ## Search the settings
@@ -114,7 +114,7 @@ Type in <UiLabel>Search settings…</UiLabel> to search every category at once.
 | Key | Where | What it does |
 |---|---|---|
 | <Shortcut keys="Ctrl+," /> | Anywhere | Opens Settings on General. |
-| <Kbd>Esc</Kbd> | Settings | Closes Settings (asking first while AI changes are unsaved). |
+| <Kbd>Esc</Kbd> | Settings | Closes Settings (asking first while a credential being typed is unsaved). |
 | <Kbd>↑</Kbd> / <Kbd>↓</Kbd> | Category list focused | Moves to the previous or next category (wrapping round). Not while the search box has the cursor. |
 | <Kbd>Tab</Kbd> | Settings | Moves through the categories and controls. |
 

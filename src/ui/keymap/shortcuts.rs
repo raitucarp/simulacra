@@ -23,6 +23,8 @@ pub enum KeyScope {
     Lightbox,
     /// A review card waiting to be revealed or graded (sb C1).
     Review,
+    /// The vault's add / edit form (U-04).
+    VaultEditor,
 }
 
 /// A key of the review session: reveal the answer, or grade (pick an option in a quiz).
@@ -63,6 +65,7 @@ pub enum ShortcutTarget {
     Lightbox(LightboxKey),
     /// Toggles a mark on the selection of a composer draft.
     Format(FormatMark),
+    SaveDocument, // the vault form (U-04)
 }
 
 /// A lightbox key (sb C3).
@@ -113,7 +116,7 @@ pub const SHORTCUTS: &[Shortcut] = &[
     scoped("secondary-enter", T::SubmitPost, KeyScope::Input),
     scoped("secondary-b", T::Format(F::Bold), KeyScope::Input), scoped("secondary-i", T::Format(F::Italic), KeyScope::Input),
     scoped("secondary-u", T::Format(F::Underline), KeyScope::Input), scoped("secondary-e", T::Format(F::Code), KeyScope::Input),
-    scoped("secondary-shift-s", T::Format(F::Spoiler), KeyScope::Input),
+    scoped("secondary-shift-s", T::Format(F::Spoiler), KeyScope::Input), scoped("secondary-s", T::SaveDocument, KeyScope::VaultEditor),
     scoped("secondary-z", T::ForgeUndo, KeyScope::Forge),
     scoped("secondary-shift-z", T::ForgeRedo, KeyScope::Forge),
     scoped("ctrl-y", T::ForgeRedo, KeyScope::Forge),

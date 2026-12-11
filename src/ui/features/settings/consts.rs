@@ -13,7 +13,6 @@ pub(super) const RAIL_ID: &str = crate::ui::dev_ids::SETTINGS_RAIL;
 pub(super) const BODY_ID: &str = crate::ui::dev_ids::SETTINGS_PANE;
 pub(super) const CLOSE_BUTTON_ID: &str = "btn-close-settings-x";
 pub(super) const CANCEL_BUTTON_ID: &str = "btn-cancel-settings";
-pub(super) const SAVE_BUTTON_ID: &str = "btn-save-settings";
 pub(super) const TAB_BUTTON_ID_PREFIX: &str = crate::ui::dev_ids::SETTINGS_TAB;
 pub(super) const PROVIDER_BUTTON_ID_PREFIX: &str = "provider-btn-";
 pub(super) const PRESET_CHIP_ID_PREFIX: &str = "preset-";

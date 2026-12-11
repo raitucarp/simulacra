@@ -22,6 +22,13 @@ impl Default for Autosaver {
 }
 
 impl Autosaver {
+    /// A clock of `seconds`, for a form that saves itself rather than keeping a draft (U-03).
+    pub fn with_seconds(seconds: u32) -> Self {
+        let mut autosaver = Self::default();
+        autosaver.set_seconds(seconds);
+        autosaver
+    }
+
     /// Takes the interval from Settings; a save already waiting keeps its time.
     pub fn set_seconds(&mut self, seconds: u32) {
         self.every = Duration::from_secs(seconds.max(1) as u64);

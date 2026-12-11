@@ -25,13 +25,16 @@ impl AppView {
             self.chrome.workspace_menu.close();
             cx.stop_propagation();
             cx.notify();
+        } else if self.import.pasted.is_some() {
+            cx.stop_propagation();
+            self.dismiss_paste(window, cx); // U-08: the paste chip, wherever the keyboard went
         } else if self.import.session.is_some() {
             cx.stop_propagation();
             self.request_close_import(window, cx); // U-04: asks first while there are changes
         } else if self.thinking.atomic_sheet.take().is_some() {
             cx.stop_propagation();
             cx.notify();
-        } else if self.state.active_tab == NavigationTab::Knowledge && self.vault.panel.update(cx, |panel, cx| panel.escape(cx)) {
+        } else if self.state.active_tab == NavigationTab::Knowledge && self.vault.panel.update(cx, |panel, cx| panel.escape(window, cx)) {
             cx.stop_propagation();
         }
     }

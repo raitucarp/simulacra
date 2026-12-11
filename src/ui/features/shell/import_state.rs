@@ -21,6 +21,17 @@ pub struct ImportUi {
     pub capture_input: Entity<InputState>,
     /// Files are being dragged over the window.
     pub dragging: bool,
+    /// U-08: what a paste with no field focused offers the Inbox, waiting for Save or Dismiss,
+    /// and the chip's keyboard focus.
+    pub pasted: Option<Pasted>,
+    pub paste_focus: FocusHandle,
+}
+
+/// What the clipboard held when pasted with no field focused (U-08).
+#[derive(Clone)]
+pub enum Pasted {
+    Text(String),
+    Image(std::sync::Arc<Image>),
 }
 
 impl ImportUi {
@@ -42,7 +53,7 @@ impl ImportUi {
                 }
             }),
         ];
-        let ui = Self { session: None, inputs, task: None, queue: VecDeque::new(), capture_open: false, capture_input, dragging: false };
+        let ui = Self { session: None, inputs, task: None, queue: VecDeque::new(), capture_open: false, capture_input, dragging: false, pasted: None, paste_focus: cx.focus_handle() };
         (ui, subscriptions)
     }
 

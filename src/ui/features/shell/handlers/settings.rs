@@ -1,16 +1,13 @@
 //! Settings and theme handlers: tabs, theme palette, LLM provider/model and persistence.
-//! Provider and model picks live in `chrome.settings_draft` until Save; closing reverts them
-//! (the window asks first, see `settings_close.rs`).
+//! Provider and model picks live in `chrome.settings_draft` until the pane saves itself a
+//! moment later, or Settings closes (U-03, see `settings_autosave.rs`).
 
 use super::super::settings_draft::provider_key;
 use super::super::view::AppView;
 use crate::agent::LlmProvider;
 use crate::theme::ThemeSettings;
 use crate::ui::features::settings::{AppearanceEvent, AppearancePanel, SettingsTab};
-use crate::domain::preferences::ToastKind;
-use gpui_kit::component::notification::Notification;
 use gpui_kit::*;
-use rust_i18n::t;
 
 impl AppView {
     /// Shows a category (from the rail), clearing the search.
@@ -50,35 +47,21 @@ impl AppView {
         let key = provider_key(&self.state.llm_settings, &self.state.credentials, provider);
         self.llm_inputs.model.update(cx, |st, cx| st.set_value(def_model, window, cx));
         self.llm_inputs.api_key.update(cx, |st, cx| st.set_value(key, window, cx));
-        cx.notify();
+        self.touch_ai_settings(cx);
     }
 
     /// Fills the model input with a preset identifier (draft only).
     pub(crate) fn select_preset_model(&mut self, preset: &'static str, window: &mut Window, cx: &mut Context<Self>) {
         self.llm_inputs.model.update(cx, |st, cx| st.set_value(preset, window, cx));
         self.chrome.settings_draft.select_model(&self.state.llm_settings, preset);
-        cx.notify();
+        self.touch_ai_settings(cx);
     }
 
-    /// Persists the draft merged with the typed fields (an empty model falls back to the default)
-    /// and forgets past LLM failures, so the scheduler retries and reports afresh. The window
-    /// stays open.
-    pub(crate) fn save_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let typed = self.llm_inputs.values(cx);
-        let settings = self.chrome.settings_draft.apply(&self.state.llm_settings, typed);
-        let mut credentials = self.state.credentials.clone();
-        credentials.sync_default(&settings);
-        self.state.update_llm_settings(settings);
-        self.state.update_credentials(credentials);
-        self.reset_llm_failures();
-        let note = Notification::success(t!("prefs.ui.ai_saved").to_string());
-        self.toast(ToastKind::Confirmation, note, window, cx);
-        cx.notify();
-    }
-
-    /// Closes the modal, discarding unsaved provider/model picks and typed values (the user's
-    /// own ways to close go through `request_close_settings`, which asks first).
+    /// Closes the modal, keeping what the AI pane shows (U-03) and dropping an open credential
+    /// form (the user's own ways to close go through `request_close_settings`, which asks first
+    /// while a credential waits).
     pub(crate) fn close_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.save_ai_settings(cx);
         self.revert_settings_draft(window, cx);
         self.cancel_credential(window, cx);
         self.settings_ui.confirming = None;

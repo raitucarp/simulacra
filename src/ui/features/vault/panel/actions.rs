@@ -32,8 +32,8 @@ impl VaultPanel {
     }
 
     /// Escape: closes the facet drawer, or leaves the reader or the form (as its Cancel does).
-    /// Returns whether it closed something.
-    pub fn escape(&mut self, cx: &mut Context<Self>) -> bool {
+    /// Returns whether it closed something (or asked first, U-04).
+    pub fn escape(&mut self, window: &mut Window, cx: &mut Context<Self>) -> bool {
         if self.drawer_open {
             self.drawer_open = false;
             cx.notify();
@@ -41,7 +41,7 @@ impl VaultPanel {
         }
         let leaves = matches!(self.nav.current, Screen::Reader(_) | Screen::Editor(_));
         if leaves {
-            self.back(cx);
+            self.go_back(window, cx);
         }
         leaves
     }

@@ -10,8 +10,13 @@ use crate::ui::features::vault::VaultEvent;
 use gpui_kit::{Context, Window};
 
 impl VaultPanel {
-    /// Opens the form empty (`None`) or filled with document `id`.
+    /// Opens the form empty (`None`) or filled with document `id`, asking first while the form
+    /// still holds unsaved edits (U-04).
     pub fn open_editor(&mut self, id: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
+        self.unless_unsaved(window, cx, move |this, window, cx| this.load_editor(id.clone(), window, cx));
+    }
+
+    fn load_editor(&mut self, id: Option<String>, window: &mut Window, cx: &mut Context<Self>) {
         let draft = id
             .as_deref()
             .and_then(|id| self.data.document(id))
@@ -65,6 +70,7 @@ impl VaultPanel {
 
     /// Shows the entry of a saved document, replacing the form in the history.
     pub fn saved(&mut self, id: &str, cx: &mut Context<Self>) {
+        self.editor.mark_clean(cx);
         self.nav = std::mem::take(&mut self.nav).back();
         self.go(Screen::Entry(id.to_string()), cx);
     }

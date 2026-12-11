@@ -108,6 +108,7 @@ impl AppView {
         let current_profile = self.state.current_profile();
         let current_theme = &self.theme;
         let shorthand = self.state.preferences().writing.symbol_shorthand;
+        let limit = crate::import::plan::effective_post_limit(self.state.preferences().writing.post_length_limit);
         self.feed.composer_view.update(cx, |composer, cx| {
             composer.set_profile(current_profile, cx);
             composer.set_theme(current_theme, cx);
@@ -116,6 +117,7 @@ impl AppView {
             panel.set_profile(current_profile, cx);
             panel.set_theme(current_theme, cx);
             panel.set_shorthand(shorthand, cx); // T5
+            panel.set_post_limit(limit, cx); // Settings › Writing › Post length
         });
         let media_dir = self.state.media_dir();
         self.composer_modal.update(cx, |panel, _| panel.set_media_dir(media_dir));

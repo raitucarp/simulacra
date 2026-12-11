@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "変更を破棄しますか？"
 composer.discard.desc: "ここで書いた内容と添付したものは失われます。"
 composer.discard.ok: "破棄"
 composer.discard.keep: "編集を続ける"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "投稿されるのは気持ちだけです。すぐに、ロックなしで、色や添付もなしで投稿されます。下書きに戻るにはこのバーを閉じてください。"
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "投稿されるのは気持ちだけで、色や添付は付きません。ロックと予約は適用され、下書きはここに残ります。"
 composer.feeling.not_now: "気持ちの投稿中は使えません"
 composer.feeling.no_files: "気持ちはファイルなしで投稿されます。添付するには気持ちのバーを閉じてください。"
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "そのパスに画像がありません。"
 composer.attachments_pending: "添付をまだ追加しています。揃ってから投稿してください。"
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "まだ投稿を書いている途中です。先に仕上げるか破棄してください。"
+composer.posted: "投稿しました。"
+composer.posted_view: "表示"
+composer.undo_busy: "投稿はそのまま残ります。書き込みウィンドウに別の作業があります。仕上げるか閉じてから、投稿のメニューで削除してください。"
+composer.preview.not_now: "プレビュー中は使えません"
+composer.free_reshape.title: "スレッドの分け方を変えますか？"
+composer.free_reshape.desc_on: "自由入力では1行が1つの投稿になるため、改行を含む投稿は複数の投稿に分かれます。"
+composer.free_reshape.desc_off: "各行がメインスレッドの投稿になるため、字下げした返信はその位置を失います。"
+composer.free_reshape.ok: "変更する"
+composer.free_reshape.keep: "このままにする"
 # U-08: paste anywhere asks first
 capture.paste.title: "クリップボードの内容を受信箱に保存しますか？"
 capture.paste.image: "コピーした画像。"

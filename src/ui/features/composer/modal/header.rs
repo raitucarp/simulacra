@@ -61,22 +61,34 @@ impl ComposerModalView {
     /// "…" menu: add a post to the thread; attach a link (ticked while its field is open),
     /// pick an image, insert a hashtag.
     fn more_options_button(&self) -> impl IntoElement {
-        let (callbacks, link_open, editing, feeling) = (self.callbacks.clone(), self.is_link_input_open, matches!(self.mode, super::ComposerModalMode::Edit(_)), self.feeling.is_some());
+        let (callbacks, link_open) = (self.callbacks.clone(), self.is_link_input_open);
+        let state = MenuState { editing: self.is_editing(), feeling: self.feeling.is_some(), previewing: self.preview };
         icon_button(MODAL_MORE_BTN_ID, LucideIcon::MoreHorizontal, t!("composer.more_options").to_string())
-            .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &more_options_spec(&callbacks, link_open, editing, feeling), window, cx))
+            .dropdown_menu_with_anchor(Anchor::TopRight, move |menu, window, cx| render_menu(menu, &more_options_spec(&callbacks, link_open, state), window, cx))
     }
 }
 
-/// The composer's "More options" menu; while a `feeling` is being posted its entries, which act
-/// on the draft set aside, are greyed out (U-05).
-pub(super) fn more_options_spec(callbacks: &super::ModalCallbacks, link_open: bool, editing: bool, feeling: bool) -> MenuSpec {
-    let item = |key, icon, action| draft_item(menu_item(key, icon, action), feeling);
-    let thread = MenuSection::new().entry(item("composer.add_to_thread", LucideIcon::Plus, &callbacks.on_add_draft));
+/// What the "More options" menu depends on besides the callbacks.
+#[derive(Debug, Clone, Copy)]
+pub(super) struct MenuState {
+    pub editing: bool,
+    pub feeling: bool,
+    pub previewing: bool,
+}
+
+/// The composer's "More options" menu. While a feeling is being posted its entries, which act
+/// on the draft set aside, are greyed out (U-05); while previewing, so are those that would
+/// change text the preview hides, and an edit (one post) offers no "Add to thread" (U-06).
+pub(super) fn more_options_spec(callbacks: &super::ModalCallbacks, link_open: bool, state: MenuState) -> MenuSpec {
+    let item = |key, icon, action| draft_item(menu_item(key, icon, action), state.feeling);
+    let unseen = |entry: MenuItem| if state.previewing && !state.feeling { entry.disabled_because(MenuText::key("composer.preview.not_now")) } else { entry };
+    let add = (!state.editing).then(|| unseen(item("composer.add_to_thread", LucideIcon::Plus, &callbacks.on_add_draft)));
+    let thread = MenuSection::new().entry_opt(add);
     let attach = MenuSection::new()
         .entry(item("composer.attach_link", LucideIcon::Link2, &callbacks.on_toggle_link).checked(link_open))
         .entry(item("composer.pick_image", LucideIcon::Image, &callbacks.on_pick_image))
-        .entry(item("composer.insert_tag", LucideIcon::Hash, &callbacks.on_insert_tag));
-    let studio = MenuSection::new().entry_opt(editing.then(|| menu_item("composer.text_studio", LucideIcon::Sliders, &callbacks.on_text_studio)));
+        .entry(unseen(item("composer.insert_tag", LucideIcon::Hash, &callbacks.on_insert_tag)));
+    let studio = MenuSection::new().entry_opt(state.editing.then(|| menu_item("composer.text_studio", LucideIcon::Sliders, &callbacks.on_text_studio)));
     MenuSpec::new().section(thread).section(attach).section(studio)
 }
 

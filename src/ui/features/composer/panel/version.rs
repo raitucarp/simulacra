@@ -29,10 +29,13 @@ impl VersionPicker {
 }
 
 impl ComposerModalPanel {
-    /// Opens the composer on `target` (a published post), the edit starting from `base`.
-    pub fn open_edit_version(&mut self, target: AuthoredPost, base: EditBase, window: &mut Window, cx: &mut Context<Self>) {
+    /// Opens the composer on `target` (a published post), the edit starting from `base`;
+    /// `false` when the window is busy with other work (U-01).
+    pub fn open_edit_version(&mut self, target: AuthoredPost, base: EditBase, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let (text, target_post) = (base.text.clone(), target.post.clone());
-        self.open_edit(target, window, cx);
+        if !self.open_edit(target, window, cx) {
+            return false;
+        }
         let record = base.record.clone().unwrap_or_else(|| PostRecord::of(&target_post));
         (self.tint, self.symbols.chosen) = (record.tint, record.symbols); // V10: the version's own look
         self.prefill_attachments(record.attachments.unwrap_or_else(|| PostRecord::of(&target_post).attachments.unwrap_or_default()), window, cx); // V11
@@ -42,6 +45,7 @@ impl ComposerModalPanel {
         }
         self.mark_pristine(cx); // U-01: the version as it stands
         cx.notify();
+        true
     }
 
     /// Picks the bump the edit makes over the suggested one.
@@ -88,7 +92,7 @@ impl ComposerModalPanel {
 impl ComposerModalPanel {
     /// Fills the link field and the image tray with the attachments of the version edited
     /// (V11), each image with its description.
-    fn prefill_attachments(&mut self, attachments: Attachments, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn prefill_attachments(&mut self, attachments: Attachments, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(link) = attachments.link_url.clone() {
             self.link_input.update(cx, |state, cx| state.set_value(link, window, cx));
             self.is_link_input_open = true;

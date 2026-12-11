@@ -4,6 +4,7 @@
 //! post per claim. It never blocks posting, and Settings › Reading & Writing turns it off.
 
 use super::{ComposerModalMode, ComposerModalPanel};
+use crate::domain::compose::{line_at, split_line_with};
 use crate::domain::thinking::atomic::findings::score_of;
 use crate::domain::thinking::atomic::{check_atomicity, split_proposal, AtomicReport, Finding};
 use crate::import::segment::SentenceLocale;
@@ -25,10 +26,12 @@ pub(crate) struct AtomicHintState {
     /// The checked draft and its report, while it has something to say.
     pub report: Option<(usize, AtomicReport)>,
     pub dismissed: bool,
+    /// In free compose, the raw line the report is about (the line at the cursor: one post).
+    line: usize,
     task: Option<Task<()>>,
 }
 
-/// The report without "too short": a post is capped at 280 characters and a thread part or a
+/// The report without "too short": a post is capped at a few hundred characters and a thread part or a
 /// quick note is short on purpose, so while writing that finding only nags (Q3). The vault
 /// and the Insights checks still report it.
 fn without_length_nag(mut report: AtomicReport) -> AtomicReport {
@@ -60,7 +63,7 @@ impl ComposerModalPanel {
 
     fn refresh_atomic_hint(&mut self, cx: &mut Context<Self>) {
         let index = self.active_draft.min(self.drafts.len().saturating_sub(1));
-        let text = self.drafts.get(index).map(|slot| slot.input.read(cx).value().to_string()).unwrap_or_default();
+        let text = self.atomic_text(index, cx);
         let report = (text.trim().chars().count() >= MIN_CHECK_CHARS).then(|| without_length_nag(check_atomicity(&text, self.atomic.locale)));
         let worth_showing = report.filter(|report| !report.findings.is_empty() || report.claims.len() > 1);
         self.atomic.report = worth_showing.map(|report| (index, report));
@@ -72,16 +75,35 @@ impl ComposerModalPanel {
         cx.notify();
     }
 
-    /// Replaces the checked draft with one draft per claim.
+    /// The text the hint checks: the draft, or in free compose the line at the cursor.
+    fn atomic_text(&mut self, index: usize, cx: &App) -> String {
+        let Some(input) = self.drafts.get(index).map(|slot| slot.input.read(cx)) else { return String::new() };
+        if !self.free.on {
+            return input.value().to_string();
+        }
+        let (line, words) = line_at(&input.value(), input.cursor());
+        self.atomic.line = line;
+        words
+    }
+
+    /// Replaces the checked draft with one draft per claim; in free compose, the checked line
+    /// with one line per claim in the same editor, where the line was (U-06: the extra editors
+    /// it used to make were never posted).
     fn split_atomic(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some((index, _)) = self.atomic.report.take() else { return };
-        let Some(text) = self.drafts.get(index).map(|slot| slot.input.read(cx).value().to_string()) else { return };
-        self.replace_draft(index, split_proposal(&text, self.atomic.locale), window, cx);
+        let Some(input) = self.drafts.get(index).map(|slot| slot.input.clone()) else { return };
+        let (text, locale) = (input.read(cx).value().to_string(), self.atomic.locale);
+        if !self.free.on {
+            return self.replace_draft(index, split_proposal(&text, locale), window, cx);
+        }
+        let split = split_line_with(&text, self.atomic.line, |words| split_proposal(words, locale));
+        input.update(cx, |state, cx| state.set_value(split, window, cx));
+        cx.notify();
     }
 
     /// The hint the dialog draws, if any.
     pub(super) fn atomic_hint_view(&self, cx: &Context<Self>) -> Option<AtomicHintView> {
-        let (draft, report) = self.atomic.report.clone().filter(|_| self.atomic.enabled && !self.atomic.dismissed && !self.is_editing())?; // U-06: an edit saves one post, so no Split
+        let (draft, report) = self.atomic.report.clone().filter(|_| self.atomic.enabled && !self.atomic.dismissed && !self.is_editing() && !self.preview)?; // U-06: an edit saves one post, so no Split; nor into text the preview hides
         let (split, dismiss) = (cx.entity().downgrade(), cx.entity().downgrade());
         Some(AtomicHintView {
             draft,
@@ -97,7 +119,9 @@ impl ComposerModalPanel {
 
     /// Opens the composer in `mode` with `drafts` already written (the atomic split of a post).
     pub fn open_with_drafts(&mut self, mode: ComposerModalMode, drafts: Vec<String>, window: &mut Window, cx: &mut Context<Self>) {
-        self.open(mode, window, cx);
+        if !self.open(mode, window, cx) {
+            return; // U-01: a busy window keeps its work
+        }
         self.replace_draft(0, drafts, window, cx);
         self.focus_draft(0, window, cx);
         self.mark_pristine(cx); // U-01: the split is where it starts

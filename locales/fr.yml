@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "Abandonner tes modifications ?"
 composer.discard.desc: "Ce que tu as écrit et joint ici sera perdu."
 composer.discard.ok: "Abandonner"
 composer.discard.keep: "Continuer à modifier"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "Seul le ressenti est publié : tout de suite, sans verrou, sans teinte ni pièces jointes. Ferme cette barre pour revenir à ton brouillon."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "Seul le ressenti est publié, sans teinte ni pièces jointes. Le verrou et la programmation s'appliquent aussi, et ton brouillon reste ici."
 composer.feeling.not_now: "Pas pendant la publication d'un ressenti"
 composer.feeling.no_files: "Un ressenti est publié sans fichiers. Ferme la barre des ressentis pour les joindre."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "Aucune image à cet emplacement."
 composer.attachments_pending: "Les pièces jointes sont encore en cours d'ajout. Publie une fois qu'elles sont prêtes."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "Tu es encore en train d'écrire une publication. Termine-la ou abandonne-la d'abord."
+composer.posted: "Publié."
+composer.posted_view: "Voir"
+composer.undo_busy: "La publication reste en ligne : la fenêtre d'écriture contient un autre travail. Termine-le ou ferme-la, puis supprime la publication depuis son menu."
+composer.preview.not_now: "Pas pendant l'aperçu"
+composer.free_reshape.title: "Changer le découpage du fil ?"
+composer.free_reshape.desc_on: "L'écriture libre fait une publication de chaque ligne : une publication avec des retours à la ligne en devient plusieurs."
+composer.free_reshape.desc_off: "Chaque ligne devient une publication du fil principal : les réponses en retrait perdent leur place."
+composer.free_reshape.ok: "Changer"
+composer.free_reshape.keep: "Laisser tel quel"
 # U-08: paste anywhere asks first
 capture.paste.title: "Enregistrer le presse-papiers dans ta boîte de réception ?"
 capture.paste.image: "Une image copiée."

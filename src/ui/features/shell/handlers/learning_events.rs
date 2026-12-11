@@ -102,8 +102,9 @@ impl AppView {
     /// The composer, opened on a new post about `concept`.
     fn write_about(&mut self, concept: &str, window: &mut Window, cx: &mut Context<Self>) {
         let text = format!("{WIKILINK_OPEN}{concept}{WIKILINK_CLOSE} ");
-        self.open_composer_modal(ComposerModalMode::NewThread, window, cx);
-        self.composer_modal.update(cx, |panel, cx| panel.prefill(&text, window, cx));
+        self.hand_completion_sources(cx); // D11
+        self.composer_modal.update(cx, |panel, cx| panel.open_with_text(ComposerModalMode::NewThread, text, window, cx)); // U-01: a busy window keeps its work
+        cx.notify();
     }
 
     /// The post picker filtered by `concept`, to learn the posts about it.

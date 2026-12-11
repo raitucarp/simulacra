@@ -12,4 +12,4 @@ mod undo;
 
 pub(crate) use guard::{request_dismiss, DiscardPrompt, DismissFn, ScrimExt};
 pub(crate) use toast::{alert, failure, set_toast_prefs, show};
-pub(crate) use undo::{undo_toast, UndoToast};
+pub(crate) use undo::{undo_toast, ToastLink, UndoToast};

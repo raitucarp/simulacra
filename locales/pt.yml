@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "Descartar suas alterações?"
 composer.discard.desc: "O que você escreveu e anexou aqui será perdido."
 composer.discard.ok: "Descartar"
 composer.discard.keep: "Continuar editando"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "Só o sentimento é publicado: agora mesmo, sem cadeado, sem cor nem anexos. Feche esta barra para voltar ao seu rascunho."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "Só o sentimento é publicado, sem cor nem anexos. O cadeado e o agendamento valem para ele, e seu rascunho fica aqui."
 composer.feeling.not_now: "Não enquanto publica um sentimento"
 composer.feeling.no_files: "Um sentimento é publicado sem arquivos. Feche a barra de sentimentos para anexá-los."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "Não há nenhuma imagem nesse caminho."
 composer.attachments_pending: "Os anexos ainda estão sendo adicionados. Publique quando estiverem prontos."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "Você ainda está escrevendo uma publicação. Termine ou descarte primeiro."
+composer.posted: "Publicado."
+composer.posted_view: "Ver"
+composer.undo_busy: "A publicação continua no ar: a janela de escrita tem outro trabalho. Termine ou feche-a e depois apague a publicação pelo menu dela."
+composer.preview.not_now: "Não durante a pré-visualização"
+composer.free_reshape.title: "Mudar como o fio é dividido?"
+composer.free_reshape.desc_on: "A escrita livre faz uma publicação de cada linha, então uma publicação com quebras de linha vira várias."
+composer.free_reshape.desc_off: "Cada linha vira uma publicação do fio principal, então respostas recuadas perdem o lugar."
+composer.free_reshape.ok: "Mudar"
+composer.free_reshape.keep: "Deixar como está"
 # U-08: paste anywhere asks first
 capture.paste.title: "Salvar a área de transferência na caixa de entrada?"
 capture.paste.image: "Uma imagem copiada."

@@ -6,7 +6,6 @@
 use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
 use crate::domain::compose::ComposeLine;
-use crate::domain::MAX_POST_CHARS;
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use crate::ui::features::symbols::render_symbol_face;
@@ -35,12 +34,14 @@ pub struct FreeComposeView {
     pub on_split: SplitLine,
     /// The opening words of each linked post, by link target, so a link reads as in the editor.
     pub labels: HashMap<String, String>,
+    /// The per-post limit (Settings › Writing › Post length).
+    pub limit: usize,
 }
 
 impl FreeComposeView {
     /// The raw lines of the posts over the per-post limit (T3).
     pub fn over_limit(&self) -> Vec<usize> {
-        self.lines.iter().filter(|line| line.is_over(MAX_POST_CHARS)).map(|line| line.line).collect()
+        self.lines.iter().filter(|line| line.is_over(self.limit)).map(|line| line.line).collect()
     }
 
     /// "3 posts": how many posts the text makes.
@@ -75,9 +76,9 @@ fn split_button(line: usize, on_split: SplitLine) -> Button {
 }
 
 fn line_row(line: &ComposeLine, view: &FreeComposeView, theme: &ThemeTokens) -> Div {
-    let over = line.is_over(MAX_POST_CHARS);
+    let over = line.is_over(view.limit);
     let count_colour = if over { theme.accent_danger } else { theme.text_muted };
-    let count = div().flex_none().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(count_colour).child(t!("composer.char_counter", count = line.chars, max = MAX_POST_CHARS).to_string());
+    let count = div().flex_none().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(count_colour).child(t!("composer.char_counter", count = line.chars, max = view.limit).to_string());
     let text = div().flex_1().min_w_0().pl(theme.spacing_xs).truncate().text_size(theme.font_size_xs).text_color(theme.text_primary).child(styled_tokens(&line.text, &view.labels, theme));
     div()
         .flex()
@@ -115,7 +116,7 @@ mod tests {
 
     #[test]
     fn the_preview_counts_the_posts_the_text_makes() {
-        let view = FreeComposeView { lines: compose_lines("One\n  - a reply\nTwo"), on_split: Rc::new(|_, _, _| {}), labels: HashMap::new() };
+        let view = FreeComposeView { lines: compose_lines("One\n  - a reply\nTwo"), on_split: Rc::new(|_, _, _| {}), labels: HashMap::new(), limit: crate::domain::MAX_POST_CHARS };
         assert_eq!(view.count_text(), crate::i18n::t_count("composer.free_posts", 3));
         assert_eq!(view.lines.iter().map(|l| l.depth).collect::<Vec<_>>(), vec![0, 1, 0]);
         let _preview = free_preview(&view, &ThemeTokens::default());
@@ -127,7 +128,7 @@ mod tests {
     #[test]
     fn lines_over_the_limit_are_flagged_by_their_raw_line() {
         let long = "word ".repeat(crate::domain::MAX_POST_CHARS / 4);
-        let view = FreeComposeView { lines: compose_lines(&format!("short\n\n  - {long}")), on_split: Rc::new(|_, _, _| {}), labels: HashMap::new() };
+        let view = FreeComposeView { lines: compose_lines(&format!("short\n\n  - {long}")), on_split: Rc::new(|_, _, _| {}), labels: HashMap::new(), limit: crate::domain::MAX_POST_CHARS };
         assert_eq!(view.over_limit(), vec![2]);
         let _preview = free_preview(&view, &ThemeTokens::default());
     }

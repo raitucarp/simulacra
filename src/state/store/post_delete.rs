@@ -64,3 +64,25 @@ impl AppState {
         self.posts.get_mut(idx)
     }
 }
+
+impl AppState {
+    /// Whether every post of `ids` (just published or scheduled) can still be taken back:
+    /// waiting, or on the timeline and not immutable.
+    pub fn can_withdraw(&self, ids: &[PostId]) -> bool {
+        !ids.is_empty() && ids.iter().all(|id| self.scheduled_post(id).is_some() || self.get_post(id).is_some_and(|post| !self.is_immutable(post)))
+    }
+
+    /// Takes back the posts `ids` (Undo after posting): a waiting post is cancelled, a published
+    /// one deleted, the last first so each reply goes before the post it answers. Posts already
+    /// gone are skipped.
+    pub fn withdraw_posts(&mut self, ids: &[PostId]) -> Result<()> {
+        for id in ids.iter().rev() {
+            if self.scheduled_post(id).is_some() {
+                self.cancel_scheduled(id)?;
+            } else if self.get_post(id).is_some() {
+                self.delete_post(id)?;
+            }
+        }
+        Ok(())
+    }
+}

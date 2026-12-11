@@ -99,7 +99,7 @@ impl ComposerModalView {
     fn footer_tools(&self) -> Div {
         let theme = &self.theme;
         let toggle = preview_button(MODAL_FORMAT_SCOPE, self.preview, self.callbacks.on_toggle_preview.clone());
-        let off = self.feeling.is_some(); // U-05: a feeling goes now and open, without the draft's tools
+        let off = self.feeling.is_some(); // U-05: a feeling goes without the draft's text tools, tint and attachments
         div()
             .flex_1()
             .min_w_0()
@@ -109,8 +109,8 @@ impl ComposerModalView {
             .child(toggle.disabled(off))
             .when(!self.preview && !off, |row| row.child(format_buttons(MODAL_FORMAT_SCOPE, self.callbacks.on_format.clone(), theme)))
             .child(style_button(self.style_open, self.callbacks.on_toggle_style.clone()).disabled(off))
-            .when(self.can_schedule(), |row| row.child(schedule_button(self.schedule.is_some(), self.callbacks.on_toggle_schedule.clone()).disabled(off)))
-            .when(!self.is_editing(), |row| row.child(lock_button(self.lock.is_some(), self.callbacks.on_toggle_lock.clone()).disabled(off))) // X3
+            .when(self.can_schedule(), |row| row.child(schedule_button(self.schedule.is_some(), self.callbacks.on_toggle_schedule.clone())))
+            .when(!self.is_editing(), |row| row.child(lock_button(self.lock.is_some(), self.callbacks.on_toggle_lock.clone()))) // X3; U-05: a feeling can be locked and scheduled too
             .when(!self.is_editing(), |row| row.child(feeling_button(self.feeling.is_some(), self.callbacks.on_toggle_feeling.clone()))) // M2
             .when(!self.is_editing(), |row| row.child(free_button(self.free.is_some(), self.callbacks.on_toggle_free.clone()).disabled(off))) // T2
             .child(todo_help_button(self.todo_help, self.callbacks.on_toggle_todo_help.clone()).disabled(off)) // D1

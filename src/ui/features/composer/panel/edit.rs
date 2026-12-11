@@ -11,11 +11,14 @@ use crate::domain::AuthoredPost;
 use gpui_kit::*;
 
 impl ComposerModalPanel {
-    /// Opens the composer on `target`'s text and tint, the cursor after its last character.
-    pub fn open_edit(&mut self, target: AuthoredPost, window: &mut Window, cx: &mut Context<Self>) {
+    /// Opens the composer on `target`'s text and tint, the cursor after its last character;
+    /// `false` when the window is busy with other work (U-01).
+    pub fn open_edit(&mut self, target: AuthoredPost, window: &mut Window, cx: &mut Context<Self>) -> bool {
         let (text, tint, symbols) = (target.post.content.clone(), target.post.extras.tint, target.post.extras.symbols.clone());
         let waiting = target.post.lifecycle.publish_at.filter(|_| target.post.lifecycle.is_scheduled());
-        self.open(ComposerModalMode::Edit(Box::new(target)), window, cx);
+        if !self.open(ComposerModalMode::Edit(Box::new(target)), window, cx) {
+            return false;
+        }
         self.tint = tint;
         self.symbols.chosen = symbols; // S5
         if let Some(at) = waiting {
@@ -29,6 +32,7 @@ impl ComposerModalPanel {
         }
         self.mark_pristine(cx); // U-01: the post as it stands
         cx.notify();
+        true
     }
 
     /// Whether the open composer edits a post.

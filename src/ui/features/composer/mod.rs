@@ -38,4 +38,4 @@ pub use modal::{
     ComposerModalMode, ComposerModalView, DraftActionCallback, DraftEditor, ModalActionCallback,
     ModalCallbacks, ModalCloseCallback, ModalSubmitCallback, PasteCallback,
 };
-pub use panel::{ComposerModalEvent, ComposerModalPanel, ComposerSubmission};
+pub use panel::{ComposerDraft, ComposerModalEvent, ComposerModalPanel, ComposerSubmission};

@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "Discard your changes?"
 composer.discard.desc: "What you wrote and attached here will be lost."
 composer.discard.ok: "Discard"
 composer.discard.keep: "Keep editing"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "Only the feeling is posted: right away, unlocked, with no tint or attachments. Close this bar to go back to your draft."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "Only the feeling is posted, without the tint or attachments. Lock and Schedule apply to it, and your draft stays here."
 composer.feeling.not_now: "Not while posting a feeling"
 composer.feeling.no_files: "A feeling is posted without files. Close the feeling bar to attach them."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "No image at that path."
 composer.attachments_pending: "Attachments are still being added. Post once they are in."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "You're still writing a post. Finish it or discard it first."
+composer.posted: "Posted."
+composer.posted_view: "View"
+composer.undo_busy: "The post stays up: the writing window holds other work. Finish or close it, then delete the post from its menu."
+composer.preview.not_now: "Not while previewing"
+composer.free_reshape.title: "Change how the thread is split?"
+composer.free_reshape.desc_on: "Free compose makes a post of every line, so a post with line breaks becomes several posts."
+composer.free_reshape.desc_off: "Every line becomes a post of the main thread, so replies indented under other lines lose their place."
+composer.free_reshape.ok: "Change it"
+composer.free_reshape.keep: "Keep it as it is"
 # U-08: paste anywhere asks first
 capture.paste.title: "Save the clipboard to your Inbox?"
 capture.paste.image: "A copied image."

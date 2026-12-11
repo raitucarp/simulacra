@@ -18,7 +18,8 @@ const DEFAULT_AUTOSAVE_SECONDS: u32 = 30;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct WritingPrefs {
-    /// Characters per post. Consumed by a later wave (posts are still capped at 280).
+    /// Characters per post: the writing window, import and captures check and split against it,
+    /// never above what a post may hold ([`MAX_POST_CHARS`]).
     pub post_length_limit: u32,
     /// Split an over-long draft into a thread instead of refusing it. Consumed by a later wave.
     pub auto_split_threads: bool,

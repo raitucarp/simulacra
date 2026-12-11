@@ -4,9 +4,8 @@ use crate::ui::components::NamedButton;
 use super::super::avatar::composer_avatar;
 use super::super::consts::{MODAL_FALLBACK_INITIAL, MODAL_REMOVE_DRAFT_BTN_ID, MODAL_SPLIT_DRAFT_BTN_ID};
 use super::{ComposerModalView, DraftEditor};
-use crate::domain::MAX_POST_CHARS;
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_char_meter;
+use crate::ui::atoms::render_char_meter_of;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
@@ -56,10 +55,10 @@ impl ComposerModalView {
         let theme = &self.theme;
         let hint = self.atomic_hint.as_ref().filter(|hint| hint.draft == index).map(|hint| crate::ui::features::thinking::atomic::render_atomic_hint(&hint.report, hint.on_split.clone(), hint.on_dismiss.clone(), theme));
         let meter = self.readability.as_ref().filter(|meter| meter.draft == index).map(|meter| super::super::panel::readability_meter::render_readability_meter(meter, theme));
-        let split = (counted && !self.is_editing() && length > MAX_POST_CHARS).then(|| self.split_button(index)); // U-06: an edit saves one post
+        let split = (counted && !self.is_editing() && !self.preview && length > self.limit).then(|| self.split_button(index)); // U-06: an edit saves one post; the preview hides the text it would cut
         // The notes wrap rather than squeeze one another (the atomic chip ran under "Split").
         let notes = div().flex_1().min_w_0().flex().flex_wrap().items_center().gap_x(theme.spacing_md).gap_y(theme.spacing_2xs).children(split).children(hint).children(meter);
-        let count = counted.then(|| div().flex_none().flex().items_center().gap(theme.spacing_sm).child(render_char_meter(length, theme)).when(index > 0, |this| this.child(self.remove_button(index))));
+        let count = counted.then(|| div().flex_none().flex().items_center().gap(theme.spacing_sm).child(render_char_meter_of(length, self.limit, theme)).when(index > 0, |this| this.child(self.remove_button(index))));
         div()
             .w_full()
             .min_h(theme.composer_meter_row_height)

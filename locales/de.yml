@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "Deine Änderungen verwerfen?"
 composer.discard.desc: "Was du hier geschrieben und angehängt hast, geht verloren."
 composer.discard.ok: "Verwerfen"
 composer.discard.keep: "Weiter bearbeiten"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "Nur das Gefühl wird gepostet: sofort, ohne Schloss, Farbe oder Anhänge. Schließe diese Leiste, um zu deinem Entwurf zurückzukehren."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "Nur das Gefühl wird gepostet, ohne Farbe und Anhänge. Schloss und Zeitplan gelten auch dafür, und dein Entwurf bleibt hier."
 composer.feeling.not_now: "Nicht, während du ein Gefühl postest"
 composer.feeling.no_files: "Ein Gefühl wird ohne Dateien gepostet. Schließe die Gefühlsleiste, um sie anzuhängen."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "Unter diesem Pfad ist kein Bild."
 composer.attachments_pending: "Anhänge werden noch hinzugefügt. Poste, sobald sie da sind."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "Du schreibst noch an einem Beitrag. Beende oder verwirf ihn zuerst."
+composer.posted: "Gepostet."
+composer.posted_view: "Ansehen"
+composer.undo_busy: "Der Beitrag bleibt online: Im Schreibfenster liegt andere Arbeit. Beende oder schließe es und lösche den Beitrag dann über sein Menü."
+composer.preview.not_now: "Nicht in der Vorschau"
+composer.free_reshape.title: "Aufteilung des Threads ändern?"
+composer.free_reshape.desc_on: "Frei schreiben macht aus jeder Zeile einen Beitrag, ein Beitrag mit Zeilenumbrüchen wird also zu mehreren Beiträgen."
+composer.free_reshape.desc_off: "Jede Zeile wird ein Beitrag des Hauptthreads, eingerückte Antworten verlieren also ihren Platz."
+composer.free_reshape.ok: "Ändern"
+composer.free_reshape.keep: "So lassen"
 # U-08: paste anywhere asks first
 capture.paste.title: "Zwischenablage im Eingang speichern?"
 capture.paste.image: "Ein kopiertes Bild."

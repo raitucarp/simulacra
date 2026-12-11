@@ -69,6 +69,6 @@ pub use network::Network;
 pub use palette::{Palette, PaletteCategory, PaletteScope};
 pub use post::{AuthoredPost, Post, MAX_POST_CHARS};
 pub use profile::{Profile, ProfileKind, ProfileRole, ANONYMOUS_PROFILE_ID};
-pub use thread::{draft_issue, first_thread_problem, split_into_thread, DraftIssue, ThreadProblem};
+pub use thread::{draft_issue, draft_issue_within, first_thread_problem, first_thread_problem_within, split_into_thread, DraftIssue, ThreadProblem};
 pub use topic::TrendingTopic;
 pub use trait_option::TraitOption;

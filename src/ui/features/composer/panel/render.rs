@@ -115,14 +115,14 @@ impl Render for ComposerModalPanel {
             link_input: self.link_input.clone(),
             image_input: self.image_input.clone(),
             images: self.image_views(),
-            pending_images: self.pending_images(), files: self.files.attached.clone(), pending_files: self.files.pending, // L12: file chips
+            pending_images: self.pending_images, files: self.files.attached.clone(), pending_files: self.files.pending, // L12: file chips
             is_link_input_open: self.is_link_input_open,
             is_image_input_open: self.is_image_input_open,
             notice,
             can_post: self.can_post(problem, cx),
             preview: self.preview,
             tint: self.tint,
-            schedule: self.schedule_view(cx).filter(|_| !feeling), lock: self.lock_view(cx).filter(|_| !feeling), feeling: self.feeling_view(cx), // X3; M2: a feeling goes now and open, so their rows step aside (U-05)
+            schedule: self.schedule_view(cx), lock: self.lock_view(cx), feeling: self.feeling_view(cx), limit: self.post_limit(), // X3; M2; U-05: a feeling goes under the same lock and moment
             symbols: self.symbol_view(cx),
             version: self.version_view(cx),
             free: self.free_view(cx),

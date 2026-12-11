@@ -7,7 +7,7 @@ use super::super::view::AppView;
 use super::composer_modal::thread_from_submission;
 use crate::domain::crypto::KdfParams;
 use crate::domain::post::lock::LockPassword;
-use crate::domain::{Post, PostId};
+use crate::domain::Post;
 use crate::error::Result;
 use crate::state::store::seal_thread;
 use crate::ui::features::composer::ComposerSubmission;
@@ -33,8 +33,7 @@ impl AppView {
     /// Stores the sealed thread and reports like any publish.
     fn store_sealed(&mut self, sealed: Result<Vec<Post>>, submission: &ComposerSubmission, window: &mut Window, cx: &mut Context<Self>) {
         let published = sealed.and_then(|posts| self.state.publish_locked(posts, submission.publish_at, Timestamp::now()));
-        let last: Result<Option<PostId>> = published.map(|ids| if submission.publish_at.is_some() { None } else { ids.last().cloned() });
         self.composer_modal.update(cx, |panel, cx| panel.finish_sealing(cx));
-        self.after_publish(last, submission, window, cx);
+        self.after_publish(published, submission, window, cx);
     }
 }

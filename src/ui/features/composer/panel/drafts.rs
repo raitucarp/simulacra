@@ -4,7 +4,7 @@ use super::super::consts::{HASHTAG_TOKEN, MODAL_COMPOSER_ROWS};
 use super::super::snippet::insert_token;
 use super::super::modal::ComposerModalMode;
 use super::{ComposerModalPanel, DraftSlot};
-use crate::domain::{first_thread_problem, split_into_thread, ThreadProblem, MAX_POST_CHARS};
+use crate::domain::{first_thread_problem_within, split_into_thread, ThreadProblem};
 use gpui_kit::component::input::{InputEvent, TextareaState};
 use gpui_kit::*;
 use rust_i18n::t;
@@ -52,14 +52,12 @@ impl ComposerModalPanel {
         }
     }
 
-    /// Opens the modal in `mode` with `text` in its first post (sb E3: "Turn into a post").
-    pub fn open_with_text(&mut self, mode: ComposerModalMode, text: String, window: &mut Window, cx: &mut Context<Self>) {
-        self.open(mode, window, cx);
-        self.prefill(&text, window, cx);
-    }
-
-    /// Appends an empty post to the thread and focuses it.
+    /// Appends an empty post to the thread and focuses it (not while editing, which saves one
+    /// post, nor while previewing, U-06).
     pub(super) fn add_draft(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.is_editing() || self.preview {
+            return;
+        }
         let slot = self.new_draft_slot(window, cx);
         self.drafts.push(slot);
         self.focus_draft(self.drafts.len() - 1, window, cx);
@@ -79,11 +77,11 @@ impl ComposerModalPanel {
     /// Replaces an over-long post with limit-sized posts split on sentence/word boundaries (not
     /// while editing: an edit saves one post, U-06).
     pub(super) fn split_draft(&mut self, index: usize, window: &mut Window, cx: &mut Context<Self>) {
-        let Some(input) = self.drafts.get(index).filter(|_| !self.is_editing()).map(|slot| slot.input.clone()) else {
+        let Some(input) = self.drafts.get(index).filter(|_| !self.is_editing() && !self.preview).map(|slot| slot.input.clone()) else {
             return;
         };
         let text = input.read(cx).value().to_string();
-        self.replace_draft(index, split_into_thread(&text, MAX_POST_CHARS), window, cx);
+        self.replace_draft(index, split_into_thread(&text, self.post_limit()), window, cx);
     }
 
     /// Replaces the draft at `index` with `chunks` (one draft each), focusing the last one.
@@ -106,19 +104,13 @@ impl ComposerModalPanel {
 
     /// Inserts the hashtag sigil at the cursor of the last focused draft.
     pub(super) fn insert_tag(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.preview {
+            return; // U-06: never into text the preview hides
+        }
         let index = self.active_draft.min(self.drafts.len().saturating_sub(1));
         if let Some(input) = self.drafts.get(index).map(|slot| slot.input.clone()) {
             insert_token(&input, HASHTAG_TOKEN, window, cx);
         }
-    }
-
-    /// Puts `text` into the first post (a composer opened prefilled, sb E2).
-    pub fn prefill(&mut self, text: &str, window: &mut Window, cx: &mut Context<Self>) {
-        if let Some(first) = self.drafts.first() {
-            first.input.update(cx, |state, cx| state.set_value(text.to_string(), window, cx));
-        }
-        self.mark_pristine(cx); // U-01: the given text is where it starts
-        cx.notify();
     }
 
     pub(super) fn focus_draft(&self, index: usize, window: &mut Window, cx: &mut App) {
@@ -143,6 +135,6 @@ impl ComposerModalPanel {
     /// The first post that blocks publishing (quotes always need commentary text).
     pub(super) fn submit_problem(&self, cx: &App) -> Option<ThreadProblem> {
         let is_quote = matches!(self.mode, ComposerModalMode::Quote(_));
-        first_thread_problem(&self.draft_texts(cx), self.has_media(cx) && !is_quote).filter(|_| !self.feeling.open) // M2: a feeling leaves the drafts aside
+        first_thread_problem_within(&self.draft_texts(cx), self.has_media(cx) && !is_quote, self.post_limit()).filter(|_| !self.feeling.open) // M2: a feeling leaves the drafts aside
     }
 }

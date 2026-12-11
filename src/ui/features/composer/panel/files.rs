@@ -29,20 +29,24 @@ impl ComposerModalPanel {
         for path in paths.into_iter().take(room) {
             self.files.pending += 1;
             let name = path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
-            let task = cx.background_executor().spawn(async move { read_file_ref(&path).map_err(|reason| (name, reason)) });
+            let (task, session) = (cx.background_executor().spawn(async move { read_file_ref(&path).map_err(|reason| (name, reason)) }), self.session);
             cx.spawn_in(window, async move |this, cx| {
                 let read = task.await;
-                let _ = this.update(cx, |this, cx| this.finish_file(read, cx));
+                let _ = this.update(cx, |this, cx| this.finish_file(read, session, cx));
             })
             .detach();
         }
         cx.notify();
     }
 
-    fn finish_file(&mut self, read: Result<FileRef, Refused>, cx: &mut Context<Self>) {
+    /// Takes a file read in for composition `session` (not one of an earlier, discarded one).
+    fn finish_file(&mut self, read: Result<FileRef, Refused>, session: u64, cx: &mut Context<Self>) {
+        if session != self.session {
+            return;
+        }
         self.files.pending = self.files.pending.saturating_sub(1);
         match read {
-            Ok(file) if self.is_open && !self.files.attached.iter().any(|known| known.path == file.path) => self.files.attached.push(file),
+            Ok(file) if !self.files.attached.iter().any(|known| known.path == file.path) => self.files.attached.push(file),
             Ok(_) => {}
             Err((name, reason)) => self.error = Some(t!("composer.file_failed", name = name, reason = reason).to_string()),
         }

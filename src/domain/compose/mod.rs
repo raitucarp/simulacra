@@ -19,7 +19,7 @@ mod tests;
 
 pub use lines::{indent_level, strip_bullet};
 pub use outline::{compose_lines, read_shorthand, ComposeLine};
-pub use split_line::split_line;
+pub use split_line::{line_at, split_line, split_line_with};
 
 /// One post draft and the drafts that reply to it.
 #[derive(Debug, Clone, PartialEq, Eq, Default)]

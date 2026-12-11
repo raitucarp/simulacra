@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "Buang perubahanmu?"
 composer.discard.desc: "Apa yang kamu tulis dan lampirkan di sini akan hilang."
 composer.discard.ok: "Buang"
 composer.discard.keep: "Lanjut menyunting"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "Hanya perasaan yang dikirim: saat ini juga, tanpa kunci, tanpa warna atau lampiran. Tutup bilah ini untuk kembali ke drafmu."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "Hanya perasaan yang dikirim, tanpa warna atau lampiran. Kunci dan Jadwal juga berlaku, dan drafmu tetap di sini."
 composer.feeling.not_now: "Tidak saat mengirim perasaan"
 composer.feeling.no_files: "Perasaan dikirim tanpa berkas. Tutup bilah perasaan untuk melampirkannya."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "Tidak ada gambar di jalur itu."
 composer.attachments_pending: "Lampiran masih ditambahkan. Kirim setelah semuanya masuk."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "Kamu masih menulis postingan. Selesaikan atau buang dulu."
+composer.posted: "Terkirim."
+composer.posted_view: "Lihat"
+composer.undo_busy: "Postingan tetap tayang: jendela menulis berisi pekerjaan lain. Selesaikan atau tutup, lalu hapus postingan dari menunya."
+composer.preview.not_now: "Tidak saat pratinjau"
+composer.free_reshape.title: "Ubah cara utas dipecah?"
+composer.free_reshape.desc_on: "Tulis bebas menjadikan setiap baris satu postingan, jadi postingan dengan baris baru menjadi beberapa postingan."
+composer.free_reshape.desc_off: "Setiap baris menjadi postingan di utas utama, jadi balasan yang menjorok kehilangan tempatnya."
+composer.free_reshape.ok: "Ubah"
+composer.free_reshape.keep: "Biarkan saja"
 # U-08: paste anywhere asks first
 capture.paste.title: "Simpan isi papan klip ke Kotak Masuk?"
 capture.paste.image: "Gambar yang disalin."

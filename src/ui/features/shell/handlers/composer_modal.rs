@@ -1,21 +1,14 @@
 //! Composer modal handlers: opening and closing the panel and publishing its thread.
 
 use super::super::view::AppView;
+use crate::domain::post::PostKind;
 use crate::state::{ThreadAnchor, ThreadDraft};
-use crate::ui::features::composer::{
-    publish_error_message, ComposerModalEvent, ComposerModalMode, ComposerModalPanel,
-    ComposerSubmission,
-};
-use crate::domain::post::schedule::format_moment;
-use crate::domain::preferences::ToastKind;
-use gpui_kit::component::notification::Notification;
+use crate::ui::features::composer::{ComposerModalEvent, ComposerModalMode, ComposerModalPanel, ComposerSubmission};
 use gpui_kit::*;
-use jiff::tz::TimeZone;
-use jiff::Timestamp;
-use rust_i18n::t;
 
 impl AppView {
-    /// Opens the Threads-style composer modal in the specified mode (NewThread, Reply, Quote).
+    /// Opens the Threads-style composer modal in the specified mode (NewThread, Reply, Quote);
+    /// a window busy with other work keeps it and says so (U-01).
     pub fn open_composer_modal(
         &mut self,
         mode: ComposerModalMode,
@@ -38,8 +31,8 @@ impl AppView {
         self.composer_modal.update(cx, |panel, cx| panel.submit(window, cx));
     }
 
-    /// Publishes a submitted thread; on success closes the modal and reveals the last post,
-    /// otherwise shows the store's rejection inside the composer.
+    /// Publishes a submitted thread (or feeling), sealed under its lock and held for its moment
+    /// when given; see [`AppView::after_publish`] for what follows.
     pub(crate) fn publish_composer_draft(
         &mut self,
         _: &Entity<ComposerModalPanel>,
@@ -62,57 +55,44 @@ impl AppView {
             }
             return self.save_post_edit(target.post.id.clone(), submission.edit.clone().unwrap_or_else(|| crate::state::PostEdit::text(text)), edit_look(submission), window, cx); // sb F2, C3, S5, V3, V10, V11
         }
-        if let Some(feeling) = submission.feeling.clone() {
-            let posted = self.state.submit_feeling(feeling.clone(), &thread_from_submission(submission.clone(), false).1).map(Some);
-            if posted.is_ok() {
-                self.log_feeling_checkin(&feeling, cx); // M6: opt-in, into the private journal only
-            }
-            return self.after_publish(posted, submission, window, cx); // M2: one feeling
-        }
         if let Some(password) = submission.lock.clone() {
-            return self.publish_locked_submission(submission, password, window, cx); // X3: sealed in the background
+            return self.publish_locked_submission(submission, password, window, cx); // X3: sealed in the background (U-05: a feeling too)
+        }
+        if let Some(feeling) = submission.feeling.clone() {
+            return self.publish_feeling(feeling, submission, window, cx); // M2: one feeling
         }
         let (thread, anchor) = thread_from_submission(submission.clone(), self.state.preferences().writing.symbol_shorthand);
         let published = match submission.publish_at {
-            Some(at) => self.state.schedule_thread(&thread, &anchor, at, crate::time::now()).map(|_| None),
-            None => self.state.submit_thread(&thread, &anchor).map(|ids| ids.last().cloned()),
+            Some(at) => self.state.schedule_thread(&thread, &anchor, at, crate::time::now()),
+            None => self.state.submit_thread(&thread, &anchor),
         };
         self.after_publish(published, submission, window, cx);
     }
 
-    /// Closes the composer and reveals the last post (or says when a scheduled thread goes
-    /// out) once `published`, otherwise shows the store's rejection inside the composer.
-    pub(super) fn after_publish(&mut self, published: crate::error::Result<Option<crate::domain::PostId>>, submission: &ComposerSubmission, window: &mut Window, cx: &mut Context<Self>) {
-        let publish_at = submission.publish_at;
-        match published {
-            Ok(last) => {
-                self.remember_symbols(&submission.symbols, cx); self.dispatch_delegations(window, cx); // S5; D12: agents handed a to-do reply
-                self.close_composer_modal(window, cx);
-                match (last, publish_at) {
-                    (Some(last), _) => self.reveal_post(last, window, cx),
-                    (None, Some(at)) => self.toast_scheduled(at, window, cx),
-                    (None, None) => {}
-                }
-            }
-            Err(err) => {
-                let message = publish_error_message(&err);
-                self.composer_modal.update(cx, |panel, cx| panel.set_error(message, cx));
-            }
+    /// Posts one feeling, at once or at its moment (U-05: the schedule used to be ignored).
+    fn publish_feeling(&mut self, feeling: PostKind, submission: &ComposerSubmission, window: &mut Window, cx: &mut Context<Self>) {
+        let anchor = thread_from_submission(submission.clone(), false).1;
+        let posted = self.state.post_feeling(feeling.clone(), &anchor, submission.publish_at, crate::time::now()).map(|id| vec![id]);
+        if posted.is_ok() {
+            self.log_feeling_checkin(&feeling, cx); // M6: opt-in, into the private journal only
         }
-    }
-
-    /// Says when a scheduled thread goes out (Y3); it stays out of the feed until then.
-    fn toast_scheduled(&mut self, at: Timestamp, window: &mut Window, cx: &mut Context<Self>) {
-        let when = format_moment(at, &TimeZone::system());
-        let text = t!("composer.schedule.done", when = when).to_string();
-        self.toast(ToastKind::Confirmation, Notification::success(text), window, cx);
+        self.after_publish(posted, submission, window, cx);
     }
 }
 
 /// Store drafts (attachments and symbols on the first post, the tint on every post) and the anchor
-/// implied by the modal mode; with `shorthand`, each post's leading markers become symbols.
+/// implied by the modal mode; with `shorthand`, each post's leading markers become symbols. A
+/// feeling makes one bare post of its emojis and note (what a lock seals, U-05).
 pub(super) fn thread_from_submission(submission: ComposerSubmission, shorthand: bool) -> (Vec<ThreadDraft>, ThreadAnchor) {
-    let ComposerSubmission { mode, drafts, link, images, files, tint, publish_at: _, symbols, edit: _, replies_to, lock: _, feeling: _ } = submission;
+    let ComposerSubmission { mode, drafts, link, images, files, tint, symbols, replies_to, feeling, .. } = submission;
+    let anchor = match mode {
+        ComposerModalMode::NewThread | ComposerModalMode::Edit(_) => ThreadAnchor::default(),
+        ComposerModalMode::Reply(parent) => ThreadAnchor { reply_to: Some(parent.post.id), quote_of: None },
+        ComposerModalMode::Quote(quoted) => ThreadAnchor { reply_to: None, quote_of: Some(quoted.post.id) },
+    };
+    if let Some(text) = feeling.as_ref().and_then(PostKind::feeling_text) {
+        return (vec![ThreadDraft::text(text)], anchor);
+    }
     let parents = replies_to.into_iter().chain(std::iter::repeat(None));
     let mut thread: Vec<ThreadDraft> = drafts.into_iter().zip(parents).map(|(text, reply_to)| ThreadDraft { tint, reply_to, ..ThreadDraft::text(text) }).collect(); // T4: free compose replies nest
     if let Some(first) = thread.first_mut() {
@@ -125,12 +105,6 @@ pub(super) fn thread_from_submission(submission: ComposerSubmission, shorthand: 
     if shorthand {
         thread = thread.into_iter().map(ThreadDraft::with_shorthand).collect(); // S6: markers at the start of each post
     }
-    let anchor = match mode {
-        ComposerModalMode::NewThread => ThreadAnchor::default(),
-        ComposerModalMode::Reply(parent) => ThreadAnchor { reply_to: Some(parent.post.id), quote_of: None },
-        ComposerModalMode::Quote(quoted) => ThreadAnchor { reply_to: None, quote_of: Some(quoted.post.id) },
-        ComposerModalMode::Edit(_) => ThreadAnchor::default(),
-    };
     (thread, anchor)
 }
 

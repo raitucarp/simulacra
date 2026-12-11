@@ -103,3 +103,11 @@ fn only_the_first_draft_may_rely_on_media() {
     let empty: [&str; 0] = [];
     assert_eq!(first_thread_problem(&empty, true).map(|p| p.issue), Some(DraftIssue::Empty));
 }
+
+#[test]
+fn a_lower_post_length_setting_tightens_the_check() {
+    let text = "x".repeat(200);
+    assert_eq!(draft_issue(&text, false), None);
+    assert_eq!(draft_issue_within(&text, false, 140), Some(DraftIssue::TooLong { actual: 200, max: 140 }));
+    assert_eq!(first_thread_problem_within(&["ok", text.as_str()], false, 140).map(|problem| problem.index), Some(1));
+}

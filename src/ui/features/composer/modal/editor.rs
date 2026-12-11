@@ -46,7 +46,7 @@ impl ComposerModalView {
             .when(self.is_image_input_open, |this| this.child(self.image_input_row()))
             .children(self.media_tray())
             .children(self.file_tray()) // L12: the other files, as chips
-            .child(self.attachment_bar())
+            .when(!self.preview, |this| this.child(self.attachment_bar())) // U-06: no tools on text the preview hides
     }
 
     /// The draft's editor, or the draft as it will read once posted while previewing.

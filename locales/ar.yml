@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "تجاهل تعديلاتك؟"
 composer.discard.desc: "سيضيع ما كتبته وأرفقته هنا."
 composer.discard.ok: "تجاهل"
 composer.discard.keep: "متابعة التحرير"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "يُنشر الشعور وحده: فورًا، دون قفل، ودون لون أو مرفقات. أغلق هذا الشريط للعودة إلى مسودتك."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "يُنشر الشعور وحده، دون لون أو مرفقات. ينطبق عليه القفل والجدولة، وتبقى مسودتك هنا."
 composer.feeling.not_now: "غير متاح أثناء نشر شعور"
 composer.feeling.no_files: "يُنشر الشعور دون ملفات. أغلق شريط الشعور لإرفاقها."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "لا توجد صورة في هذا المسار."
 composer.attachments_pending: "ما زالت المرفقات قيد الإضافة. انشر بعد اكتمالها."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "ما زلت تكتب منشورًا. أكمله أو تجاهله أولًا."
+composer.posted: "تم النشر."
+composer.posted_view: "عرض"
+composer.undo_busy: "يبقى المنشور منشورًا: نافذة الكتابة فيها عمل آخر. أكمله أو أغلقها، ثم احذف المنشور من قائمته."
+composer.preview.not_now: "غير متاح أثناء المعاينة"
+composer.free_reshape.title: "تغيير طريقة تقسيم السلسلة؟"
+composer.free_reshape.desc_on: "الكتابة الحرّة تجعل كل سطر منشورًا، لذا يصبح المنشور الذي فيه أسطر جديدة عدة منشورات."
+composer.free_reshape.desc_off: "يصبح كل سطر منشورًا في السلسلة الرئيسية، لذا تفقد الردود المزاحة مكانها."
+composer.free_reshape.ok: "تغيير"
+composer.free_reshape.keep: "إبقاؤه كما هو"
 # U-08: paste anywhere asks first
 capture.paste.title: "حفظ محتوى الحافظة في صندوق الوارد؟"
 capture.paste.image: "صورة منسوخة."

@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "¿Descartar tus cambios?"
 composer.discard.desc: "Se perderá lo que escribiste y adjuntaste aquí."
 composer.discard.ok: "Descartar"
 composer.discard.keep: "Seguir editando"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "Solo se publica el sentimiento: ahora mismo, sin candado, sin color ni adjuntos. Cierra esta barra para volver a tu borrador."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "Solo se publica el sentimiento, sin color ni adjuntos. El candado y la programación también se aplican, y tu borrador se queda aquí."
 composer.feeling.not_now: "No mientras publicas un sentimiento"
 composer.feeling.no_files: "Un sentimiento se publica sin archivos. Cierra la barra de sentimientos para adjuntarlos."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "No hay ninguna imagen en esa ruta."
 composer.attachments_pending: "Los adjuntos aún se están añadiendo. Publica cuando estén listos."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "Todavía estás escribiendo una publicación. Termínala o descártala primero."
+composer.posted: "Publicado."
+composer.posted_view: "Ver"
+composer.undo_busy: "La publicación sigue arriba: la ventana de escritura tiene otro trabajo. Termínalo o ciérrala y luego borra la publicación desde su menú."
+composer.preview.not_now: "No mientras previsualizas"
+composer.free_reshape.title: "¿Cambiar cómo se divide el hilo?"
+composer.free_reshape.desc_on: "La escritura libre hace una publicación de cada línea, así que una publicación con saltos de línea se convierte en varias."
+composer.free_reshape.desc_off: "Cada línea pasa a ser una publicación del hilo principal, así que las respuestas con sangría pierden su lugar."
+composer.free_reshape.ok: "Cambiarlo"
+composer.free_reshape.keep: "Dejarlo así"
 # U-08: paste anywhere asks first
 capture.paste.title: "¿Guardar el portapapeles en tu bandeja de entrada?"
 capture.paste.image: "Una imagen copiada."

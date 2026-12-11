@@ -1,6 +1,6 @@
 //! Whether the thread can go, and handing it to the host. While the feeling bar is open only
-//! the feeling goes (M2): the lock, the schedule and the attachments stay with the draft, so
-//! they neither block it nor ride along (U-05). Otherwise nothing goes while an attachment is
+//! the feeling goes (M2), but under the same lock and schedule as a thread would (U-05); the
+//! tint and the attachments stay with the draft. Otherwise nothing goes while an attachment is
 //! still being read in, nor with a typed image path that finds no file (U-06).
 
 use super::super::consts::{PATH_QUOTE_DOUBLE, PATH_QUOTE_SINGLE};
@@ -13,10 +13,11 @@ use std::path::Path;
 impl ComposerModalPanel {
     /// Whether the main button is live, given the thread's first `problem`.
     pub(super) fn can_post(&self, problem: Option<ThreadProblem>, cx: &App) -> bool {
+        let options_ready = !matches!(self.schedule_choice(cx), Some(Err(_))) && !self.lock_blocks(cx);
         if self.feeling.open {
-            return matches!(self.feeling_choice(cx), Some(Ok(_)));
+            return options_ready && matches!(self.feeling_choice(cx), Some(Ok(_)));
         }
-        problem.is_none() && self.pending_attachments() == 0 && !matches!(self.schedule_choice(cx), Some(Err(_))) && !self.lock_blocks(cx)
+        problem.is_none() && self.pending_attachments() == 0 && options_ready
     }
 
     /// Why the button waits while attachments are read in; `None` once they are all in.
@@ -35,13 +36,14 @@ impl ComposerModalPanel {
             self.error = Some(t!("composer.image_path_missing").to_string());
             return cx.notify();
         }
+        let sent = Box::new(self.capture(cx)); // U-42: what Undo puts back
         let feeling = self.feeling_choice(cx).and_then(Result::ok);
-        let publish_at = self.schedule_choice(cx).and_then(Result::ok).filter(|_| feeling.is_none());
-        let lock = if feeling.is_some() { None } else { self.take_lock_password(window, cx) }; // X3: read once, the fields emptied
+        let publish_at = self.schedule_choice(cx).and_then(Result::ok);
+        let lock = self.take_lock_password(window, cx); // X3: read once, the fields emptied
         let link_val = self.link_input.read(cx).value().to_string();
         let link = (!link_val.trim().is_empty()).then(|| link_val.trim().to_string());
         let (images, drafts, mode) = (self.image_attachments(cx), self.draft_texts(cx), self.mode.clone());
-        cx.emit(ComposerModalEvent::Submit(ComposerSubmission { mode, drafts, link, images, files: self.files.attached.clone(), tint: self.tint, publish_at, symbols: self.symbols.chosen.clone(), edit: self.version_edit(cx), replies_to: self.free_parents(cx), lock, feeling }));
+        cx.emit(ComposerModalEvent::Submit(ComposerSubmission { mode, drafts, link, images, files: self.files.attached.clone(), tint: self.tint, publish_at, symbols: self.symbols.chosen.clone(), edit: self.version_edit(cx), replies_to: self.free_parents(cx), lock, feeling, sent }));
     }
 
     /// The typed image path, unquoted and trimmed.

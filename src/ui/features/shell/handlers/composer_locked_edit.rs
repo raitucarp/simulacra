@@ -30,8 +30,9 @@ impl AppView {
         base.text = text;
         self.hand_completion_sources(cx); // D11
         self.composer_modal.update(cx, |panel, cx| {
-            panel.open_edit_version(target, base, window, cx);
-            panel.require_lock(window, cx);
+            if panel.open_edit_version(target, base, window, cx) {
+                panel.require_lock(window, cx);
+            }
         });
     }
 

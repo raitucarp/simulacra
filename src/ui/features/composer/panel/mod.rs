@@ -8,13 +8,13 @@ mod actions;
 mod atomic;
 mod drafts;
 mod edit; mod studio; // sb F2: edit mode; the Text studio beside it
-mod files; mod format; mod host; mod media; mod preview; mod readability; pub mod readability_meter; mod render; mod schedule; mod symbols; mod version; mod free; mod todo; mod style; mod lock; mod feeling; mod guard; mod submit; #[cfg(test)] mod tests; // T2: free compose; sb F3: the readability meter; posts B: formatting; D1: to-do help; L12: file chips
+mod files; mod format; mod host; mod media; mod preview; mod readability; pub mod readability_meter; mod render; mod schedule; mod symbols; mod version; mod free; mod todo; mod style; mod lock; mod feeling; mod guard; mod submit; mod sent; mod layers; mod opening; #[cfg(test)] mod tests; // T2: free compose; sb F3: the readability meter; posts B: formatting; D1: to-do help; L12: file chips
 
 use super::consts::MODAL_LINK_PLACEHOLDER;
 use super::modal::ComposerModalMode;
 use crate::domain::media::ImageAttachment;
 use crate::domain::post::Tint;
-use crate::domain::Profile;
+use crate::domain::{Profile, MAX_POST_CHARS};
 use crate::theme::ThemeTokens;
 use gpui_kit::component::input::{InputState, TextareaState};
 use gpui_kit::*;
@@ -40,7 +40,11 @@ pub struct ComposerSubmission {
     /// The draft each post replies to when composing freely (T4: a tree); empty for a chain.
     pub replies_to: Vec<Option<usize>>,
     pub lock: Option<crate::domain::post::lock::LockPassword>, pub feeling: Option<crate::domain::post::PostKind>, // X3: every post of the thread is locked with it; M2: one feeling instead of the thread
+    /// The composer as it stood, for Undo after posting (U-42).
+    pub sent: Box<ComposerDraft>,
 }
+
+pub use sent::ComposerDraft;
 
 /// Events emitted by [`ComposerModalPanel`].
 #[derive(Debug, Clone, PartialEq)]
@@ -88,18 +92,16 @@ pub struct ComposerModalPanel {
     schedule: schedule::SchedulePicker, // Y3: the "Schedule…" picker
     symbols: symbols::SymbolPicker, // S5: the symbol picker
     version: version::VersionPicker, todo: todo::TodoAssist, files: files::ComposerFiles, lock: lock::LockPicker, feeling: feeling::FeelingPicker, pristine: guard::Snapshot, // U-01: what it held on opening; M2; V3: the bump and note of an edit; D1: to-do help; L12: attached files; X3: "Lock with password"
+    /// Counts compositions, so an attachment read in for an earlier one never lands in this one;
+    /// and the per-post limit (Settings › Writing › Post length, at most [`MAX_POST_CHARS`]).
+    session: u64, limit: usize,
     _subscriptions: Vec<Subscription>,
 }
 
 impl EventEmitter<ComposerModalEvent> for ComposerModalPanel {}
 
 impl ComposerModalPanel {
-    pub fn new(
-        theme: ThemeTokens,
-        profile: Option<Profile>,
-        window: &mut Window,
-        cx: &mut Context<Self>,
-    ) -> Self {
+    pub fn new(theme: ThemeTokens, profile: Option<Profile>, window: &mut Window, cx: &mut Context<Self>) -> Self {
         let link_input = cx.new(|cx| InputState::new(window, cx).placeholder(MODAL_LINK_PLACEHOLDER));
         let image_placeholder = t!("composer.image_path_placeholder").to_string();
         let image_input = cx.new(|cx| InputState::new(window, cx).placeholder(image_placeholder));
@@ -107,44 +109,14 @@ impl ComposerModalPanel {
         let symbols = symbols::SymbolPicker::new(window, cx);
         let version = version::VersionPicker::new(window, cx); let lock = lock::LockPicker::new(window, cx); let feeling = feeling::FeelingPicker::new(window, cx);
         let mut panel = Self {
-            is_open: false,
-            mode: ComposerModalMode::NewThread,
-            drafts: Vec::new(),
-            active_draft: 0,
-            link_input,
-            image_input,
-            images: Vec::new(),
-            pending_images: 0,
-            media_dir: crate::storage::media::media_dir_for(""),
-            is_link_input_open: false,
-            is_image_input_open: false,
-            error: None,
-            theme,
-            profile,
-            atomic: Default::default(), readability: Default::default(), preview: false, free: Default::default(), tint: None, style_open: false, schedule, symbols, version, todo: Default::default(), files: Default::default(), lock, feeling, pristine: Default::default(), _subscriptions: Vec::new(),
+            is_open: false, mode: ComposerModalMode::NewThread, drafts: Vec::new(), active_draft: 0,
+            link_input, image_input, images: Vec::new(), pending_images: 0, media_dir: crate::storage::media::media_dir_for(""),
+            is_link_input_open: false, is_image_input_open: false, error: None, theme, profile,
+            atomic: Default::default(), readability: Default::default(), preview: false, free: Default::default(), tint: None, style_open: false, schedule, symbols, version, todo: Default::default(), files: Default::default(), lock, feeling, pristine: Default::default(),
+            session: 0, limit: MAX_POST_CHARS, _subscriptions: Vec::new(),
         };
         panel._subscriptions = panel.subscribe(window, cx);
         panel.drafts.push(panel.new_draft_slot(window, cx));
         panel
-    }
-
-    pub fn is_open(&self) -> bool {
-        self.is_open
-    }
-
-    /// Opens the modal in `mode` with a single empty, focused draft.
-    pub fn open(&mut self, mode: ComposerModalMode, window: &mut Window, cx: &mut Context<Self>) {
-        self.mode = mode;
-        self.is_open = true;
-        self.clear(window, cx);
-        self.focus_draft(0, window, cx);
-        cx.notify();
-    }
-
-    /// Closes the modal and clears its drafts.
-    pub fn close(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.is_open = false;
-        self.clear(window, cx);
-        cx.notify();
     }
 }

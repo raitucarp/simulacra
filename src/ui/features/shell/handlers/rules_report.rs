@@ -25,7 +25,7 @@ fn report_one_run(view: &AppView, outcome: &RuleOutcome, window: &mut Window, cx
     let on_undo = Rc::new(move |window: &mut Window, cx: &mut App| {
         let _ = shell.update(cx, |view, cx| view.undo_rule_run_now(&run, window, cx));
     });
-    undo_toast(ToastKind::RuleRan, UndoToast { message, text_size: view.theme.font_size_sm, on_undo }, window, cx);
+    undo_toast(ToastKind::RuleRan, UndoToast { message, text_size: view.theme.font_size_sm, on_undo, link: None }, window, cx);
 }
 
 /// A toast for several runs at once; a click opens the History tab.

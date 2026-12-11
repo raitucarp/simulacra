@@ -121,7 +121,7 @@ pub struct ComposerModalView {
     /// The open "Lock with password" row (X3); `None` while closed.
     pub lock: Option<super::lock_picker::LockView>,
     /// The open feeling bar (M2): the composer then posts one feeling, not the thread.
-    pub feeling: Option<super::feeling_bar::FeelingView>,
+    pub feeling: Option<super::feeling_bar::FeelingView>, pub limit: usize, // the per-post limit (Settings › Writing › Post length)
     /// The symbol picker (S5).
     pub symbols: super::symbol_picker::SymbolPickerView,
     /// The version row while a published post is edited (V3).

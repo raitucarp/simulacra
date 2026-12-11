@@ -44,6 +44,7 @@ impl ComposerModalPanel {
         self.tint = None;
         self.images.clear();
         self.files.attached.clear(); // L12
+        (self.session, self.pending_images, self.files.pending) = (self.session + 1, 0, 0); // what is still being read in belongs to the old composition
         self.error = None;
         for input in [&self.link_input, &self.image_input] {
             input.update(cx, |state, cx| state.set_value("", window, cx));

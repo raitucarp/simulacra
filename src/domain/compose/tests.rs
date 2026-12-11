@@ -178,3 +178,13 @@ fn shorthand_is_read_per_line_after_the_bullet() {
     assert_eq!(lines[4].text, ".", "a marker with nothing after it stays text");
     assert_eq!(lines.iter().map(|l| l.parent).collect::<Vec<_>>(), vec![None, Some(0), Some(0), Some(0), Some(0)], "reading markers keeps the tree");
 }
+
+#[test]
+fn the_line_at_the_cursor_is_read_without_its_bullet_and_cut_in_place() {
+    let text = "Intro\n  - First claim. Second claim.\nOutro";
+    assert_eq!(line_at(text, 12), (1, "First claim. Second claim.".to_string()));
+    assert_eq!(line_at(text, 0), (0, "Intro".to_string()));
+    assert_eq!(line_at(text, 999), (2, "Outro".to_string()));
+    let cut = split_line_with(text, 1, |words| words.split(". ").map(str::to_string).collect());
+    assert_eq!(cut, "Intro\n  - First claim\n  - Second claim.\nOutro", "U-06: the claims stay where the line was");
+}

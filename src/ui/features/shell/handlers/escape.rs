@@ -1,4 +1,4 @@
-//! Escape closes the writing window (its suggestion list takes Escape first), and what the shell
+//! Escape closes the writing window (its menus, suggestion list and option rows take Escape first), and what the shell
 //! opens without giving it the keyboard: the language and network
 //! menus, the import sheet and the atomicity sheet, then the vault's reader, form or facet drawer. The key reaches
 //! the shell root from wherever focus is. Before, Escape left these open, and the next click
@@ -19,8 +19,8 @@ impl AppView {
             return;
         }
         if self.composer_modal.read(cx).is_open() && !window.has_active_dialog(cx) {
-            cx.stop_propagation(); // U-01: the writing window asks before it throws a thread away
-            self.composer_modal.update(cx, |panel, cx| panel.request_close(window, cx));
+            cx.stop_propagation(); // U-01: its innermost layer first; the window last, asking before it throws a thread away
+            self.composer_modal.update(cx, |panel, cx| panel.escape(window, cx));
         } else if self.chrome.workspace_menu.is_open() {
             self.chrome.workspace_menu.close();
             cx.stop_propagation();

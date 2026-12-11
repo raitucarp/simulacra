@@ -16,7 +16,7 @@ mod capture; mod capture_paste; // U-08: paste anywhere asks first
 mod chrome;
 mod right_panel;
 mod commands;
-mod composer_modal;
+mod composer_modal; mod composer_posted; // U-42: "Posted · View · Undo", staying in place (U-45)
 mod composer_locked; // X3
 mod composer_locked_edit; // X5
 mod feeling_journal; // M6

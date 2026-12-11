@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "放弃你的修改？"
 composer.discard.desc: "你在这里写下和附加的内容将会丢失。"
 composer.discard.ok: "放弃"
 composer.discard.keep: "继续编辑"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "只会发布心情：立即发布，不加锁，不带颜色和附件。关闭此栏即可回到你的草稿。"
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "只会发布心情，不带颜色和附件。加锁和定时发布同样适用，你的草稿会留在这里。"
 composer.feeling.not_now: "发布心情时不可用"
 composer.feeling.no_files: "心情发布时不带文件。关闭心情栏即可附加文件。"
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "该路径下没有图片。"
 composer.attachments_pending: "附件仍在添加中，添加完成后再发布。"
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "你还在写一条帖子。请先写完或放弃。"
+composer.posted: "已发布。"
+composer.posted_view: "查看"
+composer.undo_busy: "帖子仍然保留：写作窗口里还有其他内容。写完或关闭它后，再从帖子的菜单中删除。"
+composer.preview.not_now: "预览时不可用"
+composer.free_reshape.title: "更改线程的拆分方式？"
+composer.free_reshape.desc_on: "自由撰写会把每一行变成一条帖子，所以含有换行的帖子会变成多条。"
+composer.free_reshape.desc_off: "每一行都会成为主线程中的一条帖子，所以缩进的回复会失去原来的位置。"
+composer.free_reshape.ok: "更改"
+composer.free_reshape.keep: "保持原样"
 # U-08: paste anywhere asks first
 capture.paste.title: "将剪贴板内容保存到收件箱？"
 capture.paste.image: "一张复制的图片。"

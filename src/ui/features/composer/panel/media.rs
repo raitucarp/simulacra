@@ -91,19 +91,23 @@ impl ComposerModalPanel {
 
     fn store_in_background(&mut self, store: impl FnOnce() -> Result<ImageAttachment, String> + Send + 'static, window: &mut Window, cx: &mut Context<Self>) {
         self.pending_images += 1;
-        let task = cx.background_executor().spawn(async move { store() });
+        let (task, session) = (cx.background_executor().spawn(async move { store() }), self.session);
         cx.spawn_in(window, async move |this, cx| {
             let stored = task.await;
-            let _ = this.update_in(cx, |this, window, cx| this.finish_attach(stored, window, cx));
+            let _ = this.update_in(cx, |this, window, cx| this.finish_attach(stored, session, window, cx));
         })
         .detach();
         cx.notify();
     }
 
-    fn finish_attach(&mut self, stored: Result<ImageAttachment, String>, window: &mut Window, cx: &mut Context<Self>) {
+    /// Takes an image read in for composition `session` (not one of an earlier, discarded one).
+    fn finish_attach(&mut self, stored: Result<ImageAttachment, String>, session: u64, window: &mut Window, cx: &mut Context<Self>) {
+        if session != self.session {
+            return;
+        }
         self.pending_images = self.pending_images.saturating_sub(1);
         match stored {
-            Ok(attachment) if self.is_open && !self.images.iter().any(|image| image.attachment.path == attachment.path) => {
+            Ok(attachment) if !self.images.iter().any(|image| image.attachment.path == attachment.path) => {
                 let placeholder = t!("composer.media_alt_placeholder").to_string();
                 let alt = cx.new(|cx| InputState::new(window, cx).placeholder(placeholder));
                 self.images.push(ComposerImage { attachment, alt });
@@ -141,10 +145,5 @@ impl ComposerModalPanel {
         }
         let text = self.drafts.get(self.active_draft).or(self.drafts.first()).map(|slot| slot.input.read(cx).value().to_string()).unwrap_or_default();
         cx.emit(ComposerModalEvent::ImageIdeas(text));
-    }
-
-    /// How many images are still being copied in.
-    pub(super) fn pending_images(&self) -> usize {
-        self.pending_images
     }
 }

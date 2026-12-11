@@ -9064,13 +9064,24 @@ composer.discard.title_edit: "Отменить изменения?"
 composer.discard.desc: "Всё, что вы здесь написали и прикрепили, будет потеряно."
 composer.discard.ok: "Удалить"
 composer.discard.keep: "Продолжить"
-# U-05: a feeling goes without the draft's lock, schedule, tint and attachments
-composer.feeling.draft_kept: "Публикуется только чувство: сразу, без замка, без цвета и вложений. Закройте эту панель, чтобы вернуться к черновику."
+# U-05: a feeling goes without the draft's tint and attachments, under its lock and schedule
+composer.feeling.draft_kept: "Публикуется только чувство, без цвета и вложений. Замок и расписание к нему применяются, а черновик остаётся здесь."
 composer.feeling.not_now: "Недоступно, пока вы публикуете чувство"
 composer.feeling.no_files: "Чувство публикуется без файлов. Закройте панель чувств, чтобы прикрепить их."
 # U-06: attachments are never dropped without a word
 composer.image_path_missing: "По этому пути нет изображения."
 composer.attachments_pending: "Вложения ещё добавляются. Опубликуйте, когда они будут готовы."
+# P5: composer integrity (U-01, U-06, U-42)
+composer.busy: "Вы ещё пишете публикацию. Сначала завершите её или удалите."
+composer.posted: "Опубликовано."
+composer.posted_view: "Показать"
+composer.undo_busy: "Публикация остаётся: в окне письма другая работа. Завершите или закройте его, затем удалите публикацию через её меню."
+composer.preview.not_now: "Недоступно в предпросмотре"
+composer.free_reshape.title: "Изменить разбиение ветки?"
+composer.free_reshape.desc_on: "Свободный ввод делает публикацию из каждой строки, поэтому публикация с переносами строк станет несколькими."
+composer.free_reshape.desc_off: "Каждая строка станет публикацией основной ветки, поэтому ответы с отступом потеряют своё место."
+composer.free_reshape.ok: "Изменить"
+composer.free_reshape.keep: "Оставить как есть"
 # U-08: paste anywhere asks first
 capture.paste.title: "Сохранить содержимое буфера обмена во входящих?"
 capture.paste.image: "Скопированное изображение."

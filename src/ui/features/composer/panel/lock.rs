@@ -67,7 +67,7 @@ impl ComposerModalPanel {
     /// Why the open row cannot lock the thread; `None` while it can (or is closed).
     pub(super) fn lock_problem(&self, cx: &App) -> Option<LockProblem> {
         let (password, repeat) = self.lock.typed(cx);
-        self.lock.open.then(|| lock_problem(&password, &repeat, self.has_media(cx))).flatten()
+        self.lock.open.then(|| lock_problem(&password, &repeat, self.has_media(cx) && !self.feeling.open)).flatten() // U-05: a feeling goes without the attachments
     }
 
     /// Whether posting must wait for the lock row (a problem, or sealing under way).

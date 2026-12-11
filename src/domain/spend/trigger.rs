@@ -1,8 +1,8 @@
 //! What a manual agent run (A4) will likely cost, shown before it starts. No price list is
 //! kept, so the estimate is in requests and tokens: the prompt's tokens counted the rough way
 //! (characters / 4), and at most the reply cap back per request. With tools, the agent may
-//! send up to one request per tool step. Without a key or address, nothing is sent: the
-//! agent writes from its own phrases.
+//! send up to one request per tool step. Without a key or address, nothing is sent and
+//! the agent cannot write: the run fails and nothing is posted.
 
 use crate::domain::embedding::estimate_tokens;
 

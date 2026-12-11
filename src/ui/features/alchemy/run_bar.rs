@@ -1,6 +1,6 @@
 //! The run bar over the bench: back to the gallery, the graph's title, where the run stands
-//! (or why a link was refused), Ask agents with the count waiting, Write outputs with the
-//! count ready, and the zoom controls.
+//! (or why a link was refused), Stop while agents are asked, Ask agents with the count waiting,
+//! Write outputs with the count ready, and the zoom controls.
 
 use crate::ui::components::NamedButton;
 use super::labels::tr;
@@ -50,6 +50,7 @@ impl AlchemyPanel {
         let back = Button::new(dev_ids::ALCHEMY_CLOSE).ghost().small().icon(Icon::new(LucideIcon::ArrowLeft)).label(tr("alchemy.run.back")).on_click(cx.listener(|this, _, _, cx| this.close(cx)));
         let asking = matches!(self.run, RunState::Asking { asked, answered } if answered < asked);
         let ask = Button::new(dev_ids::ALCHEMY_RUN).outline().small().icon(Icon::new(LucideIcon::Sparkles)).label(t!("alchemy.run.ask", count = waiting).to_string()).disabled(waiting == 0 || asking).on_click(cx.listener(|this, _, _, cx| this.ask_agents(cx)));
+        let stop = asking.then(|| Button::new(dev_ids::ALCHEMY_STOP).outline().small().icon(Icon::new(LucideIcon::CircleStop)).label(tr("alchemy.run.stop")).on_click(cx.listener(|this, _, _, cx| this.stop(cx))));
         let write = Button::new(dev_ids::ALCHEMY_WRITE).primary().small().icon(Icon::new(LucideIcon::FlaskRound)).label(t!("alchemy.run.write", count = ready).to_string()).disabled(ready == 0).on_click(cx.listener(|this, _, _, cx| this.write_outputs(cx)));
         let status = self.status().map(|(text, refused)| div().min_w_0().truncate().text_size(theme.font_size_xs).text_color(if refused { theme.warning_text } else { theme.text_secondary }).child(text));
         let zoom = div()
@@ -73,6 +74,7 @@ impl AlchemyPanel {
             .child(div().flex_none().font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(self.title.clone()))
             .child(div().flex_1().min_w_0().children(status))
             .child(zoom)
+            .children(stop)
             .child(ask)
             .child(write)
     }

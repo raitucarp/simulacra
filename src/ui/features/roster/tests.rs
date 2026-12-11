@@ -118,7 +118,7 @@ fn the_trigger_dialog_asks_for_a_new_post_or_a_reply_and_says_its_cost_is_an_est
     rust_i18n::set_locale("en");
     let sent = estimate_text(Some(trigger_estimate(&["a prompt"], 300, 0, true)));
     assert!(sent.contains("Estimated") && sent.contains("300") && sent.contains("1 request"), "{sent}");
-    assert!(estimate_text(Some(trigger_estimate(&["a prompt"], 300, 0, false))).contains("nothing is sent"));
+    assert!(estimate_text(Some(trigger_estimate(&["a prompt"], 300, 0, false))).contains("can't write yet"));
     assert_ne!(estimate_text(None), "trigger.nothing_to_answer");
     for key in ["open", "title", "new_post", "reply", "topic", "topic_placeholder", "document", "no_document", "write", "estimate.note"].map(|key| format!("trigger.{key}")) {
         assert_ne!(rust_i18n::t!(&key, locale = "en"), key);
@@ -131,7 +131,7 @@ fn an_agent_s_run_status_reads_for_every_state_and_renders_with_its_actions() {
     let state = AppState::new_in_memory();
     let theme = ThemeTokens::default();
     let agent = state.current_network_agents().first().map(|agent| agent.id.clone());
-    let statuses = [RunStatus::Queued, RunStatus::Writing, RunStatus::Done { post: Some(crate::domain::PostId::new("p")) }, RunStatus::Done { post: None }, RunStatus::Failed, RunStatus::Cancelled];
+    let statuses = [RunStatus::Queued, RunStatus::Writing, RunStatus::Done { post: Some(crate::domain::PostId::new("p")) }, RunStatus::Done { post: None }, RunStatus::Failed { reason: "No API key is set".into() }, RunStatus::Cancelled];
     for status in statuses {
         let (_, text) = super::status_line(&status, "Ada");
         assert!(!text.starts_with("trigger."), "{status:?}: {text}");

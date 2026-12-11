@@ -23,7 +23,7 @@ pub(in crate::ui::features::settings) fn render_scheduler_status(theme: &ThemeTo
         .child(render_status_badge(theme, status.enabled))
         .child(muted_note(theme, hint))
         .child(muted_note(theme, queue))
-        .children(status.last_error.as_ref().map(|err| render_last_error(theme, err)))
+        .children(status.last_error.as_ref().map(|err| super::render_last_error(theme, err)))
 }
 
 /// Status pill: emerald "Scheduler On" or muted "Scheduler Off".
@@ -46,12 +46,4 @@ fn render_status_badge(theme: &ThemeTokens, enabled: bool) -> Div {
         .border_color(border)
         .child(Icon::new(icon).size(theme.icon_size_xs).text_color(fg))
         .child(div().text_size(theme.font_size_hint).font_weight(FontWeight::MEDIUM).text_color(fg).child(label.to_string()))
-}
-
-/// Danger-tinted line describing the most recent model failure.
-fn render_last_error(theme: &ThemeTokens, (provider, message): &(String, String)) -> Div {
-    div()
-        .text_size(theme.font_size_hint)
-        .text_color(theme.accent_danger_text)
-        .child(t!("scheduler.last_error", provider = provider, message = message).to_string())
 }

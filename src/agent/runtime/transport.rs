@@ -108,7 +108,7 @@ impl Transport {
         let redacted = redact_secrets(raw, secrets);
         match self {
             Self::Native(client) => client.describe_failure(&redacted),
-            Self::Custom(custom) => LlmFailure::new(LlmProvider::Custom, &redacted, &custom.secret, !self.is_ready()),
+            Self::Custom(custom) => LlmFailure::new(LlmProvider::Custom, &redacted, &custom.secret, !self.is_ready()).with_model(&custom.settings.model),
         }
     }
 }

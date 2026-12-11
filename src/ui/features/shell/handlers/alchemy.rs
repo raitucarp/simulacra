@@ -41,6 +41,11 @@ impl AppView {
             }
             AlchemyEvent::Ask(id, requests) => self.ask_agents_for_alchemy(id, requests, window, cx),
             AlchemyEvent::Write(id, writings) => self.write_alchemy_outputs(&id, &writings, window, cx),
+            AlchemyEvent::Stop(id) => {
+                if let Some(host) = self.alchemy.as_mut() {
+                    host.asked.retain(|(graph, _)| *graph != id);
+                }
+            }
         }
     }
 
@@ -82,8 +87,17 @@ impl AppView {
         cx.notify();
     }
 
-    /// An agent answered an AI node: the answer is kept in the graph and the bench re-runs.
+    /// Whether the answer to `mark` is still awaited (not stopped); it is awaited no more.
+    fn alchemy_awaited(&mut self, mark: &crate::domain::alchemy::AlchemyMark) -> bool {
+        self.alchemy.as_mut().is_some_and(|host| host.asked.remove(&(mark.graph.clone(), mark.key.clone())))
+    }
+
+    /// An agent answered an AI node: the answer is kept in the graph (replacing an earlier one
+    /// on Redo) and the bench re-runs. An answer that arrives after Stop is dropped.
     pub(in crate::ui::features::shell) fn answer_alchemy(&mut self, mark: &crate::domain::alchemy::AlchemyMark, answer: String, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.alchemy_awaited(mark) {
+            return;
+        }
         if let Err(err) = self.state.store_alchemy_answer(&mark.graph, &mark.key, &answer) {
             return self.report_storage_failure(&err, window, cx);
         }
@@ -95,14 +109,12 @@ impl AppView {
 
     /// An agent's call for an AI node failed: nothing is kept, the node shows why, with Retry.
     pub(in crate::ui::features::shell) fn alchemy_failed(&mut self, mark: &crate::domain::alchemy::AlchemyMark, reason: String, cx: &mut Context<Self>) {
+        if !self.alchemy_awaited(mark) {
+            return;
+        }
         if let Some(host) = &self.alchemy {
             let (graph, key) = (mark.graph.clone(), mark.key.clone());
             host.panel.update(cx, |panel, cx| panel.failed(&graph, key, reason, cx));
         }
     }
-}
-
-/// The short reason an AI node shows for a failed call.
-pub(super) fn failure_reason(failure: &crate::agent::LlmFailure) -> String {
-    if failure.missing_key { t!("alchemy.node.failed_no_key").to_string() } else { failure.message.clone() }
 }

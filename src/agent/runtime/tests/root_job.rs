@@ -38,12 +38,12 @@ fn a_seeded_new_post_is_a_root_whose_thread_chains_under_it() {
 }
 
 #[test]
-fn a_failing_engine_falls_back_to_a_heuristic_root_post() {
+fn a_failing_engine_writes_no_root_post() {
     let server = MockServer::start(vec![MockReply::raw(500, "text/plain", "boom")]);
     let outcome = DialecticEngine::run_engine_job(job_of(JobKind::NewPost(seed()), EngineConfig::default(), &server.url));
     assert!(outcome.llm_error.expect("failure reported").message.contains("500"));
     let root = &outcome.reply;
     assert!(root.reply_to_id.is_none() && outcome.thread.is_empty());
-    assert!(root.content.contains("Is a lens a kind of thought? ([[Ethics]])"), "{}", root.content);
+    assert!(root.content.is_empty(), "no made-up post: {}", root.content);
     assert_eq!(root.extras.sources.len(), 1, "only the seed document");
 }

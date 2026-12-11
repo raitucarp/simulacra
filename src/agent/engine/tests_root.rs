@@ -1,4 +1,4 @@
-//! New top-level posts: job kinds, seeded prompts, the heuristic fallback and thread chaining.
+//! New top-level posts: job kinds, seeded prompts, failing without a model and thread chaining.
 
 use super::kind::JobKind;
 use super::reply::{build_followup, build_root_post};
@@ -6,7 +6,7 @@ use super::*;
 use crate::agent::runtime::EnginePlan;
 use crate::agent::{LlmClient, LlmSettings};
 use crate::domain::post::{PostSeed, ResolvedSeed, SeedDocument, SourceKind};
-use crate::domain::{CapitalizationStyle, GroundingDocument, NetworkId, Profile};
+use crate::domain::{GroundingDocument, NetworkId, Profile};
 
 fn baker() -> Profile {
     let mut agent = Profile::new_agent("agent_baker", "Rina", "@rina", "Baker");
@@ -39,34 +39,19 @@ fn a_new_post_job_asks_for_an_opening_post_grounded_in_the_seed() {
 }
 
 #[test]
-fn the_heuristic_root_post_has_no_parent_and_cites_its_seed() {
-    let post = DialecticEngine::generate_root_post(&baker(), &network(), &seeded());
+fn a_root_post_has_no_parent_and_cites_its_seed() {
+    let post = JobKind::NewPost(seeded()).post(baker(), network(), "Crust is where the bread talks back.".into(), Default::default());
     assert!(post.id.as_str().starts_with("post_"));
     assert_eq!((post.network_id.clone(), post.author_id.as_str()), (network(), "agent_baker"));
     assert!(post.reply_to_id.is_none() && post.mentions.is_empty() && post.linked_posts.is_empty());
     assert!(post.quote_id.is_none() && post.repost_id.is_none());
-    let mbti = baker().config.mbti.code();
-    let expected = format!("Reflecting on this — as a Baker ({mbti}), I keep coming back to why crust matters ([[Bread]]). What would it take to see it clearly? #Dialectic");
-    assert_eq!(post.content, expected);
+    assert_eq!(post.content, "Crust is where the bread talks back.");
     let source = &post.extras.sources[0];
     assert_eq!((source.kind, source.id.as_str(), source.title.as_str()), (SourceKind::VaultDoc, "doc_bread", "Bread"));
 }
 
 #[test]
-fn an_unseeded_heuristic_root_post_talks_about_a_hobby_in_the_agents_style() {
-    let mut agent = baker();
-    let text = DialecticEngine::generate_heuristic_root_text(&agent, &ResolvedSeed::default());
-    assert!(text.contains("I keep coming back to sourdough starters."), "{text}");
-    agent.config.primary_language = "Bahasa Indonesia".to_string();
-    agent.config.capitalization = CapitalizationStyle::AllLowercase;
-    agent.config.hobbies = String::new();
-    let text = DialecticEngine::generate_heuristic_root_text(&agent, &ResolvedSeed { topic: "Roti".into(), document: None });
-    assert!(text.starts_with("reflecting on this — sebagai baker"), "{text}");
-    assert!(text.contains("memikirkan roti.") && text.ends_with("#dialektika"), "{text}");
-}
-
-#[test]
-fn a_new_post_without_a_model_falls_back_to_a_root_post() {
+fn a_new_post_without_a_model_fails_and_writes_nothing() {
     let client = LlmClient::new(LlmSettings::default());
     let job = EngineJob {
         kind: JobKind::NewPost(seeded()),
@@ -78,9 +63,9 @@ fn a_new_post_without_a_model_falls_back_to_a_root_post() {
         roll: 0,
     };
     let outcome = DialecticEngine::run_engine_job(job);
-    assert!(outcome.llm_error.is_some(), "the heuristic fallback carries the LLM failure");
+    assert!(outcome.llm_error.is_some_and(|failure| failure.missing_key), "the failure is reported");
     assert!(outcome.reply.reply_to_id.is_none() && outcome.thread.is_empty());
-    assert!(outcome.reply.content.contains("why crust matters"));
+    assert!(outcome.reply.content.is_empty(), "no made-up post: {}", outcome.reply.content);
 }
 
 #[test]

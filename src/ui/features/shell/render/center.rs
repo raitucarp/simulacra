@@ -89,7 +89,7 @@ impl AppView {
             theme: &self.theme,
             feed_tab: self.feed.feed_tab,
             inspector_expanded: self.feed.inspector_expanded, layout,
-            stream: crate::ui::features::feed::StreamInputs { end: Some(self.end_card(&bind)), empty: EmptyCause::of(self.feed.stream.query(), self.state.feed_day_filter, self.feed.feed_tab), ..self.feed.stream.inputs(bind.entity()) }, // N4
+            stream: crate::ui::features::feed::StreamInputs { end: Some(self.end_card(&bind)), empty: EmptyCause::of(self.feed.stream.query(), self.state.feed_day_filter, self.feed.feed_tab), failed: self.failed_rows(&bind), ..self.feed.stream.inputs(bind.entity()) }, // N4; U-13
             on_load_more: Some(bind.boxed_act(Self::load_more_posts)),
             on_select_feed_tab: bind.boxed(Self::select_feed_tab),
             on_toggle_replies: bind.boxed_act(Self::toggle_inspector_replies),

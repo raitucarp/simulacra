@@ -9,6 +9,7 @@ pub(super) mod common;
 mod dev_api; // WS1
 mod engine;
 mod illustration_packs; // WS5
+mod last_error; // U-13: the Last AI error row
 mod licences; // S13
 mod runtimes; // P1
 mod symbol_sets; // S13
@@ -21,6 +22,7 @@ pub(super) use engine::render_scheduler_status;
 pub(super) use illustration_packs::render_illustration_packs;
 pub use illustration_packs::{pack_error_text, DownloadableView, IllustrationPacksProps, PackAction, PackCallback, PackCardView};
 pub(super) use licences::render_licences;
+pub(super) use last_error::render_last_error;
 pub(super) use runtimes::render_runtimes;
 pub use runtimes::{checked_label, RuntimeAction, RuntimeCallback, RuntimesProps};
 pub use licences::LicenceView;

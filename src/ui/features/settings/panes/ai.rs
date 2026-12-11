@@ -1,4 +1,5 @@
-//! AI & Models provider pane: provider grid, API key, endpoint and model presets.
+//! AI & Models provider pane: provider grid, API key, endpoint, model presets and the Last AI
+//! error row.
 
 use super::super::props::AiPaneProps;
 use super::super::provider_grid::{render_preset_chips, render_provider_rows};
@@ -13,7 +14,7 @@ use rust_i18n::t;
 
 /// The provider grid, API key, custom endpoint and default model of the AI & Models category.
 pub(in crate::ui::features::settings) fn render_ai_pane(theme: &ThemeTokens, props: AiPaneProps) -> impl IntoElement {
-    let AiPaneProps { settings, api_key, model, endpoint, on_select_provider, on_select_preset } = props;
+    let AiPaneProps { settings, api_key, model, endpoint, on_select_provider, on_select_preset, last_error } = props;
     let (current_settings, api_key_input, model_input, endpoint_input) = (&settings, &api_key, &model, &endpoint);
     let active_provider = current_settings.provider;
     let is_custom = active_provider == LlmProvider::Custom;
@@ -32,6 +33,8 @@ pub(in crate::ui::features::settings) fn render_ai_pane(theme: &ThemeTokens, pro
         .when(is_custom, |this| this.child(render_endpoint_section(theme, endpoint_input)))
         // 4. Model Identifier & Quick Presets
         .child(render_model_section(theme, model_input, preset_chips))
+        // 5. U-13: the latest failed call, when there is one
+        .children(last_error.as_ref().map(|error| super::render_last_error(theme, error)))
 }
 
 /// Provider grid header ("SELECT LLM PROVIDER" + active readout) above two button rows.

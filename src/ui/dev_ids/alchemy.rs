@@ -20,6 +20,9 @@ pub const ALCHEMY_RETRY: &str = "alchemy-retry";
 /// The run bar.
 pub const ALCHEMY_RUN: &str = "alchemy-run";
 pub const ALCHEMY_WRITE: &str = "alchemy-write";
+/// Stop while agents are asked, and Redo of an agent's answer in the sidebar (U-14).
+pub const ALCHEMY_STOP: &str = "alchemy-stop";
+pub const ALCHEMY_REDO: &str = "alchemy-redo";
 pub const ALCHEMY_ZOOM_IN: &str = "alchemy-zoom-in";
 pub const ALCHEMY_ZOOM_OUT: &str = "alchemy-zoom-out";
 pub const ALCHEMY_FIT: &str = "alchemy-fit";
@@ -34,5 +37,5 @@ pub const ALCHEMY_SAVED: &str = "alchemy-saved";
 pub const ALCHEMY_IDS: &[&str] = &[
     ALCHEMY, ALCHEMY_CANVAS, ALCHEMY_NODE, ALCHEMY_GROUP, ALCHEMY_ADD, ALCHEMY_ADD_MATCH, ALCHEMY_SIDEBAR, ALCHEMY_PARAM, ALCHEMY_PICK, ALCHEMY_MUTE,
     ALCHEMY_BYPASS, ALCHEMY_RUN, ALCHEMY_WRITE, ALCHEMY_ZOOM_IN, ALCHEMY_ZOOM_OUT, ALCHEMY_FIT, ALCHEMY_CLOSE, ALCHEMY_GALLERY, ALCHEMY_RECIPE,
-    ALCHEMY_NEW_EMPTY, ALCHEMY_SAVED, ALCHEMY_RETRY,
+    ALCHEMY_NEW_EMPTY, ALCHEMY_SAVED, ALCHEMY_RETRY, ALCHEMY_STOP, ALCHEMY_REDO,
 ];

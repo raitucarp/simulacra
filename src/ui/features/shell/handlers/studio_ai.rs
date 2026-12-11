@@ -89,7 +89,7 @@ impl AppView {
         }
         let answer = match outcome {
             Ok(SimulationOutcome { llm_error: Some(failure), gate_key, .. }) => {
-                self.report_llm_failure(&gate_key, failure, window, cx);
+                self.report_llm_failure(&gate_key, failure, super::failure_toast::FailureToast { retry: None, forced: true }, window, cx);
                 None
             }
             Ok(outcome) => {

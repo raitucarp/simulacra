@@ -1,10 +1,11 @@
 //! The properties sidebar: with one node selected, its name and what it does, every setting
 //! (with pickers for posts, collections, agents and operators), mute and bypass, the numbers
-//! it measured and its whole result; with none, the graph's counts and a hint.
+//! it measured and its whole result (an agent's answer with Redo); with none, the graph's
+//! counts and a hint.
 
 use super::icons::{family_color, node_icon};
 use super::labels::{family_name, metric_label, node_hint, node_name, tr};
-use super::panel::AlchemyPanel;
+use super::panel::{AlchemyPanel, RunState};
 use crate::domain::alchemy::{Library, Node, NodeState, ParamKind, ParamValue, Value};
 use crate::ui::components::DevId;
 use crate::ui::dev_ids;
@@ -77,6 +78,14 @@ impl AlchemyPanel {
         div().flex().gap(self.theme.spacing_xs).child(toggle(dev_ids::ALCHEMY_MUTE, "alchemy.node_menu.mute", LucideIcon::EyeOff, node.muted, false)).child(toggle(dev_ids::ALCHEMY_BYPASS, "alchemy.node_menu.bypass", LucideIcon::Spline, node.bypassed, true))
     }
 
+    /// Redo (U-14): an agent's answer can be asked again, while nothing else is being asked.
+    fn redo_button(&self, node: &Node, cx: &mut Context<Self>) -> Option<Button> {
+        let asking = matches!(self.run, RunState::Asking { asked, answered } if answered < asked);
+        let id = node.id;
+        let button = Button::new(dev_ids::ALCHEMY_REDO).ghost().xsmall().icon(Icon::new(LucideIcon::RefreshCw)).label(tr("alchemy.sidebar.redo"));
+        (self.evaluation.answered.contains_key(&id) && !asking).then(|| button.on_click(cx.listener(move |this, _, _, cx| this.redo(id, cx))))
+    }
+
     fn node_details(&self, node: &Node, cx: &mut Context<Self>) -> Div {
         let title = div().flex().items_center().gap(self.theme.spacing_xs)
             .child(node_icon(node.kind).icon().size(self.theme.icon_size_md).text_color(family_color(node.kind.family(), &self.theme)))
@@ -84,9 +93,10 @@ impl AlchemyPanel {
             .child(div().text_size(self.theme.font_size_2xs).text_color(self.theme.text_muted).child(family_name(node.kind.family())));
         let hint = div().text_size(self.theme.font_size_xs).text_color(self.theme.text_secondary).child(node_hint(node.kind));
         let art = AlchemyArt::of_family(node.kind.family().key()).map(|art| div().flex().justify_center().child(Illustration::asset(art.path(), AlchemyArt::KIND).width(self.theme.alchemy_family_art_width)));
+        let head = div().flex().items_center().justify_between().child(self.heading("alchemy.sidebar.result")).children(self.redo_button(node, cx));
         let settings = node.kind.params().iter().map(|def| self.param_editor(node, def, cx));
         let result = self.evaluation.state(node.id).and_then(|s| s.output(0)).map(|v| self.whole_result(v)).filter(|t| !t.is_empty());
-        let result = result.map(|text| div().flex().flex_col().gap(self.theme.spacing_2xs).child(self.heading("alchemy.sidebar.result")).child(div().p(self.theme.spacing_sm).rounded(self.theme.radius_sm).bg(self.theme.bg_elevated).text_size(self.theme.font_size_xs).text_color(self.theme.text_primary).child(text)));
+        let result = result.map(|text| div().flex().flex_col().gap(self.theme.spacing_2xs).child(head).child(div().p(self.theme.spacing_sm).rounded(self.theme.radius_sm).bg(self.theme.bg_elevated).text_size(self.theme.font_size_xs).text_color(self.theme.text_primary).child(text)));
         div().flex().flex_col().gap(self.theme.spacing_md).children(art).child(title).child(hint).children(settings).child(self.toggles(node, cx)).children(self.measured(node)).children(result)
     }
 

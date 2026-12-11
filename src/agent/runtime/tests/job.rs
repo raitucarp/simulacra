@@ -65,11 +65,11 @@ fn a_structured_tool_using_agent_posts_a_thread_with_sources() {
 }
 
 #[test]
-fn a_failing_engine_falls_back_to_the_heuristic_reply() {
+fn a_failing_engine_writes_no_reply() {
     let server = MockServer::start(vec![MockReply::raw(500, "text/plain", "boom")]);
     let outcome = DialecticEngine::run_engine_job(job(EngineConfig::default(), &server.url));
     let failure = outcome.llm_error.expect("failure reported");
     assert!(failure.message.contains("500"));
-    assert!(outcome.reply.content.contains("[[post_root]]"), "heuristic text");
+    assert!(outcome.reply.content.is_empty(), "no made-up reply");
     assert!(outcome.thread.is_empty() && outcome.reply.extras.is_empty());
 }

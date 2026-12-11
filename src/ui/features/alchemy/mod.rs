@@ -49,4 +49,6 @@ pub enum AlchemyEvent {
     Ask(PostId, Vec<AiRequest>),
     /// Write the outputs of a graph as posts.
     Write(PostId, Vec<Writing>),
+    /// Stop waiting for the answers asked for a graph (U-14): late ones are not kept.
+    Stop(PostId),
 }

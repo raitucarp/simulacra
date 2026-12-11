@@ -1,6 +1,7 @@
 //! A user-presentable LLM failure: provider plus a short, secret-free message.
 
 use super::LlmProvider;
+use crate::domain::post_actions::ActionFailureKind;
 
 /// Maximum characters of the provider message kept for display.
 pub const MAX_FAILURE_MESSAGE_CHARS: usize = 180;
@@ -13,10 +14,14 @@ const KEY_QUERY_PARAM: &str = "key=";
 /// Shortest configured key worth redacting verbatim (avoids mangling tiny strings).
 const MIN_REDACTABLE_KEY_CHARS: usize = 4;
 
-/// Why an LLM request did not produce text (the heuristic reply was used instead).
+/// Why an LLM request did not produce text. Nothing is written in its place: the run failed.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LlmFailure {
     pub provider: LlmProvider,
+    /// The model that was asked (empty when unknown).
+    pub model: String,
+    /// The plain reason: no key, network, rate limit, server error, refused, empty answer.
+    pub kind: ActionFailureKind,
     /// Short, single-line message with every API key redacted.
     pub message: String,
     /// The request was never sent because no API key is configured.
@@ -27,7 +32,13 @@ impl LlmFailure {
     /// Builds a failure from a raw provider error, redacting `api_key` and shortening it.
     pub fn new(provider: LlmProvider, raw: &str, api_key: &str, missing_key: bool) -> Self {
         let message = shorten(&redact(raw, api_key));
-        Self { provider, message, missing_key }
+        let kind = if missing_key { ActionFailureKind::NoKey } else { ActionFailureKind::classify(raw) };
+        Self { provider, model: String::new(), kind, message, missing_key }
+    }
+
+    /// The failure, naming the model that was asked.
+    pub fn with_model(self, model: &str) -> Self {
+        Self { model: model.trim().to_string(), ..self }
     }
 }
 

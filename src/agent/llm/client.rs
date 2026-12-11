@@ -61,7 +61,7 @@ impl LlmClient {
 
     /// Wraps a raw error into a display-safe [`LlmFailure`] (API key redacted, shortened).
     pub fn describe_failure(&self, raw: &str) -> LlmFailure {
-        LlmFailure::new(self.settings.provider, raw, &self.settings.api_key, !self.has_api_key())
+        LlmFailure::new(self.settings.provider, raw, &self.settings.api_key, !self.has_api_key()).with_model(&self.settings.model)
     }
 
     /// A single system + user exchange; the reply text.

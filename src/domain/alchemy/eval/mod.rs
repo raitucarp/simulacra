@@ -59,6 +59,8 @@ pub struct Evaluation {
     pub states: BTreeMap<NodeId, NodeState>,
     /// What the output nodes would write, in graph order.
     pub writings: Vec<Writing>,
+    /// The requests behind the agents' answers in the cache, by node (U-14: Redo asks again).
+    pub answered: BTreeMap<NodeId, AiRequest>,
 }
 
 impl Evaluation {

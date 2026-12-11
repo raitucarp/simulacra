@@ -38,20 +38,6 @@ fn socrates() -> Profile {
     )
 }
 
-#[test]
-fn test_socratic_response_generation() {
-    let parent = parent_post(
-        "post_test",
-        "Architect",
-        "Testing language models and recursive semiotics",
-        vec![],
-    );
-
-    let reply = DialecticEngine::generate_response(&parent, &socrates(), &parent.network_id);
-    assert!(reply.content.contains("[[post_test]]"));
-    assert_eq!(reply.linked_posts, vec![PostId::new("post_test")]);
-}
-
 #[tokio::test]
 async fn test_async_llm_response_generation() {
     let parent = parent_post(
@@ -74,9 +60,9 @@ async fn test_async_llm_response_generation() {
             .await;
     let failure = outcome.llm_error.expect("missing API key is reported, not swallowed");
     assert!(failure.missing_key);
-    let reply = outcome.reply;
-    assert!(reply.content.contains("[[post_async_test]]"));
-    assert_eq!(reply.linked_posts, vec![PostId::new("post_async_test")]);
+    let draft = outcome.reply;
+    assert!(draft.content.is_empty(), "no made-up reply: {}", draft.content);
+    assert_eq!(draft.reply_to_id, Some(PostId::new("post_async_test")));
 }
 
 #[test]
@@ -96,8 +82,8 @@ fn test_spawn_background_simulation() {
         client,
     );
     let outcome = rx.blocking_recv().expect("channel received reply");
-    assert!(outcome.llm_error.is_some(), "heuristic fallback carries the LLM failure");
-    assert!(outcome.reply.content.contains("[[post_bg_test]]"));
+    assert!(outcome.llm_error.is_some(), "the failure is reported");
+    assert!(outcome.reply.content.is_empty(), "nothing is written in the agent's name");
 }
 
 #[test]
@@ -125,7 +111,7 @@ fn test_persona_prompt_assembly_includes_all_human_parameters_and_mention_attitu
 #[test]
 fn test_reply_post_shape_is_threaded_under_parent() {
     let parent = parent_post("post_shape", "Architect", "anything", vec![]);
-    let reply = DialecticEngine::generate_response(&parent, &socrates(), &parent.network_id);
+    let reply = reply::build_reply(&parent, socrates(), parent.network_id.clone(), "anything".to_string());
 
     assert!(reply.id.as_str().starts_with("post_"));
     assert_ne!(reply.id, parent.id);
@@ -137,39 +123,6 @@ fn test_reply_post_shape_is_threaded_under_parent() {
     assert!(!reply.is_liked && !reply.is_reposted);
     assert!(reply.quote_id.is_none() && reply.repost_id.is_none());
     assert!(reply.link_url.is_none() && reply.image_path.is_none());
-}
-
-#[test]
-fn test_canned_voice_keyword_rules_and_fallback() {
-    let ai = parent_post("p1", "Architect", "Is this AI thinking?", vec![]);
-    let sign = parent_post("p2", "Architect", "the sign and the signified", vec![]);
-    let other = parent_post("p3", "Architect", "bread", vec![]);
-
-    let text = |p: &Post| DialecticEngine::generate_heuristic_text(p, &socrates());
-    assert_eq!(
-        text(&ai),
-        "If prediction mimics reasoning without subjective telos, does it illuminate what thinking is, or merely what it appears to be? Let us examine this premise [[p1]]. #SocraticDialectic #Epistemology"
-    );
-    assert!(text(&sign).starts_with("Can a symbol signify anything"));
-    assert!(text(&sign).contains("[[p2]]"));
-    assert!(text(&other).starts_with("You assert this [[p3]], my friend"));
-}
-
-#[test]
-fn test_generic_voice_uses_occupation_and_language() {
-    let parent = parent_post("p_generic", "Architect", "bread", vec![]);
-    let mut agent = Profile::new_agent("a1", "Someone", "@someone_new", "Baker");
-    agent.config.signature_phrases = String::new();
-    agent.config.primary_language = "English".to_string();
-    let text = DialecticEngine::generate_heuristic_text(&parent, &agent);
-    assert!(text.starts_with("Reflecting on this — looking at [[p_generic]]"));
-    assert!(text.ends_with("#Dialectic"));
-
-    agent.config.primary_language = "Bahasa Indonesia".to_string();
-    agent.config.signature_phrases = "\"Wah\", hmm; lain".to_string();
-    let text = DialecticEngine::generate_heuristic_text(&parent, &agent);
-    assert!(text.starts_with("Wah — menarik melihat perspektif di [[p_generic]]"));
-    assert!(text.ends_with("#Dialektika"));
 }
 
 #[test]

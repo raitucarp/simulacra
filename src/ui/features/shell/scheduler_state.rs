@@ -12,6 +12,13 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 /// How often the heartbeat asks the scheduling core which agents are due.
 pub const HEARTBEAT_INTERVAL: Duration = crate::agent::schedule::HEARTBEAT_INTERVAL;
 
+/// The latest failed model call, for the Last AI error row.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct LastAiError {
+    pub failure: LlmFailure,
+    pub at: Timestamp,
+}
+
 /// Scheduler bookkeeping owned by the root view.
 pub struct SchedulerState {
     /// Global on/off switch (persisted in the settings table).
@@ -24,8 +31,8 @@ pub struct SchedulerState {
     pub tick: u64,
     /// Per-session seed for the spontaneity rolls.
     pub seed: u64,
-    /// The most recent LLM failure, shown in the settings General pane.
-    pub last_error: Option<LlmFailure>,
+    /// The most recent model failure and when it happened (Settings › AI & Models).
+    pub last_error: Option<LastAiError>,
     /// Per engine key: which failure notices were shown, and the backoff after failures.
     pub failures: FailureGates,
     /// The running heartbeat loop; dropping it stops the heartbeat.

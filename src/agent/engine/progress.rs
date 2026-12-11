@@ -1,6 +1,6 @@
 //! Progress replies (D12): an agent the user handed a to-do (`@handle` on an item of their
 //! post) replies to that post with how the item is going. The model is asked for it on top of
-//! the usual reply prompt; without one, a short canned update in the agent's style is posted.
+//! the usual reply prompt; when it fails, nothing is posted.
 
 use super::DialecticEngine;
 use crate::domain::{AuthoredPost, Profile};
@@ -15,10 +15,5 @@ impl DialecticEngine {
              what comes next, or what you need from them. Do not claim it is finished unless it is.",
             author = parent.author.name,
         )
-    }
-
-    /// The offline progress update on `item`.
-    pub(super) fn generate_progress_text(agent: &Profile, item: &str) -> String {
-        super::heuristic::styled(agent, format!("On it: {item}. I will post here as it moves along."))
     }
 }

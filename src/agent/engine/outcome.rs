@@ -3,15 +3,15 @@
 use crate::agent::llm::LlmFailure;
 use crate::domain::Post;
 
-/// A generated reply and, when the LLM could not be used, why the heuristic
-/// fallback text was substituted.
+/// A generated reply, or (when the LLM could not be used) why there is none.
 #[derive(Debug, Clone)]
 pub struct SimulationOutcome {
-    /// The generated post: a reply, or a new top-level post (`reply_to_id` is `None`).
+    /// The generated post: a reply, or a new top-level post (`reply_to_id` is `None`). When
+    /// `llm_error` is set it is only the empty draft naming what was asked: never posted.
     pub reply: Post,
     /// Follow-up posts chained under `reply` (structured thread parts), in order.
     pub thread: Vec<Post>,
-    /// `Some` when the reply text is the offline heuristic fallback.
+    /// `Some` when the model failed: nothing was written.
     pub llm_error: Option<LlmFailure>,
     /// Failure-gate key of the engine that ran (credential, provider or custom URL).
     pub gate_key: String,

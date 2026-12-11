@@ -1,5 +1,5 @@
-//! Frames: an agent asked to fill a slot reads what the tool asks there, and its reply (even
-//! offline) holds that slot.
+//! Frames: an agent asked to fill a slot reads what the tool asks there, and its reply holds that
+//! slot.
 
 use super::kind::JobKind;
 use super::*;

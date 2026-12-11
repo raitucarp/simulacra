@@ -1,6 +1,7 @@
 //! An agent's node whose call failed. A failure is never kept as the node's answer: the node
-//! keeps waiting, shows a danger mark, the word "Failed" and the short reason, and offers
-//! Retry, which asks for that node alone. Failures last for the session only.
+//! keeps waiting (or keeps its earlier answer when a Redo failed), shows a danger mark, the word
+//! "Failed" and the short reason, and offers Retry, which asks for that node alone. Failures
+//! last for the session only.
 
 use super::labels::tr;
 use super::panel::{AlchemyPanel, RunState};
@@ -30,20 +31,25 @@ impl AlchemyPanel {
         }
     }
 
-    /// The request of node `node` and why its call failed, while it still waits for an answer.
+    /// The request of node `node` and why its call failed: while it waits for an answer, or
+    /// when a Redo of its answer failed (the earlier answer is kept).
     pub(super) fn failure(&self, node: &Node) -> Option<(&AiRequest, &str)> {
-        match self.evaluation.state(node.id)? {
-            NodeState::Waiting(request) => self.failed.get(&request.key).map(|reason| (request, reason.as_str())),
-            _ => None,
-        }
+        let request = match self.evaluation.state(node.id)? {
+            NodeState::Waiting(request) => request,
+            NodeState::Ready(_) => self.evaluation.answered.get(&node.id)?,
+            _ => return None,
+        };
+        self.failed.get(&request.key).map(|reason| (request, reason.as_str()))
     }
 
-    /// How many waiting nodes failed their last call.
+    /// How many nodes failed their last call.
     pub(super) fn failed_count(&self) -> usize {
-        self.evaluation.pending().iter().filter(|request| self.failed.contains_key(&request.key)).count()
+        let answered = self.evaluation.answered.values();
+        self.evaluation.pending().into_iter().chain(answered).filter(|request| self.failed.contains_key(&request.key)).count()
     }
 
-    fn retry(&mut self, request: AiRequest, cx: &mut Context<Self>) {
+    /// Asks for `request` alone again (Retry, or Redo of an answer).
+    pub(super) fn retry(&mut self, request: AiRequest, cx: &mut Context<Self>) {
         let Some(graph) = self.graph.clone() else { return };
         self.failed.remove(&request.key);
         (self.notice, self.run) = (None, RunState::Asking { asked: 1, answered: 0 });

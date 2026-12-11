@@ -55,6 +55,9 @@ impl AppView {
                 continue;
             }
             started += 1;
+            if let Some(host) = self.alchemy.as_mut() {
+                host.asked.insert((graph.clone(), request.key.clone())); // U-14: Stop forgets it
+            }
             self.spawn_generation(agent, JobKind::Alchemy { parent: parent.clone(), request }, post.network_id.clone(), window, cx);
         }
         self.alchemy_told(started, notice, cx);

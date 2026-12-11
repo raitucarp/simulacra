@@ -30,7 +30,7 @@ mod posts;
 mod posts_by;
 mod preferences;
 mod entry_state; // S7
-mod forge_autosave;
+mod forge_autosave; mod drafts; // U-02: saved drafts
 mod identities;
 mod profile_create;
 mod profiles;

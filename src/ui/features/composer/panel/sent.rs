@@ -2,6 +2,10 @@
 //! remove the posts and put the thread back as it was written: its editors (or free text),
 //! attachments, look, moment and feeling. A lock password is never kept; the lock row comes
 //! back open and empty.
+//!
+//! The same snapshot is the draft kept in the vault (U-02): it is saved as JSON without its
+//! mode (the place it is kept under says that) and without the lock row, which a kept draft
+//! never has open.
 
 use super::super::modal::ComposerModalMode;
 use super::ComposerModalPanel;
@@ -10,13 +14,15 @@ use crate::domain::media::{FileRef, ImageAttachment};
 use crate::domain::post::{Intensity, Tint};
 use crate::domain::symbols::PostSymbols;
 use gpui_kit::*;
+use serde::{Deserialize, Serialize};
 
 /// The picked emojis, the intensity and the note of a feeling.
 type Feeling = (Vec<String>, Intensity, String);
 
 /// The composer as it stood when its thread was submitted.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ComposerDraft {
+    #[serde(skip)]
     mode: ComposerModalMode,
     texts: Vec<String>,
     free: bool,
@@ -25,6 +31,7 @@ pub struct ComposerDraft {
     files: Vec<FileRef>,
     look: (Option<Tint>, PostSymbols),
     schedule: Option<String>,
+    #[serde(skip)]
     locked: bool,
     feeling: Option<Feeling>,
 }
@@ -63,7 +70,7 @@ impl ComposerModalPanel {
         true
     }
 
-    fn restore_thread(&mut self, draft: &ComposerDraft, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn restore_thread(&mut self, draft: &ComposerDraft, window: &mut Window, cx: &mut Context<Self>) {
         self.free.on = draft.free;
         self.replace_draft(0, draft.texts.clone(), window, cx);
         self.prefill_attachments(Attachments::new(draft.link.clone(), draft.images.clone()).with_files(draft.files.clone()), window, cx);
@@ -97,5 +104,24 @@ impl ComposerModalPanel {
         self.error = None;
         self.focus_open(window, cx);
         cx.notify();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ComposerDraft, ComposerModalMode};
+    use crate::domain::post::{Intensity, Tint};
+
+    #[test]
+    fn a_kept_draft_carries_neither_its_mode_nor_the_lock() {
+        let reply = crate::domain::Post::create("p1", "net", "user_main", "the parent").expect("post");
+        let mode = ComposerModalMode::Reply(Box::new(crate::domain::AuthoredPost::new(reply, crate::domain::Profile::new_primary("user_main", "Sam", "@sam"))));
+        let feeling = Some((vec!["🌱".to_string()], Intensity::new(3), "a note".to_string()));
+        let look = (Some(Tint::Mint), Default::default());
+        let draft = ComposerDraft { mode, texts: vec!["one".into(), "two".into()], free: false, link: Some("https://example.org".into()), images: Vec::new(), files: Vec::new(), look, schedule: Some("tomorrow 9:00".into()), locked: true, feeling };
+        let json = serde_json::to_value(&draft).expect("json");
+        assert!(json.get("mode").is_none() && json.get("locked").is_none(), "the place says the mode; a kept draft is never locked");
+        let back: ComposerDraft = serde_json::from_value(json).expect("reads back");
+        assert_eq!(back, ComposerDraft { mode: ComposerModalMode::NewThread, locked: false, ..draft });
     }
 }

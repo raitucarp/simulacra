@@ -4,7 +4,7 @@
 
 use super::ComposerModalPanel;
 use crate::domain::post::Tint;
-use crate::ui::feedback::{request_dismiss, DiscardPrompt, DismissFn};
+use crate::ui::feedback::{request_dismiss, request_dismiss_or_keep, DiscardPrompt, DismissFn, KeepChoice};
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -53,12 +53,22 @@ impl ComposerModalPanel {
             return self.close(window, cx); // closed here: the panel is already being updated
         }
         let title = if self.is_editing() { t!("composer.discard.title_edit") } else { t!("composer.discard.title") }.to_string();
-        let prompt = DiscardPrompt { title, description: t!("composer.discard.desc").to_string(), discard: t!("composer.discard.ok").to_string(), keep: t!("composer.discard.keep").to_string() };
+        let can_keep = self.can_keep_draft(); // U-02: "Save draft" keeps it for next time
+        let description = if can_keep { t!("composer.discard.desc_save") } else { t!("composer.discard.desc") }.to_string();
+        let prompt = DiscardPrompt { title, description, discard: t!("composer.discard.ok").to_string(), keep: t!("composer.discard.keep").to_string() };
+        let (close, keep) = (self.closer(false, cx), self.closer(true, cx));
+        match can_keep {
+            true => request_dismiss_or_keep(prompt, KeepChoice { label: t!("composer.discard.save").to_string(), on_keep: keep }, close, window, cx),
+            false => request_dismiss(true, prompt, close, window, cx),
+        }
+    }
+
+    /// Closes the window from a dialog's answer, keeping its draft when `keep`.
+    fn closer(&self, keep: bool, cx: &mut Context<Self>) -> DismissFn {
         let panel = cx.entity().downgrade();
-        let close: DismissFn = Rc::new(move |window, cx| {
-            let _ = panel.update(cx, |panel, cx| panel.close(window, cx));
-        });
-        request_dismiss(true, prompt, close, window, cx);
+        Rc::new(move |window, cx| {
+            let _ = panel.update(cx, |panel, cx| panel.close_keeping(keep, window, cx));
+        })
     }
 
     /// A click on the scrim closes an untouched composer and is ignored once there is work in it.

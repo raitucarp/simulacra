@@ -29,16 +29,25 @@ impl ComposerModalPanel {
             show(ToastKind::Notice, Notification::warning(t!("composer.busy").to_string()), window, cx);
             return false;
         }
+        self.settle_draft(false, cx); // an untouched window held nothing to keep
         self.mode = mode;
         self.is_open = true;
         self.clear(window, cx);
         self.focus_draft(0, window, cx);
+        cx.emit(super::ComposerModalEvent::Draft(super::DraftNote::Opened(self.draft_place()))); // U-02: a kept draft is offered back
         cx.notify();
         true
     }
 
-    /// Closes the modal and clears its drafts.
+    /// Closes the modal and clears its drafts, forgetting the kept draft (U-02: it was posted,
+    /// discarded, or held nothing).
     pub fn close(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.close_keeping(false, window, cx);
+    }
+
+    /// Closes the modal; with `keep` ("Save draft") its thread stays kept for next time.
+    pub(super) fn close_keeping(&mut self, keep: bool, window: &mut Window, cx: &mut Context<Self>) {
+        self.settle_draft(keep, cx);
         self.is_open = false;
         self.clear(window, cx);
         cx.notify();

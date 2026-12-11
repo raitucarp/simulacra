@@ -36,6 +36,9 @@ impl JournalHost {
         let book = state.db.as_ref().and_then(|db| db.load_journal_book().map_err(|err| eprintln!("simulacra: journal not loaded: {err}")).ok()).unwrap_or_default();
         let theme = state.theme_tokens.clone();
         let panel = cx.new(|cx| JournalPanel::new(JournalData::empty(journal_today()), theme, window, cx));
+        if let Some((draft, at)) = AppView::kept_journal_draft(state) {
+            panel.update(cx, |panel, cx| panel.offer_restore(draft, at, cx)); // U-02: what was being written when the app last closed
+        }
         let subscription = cx.subscribe_in(&panel, window, AppView::handle_journal_event);
         (Self { panel, book, version: 0, stamp: None, focus_mode: false }, subscription)
     }

@@ -62,6 +62,8 @@ setting_keys! {
     ThemeLightPalette => "theme.light_palette_id",
     /// In-progress Agent Forge draft (JSON from `AgentDraft::to_autosave`).
     ForgeAutosave => "forge.autosave",
+    /// U-02: JSON of the saved drafts, one per place they were written (`domain::drafts`).
+    SavedDrafts => "drafts.saved",
     /// Whether Mnemo the guide owl is hidden in the Agent Forge (`true` / `false`).
     ForgeHideGuide => "forge.hide_guide",
     /// Whether the first-run welcome was completed or skipped (`true` / `false`).

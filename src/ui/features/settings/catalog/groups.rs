@@ -44,7 +44,7 @@ const APPEARANCE: &[SettingsGroup] = &[
 ];
 const WRITING: &[SettingsGroup] = &[
     group("posts", &[Field(F::Writing(Wrt::PostLengthLimit)), Field(F::Writing(Wrt::AutoArchive)), Field(F::Writing(Wrt::SymbolShorthand)), Field(F::Writing(Wrt::FeelingCheckins))]),
-    group("drafts", &[Field(F::Writing(Wrt::AtomicHints)), Field(F::Writing(Wrt::ReadabilityMeter))]),
+    group("drafts", &[Field(F::Writing(Wrt::AutosaveSeconds)), Field(F::Writing(Wrt::AtomicHints)), Field(F::Writing(Wrt::ReadabilityMeter))]), // U-02: autosave is real now
     group("feed", &[Field(F::Writing(Wrt::FeedBudget))]), // N4
     group("versions", &[Field(F::Writing(Wrt::ImmutablePosts)), Field(F::Writing(Wrt::AgentRevisions))]), // immutable posts
 ];

@@ -60,7 +60,7 @@ impl AppView {
             Self::observe_own_changes(cx), Self::observe_window_width(window, cx), Self::refocus_on_focus_loss(window, cx),
             cx.observe_window_appearance(window, |this, window, cx| this.follow_system_appearance(window, cx)),
         ];
-        subscriptions.extend(settings_subscriptions.into_iter().chain(journey_subscriptions).chain(import_subscriptions).chain(review_subscriptions).chain(arena_subscriptions));
+        subscriptions.extend(settings_subscriptions.into_iter().chain(journey_subscriptions).chain(import_subscriptions).chain(review_subscriptions).chain(arena_subscriptions).chain(Self::keep_drafts_on_exit(cx))); // U-02: drafts kept on exit
         let llm_inputs = LlmInputs::new(&state, window, cx);
         let (lab, onboarding, data, reactions, symbols) = (LabState::new(&state), state.should_offer_onboarding(), DataHost::new(&state, window, cx), super::reactions_host::ReactionsHost::new(&state, window, cx), super::symbols_host::SymbolsHost::new(&state, &composer_modal, cx)); // sb F2: data; epic R: reactions; epic S: symbols
         let scheduler = SchedulerState::new(state.scheduler_enabled(), state.preferences().agents.max_concurrent as usize);

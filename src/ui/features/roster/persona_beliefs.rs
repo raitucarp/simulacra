@@ -58,7 +58,7 @@ fn row(credence: &PersonaCredence, on_open: &OpenPostCallback, theme: &ThemeToke
         .cursor_pointer()
         .hover(move |row| row.bg(hover))
         .on_click(move |_, window, cx| on_open(id.clone(), window, cx))
-        .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::MEDIUM).text_color(theme.accent_user).child(credence.summary.clone()))
+        .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::MEDIUM).text_color(theme.accent_user_text).child(credence.summary.clone()))
         .child(div().truncate().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(credence.excerpt.clone()))
 }
 

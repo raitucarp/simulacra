@@ -10,9 +10,10 @@
 pub mod geometry;
 mod paint;
 
-use super::super::labels::{role_colour, role_label, standing_colour};
+use super::super::labels::{role_colour, role_label, standing_colour, standing_icon};
 use crate::domain::thinking::argument::{NodeRole, Standing};
 use crate::theme::ThemeTokens;
+use gpui_kit::component::Icon;
 use geometry::{chip_origin, Frame};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
@@ -67,7 +68,9 @@ impl ArgumentCanvas {
             .items_center()
             .gap(theme.spacing_xs)
             .child(div().flex_none().size(theme.insights_swatch_size).rounded(theme.radius_full).bg(role_colour(chip.role, theme)))
-            .child(div().min_w_0().truncate().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_secondary).child(role_label(chip.role)));
+            .child(div().min_w_0().truncate().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_secondary).child(role_label(chip.role)))
+            .child(div().flex_1())
+            .child(Icon::new(standing_icon(chip.standing)).flex_none().size(theme.icon_size_xs).text_color(ring));
         div()
             .id(ElementId::NamedInteger(self.id.clone(), index as u64))
             .absolute()

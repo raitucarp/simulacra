@@ -124,7 +124,7 @@ impl ArgumentPanel {
         match &self.status {
             ExtractStatus::Idle | ExtractStatus::Done { dropped: 0 } => None,
             ExtractStatus::Running => Some(self.hint_line(tr("thinking.argument.running"))),
-            ExtractStatus::Failed(reason) => Some(self.hint_line(reason.clone()).text_color(self.theme.accent_danger)),
+            ExtractStatus::Failed(reason) => Some(self.hint_line(reason.clone()).text_color(self.theme.accent_danger_text)),
             ExtractStatus::Done { dropped } => Some(self.hint_line(t!("thinking.argument.dropped", count = dropped).to_string())),
         }
     }

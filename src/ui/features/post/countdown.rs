@@ -32,7 +32,7 @@ pub(crate) fn render_countdown_chip(post: &Post, theme: &ThemeTokens) -> Option<
         .items_center()
         .gap(theme.spacing_2xs)
         .text_size(theme.font_size_2xs)
-        .text_color(theme.accent_danger)
+        .text_color(theme.accent_danger_text)
         .child(Icon::new(LucideIcon::Timer).size(theme.icon_size_xs))
         .child(t!("data.auto_delete.chip", left = left).to_string())
         .tooltip(|window, cx| Tooltip::new(t!("data.auto_delete.chip_tooltip").to_string()).build(window, cx));

@@ -31,7 +31,7 @@ pub(super) fn render_contact_row(
     let (prof_id, on_select) = (prof.id.clone(), callbacks.select.clone());
     let row_id = format!("{}-{}-{}", ROW_ID_PREFIX, idx, prof.id);
     let menu = super::profile_menu::profile_menu_spec(prof, callbacks);
-    let row = selectable_row(row_id, state.selected, theme.accent_brand, theme)
+    let row = selectable_row(row_id, state.selected, theme)
         .pressable(theme, prof.name.clone(), std::rc::Rc::new(move |w, cx| on_select(prof_id.clone(), w, cx)))
         .aria_selected(state.selected)
         .flex()

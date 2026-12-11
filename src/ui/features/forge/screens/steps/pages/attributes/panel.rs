@@ -50,7 +50,7 @@ impl PersonalityPanel {
         let color = if over.is_some() { theme.warning } else { theme.accent_brand };
         let line = match (balanced, over) {
             (false, _) => muted(tr(FREE_KEY), theme),
-            (true, Some(over)) => muted(tr_count(OVER_KEY, usize::from(over), &[]), theme).text_color(theme.warning),
+            (true, Some(over)) => muted(tr_count(OVER_KEY, usize::from(over), &[]), theme).text_color(theme.warning_text),
             (true, None) => {
                 let args = [(ARG_LEFT, meter.remaining().to_string()), (ARG_TOTAL, meter.budget.to_string())];
                 muted(tr_with(POINTS_KEY, &args), theme)

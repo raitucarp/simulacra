@@ -21,7 +21,7 @@ fn render_title(theme: &ThemeTokens) -> Div {
         .flex()
         .items_center()
         .gap(theme.spacing_sm)
-        .child(div().w(theme.icon_size_2xl).h(theme.icon_size_2xl).text_color(theme.accent_alt).child(Icon::new(LucideIcon::Library)))
+        .child(div().w(theme.icon_size_2xl).h(theme.icon_size_2xl).text_color(theme.warning_text).child(Icon::new(LucideIcon::Library)))
         .child(
             div()
                 .text_size(theme.font_size_label)

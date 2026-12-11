@@ -57,7 +57,7 @@ impl ReviewPanel {
                 .gap(theme.inline_gap)
                 .cursor_pointer()
                 .on_click(cx.listener(move |this, _, _, cx| this.toggle_gap(index, cx)))
-                .child(Icon::new(icon).size(theme.icon_size_sm).text_color(if ticked { theme.accent_success } else { theme.text_muted }))
+                .child(Icon::new(icon).size(theme.icon_size_sm).text_color(if ticked { theme.accent_success_text } else { theme.text_muted }))
                 .child(div().flex_1().min_w_0().text_size(theme.font_size_sm).text_color(theme.text_primary).child(question.clone()))
         }).collect::<Vec<_>>();
         let ticked = (0..questions.len()).filter(|i| !self.learning.tutor_unticked.contains(i)).count();

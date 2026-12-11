@@ -54,7 +54,7 @@ impl JournalPanel {
             .child(control_row(theme).child(div().w(theme.journal_row_label_width).child(line_field(&self.fields.capsule_until, theme))).child(caption(tr("journal.capsule.until_label"), theme)))
             .children(opens)
             .children(attached)
-            .children(problem.map(|text| caption(text, theme).text_color(theme.accent_danger)))
+            .children(problem.map(|text| caption(text, theme).text_color(theme.accent_danger_text)))
             .child(control_row(theme).child(seal).child(attach).child(cancel))
     }
 

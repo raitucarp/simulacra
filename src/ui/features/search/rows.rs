@@ -20,7 +20,7 @@ fn byline(row: &SearchRow, theme: &ThemeTokens) -> Div {
 }
 
 fn passage(row: &SearchRow, theme: &ThemeTokens) -> Div {
-    let style = HighlightStyle { color: Some(theme.accent_brand.into()), font_weight: Some(FontWeight::SEMIBOLD), ..Default::default() };
+    let style = HighlightStyle { color: Some(theme.accent_brand_text.into()), font_weight: Some(FontWeight::SEMIBOLD), ..Default::default() };
     let highlights = row.snippet.highlights.iter().cloned().map(move |range| (range, style));
     div().text_size(theme.font_size_sm).text_color(theme.text_secondary).child(StyledText::new(row.snippet.text.clone()).with_highlights(highlights))
 }

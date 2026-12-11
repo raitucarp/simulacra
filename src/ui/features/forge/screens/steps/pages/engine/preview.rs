@@ -56,7 +56,7 @@ impl ForgeView {
         let reset = Button::new(engine_id("sample-reset")).ghost().xsmall().icon(LucideIcon::RefreshCw).label(tr(RESET_KEY)).on_click(move |_, w, cx| reset(w, cx));
         let rendered = match preview(structured, &sample) {
             Ok(draft) => Some(self.sample_post(&draft)),
-            Err(PreviewError::NothingToPost) => Some(muted(tr(NOTHING_KEY), theme).text_color(theme.warning)),
+            Err(PreviewError::NothingToPost) => Some(muted(tr(NOTHING_KEY), theme).text_color(theme.warning_text)),
             Err(PreviewError::InvalidJson(_)) => None,
         };
         let caption = div().flex().items_center().justify_between().child(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(tr(SAMPLE_KEY))).child(reset);

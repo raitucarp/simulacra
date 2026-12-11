@@ -77,7 +77,7 @@ impl VaultPanel {
                     .items_center()
                     .gap(theme.inline_gap)
                     .text_size(theme.font_size_2xs)
-                    .text_color(theme.accent_success)
+                    .text_color(theme.accent_success_text)
                     .child(Icon::new(LucideIcon::Check).size(theme.icon_size_xs))
                     .child(crate::ui::features::vault::text::status_label(ReadingStatus::Read))
                     .into_any_element(),

@@ -54,7 +54,7 @@ pub(super) fn modifiers_tab(view: &StudioView) -> Div {
 /// "Kept live": the stack re-applies whenever the text changes.
 fn live_note(view: &StudioView) -> Div {
     let theme = &view.theme;
-    let icon = Icon::new(LucideIcon::RefreshCw).size(theme.icon_size_xs).text_color(theme.accent_success);
+    let icon = Icon::new(LucideIcon::RefreshCw).size(theme.icon_size_xs).text_color(theme.accent_success_text);
     div().flex().items_center().gap(theme.spacing_3xs).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(icon).child(tr("studio.live"))
 }
 

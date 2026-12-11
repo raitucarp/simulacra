@@ -1,5 +1,6 @@
 //! The category rail: the search box, one keyboard-reachable button per category (with its
-//! match count while searching and a dot on unsaved AI changes) and the privacy footer.
+//! match count while searching, an accent bar on the open one and an "Unsaved" badge on unsaved
+//! AI changes) and the privacy footer.
 //! Up / Down move between categories while the category list has focus (not the search box).
 //! In a compact window the rail shows icons only (with tooltips) and the search box moves to
 //! the content column.
@@ -10,7 +11,7 @@ use super::super::catalog::{hits_in, SearchHit};
 use super::super::consts::{KEY_DOWN, KEY_UP, RAIL_ID, TAB_BUTTON_ID_PREFIX};
 use super::super::props::{SettingsData, SettingsInputs};
 use super::super::tabs::SettingsTab;
-use super::rail_parts::{count_badge, render_footer, search_box, tab_label};
+use super::rail_parts::{active_bar, count_badge, render_footer, search_box, tab_label, unsaved_mark};
 use crate::theme::ThemeTokens;
 use crate::ui::components::KeyboardStop;
 use gpui_kit::component::scroll::ScrollableElement;
@@ -107,6 +108,7 @@ fn tab_button(theme: &ThemeTokens, tab: SettingsTab, look: TabLook, on_select: T
         .rounded(theme.radius_md)
         .border(theme.border_width_hairline)
         .border_color(theme.bg_transparent)
+        .relative()
         .bg(if active { theme.bg_tab_active } else { theme.bg_transparent })
         .hover(move |style| style.bg(hover_bg))
         .cursor_pointer()
@@ -117,8 +119,9 @@ fn tab_button(theme: &ThemeTokens, tab: SettingsTab, look: TabLook, on_select: T
         .when(dim, |button| button.opacity(theme.settings_disabled_opacity))
         .on_click(move |_, window, cx| click(window, cx))
         .keyboard_stop(theme, pick)
-        .child(Icon::new(tab.icon()).size(theme.icon_size_lg).text_color(if active { theme.accent_brand } else { theme.text_muted }))
+        .child(Icon::new(tab.icon()).size(theme.icon_size_lg).text_color(if active { theme.accent_brand_text } else { theme.text_muted }))
         .when(!compact, |button| button.child(tab_label(theme, tab, active)))
-        .when(dirty, |button| button.child(div().size(theme.dot_size_sm).rounded(theme.radius_full).bg(theme.warning)))
+        .when(active, |button| button.child(active_bar(theme)))
+        .when(dirty, |button| button.child(unsaved_mark(theme, compact)))
         .children(count.filter(|count| *count > 0 && !compact).map(|count| count_badge(theme, count)))
 }

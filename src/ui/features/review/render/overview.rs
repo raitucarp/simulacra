@@ -72,7 +72,7 @@ impl ReviewPanel {
                 .cursor_pointer()
                 .hover(|tile| tile.border_color(theme.accent_brand_border))
                 .on_click(cx.listener(move |this, _, _, cx| this.request_quiz(kind, cx)))
-                .child(div().flex().items_center().gap(theme.inline_gap).child(Icon::new(mode_icon(kind)).size(theme.icon_size_sm).text_color(theme.accent_dialectic)).child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(title)))
+                .child(div().flex().items_center().gap(theme.inline_gap).child(Icon::new(mode_icon(kind)).size(theme.icon_size_sm).text_color(theme.accent_dialectic_text)).child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(title)))
                 .child(caption(body, theme))
         });
         surface(theme)

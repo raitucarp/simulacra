@@ -1,5 +1,6 @@
 use super::contrast::{contrast_checks, ContrastGrade};
 use super::filter::{is_visible, matches_query, ModeFilter};
+use crate::theme::color::{contrast_ratio, AA_TEXT_CONTRAST, AA_UI_CONTRAST};
 use crate::theme::derive::derive_default_tokens;
 use crate::theme::{PaletteMode, ThemeRegistry};
 use gpui_kit::rgb;
@@ -35,7 +36,7 @@ fn contrast_grades_follow_wcag_thresholds() {
 fn every_bundled_palette_passes_every_badge() {
     for palette in ThemeRegistry::global().all() {
         let checks = contrast_checks(palette, &derive_default_tokens(palette));
-        assert_eq!(checks.len(), 7, "fg & fg_muted on three surfaces + accent label");
+        assert_eq!(checks.len(), 12, "eight text colors, two button labels, the field outline and the focus ring");
         for check in checks {
             assert_ne!(check.grade, ContrastGrade::Fail, "{}: {} on {}", palette.id, check.fg_role, check.bg_role);
         }
@@ -43,9 +44,23 @@ fn every_bundled_palette_passes_every_badge() {
 }
 
 #[test]
-fn a_bad_custom_color_fails_its_badge() {
+fn a_bad_custom_color_is_graded_as_drawn_and_marked_adjusted() {
     let mut palette = ThemeRegistry::global().default_palette().clone();
     palette.colors.fg_muted = rgb(0x202020);
-    let checks = contrast_checks(&palette, &derive_default_tokens(&palette));
-    assert!(checks.iter().any(|c| c.fg_role == "appearance.role_fg_muted" && c.grade == ContrastGrade::Fail));
+    let tokens = derive_default_tokens(&palette);
+    let checks = contrast_checks(&palette, &tokens);
+    let muted = checks.iter().find(|c| c.fg_role == "appearance.role_fg_muted").expect("a muted text check");
+    assert!(muted.adjusted, "the app lifts the muted color, and the checker says so");
+    assert_ne!(muted.grade, ContrastGrade::Fail, "graded as the app draws it, not as picked");
+    let worst = [tokens.bg_app, tokens.bg_card, tokens.bg_elevated].map(|bg| contrast_ratio(tokens.text_muted, bg)).into_iter().fold(f32::INFINITY, f32::min);
+    assert_eq!(muted.ratio, worst, "the derived token on its worst surface");
+}
+
+#[test]
+fn controls_are_graded_at_ui_contrast() {
+    let palette = ThemeRegistry::global().default_palette();
+    let checks = contrast_checks(palette, &derive_default_tokens(palette));
+    let border = checks.iter().find(|c| c.fg_role == "appearance.role_border_control").expect("a field outline check");
+    assert!(border.ratio >= AA_UI_CONTRAST && border.ratio < AA_TEXT_CONTRAST, "held to 3:1, just past it: {}", border.ratio);
+    assert_eq!(border.grade, ContrastGrade::Aa, "a 3:1 outline passes, though it would fail as text");
 }

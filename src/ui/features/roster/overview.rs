@@ -32,7 +32,7 @@ fn identity(profile: &Profile, active_persona: bool, theme: &ThemeTokens) -> Div
         .cloned()
         .collect();
     let active = active_persona.then(|| {
-        let colors = BadgeColors::new(theme.accent_success, theme.accent_success_subtle, theme.accent_success_border);
+        let colors = BadgeColors::new(theme.accent_success_text, theme.accent_success_subtle, theme.accent_success_border);
         meta_badge(&t!("lab.active_persona_badge"), colors, theme)
     });
     let text = div()

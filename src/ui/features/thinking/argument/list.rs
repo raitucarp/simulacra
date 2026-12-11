@@ -2,7 +2,7 @@
 //! drag a row by its handle onto another to move it there (the order sets the canvas
 //! order within each tier); click a row to edit it.
 
-use super::super::labels::{role_colour, role_label, standing_colour, tr};
+use super::super::labels::{role_colour, role_label, standing_colour, standing_icon, tr};
 use super::{ArgumentEvent, ArgumentPanel, ArgumentThread};
 use crate::domain::thinking::argument::{ArgNode, Standing};
 use crate::theme::ThemeTokens;
@@ -58,7 +58,7 @@ impl ArgumentPanel {
         let handle = div().flex_none().text_color(theme.text_muted).cursor_grab().child(Icon::new(LucideIcon::GripVertical).size(theme.icon_size_xs));
         let role = div().flex_none().w(theme.thinking_handle_width).flex().items_center().gap(theme.spacing_xs).child(div().flex_none().size(theme.insights_swatch_size).rounded(theme.radius_full).bg(role_colour(node.role, theme))).child(div().truncate().text_color(theme.text_muted).child(role_label(node.role)));
         let cited = source.map(|at| self.source_link(index, at, node, cx));
-        let mark = div().flex_none().size(theme.insights_swatch_size).rounded(theme.radius_full).border(theme.border_width_threadline).border_color(standing_colour(standing, theme));
+        let mark = Icon::new(standing_icon(standing)).flex_none().size(theme.icon_size_xs).text_color(standing_colour(standing, theme));
         div()
             .id(ElementId::NamedInteger(ROW_ID.into(), index as u64))
             .w_full()

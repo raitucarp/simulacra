@@ -15,8 +15,8 @@ use gpui_kit::*;
 
 fn standing_colors(standing: Standing, theme: &ThemeTokens) -> BadgeColors {
     match standing {
-        Standing::Accepted => BadgeColors::new(theme.accent_success, theme.accent_success_subtle, theme.accent_success_border),
-        Standing::Undecided => BadgeColors::new(theme.accent_dialectic, theme.accent_dialectic_subtle, theme.accent_dialectic_border),
+        Standing::Accepted => BadgeColors::new(theme.accent_success_text, theme.accent_success_subtle, theme.accent_success_border),
+        Standing::Undecided => BadgeColors::new(theme.accent_dialectic_text, theme.accent_dialectic_subtle, theme.accent_dialectic_border),
         Standing::Rejected => BadgeColors::new(theme.text_muted, theme.bg_elevated, theme.border_subtle),
     }
 }

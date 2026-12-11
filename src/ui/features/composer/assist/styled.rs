@@ -33,12 +33,12 @@ fn display(text: &str, labels: &HashMap<String, String>) -> (String, Vec<(Range<
     (out, marks)
 }
 
-/// `text` with its tokens styled: links in the user accent, mentions and tags in the agent
-/// accent, as the editor shows them.
+/// `text` with its tokens styled as the editor shows them: links in the link colour, mentions in
+/// the agent colour, tags in the tag colour.
 pub fn styled_tokens(text: &str, labels: &HashMap<String, String>, theme: &ThemeTokens) -> StyledText {
     let (shown, marks) = display(text, labels);
     let style = |kind| HighlightStyle {
-        color: Some(if kind == TriggerKind::Link { theme.accent_user } else { theme.accent_agent }.into()),
+        color: Some(match kind { TriggerKind::Link => theme.link_text, TriggerKind::Mention => theme.accent_agent_text, TriggerKind::Hashtag => theme.tag_text }.into()),
         font_weight: Some(FontWeight::MEDIUM),
         ..HighlightStyle::default()
     };

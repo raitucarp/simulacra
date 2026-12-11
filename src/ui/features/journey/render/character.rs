@@ -44,7 +44,7 @@ impl JourneyPanel {
         let theme = &self.theme;
         let (state, level) = (&self.data.state, self.data.state.level);
         let name = div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_lg).font_weight(FontWeight::BOLD).text_color(theme.text_primary).child(self.data.name.clone());
-        let title = div().text_size(theme.font_size_sm).text_color(theme.accent_brand).child(class_title(self.data.class, level.level));
+        let title = div().text_size(theme.font_size_sm).text_color(theme.accent_brand_text).child(class_title(self.data.class, level.level));
         let who = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_2xs).child(name).child(title).child(caption(class_name(self.data.class), theme));
         let top = div()
             .w_full()

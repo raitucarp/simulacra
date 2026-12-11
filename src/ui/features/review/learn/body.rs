@@ -51,7 +51,7 @@ impl LearnSheet {
             (LearnSource::Document { title, .. }, Some(passage)) => Some(render_passage_face(title, passage.locator.as_ref(), &passage.text, theme)),
             (LearnSource::Document { .. }, None) => None,
         };
-        let problem = self.problem.map(|problem| div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(tr(problem.message_key())));
+        let problem = self.problem.map(|problem| div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(tr(problem.message_key())));
         let (side, tip) = (self.side.key(), if matches!(source, LearnSource::Document { .. }) { "tip_passage" } else { "tip" });
         div()
             .flex()

@@ -46,7 +46,7 @@ fn body(view: &StudioView) -> AnyElement {
 /// The panel, docked on the right edge of its parent.
 pub fn render_text_studio(view: &StudioView) -> impl IntoElement {
     let theme = &view.theme;
-    let problem = view.problem.clone().map(|text| div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(text));
+    let problem = view.problem.clone().map(|text| div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(text));
     let scroll = div().id(dev_ids::STUDIO_SCROLL).flex_1().min_h_0().overflow_y_scroll().flex().flex_col().gap(theme.stack_gap).children(problem).child(body(view));
     let panel = div()
         .id(dev_ids::STUDIO)

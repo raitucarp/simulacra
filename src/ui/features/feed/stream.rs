@@ -111,7 +111,7 @@ impl RowSource {
 /// The card open in the inspector: the elevated surface plus an accent bar down its leading
 /// edge, so the mark does not rest on colour alone.
 fn mark_inspected(card: AnyElement, theme: &ThemeTokens) -> AnyElement {
-    let bar = div().absolute().top_0().bottom_0().left_0().w(theme.nav_active_bar_width).bg(theme.accent_brand);
+    let bar = div().absolute().top_0().bottom_0().left_0().w(theme.nav_active_bar_width).bg(theme.border_selected);
     div().relative().w_full().child(card).child(bar).into_any_element()
 }
 

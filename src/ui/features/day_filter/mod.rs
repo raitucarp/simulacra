@@ -91,7 +91,7 @@ pub fn filter_chip(id: &'static str, icon: LucideIcon, label: String, clear: imp
         .font_family(theme.font_family_ui.clone())
         .text_size(theme.font_size_xs)
         .text_color(theme.text_primary)
-        .child(div().w(theme.icon_size_sm).h(theme.icon_size_sm).text_color(theme.accent_success).child(Icon::new(icon)))
+        .child(div().w(theme.icon_size_sm).h(theme.icon_size_sm).text_color(theme.accent_success_text).child(Icon::new(icon)))
         .child(label)
         .child(clear)
 }

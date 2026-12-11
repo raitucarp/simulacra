@@ -51,7 +51,7 @@ impl JournalPanel {
             .flex()
             .items_start()
             .gap(theme.inline_gap)
-            .child(Icon::new(LucideIcon::Lock).size(theme.icon_size_xs).text_color(theme.accent_success))
+            .child(Icon::new(LucideIcon::Lock).size(theme.icon_size_xs).text_color(theme.accent_success_text))
             .child(caption(tr("journal.privacy_note"), theme).flex_1().min_w_0())
     }
 

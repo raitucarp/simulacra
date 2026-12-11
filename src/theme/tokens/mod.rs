@@ -18,11 +18,11 @@ theme_tokens! {
         bg_code, // Inline code and code block fill in post bodies
         code_keyword, code_type, code_string, code_number, code_comment, // Syntax colors of code blocks, readable on `bg_code`
         spoiler_fill, spoiler_revealed_bg, // Hidden spoiler fill (also its text color, so the text keeps its size unseen) and the faint tint of a revealed one
-        border, border_subtle, border_strong, border_focus, // Border Colors
-        focus_ring, // Keyboard focus ring (focus-visible outline of custom controls and kit widgets)
+        border, border_subtle, border_strong, border_selected, // Border Colors; `border_selected` outlines or marks a selected item at 3:1 on every surface
+        focus_ring, border_control, selected_bg, // Keyboard focus ring (focus-visible outline of custom controls and kit widgets) and the outline of fields, checkboxes and toggles, both at 3:1; the brand tint of a selected row, chip or tab, kept light enough for every text color
         text_primary, text_secondary, text_muted, // Text & Content Colors
-        link_text, // L1: web addresses in post bodies, readable on every surface
-        accent_brand_text, // The brand accent as text or icon: readable on every surface, selected (brand-tinted) ones included
+        link_text, tag_text, // Everything you can follow (web addresses, wikilinks, kit links) in one color, and hashtags in their own; both readable on every surface, hovered and selected ones included
+        accent_brand_text, accent_user_text, accent_agent_text, accent_dialectic_text, accent_success_text, accent_danger_text, warning_text, // Accents as text: each nudged until it reads at 4.5:1 on every surface, hovered and selected ones included (raw accents stay for fills, borders and icons)
         accent_user, accent_alt, accent_agent, accent_brand, accent_dialectic, accent_success, // Accents & Semantic Indicators
         accent_danger, warning, info, selection,
         accent_brand_fill, accent_danger_fill, on_accent, on_danger, on_overlay, // Brand and danger button fills (the accents nudged until their labels read at 4.5:1), the labels on them, and the foreground on scrims
@@ -131,8 +131,8 @@ theme_tokens! {
         graph_dim_opacity, graph_curve_bend,
         // Splash: shortest time on screen, fade, longest avatar warm-up (ms); mini graph width/height
         splash_min_duration_ms, splash_fade_duration_ms, splash_warm_up_limit_ms, graph_mini_aspect,
-        // Forge disabled option cards and stage backdrop art; feed failed tools; settings rows switched off
-        forge_disabled_opacity, forge_backdrop_opacity, post_failed_tool_opacity, settings_disabled_opacity,
+        // Forge disabled option cards and stage backdrop art; settings rows switched off
+        forge_disabled_opacity, forge_backdrop_opacity, settings_disabled_opacity,
         line_height_reading, vault_muted_opacity, // sb B1: reader leading, read-state dimming
         symbol_glyph_scale, // epic S: a library icon's share of its symbol disc
         journey_locked_opacity, journey_celebration_ms, journey_bar_ms, // WS4: a locked badge, the celebration and the experience bar (ms)

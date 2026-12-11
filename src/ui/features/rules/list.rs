@@ -55,7 +55,7 @@ fn rule_card(row: &RuleRow, collections: &[(CollectionId, String)], on_event: &R
     let status = super::rule_runs::runs_toggle(row, status_line(row), on_event, theme);
     let edit = send(on_event, RulesEvent::Edit(row.id.clone()));
     let edit = Button::new(SharedString::from(format!("rule-edit-{}", row.id))).ghost().small().icon(LucideIcon::Pencil.icon()).named(t!("a11y.edit").to_string()).on_click(move |_, window, cx| edit(window, cx));
-    let top = div().flex().items_start().gap(theme.control_gap).child(div().pt(theme.spacing_3xs).child(gpui_kit::component::Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_brand))).child(sentence).child(edit).child(switch);
+    let top = div().flex().items_start().gap(theme.control_gap).child(div().pt(theme.spacing_3xs).child(gpui_kit::component::Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_brand_text))).child(sentence).child(edit).child(switch);
     let body = div().flex().flex_col().gap(theme.spacing_3xs).child(top).children(watched).child(status).children(super::rule_runs::render_rule_runs(row, on_event, theme));
     let menu = super::rule_menu::rule_menu(row, collections, on_event);
     let edge = if row.shown { theme.accent_brand } else { theme.border_subtle };

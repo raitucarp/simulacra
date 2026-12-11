@@ -51,7 +51,7 @@ impl AlchemyPanel {
         let asking = matches!(self.run, RunState::Asking { asked, answered } if answered < asked);
         let ask = Button::new(dev_ids::ALCHEMY_RUN).outline().small().icon(Icon::new(LucideIcon::Sparkles)).label(t!("alchemy.run.ask", count = waiting).to_string()).disabled(waiting == 0 || asking).on_click(cx.listener(|this, _, _, cx| this.ask_agents(cx)));
         let write = Button::new(dev_ids::ALCHEMY_WRITE).primary().small().icon(Icon::new(LucideIcon::FlaskRound)).label(t!("alchemy.run.write", count = ready).to_string()).disabled(ready == 0).on_click(cx.listener(|this, _, _, cx| this.write_outputs(cx)));
-        let status = self.status().map(|(text, refused)| div().min_w_0().truncate().text_size(theme.font_size_xs).text_color(if refused { theme.warning } else { theme.text_secondary }).child(text));
+        let status = self.status().map(|(text, refused)| div().min_w_0().truncate().text_size(theme.font_size_xs).text_color(if refused { theme.warning_text } else { theme.text_secondary }).child(text));
         let zoom = div()
             .flex()
             .items_center()

@@ -86,7 +86,7 @@ pub fn render_illustration_packs(theme: &ThemeTokens, props: IllustrationPacksPr
     let cards = props.cards.iter().map(|view| HoverLift::new(SharedString::from(format!("{LIFT_ID}-{}", view.id)), card::render(theme, view, &props), theme));
     let mut body = surface(theme).gap(theme.stack_gap).child(muted_note(theme, t!("packs.note").to_string()));
     if let Some(error) = &props.error {
-        body = body.child(div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(error.clone()));
+        body = body.child(div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(error.clone()));
     }
     body = body
         .child(div().flex().flex_wrap().gap(theme.spacing_sm).children(cards))

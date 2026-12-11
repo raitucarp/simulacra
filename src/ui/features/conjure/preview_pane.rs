@@ -31,7 +31,7 @@ pub(super) fn render_preview_pane(inputs: &ConjureInputs<'_>) -> Stateful<Div> {
         ConjureMode::Panel => render_panel(sheet, on_event, theme).into_any_element(),
     };
     let failure = match &sheet.status {
-        ConjureStatus::Failed(message) => Some(div().text_size(theme.font_size_xs).text_color(theme.accent_danger).child(message.clone())),
+        ConjureStatus::Failed(message) => Some(div().text_size(theme.font_size_xs).text_color(theme.accent_danger_text).child(message.clone())),
         _ => None,
     };
     pane.children(offline_note(sheet, theme)).child(preview).children(failure).child(render_tweaks(sheet, inputs.tweak, on_event, theme)).child(actions(sheet, on_event, theme))

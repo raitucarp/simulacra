@@ -54,9 +54,9 @@ pub fn segment_pill(
         .justify_center()
         .gap(theme.spacing_xs)
         .when(active, |s| {
-            s.bg(theme.accent_brand_subtle)
+            s.bg(theme.selected_bg)
                 .border(theme.border_width_hairline)
-                .border_color(theme.accent_brand_border)
+                .border_color(theme.border_selected)
                 .text_color(theme.text_primary)
         })
         .when(!active, |s| s.text_color(theme.text_muted))

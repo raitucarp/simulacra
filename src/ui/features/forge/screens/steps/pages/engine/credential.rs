@@ -80,7 +80,7 @@ fn chip(id: SharedString, (label, detail): (String, String), (selected, focused)
         .hover(move |style| style.bg(hover))
         .when(focused, |chip| chip.shadow(focus_ring_shadow(theme)))
         .on_click(move |_, w, cx| click(w, cx))
-        .child(div().text_color(if selected { theme.accent_brand } else { theme.text_muted }).child(Icon::new(LucideIcon::Lock).size(theme.font_size_sm)))
+        .child(div().text_color(if selected { theme.accent_brand_text } else { theme.text_muted }).child(Icon::new(LucideIcon::Lock).size(theme.font_size_sm)))
         .child(div().flex_1().min_w_0().text_size(theme.font_size_xs).text_color(theme.text_primary).child(label))
         .child(div().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(detail))
 }

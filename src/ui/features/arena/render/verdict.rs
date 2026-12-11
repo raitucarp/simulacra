@@ -49,7 +49,7 @@ impl ArenaPanel {
             .child(block_title(LucideIcon::Trophy, theme.accent_dialectic, tr("arena.verdict.title"), theme))
             .child(caption(t!("arena.verdict.judged_by", judge = judge).to_string(), theme))
             .children(summary)
-            .children((!leading.is_empty()).then(|| div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_dialectic).child(leading)))
+            .children((!leading.is_empty()).then(|| div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_dialectic_text).child(leading)))
             .child(div().w_full().flex().flex_wrap().gap(theme.stack_gap).children(verdict.scores.iter().map(|score| self.render_score(debate, score).flex_1().min_w(theme.arena_score_label_width + theme.arena_score_bar_width + theme.arena_row_label_width))))
     }
 }

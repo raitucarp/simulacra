@@ -83,8 +83,8 @@ impl AlchemyPanel {
             .flex()
             .items_center()
             .gap(scaled(self.theme.spacing_xs))
-            .child(LucideIcon::CircleAlert.icon().size(scaled(self.theme.icon_size_xs)).text_color(self.theme.accent_danger))
-            .child(div().flex_1().font_weight(FontWeight::SEMIBOLD).text_color(self.theme.accent_danger).child(tr("alchemy.node.failed")))
+            .child(LucideIcon::CircleAlert.icon().size(scaled(self.theme.icon_size_xs)).text_color(self.theme.accent_danger_text))
+            .child(div().flex_1().font_weight(FontWeight::SEMIBOLD).text_color(self.theme.accent_danger_text).child(tr("alchemy.node.failed")))
             .children(retry);
         let strip = div()
             .h(scaled(self.theme.alchemy_preview_height))

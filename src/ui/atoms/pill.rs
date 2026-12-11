@@ -30,7 +30,7 @@ pub fn render_obsidian_pill(target_id: &str, live: bool, theme: &ThemeTokens) ->
         .font_family(theme.font_family_ui.clone())
         .text_size(theme.font_size_xs)
         .font_weight(gpui_kit::FontWeight::MEDIUM)
-        .text_color(if live { theme.accent_user } else { theme.text_muted })
+        .text_color(if live { theme.link_text } else { theme.text_muted })
         .when(live, |pill| pill.cursor_pointer().hover(move |s| s.bg(hover_bg)))
         .child(Icon::new(LucideIcon::Link2).size(theme.font_size_xs))
         .child(target_id.trim().to_string())
@@ -48,7 +48,7 @@ pub fn render_hashtag_span(tag: &str, live: bool, theme: &ThemeTokens) -> impl I
         .text_size(theme.font_size_md)
         .line_height(gpui_kit::relative(theme.line_height_body))
         .font_weight(gpui_kit::FontWeight::MEDIUM)
-        .text_color(theme.accent_agent)
+        .text_color(theme.tag_text) // U-31: tags in their own colour, not the agent identity colour
         .when(live, |span| span.cursor_pointer().hover(move |s| s.bg(hover_bg)))
         .child(format!("{HASHTAG_PREFIX}{clean_tag}"))
 }

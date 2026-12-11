@@ -27,7 +27,7 @@ impl ArenaPanel {
             .min_w_0()
             .child(div().truncate().text_size(theme.font_size_sm).text_color(theme.text_primary).child(title))
             .child(caption(meta, theme));
-        selectable_row(id, selected, theme.accent_brand_border, theme).on_click(move |_, window, cx| on_click(window, cx)).child(body)
+        selectable_row(id, selected, theme).on_click(move |_, window, cx| on_click(window, cx)).child(body)
     }
 
     /// A titled list of `rows`, or `empty` said when there are none.

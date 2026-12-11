@@ -1,10 +1,11 @@
 use super::*;
-use crate::theme::color::{composite, contrast_ratio, relative_luminance, AA_TEXT_CONTRAST, WHITE};
+use crate::theme::color::{composite, contrast_ratio, min_contrast, relative_luminance, AA_TEXT_CONTRAST, AA_UI_CONTRAST, WHITE};
 use crate::theme::palette::PaletteMode;
 use crate::theme::registry::{ThemeRegistry, DEFAULT_PALETTE_ID};
 use gpui_kit::{px, rgb, rgba, Rgba};
 
-/// Largest per-channel drift (0–1) tolerated against the pre-palette Simulacra Midnight look.
+/// Largest per-channel drift (0–1) tolerated against the Simulacra Midnight look (OLED-black page,
+/// lifted cards and raised surfaces since U-34).
 const LEGACY_TOLERANCE: f32 = 16.0 / 255.0;
 
 fn palette(id: &str) -> &'static crate::theme::ThemePalette {
@@ -20,18 +21,18 @@ fn assert_close(name: &str, actual: Rgba, expected: Rgba) {
 }
 
 #[test]
-fn simulacra_midnight_matches_the_legacy_look() {
+fn simulacra_midnight_keeps_its_look() {
     let t = derive_default_tokens(palette(DEFAULT_PALETTE_ID));
     let legacy = [
-        ("bg_app", t.bg_app, rgb(0x000000)), ("bg_card", t.bg_card, rgb(0x08080a)),
-        ("bg_elevated", t.bg_elevated, rgb(0x111115)), ("bg_feed_post", t.bg_feed_post, rgb(0x000000)),
-        ("border", t.border, rgb(0x1e1e22)), ("border_subtle", t.border_subtle, rgb(0x18181b)),
-        ("border_strong", t.border_strong, rgb(0x27272a)), ("border_focus", t.border_focus, rgb(0x8b5cf6)),
-        ("text_primary", t.text_primary, rgb(0xf4f4f5)), ("text_secondary", t.text_secondary, rgb(0xa1a1aa)),
-        ("text_muted", t.text_muted, rgb(0x71717a)), ("accent_brand", t.accent_brand, rgb(0x8b5cf6)),
+        ("bg_app", t.bg_app, rgb(0x000000)), ("bg_card", t.bg_card, rgb(0x111114)),
+        ("bg_elevated", t.bg_elevated, rgb(0x19191d)), ("bg_feed_post", t.bg_feed_post, rgb(0x000000)),
+        ("border", t.border, rgb(0x2a2a30)), ("border_subtle", t.border_subtle, rgb(0x222226)),
+        ("border_strong", t.border_strong, rgb(0x36363c)), ("border_selected", t.border_selected, rgb(0x8b5cf6)),
+        ("text_primary", t.text_primary, rgb(0xf4f4f5)), ("text_secondary", t.text_secondary, rgb(0xafafb4)),
+        ("text_muted", t.text_muted, rgb(0x919198)), ("accent_brand", t.accent_brand, rgb(0x8b5cf6)),
         ("accent_user", t.accent_user, rgb(0x38bdf8)), ("accent_dialectic", t.accent_dialectic, rgb(0xeab308)),
         ("accent_success", t.accent_success, rgb(0x10b981)), ("accent_danger", t.accent_danger, rgb(0xef4444)),
-        ("hover_bg", t.hover_bg, rgba(0xffffff0a)), ("bg_tab_active", t.bg_tab_active, rgba(0xffffff0d)),
+        ("hover_bg", t.hover_bg, rgba(0xf4f4f512)), ("bg_tab_active", t.bg_tab_active, rgba(0xf4f4f512)),
         ("bg_callout", t.bg_callout, rgba(0x8b5cf612)), ("brand_subtle", t.accent_brand_subtle, rgba(0x8b5cf620)),
         ("bg_scrim", t.bg_scrim, rgba(0x000000dd)),
     ];
@@ -168,4 +169,98 @@ fn semantic_spacing_follows_density_and_pairs_padding_with_gaps() {
         assert_ne!(scaled.panel_padding, t.panel_padding);
         assert_eq!(scaled.dot_size_sm, t.dot_size_sm, "indicator sizes do not follow density");
     }
+}
+
+/// Every surface text can sit on: the app background, card and elevated surface, each plain,
+/// hovered and selected.
+fn text_surfaces(t: &crate::theme::ThemeTokens) -> Vec<Rgba> {
+    let bases = [t.bg_app, t.bg_card, t.bg_elevated];
+    let tinted = [t.hover_bg, t.selected_bg].into_iter().flat_map(|over| bases.map(|base| composite(over, base)));
+    bases.into_iter().chain(tinted).collect()
+}
+
+/// Every text token with its name.
+fn text_tokens(t: &crate::theme::ThemeTokens) -> [(&'static str, Rgba); 12] {
+    [
+        ("text_primary", t.text_primary), ("text_secondary", t.text_secondary), ("text_muted", t.text_muted),
+        ("link_text", t.link_text), ("tag_text", t.tag_text), ("accent_brand_text", t.accent_brand_text),
+        ("accent_user_text", t.accent_user_text), ("accent_agent_text", t.accent_agent_text),
+        ("accent_dialectic_text", t.accent_dialectic_text), ("accent_success_text", t.accent_success_text),
+        ("accent_danger_text", t.accent_danger_text), ("warning_text", t.warning_text),
+    ]
+}
+
+#[test]
+fn every_text_token_reads_on_plain_hovered_and_selected_surfaces() {
+    for palette in ThemeRegistry::global().all() {
+        let t = derive_default_tokens(palette);
+        let surfaces = text_surfaces(&t);
+        for (name, color) in text_tokens(&t) {
+            let ratio = min_contrast(color, &surfaces);
+            assert!(ratio >= AA_TEXT_CONTRAST, "{}: {name} = {ratio:.2} on its worst surface", palette.id);
+        }
+    }
+}
+
+#[test]
+fn accent_text_keeps_the_palette_color_wherever_it_already_reads() {
+    for palette in ThemeRegistry::global().all() {
+        let (c, t) = (&palette.colors, derive_default_tokens(palette));
+        let surfaces = text_surfaces(&t);
+        for (name, raw, text) in [("success", c.success, t.accent_success_text), ("danger", c.danger, t.accent_danger_text), ("agent", c.agent, t.accent_agent_text), ("tag", c.accent_2, t.tag_text)] {
+            if min_contrast(raw, &surfaces) >= AA_TEXT_CONTRAST + QUANTIZE_HEADROOM {
+                assert_eq!(text, raw, "{}: {name} reads already and must not move", palette.id);
+            }
+        }
+    }
+}
+
+/// The headroom the derivation keeps over AA (so 8-bit rounding cannot drop below it).
+const QUANTIZE_HEADROOM: f32 = 0.05;
+
+#[test]
+fn controls_focus_and_selection_markers_reach_ui_contrast() {
+    for palette in ThemeRegistry::global().all() {
+        let t = derive_default_tokens(palette);
+        let fields = [t.bg_app, t.bg_card, t.bg_elevated, t.input_bg];
+        let selected = [t.bg_app, t.bg_card, t.bg_elevated].map(|base| composite(t.selected_bg, base));
+        let marked = [t.bg_app, t.bg_card, t.bg_elevated, selected[0], selected[1], selected[2]];
+        for (name, color, on) in [("border_control", t.border_control, &fields[..]), ("focus_ring", t.focus_ring, &fields[..]), ("border_selected", t.border_selected, &marked[..])] {
+            let ratio = min_contrast(color, on);
+            assert!(ratio >= AA_UI_CONTRAST, "{}: {name} = {ratio:.2}", palette.id);
+        }
+        for (name, text) in [("text_primary", t.text_primary), ("text_secondary", t.text_secondary)] {
+            let ratio = contrast_ratio(text, t.selection);
+            assert!(ratio >= AA_TEXT_CONTRAST, "{}: {name} on the text selection = {ratio:.2}", palette.id);
+        }
+        assert!(t.selected_bg.a > 0.0 && t.accent_brand_subtle == t.selected_bg, "{}: one text-safe brand tint", palette.id);
+    }
+}
+
+#[test]
+fn secondary_text_stands_above_muted_text() {
+    for palette in ThemeRegistry::global().all() {
+        let t = derive_default_tokens(palette);
+        let on_bg = |text| contrast_ratio(text, t.bg_app);
+        assert!(on_bg(t.text_muted) < on_bg(t.text_secondary), "{}: secondary text stands above muted text", palette.id);
+    }
+}
+
+/// The least contrast of the card and the elevated surface over the page, and of a hovered row
+/// over its surface, in the default theme (U-34; they were 1.05, 1.11 and 1.06).
+const CARD_MIN_STEP: f32 = 1.1;
+const ELEVATED_MIN_STEP: f32 = 1.18;
+const HOVER_MIN_STEP: f32 = 1.1;
+
+#[test]
+fn the_default_theme_separates_its_layers_and_shows_hover() {
+    let t = derive_default_tokens(palette(DEFAULT_PALETTE_ID));
+    assert!(contrast_ratio(t.bg_card, t.bg_app) >= CARD_MIN_STEP, "card on the page");
+    assert!(contrast_ratio(t.bg_elevated, t.bg_app) >= ELEVATED_MIN_STEP, "popover on the page");
+    assert!(relative_luminance(t.bg_elevated) > relative_luminance(t.bg_card), "popovers sit above cards");
+    for base in [t.bg_app, t.bg_card, t.bg_elevated] {
+        assert!(contrast_ratio(composite(t.hover_bg, base), base) >= HOVER_MIN_STEP, "hover on {base:?}");
+        assert!(contrast_ratio(composite(t.pressed_bg, base), base) > contrast_ratio(composite(t.hover_bg, base), base));
+    }
+    assert_eq!(t.bg_app, rgb(0x000000), "the page stays OLED black");
 }

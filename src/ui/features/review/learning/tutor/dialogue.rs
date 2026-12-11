@@ -123,12 +123,12 @@ impl ReviewPanel {
         match (status.failure(&session.id), status.is_running(&session.id)) {
             (Some(message), _) => {
                 let retry = retry("learning.tutor.retry").on_click(cx.listener(move |this, _, _, cx| this.emit_learning(LearningEvent::RetryTutor(id.clone()), cx)));
-                surface(theme).child(div().text_size(theme.font_size_sm).text_color(theme.accent_danger).child(message.to_string())).child(control_row(theme).child(retry))
+                surface(theme).child(div().text_size(theme.font_size_sm).text_color(theme.accent_danger_text).child(message.to_string())).child(control_row(theme).child(retry))
             }
             (None, true) => {
                 let cancel = Button::new(CANCEL_ID).ghost().xsmall().icon(Icon::new(LucideIcon::X)).label(tr("learning.tutor.cancel")).on_click(cx.listener(|this, _, _, cx| this.emit_learning(LearningEvent::CancelTutor, cx)));
                 let key = if session.phase() == TutorPhase::NeedsSummary { "learning.tutor.summarising" } else { "learning.tutor.thinking" };
-                surface(theme).child(control_row(theme).child(Icon::new(LucideIcon::Sparkles).size(theme.icon_size_sm).text_color(theme.accent_dialectic)).child(caption(tr(key), theme)).child(div().flex_1()).child(cancel))
+                surface(theme).child(control_row(theme).child(Icon::new(LucideIcon::Sparkles).size(theme.icon_size_sm).text_color(theme.accent_dialectic_text)).child(caption(tr(key), theme)).child(div().flex_1()).child(cancel))
             }
             (None, false) => {
                 let resume = retry("learning.tutor.resume").on_click(cx.listener(move |this, _, _, cx| this.emit_learning(LearningEvent::RetryTutor(id.clone()), cx)));

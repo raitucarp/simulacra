@@ -38,7 +38,7 @@ pub fn suggested_badge(theme: &ThemeTokens, compact: bool) -> Div {
         .bg(theme.bg_elevated)
         .text_size(theme.font_size_2xs)
         .font_weight(FontWeight::SEMIBOLD)
-        .text_color(theme.accent_dialectic)
+        .text_color(theme.accent_dialectic_text)
         .child(Icon::new(LucideIcon::Sparkles).size(theme.font_size_2xs));
     if compact {
         pill

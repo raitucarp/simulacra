@@ -36,7 +36,7 @@ impl JourneyPanel {
             .items_center()
             .gap(theme.inline_gap)
             .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(class_name(class)))
-            .when(suggested, |row| row.child(meta_badge(&tr("journey.class.suggested"), BadgeColors::new(theme.accent_success, theme.accent_success_subtle, theme.accent_success_border), theme)));
+            .when(suggested, |row| row.child(meta_badge(&tr("journey.class.suggested"), BadgeColors::new(theme.accent_success_text, theme.accent_success_subtle, theme.accent_success_border), theme)));
         let words = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(head).child(caption(class_about(class), theme)).child(caption(drawn_to, theme));
         let (chosen, hover) = (self.data.class == class, theme.hover_bg);
         let tile = div()

@@ -97,8 +97,8 @@ pub fn icon_button(id: impl Into<ElementId>, icon: LucideIcon, tooltip: String) 
 /// The accent of a side: brand for, dialectic gold against, muted when open.
 pub fn side_color(side: Side, theme: &ThemeTokens) -> BadgeColors {
     match side {
-        Side::For => BadgeColors::new(theme.accent_brand, theme.accent_brand_subtle, theme.accent_brand_border),
-        Side::Against => BadgeColors::new(theme.accent_dialectic, theme.accent_dialectic_subtle, theme.accent_dialectic_border),
+        Side::For => BadgeColors::new(theme.accent_brand_text, theme.accent_brand_subtle, theme.accent_brand_border),
+        Side::Against => BadgeColors::new(theme.accent_dialectic_text, theme.accent_dialectic_subtle, theme.accent_dialectic_border),
         Side::Open => BadgeColors::new(theme.text_secondary, theme.bg_elevated, theme.border_subtle),
     }
 }

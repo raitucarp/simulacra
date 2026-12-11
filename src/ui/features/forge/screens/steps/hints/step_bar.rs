@@ -88,7 +88,7 @@ impl ForgeView {
             .text_size(theme.font_size_sm)
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(theme.text_primary)
-            .child(Icon::new(LucideIcon::Lightbulb).size(theme.font_size_sm).text_color(theme.accent_dialectic))
+            .child(Icon::new(LucideIcon::Lightbulb).size(theme.font_size_sm).text_color(theme.accent_dialectic_text))
             .child(tr(TITLE_KEY));
         Some(
             card(theme)

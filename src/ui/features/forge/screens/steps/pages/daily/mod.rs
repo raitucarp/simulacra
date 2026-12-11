@@ -103,7 +103,7 @@ impl ForgeView {
             .flex()
             .items_center()
             .gap(theme.spacing_xs)
-            .text_color(theme.accent_dialectic)
+            .text_color(theme.accent_dialectic_text)
             .child(Icon::new(chronotype_icon(chronotype)).size(theme.font_size_md))
             .child(message(tr_with(PEAK_KEY, &args), theme.accent_dialectic, theme))
     }

@@ -9,6 +9,7 @@ mod actions;
 mod arena;
 mod chrome;
 mod code;
+mod controls; // P3: control outlines, focus ring, selection
 mod conjure; // agent from a description
 mod data;
 mod docs; // WS6
@@ -86,7 +87,7 @@ pub fn derive_tokens(
     thinking::apply_thinking_layout(&mut t); data::apply_data_layout(&mut t); reactions::apply_reactions_layout(&mut t); symbols::apply_symbols_layout(&mut t); todos::apply_todos_layout(&mut t); search::apply_search_layout(&mut t); views::apply_views_layout(&mut t); guides::apply_guides_layout(&mut t); docs::apply_docs_layout(&mut t); frames::apply_frames_layout(&mut t); canvas::apply_canvas_layout(&mut t); // sb F2; epic R, S, D, Q, W; frames; research canvases
     surfaces::apply_surfaces(&mut t, palette);
     text::apply_text(&mut t, palette);
-    accents::apply_accents(&mut t, palette); accents::apply_shades(&mut t, palette);
+    accents::apply_accents(&mut t, palette); accents::apply_shades(&mut t, palette); controls::apply_controls(&mut t, palette); // controls after the text colors the selected tint keeps readable
     tints::apply_tints(&mut t, palette); gradients::apply_gradients(&mut t, palette); // sb C1: after the text colors they keep readable
     code::apply_code(&mut t, palette); // posts B: syntax colors, after the surfaces they sit on
     t.quantize_colors();

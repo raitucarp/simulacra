@@ -6,6 +6,7 @@ use crate::domain::thinking::atomic::Finding;
 use crate::domain::thinking::credence::Outcome;
 use crate::domain::thinking::tensions::Verdict;
 use crate::theme::ThemeTokens;
+use crate::ui::icons::LucideIcon;
 use gpui_kit::Rgba;
 use rust_i18n::t;
 
@@ -68,6 +69,25 @@ pub fn edge_colour(kind: EdgeKind, theme: &ThemeTokens) -> Rgba {
     match kind {
         EdgeKind::Support => theme.accent_success,
         EdgeKind::Attack => theme.accent_danger,
+    }
+}
+
+/// The mark of a standing beside its colour (U-36): a check, a cross or a question mark, so
+/// Undecided and an objection's amber never rest on hue alone.
+pub fn standing_icon(standing: Standing) -> LucideIcon {
+    match standing {
+        Standing::Accepted => LucideIcon::CircleCheck,
+        Standing::Rejected => LucideIcon::CircleX,
+        Standing::Undecided => LucideIcon::HelpCircle,
+    }
+}
+
+/// A standing's colour as text, readable on every surface.
+pub fn standing_text_colour(standing: Standing, theme: &ThemeTokens) -> Rgba {
+    match standing {
+        Standing::Accepted => theme.accent_success_text,
+        Standing::Rejected => theme.accent_danger_text,
+        Standing::Undecided => theme.warning_text,
     }
 }
 

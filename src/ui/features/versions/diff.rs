@@ -66,8 +66,8 @@ fn pane(text: (String, Vec<(Range<usize>, HighlightStyle)>), theme: &ThemeTokens
 /// Before and after, beside each other (stacked where the place is narrow).
 pub fn render_side_by_side(ops: &[DiffOp], theme: &ThemeTokens) -> Div {
     let strike = StrikethroughStyle { thickness: theme.border_width_hairline, color: Some(theme.accent_danger.into()) };
-    let removed = HighlightStyle { color: Some(theme.accent_danger.into()), strikethrough: Some(strike), ..HighlightStyle::default() };
-    let added = HighlightStyle { color: Some(theme.accent_success.into()), background_color: Some(theme.accent_success_subtle.into()), ..HighlightStyle::default() };
+    let removed = HighlightStyle { color: Some(theme.accent_danger_text.into()), strikethrough: Some(strike), ..HighlightStyle::default() };
+    let added = HighlightStyle { color: Some(theme.accent_success_text.into()), background_color: Some(theme.accent_success_subtle.into()), ..HighlightStyle::default() };
     div().w_full().flex().flex_wrap().gap(theme.control_gap).child(pane(side_text(ops, true, removed), theme)).child(pane(side_text(ops, false, added), theme))
 }
 

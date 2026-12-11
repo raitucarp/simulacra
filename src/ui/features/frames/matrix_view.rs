@@ -56,7 +56,7 @@ fn score(row: u8, col: u8, matrix: &Matrix, board: &BoardView<'_>, theme: &Theme
 fn total(row: u8, matrix: &Matrix, theme: &ThemeTokens) -> AnyElement {
     let wins = matrix.wins(row);
     let number = div().text_size(theme.font_size_xl).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(matrix.total(row).to_string());
-    let best = wins.then(|| div().flex().items_center().gap(theme.spacing_3xs).text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_success).child(Icon::new(LucideIcon::Trophy).size(theme.icon_size_sm)).child(tr("frames.table.best")));
+    let best = wins.then(|| div().flex().items_center().gap(theme.spacing_3xs).text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_success_text).child(Icon::new(LucideIcon::Trophy).size(theme.icon_size_sm)).child(tr("frames.table.best")));
     let (background, border) = if wins { (theme.accent_success_subtle, theme.accent_success_border) } else { (theme.bg_callout, theme.border_subtle) };
     let cell = div().dev_id(dev_ids::item(dev_ids::FRAME_TOTAL, &row.to_string())).w(theme.frame_table_total_width).flex_none().p(theme.spacing_xs).rounded(theme.radius_md).bg(background).border(theme.border_width_hairline).border_color(border);
     cell.flex().flex_col().justify_center().gap(theme.spacing_3xs).child(number).children(best).into_any_element()

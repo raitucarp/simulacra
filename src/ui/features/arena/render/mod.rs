@@ -91,7 +91,7 @@ impl ArenaPanel {
             .bg(theme.bg_callout)
             .border_l(theme.border_width_threadline)
             .border_color(theme.warning)
-            .child(Icon::new(LucideIcon::CircleAlert).size(theme.icon_size_sm).text_color(theme.warning))
+            .child(Icon::new(LucideIcon::CircleAlert).size(theme.icon_size_sm).text_color(theme.warning_text))
             .child(caption(text, theme).flex_1().min_w_0());
         Some(row)
     }

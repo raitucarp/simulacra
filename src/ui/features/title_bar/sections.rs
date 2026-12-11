@@ -98,7 +98,7 @@ fn render_breadcrumb(active_net_name: String, theme: &ThemeTokens) -> Div {
                 .truncate()
                 .text_size(theme.font_size_label)
                 .font_medium()
-                .text_color(theme.accent_agent)
+                .text_color(theme.accent_agent_text)
                 .child(active_net_name),
         )
 }

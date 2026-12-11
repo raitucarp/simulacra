@@ -7,12 +7,13 @@ use crate::theme::color::{mix, with_alpha, TRANSPARENT};
 use crate::theme::palette::ThemePalette;
 use crate::theme::ThemeTokens;
 
-/// Foreground alpha of the ghost hover overlay.
-const HOVER_ALPHA: f32 = 0.04;
-/// Foreground alpha of the active tab fill.
-const TAB_ACTIVE_ALPHA: f32 = 0.05;
+/// Foreground alpha of the ghost hover overlay: strong enough to see on every surface (U-34);
+/// text is repaired against it (see `text::text_surfaces`).
+pub(super) const HOVER_ALPHA: f32 = 0.07;
+/// Foreground alpha of the active tab fill (as strong as hover, so hovering never outshines it).
+const TAB_ACTIVE_ALPHA: f32 = 0.07;
 /// Foreground alpha of a pressed control.
-const PRESSED_ALPHA: f32 = 0.08;
+const PRESSED_ALPHA: f32 = 0.12;
 /// Foreground alpha of the inline code and code block fill.
 const CODE_ALPHA: f32 = 0.07;
 /// Foreground alpha of a hovered window caption button.
@@ -43,7 +44,7 @@ pub(super) fn apply_surfaces(t: &mut ThemeTokens, palette: &ThemePalette) {
         input_bg: mix(c.surface, c.bg, INPUT_BG_MIX),
 
         border: c.border, border_subtle: mix(c.border, c.bg, BORDER_SUBTLE_MIX),
-        border_strong: mix(c.border, c.fg, BORDER_STRONG_MIX), border_focus: c.accent, focus_ring: c.info,
+        border_strong: mix(c.border, c.fg, BORDER_STRONG_MIX),
         graph_edge: mix(c.border, c.fg_muted, GRAPH_EDGE_MIX),
 
         hover_bg: with_alpha(c.fg, HOVER_ALPHA), bg_tab_active: with_alpha(c.fg, TAB_ACTIVE_ALPHA),

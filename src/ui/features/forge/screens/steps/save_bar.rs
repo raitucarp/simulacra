@@ -39,7 +39,7 @@ impl ForgeView {
             .flex()
             .items_center()
             .gap(theme.spacing_sm)
-            .child(div().text_color(theme.warning).child(Icon::new(LucideIcon::CircleAlert).size(theme.font_size_md)))
+            .child(div().text_color(theme.warning_text).child(Icon::new(LucideIcon::CircleAlert).size(theme.font_size_md)))
             .child(div().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).child(tr(UNSAVED_KEY)))
             .children(reason.map(|text| div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(text)));
         Some(

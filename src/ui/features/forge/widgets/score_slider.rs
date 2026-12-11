@@ -110,7 +110,7 @@ impl RenderOnce for ScoreSlider {
             .child(keyboard_slider(SharedString::from(format!("{id}-{KEYS_SUFFIX}")), &binding, (u16::from(self.value), range), self.disabled, theme, on_release))
             .children(self.hint.as_ref().map(|hint| hint.footer(&id, theme)))
             .when(at_ceiling, |col| {
-                col.child(div().text_size(theme.font_size_2xs).text_color(theme.warning).child(tr(NO_POINTS_KEY)))
+                col.child(div().text_size(theme.font_size_2xs).text_color(theme.warning_text).child(tr(NO_POINTS_KEY)))
             })
     }
 }

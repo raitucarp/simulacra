@@ -92,7 +92,7 @@ impl JournalPanel {
             .flex()
             .items_start()
             .gap(theme.inline_gap)
-            .child(gpui_kit::component::Icon::new(LucideIcon::HandHeart).size(theme.icon_size_sm).text_color(theme.accent_success))
+            .child(gpui_kit::component::Icon::new(LucideIcon::HandHeart).size(theme.icon_size_sm).text_color(theme.accent_success_text))
             .child(caption(tr("journal.support.text"), theme).flex_1().min_w_0().text_color(theme.text_primary))
     }
 

@@ -49,7 +49,7 @@ impl JournalPanel {
             .flex()
             .flex_col()
             .gap(theme.spacing_3xs)
-            .child(div().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_dialectic).child(tr(&prompt.kind_key())))
+            .child(div().text_size(theme.font_size_2xs).font_weight(FontWeight::SEMIBOLD).text_color(theme.accent_dialectic_text).child(tr(&prompt.kind_key())))
             .child(div().font_family(theme.font_family_body.clone()).text_size(theme.font_size_md).text_color(theme.text_primary).child(tr(&prompt.text_key())));
         let write = primary_button(WRITE_ID, LucideIcon::Feather, tr("journal.today.write")).on_click(cx.listener(|this, _, window, cx| this.new_entry(None, true, window, cx)));
         let another = ghost_button(ANOTHER_ID, LucideIcon::Shuffle, tr("journal.today.another")).on_click(cx.listener(|this, _, _, cx| this.another_prompt(cx)));

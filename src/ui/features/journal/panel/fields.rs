@@ -59,7 +59,12 @@ impl JournalFields {
                 cx.notify();
             }
         };
-        let subscriptions = vec![cx.subscribe(&fields.search, notify), cx.subscribe(&fields.capsule_until, notify), cx.subscribe(&fields.minutes, notify)];
+        let entry = cx.subscribe(&fields.entry, |panel: &mut JournalPanel, _, event: &InputEvent, cx| {
+            if matches!(event, InputEvent::Change) {
+                panel.on_entry_change(cx); // U-02: typing starts the autosave clock
+            }
+        });
+        let subscriptions = vec![cx.subscribe(&fields.search, notify), cx.subscribe(&fields.capsule_until, notify), cx.subscribe(&fields.minutes, notify), entry];
         (fields, subscriptions)
     }
 

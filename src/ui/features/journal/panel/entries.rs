@@ -31,7 +31,7 @@ impl JournalPanel {
         self.open_editor_with(entry.body, window, cx);
     }
 
-    fn open_editor_with(&mut self, body: String, window: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn open_editor_with(&mut self, body: String, window: &mut Window, cx: &mut Context<Self>) {
         self.tab = JournalTab::Journal;
         self.fields.entry.update(cx, |state, cx| {
             state.set_value(body, window, cx);
@@ -55,16 +55,19 @@ impl JournalPanel {
         };
         self.editor = Some(EntryEditor { id: Some(entry.id.clone()), ..editor });
         cx.emit(JournalEvent::SaveEntry(entry));
+        self.forget_draft(cx); // U-02: the entry holds it now
         cx.notify();
     }
 
     pub(in crate::ui::features::journal) fn close_editor(&mut self, cx: &mut Context<Self>) {
+        self.forget_draft(cx); // U-02: Close saved the entry first
         self.editor = None;
         cx.notify();
     }
 
     pub(in crate::ui::features::journal) fn delete_entry(&mut self, id: RecordId, cx: &mut Context<Self>) {
         if self.editor.as_ref().and_then(|e| e.id.as_ref()) == Some(&id) {
+            self.forget_draft(cx); // U-02: deleted on purpose
             self.editor = None;
         }
         cx.emit(JournalEvent::DeleteEntry(id));

@@ -30,6 +30,7 @@ impl AppView {
             JournalEvent::FocusMode(on) => self.journal.focus_mode = on,
             JournalEvent::OpenWikilink(target) => return self.open_wikilink(target, window, cx),
             JournalEvent::OpenLink(link) => return self.open_focus_link(link, window, cx),
+            JournalEvent::Draft(note) => return self.on_journal_draft(&note, window, cx), // U-02
         }
         self.journal_changed(cx);
     }

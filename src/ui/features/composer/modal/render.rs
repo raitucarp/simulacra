@@ -1,6 +1,7 @@
 //! Modal shell: scrim backdrop and the dialog stacking header, context, thread, notice and footer.
 
 use crate::ui::components::DevId;
+use crate::ui::components::restore_bar;
 use super::super::consts::{MODAL_BACKDROP_ID, MODAL_DIALOG_ID};
 use super::super::feeling_bar::feeling_row;
 use super::super::lock_picker::lock_row;
@@ -54,6 +55,7 @@ impl ComposerModalView {
             .drag_over::<ExternalPaths>(move |style, _, _, _| style.border_color(drop_border))
             // 1. Header: Cancel, Title, Options
             .child(self.header())
+            .when_some(self.restore.clone(), |this, bar| this.child(div().w_full().px(theme.panel_padding).pt(theme.spacing_md).child(crate::ui::components::observed(restore_bar(bar, theme))))) // 1a. A draft kept for this place, offered back (U-02)
             // 2. Parent Context (if Reply mode)
             .when_some(self.reply_parent(), |this, parent| {
                 this.child(render_reply_context(parent, theme))

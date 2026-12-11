@@ -23,7 +23,8 @@ pub struct WritingPrefs {
     pub post_length_limit: u32,
     /// Split an over-long draft into a thread instead of refusing it. Consumed by a later wave.
     pub auto_split_threads: bool,
-    /// Seconds between draft autosaves. Consumed by a later wave.
+    /// Seconds between draft autosaves (U-02): the writing window, the quick box and the
+    /// journal editor keep what is being written in the vault at most this long after a change.
     pub autosave_seconds: u32,
     /// Underline misspellings where the platform offers a spellchecker. Consumed by a later wave.
     pub spellcheck: bool,

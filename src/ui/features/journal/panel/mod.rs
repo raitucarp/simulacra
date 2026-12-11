@@ -4,11 +4,14 @@
 
 mod capsules;
 mod checkin;
+mod draft; // U-02: the editor's kept draft
 mod entries;
 mod fields;
 mod focus;
+mod restore; // U-02: offering it back
 
 pub use capsules::CapsuleForm;
+pub use draft::{JournalDraft, JournalDraftNote};
 pub use fields::JournalFields;
 pub use focus::{now_ms as focus_now_ms, FocusRun};
 
@@ -53,6 +56,10 @@ pub struct JournalPanel {
     pub(super) focus: FocusHandle,
     pub(super) ticker: Option<Task<()>>,
     pub(super) weak: WeakEntity<Self>,
+    /// U-02: the autosave clock, a kept draft offered back, and what was handed over last.
+    pub(super) autosave: crate::ui::components::Autosaver,
+    pub(super) offer: Option<draft::JournalOffer>,
+    pub(super) last_note: Option<JournalDraftNote>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -75,6 +82,9 @@ impl JournalPanel {
             focus: cx.focus_handle(),
             ticker: None,
             weak: cx.entity().downgrade(),
+            autosave: Default::default(),
+            offer: None,
+            last_note: None,
             _subscriptions: subscriptions,
         }
     }

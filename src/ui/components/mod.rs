@@ -22,6 +22,8 @@ pub mod measured_width;
 pub mod persisted_split;
 pub mod profile_avatar; // hover card and click on every avatar of another profile
 pub mod progress_line;
+pub mod restore_bar; // U-02: "Unsent reply · Restore · Discard"
+pub mod autosaver; // U-02: the draft autosave clock
 pub mod segmented;
 pub mod status_dot;
 pub mod stepper;
@@ -45,6 +47,8 @@ pub use measured_width::measured_width;
 pub use persisted_split::{persisted_h_resizable, persisted_v_resizable, PersistedSplit, SplitPane};
 pub use profile_avatar::{profile_avatar, profile_link, profile_name_link, profile_ref, OpenProfile};
 pub use progress_line::progress_line;
+pub use restore_bar::{restore_bar, RestoreAction, RestoreBar};
+pub use autosaver::Autosaver;
 pub use segmented::{segment_pill, segmented_track, Segment};
 pub use status_dot::{status_dot, status_glyph};
 pub use stepper::mini_step_button;

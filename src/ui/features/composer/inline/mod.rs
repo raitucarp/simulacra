@@ -2,6 +2,7 @@
 //! Fully tokenized via ThemeTokens.
 //! Features isolated View rendering for 120 FPS sub-millisecond typing latency.
 
+mod autosave; // U-02: the quick box keeps its draft
 mod layout;
 mod preview;
 mod render;
@@ -33,6 +34,7 @@ pub struct PostComposerView {
     /// The draft is shown as it will read once posted.
     preview: bool,
     on_submit: SubmitPostCallback,
+    autosave: crate::ui::components::Autosaver, autosave_to: Option<autosave::QuickDraftCallback>, kept: String, // U-02: the clock, where the text goes, what went last
     _sub: Subscription,
 }
 
@@ -45,7 +47,8 @@ impl PostComposerView {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> Self {
-        let initial_len = visible_draft_len(&composer_input.read(cx).value());
+        let initial_text = composer_input.read(cx).value().to_string();
+        let initial_len = visible_draft_len(&initial_text);
         cx.bind_keys([
             KeyBinding::new(SUBMIT_BINDING_CTRL, SubmitPostDraft, Some(INPUT_KEY_CONTEXT)),
             KeyBinding::new(SUBMIT_BINDING_CMD, SubmitPostDraft, Some(INPUT_KEY_CONTEXT)),
@@ -61,6 +64,7 @@ impl PostComposerView {
             error: None,
             preview: false,
             on_submit: Box::new(on_submit),
+            autosave: Default::default(), autosave_to: None, kept: initial_text,
             _sub: sub,
         }
     }
@@ -76,6 +80,7 @@ impl PostComposerView {
         match event {
             InputEvent::Change => {
                 let new_len = visible_draft_len(&entity.read(cx).value());
+                self.on_draft_change(cx); // U-02
                 if self.draft_length != new_len || self.error.is_some() {
                     self.draft_length = new_len;
                     self.error = None;

@@ -44,6 +44,7 @@ impl Render for JournalPanel {
             .flex_col()
             .gap(theme.section_gap)
             .child(self.render_header(class, cx))
+            .children(self.restore_view(cx).map(|bar| crate::ui::components::observed(crate::ui::components::restore_bar(bar, &theme)))) // U-02: a kept draft, offered back
             .child(div().w_full().child(self.render_tab(class, cx)).slide_up(self.tab.key(), &theme));
         let inset = if class.is_compact() { theme.panel_padding_compact } else { theme.panel_padding };
         // Top-aligned: a stretched column would be clipped to the viewport and never scroll.

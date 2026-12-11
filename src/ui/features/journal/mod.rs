@@ -21,5 +21,5 @@ mod tests;
 
 pub use data::{JournalData, WikilinkPreviews};
 pub use events::JournalEvent;
-pub use panel::JournalPanel;
+pub use panel::{JournalDraft, JournalDraftNote, JournalPanel};
 pub use tab::JournalTab;

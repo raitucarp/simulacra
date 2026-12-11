@@ -16,7 +16,8 @@ impl ComposerModalPanel {
         let schedule = cx.subscribe(&self.schedule.input, notify_on_change);
         let symbols = cx.subscribe(&self.symbols.search, notify_on_change);
         let [password, repeat, note, search] = [&self.lock.password, &self.lock.repeat, &self.feeling.note, &self.feeling.search].map(|input| cx.subscribe(input, notify_on_change)); // X3: the strength meter; M2: the feeling bar
-        vec![link, image, enter, schedule, symbols, password, repeat, note, search]
+        let changes = cx.observe_self(Self::on_change); // U-02: any change starts the autosave clock
+        vec![link, image, enter, schedule, symbols, password, repeat, note, search, changes]
     }
 
     /// Attaches the typed image path on Enter and empties the field.

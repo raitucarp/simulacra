@@ -9,10 +9,12 @@
 
 mod ai_failure;
 mod guard;
+mod keep; // U-02: "Keep editing · Discard · Save draft"
 mod toast;
 mod undo;
 
 pub(crate) use ai_failure::{fixed_in_settings, reason_text};
 pub(crate) use guard::{request_dismiss, DiscardPrompt, DismissFn, ScrimExt};
+pub(crate) use keep::{request_dismiss_or_keep, KeepChoice};
 pub(crate) use toast::{alert, failure, set_toast_prefs, show};
 pub(crate) use undo::{undo_toast, ToastLink, UndoToast};

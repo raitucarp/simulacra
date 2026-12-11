@@ -28,9 +28,9 @@ pub type DraftActionCallback = Rc<dyn Fn(usize, &mut Window, &mut App) + 'static
 /// A paste into a draft; `true` when it attached images instead of inserting text (sb C3).
 pub type PasteCallback = Rc<dyn Fn(&ClipboardItem, &mut Window, &mut App) -> bool + 'static>;
 
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub enum ComposerModalMode {
-    NewThread,
+    #[default] NewThread,
     Reply(Box<AuthoredPost>),
     Quote(Box<AuthoredPost>),
     /// sb F2: rewriting the text of one of the user's own posts.
@@ -137,6 +137,7 @@ pub struct ComposerModalView {
     pub atomic_hint: Option<AtomicHintView>,
     /// sb F3: the readability meter under one draft.
     pub readability: Option<super::panel::readability_meter::ReadabilityMeterView>,
+    pub restore: Option<crate::ui::components::RestoreBar>, // U-02: a draft kept for this place, offered back
 }
 
 /// sb E1: the atomic-note hint of draft `draft`, with its split and dismiss actions.

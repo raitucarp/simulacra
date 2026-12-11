@@ -8,7 +8,7 @@ mod actions;
 mod atomic;
 mod drafts;
 mod edit; mod studio; // sb F2: edit mode; the Text studio beside it
-mod files; mod format; mod host; mod media; mod preview; mod readability; pub mod readability_meter; mod render; mod schedule; mod symbols; mod version; mod free; mod todo; mod style; mod lock; mod feeling; mod guard; mod submit; mod sent; mod layers; mod opening; #[cfg(test)] mod tests; // T2: free compose; sb F3: the readability meter; posts B: formatting; D1: to-do help; L12: file chips
+mod files; mod format; mod host; mod media; mod preview; mod readability; pub mod readability_meter; mod render; mod schedule; mod symbols; mod version; mod free; mod todo; mod style; mod lock; mod feeling; mod guard; mod submit; mod sent; mod layers; mod opening; mod autosave; mod restore; #[cfg(test)] mod tests; // T2: free compose; sb F3: the readability meter; posts B: formatting; D1: to-do help; L12: file chips
 
 use super::consts::MODAL_LINK_PLACEHOLDER;
 use super::modal::ComposerModalMode;
@@ -45,6 +45,7 @@ pub struct ComposerSubmission {
 }
 
 pub use sent::ComposerDraft;
+pub use autosave::{place_of, DraftNote};
 
 /// Events emitted by [`ComposerModalPanel`].
 #[derive(Debug, Clone, PartialEq)]
@@ -52,6 +53,8 @@ pub enum ComposerModalEvent {
     Submit(ComposerSubmission),
     /// sb D3: open image ideas for this draft text.
     ImageIdeas(String), TextStudio(crate::domain::PostId), // the Text studio beside the editor, on the edited post
+    /// U-02: keep or forget the window's draft, or offer the one kept for where it opened.
+    Draft(DraftNote),
 }
 
 /// An attached image and the field holding its description (sb C3).
@@ -95,6 +98,7 @@ pub struct ComposerModalPanel {
     /// Counts compositions, so an attachment read in for an earlier one never lands in this one;
     /// and the per-post limit (Settings › Writing › Post length, at most [`MAX_POST_CHARS`]).
     session: u64, limit: usize,
+    autosave: crate::ui::components::Autosaver, offer: Option<restore::RestoreOffer>, last_note: Option<DraftNote>, // U-02: the autosave clock, a kept draft offered back, what was handed over last
     _subscriptions: Vec<Subscription>,
 }
 
@@ -113,7 +117,7 @@ impl ComposerModalPanel {
             link_input, image_input, images: Vec::new(), pending_images: 0, media_dir: crate::storage::media::media_dir_for(""),
             is_link_input_open: false, is_image_input_open: false, error: None, theme, profile,
             atomic: Default::default(), readability: Default::default(), preview: false, free: Default::default(), tint: None, style_open: false, schedule, symbols, version, todo: Default::default(), files: Default::default(), lock, feeling, pristine: Default::default(),
-            session: 0, limit: MAX_POST_CHARS, _subscriptions: Vec::new(),
+            session: 0, limit: MAX_POST_CHARS, autosave: Default::default(), offer: None, last_note: None, _subscriptions: Vec::new(),
         };
         panel._subscriptions = panel.subscribe(window, cx);
         panel.drafts.push(panel.new_draft_slot(window, cx));

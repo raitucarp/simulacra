@@ -4,6 +4,7 @@ use super::consts::COMPOSER_ROWS;
 use super::stream_list::StreamList;
 use super::view::AppView;
 use crate::domain::{PostId, ProfileId};
+use crate::domain::drafts::DraftPlace;
 use crate::state::{AppState, FeedTab};
 use crate::ui::features::composer::PostComposerView;
 use crate::ui::features::feed::DEFAULT_FEED_WINDOW_SIZE;
@@ -37,10 +38,11 @@ impl FeedState {
     pub(super) fn new(state: &AppState, window: &mut Window, cx: &mut Context<AppView>) -> Self {
         let (min_rows, max_rows) = COMPOSER_ROWS;
         let composer_placeholder = t!("composer.placeholder").to_string();
+        let kept = state.saved_draft(&DraftPlace::Quick).and_then(|draft| draft.body_as::<String>()).unwrap_or_default(); // U-02: the quick box keeps its text
         let composer_input = cx.new(|cx| {
-            TextareaState::new(window, cx)
-                .placeholder(composer_placeholder)
-                .auto_grow(min_rows, max_rows)
+            let mut input = TextareaState::new(window, cx).placeholder(composer_placeholder).auto_grow(min_rows, max_rows);
+            input.set_value(kept, window, cx);
+            input
         });
         let search_placeholder = t!("sidebar.search_placeholder").to_string();
         let search_input = cx.new(|cx| InputState::new(window, cx).placeholder(search_placeholder));
@@ -80,13 +82,18 @@ impl FeedState {
         cx: &mut Context<AppView>,
     ) -> Entity<PostComposerView> {
         let entity_self = cx.entity().clone();
+        let shell = cx.entity().downgrade();
         let profile = state.current_profile().cloned();
         let theme = state.theme_tokens.clone();
         cx.new(|cx| {
             let on_submit = move |content: String, window: &mut Window, cx: &mut App| {
                 entity_self.update(cx, |this, cx| this.submit_post_content(&content, window, cx))
             };
-            PostComposerView::new(profile, composer_input, theme, on_submit, window, cx)
+            let mut view = PostComposerView::new(profile, composer_input, theme, on_submit, window, cx);
+            view.on_autosave(move |text, cx| {
+                let _ = shell.update(cx, |this, _| this.keep_quick_draft(text)); // U-02
+            });
+            view
         })
     }
 

@@ -23,4 +23,6 @@ pub enum JournalEvent {
     OpenWikilink(String),
     /// Open what a focus session works on.
     OpenLink(FocusLink),
+    /// U-02: keep or forget the editor's draft.
+    Draft(super::panel::JournalDraftNote),
 }

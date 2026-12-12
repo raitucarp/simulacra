@@ -70,10 +70,13 @@ impl AppView {
     fn handle_vault_event(&mut self, _: &Entity<VaultPanel>, event: &VaultEvent, window: &mut Window, cx: &mut Context<Self>) {
         match event.clone() {
             VaultEvent::Save(submission) => self.save_vault_submission(submission, window, cx),
-            VaultEvent::Delete(id) => {
-                let _ = self.state.delete_document(&id);
-                self.push_vault_data(cx);
-            }
+            VaultEvent::Delete(id) => match self.state.trash_document(&id, crate::time::now()) {
+                Ok(()) => {
+                    self.push_vault_data(cx);
+                    self.say_trashed(id, window, cx); // U-09: kept in the Trash, with Undo
+                }
+                Err(err) => crate::ui::feedback::failure(t!("data.trash.failed", reason = err.to_string()).to_string(), window, cx),
+            },
             VaultEvent::Import => self.pick_import_files(window, cx),
             VaultEvent::SetReading(id, reading) => {
                 self.state.set_reading(&id, reading);

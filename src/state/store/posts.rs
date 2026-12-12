@@ -100,7 +100,7 @@ impl AppState {
     }
 
     /// Increments a parent post's reply counter (index lookup first, linear scan if unindexed).
-    fn increment_replies_count(&mut self, parent_id: &PostId) {
+    pub(super) fn increment_replies_count(&mut self, parent_id: &PostId) {
         let parent = self.post_position(parent_id).and_then(|idx| self.posts.get_mut(idx));
         if let Some(parent) = parent {
             parent.replies_count += 1;

@@ -4,6 +4,7 @@
 use super::events::{CanvasData, CanvasEvent, OpenCanvas};
 use crate::domain::canvas::layout::Guides;
 use crate::domain::canvas::CanvasSpec;
+use crate::domain::undo_stack::UndoStack;
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
 use crate::ui::features::mind_graph::viewport::{Frame, Viewport};
@@ -75,6 +76,8 @@ pub struct CanvasPanel {
     pub(super) focus: FocusHandle,
     /// The canvas the view was last fitted to.
     pub(super) fitted: Option<PostId>,
+    /// The steps Undo and Redo walk (U-07).
+    pub(super) history: UndoStack<CanvasSpec>,
     _subscriptions: Vec<Subscription>,
 }
 
@@ -89,7 +92,7 @@ impl CanvasPanel {
         Self {
             data: CanvasData::default(), theme, view: Viewport::default(), frame: Rc::new(Cell::new(None)), selection: Vec::new(), link: None, hovered: None,
             gesture: None, guides: Guides::default(), pending: None, context_at: (0, 0), aids, shelf_tab: ShelfTab::default(), collection: 0,
-            search, label, focus: cx.focus_handle(), fitted: None, _subscriptions: subscriptions,
+            search, label, focus: cx.focus_handle(), fitted: None, history: UndoStack::default(), _subscriptions: subscriptions,
         }
     }
 
@@ -97,6 +100,7 @@ impl CanvasPanel {
     pub fn set_data(&mut self, data: CanvasData, cx: &mut Context<Self>) {
         if self.data != data {
             let switched = self.canvas_id() != data.canvas.as_ref().map(|c| &c.id);
+            self.keep_outside_change(switched, &data);
             self.data = data;
             if switched {
                 (self.selection, self.link, self.pending, self.fitted) = (Vec::new(), None, None, None);
@@ -127,14 +131,6 @@ impl CanvasPanel {
 
     pub(super) fn spec(&self) -> Option<&CanvasSpec> {
         self.data.canvas.as_ref().map(|canvas| &canvas.spec)
-    }
-
-    /// Changes the board and asks the shell to keep it.
-    pub(super) fn edit(&mut self, cx: &mut Context<Self>, change: impl FnOnce(&mut CanvasSpec)) {
-        let Some(canvas) = self.data.canvas.as_mut() else { return };
-        change(&mut canvas.spec);
-        cx.emit(CanvasEvent::Save(canvas.id.clone(), canvas.spec.clone()));
-        cx.notify();
     }
 
     /// Asks the shell for something about the open canvas.

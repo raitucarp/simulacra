@@ -1,9 +1,8 @@
-//! Post overflow-menu handlers: deleting one of the user's own thoughts.
+//! Post overflow-menu handlers: deleting one of the user's own thoughts, which moves it to the
+//! Trash with an Undo toast (U-09).
 
 use super::super::view::AppView;
 use crate::domain::PostId;
-use gpui_kit::component::notification::Notification;
-use crate::domain::preferences::ToastKind;
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -19,12 +18,12 @@ impl AppView {
             let open = crate::ui::features::data::CorrectionEvent::Open(post_id, crate::domain::post::correction::CorrectionKind::Retracted);
             return self.on_correction_event(open, window, cx);
         }
-        let deleted = self.state.delete_post(&post_id);
+        let deleted = self.state.trash_post(&post_id, crate::time::now()); // U-09: kept in the Trash
         if self.feed.selected_thread_post_id.as_ref() == Some(&post_id) {
             self.feed.selected_thread_post_id = None;
         }
         match deleted {
-            Ok(()) => self.toast(ToastKind::Confirmation, Notification::success(t!("post.deleted").to_string()), window, cx),
+            Ok(()) => self.say_trashed(post_id.to_string(), window, cx),
             Err(err) => crate::ui::feedback::failure(t!("post.delete_failed", reason = err.to_string()).to_string(), window, cx),
         }
         cx.notify();

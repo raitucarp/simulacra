@@ -119,9 +119,10 @@ impl ComposerModalPanel {
     }
 
     /// Removes the attached image at `index`.
-    pub(super) fn remove_image(&mut self, index: usize, _: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn remove_image(&mut self, index: usize, window: &mut Window, cx: &mut Context<Self>) {
         if index < self.images.len() {
-            self.images.remove(index);
+            let image = self.images.remove(index);
+            self.offer_put_back(super::removed::Taken::Image(index, image), window, cx); // U-09
             cx.notify();
         }
     }

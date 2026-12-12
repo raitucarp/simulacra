@@ -71,3 +71,22 @@ impl AppState {
         Ok(())
     }
 }
+
+impl AppState {
+    /// The ticks of post `id` as they stand (kept to take a tick back, U-09).
+    pub fn todo_ticks(&self, id: &PostId) -> Option<crate::domain::todo::state::TodoState> {
+        self.get_post(id).map(|post| post.extras.todo_state.clone())
+    }
+
+    /// Puts the ticks of the user's own post `id` back to `ticks` (a tick taken back, U-09),
+    /// without a new version.
+    pub fn restore_todo_ticks(&mut self, id: &PostId, ticks: crate::domain::todo::state::TodoState) -> Result<()> {
+        let position = self.post_position(id).ok_or_else(|| missing(id))?;
+        require_persona(self.author_of(&self.posts[position]))?;
+        self.posts[position].extras.todo_state = ticks;
+        if let Some(ref db) = self.db {
+            db.save_post(&self.posts[position])?;
+        }
+        Ok(())
+    }
+}

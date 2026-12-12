@@ -30,6 +30,8 @@ const INSERT_ENTRY: &str = r#"
                 VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7);
                 "#;
 const SELECT_ENTRIES: &str = "SELECT entry_json FROM review_log ORDER BY id";
+/// The last logged copy of one answer (an answer taken back, U-09).
+const DELETE_ENTRY: &str = "DELETE FROM review_log WHERE id = (SELECT MAX(id) FROM review_log WHERE entry_json = ?1)";
 
 /// A JSON column as text.
 fn json<T: serde::Serialize>(value: &T) -> Result<String> {
@@ -57,6 +59,11 @@ impl Database {
     pub fn delete_review_item(&self, id: &ItemId) -> Result<()> {
         self.conn.execute(DELETE_ITEM, params![id.as_str()]).map_err(db_err)?;
         Ok(())
+    }
+
+    /// Drops the last logged copy of `entry` (an answer taken back, U-09).
+    pub fn drop_review_entry(&self, entry: &ReviewEntry) -> Result<()> {
+        self.conn.execute(DELETE_ENTRY, params![json(entry)?]).map_err(db_err).map(|_| ())
     }
 
     /// Appends one answer to the log.

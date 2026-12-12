@@ -106,7 +106,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::NewDebate, I::Swords, Ready), action(C::NewThoughtExperiment, I::FlaskConical, Ready), action(C::DebateOpenThought, I::Scale, Ready), action(C::ExperimentOpenThought, I::FlaskConical, Ready), // sb F1
     action(C::OpenCollection, I::Bookmark, Ready), action(C::BookmarkPost, I::BookmarkCheck, Ready), action(C::ExportBundle, I::Package, Ready), action(C::EncryptedSnapshot, I::LockKeyhole, Ready), action(C::RestoreSnapshot, I::ArchiveRestore, Ready), // sb F2
     action(C::InsightsTimeline, I::Activity, Ready), action(C::InsightsDiversity, I::Shuffle, Ready), action(C::InsightsReadability, I::BookOpen, Ready), // sb F3
-    action(C::ScheduledPosts, I::CalendarClock, Ready), // Y4
+    action(C::ScheduledPosts, I::CalendarClock, Ready), action(C::OpenTrash, I::Trash, Ready), // Y4; U-09
     action(C::SymbolKey, I::BookOpen, Ready), action(C::MigrationReview, I::ListChecks, Ready), // S9, S16
     action(C::NewVoiceNote, I::Mic, Ready), action(C::NewDrawing, I::PenTool, Ready), action(C::OpenQuestions, I::HelpCircle, Ready), // N11, N12, N18
     action(C::OpenDocs, I::BookOpenText, Ready), action(C::SearchDocs, I::Search, Ready), // WS6

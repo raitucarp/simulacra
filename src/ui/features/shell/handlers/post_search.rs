@@ -109,7 +109,12 @@ impl AppView {
         let Some(host) = self.search.as_mut() else { return };
         match event {
             SearchEvent::SaveQuery => host.saved.save(&host.query.to_text()),
-            SearchEvent::ForgetSaved(query) => host.saved.remove(&query),
+            SearchEvent::ForgetSaved(query) => {
+                let before = host.saved.clone();
+                host.saved.remove(&query);
+                self.state.store_saved_searches(&host.saved);
+                return self.offer_saved_search_undo(before, window, cx); // U-09
+            }
             SearchEvent::OpenSaved(query) => {
                 host.input.update(cx, |input, cx| input.set_value(query, window, cx));
                 return self.on_search_changed(window, cx);

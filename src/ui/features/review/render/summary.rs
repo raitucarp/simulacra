@@ -38,7 +38,7 @@ impl ReviewPanel {
             .child(self.grade_spread(counts))
             .child(caption(t_count("review.summary.tomorrow", tomorrow), theme))
             .child(caption(tr("review.summary.tip"), theme))
-            .child(control_row(theme).child(back).child(stats).child(self.quiz_button(QUIZ_ID, QuizKind::Recall, cx)))
+            .child(control_row(theme).children(self.undo_answer_button(cx)).child(back).child(stats).child(self.quiz_button(QUIZ_ID, QuizKind::Recall, cx)))
     }
 
     /// One bar split by grade, with a legend.

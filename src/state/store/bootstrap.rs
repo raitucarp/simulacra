@@ -26,6 +26,8 @@ pub(super) struct StoreData {
     pub reactions: ReactionBook,
     /// What rules did (if-then posts).
     pub rule_runs: Vec<crate::domain::rules::RuleRun>,
+    /// Deleted posts and documents, newest first (U-09).
+    pub trash: Vec<crate::domain::trash::TrashItem>,
 }
 
 impl StoreData {
@@ -41,6 +43,7 @@ impl StoreData {
             trending: db.load_trending()?,
             reactions: db.load_reactions().map(ReactionBook::from_rows).unwrap_or_default(),
             rule_runs: db.load_rule_runs().unwrap_or_default(),
+            trash: db.load_trash().unwrap_or_default(),
         })
     }
 
@@ -59,6 +62,7 @@ impl StoreData {
             trending: seed_trending(),
             reactions: ReactionBook::default(),
             rule_runs: Vec::new(),
+            trash: Vec::new(),
         }
     }
 
@@ -118,6 +122,7 @@ impl AppState {
             reactions: data.reactions,
             rules: super::RuleBook::new(rules, data.rule_runs),
             publications: super::PublicationShelf::new(publications),
+            trash: data.trash,
         }
     }
 }

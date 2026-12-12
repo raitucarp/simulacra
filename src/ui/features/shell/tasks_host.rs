@@ -13,6 +13,8 @@ use std::rc::Rc;
 #[derive(Debug, Clone, Default)]
 pub struct TasksHost {
     pub filter: TaskFilter,
+    /// To-dos just ticked done, kept listed (struck through) for a moment (U-09).
+    pub lingering: Vec<(crate::domain::PostId, usize)>,
 }
 
 impl AppView {
@@ -20,7 +22,7 @@ impl AppView {
     pub(super) fn tasks_page(&self, bind: &Binder) -> AnyElement {
         let today = crate::time::local_now().date();
         let filter = &self.tasks.filter;
-        let view = TasksView { rows: self.state.task_rows(filter, today), contexts: self.state.task_contexts(), filter, today, on_event: Rc::new(bind.with(Self::on_tasks_event)) };
+        let view = TasksView { rows: self.task_rows_now(today), contexts: self.state.task_contexts(), filter, today, on_event: Rc::new(bind.with(Self::on_tasks_event)) };
         render_tasks_page(view, &self.state, &self.theme)
     }
 
@@ -38,5 +40,15 @@ impl AppView {
             }
         }
         cx.notify();
+    }
+}
+
+impl AppView {
+    /// The rows the filter admits, plus the to-dos just ticked done (still struck through).
+    fn task_rows_now(&self, today: jiff::civil::Date) -> Vec<crate::domain::todo::tasks::TaskRow> {
+        let filter = &self.tasks.filter;
+        let wide = TaskFilter { show_closed: true, ..filter.clone() };
+        let lingers = |row: &crate::domain::todo::tasks::TaskRow| self.tasks.lingering.iter().any(|(post, index)| post == &row.post_id && *index == row.entry.index);
+        self.state.task_rows(&wide, today).into_iter().filter(|row| filter.show_closed || !row.entry.state.is_closed() || lingers(row)).collect()
     }
 }

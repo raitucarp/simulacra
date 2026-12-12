@@ -36,6 +36,8 @@ pub struct ReviewHost {
     reminded_on: Option<Date>,
     /// Goals, tutor sessions and palaces of the Learn tab (sb E2).
     pub learning: super::learning_host::LearningHost,
+    /// The last answer applied: the item before it and its log entry (U-09: taken back).
+    pub(super) last_answer: Option<(crate::domain::review::ReviewItem, crate::domain::review::ReviewEntry)>,
 }
 
 /// Today's review day in local time.
@@ -59,7 +61,7 @@ impl ReviewHost {
         let learn = cx.new(|cx| LearnSheet::new(theme, window, cx));
         let subscriptions = vec![cx.subscribe_in(&panel, window, AppView::handle_review_event), cx.subscribe_in(&learn, window, AppView::handle_learn_event)];
         let learning = super::learning_host::LearningHost::load(state);
-        (Self { panel, learn, deck, due: 0, version: 0, stamp: None, reminded_on: None, learning }, subscriptions)
+        (Self { panel, learn, deck, due: 0, version: 0, stamp: None, reminded_on: None, learning, last_answer: None }, subscriptions)
     }
 }
 

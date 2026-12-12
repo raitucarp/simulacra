@@ -36,6 +36,7 @@ impl ReviewPanel {
             .gap(theme.control_gap)
             .child(caption(t!("review.session.progress", done = done, total = planned, left = self.session.queue.len()).to_string(), theme).flex_none())
             .child(div().flex_1().child(progress_line(PROGRESS_ID, done as f32 / planned as f32, Gradient::Brand, theme)))
+            .children(self.undo_answer_button(cx))
             .child(end);
         let revealed = self.session.stage == Stage::Revealed;
         let body = match &self.drill {
@@ -55,6 +56,12 @@ impl ReviewPanel {
         };
         let width = if self.drill.is_some() { theme.review_page_max_width } else { theme.review_card_max_width };
         div().w_full().max_w(width).mx_auto().flex().flex_col().gap(theme.section_gap).child(top).child(body).child(bottom)
+    }
+
+    /// "Undo last answer", once a grade was given (U-09).
+    pub(super) fn undo_answer_button(&self, cx: &mut Context<Self>) -> Option<Button> {
+        let button = Button::new(crate::ui::dev_ids::REVIEW_UNDO).ghost().xsmall().icon(Icon::new(LucideIcon::Undo2)).label(tr("review.session.undo"));
+        self.can_undo_answer().then(|| button.on_click(cx.listener(|this, _, _, cx| this.undo_answer(cx))))
     }
 
     fn reveal_row(&self, cx: &mut Context<Self>) -> impl IntoElement {

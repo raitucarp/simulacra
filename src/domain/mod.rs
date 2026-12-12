@@ -52,6 +52,8 @@ pub mod thread;
 pub mod todo; // D2: to-do tree with spans
 pub mod topic;
 pub mod traits;
+pub mod trash; // U-09: deleted posts and documents, kept for a while
+pub mod undo_stack; // U-07: snapshot undo and redo
 pub mod views; // epic W: views of a list of posts
 
 pub use agent_config::{

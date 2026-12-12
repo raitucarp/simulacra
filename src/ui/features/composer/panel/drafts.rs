@@ -69,8 +69,11 @@ impl ComposerModalPanel {
         if index == 0 || index >= self.drafts.len() {
             return;
         }
-        self.drafts.remove(index);
+        let slot = self.drafts.remove(index);
         self.focus_draft(index - 1, window, cx);
+        if !slot.input.read(cx).value().trim().is_empty() {
+            self.offer_put_back(super::removed::Taken::Post(index, slot), window, cx); // U-09: a post with words
+        }
         cx.notify();
     }
 

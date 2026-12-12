@@ -143,7 +143,7 @@ pub enum DataEvent {
     OpenReview,
     ReviewDecide(crate::domain::symbols::ReviewChoice),
     ReviewSummary,
-    CloseReview, Publication(crate::ui::features::publish::PostPublishEvent), // publications: a post or collection into one, or a new one
+    CloseReview, Publication(crate::ui::features::publish::PostPublishEvent), Trash(super::trash::TrashEvent), // publications: a post or collection into one, or a new one; U-09: the Trash sheet
 }
 
 /// Sends a data event to the shell.

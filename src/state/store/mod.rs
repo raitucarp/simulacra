@@ -14,7 +14,7 @@ mod alchemy; mod bootstrap; // alchemy: a node editor for text
 mod bulk_posts;
 mod captures;
 mod day_filter;
-mod documents; mod imports; // U-10: undo an import
+mod documents; mod imports; mod trash; mod trash_restore; // U-10: undo an import; U-09: the Trash
 mod guards;
 mod indices;
 mod interactions;
@@ -140,7 +140,7 @@ pub struct AppState {
     /// post index revision does not change for them).
     pub engagement: u64,
     /// Emoji reactions and claps of every post (epic R), saved as they change.
-    pub reactions: crate::domain::reaction::ReactionBook, pub rules: RuleBook, pub publications: PublicationShelf, // if-then posts: the rule posts (off the timeline) and their runs; publication posts (off it too)
+    pub reactions: crate::domain::reaction::ReactionBook, pub rules: RuleBook, pub publications: PublicationShelf, pub trash: Vec<crate::domain::trash::TrashItem>, // if-then posts: the rule posts (off the timeline) and their runs; publication posts (off it too); deleted posts and documents, newest first (U-09)
 }
 
 impl Default for AppState {

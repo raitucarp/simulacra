@@ -24,6 +24,7 @@ mod panel;
 mod render;
 mod shelf;
 mod toolbar;
+mod undo; // U-07
 mod view_ops;
 #[cfg(test)]
 mod tests;

@@ -43,7 +43,7 @@ mod settings;
 mod theme_settings;
 mod thinking;
 mod thinking_schema;
-mod trending;
+mod trending; mod trash; // U-09: the Trash
 pub(super) mod versions;
 
 #[cfg(test)]

@@ -91,12 +91,19 @@ impl CanvasPanel {
 
     /// Changes the selected connection, if the change is valid.
     pub(super) fn restyle(&mut self, cx: &mut Context<Self>, change: impl FnOnce(&mut Connection)) {
+        self.restyle_as("", cx, change);
+    }
+
+    /// As [`Self::restyle`]; changes of the same non-empty `run` in a row are one Undo step
+    /// (typing a label).
+    pub(super) fn restyle_as(&mut self, run: &'static str, cx: &mut Context<Self>, change: impl FnOnce(&mut Connection)) {
         let Some(mut link) = self.link.and_then(|id| self.spec()?.link(id).cloned()) else { return };
         change(&mut link);
         if self.spec().is_some_and(|spec| spec.check_link(&link).is_ok()) {
-            self.edit(cx, |spec| {
+            let update = |spec: &mut crate::domain::canvas::CanvasSpec| {
                 let _ = spec.update_link(link);
-            });
+            };
+            if run.is_empty() { self.edit(cx, update) } else { self.edit_run(run, cx, update) }
         }
     }
 }

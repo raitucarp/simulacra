@@ -1,6 +1,6 @@
 //! Alchemy in the shell: "Ask agents" for a graph's AI nodes. Each waiting request goes to
 //! the agent it names (Answer as) or to the next agent that may read the graph and whose
-//! engine is ready, through the usual gates: quiet hours, "Ask before spending", today's
+//! engine is ready, through the usual gates: "Ask before spending", today's
 //! budget, the queue and the engine's back-off. Answers come back marked and land in the
 //! graph's answers (see `answer_alchemy`), never in the feed.
 
@@ -26,9 +26,6 @@ impl AppView {
 
     /// Asks agents for `requests` of graph `graph`.
     pub(in crate::ui::features::shell) fn ask_agents_for_alchemy(&mut self, graph: PostId, requests: Vec<AiRequest>, window: &mut Window, cx: &mut Context<Self>) {
-        if self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32) {
-            return self.alchemy_told(0, Some(tr("alchemy.notice.quiet")), cx);
-        }
         let agents = self.alchemy_agents(&graph);
         let Some(post) = self.state.get_post(&graph).cloned().filter(|_| !agents.is_empty()) else {
             return self.alchemy_told(0, Some(tr("alchemy.notice.nobody")), cx);

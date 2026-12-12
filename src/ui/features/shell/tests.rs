@@ -84,6 +84,20 @@ mod settings_draft {
         store.upsert(Credential::new(CredentialKind::OpenAi, "Mine", "sk-openai", ""));
         assert_eq!(super::super::settings_draft::provider_key(&saved, &store, LlmProvider::OpenAi), "sk-openai");
     }
+
+    #[test]
+    fn switching_custom_to_openai_leaves_no_old_address_on_the_main_key() {
+        use crate::agent::credentials::{CredentialKind, CredentialStore, DEFAULT_CREDENTIAL_ID};
+        let custom = LlmSettings { provider: LlmProvider::Custom, api_key: "local".into(), custom_endpoint: "http://127.0.0.1:9/v1".into(), ..LlmSettings::default() };
+        let mut store = CredentialStore::default();
+        store.sync_default(&custom);
+        let mut draft = SettingsDraft::default();
+        draft.select_provider(&custom, LlmProvider::OpenAi);
+        let applied = draft.apply(&custom, ("sk-openai".into(), String::new(), custom.custom_endpoint.clone()));
+        store.sync_default(&applied); // what the AI & Models pane does when it saves
+        let main = store.get(DEFAULT_CREDENTIAL_ID).expect("the main AI key");
+        assert_eq!((main.kind, main.secret.as_str(), main.endpoint.as_str()), (CredentialKind::OpenAi, "sk-openai", ""));
+    }
 }
 
 mod credential_form {

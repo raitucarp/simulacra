@@ -7,7 +7,8 @@ use crate::ui::features::composer::ComposerModalPanel;
 use crate::ui::features::journey::celebration::CelebrationLayer;
 use crate::ui::features::journey::PomodoroClock;
 use crate::ui::features::popovers::workspace::MENU_ANCHOR_ID;
-use crate::ui::features::title_bar::AppTitleBar;
+use crate::ui::features::title_bar::{AgentsChipActions, AgentsChips, AppTitleBar};
+use std::rc::Rc;
 use gpui_kit::*;
 
 impl AppView {
@@ -27,6 +28,20 @@ impl AppView {
         .dev_api_badge(self.dev_api_badge(cx)) // WS1
         .mini_timer(self.mini_timer(cx)) // WS4
         .workspaces(self.workspaces.prefs.clone(), self.workspace_handler(bind)) // the mode tabs
+        .agents_chips(self.agents_chips(bind)) // P13
+    }
+
+    /// Whether agents can speak, who is writing, and what the chips' menus can do (P13).
+    fn agents_chips(&self, bind: &Binder) -> AgentsChips {
+        let on = AgentsChipActions {
+            open_ai_settings: Rc::new(bind.act(Self::open_ai_settings)),
+            open_agent_settings: Rc::new(bind.act(Self::open_agent_settings)),
+            turn_on: Rc::new(bind.act(Self::enable_autonomous_posting)),
+            pause: Rc::new(bind.act(Self::pause_agents)),
+            test: Rc::new(bind.act(Self::test_ai_connection)),
+        };
+        let (writing, waiting) = self.agents_writing();
+        AgentsChips { status: self.agents_status(), writing, waiting, on }
     }
 
     /// The Pomodoro's small timer, while a period is under way or a break waits (WS4).

@@ -11,3 +11,8 @@ pub const ONBOARDING_DOT: &str = "onboarding-dot";
 pub const COACH_MARK: &str = "coach-";
 pub const COACH_POPOVER: &str = "coach-popover";
 pub const COACH_GOT_IT: &str = "coach-got-it";
+/// The tour's "Connect a model" step: "Choose a model and key", "Test connection" and the
+/// autonomous-posting switch (P13).
+pub const ONBOARDING_CONNECT_SETUP: &str = "onboarding-connect-setup";
+pub const ONBOARDING_CONNECT_TEST: &str = "onboarding-connect-test";
+pub const ONBOARDING_CONNECT_AUTONOMY: &str = "onboarding-connect-autonomy";

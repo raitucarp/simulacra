@@ -1,6 +1,6 @@
 //! Frames in the shell: "Ask agents to fill in" a frame or one of its places. Each place goes
 //! to a different agent that may read the frame and whose engine is ready, one short piece
-//! each, through the usual gates: quiet hours, "Ask before spending", today's budget, the
+//! each, through the usual gates: "Ask before spending", today's budget, the
 //! queue and the engine's back-off. Their replies land in the place they were asked for.
 //! Each agent is told the pieces around its place (a tree's path, the pieces already there).
 //! A tool whose places are steps taken in order is filled one step at a time, built on what
@@ -76,9 +76,6 @@ impl AppView {
 
     /// Asks agents to fill in `frame` (`None`: every place) or one place of it.
     pub(in crate::ui::features::shell) fn ask_agents_for_frame(&mut self, frame: PostId, place: Option<Place>, window: &mut Window, cx: &mut Context<Self>) {
-        if self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32) {
-            return self.notify_data(tr("frames.notice.quiet"), window, cx);
-        }
         let places = match self.places_to_fill(&frame, place.clone()) {
             Ok(places) => places,
             Err(notice) => return self.notify_data(tr(notice), window, cx),

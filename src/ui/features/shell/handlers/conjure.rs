@@ -16,7 +16,6 @@ impl AppView {
         }
         self.conjure.cancel_running();
         self.conjure.sheet = Some(ConjureSheet::new(mode, inspiration));
-        (self.conjure.held, self.conjure.quiet_ok) = (None, false);
         self.set_conjure_text(seed, window, cx);
         self.conjure.tweak.update(cx, |editor, cx| editor.set_value("", window, cx));
         self.conjure.prompt.update(cx, |editor, cx| editor.focus(window, cx));
@@ -51,7 +50,6 @@ impl AppView {
         match event {
             E::Close => return self.close_conjure(window, cx),
             E::Generate => self.generate_conjure(window, cx),
-            E::GenerateAnyway => self.generate_conjure_anyway(window, cx),
             E::RollOffline => self.roll_conjure(cx),
             E::Stop => self.stop_conjure(),
             E::Tweak(tweak) => self.tweak_conjure(tweak, window, cx),

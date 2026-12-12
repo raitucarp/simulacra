@@ -88,3 +88,14 @@ fn a_post_seed_resolves_its_document_and_drops_unknown_ids() {
     let missing = PostSeed::document("doc_gone").resolve(&docs);
     assert!(missing.is_empty() && PostSeed::topic("x").resolve(&docs).document.is_none());
 }
+
+#[test]
+fn an_introduction_is_a_first_post_that_needs_nothing_to_answer() {
+    let intro = JobKind::Introduce;
+    assert!(intro.parent().is_none(), "P13: it works in an empty network");
+    assert_eq!(intro.asked(), Some(crate::domain::post::AiAsk::Introduce));
+    let prompt = intro.user_prompt(&baker());
+    assert!(prompt.contains("NEW CONVERSATION") && prompt.contains("Introduce yourself") && prompt.contains("opening post as Rina (@rina)"), "{prompt}");
+    let post = intro.post(baker(), network(), "Hello, I am Rina, and I bake.".into(), Default::default());
+    assert!(post.reply_to_id.is_none() && post.extras.sources.is_empty());
+}

@@ -1,6 +1,6 @@
 //! The "Ask before spending" confirm (sb P16, P12): how many AI requests the action sends, about
 //! how many tokens and to which model, what is left of today's budget, and "Don't ask again
-//! this session" for actions of up to this size. It reuses the app's alert dialog, like the
+//! this session" for actions of up to this size, and what such a request carries (U-18). It reuses the app's alert dialog, like the
 //! delete confirmations.
 
 use super::super::view::AppView;
@@ -49,6 +49,7 @@ pub(super) fn open_spend_dialog(view: WeakEntity<AppView>, ask: SpendAsk, window
     let SpendAsk { estimate, left, gap, resume, decline } = ask;
     let (remember, resume, decline) = (Rc::new(Cell::new(false)), Rc::new(RefCell::new(Some(resume))), Rc::new(RefCell::new(decline)));
     let (summary, size) = (spend_summary(&estimate, left), estimate.requests as usize);
+    let privacy = t!("spend.confirm.privacy").to_string();
     window.open_alert_dialog(cx, move |alert, _, _| {
         let (ok_view, close_view, accepted, pending, declined) = (view.clone(), view.clone(), resume.clone(), resume.clone(), decline.clone());
         let (tick, checked, estimate) = (remember.clone(), remember.clone(), estimate.clone());
@@ -56,7 +57,7 @@ pub(super) fn open_spend_dialog(view: WeakEntity<AppView>, ask: SpendAsk, window
             tick.set(*on);
             window.refresh();
         });
-        let body = div().flex().flex_col().gap(gap).child(summary.clone()).child(remember_box);
+        let body = div().flex().flex_col().gap(gap).child(summary.clone()).child(privacy.clone()).child(remember_box); // P13: what is sent, where it is sent
         alert
             .confirm()
             .title(t!("spend.confirm.title").to_string())

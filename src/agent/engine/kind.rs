@@ -9,6 +9,9 @@ use crate::domain::post::lens::Lens;
 use crate::domain::post::{AiAsk, PostExtras, ResolvedSeed, SourceKind, SourceRef};
 use crate::domain::{AuthoredPost, NetworkId, Post, Profile};
 
+/// What a new agent is asked to write about in its introduction.
+const INTRODUCE_TOPIC: &str = "Introduce yourself to this network: who you are, what you care about, and what you hope to think about here. This is your first post.";
+
 /// The kind of post an [`super::EngineJob`] produces.
 #[derive(Debug, Clone, PartialEq)]
 pub enum JobKind {
@@ -16,6 +19,9 @@ pub enum JobKind {
     Reply(AuthoredPost),
     /// Start a new conversation, seeded by an optional topic and/or vault document.
     NewPost(ResolvedSeed),
+    /// P13: a new agent's first post, introducing itself to the network (it needs no post
+    /// to answer, so it works in an empty network).
+    Introduce,
     /// Reply to `parent` with progress on its to-do `item`, handed to the agent (D12).
     Progress { parent: AuthoredPost, item: String },
     /// N16: reply to `parent` through `lens`; the reply keeps its lens.
@@ -42,7 +48,7 @@ impl JobKind {
     pub fn parent(&self) -> Option<&AuthoredPost> {
         match self {
             Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::Alchemy { parent, .. } | Self::TextOp { source: parent, .. } | Self::Version { post: parent, .. } => Some(parent),
-            Self::NewPost(_) => None,
+            Self::NewPost(_) | Self::Introduce => None,
         }
     }
 
@@ -52,6 +58,7 @@ impl JobKind {
         Some(match self {
             Self::Reply(_) => AiAsk::Reply,
             Self::NewPost(seed) => AiAsk::NewPost { topic: seed.topic.trim().to_string(), document: seed.document.as_ref().map(|doc| doc.id.clone()) },
+            Self::Introduce => AiAsk::Introduce,
             Self::Progress { item, .. } => AiAsk::Progress { item: item.clone() },
             Self::Lens { .. } => AiAsk::Lens,
             Self::Frame { .. } => AiAsk::Frame,
@@ -65,6 +72,7 @@ impl JobKind {
         match self {
             Self::Reply(parent) => DialecticEngine::persona_user_prompt(parent, agent),
             Self::NewPost(seed) => DialecticEngine::root_user_prompt(agent, seed),
+            Self::Introduce => DialecticEngine::root_user_prompt(agent, &ResolvedSeed { topic: INTRODUCE_TOPIC.to_string(), document: None }),
             Self::Progress { parent, item } => DialecticEngine::progress_user_prompt(parent, agent, item),
             Self::Lens { parent, lens } => format!("{}\n\n{}", DialecticEngine::persona_user_prompt(parent, agent), lens.prompt_line()),
             Self::Version { post, task } => DialecticEngine::version_user_prompt(post, agent, task),
@@ -88,7 +96,7 @@ impl JobKind {
         };
         let mut post = match self {
             Self::Reply(parent) | Self::Progress { parent, .. } | Self::Lens { parent, .. } | Self::Frame { parent, .. } | Self::Alchemy { parent, .. } | Self::TextOp { source: parent, .. } | Self::Version { post: parent, .. } => build_reply(parent, agent, network, content),
-            Self::NewPost(_) => build_root_post(agent, network, content),
+            Self::NewPost(_) | Self::Introduce => build_root_post(agent, network, content),
         };
         post.extras = extras;
         if let Self::Lens { lens, .. } = self {

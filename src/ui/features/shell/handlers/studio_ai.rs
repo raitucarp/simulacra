@@ -1,5 +1,5 @@
 //! The Text studio's AI modifiers: one "Run" asks an agent for one stage's answer, through the
-//! generation queue and its gates (quiet hours, a key, the failure backoff, the spend check,
+//! generation queue and its gates (a key, the failure backoff, the spend check,
 //! who may read the post). The answer is kept with the post under the stage's input hash, so
 //! the stack shows it until the text before it changes. Never posted, never illustrated.
 
@@ -55,9 +55,6 @@ impl AppView {
         let (Some(post), Some((hash, prompt))) = (self.state.get_post(&post_id).cloned(), self.waiting_stage(modifier, cx)) else { return };
         if busy || post.is_locked() {
             return;
-        }
-        if self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32) {
-            return self.studio_problem("studio.quiet");
         }
         let Some(agent) = self.studio_agent(&post, &wanted) else { return self.studio_problem("studio.no_agent") };
         let estimate = self.agent_estimate(&text_only(&agent), &JobKind::TextOp { source: self.state.authored(&post), prompt: prompt.clone() }, &post.network_id);

@@ -100,6 +100,11 @@ impl GenerationQueue {
         self.pending.len()
     }
 
+    /// The agents generating now, in no particular order.
+    pub fn in_flight(&self) -> impl Iterator<Item = &ProfileId> {
+        self.in_flight.iter()
+    }
+
     /// Number of generations running.
     pub fn in_flight_len(&self) -> usize {
         self.in_flight.len()

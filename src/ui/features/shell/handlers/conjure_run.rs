@@ -1,4 +1,4 @@
-//! "Agent from a description", effectful side: the gates (a key, quiet hours), the shared
+//! "Agent from a description", effectful side: the gate (a key), the shared
 //! spending path and budget, then the request on the background executor. A reply lands only
 //! while its ticket is current. Without a key the sheet rolls offline from the Forge's
 //! randomizers, and the tweak chips nudge the numbers they can.
@@ -62,15 +62,6 @@ impl AppView {
         self.send_conjure(ask, window, cx);
     }
 
-    /// "Generate anyway" past quiet hours: the held request (or the prompt box).
-    pub(super) fn generate_conjure_anyway(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.conjure.quiet_ok = true;
-        match self.conjure.held.take() {
-            Some(ask) => self.send_conjure(ask, window, cx),
-            None => self.generate_conjure(window, cx),
-        }
-    }
-
     /// The prompt of `ask` and the answer room it needs (`None`: nothing to tweak).
     fn conjure_prompt(&self, ask: &ConjureAsk) -> Option<(String, u32)> {
         match ask {
@@ -81,13 +72,8 @@ impl AppView {
     }
 
     pub(super) fn send_conjure(&mut self, ask: ConjureAsk, window: &mut Window, cx: &mut Context<Self>) {
-        let hour = crate::time::local_now().hour() as u32;
-        match gate(self.state.llm_settings.has_api_key(), &self.state.preferences().agents, hour, self.conjure.quiet_ok) {
-            Gate::Ready => {}
-            blocked => {
-                self.conjure.held = Some(ask);
-                return self.set_conjure_status(ConjureStatus::Gated(blocked), cx);
-            }
+        if let blocked @ Gate::NoKey = gate(self.state.llm_settings.has_api_key()) {
+            return self.set_conjure_status(ConjureStatus::Gated(blocked), cx);
         }
         let resume = ask.clone();
         if self.confirm_spend(SpendEstimate::one(), Box::new(move |this, window, cx| this.send_conjure(resume, window, cx)), cx) {

@@ -32,6 +32,11 @@ impl FailureGates {
         self.gates.remove(key);
     }
 
+    /// Whether any engine saw a failure since its last success or reset.
+    pub fn any(&self) -> bool {
+        !self.gates.is_empty()
+    }
+
     /// Forgets every gate (settings or credentials changed).
     pub fn reset_all(&mut self) {
         self.gates.clear();

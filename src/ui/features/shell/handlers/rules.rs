@@ -104,11 +104,10 @@ impl AppView {
     /// Asks an agent to reply for a rule, or keeps the ask for a later heartbeat.
     fn ask_for_rule(&mut self, ask: RuleAsk, window: &mut Window, cx: &mut Context<Self>) {
         let Some(post) = self.state.get_post(&ask.post).cloned() else { return };
-        let quiet = self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32);
         if !self.within_reply_depth(&post) {
             return; // P12: a thread this deep is left for the user
         }
-        let held = quiet || !self.pace_has_room(); // P12: the rate limit
+        let held = self.is_quiet_now() || !self.pace_has_room(); // P12: the rate limit; P13: the one quiet-hours rule
         let agents = if held { Vec::new() } else { self.agents_for(&ask) };
         let Some(agent) = agents.into_iter().find(|agent| self.scheduler.queue.start_now(&agent.id)) else {
             return self.state.rules.wait_ask(ask);

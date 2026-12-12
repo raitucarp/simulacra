@@ -11,11 +11,13 @@ use crate::domain::{NetworkId, Profile, ProfileId};
 
 impl AppView {
     /// What a manual `mode` asks for: a reply to the network's top post (`None` while the
-    /// network has no posts), or a new post from the seed with its vault document resolved.
+    /// network has no posts), a new post from the seed with its vault document resolved, or a
+    /// new agent's introduction (P13).
     pub(super) fn trigger_job_kind(&self, mode: TriggerMode) -> Option<JobKind> {
         match mode {
             TriggerMode::Reply => self.state.current_network_posts().find(|p| !p.is_locked() && p.extras.audience.is_none()).map(|p| JobKind::Reply(self.state.authored(p))),
             TriggerMode::NewPost { seed } => Some(JobKind::NewPost(seed.resolve(&self.state.documents))),
+            TriggerMode::Introduce => Some(JobKind::Introduce),
         }
     }
 

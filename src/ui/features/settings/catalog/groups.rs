@@ -49,7 +49,7 @@ const WRITING: &[SettingsGroup] = &[
     group("versions", &[Field(F::Writing(Wrt::ImmutablePosts)), Field(F::Writing(Wrt::AgentRevisions))]), // immutable posts
 ];
 const AI: &[SettingsGroup] = &[
-    group("provider", &[Embedded(Pane::AiProvider)]),
+    group("provider", &[SettingRow::Note(Note::AiSent), Embedded(Pane::AiProvider)]), // P13: what is sent, where the provider is chosen
     group("credentials", &[Embedded(Pane::Credentials)]),
     group("requests", &[Field(F::Ai(Ai::RequestTimeout)), Field(F::Ai(Ai::MaxRetries))]),
     group("budget", &[Field(F::Ai(Ai::DailyRequestBudget)), Field(F::Ai(Ai::DailyTokenCap)), Field(F::Ai(Ai::AskBeforeSpending)), Field(F::Ai(Ai::QuietRequests)), Embedded(Pane::Usage)]), // P12: the usage meter

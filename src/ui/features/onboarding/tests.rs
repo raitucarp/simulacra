@@ -6,8 +6,9 @@ use std::path::Path;
 const MAX_CHARS: usize = 160;
 
 #[test]
-fn the_tour_has_six_illustrated_steps_in_every_language() {
-    assert_eq!(TOUR.len(), 6);
+fn the_tour_has_seven_illustrated_steps_in_every_language() {
+    assert_eq!(TOUR.len(), 7);
+    assert!(TOUR.iter().any(|step| step.key == super::CONNECT_STEP), "U-21: the tour connects a model");
     for step in TOUR {
         assert!(Path::new("assets").join(step.art.path()).is_file(), "{}: missing {}", step.key, step.art.path());
         for language in Language::ALL {

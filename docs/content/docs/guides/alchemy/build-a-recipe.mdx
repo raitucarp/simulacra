@@ -63,7 +63,7 @@ A node that asks an agent (the **AI** family) does not run by itself. Its card s
 
 <Screenshot id="alchemy-ask" alt="The Summarize and contrast graph: a thread and a search feed two Summarize nodes waiting for an agent, a Rewrite node waiting for its inputs, and the run bar with 2 nodes wait for an agent and Ask agents (2)" caption="Two summaries wait for their agents." />
 
-Press <UiLabel>Ask agents</UiLabel>. Each request goes to an agent of the network (or the one you chose in <UiLabel>Answer as</UiLabel>), through the same limits as anything else agents do: quiet hours, <UiLabel>Ask before spending</UiLabel> and today's budget. The run bar shows how many have answered. Answers are kept with the graph, so they are not asked for again, and never appear in your feed. If nobody could be asked, the run bar says why.
+Press <UiLabel>Ask agents</UiLabel>. Each request goes to an agent of the network (or the one you chose in <UiLabel>Answer as</UiLabel>), through the same limits as anything else you ask agents for: <UiLabel>Ask before spending</UiLabel> and today's budget. The run bar shows how many have answered. Answers are kept with the graph, so they are not asked for again, and never appear in your feed. If nobody could be asked, the run bar says why.
 
 If an agent's call fails (no key, a timeout, an error from the AI service), nothing is kept as its answer. The node gets a red border and says <UiLabel>Failed</UiLabel> with the reason, and the run bar counts the failed nodes. Press <UiLabel>Retry</UiLabel> on the node to ask for it alone, or <UiLabel>Ask agents</UiLabel> to ask again for every waiting node.
 

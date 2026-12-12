@@ -1,7 +1,8 @@
 //! [`TourOverlay`]: the dialog. The art changes with the step on a tinted backdrop, the text
 //! under it keeps its height, and Tab stays inside while it is open.
 
-use super::steps::{step_after, TourStep, TOUR};
+use super::connect::{connect_panel, ConnectActions, ConnectView};
+use super::steps::{step_after, TourStep, CONNECT_STEP, TOUR};
 use crate::theme::{Gradient, ThemeTokens};
 use crate::ui::atoms::ElevationExt;
 use crate::ui::components::DevId;
@@ -16,6 +17,8 @@ const BACKDROP_ID: &str = "onboarding-backdrop";
 const TRAP_ID: &str = "onboarding-trap";
 const DIALOG_ID: &str = dev_ids::ONBOARDING;
 const ENTER_ID: &str = "onboarding-enter";
+/// The "Connect a model" step's art is this share of the others', leaving room for its panel.
+const CONNECT_ART_SCALE: f32 = 0.6;
 
 /// What the tour asks its owner to do.
 #[derive(Clone)]
@@ -26,6 +29,8 @@ pub struct TourActions {
     pub on_start: Rc<dyn Fn(&mut Window, &mut App)>,
     /// Ends the tour (skipped, or finished without a thinker).
     pub on_end: Rc<dyn Fn(&mut Window, &mut App)>,
+    /// The "Connect a model" step's buttons and switch.
+    pub connect: ConnectActions,
 }
 
 /// The tour at one step.
@@ -35,11 +40,12 @@ pub struct TourOverlay {
     pub(super) step: usize,
     focus: FocusHandle,
     pub(super) actions: TourActions,
+    connect: ConnectView,
 }
 
 impl TourOverlay {
-    pub fn new(theme: &ThemeTokens, step: usize, focus: FocusHandle, actions: TourActions) -> Self {
-        Self { theme: theme.clone(), step: step.min(TOUR.len() - 1), focus, actions }
+    pub fn new(theme: &ThemeTokens, (step, connect): (usize, ConnectView), focus: FocusHandle, actions: TourActions) -> Self {
+        Self { theme: theme.clone(), step: step.min(TOUR.len() - 1), focus, actions, connect }
     }
 
     pub(super) fn is_last(&self) -> bool {
@@ -48,7 +54,8 @@ impl TourOverlay {
 
     fn art(&self, step: TourStep) -> Div {
         let theme = &self.theme;
-        let art = step.art.illustration(theme.guide_tour_art_height);
+        let scale = if step.key == CONNECT_STEP { CONNECT_ART_SCALE } else { 1.0 }; // room for the panel under it
+        let art = step.art.illustration(theme.guide_tour_art_height * scale);
         div().w_full().flex().justify_center().py(theme.section_gap).rounded_t(theme.radius_xl).bg(theme.gradient(Gradient::Backdrop)).child(scale_in(step.key, art, Speed::Slow))
     }
 
@@ -65,6 +72,7 @@ impl TourOverlay {
             .text_center()
             .child(div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_xl).font_weight(FontWeight::BOLD).text_color(theme.text_primary).child(step.title()))
             .child(div().max_w(theme.reader_measure_narrow_width).text_size(theme.font_size_base).line_height(relative(theme.line_height_body)).text_color(theme.text_secondary).child(step.body()))
+            .children((step.key == CONNECT_STEP).then(|| connect_panel(&self.connect, &self.actions.connect, theme)))
             .slide_up(step.key, theme)
             .into_any_element()
     }

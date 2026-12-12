@@ -49,7 +49,7 @@ pub(super) fn alchemy_mark(kind: &JobKind) -> Option<AlchemyMark> {
 /// Who could not write what.
 fn title(kind: &JobKind, name: &str) -> String {
     let key = match kind {
-        JobKind::NewPost(_) => "ai_failure.title.post",
+        JobKind::NewPost(_) | JobKind::Introduce => "ai_failure.title.post",
         JobKind::Version { .. } => "ai_failure.title.version",
         _ => "ai_failure.title.reply",
     };

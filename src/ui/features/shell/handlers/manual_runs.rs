@@ -18,8 +18,14 @@ impl AppView {
     /// A4: the dialog's "Write": runs `mode` for `agent` now, or queues it while the agent
     /// is already writing.
     pub(crate) fn start_manual_trigger(&mut self, agent: ProfileId, mode: TriggerMode, window: &mut Window, cx: &mut Context<Self>) {
+        self.start_run_as(agent, mode, SpendOrigin::Approved, window, cx);
+    }
+
+    /// [`Self::start_manual_trigger`] started by `origin` (P13: a new agent's introduction is
+    /// asked through the spend confirm, and followed like any run the user started).
+    pub(super) fn start_run_as(&mut self, agent: ProfileId, mode: TriggerMode, origin: SpendOrigin, window: &mut Window, cx: &mut Context<Self>) {
         let busy = self.scheduler.queue.is_in_flight(&agent);
-        if self.lab.runs.request(&agent, mode.clone(), busy) == Some(RunStatus::Writing) && !self.trigger_simulation_for_agent(Some(agent.clone()), mode, SpendOrigin::Approved, window, cx) {
+        if self.lab.runs.request(&agent, mode.clone(), busy) == Some(RunStatus::Writing) && !self.trigger_simulation_for_agent(Some(agent.clone()), mode, origin, window, cx) {
             self.lab.runs.finished(&agent, Err(not_started()));
         }
         cx.notify();

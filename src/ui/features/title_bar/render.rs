@@ -43,6 +43,7 @@ impl RenderOnce for AppTitleBar {
             .child(render_brand_section(self.on_toggle_left_sidebar, self.app_menu.map(|focus| (focus, self.journey)), active_net_name, &theme))
             // 2. Center: the workspace tabs between two drag zones, so the window moves from either side
             .children(middle)
+            .children(self.agents.map(|chips| super::agents_chips::render_agents_chips(chips, &theme))) // P13
             .children(self.mini_timer) // WS4
             .children(self.dev_badge.map(|text| super::dev_badge::render_dev_badge(text, &theme)))
             // 3. Right Section: PanelRight Toggle + Language + Settings + Window Controls

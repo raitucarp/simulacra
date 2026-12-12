@@ -23,3 +23,5 @@ pub const COMPOSER_ASSIST_ROW: &str = "composer-assist-row";
 pub const COMPOSER_MORE: &str = "modal-more-options-btn";
 /// The usage meter of Settings › AI & Models (P12); its line is `settings-usage:today`.
 pub const SETTINGS_USAGE: &str = "settings-usage";
+/// P14: the main stream's column, the keyboard's home in the posts (its open post holds the focus).
+pub const FEED_STREAM: &str = "feed-stream";

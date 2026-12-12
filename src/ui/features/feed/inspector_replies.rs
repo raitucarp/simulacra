@@ -29,7 +29,7 @@ fn style_for(has_top: bool, has_bottom: bool) -> ThreadlineStyle {
 }
 
 fn card(ctx: &InspectorContext<'_>, post: &Post, style: ThreadlineStyle) -> AnyElement {
-    let mode = CardMode { is_focused: false, style, selectable: true };
+    let mode = CardMode { is_focused: false, style, selectable: true, focus: None };
     ctx.callbacks.render_post(post, ctx.state, ctx.theme, mode)
 }
 
@@ -62,7 +62,7 @@ pub(crate) fn conversation_children(ctx: &InspectorContext<'_>, conversation: &C
 /// The inspected post, elevated, joined to its ancestor chain.
 fn focused_card(ctx: &InspectorContext<'_>, conversation: &Conversation<'_>) -> AnyElement {
     let style = style_for(!conversation.ancestors.is_empty(), false);
-    let mode = CardMode { is_focused: true, style, selectable: false };
+    let mode = CardMode { is_focused: true, style, selectable: false, focus: None };
     div()
         .w_full()
         .bg(ctx.theme.bg_elevated)

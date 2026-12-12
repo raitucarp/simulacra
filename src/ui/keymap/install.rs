@@ -45,6 +45,7 @@ pub fn action_of(target: ShortcutTarget) -> Box<dyn Action> {
         ShortcutTarget::Review(key) => review_action(key),
         ShortcutTarget::Format(mark) => format_action(mark),
         ShortcutTarget::SaveDocument => Box::new(SaveDocument),
+        ShortcutTarget::Stream(key) => crate::ui::features::feed::stream_action(key), // P14
     }
 }
 

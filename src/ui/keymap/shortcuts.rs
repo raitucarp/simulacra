@@ -5,6 +5,7 @@
 
 use crate::ui::features::command_palette::CommandId;
 use crate::domain::post::format::FormatMark;
+use crate::ui::features::feed::StreamKey;
 
 /// Where a shortcut is active (the key context it is bound in).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,6 +26,7 @@ pub enum KeyScope {
     Review,
     /// The vault's add / edit form (U-04).
     VaultEditor,
+    Stream, // P14: the main stream of posts, while no text field in it is focused
 }
 
 /// A key of the review session: reveal the answer, or grade (pick an option in a quiz).
@@ -66,6 +68,7 @@ pub enum ShortcutTarget {
     /// Toggles a mark on the selection of a composer draft.
     Format(FormatMark),
     SaveDocument, // the vault form (U-04)
+    Stream(StreamKey), // P14: moves through and acts on the stream's posts
 }
 
 /// A lightbox key (sb C3).
@@ -92,7 +95,11 @@ const fn scoped(keys: &'static str, target: ShortcutTarget, scope: KeyScope) -> 
     Shortcut { keys, target, scope }
 }
 
-use CommandId as C; use FormatMark as F; use PaletteKey as P; use ReviewKey as R; use ShortcutTarget as T;
+const fn stream(keys: &'static str, key: StreamKey) -> Shortcut {
+    Shortcut { keys, target: ShortcutTarget::Stream(key), scope: KeyScope::Stream }
+}
+
+use CommandId as C; use FormatMark as F; use PaletteKey as P; use ReviewKey as R; use ShortcutTarget as T; use StreamKey as S;
 
 /// The keymap. The first chord of a target is the one shown next to it in menus and the palette.
 pub const SHORTCUTS: &[Shortcut] = &[
@@ -117,26 +124,18 @@ pub const SHORTCUTS: &[Shortcut] = &[
     scoped("secondary-b", T::Format(F::Bold), KeyScope::Input), scoped("secondary-i", T::Format(F::Italic), KeyScope::Input),
     scoped("secondary-u", T::Format(F::Underline), KeyScope::Input), scoped("secondary-e", T::Format(F::Code), KeyScope::Input),
     scoped("secondary-shift-s", T::Format(F::Spoiler), KeyScope::Input), scoped("secondary-s", T::SaveDocument, KeyScope::VaultEditor),
-    scoped("secondary-z", T::ForgeUndo, KeyScope::Forge),
-    scoped("secondary-shift-z", T::ForgeRedo, KeyScope::Forge),
-    scoped("ctrl-y", T::ForgeRedo, KeyScope::Forge),
-    scoped("escape", T::ForgeDismiss, KeyScope::Forge),
-    palette("up", P::Previous),
-    palette("down", P::Next),
-    palette("enter", P::Confirm),
-    palette("escape", P::Dismiss),
-    palette("tab", P::NextGroup),
-    palette("shift-tab", P::PreviousGroup),
+    scoped("secondary-z", T::ForgeUndo, KeyScope::Forge), scoped("secondary-shift-z", T::ForgeRedo, KeyScope::Forge),
+    scoped("ctrl-y", T::ForgeRedo, KeyScope::Forge), scoped("escape", T::ForgeDismiss, KeyScope::Forge),
+    palette("up", P::Previous), palette("down", P::Next), palette("enter", P::Confirm),
+    palette("escape", P::Dismiss), palette("tab", P::NextGroup), palette("shift-tab", P::PreviousGroup),
     scoped("escape", T::CloseSheet, KeyScope::Sheet),
     scoped("escape", T::Lightbox(LightboxKey::Close), KeyScope::Lightbox),
-    scoped("left", T::Lightbox(LightboxKey::Previous), KeyScope::Lightbox),
-    scoped("right", T::Lightbox(LightboxKey::Next), KeyScope::Lightbox),
-    scoped("space", T::Review(R::Reveal), KeyScope::Review),
-    scoped("enter", T::Review(R::Reveal), KeyScope::Review),
-    scoped("1", T::Review(R::Again), KeyScope::Review),
-    scoped("2", T::Review(R::Hard), KeyScope::Review),
-    scoped("3", T::Review(R::Good), KeyScope::Review),
-    scoped("4", T::Review(R::Easy), KeyScope::Review),
+    scoped("left", T::Lightbox(LightboxKey::Previous), KeyScope::Lightbox), scoped("right", T::Lightbox(LightboxKey::Next), KeyScope::Lightbox),
+    scoped("space", T::Review(R::Reveal), KeyScope::Review), scoped("enter", T::Review(R::Reveal), KeyScope::Review),
+    scoped("1", T::Review(R::Again), KeyScope::Review), scoped("2", T::Review(R::Hard), KeyScope::Review),
+    scoped("3", T::Review(R::Good), KeyScope::Review), scoped("4", T::Review(R::Easy), KeyScope::Review),
+    stream("j", S::Next), stream("down", S::Next), stream("k", S::Previous), stream("up", S::Previous), // P14
+    stream("enter", S::Open), stream("r", S::Reply), stream("l", S::Like), stream(".", S::Menu), stream("tab", S::Leave), stream("shift-tab", S::LeaveBack),
 ];
 
 /// The chord shown for command `id` (its first binding), if it has one.

@@ -55,10 +55,10 @@ function purpose(call) {
 
 const shortcuts = [];
 const table = source.keymap.slice(source.keymap.indexOf('pub const SHORTCUTS'));
-for (const [, how, keys, rest] of table.matchAll(/\b(shell|palette|scoped)\("([^"]+)",\s*(?=([^\n]*))/g)) {
+for (const [, how, keys, rest] of table.matchAll(/\b(shell|palette|scoped|stream)\("([^"]+)",\s*(?=([^\n]*))/g)) {
   // A palette row names its key (`P::Next`); a scoped one its target and the place it works in.
-  const call = rest.split(/\),?\s*(?:shell|scoped|palette)\("/)[0];
-  const scope = how === 'shell' ? 'anywhere' : how === 'palette' ? 'the palette' : call.match(/KeyScope::(\w+)/)?.[1] ?? '';
+  const call = rest.split(/\),?\s*(?:shell|scoped|palette|stream)\("/)[0];
+  const scope = how === 'shell' ? 'anywhere' : how === 'palette' ? 'the palette' : how === 'stream' ? 'the posts' : call.match(/KeyScope::(\w+)/)?.[1] ?? '';
   shortcuts.push({ kind: 'Shortcut', key: `${chord(keys)} (${scope})`, chord: chord(keys), title: purpose(call) });
 }
 

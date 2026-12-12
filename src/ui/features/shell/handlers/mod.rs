@@ -131,7 +131,7 @@ mod spend_agents; // P12: agents spend too
 mod agent_activity; mod connect_test; // P13: who can speak and who is writing; "Test connection"
 mod spend_refused;
 mod storage; mod storage_rollback; mod backup; // U-11: a failed write is taken back; U-12: backups with media
-mod stream;
+mod stream; mod stream_keys; // P14: the stream's keyboard
 mod thinking;
 mod thinking_ai;
 mod thinking_argument;

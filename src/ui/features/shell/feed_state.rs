@@ -53,7 +53,7 @@ impl FeedState {
             feed_visible_count: DEFAULT_FEED_WINDOW_SIZE,
             feed_tab: FeedTab::default(),
             inspector_expanded: false,
-            stream: StreamList::default(),
+            stream: StreamList::new(cx),
             composer_input,
             composer_view,
             search_input,

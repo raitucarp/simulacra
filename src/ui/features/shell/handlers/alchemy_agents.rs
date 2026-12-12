@@ -7,14 +7,9 @@
 use super::super::view::AppView;
 use crate::agent::JobKind;
 use crate::domain::alchemy::AiRequest;
-use crate::domain::post_actions::ActionPrompt;
-use crate::domain::spend::SpendEstimate;
 use crate::domain::{PostId, Profile};
 use crate::ui::features::alchemy::labels::tr;
 use gpui_kit::*;
-
-/// The answer one request may take, in tokens.
-const ANSWER_TOKENS: u32 = 600;
 
 impl AppView {
     fn alchemy_told(&mut self, started: usize, notice: Option<String>, cx: &mut Context<Self>) {
@@ -38,27 +33,30 @@ impl AppView {
         let Some(post) = self.state.get_post(&graph).cloned().filter(|_| !agents.is_empty()) else {
             return self.alchemy_told(0, Some(tr("alchemy.notice.nobody")), cx);
         };
-        let (again, retry) = (graph.clone(), requests.clone());
-        if self.confirm_spend(SpendEstimate::requests(requests.len() as u32), Box::new(move |this, window, cx| this.ask_agents_for_alchemy(again, retry, window, cx)), cx) {
+        let parent = self.state.authored(&post);
+        let asks: Vec<(Profile, JobKind)> = requests.iter().enumerate().filter_map(|(index, request)| {
+            let named = request.agent.as_ref().and_then(|id| agents.iter().find(|agent| agent.id.as_str() == id));
+            named.or_else(|| agents.get(index % agents.len())).map(|agent| (agent.clone(), JobKind::Alchemy { parent: parent.clone(), request: request.clone() }))
+        }).collect();
+        let (again, retry) = (graph.clone(), requests);
+        if self.confirm_spend(self.asks_estimate(&asks, &post.network_id), Box::new(move |this, window, cx| this.ask_agents_for_alchemy(again, retry, window, cx)), cx) {
             return self.alchemy_told(0, None, cx);
         }
-        let (parent, mut started, mut notice) = (self.state.authored(&post), 0, None);
-        for (index, request) in requests.into_iter().enumerate() {
-            let named = request.agent.as_ref().and_then(|id| agents.iter().find(|agent| agent.id.as_str() == id));
-            let Some(agent) = named.or_else(|| agents.get(index % agents.len())).cloned() else { continue };
-            if self.charge_ai_request(&ActionPrompt { system: String::new(), user: request.prompt() }, ANSWER_TOKENS).is_err() {
-                notice = Some(tr("alchemy.notice.budget"));
-                break;
-            }
+        let (mut started, mut notice) = (0, None);
+        for (agent, kind) in asks {
             if !self.scheduler.queue.start_now(&agent.id) {
                 notice = Some(tr("alchemy.notice.busy"));
                 continue;
             }
-            started += 1;
+            let JobKind::Alchemy { request, .. } = &kind else { continue };
             if let Some(host) = self.alchemy.as_mut() {
                 host.asked.insert((graph.clone(), request.key.clone())); // U-14: Stop forgets it
             }
-            self.spawn_generation(agent, JobKind::Alchemy { parent: parent.clone(), request }, post.network_id.clone(), window, cx);
+            if !self.spawn_generation(agent, kind, post.network_id.clone(), window, cx) {
+                notice = Some(tr("alchemy.notice.budget")); // P12: refused before it was sent
+                break;
+            }
+            started += 1;
         }
         self.alchemy_told(started, notice, cx);
     }

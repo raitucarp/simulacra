@@ -31,10 +31,7 @@ impl AppView {
             self.semantic.queue = std::mem::take(&mut self.semantic.queue).failed(batch.generation, FailureKind::Budget);
             return self.report_semantic_failure(FailureKind::Budget, "", window, cx);
         }
-        self.semantic.usage = self.semantic.usage.recorded(&today, 1, tokens);
-        if let Some(vault) = self.state.db.as_ref() {
-            let _ = vault.save_embedding_usage(&self.semantic.usage);
-        }
+        self.record_spend(crate::domain::spend::UsageSource::Search, 1, tokens);
         let client = EmbeddingClient::new(self.embedding_config());
         let inputs: Vec<EmbedInput> = batch.jobs.iter().map(|job| EmbedInput { title: job.title.clone(), text: job.text.clone() }).collect();
         let task = cx.background_executor().spawn(async move { embed_blocking(&client, TaskType::RetrievalDocument, &inputs) });

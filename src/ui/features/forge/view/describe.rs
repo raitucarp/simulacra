@@ -2,7 +2,10 @@
 //! background executor, parses the reply and applies it as one undo step.
 
 use super::state::{DescribeStatus, Notice};
+use super::paid::PaidCall;
 use super::ForgeView;
+use crate::agent::runtime::model_label;
+use crate::domain::post_actions::ActionPrompt;
 use crate::agent::LlmClient;
 use crate::state::forge::{describe_prompt, parse_described, DraftPatch, ParseError, PatchWarning};
 use crate::ui::features::forge::text::{field_label, tr, tr_count, tr_with};
@@ -65,7 +68,7 @@ impl ForgeView {
     }
 
     /// Sends the description to the AI (or explains why it cannot).
-    pub fn describe(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    pub fn describe(&mut self, _: &mut Window, cx: &mut Context<Self>) {
         let text = self.start.describe_text.trim().to_string();
         let client = LlmClient::new(self.context.llm.clone());
         self.start.describe_status = if text.is_empty() {
@@ -80,7 +83,13 @@ impl ForgeView {
             return;
         }
         self.guide.thinking = true;
-        let prompt = describe_prompt(&text);
+        let prompt = ActionPrompt { system: DESCRIBE_SYSTEM_PROMPT.to_string(), user: describe_prompt(&text) };
+        self.ask_to_pay(PaidCall::Describe, prompt, (model_label(&self.context.llm), self.context.llm.max_tokens), cx);
+    }
+
+    /// Sends the description, once the host allowed it (P12).
+    pub(super) fn send_describe(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let (client, prompt) = (LlmClient::new(self.context.llm.clone()), describe_prompt(self.start.describe_text.trim()));
         let task = cx.background_executor().spawn(async move { request(&client, &prompt) });
         cx.spawn_in(window, async move |this, cx| {
             let reply = task.await;

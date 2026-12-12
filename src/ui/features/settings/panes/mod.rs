@@ -13,6 +13,7 @@ mod last_error; // U-13: the Last AI error row
 mod licences; // S13
 mod runtimes; // P1
 mod symbol_sets; // S13
+mod usage; // P12: the usage meter
 
 pub(super) use about::render_about;
 pub(super) use ai::render_ai_pane;
@@ -27,4 +28,5 @@ pub(super) use runtimes::render_runtimes;
 pub use runtimes::{checked_label, RuntimeAction, RuntimeCallback, RuntimesProps};
 pub use licences::LicenceView;
 pub(super) use symbol_sets::render_symbol_sets;
+pub(super) use usage::render_usage;
 pub use symbol_sets::{action_set, set_label, SetDownload, SymbolSetAction, SymbolSetCallback, SymbolSetsProps};

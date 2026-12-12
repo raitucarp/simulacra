@@ -12,6 +12,8 @@ pub const MAX_RETRIES: Bounds = Bounds::new(0, 5, 1);
 pub const DAILY_REQUESTS: Bounds = Bounds::new(0, 10_000, 50);
 /// Tokens per day; 0 means no limit.
 pub const DAILY_TOKENS: Bounds = Bounds::new(0, 5_000_000, 50_000);
+/// Actions of up to this many requests run without a confirm; 0 asks for every action.
+pub const QUIET_REQUESTS: Bounds = Bounds::new(0, 20, 1);
 const DEFAULT_TIMEOUT_SECONDS: u32 = 60;
 const DEFAULT_RETRIES: u32 = 2;
 
@@ -19,16 +21,18 @@ const DEFAULT_RETRIES: u32 = 2;
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AiPrefs {
-    /// Consumed by a later wave.
+    /// Tools, the Arena and embeddings (agents use their engine's own timeout).
     pub request_timeout_seconds: u32,
-    /// Consumed by a later wave.
+    /// Tools, the Arena and embeddings.
     pub max_retries: u32,
-    /// Requests per day (0 = no limit). Consumed by a later wave.
+    /// Requests per day (0 = no limit), agents' posts included.
     pub daily_request_budget: u32,
-    /// Tokens per day (0 = no limit). Consumed by a later wave.
+    /// Tokens per day (0 = no limit), agents' posts included.
     pub daily_token_cap: u32,
-    /// Confirm before a paid request the user started. Consumed by a later wave.
+    /// Confirm before a paid request the user started.
     pub ask_before_spending: bool,
+    /// "Don't ask for up to": actions this small skip the confirm.
+    pub quiet_requests: u32,
 }
 
 impl Default for AiPrefs {
@@ -39,6 +43,7 @@ impl Default for AiPrefs {
             daily_request_budget: 0,
             daily_token_cap: 0,
             ask_before_spending: true,
+            quiet_requests: 0,
         }
     }
 }
@@ -51,6 +56,7 @@ impl AiPrefs {
             max_retries: MAX_RETRIES.clamp_u32(self.max_retries),
             daily_request_budget: DAILY_REQUESTS.clamp_u32(self.daily_request_budget),
             daily_token_cap: DAILY_TOKENS.clamp_u32(self.daily_token_cap),
+            quiet_requests: QUIET_REQUESTS.clamp_u32(self.quiet_requests),
             ..self
         }
     }

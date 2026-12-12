@@ -52,6 +52,7 @@ impl AppView {
             media_path: state.media_dir().display().to_string(),
             scheduler: self.scheduler_status(),
             dev_api: self.dev_api_view(cx), // WS1
+            usage: self.usage_view(), // P12
             query: self.settings_ui.query(cx),
             ai_dirty,
             confirming: self.settings_ui.confirming,

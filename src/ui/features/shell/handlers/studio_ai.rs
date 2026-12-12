@@ -6,7 +6,6 @@
 use super::super::studio_host::StudioRun;
 use super::super::view::AppView;
 use crate::agent::{DialecticEngine, JobKind, SimulationOutcome};
-use crate::domain::spend::SpendEstimate;
 use crate::domain::text_ops::{clean_answer, StageStatus};
 use crate::domain::{Post, PostId, Profile};
 use crate::ui::features::data::tr;
@@ -15,6 +14,13 @@ use tokio::sync::oneshot::error::RecvError;
 
 /// The parameter naming the agent of the persona voice.
 const AGENT_PARAM: &str = "agent";
+
+/// `agent` as the studio runs it: plain text, no tools.
+fn text_only(agent: &Profile) -> Profile {
+    let mut agent = agent.clone();
+    agent.config.engine.tools.clear();
+    agent
+}
 
 impl AppView {
     /// The agent to run a stage: the one the modifier names, else the first of the post's
@@ -54,7 +60,8 @@ impl AppView {
             return self.studio_problem("studio.quiet");
         }
         let Some(agent) = self.studio_agent(&post, &wanted) else { return self.studio_problem("studio.no_agent") };
-        if self.confirm_spend(SpendEstimate::one(), Box::new(move |this, window, cx| this.run_studio_stage(modifier, window, cx)), cx) {
+        let estimate = self.agent_estimate(&text_only(&agent), &JobKind::TextOp { source: self.state.authored(&post), prompt: prompt.clone() }, &post.network_id);
+        if self.confirm_spend(estimate, Box::new(move |this, window, cx| this.run_studio_stage(modifier, window, cx)), cx) {
             return;
         }
         if !self.scheduler.queue.start_now(&agent.id) {
@@ -65,8 +72,13 @@ impl AppView {
 
     /// Runs the job off the UI thread: plain text, no tools, no picture.
     fn spawn_studio_run(&mut self, run: StudioRun, agent: Profile, post: &Post, prompt: String, window: &mut Window, cx: &mut Context<Self>) {
-        let mut job = self.engine_job(agent, JobKind::TextOp { source: self.state.authored(post), prompt }, post.network_id.clone());
+        let mut job = self.engine_job(text_only(&agent), JobKind::TextOp { source: self.state.authored(post), prompt }, post.network_id.clone());
         (job.tools, job.plan.image, job.plan.structured) = (None, None, None);
+        if let Err(refused) = self.charge_generation(&job, super::spend_agents::SpendOrigin::Asked) {
+            self.scheduler.queue.complete(&run.agent); // P12: charged like any agent's request
+            let kind = match refused { super::spend_agents::Refused::Told(kind) => kind, super::spend_agents::Refused::Held => crate::domain::post_actions::ActionFailureKind::Budget };
+            return self.studio_problem(&format!("ai_failure.reason.{}", kind.key()));
+        }
         if let Some(session) = self.studio.open.as_mut() {
             session.problem = None;
             session.running.push(run.clone());

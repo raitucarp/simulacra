@@ -21,3 +21,5 @@ pub const COMPOSER_ASSIST: &str = "composer-assist";
 pub const COMPOSER_ASSIST_ROW: &str = "composer-assist-row";
 /// The composer's More menu.
 pub const COMPOSER_MORE: &str = "modal-more-options-btn";
+/// The usage meter of Settings › AI & Models (P12); its line is `settings-usage:today`.
+pub const SETTINGS_USAGE: &str = "settings-usage";

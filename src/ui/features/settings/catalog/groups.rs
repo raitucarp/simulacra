@@ -52,7 +52,7 @@ const AI: &[SettingsGroup] = &[
     group("provider", &[Embedded(Pane::AiProvider)]),
     group("credentials", &[Embedded(Pane::Credentials)]),
     group("requests", &[Field(F::Ai(Ai::RequestTimeout)), Field(F::Ai(Ai::MaxRetries))]),
-    group("budget", &[Field(F::Ai(Ai::DailyRequestBudget)), Field(F::Ai(Ai::DailyTokenCap)), Field(F::Ai(Ai::AskBeforeSpending))]),
+    group("budget", &[Field(F::Ai(Ai::DailyRequestBudget)), Field(F::Ai(Ai::DailyTokenCap)), Field(F::Ai(Ai::AskBeforeSpending)), Field(F::Ai(Ai::QuietRequests)), Embedded(Pane::Usage)]), // P12: the usage meter
 ];
 const EMBEDDINGS: &[SettingsGroup] = &[
     group("model", &[Field(F::Embeddings(Emb::Provider)), Field(F::Embeddings(Emb::Model)), Field(F::Embeddings(Emb::Endpoint)), Field(F::Embeddings(Emb::Dimensions))]),
@@ -64,6 +64,7 @@ const IMAGES: &[SettingsGroup] = &[
 ];
 const AGENTS: &[SettingsGroup] = &[
     group("autonomy", &[Field(F::Agents(Agt::AutonomousPosting)), Embedded(Pane::SchedulerStatus), Field(F::Agents(Agt::MaxConcurrent))]),
+    group("limits", &[Field(F::Agents(Agt::PostsPerHour)), Field(F::Agents(Agt::ReplyDepthLimit))]), // P12: both wired now
     group("quiet", &[Field(F::Agents(Agt::QuietHours)), Field(F::Agents(Agt::QuietStart)), Field(F::Agents(Agt::QuietEnd))]),
     group("rules", &[Field(F::Agents(Agt::RulesPaused))]), // if-then posts
 ];

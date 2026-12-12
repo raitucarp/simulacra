@@ -2,6 +2,7 @@
 //! behind the agent's current generation), following it to its post, and cancelling it.
 
 use super::super::view::AppView;
+use super::spend_agents::SpendOrigin;
 use crate::agent::schedule::RunStatus;
 use crate::domain::post::TriggerMode;
 use crate::domain::ProfileId;
@@ -18,16 +19,31 @@ impl AppView {
     /// is already writing.
     pub(crate) fn start_manual_trigger(&mut self, agent: ProfileId, mode: TriggerMode, window: &mut Window, cx: &mut Context<Self>) {
         let busy = self.scheduler.queue.is_in_flight(&agent);
-        if self.lab.runs.request(&agent, mode.clone(), busy) == Some(RunStatus::Writing) && !self.trigger_simulation_for_agent(Some(agent.clone()), mode, window, cx) {
+        if self.lab.runs.request(&agent, mode.clone(), busy) == Some(RunStatus::Writing) && !self.trigger_simulation_for_agent(Some(agent.clone()), mode, SpendOrigin::Approved, window, cx) {
             self.lab.runs.finished(&agent, Err(not_started()));
         }
         cx.notify();
     }
 
+    /// The run status's Retry of a run that left no failed run: the same request anew, asked
+    /// like any other (P12), then started as the dialog would.
+    pub(super) fn retry_manual_trigger(&mut self, agent: ProfileId, mode: TriggerMode, window: &mut Window, cx: &mut Context<Self>) {
+        let estimate = self.trigger_estimate(&agent, &mode).filter(|run| run.uses_model());
+        let model = self.simulation_agent(Some(&agent)).map(|profile| crate::agent::runtime::EnginePlan::model_of(&profile.config.engine, &self.state.llm_settings, &self.state.credentials).0);
+        if let (Some(run), Some(model)) = (estimate, model) {
+            let ask = crate::domain::spend::SpendEstimate::from(run).with_model(model);
+            let (again, retry) = (agent.clone(), mode.clone());
+            if self.confirm_spend(ask, Box::new(move |this, window, cx| this.start_manual_trigger(again, retry, window, cx)), cx) {
+                return;
+            }
+        }
+        self.start_manual_trigger(agent, mode, window, cx);
+    }
+
     /// Starts `agent`'s queued run once its generation has ended.
     pub(super) fn pump_manual_run(&mut self, agent: &ProfileId, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(mode) = self.lab.runs.take_queued(agent) {
-            if !self.trigger_simulation_for_agent(Some(agent.clone()), mode, window, cx) {
+            if !self.trigger_simulation_for_agent(Some(agent.clone()), mode, SpendOrigin::Approved, window, cx) {
                 self.lab.runs.finished(agent, Err(not_started()));
             }
         }

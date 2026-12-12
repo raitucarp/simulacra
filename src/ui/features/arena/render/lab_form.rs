@@ -70,7 +70,7 @@ impl ArenaPanel {
 
     pub(super) fn preview_line(&self, run: &RunPreview) -> String {
         let left = run.requests_left.map(|left| t!("arena.lab.preview_left", left = left).to_string()).unwrap_or_else(|| tr("arena.lab.preview_unlimited"));
-        let line = t!("arena.lab.preview", cells = run.cells, agents = run.agents, requests = run.requests, tokens = run.tokens).to_string();
+        let line = t!("arena.lab.preview", cells = run.cells, agents = run.agents, requests = run.requests, tokens = crate::ui::format::count(run.tokens)).to_string();
         match (run.over_cap(), run.fits()) {
             (true, _) => format!("{line} · {}", t!("arena.lab.preview_over_cap", max = crate::domain::arena::lab::MAX_LAB_REQUESTS)),
             (false, false) => format!("{line} · {left} · {}", tr("arena.lab.preview_over_budget")),

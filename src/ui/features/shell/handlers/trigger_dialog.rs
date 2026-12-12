@@ -22,7 +22,8 @@ use std::rc::Rc;
 const MAX_DOCUMENTS: usize = 8;
 
 impl AppView {
-    /// What `mode` would likely cost for `agent`; `None` when it cannot start.
+    /// What `mode` would likely cost for `agent` (with its engine's reply cap); `None` when it
+    /// cannot start.
     pub(crate) fn trigger_estimate(&self, agent: &ProfileId, mode: &TriggerMode) -> Option<TriggerEstimate> {
         let profile = self.simulation_agent(Some(agent))?;
         let kind: JobKind = self.trigger_job_kind(mode.clone())?;
@@ -32,8 +33,9 @@ impl AppView {
         let user = kind.user_prompt(&profile);
         let engine = &profile.config.engine;
         let ready = EnginePlan::gate_of(engine, &self.state.llm_settings, &self.state.credentials).1;
+        let max_tokens = EnginePlan::model_of(engine, &self.state.llm_settings, &self.state.credentials).1;
         let steps = if engine.tools.is_empty() { 0 } else { engine.max_tool_steps };
-        Some(trigger_estimate(&[system.as_str(), user.as_str()], self.state.llm_settings.max_tokens, steps, ready))
+        Some(trigger_estimate(&[system.as_str(), user.as_str()], max_tokens, steps, ready))
     }
 
     /// The network's vault documents a new post may start from.
@@ -49,6 +51,7 @@ impl AppView {
         let (documents, theme, view) = (self.seed_documents(), self.theme.clone(), cx.entity().downgrade());
         let choice = Rc::new(RefCell::new(TriggerChoice::default()));
         let title = t!("trigger.title", name = profile.name).to_string();
+        let model = EnginePlan::model_of(&profile.config.engine, &self.state.llm_settings, &self.state.credentials).0;
         window.open_alert_dialog(cx, move |alert, _, cx| {
             let current = choice.borrow().clone();
             let mode = current.mode(&topic.read(cx).value());
@@ -58,7 +61,7 @@ impl AppView {
                 *store.borrow_mut() = next;
                 window.refresh();
             });
-            let body = render_trigger_body(TriggerBody { choice: &current, topic: &topic, documents: &documents, estimate, on_change }, &theme);
+            let body = render_trigger_body(TriggerBody { choice: &current, topic: &topic, documents: &documents, estimate, model: model.clone(), on_change }, &theme);
             let (ok_view, ok_choice, ok_topic, ok_agent) = (view.clone(), choice.clone(), topic.clone(), agent.clone());
             alert
                 .confirm()

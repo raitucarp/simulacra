@@ -59,14 +59,14 @@ impl AppView {
     /// an agent already busy is asked on a later heartbeat.
     pub(in crate::ui::features::shell) fn dispatch_delegations(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         for job in self.state.pending_delegations() {
-            if !self.scheduler.queue.start_now(&job.agent.id) {
+            if !self.pace_has_room() || !self.scheduler.queue.start_now(&job.agent.id) {
                 continue;
             }
             let parent = self.state.get_post(&job.post_id).map(|post| self.state.authored(post));
             match (parent, self.state.mark_progress_asked(&job.post_id, job.index)) {
                 (Some(parent), Ok(())) => {
                     let network = parent.network_id.clone();
-                    self.spawn_generation(job.agent, JobKind::Progress { parent, item: job.item }, network, window, cx);
+                    self.spawn_standing(job.agent, JobKind::Progress { parent, item: job.item }, network, window, cx);
                 }
                 (_, result) => {
                     self.scheduler.queue.complete(&job.agent.id);

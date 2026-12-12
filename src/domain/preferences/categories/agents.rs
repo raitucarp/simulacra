@@ -23,7 +23,8 @@ const DEFAULT_REPLY_DEPTH: u32 = 6;
 pub struct AgentPrefs {
     /// The autonomous scheduler switch (off until the user turns it on).
     pub autonomous_posting: bool,
-    /// Consumed by a later wave.
+    /// What agents write on their own (turns, rules, to-dos, rethinking), per hour across
+    /// all agents.
     pub posts_per_hour: u32,
     /// No autonomous posts between `quiet_start` and `quiet_end` (local hours).
     pub quiet_hours: bool,
@@ -31,7 +32,7 @@ pub struct AgentPrefs {
     pub quiet_end: u32,
     /// Generations running at once.
     pub max_concurrent: u32,
-    /// Consumed by a later wave.
+    /// Replies deep an agent may answer on its own (deeper threads wait for the user).
     pub reply_depth_limit: u32,
     /// If-then posts: every rule waits while this is on.
     pub rules_paused: bool,

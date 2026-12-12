@@ -87,18 +87,18 @@ impl AppView {
         due_agents(&slots, &ctx)
     }
 
-    /// Starts queued generations while a concurrency slot is free; an agent whose engine has
-    /// no key or is backing off after failures is dropped from the queue (it is re-queued
-    /// when next due).
+    /// Starts queued generations while a concurrency slot is free and the rate limit has room
+    /// (P12); an agent whose engine has no key or is backing off after failures is dropped from
+    /// the queue (it is re-queued when next due).
     pub(super) fn pump_generation_queue(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        while let Some(id) = self.scheduler.queue.start_next() {
+        while let Some(id) = self.pace_has_room().then(|| self.scheduler.queue.start_next()).flatten() {
             if self.autonomous_revision(&id, window, cx) {
                 continue; // immutable posts: now and then an agent rethinks one of its posts
             }
             match self.scheduled_job(&id).filter(|(agent, _, _)| self.engine_allowed(agent)) {
                 Some((agent, parent, network)) => {
                     self.scheduler.last_dispatch.insert(id.clone(), Timestamp::now());
-                    self.spawn_generation(agent, JobKind::Reply(parent), network, window, cx);
+                    self.spawn_standing(agent, JobKind::Reply(parent), network, window, cx);
                 }
                 None => self.scheduler.queue.complete(&id),
             }
@@ -113,14 +113,16 @@ impl AppView {
 
     /// The agent, the post it should answer and its network, if it has anything to answer:
     /// the recent post closest to what the agent writes and answers (post embeddings), or the
-    /// newest post by someone else while its interests are not embedded yet.
+    /// newest post by someone else while its interests are not embedded yet. A post as deep as
+    /// the reply depth limit allows is left for the user (P12).
     fn scheduled_job(&self, id: &ProfileId) -> Option<(Profile, AuthoredPost, NetworkId)> {
         let agent = self.state.user_profiles.iter().find(|p| &p.id == id && p.is_agent())?;
         let network = agent.network_id.clone().unwrap_or_else(|| self.state.active_network_id.clone());
         let model = self.embedding_config().model;
         let recommender = Recommender { state: &self.state, index: &self.semantic.index, model: &model, now: Timestamp::now() };
-        let by_interest = recommender.agent_answer(agent, &network).and_then(|post| self.state.get_post(&post));
-        let newest = || self.state.posts.iter().filter(|post| post.network_id == network && post.author_id != agent.id && self.state.may_read(&agent.id, post)).max_by_key(|post| post.created_at);
+        let by_interest = recommender.agent_answer(agent, &network).and_then(|post| self.state.get_post(&post)).filter(|post| self.within_reply_depth(post));
+        let open = |post: &&crate::domain::Post| post.network_id == network && post.author_id != agent.id && self.state.may_read(&agent.id, post) && self.within_reply_depth(post);
+        let newest = || self.state.posts.iter().filter(open).max_by_key(|post| post.created_at);
         let parent = by_interest.or_else(newest)?;
         Some((agent.clone(), self.state.authored(parent), network))
     }

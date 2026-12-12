@@ -58,6 +58,8 @@ impl AppView {
             Err(err) => eprintln!("simulacra: embeddings not loaded: {err}"),
         }
         self.semantic.usage = vault.load_embedding_usage();
+        let first = format!("{}-01", crate::domain::spend::month_of(&super::spend::budget_day()));
+        self.spend.ledger = crate::domain::spend::UsageLedger::from_rows(vault.load_ai_usage(first).unwrap_or_default()); // P12
     }
 
     /// Drops trimmed and removed rows (memory and vault), then queues the jobs.

@@ -2,7 +2,7 @@
 
 use super::macros::category_fields;
 use super::value::{choice, choice_value, choices, count, limit, number, number_value, text, toggle, FieldKind, NumberUnit, SettingValue};
-use crate::domain::preferences::{AiPrefs, DAILY_REQUESTS, DAILY_TOKENS, MAX_RETRIES, REQUEST_TIMEOUT_SECONDS};
+use crate::domain::preferences::{AiPrefs, DAILY_REQUESTS, DAILY_TOKENS, MAX_RETRIES, QUIET_REQUESTS, REQUEST_TIMEOUT_SECONDS};
 use crate::domain::preferences::{EmbeddingPrefs, EmbeddingProvider, CHUNK_OVERLAP, CHUNK_SIZE, DIMENSIONS};
 use crate::domain::preferences::{ImageAspect, ImageEngineChoice, ImagePrefs};
 
@@ -11,7 +11,7 @@ category_fields! {
     AiField {
         RequestTimeout => "request_timeout_seconds", MaxRetries => "max_retries",
         DailyRequestBudget => "daily_request_budget", DailyTokenCap => "daily_token_cap",
-        AskBeforeSpending => "ask_before_spending",
+        AskBeforeSpending => "ask_before_spending", QuietRequests => "quiet_requests",
     }
 }
 
@@ -23,6 +23,7 @@ impl AiField {
             Self::DailyRequestBudget => limit(DAILY_REQUESTS, NumberUnit::Requests),
             Self::DailyTokenCap => limit(DAILY_TOKENS, NumberUnit::TokensPerDay),
             Self::AskBeforeSpending => FieldKind::Toggle,
+            Self::QuietRequests => number(QUIET_REQUESTS, NumberUnit::RequestsEach),
         }
     }
 
@@ -33,6 +34,7 @@ impl AiField {
             Self::DailyRequestBudget => number_value(prefs.daily_request_budget),
             Self::DailyTokenCap => number_value(prefs.daily_token_cap),
             Self::AskBeforeSpending => SettingValue::Toggle(prefs.ask_before_spending),
+            Self::QuietRequests => number_value(prefs.quiet_requests),
         }
     }
 
@@ -43,6 +45,7 @@ impl AiField {
             Self::DailyRequestBudget => AiPrefs { daily_request_budget: count(value, prefs.daily_request_budget), ..prefs },
             Self::DailyTokenCap => AiPrefs { daily_token_cap: count(value, prefs.daily_token_cap), ..prefs },
             Self::AskBeforeSpending => AiPrefs { ask_before_spending: toggle(value, prefs.ask_before_spending), ..prefs },
+            Self::QuietRequests => AiPrefs { quiet_requests: count(value, prefs.quiet_requests), ..prefs },
         }
     }
 }

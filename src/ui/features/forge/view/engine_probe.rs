@@ -3,12 +3,14 @@
 //! key-redacted failure kept for the page.
 
 use super::engine::{CallReply, Probe};
+use super::paid::PaidCall;
 use super::ForgeView;
 use crate::agent::custom_request;
 use crate::agent::image::{self, ImageJob};
 use crate::agent::llm::{redact_secrets, ChatRequest};
 use crate::agent::runtime::{EnginePlan, Transport};
 use crate::agent::DialecticEngine;
+use crate::domain::post_actions::ActionPrompt;
 use crate::domain::engine::ImageTrigger;
 use crate::ui::features::forge::text::tr;
 use gpui_kit::*;
@@ -25,6 +27,8 @@ const PROBE_DIR: &str = "simulacra-engine-probe";
 const PROBE_TIMEOUT: Duration = Duration::from_secs(60);
 const NOT_READY_KEY: &str = "forge.ui.engine.probe_not_ready";
 const NO_IMAGE_KEY: &str = "forge.ui.engine.probe_no_image";
+/// Names the image engine in the spend confirm when it has no model id.
+const IMAGE_ENGINE_KEY: &str = "forge.ui.engine.probe_image_engine";
 
 fn probe_dir() -> PathBuf {
     std::env::temp_dir().join(PROBE_DIR)
@@ -61,21 +65,30 @@ fn draw(job: &ImageJob, secrets: &[String]) -> Result<PathBuf, String> {
 }
 
 impl ForgeView {
-    /// Sends one test request through the draft's text engine.
-    pub fn test_engine_call(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+    /// The draft's text plan and system prompt.
+    fn probe_plan(&self) -> (EnginePlan, String) {
+        let profile = self.draft.normalized();
+        let plan = EnginePlan::resolve(&profile.config.engine, &self.context.llm, &self.context.credentials, probe_dir());
+        (plan, DialecticEngine::system_prompt_in(&profile, &self.context.prompt))
+    }
+
+    /// Sends one test request through the draft's text engine, after the host's spend check.
+    pub fn test_engine_call(&mut self, _: &mut Window, cx: &mut Context<Self>) {
         if self.engine.call == Probe::Waiting {
             return;
         }
-        let profile = self.draft.normalized();
-        let plan = EnginePlan::resolve(&profile.config.engine, &self.context.llm, &self.context.credentials, probe_dir());
-        if !plan.is_ready() {
-            self.engine.call = Probe::Failed(tr(NOT_READY_KEY));
-            cx.notify();
-            return;
-        }
-        let system = DialecticEngine::system_prompt_in(&profile, &self.context.prompt);
-        self.engine.call = Probe::Waiting;
+        let (plan, system) = self.probe_plan();
+        self.engine.call = if plan.is_ready() { Probe::Waiting } else { Probe::Failed(tr(NOT_READY_KEY)) };
         cx.notify();
+        if plan.is_ready() {
+            let model = EnginePlan::model_of(self.engine(), &self.context.llm, &self.context.credentials);
+            self.ask_to_pay(PaidCall::TestCall, ActionPrompt { system, user: CALL_PROMPT.to_string() }, model, cx);
+        }
+    }
+
+    /// Sends the test request, once the host allowed it (P12).
+    pub(super) fn send_test_call(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let (plan, system) = self.probe_plan();
         let task = cx.background_executor().spawn(async move { call(&plan, &system) });
         cx.spawn_in(window, async move |this, cx| {
             let reply = task.await;
@@ -87,22 +100,33 @@ impl ForgeView {
         .detach();
     }
 
-    /// Draws one test image with the draft's image engine (whatever its trigger).
-    pub fn test_engine_image(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if self.engine.image == Probe::Waiting {
-            return;
-        }
+    /// The draft's image job, made to fire whatever its trigger.
+    fn probe_image(&self) -> Option<(ImageJob, Vec<String>)> {
         let mut engine = self.engine().clone();
         engine.image.trigger = ImageTrigger::Always;
         let plan = EnginePlan::resolve(&engine, &self.context.llm, &self.context.credentials, probe_dir());
-        let Some(job) = plan.image else {
-            self.engine.image = Probe::Failed(tr(NO_IMAGE_KEY));
-            cx.notify();
-            return;
-        };
         let secrets = plan.credentials.secrets();
-        self.engine.image = Probe::Waiting;
+        plan.image.map(|job| (job, secrets))
+    }
+
+    /// Draws one test image with the draft's image engine (whatever its trigger), after the
+    /// host's spend check.
+    pub fn test_engine_image(&mut self, _: &mut Window, cx: &mut Context<Self>) {
+        if self.engine.image == Probe::Waiting {
+            return;
+        }
+        let ready = self.probe_image().is_some();
+        self.engine.image = if ready { Probe::Waiting } else { Probe::Failed(tr(NO_IMAGE_KEY)) };
         cx.notify();
+        if ready {
+            let model = Some(self.engine().image.model.trim().to_string()).filter(|model| !model.is_empty()).unwrap_or_else(|| tr(IMAGE_ENGINE_KEY));
+            self.ask_to_pay(PaidCall::TestImage, ActionPrompt { system: String::new(), user: IMAGE_PROMPT.to_string() }, (model, 0), cx);
+        }
+    }
+
+    /// Draws the test image, once the host allowed it (P12).
+    pub(super) fn send_test_image(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let Some((job, secrets)) = self.probe_image() else { return };
         let task = cx.background_executor().spawn(async move { draw(&job, &secrets) });
         cx.spawn_in(window, async move |this, cx| {
             let drawn = task.await;

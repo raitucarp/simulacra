@@ -94,7 +94,7 @@ fn custom_gate_key(request: &CustomRequest, cred: Option<&Credential>) -> String
 }
 
 /// `(settings, endpoint override, gate key)` of the text model.
-fn text_settings(text: &TextModel, global: &LlmSettings, credentials: &CredentialStore) -> (LlmSettings, String, String) {
+pub(super) fn text_settings(text: &TextModel, global: &LlmSettings, credentials: &CredentialStore) -> (LlmSettings, String, String) {
     let TextModel::Own(own) = text else {
         return (global.clone(), String::new(), GLOBAL_GATE_KEY.to_string());
     };

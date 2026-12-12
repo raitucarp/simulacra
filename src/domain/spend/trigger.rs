@@ -33,3 +33,11 @@ pub fn trigger_estimate(prompt: &[&str], max_tokens: u32, tool_steps: u8, ready:
     let requests = u32::from(tool_steps.max(1));
     TriggerEstimate { requests, tokens_in: estimate_tokens(prompt.iter().copied()), tokens_out: max_tokens.saturating_mul(requests) }
 }
+
+impl From<TriggerEstimate> for super::SpendEstimate {
+    /// The run as the spend confirm states it: its requests, the prompt sent with each of them
+    /// and the most that may come back.
+    fn from(run: TriggerEstimate) -> Self {
+        Self::requests(run.requests).with_tokens(run.tokens_in.saturating_mul(run.requests).saturating_add(run.tokens_out))
+    }
+}

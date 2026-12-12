@@ -6,7 +6,7 @@ use super::{send, RulesAction, RulesEvent, RulesView, RunRow};
 use crate::domain::document::CollectionId;
 use crate::domain::PostId;
 use crate::theme::ThemeTokens;
-use crate::ui::components::{art_note, art_state, observed, ArtState};
+use crate::ui::components::{art_note, art_state, meta_badge, observed, ArtState, BadgeColors};
 use crate::ui::dev_ids;
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{EmptyKey, Illustration, SpotKey};
@@ -35,6 +35,8 @@ pub struct RuleRow {
     pub own_runs: Vec<RunRow>,
     /// The collections it is filed in.
     pub filed: Vec<CollectionId>,
+    /// It asks an agent, so its runs call your AI provider and count against today's budget.
+    pub ai: bool,
 }
 
 fn status_line(row: &RuleRow) -> String {
@@ -55,7 +57,8 @@ fn rule_card(row: &RuleRow, collections: &[(CollectionId, String)], on_event: &R
     let status = super::rule_runs::runs_toggle(row, status_line(row), on_event, theme);
     let edit = send(on_event, RulesEvent::Edit(row.id.clone()));
     let edit = Button::new(SharedString::from(format!("rule-edit-{}", row.id))).ghost().small().icon(LucideIcon::Pencil.icon()).named(t!("a11y.edit").to_string()).on_click(move |_, window, cx| edit(window, cx));
-    let top = div().flex().items_start().gap(theme.control_gap).child(div().pt(theme.spacing_3xs).child(gpui_kit::component::Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_brand_text))).child(sentence).child(edit).child(switch);
+    let ai = row.ai.then(|| meta_badge(&t!("rules.ai_badge"), BadgeColors::new(theme.accent_brand_text, theme.accent_brand_subtle, theme.accent_brand_border), theme).flex_none()); // P12
+    let top = div().flex().items_start().gap(theme.control_gap).child(div().pt(theme.spacing_3xs).child(gpui_kit::component::Icon::new(LucideIcon::Zap).size(theme.icon_size_sm).text_color(theme.accent_brand_text))).child(sentence).children(ai).child(edit).child(switch);
     let body = div().flex().flex_col().gap(theme.spacing_3xs).child(top).children(watched).child(status).children(super::rule_runs::render_rule_runs(row, on_event, theme));
     let menu = super::rule_menu::rule_menu(row, collections, on_event);
     let edge = if row.shown { theme.accent_brand } else { theme.border_subtle };

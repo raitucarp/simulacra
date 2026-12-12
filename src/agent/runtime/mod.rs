@@ -10,6 +10,7 @@
 pub mod converse;
 pub mod draft;
 mod execute;
+mod label; // P12
 pub mod plan;
 pub mod structured;
 pub mod transport;
@@ -19,5 +20,6 @@ mod tests;
 
 pub use draft::PostDraft;
 pub use execute::{build_request, run_engine, EngineResult};
+pub use label::model_label;
 pub use plan::{resolve_image_job, EnginePlan, GLOBAL_GATE_KEY};
 pub use transport::{CustomTransport, Transport};

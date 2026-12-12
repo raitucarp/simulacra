@@ -3,7 +3,6 @@
 
 use super::view::AppView;
 use crate::domain::portrait::AvatarMode;
-use crate::domain::post::TriggerMode;
 use crate::domain::ProfileId;
 use crate::state::forge::{AgentDraft, ForgeKind};
 use crate::state::NavigationTab;
@@ -86,6 +85,7 @@ impl AppView {
             ForgeEvent::Suggest(job) => self.run_forge_suggest(forge, job.clone(), window, cx),
             ForgeEvent::ImageIdeas => self.open_image_ideas_for_forge(window, cx),
             ForgeEvent::EnableAutonomy => self.enable_autonomous_posting(window, cx),
+            ForgeEvent::Pay(ask) => self.run_forge_paid(forge, ask.clone(), window, cx), // P12
         }
         cx.notify();
     }
@@ -102,7 +102,7 @@ impl AppView {
         self.lab.selected_profile_id = Some(id.clone());
         forge.update(cx, |forge, cx| forge.committed(bring_to_life, cx));
         if intro_post && is_agent {
-            self.trigger_simulation_for_agent(Some(id), TriggerMode::Reply, window, cx);
+            self.ask_for_intro(id, window, cx); // P12: asked like any request
         }
     }
 

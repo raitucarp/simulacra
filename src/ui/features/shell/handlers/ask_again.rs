@@ -6,10 +6,10 @@
 
 use super::super::view::AppView;
 use super::failed_runs::Asked;
+use super::spend_agents::SpendOrigin;
 use crate::agent::JobKind;
 use crate::domain::document::DocumentId;
 use crate::domain::post::{repeat_ask, AiAsk, PostSeed};
-use crate::domain::spend::SpendEstimate;
 use crate::domain::{Post, PostId};
 use gpui_kit::*;
 use rust_i18n::t;
@@ -34,14 +34,15 @@ impl AppView {
             return self.notify_data(t!("provenance.cannot_ask").to_string(), window, cx);
         };
         let again = id.clone();
-        if self.confirm_spend(SpendEstimate::one(), Box::new(move |this, window, cx| this.ask_again(&again, window, cx)), cx) {
+        let estimate = self.agent_estimate(&agent, &kind, &post.network_id); // P12: its real cost and model
+        if self.confirm_spend(estimate, Box::new(move |this, window, cx| this.ask_again(&again, window, cx)), cx) {
             return;
         }
         if !self.scheduler.queue.start_now(&agent.id) {
             return self.notify_data(t!("ai_failure.busy", name = agent.name.as_str()).to_string(), window, cx);
         }
         self.notify_data(t!("provenance.asking", name = agent.name.as_str()).to_string(), window, cx);
-        self.spawn_generation_as(agent, Asked { kind, network: post.network_id.clone(), retry: true }, window, cx);
+        self.spawn_generation_as(agent, Asked { kind, network: post.network_id.clone(), retry: true, origin: SpendOrigin::Asked }, window, cx);
         cx.notify();
     }
 }

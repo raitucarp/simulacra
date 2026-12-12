@@ -35,6 +35,10 @@ pub struct SchedulerState {
     pub last_error: Option<LastAiError>,
     /// Per engine key: which failure notices were shown, and the backoff after failures.
     pub failures: FailureGates,
+    /// When agents last started writing on their own (Settings › Agents › Rate limit).
+    pub pace: crate::domain::spend::PostPace,
+    /// The day agents were last told to wait for tomorrow's budget (told once a day).
+    pub budget_told: Option<String>,
     /// The running heartbeat loop; dropping it stops the heartbeat.
     pub(super) heartbeat: Option<Task<()>>,
 }
@@ -54,6 +58,8 @@ impl SchedulerState {
             seed,
             last_error: None,
             failures: FailureGates::default(),
+            pace: Default::default(),
+            budget_told: None,
             heartbeat: None,
         }
     }

@@ -76,3 +76,11 @@ pub fn date_time(at: Timestamp) -> String {
     let local = crate::time::local(at);
     format!("{} {}", date(local.date()), time_of_day(&local))
 }
+
+/// `n` with its thousands grouped the way the interface language writes them (`14,016`,
+/// `14.016`), for counts of requests and tokens (U-20).
+pub fn count(n: u32) -> String {
+    let locale = rust_i18n::locale();
+    let language = crate::i18n::Language::ALL.into_iter().find(|language| language.code() == &*locale).unwrap_or(crate::i18n::Language::English);
+    crate::domain::preferences::group_thousands(i64::from(n), crate::domain::preferences::NumberFormat::Language.thousands_separator(language))
+}

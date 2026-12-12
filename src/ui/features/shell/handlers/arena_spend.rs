@@ -3,9 +3,9 @@
 //! continues, and "Read the open thread" its one extraction. Each resumes once accepted.
 
 use super::super::view::AppView;
-use crate::domain::arena::debate::{setup_problem, Debate, DebateSetup};
+use crate::domain::arena::debate::{setup_problem, DebateSetup};
 use crate::domain::arena::ArenaId;
-use crate::domain::spend::{debate_requests, experiment_requests, SpendEstimate};
+use crate::domain::spend::{debate_estimate, debate_requests, experiment_requests, SpendEstimate};
 use crate::domain::ProfileId;
 use gpui_kit::*;
 
@@ -15,7 +15,7 @@ impl AppView {
         if setup_problem(&setup).is_some() || self.arena.run.is_some() {
             return;
         }
-        let estimate = SpendEstimate::requests(debate_requests(&Debate::new(ArenaId::random(), setup.clone(), jiff::Timestamp::now())));
+        let estimate = debate_estimate(&setup); // P12: with its tokens
         let again = setup.clone();
         if !self.confirm_spend(estimate, Box::new(move |this, _, cx| this.begin_debate(again, cx)), cx) {
             self.start_debate(setup, cx);

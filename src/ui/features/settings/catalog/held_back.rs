@@ -4,7 +4,7 @@
 //! listed here; move a field back into its group (`groups.rs`) once something honours it.
 
 use crate::domain::preferences::{
-    AdvancedField as Adv, AgentField as Agt, GeneralField as Gen, ImageField as Img, NotificationField as Ntf, SettingField as F,
+    AdvancedField as Adv, GeneralField as Gen, ImageField as Img, NotificationField as Ntf, SettingField as F,
     WritingField as Wrt,
 };
 
@@ -17,8 +17,6 @@ pub(super) const HELD_BACK: &[F] = &[
     F::Writing(Wrt::WikilinkClick),
     F::Writing(Wrt::HashtagClick),
     F::Images(Img::AutoAvatars),
-    F::Agents(Agt::PostsPerHour),
-    F::Agents(Agt::ReplyDepthLimit),
     F::Notifications(Ntf::AgentActivity), // no toast of that kind is ever raised
     F::Advanced(Adv::LogLevel),
 ];

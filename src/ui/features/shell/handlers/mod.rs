@@ -125,8 +125,10 @@ mod simulation_job;
 mod simulation_notices;
 mod failed_runs; mod failure_toast; mod ask_again; // U-13: failed runs, never posted; the failure toast; U-17: ask an agent again
 mod spend; // sb P16: the budget path and ask before spending
-pub(super) use spend::SpendResume;
+pub(super) use spend::{budget_day, SpendResume};
 mod spend_dialog;
+mod spend_agents; // P12: agents spend too
+mod spend_refused;
 mod storage;
 mod stream;
 mod thinking;

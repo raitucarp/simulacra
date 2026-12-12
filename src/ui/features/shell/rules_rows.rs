@@ -35,7 +35,7 @@ impl AppView {
         };
         let shown = self.rules.shown.as_ref() == Some(&post.id);
         let own_runs = if shown { log.of_rule(&post.id).take(OWN_RUNS_LIMIT).map(|run| self.run_row(run)).collect() } else { Vec::new() };
-        RuleRow { id: post.id.clone(), sentence: sentence(&names, spec), enabled: spec.enabled, last_ran: log.last_run(&post.id), runs: log.of_rule(&post.id).count(), watched, shown, own_runs, filed: self.filed_in(&post.id) }
+        RuleRow { id: post.id.clone(), sentence: sentence(&names, spec), enabled: spec.enabled, last_ran: log.last_run(&post.id), runs: log.of_rule(&post.id).count(), watched, shown, own_runs, filed: self.filed_in(&post.id), ai: spec.then.iter().any(|action| matches!(action, crate::domain::rules::RuleAction::AskAgent { .. })) }
     }
 
     pub(super) fn rule_rows(&self) -> Vec<RuleRow> {

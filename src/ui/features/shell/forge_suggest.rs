@@ -7,7 +7,7 @@ use crate::agent::post_actions::{run_action_blocking, ActionFailure, ActionJob};
 use crate::agent::LlmClient;
 use crate::domain::post_actions::{ActionFailureKind, RequestPolicy};
 use crate::domain::spend::SpendEstimate;
-use crate::ui::features::forge::view::{ForgeView, SuggestJob};
+use crate::ui::features::forge::view::{ForgeView, PaidAsk, SuggestJob};
 use gpui_kit::*;
 
 impl AppView {
@@ -54,5 +54,23 @@ impl AppView {
         }
         self.charge_ai_request(&job.prompt, job.answer_tokens)?;
         Ok(ActionJob { client, prompt: job.prompt, policy, cancel: job.cancel })
+    }
+}
+
+impl AppView {
+    /// P12: the forge's paid call `ask` (describe, hear, test call, test image) goes through
+    /// the spend confirm and today's budget like any request the user starts; the forge is
+    /// told whether it may send.
+    pub(super) fn run_forge_paid(&mut self, forge: &Entity<ForgeView>, ask: PaidAsk, window: &mut Window, cx: &mut Context<Self>) {
+        let (run, stop, again, call) = (forge.clone(), forge.clone(), ask.clone(), ask.call);
+        let resume: super::handlers::SpendResume = Box::new(move |this, window, cx| this.run_forge_paid(&run, again, window, cx));
+        let decline: super::handlers::SpendResume = Box::new(move |_, _, cx| stop.update(cx, |forge, cx| forge.paid_refused(call, None, cx)));
+        if self.confirm_spend_or(ask.estimate.clone(), resume, Some(decline), cx) {
+            return;
+        }
+        match self.charge_ai_request(&ask.prompt, ask.answer_tokens) {
+            Ok(()) => forge.update(cx, |forge, cx| forge.paid_allowed(call, window, cx)),
+            Err(failure) => forge.update(cx, |forge, cx| forge.paid_refused(call, Some(crate::ui::feedback::reason_text(Some(failure.kind))), cx)),
+        }
     }
 }

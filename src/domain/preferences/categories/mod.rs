@@ -17,7 +17,7 @@ mod writing;
 
 pub use advanced::{AdvancedPrefs, DEFAULT_DEV_API_HTTP_PORT, DEFAULT_DEV_API_TCP_PORT, MIN_DEV_API_PORT};
 pub use agents::{AgentPrefs, MAX_CONCURRENT, POSTS_PER_HOUR, REPLY_DEPTH};
-pub use ai::{AiPrefs, DAILY_REQUESTS, DAILY_TOKENS, MAX_RETRIES, REQUEST_TIMEOUT_SECONDS};
+pub use ai::{AiPrefs, DAILY_REQUESTS, DAILY_TOKENS, MAX_RETRIES, QUIET_REQUESTS, REQUEST_TIMEOUT_SECONDS};
 pub use appearance::AppearancePrefs;
 pub use code::{CodePrefs, RUN_TIMEOUT_SECONDS};
 pub use embeddings::{

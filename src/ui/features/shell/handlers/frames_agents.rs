@@ -9,19 +9,13 @@
 
 use super::super::view::AppView;
 use crate::agent::JobKind;
-use crate::domain::frames::{agent_line, ask_places, context_line, fill_context, fill_order, levels_so_far, link_style, mode_of, next_step, places_to_ask, places_to_fill, regions, so_far_line, steps, FillContext, Place, Shape, ToolKey, PIECE_WORDS};
-use crate::domain::post_actions::ActionPrompt;
+use crate::domain::frames::{ask_places, context_line, fill_context, fill_order, levels_so_far, link_style, mode_of, next_step, places_to_ask, places_to_fill, regions, so_far_line, steps, FillContext, Place, Shape, ToolKey};
 use crate::domain::rules::title_of;
-use crate::domain::spend::SpendEstimate;
 use crate::domain::{PostId, Profile};
 use crate::ui::features::data::tr;
 use gpui_kit::*;
 use rust_i18n::t;
 
-/// The answer one piece may take, in tokens (a sentence of [`PIECE_WORDS`] words, with room;
-/// a map piece adds its reason and link line).
-const PIECE_TOKENS: u32 = PIECE_WORDS as u32 * 4;
-const MAP_PIECE_TOKENS: u32 = PIECE_TOKENS * 3;
 /// Agents asked at once to add elements to a map-shaped board (its one place).
 const MAP_AGENTS: usize = 3;
 
@@ -94,24 +88,22 @@ impl AppView {
         if jobs.is_empty() {
             return self.notify_data(tr("frames.notice.nobody"), window, cx);
         }
+        let (parent, known) = (self.state.authored(&post), self.known_pieces(&frame, tool));
+        let asks: Vec<(Profile, JobKind)> = jobs.into_iter().map(|(agent, place, context, so_far)| (agent, JobKind::Frame { parent: parent.clone(), tool, place, context, so_far, known: known.clone() })).collect();
         let again = frame.clone();
-        if self.confirm_spend(SpendEstimate::requests(jobs.len() as u32), Box::new(move |this, window, cx| this.ask_agents_for_frame(again, place, window, cx)), cx) {
+        if self.confirm_spend(self.asks_estimate(&asks, &post.network_id), Box::new(move |this, window, cx| this.ask_agents_for_frame(again, place, window, cx)), cx) {
             return;
         }
-        let (parent, known, mut names) = (self.state.authored(&post), self.known_pieces(&frame, tool), Vec::new());
-        let texts: Vec<String> = known.iter().map(|(_, text)| text.clone()).collect();
-        let tokens = if link_style(tool).is_some() { MAP_PIECE_TOKENS } else { PIECE_TOKENS };
-        for (agent, place, context, so_far) in jobs {
-            let user = agent_line(tool, &post.content, &place, &texts, &context).unwrap_or_default();
-            if self.charge_ai_request(&ActionPrompt { system: String::new(), user }, tokens).is_err() {
-                self.notify_data(tr("frames.notice.budget"), window, cx);
-                break;
-            }
+        let mut names = Vec::new();
+        for (agent, kind) in asks {
             if !self.scheduler.queue.start_now(&agent.id) {
                 continue;
             }
-            names.push(agent.name.clone());
-            self.spawn_generation(agent, JobKind::Frame { parent: parent.clone(), tool, place, context, so_far, known: known.clone() }, post.network_id.clone(), window, cx);
+            let name = agent.name.clone();
+            if !self.spawn_generation(agent, kind, post.network_id.clone(), window, cx) {
+                break; // P12: refused (today's budget), and told why
+            }
+            names.push(name);
         }
         if !names.is_empty() {
             self.notify_data(t!("frames.notice.asked", names = names.join(", ")).to_string(), window, cx);

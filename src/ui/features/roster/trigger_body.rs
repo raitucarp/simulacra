@@ -50,6 +50,8 @@ pub struct TriggerBody<'a> {
     pub documents: &'a [(DocumentId, String)],
     /// `None` when the run cannot start (a reply with no post to answer).
     pub estimate: Option<TriggerEstimate>,
+    /// Where the run goes ("OpenAI · gpt-4o"), named under the estimate (P12).
+    pub model: String,
     pub on_change: ChangeChoice,
 }
 
@@ -59,7 +61,7 @@ pub fn estimate_text(estimate: Option<TriggerEstimate>) -> String {
         None => t!("trigger.nothing_to_answer").to_string(),
         Some(estimate) if !estimate.uses_model() => t!("trigger.estimate.offline").to_string(),
         Some(estimate) => {
-            let tokens = t!("trigger.estimate.tokens", sent = estimate.tokens_in, back = estimate.tokens_out).to_string();
+            let tokens = t!("trigger.estimate.tokens", sent = crate::ui::format::count(estimate.tokens_in), back = crate::ui::format::count(estimate.tokens_out)).to_string();
             format!("{tokens} · {}", t_count("trigger.estimate.requests", estimate.requests as usize))
         }
     }
@@ -97,6 +99,6 @@ pub fn render_trigger_body(body: TriggerBody<'_>, theme: &ThemeTokens) -> Div {
         .text_size(theme.font_size_xs)
         .text_color(theme.text_secondary)
         .child(Icon::new(LucideIcon::Gauge).xsmall().text_color(theme.text_muted))
-        .child(div().flex_1().min_w_0().flex().flex_col().child(estimate_text(body.estimate)).when(body.estimate.is_some_and(TriggerEstimate::uses_model), |text| text.child(div().text_color(theme.text_muted).child(t!("trigger.estimate.note").to_string()))));
+        .child(div().flex_1().min_w_0().flex().flex_col().child(estimate_text(body.estimate)).when(body.estimate.is_some_and(TriggerEstimate::uses_model), |text| text.child(t!("spend.confirm.model", model = body.model.as_str()).to_string()).child(div().text_color(theme.text_muted).child(t!("trigger.estimate.note").to_string()))));
     div().flex().flex_col().gap(theme.spacing_sm).child(modes).when(!current.reply, |this| this.child(seed)).child(estimate)
 }

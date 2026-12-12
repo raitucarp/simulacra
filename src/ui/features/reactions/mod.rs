@@ -21,7 +21,7 @@ use crate::domain::emoji::{EmojiGroup, PickerMemory, SkinTone};
 use crate::domain::{PostId, ProfileId};
 use crate::state::AppState;
 use gpui_kit::component::input::InputState;
-use gpui_kit::{App, Entity, Window};
+use gpui_kit::{App, Entity, FocusHandle, ScrollHandle, Window};
 use std::rc::Rc;
 
 /// The picker's tabs: the recently used emoji, then one tab per group.
@@ -65,6 +65,10 @@ pub struct PickerView {
     pub search: Entity<InputState>,
     pub tab: PickerTab,
     pub memory: Rc<PickerMemory>,
+    /// P15: the focus of each emoji cell (as many as the largest tab shows) and the grid's
+    /// scroll, so the arrow keys can move between cells and keep the focused one in view.
+    pub cells: Rc<[FocusHandle]>,
+    pub scroll: ScrollHandle,
 }
 
 /// The reaction controls of one post card.

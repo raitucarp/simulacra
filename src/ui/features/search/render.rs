@@ -1,5 +1,7 @@
 //! The Search page: title, field, filter chips, the meaning note, then the results (or the
-//! prompt, or why nothing was found). Arrow keys and Enter are caught before the field.
+//! prompt, or why nothing was found). Arrow keys and Enter are caught before the field. The
+//! result rows are children of the scrolled page itself, so the selected one is scrolled into
+//! view as the arrows move (P15).
 
 use crate::ui::components::DevId;
 use crate::ui::dev_ids;
@@ -70,33 +72,34 @@ fn field(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
     div().w_full().rounded(theme.radius_md).border(theme.border_width_hairline).border_color(theme.border).bg(theme.bg_card).p(theme.spacing_xs).child(Input::new(view.input).cleanable(true))
 }
 
-fn results(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
+/// The results below the top block: each row, or one block (the table, the prompt, why
+/// nothing was found).
+fn results(view: &SearchView<'_>, theme: &ThemeTokens) -> Vec<AnyElement> {
     let (title, hint) = match (view.query.is_empty(), view.rows.is_empty()) {
         (true, _) => ("search.page.prompt_title", "search.page.prompt_hint"),
         (false, true) => ("search.page.empty_title", "search.page.empty_hint"),
-        (false, false) if view.table.is_some() => return div().children(view.table.map(|table| crate::ui::features::properties::table::render_property_table(table, &table_action(&view.on_event), theme))),
-        (false, false) => {
-            let rows = view.rows.iter().enumerate().map(|(n, row)| result_row(n, row, view.selected == Some(n), &view.on_event, theme));
-            return div().flex().flex_col().children(rows);
-        }
+        (false, false) if view.table.is_some() => return vec![div().children(view.table.map(|table| crate::ui::features::properties::table::render_property_table(table, &table_action(&view.on_event), theme))).into_any_element()],
+        (false, false) => return view.rows.iter().enumerate().map(|(n, row)| result_row(n, row, view.selected == Some(n), &view.on_event, theme).into_any_element()).collect(),
     };
     let art = if view.query.is_empty() { Illustration::scene(GuideKey::Search).width(theme.art_compact_width) } else { Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width) };
-    div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Search, theme)))
+    vec![div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Search, theme))).into_any_element()]
 }
 
 /// The page.
 pub fn render_search_page(view: SearchView<'_>, theme: &ThemeTokens) -> AnyElement {
     let note = view.note.map(|note| div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(note.to_string()));
-    let column = div().w_full().max_w(theme.search_page_max_width).flex().flex_col().gap(theme.section_gap).child(header(&view, theme)).child(field(&view, theme)).child(chips(&view, theme)).children(saved_row(&view, theme)).children(note).child(results(&view, theme));
+    let top = div().w_full().max_w(theme.search_page_max_width).pb(theme.section_gap).flex().flex_col().gap(theme.section_gap).child(header(&view, theme)).child(field(&view, theme)).child(chips(&view, theme)).children(saved_row(&view, theme)).children(note);
+    let results = results(&view, theme).into_iter().map(|block| div().w_full().max_w(theme.search_page_max_width).child(block));
     let on_event = view.on_event.clone();
     div()
         .dev_id(ROOT_ID)
         .size_full()
         .overflow_y_scroll()
+        .track_scroll(view.scroll)
         .bg(theme.bg_app)
         .flex()
-        .justify_center()
-        .items_start()
+        .flex_col()
+        .items_center()
         .px(theme.panel_padding)
         .py(theme.panel_padding)
         .capture_key_down(move |event: &KeyDownEvent, window, cx| {
@@ -109,7 +112,8 @@ pub fn render_search_page(view: SearchView<'_>, theme: &ThemeTokens) -> AnyEleme
                 on_event(wanted, window, cx);
             }
         })
-        .child(column)
+        .child(top)
+        .children(results)
         .into_any_element()
 }
 

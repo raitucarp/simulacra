@@ -3,7 +3,7 @@
 
 use super::{send, PubCard, PublishEvent, PublishView};
 use crate::theme::ThemeTokens;
-use crate::ui::components::{art_state, hero_band, observed, ArtState};
+use crate::ui::components::{art_state, hero_band, observed, ArtState, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::data::tr;
 use crate::ui::icons::LucideIcon;
@@ -47,8 +47,9 @@ fn card(card: &PubCard, view: &PublishView<'_>, theme: &ThemeTokens) -> impl Int
     let words = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs).child(title).children(subtitle).child(facts);
     let open = send(&view.on_event, PublishEvent::Open(card.id.clone()));
     let menu = card_menu(card, view);
-    let body = div().id(dev_ids::item(dev_ids::PUBLISH_CARD, card.id.as_str())).aria_label(card.title.to_string()).w_full().p(theme.card_padding).rounded(theme.radius_md).bg(theme.bg_card).border(theme.border_width_hairline).border_color(theme.border_subtle).hover(|s| s.border_color(theme.accent_brand_border)).cursor_pointer().flex().items_center().gap(theme.control_gap).child(picture).child(words);
-    observed(body.on_click(move |_, window, cx| open(window, cx))).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
+    let body = div().id(dev_ids::item(dev_ids::PUBLISH_CARD, card.id.as_str())).w_full().p(theme.card_padding).rounded(theme.radius_md).bg(theme.bg_card).border(theme.border_width_hairline).border_color(theme.border_subtle).hover(|s| s.border_color(theme.accent_brand_border)).cursor_pointer().flex().items_center().gap(theme.control_gap).child(picture).child(words);
+    // P15: Tab reaches the card, Enter opens it, Shift+F10 or the Menu key opens its menu.
+    observed(body.pressable(theme, card.title.to_string(), std::rc::Rc::new(open))).context_menu(move |popup, window, cx| render_menu(popup, &menu, window, cx))
 }
 
 /// The list, under its header; the empty picture when there is none.

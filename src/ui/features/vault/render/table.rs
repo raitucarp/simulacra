@@ -4,10 +4,9 @@ use super::cover_view::cover;
 use super::shelf::first_creator;
 use crate::domain::document::query::SortKey;
 use crate::domain::GroundingDocument;
-use crate::ui::components::observed;
+use crate::ui::components::{observed, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::vault::panel::VaultPanel;
-use crate::ui::features::vault::screen::Screen;
 use crate::ui::features::vault::text::kind_label;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::menu::ContextMenuExt;
@@ -112,7 +111,7 @@ impl VaultPanel {
             .border_color(theme.border_subtle)
             .cursor_pointer()
             .hover(move |s| s.bg(hover))
-            .on_click(cx.listener(move |this, _, _, cx| this.go(Screen::Entry(id.clone()), cx)))
+            .pressable(theme, doc.title.clone(), self.entry_opener(id, cx)) // P15: Tab, Enter, Shift+F10
             .children(cells.into_iter().filter(|(_, _, keep)| *keep || !compact).map(|(cell, width, _)| sized(div().child(cell), width)));
         observed(row).context_menu(super::doc_menu::doc_context_menu(doc, cx.entity().downgrade())).into_any_element() // M1
     }

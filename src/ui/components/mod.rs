@@ -23,6 +23,7 @@ pub mod measured_width;
 pub mod persisted_split;
 pub mod profile_avatar; // hover card and click on every avatar of another profile
 pub mod progress_line;
+pub mod reorder; // P15: Move up / Move down and Alt+↑ / Alt+↓ in ordered lists
 pub mod restore_bar; // U-02: "Unsent reply · Restore · Discard"
 pub mod autosaver; // U-02: the draft autosave clock
 pub mod segmented;
@@ -49,6 +50,7 @@ pub use measured_width::measured_width;
 pub use persisted_split::{persisted_h_resizable, persisted_v_resizable, PersistedSplit, SplitPane};
 pub use profile_avatar::{profile_avatar, profile_link, profile_name_link, profile_ref, OpenProfile};
 pub use progress_line::progress_line;
+pub use reorder::{move_buttons, MoveRow, MoveTargets, ReorderRow, RowMenu};
 pub use restore_bar::{restore_bar, RestoreAction, RestoreBar};
 pub use autosaver::Autosaver;
 pub use segmented::{segment_pill, segmented_track, Segment};

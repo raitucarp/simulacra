@@ -88,3 +88,17 @@ fn the_clap_button_counts_every_clap_and_names_the_clappers() {
     assert_eq!((view.total, view.mine), (9, 2));
     assert!(view.tooltip.contains("Socrates") && view.tooltip.contains('7') && view.tooltip.contains("Ada"), "{}", view.tooltip);
 }
+
+/// P15: the arrow keys step through the emoji grid row by row and stop at its edges.
+#[test]
+fn arrows_step_through_the_grid_and_stop_at_edges() {
+    use super::grid::grid_step;
+    use crate::ui::keymap::Dir;
+    assert_eq!(grid_step(0, 10, 4, Dir::Right), Some(1));
+    assert_eq!(grid_step(3, 10, 4, Dir::Right), None);
+    assert_eq!(grid_step(4, 10, 4, Dir::Left), None);
+    assert_eq!(grid_step(1, 10, 4, Dir::Down), Some(5));
+    assert_eq!(grid_step(7, 10, 4, Dir::Down), None);
+    assert_eq!(grid_step(2, 10, 4, Dir::Up), None);
+    assert_eq!(grid_step(6, 10, 4, Dir::Up), Some(2));
+}

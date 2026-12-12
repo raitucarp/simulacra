@@ -38,6 +38,7 @@ pub const fn context_of(scope: KeyScope) -> &'static str {
         KeyScope::Review => REVIEW_KEY_CONTEXT,
         KeyScope::VaultEditor => VAULT_EDITOR_KEY_CONTEXT,
         KeyScope::Stream => STREAM_KEY_PREDICATE, // P14
+        KeyScope::Reach(scope) => scope.predicate(), // P15
     }
 }
 

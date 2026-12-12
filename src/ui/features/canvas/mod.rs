@@ -26,6 +26,7 @@ mod shelf;
 mod toolbar;
 mod undo; // U-07
 mod view_ops;
+mod zoom; // P15
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

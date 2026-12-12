@@ -32,7 +32,6 @@ src/ui/features/data/mind_sheet.rs 1
 src/ui/features/data/question.rs 2
 src/ui/features/data/quote_sheet.rs 1
 src/ui/features/data/rule_marks.rs 1
-src/ui/features/data/saved/render.rs 1
 src/ui/features/data/saved/rows.rs 1
 src/ui/features/data/sheet.rs 1
 src/ui/features/data/version_badge.rs 1
@@ -60,7 +59,6 @@ src/ui/features/insights/render/sets/mod.rs 1
 src/ui/features/insights/render/sets/upset.rs 1
 src/ui/features/insights/render/symmetry/mod.rs 1
 src/ui/features/journal/render/capsules.rs 1
-src/ui/features/journal/render/checkin.rs 2
 src/ui/features/journey/celebration/mod.rs 1
 src/ui/features/journey/render/classes.rs 1
 src/ui/features/journey/render/forest.rs 1
@@ -71,11 +69,9 @@ src/ui/features/media/file_video.rs 1
 src/ui/features/media/gallery.rs 1
 src/ui/features/media/lightbox/chrome.rs 1
 src/ui/features/media/link_card.rs 1
-src/ui/features/mind_graph/details.rs 1
 src/ui/features/onboarding/footer.rs 1
 src/ui/features/post/body/inline.rs 1
 src/ui/features/post/checklist/row.rs 1
-src/ui/features/post/feeling_row.rs 1
 src/ui/features/post_actions/choices.rs 1
 src/ui/features/post_actions/rail.rs 1
 src/ui/features/properties/backlinks.rs 2
@@ -84,7 +80,6 @@ src/ui/features/properties/chip.rs 1
 src/ui/features/properties/manage.rs 1
 src/ui/features/properties/picker.rs 2
 src/ui/features/properties/table.rs 4
-src/ui/features/publish/list.rs 1
 src/ui/features/publish/templates.rs 1
 src/ui/features/review/learn/body.rs 1
 src/ui/features/review/learning/gaps/list.rs 5
@@ -121,11 +116,9 @@ src/ui/features/settings/panes/illustration_packs/card.rs 1
 src/ui/features/shell/render/drawer.rs 1
 src/ui/features/sidebar_right/cadence/mod.rs 1
 src/ui/features/sidebar_right/dot_graph/mod.rs 1
-src/ui/features/tasks/mod.rs 1
 src/ui/features/text_studio/place.rs 1
 src/ui/features/thinking/argument/canvas/mod.rs 1
 src/ui/features/thinking/argument/findings.rs 1
-src/ui/features/thinking/argument/list.rs 2
 src/ui/features/thinking/insights/calibration.rs 1
 src/ui/features/thinking/insights/tensions.rs 1
 src/ui/features/vault/render/editor/sections.rs 1
@@ -135,9 +128,8 @@ src/ui/features/vault/render/facet_row.rs 1
 src/ui/features/vault/render/facets.rs 2
 src/ui/features/vault/render/filters.rs 2
 src/ui/features/vault/render/mod.rs 1
-src/ui/features/vault/render/shelf.rs 1
 src/ui/features/vault/render/subject_index.rs 1
-src/ui/features/vault/render/table.rs 2
+src/ui/features/vault/render/table.rs 1
 src/ui/features/views/board.rs 1
 src/ui/features/views/branches.rs 1
 src/ui/features/views/calendar.rs 1

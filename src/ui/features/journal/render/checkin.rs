@@ -6,6 +6,7 @@ use super::super::text::{region_label, tr};
 use super::common::{block_title, caption, control_row, labelled, line_field, primary_button, surface};
 use crate::domain::journal::mood::{ENERGY_MAX, ENERGY_MIN};
 use crate::ui::features::guides::{coach_mark, CoachMark};
+use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::component::checkbox::Checkbox;
@@ -45,8 +46,13 @@ impl JournalPanel {
 
     fn energy_buttons(&self, cx: &mut Context<Self>) -> Div {
         let theme = &self.theme;
+        let panel = cx.entity().downgrade();
         let buttons = (ENERGY_MIN..=ENERGY_MAX).map(|level| {
             let active = self.draft.energy == level;
+            let panel = panel.clone();
+            let pick: crate::ui::components::Activate = std::rc::Rc::new(move |_, cx| {
+                let _ = panel.update(cx, |this, cx| this.set_energy(level, cx));
+            });
             div()
                 .id((ENERGY_ID, level as usize))
                 .size(theme.journal_energy_button_size)
@@ -61,23 +67,21 @@ impl JournalPanel {
                 .text_color(if active { theme.text_primary } else { theme.text_secondary })
                 .cursor_pointer()
                 .hover(|b| b.bg(theme.hover_bg))
-                .on_click(cx.listener(move |this, _, _, cx| this.set_energy(level, cx)))
+                .pressable(theme, format!("{} {level}", tr("journal.checkin.energy")), pick) // P15
+                .aria_selected(active)
                 .child(level.to_string())
         });
         div().flex().items_center().gap(theme.spacing_xs).children(buttons)
     }
 
+    /// The tick, a kit checkbox with its label (P15: Tab reaches it, Space ticks it).
     fn support_tick(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let theme = &self.theme;
         div()
             .id(SUPPORT_ID)
-            .flex()
-            .items_center()
-            .gap(theme.inline_gap)
-            .cursor_pointer()
-            .on_click(cx.listener(|this, _, _, cx| this.toggle_support(cx)))
-            .child(Checkbox::new((SUPPORT_ID, 0usize)).checked(self.draft.wants_support))
-            .child(div().text_size(theme.font_size_xs).text_color(theme.text_secondary).child(tr("journal.checkin.support")))
+            .text_size(theme.font_size_xs)
+            .text_color(theme.text_secondary)
+            .child(Checkbox::new((SUPPORT_ID, 0usize)).checked(self.draft.wants_support).label(tr("journal.checkin.support")).on_click(cx.listener(|this, _: &bool, _, cx| this.toggle_support(cx))))
     }
 
     /// A gentle pointer to help, shown only because the user asked for it.

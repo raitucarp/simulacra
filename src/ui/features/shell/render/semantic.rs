@@ -16,8 +16,9 @@ impl AppView {
             on_open: Rc::new(bind.with(Self::open_similar_hit)),
             on_again: Rc::new(bind.with(|this, target: crate::state::semantic::HitTarget, window, cx| this.find_similar(target.owner(), window, cx))),
             on_close: Rc::new(bind.act(Self::close_similar_sheet)),
+            on_key: Rc::new(bind.with(Self::on_similar_key)),
         };
-        Some(render_similar_sheet(view, actions, &self.semantic.sheet_focus, &self.theme))
+        Some(render_similar_sheet(view, actions, (&self.semantic.sheet_focus, &self.semantic.similar_scroll), &self.theme))
     }
 
     /// The indexing pill: progress while running, the reason while paused (until closed).

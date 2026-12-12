@@ -4,7 +4,7 @@ use super::common::{meta_line, progress_bar};
 use super::cover_view::cover;
 use crate::domain::document::record::ReadingStatus;
 use crate::domain::GroundingDocument;
-use crate::ui::components::observed;
+use crate::ui::components::{observed, KeyboardStop};
 use crate::ui::dev_ids;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::screen::Screen;
@@ -48,7 +48,7 @@ impl VaultPanel {
             .cursor_pointer()
             .rounded(theme.radius_md)
             .hover(move |s| s.bg(hover))
-            .on_click(cx.listener(move |this, _, _, cx| this.go(Screen::Entry(id.clone()), cx)))
+            .pressable(theme, doc.title.clone(), self.entry_opener(id, cx)) // P15: Tab, Enter, Shift+F10
             .child(cover(doc, theme.vault_cover_width, theme))
             .child(
                 div()
@@ -63,6 +63,14 @@ impl VaultPanel {
             .child(meta_line(year_and_kind(doc), theme).text_size(theme.font_size_2xs))
             .when_some(mark, |card, mark| card.child(mark));
         observed(card).context_menu(super::doc_menu::doc_context_menu(doc, cx.entity().downgrade())).into_any_element() // M1
+    }
+
+    /// Opening document `id`'s page, as a click or Enter / Space (P15).
+    pub(super) fn entry_opener(&self, id: String, cx: &mut Context<Self>) -> crate::ui::components::Activate {
+        let panel = cx.entity().downgrade();
+        std::rc::Rc::new(move |_, cx| {
+            let _ = panel.update(cx, |this, cx| this.go(Screen::Entry(id.clone()), cx));
+        })
     }
 
     /// A progress bar while reading, a check once read, nothing before.

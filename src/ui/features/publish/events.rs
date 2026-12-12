@@ -60,6 +60,9 @@ pub enum ChainEvent {
     /// A shelf post dropped onto the chain before entry `at`.
     DropPost { post: PostId, at: usize },
     Move { from: usize, to: usize },
+    /// P15: one place up or down (with what is nested under it).
+    MoveUp(usize),
+    MoveDown(usize),
     Indent(usize),
     Outdent(usize),
     Role(usize, EntryRole),

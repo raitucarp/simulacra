@@ -6,7 +6,7 @@ mod filters;
 #[cfg(test)]
 mod tests;
 
-use crate::ui::components::{art_state, hero_band, observed, ArtState, DevId};
+use crate::ui::components::{art_state, hero_band, observed, ArtState, DevId, KeyboardStop};
 use crate::ui::illustration::{GuideKey, Illustration};
 use crate::ui::motion::MotionExt;
 use crate::ui::dev_ids;
@@ -63,8 +63,8 @@ fn open_line(row: &TaskRow, state: &AppState, on_event: &TasksAction, theme: &Th
         .text_size(theme.font_size_xs)
         .text_color(theme.text_muted)
         .hover(move |style| style.text_color(hover))
+        .pressable(theme, t!("todo.tasks.in_post", post = first.clone()).to_string(), Rc::new(move |window, cx| on_event(TasksEvent::OpenPost(id.clone()), window, cx))) // P15: also where Shift+F10 opens the card's menu
         .child(t!("todo.tasks.in_post", post = first).to_string())
-        .on_click(move |_, window, cx| on_event(TasksEvent::OpenPost(id.clone()), window, cx))
 }
 
 /// M1: a to-do's right-click menu: tick it (or reopen it) in its post, and open the post.

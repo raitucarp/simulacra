@@ -13,6 +13,11 @@ pub const CANVAS_EXPORT: &str = "canvas-export";
 /// Undo and Redo on the bar (U-07).
 pub const CANVAS_UNDO: &str = "canvas-undo";
 pub const CANVAS_REDO: &str = "canvas-redo";
+/// The zoom pill at the board's bottom left and its buttons (P15).
+pub const CANVAS_ZOOM: &str = "canvas-zoom";
+pub const CANVAS_ZOOM_IN: &str = "canvas-zoom-in";
+pub const CANVAS_ZOOM_OUT: &str = "canvas-zoom-out";
+pub const CANVAS_ZOOM_RESET: &str = "canvas-zoom-reset";
 /// `canvas-card:<post>`.
 pub const CANVAS_CARD: &str = "canvas-card";
 /// The connection type picker, and `canvas-link-type:<type>` for each type in it.
@@ -39,4 +44,5 @@ pub const CANVAS_IDS: &[&str] = &[
     CANVAS, CANVAS_BOARD, CANVAS_TOOLBAR, CANVAS_SWITCHER, CANVAS_STICKY, CANVAS_GROUP, CANVAS_ARRANGE, CANVAS_VIEW, CANVAS_EXPORT, CANVAS_CARD,
     CANVAS_LINK_PICKER, CANVAS_LINK_TYPE, CANVAS_INSPECTOR, CANVAS_SHELF, CANVAS_SHELF_TAB, CANVAS_SHELF_ROW, CANVAS_SHELF_ADD, CANVAS_MINIMAP,
     CANVAS_OUTLINE, CANVAS_EMPTY, CANVAS_TEMPLATE, CANVAS_FRAME_NODE, CANVAS_FRAME_OPEN, CANVAS_UNDO, CANVAS_REDO,
+    CANVAS_ZOOM, CANVAS_ZOOM_IN, CANVAS_ZOOM_OUT, CANVAS_ZOOM_RESET,
 ];

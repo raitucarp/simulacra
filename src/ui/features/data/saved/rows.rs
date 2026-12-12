@@ -1,7 +1,9 @@
 //! One shelf row: the grip to drag it, the item's kind, title and byline, its note (or the
-//! note editor), and open / remove. Bookmarks have neither grip nor note.
+//! note editor), Move up / Move down (P15) and open / remove. Bookmarks have neither grip,
+//! note nor moves.
 
-use crate::ui::components::NamedButton;
+use crate::ui::components::{move_buttons, observed, MoveRow, MoveTargets, NamedButton, ReorderRow};
+use gpui_kit::component::menu::ContextMenuExt;
 use super::super::events::{DataAction, DataEvent};
 use super::super::text::tr;
 use super::{SavedItemView, SavedView};
@@ -64,8 +66,36 @@ fn note_block(view: &SavedView, index: usize, item: &SavedItemView, on_event: &D
     )
 }
 
+/// The list key of a collection's rows (P15).
+const SAVED_LIST: &str = "saved-collection";
+
+/// Move up / Move down as shelf moves.
+fn move_item(on_event: &DataAction) -> MoveRow {
+    let on_event = on_event.clone();
+    std::rc::Rc::new(move |from, up, window, cx| on_event(DataEvent::MoveItem { from, to: if up { from.saturating_sub(1) } else { from + 1 } }, window, cx))
+}
+
+/// The row of `item` with its menu: in a collection, also a tab stop that Alt+↑ / Alt+↓ move.
+pub(super) fn shelf_row(view: &SavedView, index: usize, item: &SavedItemView, on_event: &DataAction, theme: &ThemeTokens) -> AnyElement {
+    let (row, menu) = (item_row(view, index, item, on_event, theme), super::menus::builder(super::menus::item_menu(view, item, on_event)));
+    if !view.reorderable {
+        return observed(row).context_menu(menu).into_any_element();
+    }
+    let (targets, on_move) = (MoveTargets::flat(index, view.items.len()), move_item(on_event));
+    ReorderRow { list: SAVED_LIST, index, targets, row, on_move, menu: Some(std::rc::Rc::new(menu)), label: item.title.clone().into(), theme: theme.clone() }.into_any_element()
+}
+
+/// The buttons at the end of `item`'s row: move up and down (P15) when the shelf can be
+/// reordered, open and remove.
+fn item_actions(view: &SavedView, index: usize, item: &SavedItemView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
+    let moves = view.reorderable.then(|| move_buttons(SAVED_LIST, "saved-move", index, MoveTargets::flat(index, view.items.len()), &move_item(on_event)));
+    div().flex_none().flex().gap(theme.spacing_2xs).children(moves.into_iter().flatten())
+        .child(Button::new((OPEN_ID, index)).ghost().small().icon(Icon::new(LucideIcon::ExternalLink)).named(tr("data.saved.open")).on_click(send(on_event, DataEvent::OpenItem(item.item.clone()))))
+        .child(Button::new((REMOVE_ID, index)).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("data.saved.remove")).on_click(send(on_event, DataEvent::RemoveItem(item.item.clone()))))
+}
+
 /// The row of `item`, at `index` on the shelf.
-pub(super) fn item_row(view: &SavedView, index: usize, item: &SavedItemView, on_event: &DataAction, theme: &ThemeTokens) -> Stateful<Div> {
+fn item_row(view: &SavedView, index: usize, item: &SavedItemView, on_event: &DataAction, theme: &ThemeTokens) -> Stateful<Div> {
     let icon = match item.item {
         ItemRef::Post(_) => LucideIcon::MessageSquare,
         ItemRef::Document(_) => LucideIcon::FileText,
@@ -80,9 +110,7 @@ pub(super) fn item_row(view: &SavedView, index: usize, item: &SavedItemView, on_
         .child(div().flex().items_center().gap(theme.inline_gap).child(Icon::new(icon).size(theme.icon_size_xs).text_color(theme.accent_brand_text)).child(div().min_w_0().truncate().text_size(theme.font_size_sm).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(item.title.clone())))
         .child(div().truncate().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(item.subtitle.clone()))
         .children(view.reorderable.then(|| note_block(view, index, item, on_event, theme)));
-    let actions = div().flex_none().flex().gap(theme.spacing_2xs)
-        .child(Button::new((OPEN_ID, index)).ghost().small().icon(Icon::new(LucideIcon::ExternalLink)).named(tr("data.saved.open")).on_click(send(on_event, DataEvent::OpenItem(item.item.clone()))))
-        .child(Button::new((REMOVE_ID, index)).ghost().small().icon(Icon::new(LucideIcon::X)).named(tr("data.saved.remove")).on_click(send(on_event, DataEvent::RemoveItem(item.item.clone()))));
+    let actions = item_actions(view, index, item, on_event, theme);
     let row = div()
         .id((ROW_ID, index))
         .w_full()

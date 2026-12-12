@@ -92,7 +92,7 @@ impl CanvasPanel {
         Self {
             data: CanvasData::default(), theme, view: Viewport::default(), frame: Rc::new(Cell::new(None)), selection: Vec::new(), link: None, hovered: None,
             gesture: None, guides: Guides::default(), pending: None, context_at: (0, 0), aids, shelf_tab: ShelfTab::default(), collection: 0,
-            search, label, focus: cx.focus_handle(), fitted: None, history: UndoStack::default(), _subscriptions: subscriptions,
+            search, label, focus: cx.focus_handle().tab_stop(true), fitted: None, history: UndoStack::default(), _subscriptions: subscriptions,
         }
     }
 

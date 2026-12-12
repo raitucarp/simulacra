@@ -54,7 +54,7 @@ On a Mac, <Kbd>⌘</Kbd> takes the place of <Kbd>Ctrl</Kbd> and <Kbd>Alt</Kbd> s
 | <UiLabel>Go to Journey</UiLabel> | <Shortcut keys="Ctrl+0" /> | Main window |
 | <UiLabel>Start or pause the Pomodoro</UiLabel> | <Shortcut keys="Ctrl+Alt+P" /> | Main window |
 
-<UiLabel>Toggle insights panel</UiLabel> shows or hides the right sidebar (a drawer on a narrow window). The "Switch to" keys open the [workspaces](/docs/guides/shell/workspaces) in the order of their tabs. The last two keys belong to the [Journey](/docs/guides/journey) and work while it is switched on.
+<UiLabel>Toggle insights panel</UiLabel> shows or hides the right sidebar (a drawer on a narrow window). The "Switch to" keys open the [workspaces](/docs/guides/shell/workspaces) in the order of their tabs. The last two keys belong to the [Journey](/docs/guides/journey) and work while it is switched on. On the canvas and in Mind Graph, <Shortcut keys="Ctrl+0" /> resets the zoom instead.
 
 ## Posts
 
@@ -70,6 +70,19 @@ On a Mac, <Kbd>⌘</Kbd> takes the place of <Kbd>Ctrl</Kbd> and <Kbd>Alt</Kbd> s
 | <UiLabel>Leave the posts, backward</UiLabel> | <Shortcut keys="Shift+Tab" mac={false} /> | Timeline posts |
 
 These keys act on the post with the focus ring, the one open in the inspector. They do nothing while a text field has the cursor, so you can type a J or an L. See [Keyboard](/docs/guides/shell/keyboard).
+
+## Menus and lists
+
+| Action | Keys | Where |
+|---|---|---|
+| <UiLabel>Open the menu of the focused item</UiLabel> | <Shortcut keys="Shift+F10" mac={false} />, <Kbd>Menu</Kbd> | Main window |
+| <UiLabel>Move up</UiLabel> | <Shortcut keys="Alt+↑" /> | A row you can reorder |
+| <UiLabel>Move down</UiLabel> | <Shortcut keys="Alt+↓" /> | A row you can reorder |
+| <UiLabel>Next similar item</UiLabel> | <Kbd>↓</Kbd> | Similar items sheet |
+| <UiLabel>Previous similar item</UiLabel> | <Kbd>↑</Kbd> | Similar items sheet |
+| <UiLabel>Open the chosen item</UiLabel> | <Kbd>Enter</Kbd> | Similar items sheet |
+
+Anything that has a right-click menu opens the same menu with <Shortcut keys="Shift+F10" mac={false} /> or the <Kbd>Menu</Kbd> key while it has the focus ring. Rows you can drag into a new order, such as the entries of a publication, the items of a collection and the statements of an argument, also move with <Shortcut keys="Alt+↑" /> and <Shortcut keys="Alt+↓" /> or their arrow buttons. The keyboard follows the row you moved.
 
 ## Writing
 
@@ -99,6 +112,32 @@ The formatting keys mark the text you have selected. See [the composer](/docs/gu
 | <UiLabel>Previous group</UiLabel> | <Shortcut keys="Shift+Tab" mac={false} /> | Palette search field |
 
 Two signs at the start of a search change what the palette looks for: `>` for commands only, `?` for search by meaning. See [Command palette](/docs/guides/shell/command-palette).
+
+## Mood and emoji pickers
+
+| Action | Keys | Where |
+|---|---|---|
+| <UiLabel>Move the mood point</UiLabel> | <Kbd>←</Kbd>, <Kbd>→</Kbd>, <Kbd>↑</Kbd>, <Kbd>↓</Kbd> | Journal mood grid |
+| <UiLabel>Put the point in the middle, then save</UiLabel> | <Kbd>Enter</Kbd>, <Kbd>Space</Kbd> | Journal mood grid |
+| <UiLabel>Move between emoji</UiLabel> | <Kbd>←</Kbd>, <Kbd>→</Kbd>, <Kbd>↑</Kbd>, <Kbd>↓</Kbd> | Emoji picker |
+| <UiLabel>From the search into the emoji</UiLabel> | <Kbd>↓</Kbd> | Emoji picker search field |
+| <UiLabel>Pick the first emoji shown</UiLabel> | <Kbd>Enter</Kbd> | Emoji picker search field |
+
+The search field has the cursor when the emoji picker opens. In the grid, <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> picks the emoji with the focus ring. On the mood grid the first <Kbd>Enter</Kbd> puts the point in the middle, and the next one saves the check-in.
+
+## Canvas and Mind Graph
+
+| Action | Keys | Where |
+|---|---|---|
+| <UiLabel>Go to the nearest node that way</UiLabel> | <Kbd>←</Kbd>, <Kbd>→</Kbd>, <Kbd>↑</Kbd>, <Kbd>↓</Kbd> | Mind Graph |
+| <UiLabel>Open the chosen node</UiLabel> | <Kbd>Enter</Kbd> | Mind Graph |
+| <UiLabel>Let go of the chosen node</UiLabel> | <Kbd>Esc</Kbd> | Mind Graph |
+| <UiLabel>Pan the view</UiLabel> | <Shortcut keys="Shift+←" mac={false} />, <Shortcut keys="Shift+→" mac={false} />, <Shortcut keys="Shift+↑" mac={false} />, <Shortcut keys="Shift+↓" mac={false} /> | Mind Graph |
+| <UiLabel>Zoom in</UiLabel> | <Shortcut keys="Ctrl+=" /> | Canvas, Mind Graph |
+| <UiLabel>Zoom out</UiLabel> | <Shortcut keys="Ctrl+-" /> | Canvas, Mind Graph |
+| <UiLabel>Reset the zoom</UiLabel> | <Shortcut keys="Ctrl+0" /> | Canvas, Mind Graph |
+
+The canvas shows its zoom level in a small pill in its lower left corner, with buttons to zoom out and in. Click the level to go back to 100%. On the canvas and in Mind Graph <Shortcut keys="Ctrl+0" /> resets the zoom; everywhere else it still goes to the Journey.
 
 ## Agent Forge
 

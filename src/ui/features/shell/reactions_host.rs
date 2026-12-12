@@ -18,6 +18,11 @@ pub struct ReactionsHost {
     /// The post whose picker is open.
     pub open: Option<PostId>,
     pub search: Entity<InputState>,
+    /// P15: the emoji cells' focus and the grid's scroll (see `PickerView`).
+    pub cells: std::rc::Rc<[FocusHandle]>,
+    pub scroll: ScrollHandle,
+    /// What had the keyboard when the picker opened; it gets it back when the picker closes.
+    pub opener: Option<WeakFocusHandle>,
     pub tab: PickerTab,
     pub memory: PickerMemory,
     /// The clap button being held down (R7), with the task timing its burst.
@@ -42,7 +47,18 @@ impl ReactionsHost {
         let placeholder = t!("reactions.picker.search_placeholder").to_string();
         let search = cx.new(|cx| InputState::new(window, cx).placeholder(placeholder));
         let tab = if memory.recent.is_empty() { PickerTab::Group(crate::domain::emoji::EmojiGroup::SmileysEmotion) } else { PickerTab::Recent };
-        Self { open: None, search, tab, memory, hold: None }
+        let most = crate::domain::emoji::EmojiGroup::ALL.into_iter().map(|group| crate::domain::emoji::group_emoji(group).len()).chain([crate::domain::emoji::SEARCH_LIMIT, crate::domain::emoji::RECENT_LIMIT]).max().unwrap_or_default();
+        let cells = (0..most).map(|_| cx.focus_handle()).collect();
+        Self { open: None, search, cells, scroll: ScrollHandle::new(), opener: None, tab, memory, hold: None }
+    }
+
+    /// U-27: the picker gives the keyboard back to its opener when it closes holding it (or
+    /// leaving nothing focused); a click elsewhere keeps the keyboard where it went.
+    pub(super) fn return_focus(&mut self, window: &mut Window, cx: &mut App) {
+        let held = window.focused(cx).is_none_or(|focused| focused == self.search.focus_handle(cx) || self.cells.contains(&focused));
+        if let Some(opener) = self.opener.take().and_then(|weak| weak.upgrade()).filter(|_| held) {
+            window.focus(&opener, cx);
+        }
     }
 
     /// Saves what the picker remembers.

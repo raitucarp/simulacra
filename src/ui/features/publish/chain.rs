@@ -1,5 +1,5 @@
 //! The Chain: the publication's entries in order, each nested by its depth. Rows drag to
-//! reorder (with what is nested under them); shelf posts drop in before a row or at the end.
+//! reorder (with what is nested under them), or move with Move up / Move down and Alt+↑ / ↓; shelf posts drop in before a row or at the end.
 //! Under the rows: Add separator, and an interlude written in place.
 
 use super::chain_row::{render_row, DraggedEntry};
@@ -53,7 +53,8 @@ pub(super) fn render_chain(view: &ArrangeView<'_>, on_event: &PublishAction, the
         let empty = ArtState::titled(Illustration::empty(EmptyKey::ChainEmpty), t!("publish.chain.empty.title").to_string(), t!("publish.chain.empty.hint").to_string());
         drop_target(div().id("publish-chain-empty").w_full().rounded(theme.radius_md).child(art_state(empty, theme).py(theme.section_gap)), 0, on_event, theme).into_any_element()
     } else {
-        let rows = view.rows.iter().map(|row| render_row(row, on_event, theme));
+        let depths: Vec<u8> = view.rows.iter().map(|row| row.depth).collect();
+        let rows = view.rows.iter().map(|row| render_row(row, crate::domain::publish::chain_steps::step_targets(&depths, row.index), on_event, theme));
         let end = drop_target(div().id("publish-chain-end").w_full().h(theme.publish_indent).rounded(theme.radius_sm), view.rows.len(), on_event, theme);
         div().flex().flex_col().gap(theme.spacing_3xs).children(rows).child(end).into_any_element()
     };

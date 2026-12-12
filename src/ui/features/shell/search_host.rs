@@ -26,6 +26,8 @@ pub struct SearchHost {
     pub include_versions: bool,
     /// Post properties: the table view of the results, when it is on.
     pub table: Option<crate::domain::post::properties::table::TableSpec>,
+    /// The page's scroll (P15: the selected result stays in view).
+    pub scroll: ScrollHandle,
     _subscription: Subscription,
 }
 
@@ -38,7 +40,7 @@ impl SearchHost {
                 this.on_search_changed(window, cx);
             }
         });
-        Self { input, query: PostQuery::default(), rows: Vec::new(), selected: None, note: None, generation: 0, saved, include_versions: false, table: None, _subscription: subscription }
+        Self { input, query: PostQuery::default(), rows: Vec::new(), selected: None, note: None, generation: 0, saved, include_versions: false, table: None, scroll: ScrollHandle::new(), _subscription: subscription }
     }
 }
 
@@ -58,7 +60,7 @@ impl AppView {
         let on_event = Rc::new(bind.with(Self::on_search_event));
         let ids: Vec<_> = host.rows.iter().map(|row| row.post_id.clone()).collect();
         let table = host.table.as_ref().map(|spec| crate::ui::features::properties::table::table_view(&self.state, &ids, spec)); // post properties
-        let view = SearchView { input: &host.input, query: &host.query, rows: &host.rows, selected: host.selected, note: host.note.as_deref(), saved: &host.saved, include_versions: host.include_versions, table: table.as_ref(), on_event };
+        let view = SearchView { input: &host.input, query: &host.query, rows: &host.rows, selected: host.selected, note: host.note.as_deref(), saved: &host.saved, include_versions: host.include_versions, table: table.as_ref(), on_event, scroll: &host.scroll };
         render_search_page(view, &self.theme)
     }
 }

@@ -1,12 +1,15 @@
 //! The affect grid: a square of valence (left to right, unpleasant to pleasant) by arousal
 //! (bottom to top, deactivated to activated), its quadrants softly tinted, the eight regions
 //! of the circumplex labelled around it, and the chosen point. A click anywhere sets the point;
-//! an invisible layer records the grid's bounds so the click can be read against them.
+//! an invisible layer records the grid's bounds so the click can be read against them. P15:
+//! the grid is a tab stop, announced as a slider with the feeling as its value, whose arrow
+//! keys move the point and Enter / Space place it in the middle (then save).
 
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
+use crate::ui::keymap::{Reach, MOOD_GRID_KEY_CONTEXT};
 use crate::ui::dev_ids;
 use super::super::panel::JournalPanel;
-use super::super::text::region_label;
+use super::super::text::{region_label, tr};
 use crate::domain::journal::mood::{Affect, AffectRegion};
 use crate::theme::color::with_alpha;
 use crate::theme::ThemeTokens;
@@ -66,6 +69,12 @@ impl JournalPanel {
             .border(theme.border_width_hairline)
             .border_color(theme.border)
             .cursor_crosshair()
+            .tab_stop_ring(theme)
+            .key_context(MOOD_GRID_KEY_CONTEXT)
+            .role(Role::Slider)
+            .aria_label(tr("journal.checkin.grid_name"))
+            .aria_value(chosen.map_or_else(|| tr("journal.checkin.pick"), region_label))
+            .on_action(cx.listener(|this, action: &Reach, window, cx| this.on_mood_key(action.0, window, cx)))
             .child(bounds_probe(Rc::clone(&self.grid_bounds)))
             .child(quadrant(0.0, 0.0, theme.accent_danger, theme))
             .child(quadrant(HALF, 0.0, theme.accent_dialectic, theme))

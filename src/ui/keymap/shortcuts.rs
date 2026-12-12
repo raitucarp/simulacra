@@ -6,6 +6,7 @@
 use crate::ui::features::command_palette::CommandId;
 use crate::domain::post::format::FormatMark;
 use crate::ui::features::feed::StreamKey;
+use super::reach::{Dir, ReachKey, ReachScope};
 
 /// Where a shortcut is active (the key context it is bound in).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -27,6 +28,7 @@ pub enum KeyScope {
     /// The vault's add / edit form (U-04).
     VaultEditor,
     Stream, // P14: the main stream of posts, while no text field in it is focused
+    Reach(ReachScope), // P15: a surface that used to need a mouse
 }
 
 /// A key of the review session: reveal the answer, or grade (pick an option in a quiz).
@@ -69,6 +71,7 @@ pub enum ShortcutTarget {
     Format(FormatMark),
     SaveDocument, // the vault form (U-04)
     Stream(StreamKey), // P14: moves through and acts on the stream's posts
+    Reach(ReachKey), // P15: the mood grid, the Mind Graph, zoom, reordering, menus, pickers
 }
 
 /// A lightbox key (sb C3).
@@ -99,7 +102,10 @@ const fn stream(keys: &'static str, key: StreamKey) -> Shortcut {
     Shortcut { keys, target: ShortcutTarget::Stream(key), scope: KeyScope::Stream }
 }
 
+const fn reach(keys: &'static str, key: ReachKey, scope: ReachScope) -> Shortcut { Shortcut { keys, target: ShortcutTarget::Reach(key), scope: KeyScope::Reach(scope) } }
+
 use CommandId as C; use FormatMark as F; use PaletteKey as P; use ReviewKey as R; use ShortcutTarget as T; use StreamKey as S;
+use Dir as D; use ReachKey as K; use ReachScope as W;
 
 /// The keymap. The first chord of a target is the one shown next to it in menus and the palette.
 pub const SHORTCUTS: &[Shortcut] = &[
@@ -136,13 +142,9 @@ pub const SHORTCUTS: &[Shortcut] = &[
     scoped("3", T::Review(R::Good), KeyScope::Review), scoped("4", T::Review(R::Easy), KeyScope::Review),
     stream("j", S::Next), stream("down", S::Next), stream("k", S::Previous), stream("up", S::Previous), // P14
     stream("enter", S::Open), stream("r", S::Reply), stream("l", S::Like), stream(".", S::Menu), stream("tab", S::Leave), stream("shift-tab", S::LeaveBack),
+    reach("shift-f10", K::ContextMenu, W::Anywhere), reach("menu", K::ContextMenu, W::Anywhere), reach("alt-up", K::MoveUp, W::Reorder), reach("alt-down", K::MoveDown, W::Reorder), // P15
+    reach("left", K::Mood(D::Left), W::MoodGrid), reach("right", K::Mood(D::Right), W::MoodGrid), reach("up", K::Mood(D::Up), W::MoodGrid), reach("down", K::Mood(D::Down), W::MoodGrid), reach("enter", K::MoodChoose, W::MoodGrid), reach("space", K::MoodChoose, W::MoodGrid),
+    reach("left", K::Graph(D::Left), W::MindGraph), reach("right", K::Graph(D::Right), W::MindGraph), reach("up", K::Graph(D::Up), W::MindGraph), reach("down", K::Graph(D::Down), W::MindGraph), reach("enter", K::GraphOpen, W::MindGraph), reach("escape", K::GraphClear, W::MindGraph), reach("shift-left", K::GraphPan(D::Left), W::MindGraph), reach("shift-right", K::GraphPan(D::Right), W::MindGraph), reach("shift-up", K::GraphPan(D::Up), W::MindGraph), reach("shift-down", K::GraphPan(D::Down), W::MindGraph),
+    reach("secondary-=", K::ZoomIn, W::Canvas), reach("secondary--", K::ZoomOut, W::Canvas), reach("secondary-0", K::ZoomReset, W::Canvas), reach("secondary-=", K::ZoomIn, W::MindGraph), reach("secondary--", K::ZoomOut, W::MindGraph), reach("secondary-0", K::ZoomReset, W::MindGraph),
+    reach("left", K::Emoji(D::Left), W::EmojiGrid), reach("right", K::Emoji(D::Right), W::EmojiGrid), reach("up", K::Emoji(D::Up), W::EmojiGrid), reach("down", K::Emoji(D::Down), W::EmojiGrid), reach("down", K::EmojiEnter, W::EmojiSearch), reach("enter", K::EmojiPickFirst, W::EmojiSearch), reach("down", K::SimilarNext, W::Similar), reach("up", K::SimilarPrevious, W::Similar), reach("enter", K::SimilarOpen, W::Similar),
 ];
-
-/// The chord shown for command `id` (its first binding), if it has one.
-pub fn shortcut_for(id: CommandId) -> Option<&'static str> {
-    chord_for(T::Command(id))
-}
-/// The chord shown for `target` (its first binding), if it has one.
-pub fn chord_for(target: ShortcutTarget) -> Option<&'static str> {
-    SHORTCUTS.iter().find(|shortcut| shortcut.target == target).map(|shortcut| shortcut.keys)
-}

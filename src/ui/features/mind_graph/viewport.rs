@@ -7,6 +7,8 @@ use gpui_kit::{Bounds, Pixels};
 pub(crate) const ZOOM_MIN: f32 = 0.25;
 pub(crate) const ZOOM_MAX: f32 = 8.0;
 pub(super) const ZOOM_PER_PIXEL: f32 = 0.002;
+/// Zoom factor of one Ctrl+= press (Ctrl+- divides by it), on the graph and the canvas (P15).
+pub(crate) const KEY_ZOOM_STEP: f32 = 1.25;
 /// Divisor turning a size into its half.
 const HALF: f32 = 2.0;
 /// Smallest drawable fit size, so a collapsed canvas never divides by zero.

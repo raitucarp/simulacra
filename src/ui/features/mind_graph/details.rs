@@ -5,12 +5,13 @@ use super::legend::kind_label_key;
 use crate::domain::graph::{GraphNode, NodeKind};
 use crate::theme::ThemeTokens;
 use gpui_kit::prelude::FluentBuilder;
-use gpui_kit::{div, App, ClickEvent, Div, FontWeight, InteractiveElement, ParentElement, StatefulInteractiveElement, Styled, Window};
+use crate::ui::components::KeyboardStop;
+use gpui_kit::{div, Div, FontWeight, InteractiveElement, ParentElement, Styled};
 use crate::i18n::t_count;
 use rust_i18n::t;
 
-/// Click handler of a details-bar button.
-pub(super) type ClickHandler = Box<dyn Fn(&ClickEvent, &mut Window, &mut App) + 'static>;
+/// What a details-bar button does (a click, or Enter / Space on it).
+pub(super) type ClickHandler = crate::ui::components::Activate;
 
 const OPEN_BUTTON_ID: &str = "mind-graph-open-node";
 const RESET_BUTTON_ID: &str = "mind-graph-reset-view";
@@ -37,7 +38,7 @@ fn render_button(id: &'static str, label: String, on_click: ClickHandler, theme:
         .text_color(theme.text_primary)
         .cursor_pointer()
         .hover(move |s| s.bg(theme.hover_bg))
-        .on_click(on_click)
+        .pressable(theme, label.clone(), on_click) // P15
         .child(label)
 }
 

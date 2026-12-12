@@ -12,7 +12,7 @@ impl AppView {
     /// What the feed needs to draw reaction controls and the picker.
     pub(in crate::ui::features::shell) fn reaction_source(&self, bind: &Binder) -> ReactionSource {
         let host = &self.reactions;
-        let picker = PickerView { search: host.search.clone(), tab: host.tab, memory: Rc::new(host.memory.clone()) };
+        let picker = PickerView { search: host.search.clone(), tab: host.tab, memory: Rc::new(host.memory.clone()), cells: Rc::clone(&host.cells), scroll: host.scroll.clone() };
         ReactionSource { open: host.open.clone(), picker, on_event: Rc::new(bind.with(Self::on_reaction_event)) }
     }
 
@@ -20,9 +20,16 @@ impl AppView {
         match event {
             ReactionEvent::OpenPicker(post) => {
                 self.reactions.open = Some(post);
+                self.reactions.opener = window.focused(cx).map(|handle| handle.downgrade());
                 self.reactions.search.update(cx, |input, cx| input.set_value("", window, cx));
+                // P15: the search field takes the keyboard once the popover has opened.
+                let search = self.reactions.search.focus_handle(cx);
+                window.defer(cx, move |window, cx| window.focus(&search, cx));
             }
-            ReactionEvent::ClosePicker => self.reactions.open = None,
+            ReactionEvent::ClosePicker => {
+                self.reactions.open = None;
+                self.reactions.return_focus(window, cx);
+            }
             ReactionEvent::SelectTab(tab) => self.reactions.tab = tab,
             ReactionEvent::SetTone(tone) => {
                 self.reactions.memory.tone = tone;
@@ -42,6 +49,7 @@ impl AppView {
                     self.feed.stream.remeasure();
                 }
                 self.reactions.open = None;
+                self.reactions.return_focus(window, cx);
             }
         }
         cx.notify();

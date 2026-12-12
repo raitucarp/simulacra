@@ -43,8 +43,9 @@ pub fn render_feeling_row(post: &Post, author: &Profile, theme: &ThemeTokens, is
             .bg(background)
             .border_b(theme.border_width_hairline)
             .border_color(theme.border_subtle)
-            .on_click(move |_, window, cx| on_select(window, cx)) // U-29: on a click, not a press
-            .when_some(handlers.focus.clone(), |row, focus| row.track_focus(&focus).focus_ring(theme)) // P14: the stream's roving focus
+            // U-29: on a click, not a press; P14: the stream's roving focus (Enter opens it there)
+            .on_click(move |_, window, cx| on_select(window, cx))
+            .when_some(handlers.focus.clone(), |row, focus| row.track_focus(&focus).focus_ring(theme))
             .flex()
             .items_center()
             .gap(theme.control_gap)

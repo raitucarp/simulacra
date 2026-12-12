@@ -55,7 +55,7 @@ impl AppView {
     /// quiet hours and while no API key is configured anywhere (one notice); agents whose
     /// engine is backing off after failures, or has no key, are skipped when their turn comes.
     fn scheduler_tick(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if !self.scheduler.enabled || self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32) {
+        if !self.scheduler.enabled || self.is_quiet_now() {
             return;
         }
         if !self.state.llm_settings.has_api_key() && !self.state.credentials.any_secret() {
@@ -95,7 +95,7 @@ impl AppView {
             if self.autonomous_revision(&id, window, cx) {
                 continue; // immutable posts: now and then an agent rethinks one of its posts
             }
-            match self.scheduled_job(&id).filter(|(agent, _, _)| self.engine_allowed(agent)) {
+            match self.scheduled_job(&id).filter(|(agent, _, _)| agent.config.is_active && self.engine_allowed(agent)) {
                 Some((agent, parent, network)) => {
                     self.scheduler.last_dispatch.insert(id.clone(), Timestamp::now());
                     self.spawn_standing(agent, JobKind::Reply(parent), network, window, cx);

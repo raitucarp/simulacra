@@ -14,11 +14,15 @@ pub struct TourStep {
     pub art: GuideArt,
 }
 
+/// Key of the "Connect a model" step, which also shows the model, the test and the switch.
+pub const CONNECT_STEP: &str = "connect";
+
 /// The tour, in order.
-pub const TOUR: [TourStep; 6] = [
+pub const TOUR: [TourStep; 7] = [
     TourStep { key: "welcome", art: GuideArt::Owl(GuidePose::Cheer) },
     TourStep { key: "write", art: GuideArt::Guide(GuideKey::Compose) },
     TourStep { key: "thinkers", art: GuideArt::Settings("agents") },
+    TourStep { key: CONNECT_STEP, art: GuideArt::Settings("ai_models") }, // U-21
     TourStep { key: "keep", art: GuideArt::Spot(SpotKey::Reading) },
     TourStep { key: "remember", art: GuideArt::Spot(SpotKey::Memory) },
     TourStep { key: "help", art: GuideArt::Owl(GuidePose::Point) },

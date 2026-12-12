@@ -79,3 +79,9 @@ pub const AUTONOMY_TURN_ON: &str = "autonomy-turn-on";
 pub const FEED_FILTER_CLEAR: &str = "feed-filter-clear";
 /// A card of the right sidebar's sparks feed, `spark-card:<post>`: a click opens its post.
 pub const SPARK_CARD: &str = "spark-card";
+/// The title bar's AI status chip: whether agents can speak, and its menu of why and what to do (P13).
+pub const TITLE_BAR_AGENTS_STATUS: &str = "title-bar-agents-status";
+/// The title bar's "2 agents writing…" chip, with who and Pause (P13).
+pub const TITLE_BAR_AGENTS_WRITING: &str = "title-bar-agents-writing";
+/// An agent's "Posts on their own" switch on its profile card (P13).
+pub const ROSTER_POSTS_ALONE: &str = "roster-posts-alone";

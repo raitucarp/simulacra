@@ -13,12 +13,14 @@ pub struct GuidesHost {
     pub tour_focus: FocusHandle,
     /// The guide card asked for with F1 takes the keyboard (and is announced).
     pub card_focus: FocusHandle,
+    /// The last "Test connection" (the tour's "Connect a model" step, P13).
+    pub connect_test: crate::ui::features::onboarding::ConnectTest,
 }
 
 impl GuidesHost {
     /// The remembered guides; also applies the preference to the "?" marks.
     pub fn load(state: &AppState, cx: &mut App) -> Self {
         set_guides_visible(state.preferences().appearance.guides);
-        Self { cards: GuideState::new(state.dismissed_guides()), tour_step: 0, tour_focus: cx.focus_handle(), card_focus: cx.focus_handle() }
+        Self { cards: GuideState::new(state.dismissed_guides()), tour_step: 0, tour_focus: cx.focus_handle(), card_focus: cx.focus_handle(), connect_test: Default::default() }
     }
 }

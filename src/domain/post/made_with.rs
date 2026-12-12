@@ -54,6 +54,8 @@ pub enum AiAsk {
     Summary,
     /// Rewrite the text in the Text studio.
     Studio,
+    /// Introduce itself to the network (a new agent's first post, P13).
+    Introduce,
 }
 
 impl AiAsk {
@@ -69,6 +71,7 @@ impl AiAsk {
             Self::Verdict => "verdict",
             Self::Summary => "summary",
             Self::Studio => "studio",
+            Self::Introduce => "introduce",
         }
     }
 

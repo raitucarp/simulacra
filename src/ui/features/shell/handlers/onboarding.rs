@@ -5,28 +5,43 @@
 use super::super::binder::Binder;
 use super::super::view::AppView;
 use crate::state::NavigationTab;
-use crate::ui::features::onboarding::{TourActions, TourOverlay};
+use crate::agent::runtime::model_label;
+use crate::ui::features::onboarding::{ConnectActions, ConnectView, TourActions, TourOverlay};
 use gpui_kit::*;
 use std::rc::Rc;
 
 impl AppView {
-    /// The tour, while open (never over an open forge).
+    /// Whether the tour shows: open, and neither the forge nor Settings over it (the "Connect a
+    /// model" step opens Settings; the tour waits behind it at the same step).
+    fn tour_shows(&self) -> bool {
+        self.chrome.is_onboarding_open && self.forge.is_none() && !self.chrome.is_settings_open
+    }
+
+    /// The tour, while it shows.
     pub(in crate::ui::features::shell) fn welcome_overlay(&self, bind: &Binder) -> Option<TourOverlay> {
-        (self.chrome.is_onboarding_open && self.forge.is_none()).then(|| {
+        self.tour_shows().then(|| {
+            let connect = ConnectActions { setup: Rc::new(bind.act(Self::open_ai_settings)), test: Rc::new(bind.act(Self::test_ai_connection)), autonomy: Rc::new(bind.with(Self::set_autonomous_posting)) };
             let actions = TourActions {
                 on_step: Rc::new(bind.with(Self::show_tour_step)),
                 on_start: Rc::new(bind.act(Self::start_from_welcome)),
                 on_end: Rc::new(bind.act(Self::skip_welcome)),
+                connect,
             };
-            TourOverlay::new(&self.theme, self.guides.tour_step, self.guides.tour_focus.clone(), actions)
+            TourOverlay::new(&self.theme, (self.guides.tour_step, self.connect_view()), self.guides.tour_focus.clone(), actions)
         })
+    }
+
+    /// What the "Connect a model" step shows.
+    fn connect_view(&self) -> ConnectView {
+        let settings = &self.state.llm_settings;
+        let model = settings.has_api_key().then(|| model_label(settings));
+        ConnectView { model, provider: settings.provider.to_string(), test: self.guides.connect_test.clone(), autonomy: self.scheduler.enabled }
     }
 
     /// Gives an open tour the keyboard while nothing in the shell has it (at startup, and when
     /// a menu that opened it closes).
     pub(in crate::ui::features::shell) fn focus_open_tour(&self, window: &mut Window, cx: &mut Context<Self>) {
-        let shows = self.chrome.is_onboarding_open && self.forge.is_none();
-        if shows && self.palette.shell_focus.is_focused(window) {
+        if self.tour_shows() && self.palette.shell_focus.is_focused(window) {
             window.focus(&self.guides.tour_focus, cx);
         }
     }

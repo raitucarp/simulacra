@@ -63,6 +63,8 @@ pub enum EmbeddedPane {
 pub enum Note {
     /// What leaves the device when an AI feature runs, and what never does (U-18).
     AiData,
+    /// The same in short, at the top of AI & Models where the provider is chosen (U-18, P13).
+    AiSent,
 }
 
 /// One row of the settings window.
@@ -88,6 +90,7 @@ impl SettingRow {
             Self::Path(DataFolder::Media) => "path.media".into(),
             Self::Embedded(pane) => format!("pane.{}", pane_key(pane)),
             Self::Note(Note::AiData) => "note.ai_data".into(),
+            Self::Note(Note::AiSent) => "note.ai_sent".into(),
         }
     }
 

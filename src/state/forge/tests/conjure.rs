@@ -3,7 +3,6 @@
 
 use super::*;
 use crate::domain::portrait::AvatarMode;
-use crate::domain::preferences::AgentPrefs;
 use crate::state::forge::conjure::*;
 
 /// A well-formed reply for the lighthouse keeper, as a model would send it.
@@ -91,10 +90,7 @@ fn a_taken_name_gets_a_free_handle() {
 }
 
 #[test]
-fn the_gate_wants_a_key_and_respects_quiet_hours() {
-    let quiet = AgentPrefs { quiet_hours: true, quiet_start: 22, quiet_end: 7, ..AgentPrefs::default() };
-    assert_eq!(gate(false, &quiet, 12, false), Gate::NoKey);
-    assert_eq!(gate(true, &quiet, 23, false), Gate::Quiet);
-    assert_eq!(gate(true, &quiet, 23, true), Gate::Ready, "generate anyway");
-    assert_eq!(gate(true, &quiet, 12, false), Gate::Ready);
+fn the_gate_wants_a_key_and_ignores_quiet_hours() {
+    assert_eq!(gate(false), Gate::NoKey);
+    assert_eq!(gate(true), Gate::Ready, "quiet hours hold only what agents write on their own");
 }

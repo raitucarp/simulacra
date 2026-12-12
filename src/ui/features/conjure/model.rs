@@ -124,8 +124,6 @@ pub enum ConjureEvent {
     RemoveInspiration(usize),
     /// Sends the prompt to the model (through the gates).
     Generate,
-    /// Past the quiet-hours gate.
-    GenerateAnyway,
     /// "Random but coherent", offline.
     RollOffline,
     Stop,

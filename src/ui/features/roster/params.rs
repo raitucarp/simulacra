@@ -32,6 +32,8 @@ pub enum ProfileTab {
 
 /// A shared callback taking a profile id.
 pub type ProfileCallback = Rc<dyn Fn(ProfileId, &mut Window, &mut App)>;
+/// Switches one agent's posting on its own on or off (P13).
+pub type PostingCallback = Rc<dyn Fn((ProfileId, bool), &mut Window, &mut App)>;
 
 /// What the roster can ask the shell to do.
 #[derive(Clone)]
@@ -55,6 +57,8 @@ pub struct RosterCallbacks {
     pub posts: super::posts_tab::PostsAction,
     /// A5: the run status line's Cancel and Dismiss.
     pub run: super::run_status::RunAction,
+    /// P13: an agent's "Posts on their own" switch.
+    pub set_posting: PostingCallback,
 }
 
 /// Plain data the roster renders from.

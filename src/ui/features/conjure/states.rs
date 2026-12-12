@@ -14,7 +14,6 @@ use gpui_kit::component::button::{Button, ButtonVariants};
 use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::*;
 
-const ANYWAY_ID: &str = "conjure-generate-anyway";
 const SETTINGS_ID: &str = "conjure-open-ai-settings";
 const RETRY_ROLL_ID: &str = "conjure-failed-roll";
 const ANOTHER_ID: &str = "conjure-another";
@@ -43,10 +42,7 @@ pub(super) fn working(theme: &ThemeTokens) -> Div {
 /// Why the request did not go out, and what can be done instead.
 pub(super) fn explainer(gate: Gate, on_event: &ConjureAction, theme: &ThemeTokens) -> impl IntoElement {
     let roll = button(dev_ids::CONJURE_ROLL_FALLBACK, LucideIcon::Dices, tr("roll"), true, send(on_event, ConjureEvent::RollOffline));
-    let other = match gate {
-        Gate::Quiet => button(ANYWAY_ID, LucideIcon::Moon, tr("gate.anyway"), false, send(on_event, ConjureEvent::GenerateAnyway)),
-        _ => button(SETTINGS_ID, LucideIcon::KeyRound, tr("gate.settings"), false, send(on_event, ConjureEvent::OpenAiSettings)),
-    };
+    let other = button(SETTINGS_ID, LucideIcon::KeyRound, tr("gate.settings"), false, send(on_event, ConjureEvent::OpenAiSettings));
     let key = gate.key();
     let state = ArtState::titled(art(ConjureArt::NoKey, theme.conjure_state_art_width), tr(&format!("gate.{key}.title")), tr(&format!("gate.{key}.hint")));
     art_state(state, theme).child(buttons(theme).child(roll).child(other)).dev_id(dev_ids::CONJURE_EXPLAINER)

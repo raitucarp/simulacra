@@ -128,6 +128,7 @@ mod spend; // sb P16: the budget path and ask before spending
 pub(super) use spend::{budget_day, SpendResume};
 mod spend_dialog;
 mod spend_agents; // P12: agents spend too
+mod agent_activity; mod connect_test; // P13: who can speak and who is writing; "Test connection"
 mod spend_refused;
 mod storage; mod storage_rollback; mod backup; // U-11: a failed write is taken back; U-12: backups with media
 mod stream;

@@ -37,3 +37,14 @@ fn a_record_this_version_cannot_read_is_dropped_alone() {
     let loaded = &db.load_posts().unwrap()[0];
     assert_eq!((loaded.extras.made.is_none(), loaded.extras.mood.as_deref()), (true, Some("calm")));
 }
+
+#[test]
+fn an_introduction_reloads_as_one() {
+    let db = Database::in_memory().unwrap();
+    let mut post = Post::create("p1", "net1", "agent_ada", "Hello, I am Ada.").unwrap();
+    post.extras.made = Some(Box::new(MadeWithAi::of(AiAsk::Introduce).on(Some(ModelRef::new("OpenAI", "gpt-4o-mini")))));
+    db.save_post(&post).unwrap();
+    let loaded = &db.load_posts().unwrap()[0];
+    assert_eq!(loaded.extras.made.as_deref().map(|made| &made.asked), Some(&AiAsk::Introduce), "P13: the introduction is kept as what was asked");
+    assert!(!AiAsk::Introduce.can_ask_again(), "an introduction is written once");
+}

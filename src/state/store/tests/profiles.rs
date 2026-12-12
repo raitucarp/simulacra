@@ -132,3 +132,16 @@ fn authors_resolve_by_id_and_survive_profile_edits_and_deletion() {
     let reloaded_post = reloaded.get_post(&post_id).expect("post persisted");
     assert_eq!(reloaded.author_of(reloaded_post).name, "Renamed Thinker");
 }
+
+#[test]
+fn an_agents_own_posting_switch_survives_a_reload() {
+    let mut state = AppState::new_in_memory();
+    let mut agent = state.current_network_agents()[0].clone();
+    let switched = !agent.config.is_active;
+    agent.config.is_active = switched;
+    state.update_profile(agent.clone()).unwrap();
+    let db = state.db.clone().expect("in-memory db");
+    let reloaded = AppState::load_from_db(&db).expect("reload");
+    let quiet = reloaded.find_author(&agent.id).expect("agent kept");
+    assert_eq!(quiet.config.is_active, switched, "P13: the switch on the profile card holds across restarts");
+}

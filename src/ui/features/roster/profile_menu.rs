@@ -20,7 +20,8 @@ pub(super) fn profile_menu_spec(profile: &Profile, callbacks: &RosterCallbacks) 
         true => profile_item("trigger.open", LucideIcon::Zap, id, &callbacks.trigger_agent),
         false => profile_item("lab.use_persona", LucideIcon::UserCheck, id, &callbacks.activate_persona),
     };
-    let open = MenuSection::new().entry(profile_item("data.saved.open", LucideIcon::ExternalLink, id, &callbacks.select)).entry(profile_item("lab.edit_in_forge", LucideIcon::Edit, id, &callbacks.edit)).entry(primary);
+    let posting = profile.is_agent().then(|| super::posting::posting_item(profile, &callbacks.set_posting)); // P13
+    let open = MenuSection::new().entry(profile_item("data.saved.open", LucideIcon::ExternalLink, id, &callbacks.select)).entry(profile_item("lab.edit_in_forge", LucideIcon::Edit, id, &callbacks.edit)).entry(primary).entry_opt(posting);
     let (name, remove_id, delete) = (profile.name.clone(), id.clone(), callbacks.delete.clone());
     let remove = MenuItem::new("roster.delete", MenuText::key("lab.delete_tooltip")).icon(LucideIcon::Trash).destructive().on_click(move |window, cx| confirm_remove(name.clone(), remove_id.clone(), delete.clone(), window, cx));
     MenuSpec::new().section(open).section(MenuSection::new().entry(remove))

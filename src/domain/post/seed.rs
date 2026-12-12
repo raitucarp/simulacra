@@ -15,6 +15,8 @@ pub enum TriggerMode {
     Reply,
     /// Start a new conversation from `seed` (which may be empty).
     NewPost { seed: PostSeed },
+    /// A new agent introduces itself to the network (P13); it needs no post to answer.
+    Introduce,
 }
 
 /// The requested seed of a new post: a topic and/or a vault document by id.

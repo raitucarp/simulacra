@@ -2,7 +2,8 @@
 //! system prompt: its requests (one, or one per tool step) and about its tokens go against
 //! today's budget and into the usage ledger under the agent. What the user asked for must
 //! also have been allowed by "Ask before spending"; what agents write on their own must fit
-//! the rate limit and the reply depth limit (Settings › Agents).
+//! the rate limit, the reply depth limit and the quiet hours (Settings › Agents): the one
+//! place quiet hours are checked, so they hold only what agents write on their own (P13).
 
 use super::super::view::AppView;
 use crate::agent::runtime::EnginePlan;
@@ -90,7 +91,7 @@ impl AppView {
         }
         let replying = matches!(job.kind, JobKind::Reply(_) | JobKind::Lens { .. });
         let too_deep = replying && job.kind.parent().is_some_and(|parent| !self.within_reply_depth(&parent.post));
-        if origin == SpendOrigin::Standing && (!self.pace_has_room() || too_deep) {
+        if origin == SpendOrigin::Standing && (!self.pace_has_room() || too_deep || self.is_quiet_now()) {
             return Err(Refused::Held);
         }
         let estimate = self.generation_estimate(&job.agent, &job.kind, &job.context);
@@ -114,13 +115,15 @@ impl AppView {
         self.confirm_spend(estimate, Box::new(move |this, window, cx| this.retry_failed_run(id, window, cx)), cx)
     }
 
-    /// The new agent's introduction post (the forge's "Introduce them"), asked like any request.
+    /// The new agent's introduction post (the forge's "Introduce them"), asked like any request
+    /// and followed on its profile like any run the user started (P13: a post of its own, so it
+    /// works in an empty network too).
     pub(in crate::ui::features::shell) fn ask_for_intro(&mut self, id: ProfileId, window: &mut Window, cx: &mut Context<Self>) {
-        let (Some(agent), Some(kind)) = (self.simulation_agent(Some(&id)), self.trigger_job_kind(TriggerMode::Reply)) else { return };
+        let (Some(agent), Some(kind)) = (self.simulation_agent(Some(&id)), self.trigger_job_kind(TriggerMode::Introduce)) else { return };
         let estimate = self.agent_estimate(&agent, &kind, &self.state.active_network_id.clone());
         let again = id.clone();
         if !self.confirm_spend(estimate, Box::new(move |this, window, cx| this.ask_for_intro(again, window, cx)), cx) {
-            self.trigger_simulation_for_agent(Some(id), TriggerMode::Reply, SpendOrigin::Asked, window, cx);
+            self.start_run_as(id, TriggerMode::Introduce, SpendOrigin::Asked, window, cx);
         }
     }
 }

@@ -1,6 +1,7 @@
 //! Dedicated frameless window title bar organism.
 //! Features 100% Lucide SVG icons and decoupled drag/interactive zones.
 
+mod agents_chips; // P13: can agents speak, who is writing
 mod app_menu; // M1
 mod appearance_toggle;
 mod dev_badge; // WS1
@@ -15,6 +16,7 @@ use crate::ui::features::workspaces::{WorkspaceHandler, WorkspacePrefs};
 use gpui_kit::{App, IntoElement, Window};
 
 pub use appearance_toggle::{mode_label, mode_label_key};
+pub use agents_chips::{AgentsChipActions, AgentsChips};
 pub use app_menu::app_menu_spec;
 
 pub type TitleBarAction = Box<dyn Fn(&mut Window, &mut App) + 'static>;
@@ -41,6 +43,8 @@ pub struct AppTitleBar {
     mini_timer: Option<gpui_kit::Entity<crate::ui::features::journey::PomodoroClock>>,
     /// The workspace tabs and their handler.
     workspaces: Option<(WorkspacePrefs, WorkspaceHandler)>,
+    /// Whether agents can speak, and who is writing (P13).
+    agents: Option<AgentsChips>,
 }
 
 impl AppTitleBar {
@@ -68,6 +72,7 @@ impl AppTitleBar {
             dev_badge: None,
             mini_timer: None,
             workspaces: None,
+            agents: None,
         }
     }
 
@@ -92,6 +97,12 @@ impl AppTitleBar {
     /// Shows the workspace tabs of `prefs` between two drag zones.
     pub fn workspaces(mut self, prefs: WorkspacePrefs, on: WorkspaceHandler) -> Self {
         self.workspaces = Some((prefs, on));
+        self
+    }
+
+    /// Shows the agent chips (P13).
+    pub fn agents_chips(mut self, chips: AgentsChips) -> Self {
+        self.agents = Some(chips);
         self
     }
 

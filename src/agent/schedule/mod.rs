@@ -24,12 +24,15 @@ mod planner;
 mod preview;
 mod queue;
 mod rng;
+mod status; // U-21: whether agents can speak
 mod window;
 
 #[cfg(test)]
 mod tests;
 #[cfg(test)]
 mod manual_tests;
+#[cfg(test)]
+mod status_tests;
 
 pub use backoff::{backoff_delay, FailureCause, FailureGate, FailureGates, BACKOFF_BASE_MINUTES, BACKOFF_MAX_MINUTES};
 pub use cadence::{cadence_rule, CadenceRule};
@@ -40,6 +43,7 @@ pub use planner::{due_agents, evaluate, latest_activity, AgentSlot, Decision, Sc
 pub use preview::{simulate_week, WeekPreview, DAYS_PER_WEEK};
 pub use queue::{EnqueueOutcome, GenerationQueue, DEFAULT_MAX_IN_FLIGHT, DEFAULT_QUEUE_CAPACITY};
 pub use rng::roll_percent;
+pub use status::{AgentsStatus, StatusInputs};
 pub use window::{HourWindow, HOURS_PER_DAY};
 
 /// How often the live heartbeat asks the scheduling core which agents are due (the

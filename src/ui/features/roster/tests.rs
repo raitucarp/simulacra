@@ -15,7 +15,7 @@ fn callbacks() -> RosterCallbacks {
     let profile = || -> super::params::ProfileCallback { Rc::new(|_, _, _| {}) };
     RosterCallbacks {
         select: profile(), switch_mode: Rc::new(|_, _, _| {}), create: Rc::new(|_, _| {}), describe: Rc::new(|_, _| {}), edit: profile(), delete: profile(), activate_persona: profile(), trigger_agent: profile(),
-        switch_profile_tab: Rc::new(|_, _, _| {}), open_post: Rc::new(|_, _, _| {}), posts: Rc::new(|_, _, _| {}), run: Rc::new(|_, _, _| {}),
+        switch_profile_tab: Rc::new(|_, _, _| {}), open_post: Rc::new(|_, _, _| {}), posts: Rc::new(|_, _, _| {}), run: Rc::new(|_, _, _| {}), set_posting: Rc::new(|_, _, _| {}),
     }
 }
 

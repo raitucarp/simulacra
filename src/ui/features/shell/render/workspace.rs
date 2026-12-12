@@ -38,6 +38,7 @@ impl AppView {
             open_post: Rc::new(bind.with(Self::open_profile_post)),
             posts: Rc::new(bind.with(Self::profile_posts_event)), // W7
             run: Rc::new(bind.with(Self::run_status_event)), // A5
+            set_posting: Rc::new(bind.with(Self::set_agent_posting)), // P13
         };
         render_roster_view(params, callbacks)
     }

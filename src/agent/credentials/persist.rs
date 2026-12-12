@@ -1,7 +1,7 @@
 //! Credential persistence: one JSON array in the `settings` table.
 
 use super::{Credential, CredentialKind, CredentialStore};
-use crate::agent::llm::LlmSettings;
+use crate::agent::llm::{LlmProvider, LlmSettings};
 use crate::storage::{Database, SettingKey};
 
 /// Id of the credential mirroring the global Settings › AI key.
@@ -59,7 +59,9 @@ impl CredentialStore {
     }
 
     /// Mirrors the global settings into the default credential (created only when the global
-    /// settings hold a key; an existing default is always updated).
+    /// settings hold a key; an existing default is always updated). Only a custom endpoint keeps
+    /// its address: the one left over from an earlier custom provider would otherwise send a
+    /// built-in provider's requests there.
     pub fn sync_default(&mut self, global: &LlmSettings) {
         if !global.has_api_key() && self.get(DEFAULT_CREDENTIAL_ID).is_none() {
             return;
@@ -69,7 +71,7 @@ impl CredentialStore {
             kind: CredentialKind::from_provider(global.provider),
             label: DEFAULT_CREDENTIAL_LABEL.to_string(),
             secret: global.api_key.trim().to_string(),
-            endpoint: global.custom_endpoint.trim().to_string(),
+            endpoint: if global.provider == LlmProvider::Custom { global.custom_endpoint.trim().to_string() } else { String::new() },
         });
     }
 }

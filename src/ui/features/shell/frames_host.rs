@@ -51,11 +51,11 @@ impl AppView {
         }).collect()
     }
 
-    /// Whether some agent could be asked now: one has a working engine and it is not quiet.
+    /// Whether some agent could be asked now: one has a working engine (quiet hours hold only
+    /// what agents write on their own).
     pub(super) fn frame_agents_ready(&self, frame: &PostId) -> bool {
         let Some(post) = self.state.get_post(frame) else { return false };
-        let quiet = self.state.preferences().agents.is_quiet_at(crate::time::local_now().hour() as u32);
-        !quiet && self.state.room_for(post).into_iter().any(|agent| self.frame_engine_allowed(agent))
+        self.state.room_for(post).into_iter().any(|agent| self.frame_engine_allowed(agent))
     }
 
     /// The open board, while the timeline or the Frames screen shows.

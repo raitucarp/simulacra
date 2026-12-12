@@ -15,7 +15,7 @@ fn the_legacy_global_key_migrates_into_the_default_credential_once() {
     let default = store.get(DEFAULT_CREDENTIAL_ID).expect("migrated");
     assert_eq!(default.kind, CredentialKind::OpenAi);
     assert_eq!(default.secret, "sk-legacy-123");
-    assert_eq!(default.endpoint, "http://local.test/v1");
+    assert_eq!(default.endpoint, "", "a built-in provider keeps no leftover custom address");
     assert!(db.get_setting(SettingKey::Credentials).expect("read").is_some(), "the migration is saved");
 
     let mut edited = store.clone();
@@ -51,6 +51,21 @@ fn sync_default_mirrors_the_global_settings() {
     assert_eq!((store.items[0].kind, store.items[0].secret.as_str()), (CredentialKind::Groq, "gsk"));
     store.sync_default(&LlmSettings::default());
     assert_eq!(store.items[0].secret, "", "an existing default follows a cleared key");
+}
+
+#[test]
+fn switching_from_a_custom_endpoint_to_a_built_in_provider_drops_its_address() {
+    let mut store = CredentialStore::default();
+    store.sync_default(&global(LlmProvider::Custom, "local-key"));
+    assert_eq!(store.get(DEFAULT_CREDENTIAL_ID).expect("default").endpoint, "http://local.test/v1", "a custom endpoint keeps its address");
+    let openai = global(LlmProvider::OpenAi, "sk-new");
+    assert_eq!(openai.custom_endpoint, "http://local.test/v1", "the global settings still remember the old address");
+    store.sync_default(&openai);
+    let default = store.get(DEFAULT_CREDENTIAL_ID).expect("default");
+    assert_eq!((default.kind, default.secret.as_str(), default.endpoint.as_str()), (CredentialKind::OpenAi, "sk-new", ""));
+    let own = crate::domain::engine::TextModel::Own(crate::domain::engine::OwnModel { provider: LlmProvider::OpenAi, ..Default::default() });
+    let (_, endpoint, _) = crate::agent::runtime::plan::text_settings(&own, &openai, &store);
+    assert_eq!(endpoint, "", "an agent on its own OpenAI engine is not sent to the old address");
 }
 
 #[test]

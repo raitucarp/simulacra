@@ -30,17 +30,13 @@ pub struct ConjureUi {
     pub(super) cancel: Option<CancelToken>,
     /// Bumped on every request, stop and close; a reply only lands if its number is current.
     pub(super) ticket: u64,
-    /// The request held back by quiet hours, sent by "Generate anyway".
-    pub(super) held: Option<ConjureAsk>,
-    /// The user chose "Generate anyway" while this sheet was open.
-    pub(super) quiet_ok: bool,
 }
 
 impl ConjureUi {
     pub(super) fn new(window: &mut Window, cx: &mut Context<AppView>) -> Self {
         let prompt = cx.new(|cx| TextareaState::new(window, cx).auto_grow(PROMPT_ROWS.0, PROMPT_ROWS.1));
         let tweak = cx.new(|cx| TextareaState::new(window, cx).auto_grow(TWEAK_ROWS.0, TWEAK_ROWS.1));
-        Self { sheet: None, prompt, tweak, focus: cx.focus_handle(), cancel: None, ticket: 0, held: None, quiet_ok: false }
+        Self { sheet: None, prompt, tweak, focus: cx.focus_handle(), cancel: None, ticket: 0 }
     }
 
     /// Stops the running request and forgets its reply.

@@ -36,7 +36,7 @@ pub struct DocsPanel {
     /// The tree row the arrow keys move from.
     pub(super) tree_cursor: String,
     /// The tree drawer is open (where the tree is not a pane).
-    pub(super) drawer: bool,
+    pub(super) drawer: bool, pub(super) drawer_return: crate::ui::components::FocusReturn, // U-27: the drawer gives the keyboard back
     /// The contents under the title are unfolded.
     pub(super) contents_open: bool,
     pub(super) search: DocsSearch,
@@ -82,7 +82,7 @@ impl DocsPanel {
             open_folders: HashSet::new(),
             auto_folders: HashSet::new(),
             tree_cursor: String::new(),
-            drawer: false,
+            drawer: false, drawer_return: Default::default(),
             contents_open: false,
             search: DocsSearch { input, query: String::new(), hits: Vec::new(), selected: 0 },
             tree_focus: cx.focus_handle(),

@@ -132,7 +132,7 @@ pub struct ComposerModalView {
     pub todo_help: bool, pub style_open: bool,
     /// What the to-do word at the cursor could be (D11); `None` while there is nothing to offer.
     pub todo_suggest: Option<super::todo_suggest::TodoSuggestView>,
-    pub callbacks: ModalCallbacks,
+    pub callbacks: ModalCallbacks, pub focus: FocusHandle, // U-27: the focus trap's handle
     /// sb E1: the atomic-note hint under one draft.
     pub atomic_hint: Option<AtomicHintView>,
     /// sb F3: the readability meter under one draft.

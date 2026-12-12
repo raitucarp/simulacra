@@ -24,7 +24,7 @@ Close it with <Kbd>Esc</Kbd>, the close button or a click on the dimmed area aro
 
 ## Read the sheet
 
-The header says <UiLabel>Keyboard shortcuts</UiLabel> and <UiLabel>Every shortcut in Simulacra. Press Esc to close.</UiLabel>. Below it are seven sections:
+The header says <UiLabel>Keyboard shortcuts</UiLabel> and <UiLabel>Every shortcut in Simulacra. While you type in a field, Ctrl and a letter stay with the field. Press Esc to close.</UiLabel>. Below it are seven sections:
 
 | Section | What is in it |
 |---|---|
@@ -50,7 +50,7 @@ Every shortcut belongs to a **scope**, the part of the window where it is active
 
 | Scope | Active | Examples |
 |---|---|---|
-| Main window | Anywhere in the main window, even while you type | <Shortcut keys="Ctrl+K" />, <Shortcut keys="Ctrl+N" />, <Shortcut keys="Ctrl+1" /> |
+| Main window | Anywhere in the main window except the composer. While you type in a text field, <Kbd>Ctrl</Kbd> with one letter goes to the field | <Shortcut keys="Ctrl+K" />, <Shortcut keys="Ctrl+N" />, <Shortcut keys="Ctrl+1" /> |
 | Text field | While a text field has the cursor | <Shortcut keys="Ctrl+Enter" />, <Shortcut keys="Ctrl+I" /> |
 | Agent Forge | While the forge is open | <Shortcut keys="Ctrl+Z" />, <Kbd>Esc</Kbd> |
 | Command palette | In the palette's search field | <Kbd>↑</Kbd>, <Kbd>Tab</Kbd>, <Kbd>Esc</Kbd> |
@@ -59,17 +59,18 @@ Every shortcut belongs to a **scope**, the part of the window where it is active
 | Review | On a review card waiting to be revealed or graded | <Kbd>Space</Kbd>, <Kbd>1</Kbd> to <Kbd>4</Kbd> |
 | Posts | On the Timeline's posts, while no text field has the cursor | <Kbd>J</Kbd>, <Kbd>K</Kbd>, <Kbd>Enter</Kbd> |
 
-When two scopes use the same keys, **the inner one wins**. <Shortcut keys="Ctrl+B" /> shows it best:
+When two scopes use the same keys, **the inner one wins**. That rule lets the palette's arrows, <Kbd>Enter</Kbd>, <Kbd>Tab</Kbd> and <Kbd>Esc</Kbd> work while you type in its field.
 
-- In the composer, it makes the selection **bold**.
-- In any other text field, which has no bold, the keys pass through and toggle the left sidebar.
-- With no text field focused, it toggles the left sidebar.
+Two more rules keep the main window's keys out of your way:
 
-The same rule lets the palette's arrows, <Kbd>Enter</Kbd>, <Kbd>Tab</Kbd> and <Kbd>Esc</Kbd> work while you type in its field.
+- **Typing comes first.** While a text field has the cursor, a main-window shortcut made of <Kbd>Ctrl</Kbd> and one letter, such as <Shortcut keys="Ctrl+K" /> or <Shortcut keys="Ctrl+N" />, goes to the field. Shortcuts with <Kbd>Shift</Kbd>, <Kbd>Alt</Kbd>, a digit or a sign still work, so <Shortcut keys="Ctrl+Shift+P" /> opens the commands from anywhere.
+- **The composer keeps its own keys.** While it is open, main-window shortcuts wait. <Kbd>Tab</Kbd> moves only between the composer's own buttons and boxes, and <Kbd>Esc</Kbd> closes it, asking first when it holds writing.
+
+<Shortcut keys="Ctrl+B" /> makes the selection **bold** in the composer. The left sidebar has its own keys, <Shortcut keys="Ctrl+\" />, which never clash with typing.
 
 ## Without the mouse
 
-- **The window keeps the keyboard.** When nothing has it (after a menu or overlay closes, say), the window takes it back, so main-window shortcuts always work.
+- **The keyboard goes back where it was.** When a sheet, a drawer or the composer closes, the keyboard returns to what opened it. When nothing has it (after a menu closes, say), the window takes it back, so main-window shortcuts always work.
 - **The sidebar works with Tab.** Press <Kbd>Tab</Kbd> to move through the places, section headers and items of the left sidebar. <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> opens the one with the focus ring.
 - **The Timeline's posts are one Tab stop.** <Kbd>Tab</Kbd> lands on the open post, which shows the focus ring. <Kbd>J</Kbd> and <Kbd>K</Kbd> (or <Kbd>↓</Kbd> and <Kbd>↑</Kbd>) move to the next and previous post and open it in the inspector. <Kbd>Enter</Kbd> opens its thread with every reply, <Kbd>R</Kbd> replies, <Kbd>L</Kbd> likes and <Kbd>.</Kbd> opens its menu. <Kbd>Tab</Kbd> again moves on past the posts.
 - **Menus work with the arrow keys.** See [Menus and right-click](/docs/guides/shell/menus#walk-a-menu-with-the-keys).

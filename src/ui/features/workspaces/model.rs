@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct WorkspaceLayout {
-    /// The left sidebar's width choice; `None` follows the app-wide one (Ctrl+B outside).
+    /// The left sidebar's width choice; `None` follows the app-wide one (Ctrl+\ outside).
     pub sidebar: Option<SidebarPreference>,
     /// Whether the right panel shows; `None` follows the place (the timeline shows it).
     pub right_panel: Option<bool>,

@@ -11,6 +11,7 @@ pub mod badge;
 pub mod chip;
 pub mod dev_id; // WS1: stable ids for the developer API
 pub mod focus_tip; // U-25: a control's name as a tooltip on keyboard focus
+pub mod focus_return; // U-27: focus goes back to what opened an overlay
 pub mod document_picker;
 pub mod hero; // gradients: page header bands and illustration backdrops
 pub mod hover_row;
@@ -35,6 +36,7 @@ pub use badge::{meta_badge, mono_tag, BadgeColors};
 pub use chip::{chip_row, choice_chip};
 pub use dev_id::{observed, DevId};
 pub use focus_tip::{focus_tip, FocusTip};
+pub use focus_return::FocusReturn;
 pub use document_picker::{
     pick_document_path, read_document_file, DocumentImportError, MAX_DOCUMENT_KB,
 };

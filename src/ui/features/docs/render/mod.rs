@@ -60,7 +60,9 @@ impl Render for DocsPanel {
         let layout = DocsLayout::of(LayoutClass::of_window(window, &self.theme), width, &self.theme);
         let send = self.sender(cx);
         self.tree_has_focus = self.tree_focus.is_focused(window);
-        let drawer = (self.drawer && !layout.tree).then(|| self.render_tree_drawer(&send, cx));
+        let shown = self.drawer && !layout.tree;
+        self.drawer_return.sync(usize::from(shown), None, window, cx); // U-27: the keyboard back to the Pages button
+        let drawer = shown.then(|| self.render_tree_drawer(&send, cx));
         let zoom = self.render_zoom(&send, width, window);
         let toolbar = self.render_toolbar(layout, &send, cx);
         let panes = self.render_panes(layout, &send, cx);

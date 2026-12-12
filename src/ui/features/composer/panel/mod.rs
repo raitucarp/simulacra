@@ -99,7 +99,7 @@ pub struct ComposerModalPanel {
     /// and the per-post limit (Settings › Writing › Post length, at most [`MAX_POST_CHARS`]).
     session: u64, limit: usize,
     autosave: crate::ui::components::Autosaver, offer: Option<restore::RestoreOffer>, last_note: Option<DraftNote>, // U-02: the autosave clock, a kept draft offered back, what was handed over last
-    removed: removed::Removed, // U-09: removals Undo can take back
+    removed: removed::Removed, focus: FocusHandle, // U-09: removals Undo can take back; U-27: what keeps Tab inside the window
     _subscriptions: Vec<Subscription>,
 }
 
@@ -118,7 +118,7 @@ impl ComposerModalPanel {
             link_input, image_input, images: Vec::new(), pending_images: 0, media_dir: crate::storage::media::media_dir_for(""),
             is_link_input_open: false, is_image_input_open: false, error: None, theme, profile,
             atomic: Default::default(), readability: Default::default(), preview: false, free: Default::default(), tint: None, style_open: false, schedule, symbols, version, todo: Default::default(), files: Default::default(), lock, feeling, pristine: Default::default(),
-            session: 0, limit: MAX_POST_CHARS, autosave: Default::default(), offer: None, last_note: None, removed: Default::default(), _subscriptions: Vec::new(),
+            session: 0, limit: MAX_POST_CHARS, autosave: Default::default(), offer: None, last_note: None, removed: Default::default(), focus: cx.focus_handle(), _subscriptions: Vec::new(),
         };
         panel._subscriptions = panel.subscribe(window, cx);
         panel.drafts.push(panel.new_draft_slot(window, cx));

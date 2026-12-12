@@ -19,6 +19,8 @@ mod shortcuts;
 mod tests;
 #[cfg(test)]
 mod stream_tests; // P14
+#[cfg(test)]
+mod typing_tests; // U-27
 
 pub use caps::{chord_text, render_chord, render_key_cap};
 pub use contexts::{context_of, LIGHTBOX_KEY_CONTEXT, PALETTE_KEY_CONTEXT, SHEET_KEY_CONTEXT, SHELL_KEY_CONTEXT};

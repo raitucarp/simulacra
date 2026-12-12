@@ -33,6 +33,8 @@ impl Render for VaultPanel {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let compact = LayoutClass::of_window(window, &self.theme).is_compact();
         let browsing = self.nav.current == Screen::Browse && !self.data.documents.is_empty();
+        let drawer = browsing && compact && self.drawer_open;
+        self.drawer_return.sync(usize::from(drawer), None, window, cx); // U-27
         let screen = match self.nav.current.clone() {
             Screen::Browse => self.render_browse(compact, cx).into_any_element(),
             Screen::Entry(id) => self.render_entry(&id, compact, cx),
@@ -48,7 +50,7 @@ impl Render for VaultPanel {
             .bg(self.theme.bg_app)
             .when(browsing && !compact, |root| root.child(self.render_facet_rail(cx)))
             .child(div().flex_1().min_w_0().h_full().child(screen))
-            .when(browsing && compact && self.drawer_open, |root| root.child(self.render_drawer(cx)))
+            .when(drawer, |root| root.child(self.render_drawer(cx)))
     }
 }
 

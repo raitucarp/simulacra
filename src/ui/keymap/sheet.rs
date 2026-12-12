@@ -82,7 +82,7 @@ fn render_header(theme: &ThemeTokens, on_close: SheetAction) -> Div {
         .flex_col()
         .gap(theme.spacing_2xs)
         .child(div().text_size(theme.font_size_md).font_weight(FontWeight::SEMIBOLD).text_color(theme.text_primary).child(t!(TITLE_KEY).to_string()))
-        .child(div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!(SUBTITLE_KEY).to_string()));
+        .child(div().text_size(theme.font_size_xs).text_color(theme.text_muted).child(t!(SUBTITLE_KEY, ctrl = ctrl_label()).to_string()));
     let close = div()
         .id(CLOSE_ID)
         .p(theme.spacing_xs)
@@ -126,4 +126,9 @@ fn render_row(row: SheetRow, theme: &ThemeTokens) -> Div {
         .py(theme.spacing_3xs)
         .child(div().min_w_0().truncate().text_size(theme.font_size_xs).text_color(theme.text_primary).child(target_label(row.target)))
         .child(div().flex().flex_none().gap(theme.inline_gap).children(chords))
+}
+
+/// The cap of Ctrl on this platform (Cmd on macOS), for the subtitle's typing note (U-27).
+fn ctrl_label() -> String {
+    super::display::key_caps("secondary", super::display::is_mac()).first().map(|cap| cap.label(super::display::is_mac())).unwrap_or_default()
 }

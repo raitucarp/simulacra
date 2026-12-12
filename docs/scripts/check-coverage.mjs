@@ -55,7 +55,8 @@ function purpose(call) {
 
 const shortcuts = [];
 const table = source.keymap.slice(source.keymap.indexOf('pub const SHORTCUTS'));
-for (const [, how, keys, rest] of table.matchAll(/\b(shell|palette|scoped|stream)\("([^"]+)",\s*(?=([^\n]*))/g)) {
+for (const [, how, rawKeys, rest] of table.matchAll(/\b(shell|palette|scoped|stream)\("([^"]+)",\s*(?=([^\n]*))/g)) {
+  const keys = rawKeys.replaceAll("\\\\", "\\"); // a Rust string: `\\` is one backslash
   // A palette row names its key (`P::Next`); a scoped one its target and the place it works in.
   const call = rest.split(/\),?\s*(?:shell|scoped|palette|stream)\("/)[0];
   const scope = how === 'shell' ? 'anywhere' : how === 'palette' ? 'the palette' : how === 'stream' ? 'the posts' : call.match(/KeyScope::(\w+)/)?.[1] ?? '';

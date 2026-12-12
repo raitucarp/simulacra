@@ -1,4 +1,4 @@
-//! The left navigation sidebar: an expanded column or a collapsed icon rail (Ctrl+B, and
+//! The left navigation sidebar: an expanded column or a collapsed icon rail (Ctrl+\, and
 //! automatically outside the wide layout class of `crate::ui::responsive`).
 //!
 //! Information architecture, top to bottom:

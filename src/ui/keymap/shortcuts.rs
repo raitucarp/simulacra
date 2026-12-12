@@ -10,7 +10,7 @@ use crate::ui::features::feed::StreamKey;
 /// Where a shortcut is active (the key context it is bound in).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum KeyScope {
-    /// Anywhere in the main window, including while typing.
+    /// In the main window outside the writing window; a plain Ctrl+letter waits while typing (U-27).
     Shell,
     /// Inside a text field.
     Input,
@@ -108,7 +108,7 @@ pub const SHORTCUTS: &[Shortcut] = &[
     shell("secondary-shift-p", C::OpenCommands),
     shell("secondary-shift-k", C::SemanticSearch),
     shell("secondary-/", C::ShowShortcuts), shell("f1", C::ScreenGuide),
-    shell("secondary-b", C::ToggleSidebar),
+    shell("secondary-\\", C::ToggleSidebar), // U-27: Ctrl+B is Bold while typing
     shell("secondary-alt-b", C::ToggleRightSidebar),
     shell("secondary-,", C::OpenSettings),
     shell("secondary-n", C::NewThread),

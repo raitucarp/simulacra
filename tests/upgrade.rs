@@ -57,7 +57,7 @@ fn a_snapshot_of_0_2_0_opens_verified() {
     let dir = scratch("snapshot");
     let staged = dir.join("staged.db");
     let file = Path::new(FIXTURES).join("vault-0.2.0.simsnap");
-    let restore = open_snapshot(&file, &Zeroizing::new(PASSPHRASE.to_string()), &staged).expect("opens");
+    let restore = open_snapshot(&file, &Zeroizing::new(PASSPHRASE.to_string()), &staged, &Default::default()).expect("opens");
     assert_eq!(restore.created_at, SEALED_AT);
     assert!(restore.summary.posts > 0);
     opens_whole(&staged);

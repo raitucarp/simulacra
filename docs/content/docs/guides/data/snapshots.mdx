@@ -76,7 +76,7 @@ Click <UiLabel>Choose file…</UiLabel> and pick a `.simsnap` file (<UiLabel>Sim
 <Step>
 ### Check it
 
-Type its password in <UiLabel>Passphrase of the snapshot</UiLabel> and click <UiLabel>Verify</UiLabel>. <UiLabel>Verifying decrypts the snapshot into a separate file and checks that it holds a sound vault.</UiLabel>
+Type its password in <UiLabel>Passphrase of the snapshot</UiLabel> and click <UiLabel>Verify</UiLabel>. <UiLabel>Verifying opens the file beside the vault, checks every file in it against its record and checks that it holds a sound vault.</UiLabel>
 </Step>
 <Step>
 ### See what it holds
@@ -108,7 +108,7 @@ Before anything is replaced, your current vault file is copied to `simulacra.db.
 | <UiLabel>This snapshot is incomplete: the file ends too early.</UiLabel> | The file was cut short, for example by an interrupted copy. |
 | <UiLabel>This snapshot is damaged.</UiLabel> | Its opening part is inconsistent. |
 | <UiLabel>The key could not be derived with this snapshot's settings.</UiLabel> | The lock settings stored in the file were refused. |
-| <UiLabel>The snapshot opened but does not hold a sound vault: …</UiLabel> | It unlocked, but the vault inside failed its check. Nothing was changed. |
+| <UiLabel>The file opened but does not hold a sound vault: …</UiLabel> | It unlocked, but the vault inside failed its check. Nothing was changed. |
 | <UiLabel>The file could not be read: …</UiLabel> | The file could not be opened. |
 | <UiLabel>The snapshot could not be made: …</UiLabel> | Making it failed, for example because the folder cannot be written to. |
 | <UiLabel>The restore failed: …</UiLabel> | Putting it in place failed. Read the reason. |

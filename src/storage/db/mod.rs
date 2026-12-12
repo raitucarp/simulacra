@@ -13,7 +13,7 @@ mod restore;
 mod revision_chain; mod revision_heads; // V3: version heads
 mod revisions;
 mod saved; // sb F2: history, bookmarks, collection items, restore
-mod dismissed_seeds;
+mod dismissed_seeds; mod faults; // U-11: forced write failures (tests, debug builds)
 mod embeddings;
 mod embeddings_schema;
 mod learning;
@@ -83,7 +83,6 @@ impl Database {
     pub fn open(path: impl AsRef<Path>) -> Result<Self> {
         let conn = Connection::open(path.as_ref()).map_err(db_err)?;
         conn.execute_batch(schema::PERFORMANCE_PRAGMAS).map_err(db_err)?;
-
         let db = Self { conn };
         db.init_schema()?;
         Ok(db)

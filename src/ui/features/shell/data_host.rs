@@ -46,8 +46,10 @@ pub struct DataHost {
     pub editing_meaning: Option<crate::domain::symbols::SymbolRef>,
     /// The monthly migration review under way (S16).
     pub review: Option<crate::domain::symbols::MigrationReview<PostId>>,
-    /// The verified snapshot waiting for the go-ahead.
+    /// The verified snapshot or backup waiting for the go-ahead.
     pub staged: Option<StagedRestore>,
+    /// Backups, snapshots, restore checks and imports running in the background (U-12, U-10).
+    pub jobs: super::jobs::Jobs,
     /// The Knowledge page shows the Saved view instead of the library.
     pub showing_saved: bool,
     pub target: SavedTarget,
@@ -126,6 +128,7 @@ impl DataHost {
             restore: None,
             scheduled_open: false, legend_open: false, editing_meaning: None, review: None,
             staged: None,
+            jobs: Default::default(),
             showing_saved: false,
             target: SavedTarget::Bookmarks,
             editing_note: None,

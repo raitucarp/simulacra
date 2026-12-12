@@ -34,4 +34,6 @@ pub enum VaultEvent {
     History(String),
     /// N7: quote a passage of the document in a post.
     Quote(String),
+    /// U-10: take an import back (the document and the posts made from it).
+    UndoImport(String),
 }

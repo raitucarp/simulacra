@@ -99,15 +99,21 @@ impl Vault {
         jobs.send(job).map_err(|_| worker_gone())
     }
 
-    /// Queues `write`; its error, if any, is logged and sent to the failure channel.
+    /// Queues `write`; its error, if any, is logged and sent to the failure channel. A write
+    /// the worker cannot even take is sent there too (U-11), so a caller that ignores the
+    /// returned error still has the failure told and the change rolled back.
     pub fn write(&self, write: impl FnOnce(&Database) -> Result<()> + Send + 'static) -> Result<()> {
         let failures = self.0.failure_tx.clone();
-        self.submit(Box::new(move |db| {
+        let queued = self.submit(Box::new(move |db| {
             if let Err(err) = write(db) {
                 eprintln!("simulacra: vault write failed: {err}");
                 let _ = failures.send(err);
             }
-        }))
+        }));
+        if let Err(err) = &queued {
+            let _ = self.0.failure_tx.send(err.clone());
+        }
+        queued
     }
 
     /// Runs `read` on the worker after every queued write and returns its result.

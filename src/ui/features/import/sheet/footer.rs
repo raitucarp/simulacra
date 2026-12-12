@@ -1,5 +1,6 @@
-//! Footer: the dry-run counts and the two ways to finish, "Just add to vault" and "Create
-//! posts" (disabled until something is selected and a pseudonym has a name).
+//! Footer: the dry-run counts and the two ways to finish: "Just add to vault", the default
+//! (U-10: a book never becomes posts under your name by accident), and "Create posts"
+//! (disabled until something is selected and a pseudonym has a name).
 
 use super::super::session::ImportStage;
 use super::ImportSheet;
@@ -51,20 +52,20 @@ impl ImportSheet {
                     .flex()
                     .gap(theme.control_gap)
                     .child(
-                        Button::new(VAULT_ONLY_ID)
-                            .ghost()
-                            .small()
-                            .disabled(!ready)
-                            .label(t!("import.vault_only").to_string())
-                            .on_click(move |_, window, cx| vault_only(false, window, cx)),
-                    )
-                    .child(
                         Button::new(CREATE_POSTS_ID)
-                            .primary()
+                            .outline()
                             .small()
                             .disabled(!self.can_create_posts())
                             .label(t!("import.create_posts").to_string())
                             .on_click(move |_, window, cx| create(true, window, cx)),
+                    )
+                    .child(
+                        Button::new(VAULT_ONLY_ID)
+                            .primary()
+                            .small()
+                            .disabled(!ready)
+                            .label(t!("import.vault_only").to_string())
+                            .on_click(move |_, window, cx| vault_only(false, window, cx)),
                     ),
             )
     }

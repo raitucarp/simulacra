@@ -1,12 +1,15 @@
 //! "Encrypted snapshot…" in the shell (sb F2): the passphrase is read from its two fields
 //! only when sealing, held in zeroizing memory, and the fields are cleared at once; it is
-//! never stored, logged or written to the database. The consistent copy is taken on the
-//! vault worker, then sealed and written off the UI thread.
+//! never stored, logged or written to the database. An archive of the vault and its media
+//! (U-12) is written, sealed and saved off the UI thread, under a pill.
 
 use super::super::view::AppView;
 use crate::domain::data::snapshot::{meets_minimum, strength, SNAPSHOT_EXTENSION};
 use crate::domain::preferences::ToastKind;
+use super::super::jobs::JobKind;
+use crate::storage::archive::{write_archive, Progress};
 use crate::storage::data::create_snapshot;
+use std::path::PathBuf;
 use crate::ui::features::data::{tr, DataEvent, SnapshotDialog};
 use jiff::Timestamp;
 use gpui_kit::component::notification::Notification;
@@ -15,8 +18,8 @@ use rust_i18n::t;
 use zeroize::Zeroizing;
 
 const FILE_NAME_FORMAT: &str = "simulacra-%Y%m%d-%H%M%S";
-/// Name of the plain copy while it waits to be sealed (beside the vault, removed at once).
-const COPY_NAME_FORMAT: &str = "simulacra-snapshot-%Y%m%d-%H%M%S.tmp";
+/// Name of the plain archive while it waits to be sealed (beside the vault, removed at once).
+const COPY_NAME_FORMAT: &str = "simulacra-snapshot-%Y%m%d-%H%M%S.tmp.zip";
 
 impl AppView {
     pub(in crate::ui::features::shell) fn on_snapshot_event(&mut self, event: DataEvent, window: &mut Window, cx: &mut Context<Self>) {
@@ -55,7 +58,7 @@ impl AppView {
     }
 
     /// Reads the passphrase once (both fields must agree), clears the fields, asks where to
-    /// save, then copies the vault and seals the copy in the background.
+    /// save, then archives the vault and seals the archive in the background.
     fn create_snapshot(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let Some(dialog) = self.data.snapshot.as_ref() else { return };
         let passphrase = Zeroizing::new(dialog.passphrase.read(cx).value().to_string());
@@ -74,25 +77,24 @@ impl AppView {
                 let _ = view.update(cx, |this, cx| this.set_snapshot_busy(false, cx));
                 return;
             };
-            let Ok(Some(copy)) = view.update(cx, |this, cx| this.snapshot_copy(cx)) else { return };
-            let target = out.clone();
-            let sealed = cx.background_executor().spawn(async move { create_snapshot(&copy, &target, &passphrase, Timestamp::now().as_second()) }).await;
-            let _ = view.update_in(cx, |this, window, cx| this.snapshot_finished(sealed.map(|bytes| (out, bytes)), window, cx));
+            let _ = view.update_in(cx, |this, window, cx| this.seal_snapshot(out, passphrase, window, cx));
         })
         .detach();
     }
 
-    /// A consistent plain copy of the vault beside it (sealed and removed right after).
-    fn snapshot_copy(&mut self, cx: &mut Context<Self>) -> Option<std::path::PathBuf> {
-        let (vault, dir) = (self.state.db.clone()?, self.state.vault_dir()?);
-        let copy = dir.join(crate::time::local_now().strftime(COPY_NAME_FORMAT).to_string());
-        match vault.backup_to(copy.clone()) {
-            Ok(()) => Some(copy),
-            Err(err) => {
-                self.snapshot_failed(err.to_string(), cx);
-                None
-            }
-        }
+    /// Archives the vault and its media beside it (U-12), seals the archive into `out` and
+    /// removes the plain copy, all in the background under a pill.
+    fn seal_snapshot(&mut self, out: PathBuf, passphrase: Zeroizing<String>, window: &mut Window, cx: &mut Context<Self>) {
+        let (Some(vault), Some(dir)) = (self.state.db.clone(), self.state.vault_dir()) else { return self.snapshot_failed(t!("prefs.ui.no_vault").to_string(), cx) };
+        let _ = vault.flush();
+        let (db_path, copy) = (PathBuf::from(vault.path()), dir.join(crate::time::local_now().strftime(COPY_NAME_FORMAT).to_string()));
+        let target = out.clone();
+        let work = move |progress: &Progress| {
+            let now = Timestamp::now().as_second();
+            write_archive(&db_path, &dir, &copy, now, progress).and_then(|_| create_snapshot(&copy, &target, &passphrase, now))
+        };
+        let done = Box::new(move |this: &mut Self, sealed: crate::error::Result<u64>, window: &mut Window, cx: &mut Context<Self>| this.snapshot_finished(sealed.map(|bytes| (out, bytes)), window, cx));
+        self.run_job((JobKind::Snapshot, t!("jobs.snapshot").to_string()), work, done, window, cx);
     }
 
     fn set_snapshot_busy(&mut self, busy: bool, cx: &mut Context<Self>) {

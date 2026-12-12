@@ -88,6 +88,8 @@ pub struct SettingsData {
     pub confirming: Option<crate::ui::features::settings::SettingsCommand>,
     /// An embedding run is going: only then can Stop indexing stop something.
     pub indexing: bool,
+    /// A backup is being written (U-12): Back up now waits for it.
+    pub backing_up: bool,
 }
 
 /// Text inputs owned by the shell.

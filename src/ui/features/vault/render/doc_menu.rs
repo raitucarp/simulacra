@@ -1,8 +1,8 @@
 //! The right-click menu of a vault document (M1), on its shelf card and its table row: the
-//! entry page's actions (open, read, edit, mark read, learn, history, quote, delete), each
-//! with the same handler and Delete with the same confirmation.
+//! entry page's actions (open, read, edit, mark read, learn, history, quote, undo an import,
+//! delete), each with the same handler and the same confirmations.
 
-use crate::domain::document::record::ReadingStatus;
+use crate::domain::document::record::{OriginKind, ReadingStatus};
 use crate::domain::GroundingDocument;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::screen::Screen;
@@ -33,7 +33,25 @@ pub(super) fn confirm_delete(panel: WeakEntity<VaultPanel>, id: String, title: S
     });
 }
 
-type PanelUpdate = fn(&mut VaultPanel, String, &mut Window, &mut Context<VaultPanel>);
+/// Asks before taking back the import of document `id` titled `title` (U-10).
+pub(super) fn confirm_undo_import(panel: WeakEntity<VaultPanel>, id: String, title: String, window: &mut Window, cx: &mut App) {
+    window.open_alert_dialog(cx, move |alert, _, _| {
+        let (panel, id) = (panel.clone(), id.clone());
+        alert
+            .confirm()
+            .title(t!("vault.undo_import_title").to_string())
+            .description(t!("vault.undo_import_desc", title = title.clone()).to_string())
+            .ok_text(t!("vault.undo_import").to_string())
+            .ok_variant(ButtonVariant::Danger)
+            .cancel_text(t!("composer.cancel").to_string())
+            .on_ok(move |_, _, cx| {
+                let _ = panel.update(cx, |_, cx| cx.emit(VaultEvent::UndoImport(id.clone())));
+                true
+            })
+    });
+}
+
+type PanelUpdate =fn(&mut VaultPanel, String, &mut Window, &mut Context<VaultPanel>);
 
 fn panel_item(key: &'static str, icon: LucideIcon, panel: &WeakEntity<VaultPanel>, id: &str, run: PanelUpdate) -> MenuItem {
     let (panel, id) = (panel.clone(), id.to_string());
@@ -48,11 +66,13 @@ struct DocMenu {
     id: String,
     title: String,
     read: bool,
+    /// It came from an import, which can be taken back (U-10).
+    imported: bool,
 }
 
 /// The right-click menu builder of `doc` in `panel`.
 pub(super) fn doc_context_menu(doc: &GroundingDocument, panel: WeakEntity<VaultPanel>) -> impl Fn(PopupMenu, &mut Window, &mut Context<PopupMenu>) -> PopupMenu + 'static {
-    let doc = DocMenu { id: doc.id.clone(), title: doc.title.clone(), read: doc.record.reading.status == ReadingStatus::Read };
+    let doc = DocMenu { id: doc.id.clone(), title: doc.title.clone(), read: doc.record.reading.status == ReadingStatus::Read, imported: doc.record.provenance.origin == OriginKind::Import };
     context_menu_of(move || doc_menu_spec(&doc, &panel))
 }
 
@@ -73,5 +93,8 @@ fn doc_menu_spec(doc: &DocMenu, panel: &WeakEntity<VaultPanel>) -> MenuSpec {
         .entry(panel_item("posts.pinned.button", LucideIcon::Quote, panel, id, |_, id, _, cx| cx.emit(VaultEvent::Quote(id))));
     let (weak, doc_id, title) = (panel.clone(), doc.id.clone(), doc.title.clone());
     let delete = MenuItem::new("vault.doc.delete", MenuText::key("vault.delete")).icon(LucideIcon::Trash).destructive().on_click(move |window, cx| confirm_delete(weak.clone(), doc_id.clone(), title.clone(), window, cx));
-    MenuSpec::new().section(open).section(edit).section(study).section(MenuSection::new().entry(delete))
+    let (weak, doc_id, title) = (panel.clone(), doc.id.clone(), doc.title.clone());
+    let undo = MenuItem::new("vault.doc.undo_import", MenuText::key("vault.undo_import")).icon(LucideIcon::Undo2).destructive().on_click(move |window, cx| confirm_undo_import(weak.clone(), doc_id.clone(), title.clone(), window, cx));
+    let ending = if doc.imported { MenuSection::new().entry(undo).entry(delete) } else { MenuSection::new().entry(delete) }; // U-10
+    MenuSpec::new().section(open).section(edit).section(study).section(ending)
 }

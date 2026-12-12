@@ -89,6 +89,7 @@ impl AppView {
             (&inputs.creators, meta.creators.join(CREATOR_SEPARATOR)),
             (&inputs.language, meta.language.clone().unwrap_or_default()),
             (&inputs.date, meta.date.clone().unwrap_or_default()),
+            (&inputs.pseudonym, meta.creators.first().cloned().unwrap_or_default()), // U-10: posts as a pen name go out under the book's author
         ];
         for (input, value) in values {
             input.update(cx, |state, cx| state.set_value(value, window, cx));

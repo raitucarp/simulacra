@@ -52,7 +52,7 @@ pub(super) fn render(ctx: &RowContext, row: SettingRow, command: SettingsCommand
     let on_command = ctx.actions.on_command.clone();
     let confirming = command.is_destructive() && ctx.data.confirming == Some(command);
     let text = if confirming { tr(confirm_key(command)) } else { label(command) };
-    let idle = command == SettingsCommand::CancelReindex && !ctx.data.indexing;
+    let idle = (command == SettingsCommand::CancelReindex && !ctx.data.indexing) || (command == SettingsCommand::Backup && ctx.data.backing_up);
     let button = Button::new(element_id_of(row, BUTTON_PART))
         .small()
         .disabled(idle)

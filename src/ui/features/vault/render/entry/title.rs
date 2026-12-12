@@ -2,7 +2,7 @@
 
 use crate::ui::dev_ids;
 use super::super::common::{badge, meta_line, progress_bar};
-use crate::domain::document::record::{CreatorRole, ReadingStatus};
+use crate::domain::document::record::{CreatorRole, OriginKind, ReadingStatus};
 use crate::domain::GroundingDocument;
 use crate::ui::features::vault::panel::VaultPanel;
 use crate::ui::features::vault::screen::Screen;
@@ -23,6 +23,7 @@ const PASSAGES_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_LEARN_PASSAGES;
 const CONNECTIONS_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_LEARN_CONNECTIONS;
 const HISTORY_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_HISTORY;
 const QUOTE_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_QUOTE;
+const UNDO_IMPORT_BUTTON_ID: &str = dev_ids::VAULT_ENTRY_UNDO_IMPORT;
 
 /// "Baruch Spinoza · translated by R. H. M. Elwes".
 fn byline(doc: &GroundingDocument) -> Vec<String> {
@@ -84,7 +85,7 @@ impl VaultPanel {
         let history = Button::new(HISTORY_BUTTON_ID).ghost().small().icon(Icon::new(LucideIcon::RotateCcwClock)).label(t!("data.history.button").to_string()).on_click(cx.listener(move |_, _, _, cx| cx.emit(VaultEvent::History(history_id.clone()))));
         let quote_id = doc.id.clone(); // N7
         let quote = Button::new(QUOTE_BUTTON_ID).ghost().small().icon(Icon::new(LucideIcon::Quote)).label(t!("posts.pinned.button").to_string()).on_click(cx.listener(move |_, _, _, cx| cx.emit(VaultEvent::Quote(quote_id.clone()))));
-        div().flex().flex_wrap().gap(self.theme.control_gap).child(read).child(edit).child(mark).children(self.learn_buttons(doc, cx)).child(history).child(quote).child(self.render_delete_button(doc, cx))
+        div().flex().flex_wrap().gap(self.theme.control_gap).child(read).child(edit).child(mark).children(self.learn_buttons(doc, cx)).child(history).child(quote).children(self.render_undo_import_button(doc, cx)).child(self.render_delete_button(doc, cx))
     }
 
     /// "Learn passages" and "Learn connections" (sb C1b).
@@ -107,5 +108,19 @@ impl VaultPanel {
             .icon(Icon::new(LucideIcon::Trash))
             .label(t!("vault.delete").to_string())
             .on_click(move |_, window, cx| super::super::doc_menu::confirm_delete(panel.clone(), id.clone(), title.clone(), window, cx))
+    }
+}
+
+impl VaultPanel {
+    /// "Undo import" on an imported document (U-10): the document, the posts made from it and
+    /// the kept original go, after a confirmation naming it.
+    fn render_undo_import_button(&self, doc: &GroundingDocument, cx: &mut Context<Self>) -> Option<Button> {
+        if doc.record.provenance.origin != OriginKind::Import {
+            return None;
+        }
+        let panel = cx.entity().downgrade();
+        let (id, title) = (doc.id.clone(), doc.title.clone());
+        let button = Button::new(UNDO_IMPORT_BUTTON_ID).ghost().small().icon(Icon::new(LucideIcon::Undo2)).label(t!("vault.undo_import").to_string());
+        Some(button.on_click(move |_, window, cx| super::super::doc_menu::confirm_undo_import(panel.clone(), id.clone(), title.clone(), window, cx)))
     }
 }

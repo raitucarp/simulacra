@@ -35,25 +35,25 @@ Under **MAINTENANCE**, click <UiLabel>Back up now</UiLabel>.
 <Step>
 ### Note where it went
 
-A notice says <UiLabel>Backup saved in the backups folder: simulacra-YYYYMMDD-HHMMSS.db</UiLabel>. The new file is in the `backups` folder beside your vault.
+A pill at the bottom of the window shows how far it is, and you can keep working. When it is done, a notice says <UiLabel>Backup saved and checked: …simulacra-YYYYMMDD-HHMMSS.zip, with … posts and … images and files.</UiLabel> The new file is in the `backups` folder beside your vault; <UiLabel>Show in folder</UiLabel> opens it.
 </Step>
 </Steps>
 
-<Screenshot id="data-backup-toast" alt="A success toast reading Backup saved in the backups folder, then the file name simulacra- with the date and time and .db" caption="The backup notice." size="sm" />
+<Screenshot id="data-backup-toast" alt="A success toast reading Backup saved and checked, then the file name simulacra- with the date and time and .zip, the number of posts and files, and Show in folder" caption="The backup notice." size="sm" />
 
 The copy is whole even while agents are writing, so a backup never holds half a change. Each backup has its own date and time in its name, so earlier ones are never overwritten. If it fails, the message reads <UiLabel>Backup failed: …</UiLabel>.
 
-<Callout type="info" title="What a backup leaves out">
-Only the main file is copied. Copy the `media`, `avatars` and `symbols` folders yourself if you want images, avatar photos and icon sets in the same backup.
+<Callout type="info" title="What a backup holds">
+The vault file and the `media`, `avatars` and `symbols` folders, in one `.zip` file: images, avatar photos and icon sets come along. Before the notice appears, Simulacra opens the finished backup again and checks every file in it.
 </Callout>
 
 ## Use a backup
 
 A backup is a complete vault. There are two ways to use it.
 
-- **Make it your vault again.** Quit Simulacra. Move `simulacra.db` to another folder, together with the files named `simulacra.db-wal` and `simulacra.db-shm` beside it, if there are any. Copy the backup into the vault folder and rename it `simulacra.db`. Start Simulacra.
+- **Make it your vault again.** Run <UiLabel>Restore snapshot…</UiLabel> from the command palette and choose the `.zip` file. It is checked first, your current vault and media folders are kept as `.pre-restore` copies, and the app restarts on the backup.
 
-For a restore with a check, and an automatic copy of your current vault, use a [snapshot](/docs/guides/data/snapshots) instead.
+For a copy only you can open, use a [snapshot](/docs/guides/data/snapshots): it is locked with a passphrase.
 
 ## Tidy up pictures and previews
 

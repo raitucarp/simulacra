@@ -33,6 +33,7 @@ mod insights_host;
 mod journal_host;
 mod journey_host; // WS4
 mod inspector_state;
+mod jobs; // U-12, U-10: background work with a pill
 mod lab_state;
 mod failed_runs; // U-13: runs whose model call failed
 mod lens_host; // sb F3

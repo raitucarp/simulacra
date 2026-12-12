@@ -57,6 +57,7 @@ impl AppView {
             ai_dirty,
             confirming: self.settings_ui.confirming,
             indexing: self.semantic.queue.progress().is_some(),
+            backing_up: self.data.jobs.is_running(super::super::jobs::JobKind::Backup),
         }
     }
 

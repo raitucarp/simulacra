@@ -30,7 +30,9 @@ impl AppState {
     /// Opens (creating and migrating if needed) the database at the default path: the first
     /// step of a staged startup, which reads the theme from it before the rest loads.
     pub fn open_default_database() -> Result<Database> {
-        Database::open(Database::prepare_default_path())
+        let db = Database::open(Database::prepare_default_path())?;
+        db.fail_writes_from_env(); // U-11: debug builds only
+        Ok(db)
     }
 
     /// Loads the state from a started vault worker; a vault that failed to open or read
@@ -54,9 +56,14 @@ impl AppState {
 
     /// Loads persisted data from the vault (seeding it first when it is empty).
     pub(crate) fn load_from_db(vault: &Vault) -> Result<Self> {
-        let Some(snapshot) = vault.read(VaultSnapshot::read)? else {
-            return Ok(Self::fallback_seed(Some(vault.clone())));
-        };
+        match vault.read(VaultSnapshot::read)? {
+            Some(snapshot) => Ok(Self::from_snapshot(snapshot, vault)),
+            None => Ok(Self::fallback_seed(Some(vault.clone()))),
+        }
+    }
+
+    /// The store of a non-empty vault's snapshot.
+    pub(super) fn from_snapshot(snapshot: VaultSnapshot, vault: &Vault) -> Self {
         let VaultSnapshot { data, settings, active_network, active_profile, dismissed_seeds } = snapshot;
         let active_network_id = persisted_or_first(active_network, &data.networks, |n| &n.id);
         let default_persona = Some(settings.preferences.general.default_persona.clone()).filter(|id| !id.is_empty());
@@ -67,7 +74,7 @@ impl AppState {
         state.adopt_seed_catalogue();
         state.sync_network_counts();
         state.rebuild_indices();
-        Ok(state)
+        state
     }
 
     /// Populates initial seed data into state and queues it for the vault.

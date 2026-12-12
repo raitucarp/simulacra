@@ -1,11 +1,14 @@
-//! "Restore snapshot…" in the shell (sb F2): pick a file, verify it with its passphrase
-//! (decrypted into a new file beside the vault and checked there), and only after the user
-//! confirms, keep the current vault as a `.pre-restore` copy, swap the snapshot in, and
+//! "Restore snapshot…" in the shell (sb F2, U-12): pick a snapshot (with its passphrase) or a
+//! backup, verify it in the background (unpacked beside the vault, every file checked against
+//! its record and the database's integrity), and only after the user confirms, keep the
+//! current vault and media folders as `.pre-restore` copies, swap the restored ones in, and
 //! restart so every view reloads from the restored store.
 
+use super::super::jobs::JobKind;
 use super::super::view::AppView;
 use crate::domain::data::snapshot::SNAPSHOT_EXTENSION;
-use crate::storage::data::{open_snapshot, pre_restore_path, staged_restore_path, StageFailure, StagedRestore};
+use crate::storage::archive::{swap_in_media, Progress, BACKUP_EXTENSION};
+use crate::storage::data::{open_backup, open_snapshot, pre_restore_path, staged_restore_path, StageFailure, StagedRestore};
 use crate::ui::features::data::{format_time, tr, DataEvent, RestoreDialog, RestoreStep};
 use gpui_kit::*;
 use rust_i18n::t;
@@ -34,21 +37,23 @@ impl AppView {
         cx.notify();
     }
 
+
     fn pick_snapshot_file(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        let filter = tr("data.snapshot.file_filter");
+        let (snapshots, backups) = (tr("data.snapshot.file_filter"), tr("data.restore.backup_filter"));
         cx.spawn_in(window, async move |view, cx| {
-            let Some(file) = rfd::AsyncFileDialog::new().add_filter(filter, &[SNAPSHOT_EXTENSION]).pick_file().await else { return };
+            let dialog = rfd::AsyncFileDialog::new().add_filter(snapshots, &[SNAPSHOT_EXTENSION]).add_filter(backups, &[BACKUP_EXTENSION]);
+            let Some(file) = dialog.pick_file().await else { return };
             let path = file.path().to_path_buf();
             let _ = view.update(cx, |this, cx| this.with_restore(cx, |dialog| (dialog.file, dialog.problem, dialog.step) = (Some(path), None, RestoreStep::Choose)));
         })
         .detach();
     }
 
-    /// A snapshot file dropped on the window while the restore sheet is open is the one chosen
-    /// (as if picked with Choose file…). Returns whether it was taken.
+    /// A snapshot or backup dropped on the window while the restore sheet is open is the one
+    /// chosen (as if picked with Choose file…). Returns whether it was taken.
     pub(in crate::ui::features::shell) fn drop_snapshot_file(&mut self, paths: &[PathBuf], cx: &mut Context<Self>) -> bool {
-        let is_snapshot = |path: &&PathBuf| path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case(SNAPSHOT_EXTENSION));
-        let (Some(_), Some(path)) = (self.data.restore.as_ref(), paths.iter().find(is_snapshot)) else { return false };
+        let restorable = |path: &&PathBuf| path.extension().is_some_and(|ext| [SNAPSHOT_EXTENSION, BACKUP_EXTENSION].iter().any(|known| ext.eq_ignore_ascii_case(known)));
+        let (Some(_), Some(path)) = (self.data.restore.as_ref(), paths.iter().find(restorable)) else { return false };
         let path = path.clone();
         self.with_restore(cx, |dialog| (dialog.file, dialog.problem, dialog.step) = (Some(path), None, RestoreStep::Choose));
         true
@@ -58,28 +63,31 @@ impl AppView {
         self.state.db.as_ref().map(|db| PathBuf::from(db.path())).filter(|path| !path.as_os_str().is_empty())
     }
 
-    /// Opens the chosen file with the typed passphrase into a staged copy and checks it.
+    /// Opens the chosen snapshot (with the typed passphrase) or backup into a staging place
+    /// beside the vault and checks every file there, in the background under a pill.
     fn verify_snapshot(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         let (Some(dialog), Some(db_path)) = (self.data.restore.as_ref(), self.vault_path()) else { return };
         let Some(file) = dialog.file.clone().filter(|_| !dialog.busy) else { return };
-        let passphrase = Zeroizing::new(dialog.passphrase.read(cx).value().to_string());
+        let passphrase = (!dialog.is_backup()).then(|| Zeroizing::new(dialog.passphrase.read(cx).value().to_string()));
         self.clear_passphrases(window, cx);
         self.with_restore(cx, |dialog| (dialog.busy, dialog.problem) = (true, None));
         let staged = staged_restore_path(&db_path);
-        cx.spawn_in(window, async move |view, cx| {
-            let opened = cx.background_executor().spawn(async move { open_snapshot(&file, &passphrase, &staged) }).await;
-            let _ = view.update(cx, |this, cx| this.snapshot_verified(opened, cx));
-        })
-        .detach();
+        let work = move |progress: &Progress| match passphrase {
+            Some(passphrase) => open_snapshot(&file, &passphrase, &staged, progress),
+            None => open_backup(&file, &staged, progress),
+        };
+        let done = Box::new(|this: &mut Self, opened, _: &mut Window, cx: &mut Context<Self>| this.snapshot_verified(opened, cx));
+        self.run_job((JobKind::Restore, t!("jobs.restore_check").to_string()), work, done, window, cx);
     }
 
     fn snapshot_verified(&mut self, opened: Result<StagedRestore, StageFailure>, cx: &mut Context<Self>) {
         match opened {
             Ok(staged) => {
                 let created_at = jiff::Timestamp::from_second(staged.created_at).ok().map(format_time).unwrap_or_default();
-                let summary = staged.summary;
+                let (summary, files) = (staged.summary, staged.media_files);
                 self.data.staged = Some(staged);
-                self.with_restore(cx, |dialog| (dialog.busy, dialog.step) = (false, RestoreStep::Verified { created_at, posts: summary.posts, profiles: summary.profiles, documents: summary.documents }));
+                let step = RestoreStep::Verified { created_at, posts: summary.posts, profiles: summary.profiles, documents: summary.documents, files };
+                self.with_restore(cx, |dialog| (dialog.busy, dialog.step) = (false, step));
             }
             Err(failure) => {
                 let problem = match failure {
@@ -92,23 +100,28 @@ impl AppView {
         }
     }
 
-    /// Keeps the current vault beside it, swaps the verified snapshot in and restarts.
+    /// Keeps the current vault beside it, swaps the verified database in, then the media
+    /// folders it carried (the replaced ones are kept too), and restarts.
     fn confirm_restore(&mut self, cx: &mut Context<Self>) {
         let (Some(staged), Some(vault), Some(db_path)) = (self.data.staged.clone(), self.state.db.clone(), self.vault_path()) else { return };
         let keep = pre_restore_path(&db_path);
-        match vault.restore_database(staged.path.clone(), keep) {
+        let media = |()| match (&staged.files, db_path.parent()) {
+            (Some(folder), Some(vault_dir)) => swap_in_media(folder, vault_dir).map(|_| ()),
+            _ => Ok(()),
+        };
+        match vault.restore_database(staged.path.clone(), keep).and_then(media) {
             Ok(()) => {
-                let _ = std::fs::remove_file(&staged.path);
+                staged.discard();
                 restart_app(cx);
             }
             Err(err) => self.with_restore(cx, |dialog| dialog.problem = Some(t!("data.restore.failed", reason = err.to_string()).to_string())),
         }
     }
 
-    /// Closes the sheet; a staged copy that was never confirmed is deleted.
+    /// Closes the sheet; what was staged and never confirmed is deleted.
     fn cancel_restore(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(staged) = self.data.staged.take() {
-            let _ = std::fs::remove_file(staged.path);
+            staged.discard();
         }
         self.clear_passphrases(window, cx);
         self.data.restore = None;

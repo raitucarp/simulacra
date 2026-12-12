@@ -40,7 +40,7 @@ pub struct DataHost {
     pub snapshot: Option<SnapshotDialog>,
     pub restore: Option<RestoreDialog>,
     /// The scheduled queue sheet is open (Y4).
-    pub scheduled_open: bool,
+    pub scheduled_open: bool, pub trash_open: bool, // U-09: the Trash sheet
     /// The legend page is open, and the custom symbol whose meaning is being edited (S9).
     pub legend_open: bool,
     pub editing_meaning: Option<crate::domain::symbols::SymbolRef>,
@@ -126,7 +126,7 @@ impl DataHost {
             export: None,
             snapshot: None,
             restore: None,
-            scheduled_open: false, legend_open: false, editing_meaning: None, review: None,
+            scheduled_open: false, trash_open: false, legend_open: false, editing_meaning: None, review: None,
             staged: None,
             jobs: Default::default(),
             showing_saved: false,

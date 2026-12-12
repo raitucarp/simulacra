@@ -13,7 +13,7 @@ const PASSPHRASE: &str = "a long passphrase";
 /// When the snapshot was made.
 const SEALED_AT: i64 = 1_700_000_000;
 /// The vault version of this build.
-const NEW_VERSION: i64 = 13;
+const NEW_VERSION: i64 = 14;
 const POST: &str = "Written in 0.2.0 #Upgrade";
 const REPLY: &str = "And answered there";
 

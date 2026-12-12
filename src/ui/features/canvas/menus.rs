@@ -21,6 +21,14 @@ pub(super) fn act(id: impl Into<SharedString>, key: &'static str, icon: LucideIc
     })
 }
 
+/// An item that runs `run` on the panel with the window (to show a toast).
+fn act_in(id: impl Into<SharedString>, key: &'static str, icon: LucideIcon, panel: &Panel, run: fn(&mut CanvasPanel, &mut Window, &mut Context<CanvasPanel>)) -> MenuItem {
+    let panel = panel.clone();
+    MenuItem::new(id, MenuText::key(key)).icon(icon).on_click(move |window, cx| {
+        let _ = panel.update(cx, |this, cx| run(this, window, cx));
+    })
+}
+
 const fn template_icon(template: Template) -> LucideIcon {
     match template {
         Template::ResearchBoard => LucideIcon::FlaskConical,
@@ -107,7 +115,7 @@ pub(super) fn card_menu(panel: &Panel, frame: bool) -> MenuSpec {
     });
     let fold = act("canvas.card.fold", "canvas.card.fold", LucideIcon::Minimize2, panel, CanvasPanel::toggle_collapse);
     let group = act("canvas.group.add", "canvas.group.around", LucideIcon::Shapes, panel, |this, cx| this.add_group(this.context_at, cx));
-    let remove = act("canvas.card.remove", "canvas.card.remove", LucideIcon::Trash, panel, CanvasPanel::remove_selected).destructive();
+    let remove = act_in("canvas.card.remove", "canvas.card.remove", LucideIcon::Trash, panel, CanvasPanel::remove_selected).destructive();
     MenuSpec::new().section(MenuSection::new().entry_opt(board).entry(open).entry(expand).entry(fold)).section(MenuSection::new().entry(colour_submenu(panel)).entry(group).entry(arrange_submenu(panel))).section(MenuSection::new().entry(remove))
 }
 

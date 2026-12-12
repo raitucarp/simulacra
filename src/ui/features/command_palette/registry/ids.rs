@@ -119,7 +119,7 @@ command_ids! {
     InsightsDiversity => "insights_diversity",
     InsightsReadability => "insights_readability",
     /// Y4: the scheduled queue.
-    ScheduledPosts => "scheduled_posts",
+    ScheduledPosts => "scheduled_posts", OpenTrash => "open_trash", // U-09: the Trash
     /// S9: the legend page of the symbols.
     SymbolKey => "symbol_key",
     /// S16: the monthly review of open tasks.

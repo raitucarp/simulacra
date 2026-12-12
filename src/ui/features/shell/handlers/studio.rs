@@ -36,13 +36,14 @@ impl AppView {
                 self.state.set_dismissed_guides(&keys);
             }
             StudioEvent::WorldAdd => self.add_world_builder(window, cx),
+            StudioEvent::Remove(id) => return self.remove_studio_modifier(id, window, cx), // U-09: with Undo
             event => self.edit_studio(event),
         }
         cx.notify();
     }
 
     /// The edits that change only the session (and the stack, saved).
-    fn edit_studio(&mut self, event: StudioEvent) {
+    pub(super) fn edit_studio(&mut self, event: StudioEvent) {
         let Some(session) = self.studio.open.as_mut() else { return };
         let stack = &mut session.studio.stack;
         match event {

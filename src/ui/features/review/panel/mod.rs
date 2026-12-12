@@ -8,7 +8,7 @@ mod fields;
 mod keys;
 mod picker;
 mod quiz;
-mod session;
+mod session; mod undo; // U-09: undo the last answer
 
 pub use drill::DrillRun;
 pub use editor::MapEditor;
@@ -75,6 +75,8 @@ pub struct ReviewPanel {
     pub(super) data: ReviewData,
     pub(super) screen: Screen,
     pub(super) session: Session,
+    /// The session as it stood before the last grade, for "Undo last answer".
+    pub(super) answered: Option<Session>,
     pub(super) drill: Option<DrillRun>,
     pub(super) quiz: Option<QuizRunState>,
     pub(super) editor: Option<MapEditor>,
@@ -98,6 +100,7 @@ impl ReviewPanel {
             data,
             screen: Screen::Today,
             session: Session::default(),
+            answered: None,
             drill: None,
             quiz: None,
             editor: None,
@@ -113,7 +116,7 @@ impl ReviewPanel {
     /// Swaps in fresh deck data; a different network ends any session, quiz or editor.
     pub fn set_data(&mut self, data: ReviewData, cx: &mut Context<Self>) {
         if data.network_id != self.data.network_id {
-            (self.session, self.drill, self.quiz, self.editor, self.picker) = (Session::default(), None, None, None, None);
+            (self.session, self.drill, self.quiz, self.editor, self.picker, self.answered) = (Session::default(), None, None, None, None, None);
             self.screen = Screen::Today;
         }
         self.data = data;

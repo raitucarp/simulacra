@@ -8,8 +8,7 @@ use crate::ui::features::command_palette::CommandId;
 use crate::ui::features::data::{closes_on_escape, render_export_sheet, render_history_sheet, render_restore_sheet, render_scheduled_sheet, render_snapshot_sheet, DataAction, DataEvent, DataSource};
 use gpui_kit::component::input::{InputEvent, InputState};
 use gpui_kit::*;
-use std::collections::HashMap;
-use std::rc::Rc;
+use std::{collections::HashMap, rc::Rc};
 
 impl AppView {
     /// Routes one data event to its area; a close that would lose input asks first (U-04).
@@ -40,7 +39,7 @@ impl AppView {
             E::Series(event) => self.on_series_event(event, window, cx), E::Rule(post, rule) => self.rule_for_post(post, rule, window, cx), E::RulesOn(post, on) => self.rules_on_post(&post, on, window, cx), E::PlaceOnCanvas(post, canvas) => self.place_on_canvas(&post, canvas, window, cx), // N10; if-then posts; research canvases
             E::Frame(event) => self.on_frame_event(event, window, cx), E::Publication(event) => self.on_post_publish(event, window, cx), E::TextStudio(event) => self.on_studio_event(event, window, cx), E::Property(event) => self.on_property_event(event, window, cx), E::Versions(event) => self.on_versions_menu(event, window, cx), E::OpenInAlchemy(post) => self.new_alchemy(None, Some(post), window, cx), E::AskAgain(post) => self.ask_again(&post, window, cx), // frames; publications; the Text studio; post properties; immutable posts; alchemy; U-17
             E::Voice(event) => self.on_voice_event(event, window, cx), E::Ink(event) => self.on_ink_event(event, window, cx), E::Correction(event) => self.on_correction_event(event, window, cx), E::Check(event) => self.on_check_event(event, window, cx), E::Distill(event) => self.on_distill_event(event, cx), E::Thought(event) => self.on_thought_event(event, window, cx), // N11–N20
-            E::OpenScheduled | E::EditScheduled(_) | E::PublishScheduledNow(_) | E::CancelScheduled(_) | E::CloseScheduled => self.on_scheduled_event(event, window, cx),
+            E::OpenScheduled | E::EditScheduled(_) | E::PublishScheduledNow(_) | E::CancelScheduled(_) | E::CloseScheduled => self.on_scheduled_event(event, window, cx), E::Trash(event) => self.on_trash_event(event, window, cx), // U-09
             _ => self.on_saved_event(event, window, cx),
         }
         self.hand_keyboard_to_sheet(was_open, window, cx);
@@ -48,7 +47,7 @@ impl AppView {
     }
 
     fn data_sheet_open(&self) -> bool {
-        self.data.history.is_some() || self.data.export.is_some() || self.data.snapshot.is_some() || self.data.restore.is_some() || self.data.scheduled_open || self.data.legend_open || self.data.review.is_some() || self.data.margin.is_some() || self.data.ideas.any_open() || self.frames.gallery.is_some()
+        self.data.history.is_some() || self.data.export.is_some() || self.data.snapshot.is_some() || self.data.restore.is_some() || self.data.scheduled_open || self.data.trash_open || self.data.legend_open || self.data.review.is_some() || self.data.margin.is_some() || self.data.ideas.any_open() || self.frames.gallery.is_some()
     }
 
     /// A sheet that just opened takes the keyboard (unless one of its fields already did), so
@@ -104,6 +103,7 @@ impl AppView {
             CommandId::ExportBundle => DataEvent::OpenExport,
             CommandId::EncryptedSnapshot => DataEvent::OpenSnapshot,
             CommandId::ScheduledPosts => DataEvent::OpenScheduled,
+            CommandId::OpenTrash => DataEvent::Trash(crate::ui::features::data::TrashEvent::Open), // U-09
             CommandId::SymbolKey => DataEvent::OpenLegend, // S9
             CommandId::MigrationReview => DataEvent::OpenReview, // S16
             CommandId::NewVoiceNote => DataEvent::Voice(crate::ui::features::data::VoiceEvent::Open), // N11
@@ -130,8 +130,8 @@ impl AppView {
             (render_history_sheet(sheet, on_event.clone(), theme), DataEvent::CloseHistory)
         } else if let Some(dialog) = &self.data.margin {
             (crate::ui::features::data::render_margin_sheet(dialog, on_event.clone(), theme), DataEvent::CloseMargin) // N2
-        } else if let Some(found) = self.idea_overlay(on_event.clone()) {
-            found // N6–N10
+        } else if let Some(found) = self.trash_or_idea_overlay(on_event.clone()) {
+            found // U-09; N6–N10
         } else if let Some(dialog) = &self.data.export {
             (render_export_sheet(dialog, on_event.clone(), theme), DataEvent::CloseExport)
         } else if let Some(dialog) = &self.data.snapshot {

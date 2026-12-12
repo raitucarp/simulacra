@@ -33,7 +33,7 @@ mod edited_mark; // V8
 mod replied; // V12
 mod review; // S16
 mod saved;
-mod scheduled; // Y4
+mod scheduled; mod trash; // Y4; U-09: the Trash
 pub(crate) mod sheet;
 mod state_menu; // S7
 mod rules_menu; mod rule_marks; mod publish_menu; mod canvas_menu; // if-then posts; publications; research canvases
@@ -73,7 +73,7 @@ pub use post_menu::{DataControls, DataSource};
 pub use replied::{render_replied_hint, replied_text};
 pub use review::{render_review_sheet, tally_text, ReviewView};
 pub use saved::{render_knowledge_switch, render_saved_page, SavedItemView, SavedView, ShelfChip};
-pub use scheduled::{render_scheduled_sheet, ScheduledRow};
+pub use scheduled::{render_scheduled_sheet, ScheduledRow}; pub use trash::{render_trash_sheet, TrashEvent, TrashRow};
 pub use sheet::closes_on_escape; pub(crate) use sheet::{footer as sheet_footer, heading as sheet_heading, hint as sheet_hint, notice as sheet_notice, sheet_frame, SheetParts}; // frames: the gallery
 pub use snapshot::{render_restore_sheet, render_snapshot_sheet, RestoreDialog, RestoreStep, SnapshotDialog};
 pub(crate) use snapshot::strength_meter;

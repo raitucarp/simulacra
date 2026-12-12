@@ -74,6 +74,8 @@ impl AppState {
         state.adopt_seed_catalogue();
         state.sync_network_counts();
         state.rebuild_indices();
+        state.drop_live_trash(); // U-09: a delete that did not finish keeps its item (needs the index)
+        let _ = state.purge_expired_trash(crate::time::now()); // U-09
         state
     }
 

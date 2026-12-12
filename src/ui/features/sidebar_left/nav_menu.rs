@@ -12,8 +12,8 @@ use CommandId as C;
 /// The commands a place offers beyond opening it.
 pub(super) fn jump_list(open: CommandId) -> &'static [CommandId] {
     match open {
-        C::GoTimeline => &[C::NewThread, C::NewNote, C::OpenInbox, C::ScheduledPosts],
-        C::GoKnowledge => &[C::ImportFile, C::OpenCollection, C::ExportBundle],
+        C::GoTimeline => &[C::NewThread, C::NewNote, C::OpenInbox, C::ScheduledPosts, C::OpenTrash],
+        C::GoKnowledge => &[C::ImportFile, C::OpenCollection, C::ExportBundle, C::OpenTrash],
         C::GoAgents => &[C::NewAgent, C::SwitchPersona],
         C::GoReview => &[C::OpenQuestions, C::NewConnectionMap],
         C::GoInsights => &[C::InsightsOverview, C::InsightsNetwork, C::InsightsActivity, C::InsightsCalibration, C::InsightsTensions, C::InsightsTimeline],

@@ -24,4 +24,5 @@ mod revision_heads; // V3
 mod schema;
 mod settings;
 mod thinking;
+mod trash; // U-09
 mod versions;

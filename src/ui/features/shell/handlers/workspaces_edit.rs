@@ -11,6 +11,7 @@ impl AppView {
     pub(in crate::ui::features::shell) fn edit_workspace_from_menu(&mut self, action: WorkspaceAction, window: &mut Window, cx: &mut Context<Self>) {
         let prefs = &self.workspaces.prefs;
         let was_active = prefs.active.clone();
+        let undo = self.workspace_undo_point(&action); // U-09
         let next = match action {
             WorkspaceAction::Icon(id, key) => prefs.with(&id, |ws| ws.icon = (key != kind_icon_key(ws.kind)).then(|| key.to_string())),
             WorkspaceAction::Place(id, key) => prefs.with(&id, |ws| *ws = ws.with_place_toggled(key)),
@@ -37,6 +38,7 @@ impl AppView {
         } else if self.workspaces.current().place_keys().is_empty() {
             self.workspaces.welcome = true;
         }
+        self.offer_workspace_undo(undo, window, cx);
     }
 
     /// "+": a workspace of your own, starting with the active one's places, entered at once.

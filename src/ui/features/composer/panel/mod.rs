@@ -6,7 +6,7 @@
 
 mod actions;
 mod atomic;
-mod drafts;
+mod drafts; mod removed; // U-09: Undo after removing a post or an image
 mod edit; mod studio; // sb F2: edit mode; the Text studio beside it
 mod files; mod format; mod host; mod media; mod preview; mod readability; pub mod readability_meter; mod render; mod schedule; mod symbols; mod version; mod free; mod todo; mod style; mod lock; mod feeling; mod guard; mod submit; mod sent; mod layers; mod opening; mod autosave; mod restore; #[cfg(test)] mod tests; // T2: free compose; sb F3: the readability meter; posts B: formatting; D1: to-do help; L12: file chips
 
@@ -99,6 +99,7 @@ pub struct ComposerModalPanel {
     /// and the per-post limit (Settings › Writing › Post length, at most [`MAX_POST_CHARS`]).
     session: u64, limit: usize,
     autosave: crate::ui::components::Autosaver, offer: Option<restore::RestoreOffer>, last_note: Option<DraftNote>, // U-02: the autosave clock, a kept draft offered back, what was handed over last
+    removed: removed::Removed, // U-09: removals Undo can take back
     _subscriptions: Vec<Subscription>,
 }
 
@@ -117,7 +118,7 @@ impl ComposerModalPanel {
             link_input, image_input, images: Vec::new(), pending_images: 0, media_dir: crate::storage::media::media_dir_for(""),
             is_link_input_open: false, is_image_input_open: false, error: None, theme, profile,
             atomic: Default::default(), readability: Default::default(), preview: false, free: Default::default(), tint: None, style_open: false, schedule, symbols, version, todo: Default::default(), files: Default::default(), lock, feeling, pristine: Default::default(),
-            session: 0, limit: MAX_POST_CHARS, autosave: Default::default(), offer: None, last_note: None, _subscriptions: Vec::new(),
+            session: 0, limit: MAX_POST_CHARS, autosave: Default::default(), offer: None, last_note: None, removed: Default::default(), _subscriptions: Vec::new(),
         };
         panel._subscriptions = panel.subscribe(window, cx);
         panel.drafts.push(panel.new_draft_slot(window, cx));

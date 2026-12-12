@@ -85,4 +85,13 @@ impl Deck {
         log.push(entry);
         Deck { log, ..self }
     }
+
+    /// The deck without the last logged answer equal to `entry` (an answer taken back, U-09).
+    pub fn without_entry(self, entry: &ReviewEntry) -> Deck {
+        let mut log = self.log;
+        if let Some(at) = log.iter().rposition(|logged| logged == entry) {
+            log.remove(at);
+        }
+        Deck { log, ..self }
+    }
 }

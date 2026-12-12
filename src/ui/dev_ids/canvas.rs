@@ -10,6 +10,9 @@ pub const CANVAS_GROUP: &str = "canvas-group";
 pub const CANVAS_ARRANGE: &str = "canvas-arrange";
 pub const CANVAS_VIEW: &str = "canvas-view";
 pub const CANVAS_EXPORT: &str = "canvas-export";
+/// Undo and Redo on the bar (U-07).
+pub const CANVAS_UNDO: &str = "canvas-undo";
+pub const CANVAS_REDO: &str = "canvas-redo";
 /// `canvas-card:<post>`.
 pub const CANVAS_CARD: &str = "canvas-card";
 /// The connection type picker, and `canvas-link-type:<type>` for each type in it.
@@ -35,5 +38,5 @@ pub const CANVAS_FRAME_OPEN: &str = "canvas-frame-open";
 pub const CANVAS_IDS: &[&str] = &[
     CANVAS, CANVAS_BOARD, CANVAS_TOOLBAR, CANVAS_SWITCHER, CANVAS_STICKY, CANVAS_GROUP, CANVAS_ARRANGE, CANVAS_VIEW, CANVAS_EXPORT, CANVAS_CARD,
     CANVAS_LINK_PICKER, CANVAS_LINK_TYPE, CANVAS_INSPECTOR, CANVAS_SHELF, CANVAS_SHELF_TAB, CANVAS_SHELF_ROW, CANVAS_SHELF_ADD, CANVAS_MINIMAP,
-    CANVAS_OUTLINE, CANVAS_EMPTY, CANVAS_TEMPLATE, CANVAS_FRAME_NODE, CANVAS_FRAME_OPEN,
+    CANVAS_OUTLINE, CANVAS_EMPTY, CANVAS_TEMPLATE, CANVAS_FRAME_NODE, CANVAS_FRAME_OPEN, CANVAS_UNDO, CANVAS_REDO,
 ];

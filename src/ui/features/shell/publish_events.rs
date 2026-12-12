@@ -6,9 +6,7 @@ use crate::domain::preferences::ToastKind;
 use crate::domain::publish::{ChainEntry, PublicationSpec};
 use crate::domain::PostId;
 use crate::ui::features::publish::{ChainEvent, MetaInputs, PublishEvent};
-use gpui_kit::component::input::InputState;
-use gpui_kit::component::notification::Notification;
-use gpui_kit::component::WindowExt;
+use gpui_kit::component::{input::InputState, notification::Notification, WindowExt};
 use gpui_kit::*;
 use rust_i18n::t;
 
@@ -56,6 +54,7 @@ impl AppView {
     }
 
     fn change_chain(&mut self, change: ChainEvent, window: &mut Window, cx: &mut Context<Self>) {
+        let before = self.chain_before(&change); // U-09: a removed row can be put back
         let block = match (&change, self.publish.picked.clone()) {
             (ChainEvent::AddAll, Some(picked)) => self.collection_posts(&crate::domain::document::CollectionId::new(picked)),
             _ => Vec::new(),
@@ -71,6 +70,7 @@ impl AppView {
             self.publish.fields.iter().for_each(|fields| fields.interlude.update(cx, |input, cx| input.set_value("", window, cx)));
         }
         self.edit_open(|spec| apply_chain(spec, change, block, &interlude), window, cx);
+        self.offer_chain_undo(before, window, cx);
     }
 
     fn confirm_delete_publication(&mut self, id: PostId, window: &mut Window, cx: &mut Context<Self>) {

@@ -1,6 +1,7 @@
 //! Keys on the board: arrows nudge the selection (Shift: a grid step), Delete takes it off the
 //! canvas, Escape lets go, Ctrl+A selects every card, Shift+1 fits the board, Shift+2 fits
-//! the selection, Ctrl+V places a pasted post link.
+//! the selection, Ctrl+V places a pasted post link, Ctrl+Z undoes and Ctrl+Shift+Z (or
+//! Ctrl+Y) redoes (U-07).
 
 use super::panel::CanvasPanel;
 use crate::domain::canvas::geometry::GRID;
@@ -23,15 +24,19 @@ fn arrow(key: &str, step: i32) -> Option<(i32, i32)> {
 }
 
 impl CanvasPanel {
-    pub(super) fn on_key(&mut self, event: &KeyDownEvent, _: &mut Window, cx: &mut Context<Self>) {
+    pub(super) fn on_key(&mut self, event: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
         let keys = &event.keystroke;
         let (key, shift, command) = (keys.key.as_str(), keys.modifiers.shift, keys.modifiers.control || (cfg!(target_os = "macos") && keys.modifiers.platform));
         let step = if shift { GRID } else { NUDGE };
         if let Some(by) = arrow(key, step).filter(|_| !self.selection.is_empty()) {
             let posts = self.selection.clone();
-            self.edit(cx, |spec| spec.shift(&posts, by));
+            self.edit_run("nudge", cx, |spec| spec.shift(&posts, by));
         } else if matches!(key, "delete" | "backspace") {
-            self.remove_selected(cx);
+            self.remove_selected(window, cx);
+        } else if command && (key == "y" || (shift && key == "z")) {
+            self.redo(cx);
+        } else if command && key == "z" {
+            self.undo(cx);
         } else if key == "escape" {
             (self.selection, self.link, self.pending) = (Vec::new(), None, None);
         } else if command && key == "a" {
@@ -50,19 +55,23 @@ impl CanvasPanel {
     }
 
     /// Takes the selected connection, or else the selected cards, off the canvas.
-    pub(super) fn remove_selected(&mut self, cx: &mut Context<Self>) {
+    pub(super) fn remove_selected(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         if let Some(id) = self.link.take() {
             self.edit(cx, |spec| {
                 spec.remove_link(id);
             });
-            return;
+            return self.say_removed("canvas.undo.link_removed", 1, window, cx);
         }
         let posts = std::mem::take(&mut self.selection);
+        if posts.is_empty() {
+            return;
+        }
         self.edit(cx, |spec| {
             for post in &posts {
                 spec.remove(post);
             }
         });
+        self.say_removed("canvas.undo.removed", posts.len(), window, cx);
     }
 
     /// Places the post a copied link names in the middle of the screen.

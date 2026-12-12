@@ -27,6 +27,8 @@ pub enum PickerMode {
 pub enum ReviewEvent {
     /// Apply an answer to its item, log it and save both.
     Answered(Answer),
+    /// Take the last answer to this item back (U-09): its schedule as before, its log entry gone.
+    UndoAnswer(ItemId),
     /// Open the post or vault document an item is anchored to.
     OpenAnchor(Anchor),
     /// Build the content of a quiz (the shell has the posts, documents and vectors).

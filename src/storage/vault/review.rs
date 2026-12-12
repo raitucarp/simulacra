@@ -26,4 +26,9 @@ impl Vault {
     pub fn append_review_entry(&self, entry: ReviewEntry) -> Result<()> {
         self.write(move |db| db.append_review_entry(&entry))
     }
+
+    /// Queues dropping the last logged copy of `entry` (U-09).
+    pub fn drop_review_entry(&self, entry: ReviewEntry) -> Result<()> {
+        self.write(move |db| db.drop_review_entry(&entry))
+    }
 }

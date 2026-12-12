@@ -30,7 +30,7 @@ pub(super) fn watch_label(label: &Entity<InputState>, window: &mut Window, cx: &
         let words = field.read(cx).value().trim().to_string();
         let current = this.link.and_then(|id| this.spec()?.link(id)).map(|link| link.label.clone());
         if current.is_some_and(|label| label != words) {
-            this.restyle(cx, |link| link.label = words);
+            this.restyle_as("label", cx, |link| link.label = words);
         }
     })
 }
@@ -66,7 +66,7 @@ impl CanvasPanel {
             })),
         };
         let flip = Button::new("canvas-link-flip").small().ghost().icon(Icon::new(LucideIcon::ArrowLeftRight)).named(t!("canvas.link.flip").to_string()).on_click(cx.listener(|this, _, _, cx| this.restyle(cx, |link| std::mem::swap(&mut link.from, &mut link.to))));
-        let remove = Button::new("canvas-link-remove").small().ghost().icon(Icon::new(LucideIcon::Trash)).named(t!("canvas.link.remove").to_string()).on_click(cx.listener(|this, _, _, cx| this.remove_selected(cx)));
+        let remove = Button::new("canvas-link-remove").small().ghost().icon(Icon::new(LucideIcon::Trash)).named(t!("canvas.link.remove").to_string()).on_click(cx.listener(|this, _, window, cx| this.remove_selected(window, cx)));
         div().flex().items_center().gap(theme.control_gap).child(why).child(div().ml_auto().flex().gap(theme.spacing_xs).child(flip).child(remove))
     }
 

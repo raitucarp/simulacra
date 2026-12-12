@@ -122,7 +122,7 @@ impl CanvasPanel {
         let Some(lead) = start.first().and_then(|(post, _)| self.spec()?.item(post)).map(|item| (item.x, item.y)) else { return };
         let shift = (x - lead.0, y - lead.1);
         let posts: Vec<_> = start.iter().map(|(post, _)| post.clone()).collect();
-        self.edit(cx, |spec| spec.shift(&posts, shift));
+        self.edit_dragged(start, cx, |spec| spec.shift(&posts, shift));
     }
 
     fn select_box(&mut self, a: (f32, f32), b: (f32, f32)) {

@@ -5,6 +5,25 @@ What changes for people who use Simulacra, newest version first. The format foll
 [Semantic Versioning](https://semver.org/): while the first number is 0, a new feature raises the
 second number and fixes alone raise the third.
 
+## [Unreleased]
+
+### Added
+
+- **A Trash for posts and documents.** Deleting a post or a vault document moves it to the Trash,
+  and the notice offers **Undo** and **Open Trash**. Open it from the command palette or the
+  Timeline and Knowledge menus to **Restore** an item or **Empty Trash** (which asks first).
+  Items stay 30 days, then go for good with their earlier versions. Trashed items stay out of the
+  feed, search, the graph and exports.
+- **Undo on the canvas.** Ctrl+Z and Ctrl+Shift+Z (or Ctrl+Y), and the two arrows in the canvas
+  bar, take back moves, removals and every other change to the board. Taking cards off says so
+  with an Undo notice.
+- **Undo a review answer.** **Undo last answer** in a review session puts the card back and forgets
+  the grade.
+- **Undo after one-click removals.** Ticking a task done, removing a post from a thread or an
+  attached image, a Text studio modifier, a row of a publication's chain, a saved search, and
+  resetting or deleting a workspace each offer **Undo**. A ticked task stays on the Tasks page,
+  struck through, for a moment.
+
 ## [0.6.0] - 2026-12-12
 
 ### Added

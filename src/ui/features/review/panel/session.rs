@@ -17,6 +17,7 @@ impl ReviewPanel {
             return;
         }
         self.session = Session::new(queue);
+        self.answered = None;
         self.screen = Screen::Session;
         self.prepare_drill();
         self.focus.focus(window, cx);
@@ -34,7 +35,7 @@ impl ReviewPanel {
     }
 
     /// A fresh drill when the current item is a connection map (none otherwise).
-    fn prepare_drill(&mut self) {
+    pub(super) fn prepare_drill(&mut self) {
         let map_item = self.session_item().filter(|item| item.subject.map().is_some()).cloned();
         self.drill = map_item.as_ref().map(DrillRun::start);
     }
@@ -62,6 +63,7 @@ impl ReviewPanel {
         if let Some(item_id) = self.session.current().cloned() {
             cx.emit(ReviewEvent::Answered(Answer { item_id, grade, mode, confidence: None, correct: earned.map(Grade::is_recall) }));
         }
+        self.answered = Some(self.session.clone()); // "Undo last answer"
         let data = &self.data;
         let next = std::mem::take(&mut self.session).grade(grade);
         let queue = next.queue.iter().filter(|id| data.item(id).is_some()).cloned().collect();

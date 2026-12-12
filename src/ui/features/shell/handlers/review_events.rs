@@ -21,6 +21,7 @@ impl AppView {
     pub(in crate::ui::features::shell) fn handle_review_event(&mut self, _: &Entity<ReviewPanel>, event: &ReviewEvent, window: &mut Window, cx: &mut Context<Self>) {
         match event.clone() {
             ReviewEvent::Answered(answer) => self.apply_review_answer(answer, cx),
+            ReviewEvent::UndoAnswer(id) => self.undo_review_answer(&id, cx), // U-09
             ReviewEvent::OpenAnchor(anchor) => self.open_anchor(anchor, window, cx),
             ReviewEvent::RequestQuiz(kind) => self.start_review_quiz(kind, window, cx),
             ReviewEvent::OpenPicker(mode) => self.open_review_picker(mode, window, cx),
@@ -63,7 +64,9 @@ impl AppView {
     fn apply_review_answer(&mut self, answer: Answer, cx: &mut Context<Self>) {
         let Some(item) = self.review.deck.item(&answer.item_id).cloned() else { return };
         let policy = learning_policy(&self.state.preferences().learning).1;
-        let (item, entry) = apply_answer(&item, &answer, crate::time::now(), review_today(), &policy);
+        let (answered, entry) = apply_answer(&item, &answer, crate::time::now(), review_today(), &policy);
+        self.review.last_answer = Some((item, entry.clone()));
+        let item = answered;
         if let Some(db) = &self.state.db {
             let _ = db.save_review_items(vec![item.clone()]);
             let _ = db.append_review_entry(entry.clone());

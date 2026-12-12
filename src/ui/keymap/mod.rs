@@ -12,6 +12,9 @@ mod contexts;
 mod display;
 mod groups;
 mod install;
+mod lookup;
+mod reach; // P15
+mod rows;
 mod sheet;
 mod shortcuts;
 
@@ -21,11 +24,16 @@ mod tests;
 mod stream_tests; // P14
 #[cfg(test)]
 mod typing_tests; // U-27
+#[cfg(test)]
+mod reach_tests; // P15
 
 pub use caps::{chord_text, render_chord, render_key_cap};
 pub use contexts::{context_of, LIGHTBOX_KEY_CONTEXT, PALETTE_KEY_CONTEXT, SHEET_KEY_CONTEXT, SHELL_KEY_CONTEXT};
 pub use display::{chord_labels, is_mac, key_caps, KeyCap};
-pub use groups::{group_of, sheet_rows, target_label, target_label_key, SheetRow, ShortcutGroup};
+pub use groups::{group_of, target_label, target_label_key, ShortcutGroup};
+pub use rows::{sheet_rows, SheetRow};
 pub use install::{install_keymap, RunCommand};
 pub use sheet::{SheetAction, ShortcutSheet};
-pub use shortcuts::{chord_for, shortcut_for, KeyScope, LightboxKey, PaletteKey, ReviewKey, Shortcut, ShortcutTarget, SHORTCUTS};
+pub use lookup::{chord_for, shortcut_for};
+pub use reach::{reach_label_key, Dir, Reach, ReachKey, ReachScope, CANVAS_KEY_CONTEXT, EMOJI_GRID_KEY_CONTEXT, EMOJI_SEARCH_KEY_CONTEXT, MIND_GRAPH_KEY_CONTEXT, MOOD_GRID_KEY_CONTEXT, REORDER_KEY_CONTEXT, SIMILAR_KEY_CONTEXT};
+pub use shortcuts::{KeyScope, LightboxKey, PaletteKey, ReviewKey, Shortcut, ShortcutTarget, SHORTCUTS};

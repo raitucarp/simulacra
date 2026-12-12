@@ -124,3 +124,25 @@ fn the_spec_round_trips_through_json() {
     assert_eq!(serde_json::from_str::<PublicationSpec>(&json).expect("read back"), spec);
     assert_eq!(serde_json::from_str::<PublicationSpec>("{}").expect("empty"), PublicationSpec::default());
 }
+
+/// P15: Move up / Move down, the keyboard's way to reorder the outline.
+#[test]
+fn move_up_and_down_step_past_a_whole_neighbour_block() {
+    let mut spec = flat(&["a", "b", "c"]);
+    assert!(!spec.move_up(0), "the first entry stays");
+    assert!(spec.move_up(2));
+    assert_eq!(ids(&spec), ["a", "c", "b"]);
+    assert!(spec.move_down(0));
+    assert_eq!(ids(&spec), ["c", "a", "b"]);
+    assert!(!spec.move_down(2), "the last entry stays");
+    let mut spec = flat(&["a", "b", "c"]);
+    assert!(spec.indent(1));
+    assert!(spec.move_down(0), "a moves with b nested under it");
+    assert_eq!((ids(&spec), depths(&spec)), (vec!["c".to_string(), "a".to_string(), "b".to_string()], vec![0, 0, 1]));
+    assert!(spec.move_up(1));
+    assert_eq!(ids(&spec), ["a", "b", "c"]);
+    use crate::domain::publish::chain_steps::step_targets;
+    assert_eq!(step_targets(&[0, 1, 0], 0), (None, Some(1)), "a and b move below c: a starts at 1");
+    assert_eq!(step_targets(&[0, 1, 0], 2), (Some(0), None));
+    assert_eq!(step_targets(&[0, 1, 1], 2), (Some(1), None), "a nested entry moves among its siblings");
+}

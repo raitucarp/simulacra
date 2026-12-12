@@ -7,7 +7,8 @@ use super::menus::{board_menu, card_menu};
 use super::paint::BoardPaint;
 use super::panel::{CanvasPanel, Gesture};
 use super::shelf::DraggedPost;
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
+use crate::ui::keymap::CANVAS_KEY_CONTEXT;
 use crate::ui::dev_ids;
 use crate::ui::features::mind_graph::input::xy;
 use crate::ui::features::mind_graph::viewport::Frame;
@@ -71,6 +72,9 @@ impl CanvasPanel {
         div()
             .dev_id(dev_ids::CANVAS_BOARD)
             .track_focus(&self.focus)
+            .focus_ring(&self.theme) // P15: a tab stop
+            .key_context(CANVAS_KEY_CONTEXT)
+            .on_action(cx.listener(Self::on_canvas_key))
             .absolute()
             .size_full()
             .overflow_hidden()
@@ -108,6 +112,7 @@ impl CanvasPanel {
             .children(self.render_blank_hint())
             .children(self.render_outline(cx))
             .children(self.render_minimap(cx))
+            .child(self.render_zoom_pill(cx))
             .children(picker)
             .children(self.render_inspector(cx))
     }

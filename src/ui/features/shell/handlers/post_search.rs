@@ -81,6 +81,7 @@ impl AppView {
             SearchEvent::ToggleFilter(filter) => Some(host.query.toggled_filter(filter)),
             SearchEvent::Step(forward) => {
                 host.selected = stepped(host.selected, host.rows.len(), forward);
+                host.selected.into_iter().for_each(|at| host.scroll.scroll_to_item(crate::ui::features::search::result_scroll_index(at)));
                 None
             }
             SearchEvent::Confirm => {

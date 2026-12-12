@@ -3,7 +3,8 @@
 
 use super::caps::render_chord;
 use super::contexts::SHEET_KEY_CONTEXT;
-use super::groups::{sheet_rows, target_label, ShortcutGroup, SheetRow};
+use super::groups::{target_label, ShortcutGroup};
+use super::rows::{sheet_rows, SheetRow};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;

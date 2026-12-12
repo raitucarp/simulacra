@@ -1,10 +1,11 @@
 //! The check-in form: a point on the affect grid (read from a click against the grid's
-//! painted bounds), the energy level, the "I'd like pointers to support" tick, and saving.
+//! painted bounds, or moved with the arrow keys), the energy level, the "I'd like pointers to support" tick, and saving.
 
 use super::{JournalFields, JournalPanel};
 use crate::domain::journal::mood::{parse_tags, Affect, CheckinDraft};
 use crate::domain::journal::{journal_day, RecordId};
 use crate::ui::features::journal::events::JournalEvent;
+use crate::ui::keymap::ReachKey;
 use gpui_kit::{Context, Pixels, Point, Window};
 
 impl JournalPanel {
@@ -15,6 +16,18 @@ impl JournalPanel {
         let x = (position.x - bounds.origin.x).as_f32() / width;
         let y = (position.y - bounds.origin.y).as_f32() / height;
         self.draft.affect = Some(Affect::from_grid(x, y));
+        cx.notify();
+    }
+
+    /// P15: the mood grid's keys. Arrows move the point; Enter or Space put it in the middle,
+    /// or save the check-in once it is placed.
+    pub(in crate::ui::features::journal) fn on_mood_key(&mut self, key: ReachKey, window: &mut Window, cx: &mut Context<Self>) {
+        match key {
+            ReachKey::Mood(dir) => self.draft.affect = Some(Affect::stepped(self.draft.affect, dir.delta())),
+            ReachKey::MoodChoose if self.draft.affect.is_none() => self.draft.affect = Some(Affect::centre()),
+            ReachKey::MoodChoose => return self.save_checkin(window, cx),
+            _ => return cx.propagate(),
+        }
         cx.notify();
     }
 

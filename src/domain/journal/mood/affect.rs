@@ -8,6 +8,8 @@ use serde::{Deserialize, Serialize};
 pub const NEUTRAL_RADIUS: f32 = 0.2;
 /// The axis range.
 const AXIS: f32 = 1.0;
+/// How far one arrow key moves the point (P15): ten presses from the middle to an edge.
+pub const KEY_STEP: f32 = 0.1;
 /// Degrees per region (eight around the circle).
 const REGION_DEGREES: f32 = 45.0;
 const FULL_TURN: f32 = 360.0;
@@ -36,6 +38,19 @@ impl Affect {
     /// Its position as shares of the grid (the inverse of [`Self::from_grid`]).
     pub fn grid_position(self) -> (f32, f32) {
         ((self.valence + AXIS) / 2.0, (AXIS - self.arousal) / 2.0)
+    }
+
+    /// The middle of the grid (neutral).
+    pub fn centre() -> Self {
+        Self::new(0.0, 0.0)
+    }
+
+    /// The point one arrow press from `from` (the centre while none is set, P15): `dx` steps
+    /// towards pleasant, `dy` downwards (calmer), snapped to whole steps.
+    pub fn stepped(from: Option<Self>, (dx, dy): (i32, i32)) -> Self {
+        let at = from.unwrap_or_else(Self::centre);
+        let snap = |value: f32| (value / KEY_STEP).round() * KEY_STEP;
+        Self::new(snap(at.valence + dx as f32 * KEY_STEP), snap(at.arousal - dy as f32 * KEY_STEP))
     }
 
     pub fn region(self) -> AffectRegion {

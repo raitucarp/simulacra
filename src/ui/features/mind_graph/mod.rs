@@ -4,6 +4,7 @@
 mod details;
 mod geometry;
 mod header;
+mod keys; // P15
 pub(crate) mod input; // alchemy and research canvases reuse the pointer helpers
 mod labels;
 mod legend;

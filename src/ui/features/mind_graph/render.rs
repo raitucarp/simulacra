@@ -1,6 +1,7 @@
 //! Layout of the Mind Graph view: header, legend, interactive canvas and details bar.
 
-use crate::ui::components::DevId;
+use crate::ui::components::{DevId, KeyboardStop};
+use crate::ui::keymap::{Reach, MIND_GRAPH_KEY_CONTEXT};
 use crate::ui::dev_ids;
 use super::details::render_details;
 use super::header::render_header;
@@ -23,22 +24,9 @@ const CANVAS_ID: &str = dev_ids::MIND_GRAPH_CANVAS;
 const SPLIT_ID: &str = "mind-graph-split";
 
 impl MindGraphPanel {
-    /// Canvas container wired for drag, wheel, hover and click, painting the scene.
+    /// Canvas container wired for drag, wheel, hover and click, painting the scene; a tab stop
+    /// answering the graph's keys (P15).
     fn render_canvas(&self, cx: &mut Context<Self>) -> impl IntoElement {
-        let (scene, theme) = (Rc::clone(&self.scene), self.theme.clone());
-        let (view, focus, options) = (self.view, self.focus(), self.options());
-        let frame_slot = Rc::clone(&self.frame);
-        let surface = canvas(
-            move |bounds, _, _| frame_slot.set(Some(Frame::from(bounds))),
-            move |bounds, (), window, cx| {
-                let frame = Frame::from(bounds);
-                ScenePainter::new(&scene, (view, frame), &options, focus, &theme).paint(window, cx);
-            },
-        )
-        .absolute()
-        .top_0()
-        .left_0()
-        .size_full();
         let is_empty = self.scene.model.node_count() == 0;
         let (dragging, pointing) = (self.drag.is_some_and(|d| d.moved), self.hovered.is_some());
         div()
@@ -59,9 +47,33 @@ impl MindGraphPanel {
             .on_mouse_up(MouseButton::Left, cx.listener(Self::on_release))
             .on_mouse_up_out(MouseButton::Left, cx.listener(Self::on_release_out))
             .on_scroll(cx.listener(Self::on_scroll))
-            .child(surface)
+            .tab_stop_ring(&self.theme)
+            .key_context(MIND_GRAPH_KEY_CONTEXT)
+            .role(Role::Group)
+            .aria_label(t!("nav.mind_graph").to_string())
+            .aria_description(self.selected_node().map_or_else(|| t!("graph.nothing_selected").to_string(), |node| node.label.clone()))
+            .on_action(cx.listener(|this, action: &Reach, window, cx| this.on_graph_key(action.0, window, cx)))
+            .child(self.surface())
             .when(is_empty, |d| d.flex().items_center().justify_center().child(self.render_empty()))
             .context_menu(super::menu::canvas_menu(cx.entity().downgrade())) // M1
+    }
+
+    /// The painted scene, recording where it was painted for hit testing.
+    fn surface(&self) -> impl IntoElement {
+        let (scene, theme) = (Rc::clone(&self.scene), self.theme.clone());
+        let (view, focus, options) = (self.view, self.focus(), self.options());
+        let frame_slot = Rc::clone(&self.frame);
+        canvas(
+            move |bounds, _, _| frame_slot.set(Some(Frame::from(bounds))),
+            move |bounds, (), window, cx| {
+                let frame = Frame::from(bounds);
+                ScenePainter::new(&scene, (view, frame), &options, focus, &theme).paint(window, cx);
+            },
+        )
+        .absolute()
+        .top_0()
+        .left_0()
+        .size_full()
     }
 
     fn render_empty(&self) -> Div {
@@ -74,8 +86,14 @@ impl MindGraphPanel {
         let model = &self.scene.model;
         let counts = NODE_KINDS.map(|kind| model.count_of(kind));
         let selection = self.selected_index().map(|idx| (&model.nodes()[idx], self.scene.degrees[idx]));
-        let on_open = Box::new(cx.listener(|this, _: &ClickEvent, _, cx| this.open_selected(cx)));
-        let on_reset = Box::new(cx.listener(|this, _: &ClickEvent, _, cx| this.reset_view(cx)));
+        let panel = cx.entity().downgrade();
+        let run = |act: fn(&mut Self, &mut Context<Self>)| -> crate::ui::components::Activate {
+            let panel = panel.clone();
+            Rc::new(move |_, cx| {
+                let _ = panel.update(cx, act);
+            })
+        };
+        let (on_open, on_reset) = (run(Self::open_selected), run(Self::reset_view));
         let details = div().size_full().pt(theme.stack_gap).child(render_details(selection, on_open, on_reset, theme).w_full());
         let split = persisted_v_resizable(SPLIT_ID, theme)
             .pane(SplitPane::flex(theme.graph_canvas_height).child(self.render_canvas(cx)))

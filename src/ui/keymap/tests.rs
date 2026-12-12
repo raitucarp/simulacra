@@ -114,7 +114,10 @@ fn sheet_merges_aliases_and_covers_every_shortcut() {
     let palette = rows.iter().find(|row| row.target == ShortcutTarget::Command(CommandId::OpenPalette)).expect("palette row");
     assert_eq!(palette.chords, vec!["secondary-p", "secondary-k"]);
     let listed: usize = rows.iter().map(|row| row.chords.len()).sum();
-    assert_eq!(listed, SHORTCUTS.len(), "every binding appears once on the sheet");
+    // P15: a key bound in two places for one action (Ctrl+= on the canvas and in Mind Graph)
+    // is listed once.
+    let distinct: HashSet<_> = SHORTCUTS.iter().map(|s| (group_of(s.target).title_key(), target_label_key(s.target).map_or_else(|| format!("{:?}", s.target), str::to_string), s.keys)).collect();
+    assert_eq!(listed, distinct.len(), "every binding appears once on the sheet");
 }
 
 #[test]

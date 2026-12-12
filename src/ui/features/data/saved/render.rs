@@ -4,11 +4,11 @@
 use super::super::events::{DataAction, DataEvent, SavedTarget};
 use super::super::text::tr;
 use super::menus;
-use super::rows::item_row;
+use super::rows::shelf_row;
 use super::SavedView;
 use gpui_kit::component::menu::ContextMenuExt;
 use crate::theme::ThemeTokens;
-use crate::ui::components::{art_state, observed, ArtState};
+use crate::ui::components::{art_state, observed, Activate, ArtState, KeyboardStop};
 use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{GuideKey, Illustration};
 use crate::ui::motion::MotionExt;
@@ -49,6 +49,12 @@ fn header(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
     crate::ui::components::hero_band(theme).flex().flex_wrap().items_center().gap(theme.control_gap).child(titles).child(create).child(learn)
 }
 
+/// Showing shelf `target`, as a click or Enter / Space.
+fn select_shelf(on_event: &DataAction, target: SavedTarget) -> Activate {
+    let on_event = on_event.clone();
+    std::rc::Rc::new(move |window, cx| on_event(DataEvent::SelectShelf(target.clone()), window, cx))
+}
+
 fn chips(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
     let chips = view.chips.iter().enumerate().map(|(index, chip)| {
         let active = chip.target == view.target;
@@ -68,7 +74,7 @@ fn chips(view: &SavedView, on_event: &DataAction, theme: &ThemeTokens) -> Div {
             .text_size(theme.font_size_xs)
             .when(active, |c| c.bg(theme.accent_brand_subtle).border_color(theme.accent_brand).text_color(theme.text_primary))
             .when(!active, |c| c.bg(theme.bg_card).border_color(theme.border_subtle).text_color(theme.text_secondary).hover(move |h| h.bg(hover)))
-            .on_click(send(on_event, DataEvent::SelectShelf(chip.target.clone())))
+            .pressable(theme, chip.label.clone(), select_shelf(on_event, chip.target.clone())) // P15: Tab, Enter, Shift+F10
             .child(Icon::new(icon).size(theme.icon_size_xs))
             .child(div().min_w_0().truncate().child(chip.label.clone()))
             .child(div().flex_none().font_family(theme.font_family_mono.clone()).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(chip.count.to_string()));
@@ -89,7 +95,7 @@ fn empty(view: &SavedView, theme: &ThemeTokens) -> Div {
 /// The page.
 pub fn render_saved_page(view: &SavedView, on_event: DataAction, theme: &ThemeTokens) -> Stateful<Div> {
     let count = t!("data.saved.count", count = view.items.len()).to_string();
-    let rows = view.items.iter().enumerate().map(|(index, item)| div().w_full().child(observed(item_row(view, index, item, &on_event, theme)).context_menu(menus::builder(menus::item_menu(view, item, &on_event)))).stagger_in(("saved-enter", index), index, theme));
+    let rows = view.items.iter().enumerate().map(|(index, item)| div().w_full().child(shelf_row(view, index, item, &on_event, theme)).stagger_in(("saved-enter", index), index, theme));
     let list = if view.items.is_empty() { empty(view, theme) } else { div().flex().flex_col().gap(theme.spacing_xs).children(rows) };
     let hint = view.reorderable.then(|| div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(tr("data.saved.drag_hint")));
     let column = div()

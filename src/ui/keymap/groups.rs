@@ -1,6 +1,6 @@
 //! Grouping of the keymap for the shortcut sheet: sections, row labels and merged chords.
 
-use super::shortcuts::{LightboxKey, PaletteKey, ReviewKey, ShortcutTarget, SHORTCUTS};
+use super::shortcuts::{LightboxKey, PaletteKey, ReviewKey, ShortcutTarget};
 use crate::ui::features::feed::StreamKey;
 use crate::ui::features::command_palette::{spec, CommandId};
 use crate::ui::features::composer::format_label_key;
@@ -16,11 +16,12 @@ pub enum ShortcutGroup {
     Forge,
     Review,
     Posts, // P14: the stream's keys
+    Menus, Pickers, Canvas, // P15: menus and ordered lists; the mood and emoji pickers; the canvas and the Mind Graph
 }
 
 impl ShortcutGroup {
     /// Every section, in sheet order.
-    pub const ALL: [ShortcutGroup; 7] = [Self::General, Self::Navigation, Self::Posts, Self::Writing, Self::Palette, Self::Forge, Self::Review];
+    pub const ALL: [ShortcutGroup; 10] = [Self::General, Self::Navigation, Self::Posts, Self::Menus, Self::Writing, Self::Palette, Self::Pickers, Self::Canvas, Self::Forge, Self::Review];
 
     /// Locale key of the section title.
     pub const fn title_key(self) -> &'static str {
@@ -32,6 +33,7 @@ impl ShortcutGroup {
             Self::Forge => "keymap.group.forge",
             Self::Review => "keymap.group.review",
             Self::Posts => "keymap.group.posts",
+            Self::Menus => "keymap.group.menus", Self::Pickers => "keymap.group.pickers", Self::Canvas => "keymap.group.canvas",
         }
     }
 }
@@ -46,6 +48,7 @@ pub fn group_of(target: ShortcutTarget) -> ShortcutGroup {
         ShortcutTarget::CloseSheet | ShortcutTarget::Lightbox(_) => ShortcutGroup::General,
         ShortcutTarget::Review(_) => ShortcutGroup::Review,
         ShortcutTarget::Stream(_) => ShortcutGroup::Posts,
+        ShortcutTarget::Reach(key) => super::reach::reach_group(key),
     }
 }
 
@@ -86,6 +89,7 @@ pub const fn target_label_key(target: ShortcutTarget) -> Option<&'static str> {
         ShortcutTarget::Review(key) => review_label_key(key),
         ShortcutTarget::Format(mark) => format_label_key(mark),
         ShortcutTarget::Stream(key) => stream_label_key(key),
+        ShortcutTarget::Reach(key) => super::reach::reach_label_key(key),
     })
 }
 
@@ -122,22 +126,4 @@ const fn palette_label_key(key: PaletteKey) -> &'static str {
         PaletteKey::NextGroup => "keymap.target.palette_next_group",
         PaletteKey::PreviousGroup => "keymap.target.palette_previous_group",
     }
-}
-
-/// One sheet row: a target and every chord bound to it.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct SheetRow {
-    pub target: ShortcutTarget,
-    pub chords: Vec<&'static str>,
-}
-
-/// The rows of `group`, one per target (aliases merged), in keymap order.
-pub fn sheet_rows(group: ShortcutGroup) -> Vec<SheetRow> {
-    SHORTCUTS.iter().filter(|shortcut| group_of(shortcut.target) == group).fold(Vec::new(), |mut rows: Vec<SheetRow>, shortcut| {
-        match rows.iter_mut().find(|row| row.target == shortcut.target) {
-            Some(row) => row.chords.push(shortcut.keys),
-            None => rows.push(SheetRow { target: shortcut.target, chords: vec![shortcut.keys] }),
-        }
-        rows
-    })
 }

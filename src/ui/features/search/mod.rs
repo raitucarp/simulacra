@@ -84,4 +84,11 @@ pub struct SearchView<'a> {
     /// Post properties: the results as a table, when the page shows them so.
     pub table: Option<&'a crate::ui::features::properties::table::TableView>,
     pub on_event: SearchAction,
+    /// The page's scroll, moved to keep the selected result in view (P15).
+    pub scroll: &'a ScrollHandle,
+}
+
+/// Where result `index` is among the page's scrolled children (they follow the top block).
+pub const fn result_scroll_index(index: usize) -> usize {
+    index + 1
 }

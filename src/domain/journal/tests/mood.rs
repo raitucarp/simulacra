@@ -109,3 +109,15 @@ fn review_sessions_split_on_long_gaps_and_days() {
     assert_eq!(merged.get(&day(0)), Some(&DayActivity { posts: 3, review_sessions: 2, focus_minutes: 0 }));
     assert_eq!(merged.get(&day(2)).map(|a| a.focus_minutes), Some(25));
 }
+
+/// P15: the arrow keys move the mood point a step at a time, starting from the centre.
+#[test]
+fn arrow_steps_move_the_point_from_the_centre() {
+    use crate::domain::journal::mood::affect::{Affect, KEY_STEP};
+    let right = Affect::stepped(None, (1, 0));
+    assert!((right.valence - KEY_STEP).abs() < 1e-5 && right.arousal.abs() < 1e-5);
+    let up = Affect::stepped(Some(right), (0, -1));
+    assert!((up.arousal - KEY_STEP).abs() < 1e-5, "up is more activated");
+    let edge = (0..30).fold(Affect::centre(), |at, _| Affect::stepped(Some(at), (-1, 1)));
+    assert!(edge.valence >= -1.0 && edge.arousal >= -1.0, "the point stays on the grid");
+}

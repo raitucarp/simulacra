@@ -108,3 +108,18 @@ fn labels_near_an_edge_slide_inside_the_canvas() {
     assert_eq!(label_origin((2.0, 100.0), (80.0, 20.0), &canvas, 4.0), (4.0, 100.0));
     assert_eq!(label_origin((200.0, 295.0), (80.0, 20.0), &canvas, 4.0), (160.0, 276.0));
 }
+
+/// P15: the arrow keys go to the nearest node in that direction, never backwards.
+#[test]
+fn arrows_go_to_the_nearest_node_ahead() {
+    use super::keys::{nearest_toward, starting_node};
+    use crate::ui::keymap::Dir;
+    let at = |x: f32, y: f32| LayoutPoint { x, y };
+    let points = [at(0.0, 0.0), at(10.0, 1.0), at(30.0, 0.0), at(2.0, -10.0), at(-5.0, 0.0)];
+    assert_eq!(nearest_toward(&points, 0, Dir::Right), Some(1));
+    assert_eq!(nearest_toward(&points, 0, Dir::Up), Some(3));
+    assert_eq!(nearest_toward(&points, 0, Dir::Left), Some(4));
+    assert_eq!(nearest_toward(&points, 2, Dir::Right), None);
+    assert_eq!(starting_node(&[1, 3, 3, 0]), Some(1));
+    assert_eq!(starting_node(&[]), None);
+}

@@ -13,6 +13,7 @@
 pub mod blocks;
 pub mod book;
 pub mod chain;
+pub mod chain_steps; // P15: Move up / Move down
 pub mod format;
 pub mod inline;
 pub mod release;

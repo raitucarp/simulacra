@@ -5,7 +5,7 @@
 use crate::domain::embedding::{DailyUsage, FailureKind, IndexQueue, VectorIndex};
 use crate::state::semantic::IndexKey;
 use crate::ui::features::semantic::SimilarView;
-use gpui_kit::{App, FocusHandle};
+use gpui_kit::{App, FocusHandle, ScrollHandle};
 
 /// Semantic search state of the window.
 pub struct SemanticState {
@@ -26,6 +26,8 @@ pub struct SemanticState {
     /// The open "find similar" sheet.
     pub similar: Option<SimilarView>,
     pub sheet_focus: FocusHandle,
+    /// The sheet's list, scrolled to keep the chosen row in view (P15).
+    pub similar_scroll: ScrollHandle,
     /// Bumped on every palette keystroke in semantic mode; only the latest query runs.
     pub(super) query_generation: u64,
 }
@@ -43,6 +45,7 @@ impl SemanticState {
             badge_dismissed: false,
             similar: None,
             sheet_focus: cx.focus_handle(),
+            similar_scroll: ScrollHandle::new(),
             query_generation: 0,
         }
     }

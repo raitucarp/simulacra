@@ -40,7 +40,8 @@ const arrows = { up: '↑', down: '↓', left: '←', right: '→' };
 
 /** `secondary-shift-p` as the guide writes it: `Ctrl+Shift+P`. */
 function chord(keys) {
-  const parts = keys.split('-');
+  // A chord ending in the minus key (`secondary--`) keeps that minus as its last key.
+  const parts = keys.endsWith('--') ? [...keys.slice(0, -2).split('-'), '-'] : keys.split('-');
   return parts
     .map((part) => keyNames[part] ?? arrows[part] ?? (/^f\d+$/.test(part) ? part.toUpperCase() : part.length === 1 ? part.toUpperCase() : part))
     .join('+');
@@ -49,17 +50,19 @@ function chord(keys) {
 /** What a shortcut does, in the app's words. */
 function purpose(call) {
   const command = call.match(/C::(\w+)/)?.[1];
+  const reach = call.match(/K::(\w+)/)?.[1];
+  if (reach) return reach;
   if (command) return texts.get(`palette.cmd.${commandKeys.get(command)}`) ?? command;
   return [...call.split(', KeyScope')[0].matchAll(/::(\w+)/g)].at(-1)?.[1] ?? '';
 }
 
 const shortcuts = [];
 const table = source.keymap.slice(source.keymap.indexOf('pub const SHORTCUTS'));
-for (const [, how, rawKeys, rest] of table.matchAll(/\b(shell|palette|scoped|stream)\("([^"]+)",\s*(?=([^\n]*))/g)) {
+for (const [, how, rawKeys, rest] of table.matchAll(/\b(shell|palette|scoped|stream|reach)\("([^"]+)",\s*(?=([^\n]*))/g)) {
   const keys = rawKeys.replaceAll("\\\\", "\\"); // a Rust string: `\\` is one backslash
   // A palette row names its key (`P::Next`); a scoped one its target and the place it works in.
-  const call = rest.split(/\),?\s*(?:shell|scoped|palette|stream)\("/)[0];
-  const scope = how === 'shell' ? 'anywhere' : how === 'palette' ? 'the palette' : how === 'stream' ? 'the posts' : call.match(/KeyScope::(\w+)/)?.[1] ?? '';
+  const call = rest.split(/\),?\s*(?:shell|scoped|palette|stream|reach)\("/)[0];
+  const scope = how === 'shell' ? 'anywhere' : how === 'palette' ? 'the palette' : how === 'stream' ? 'the posts' : call.match(/(?:KeyScope|W)::(\w+)/)?.[1] ?? '';
   shortcuts.push({ kind: 'Shortcut', key: `${chord(keys)} (${scope})`, chord: chord(keys), title: purpose(call) });
 }
 

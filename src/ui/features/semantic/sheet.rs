@@ -1,10 +1,12 @@
 //! The "find similar" sheet: the items closest in meaning to a post or document, each with
-//! its score and best passage, and a button to keep exploring from that item.
+//! its score and best passage, and a button to keep exploring from that item. P15: ↑ / ↓ move
+//! the chosen row (kept in view), Enter opens it, Esc closes the sheet.
 
-use crate::ui::components::NamedButton;
+use crate::ui::components::{KeyboardStop, NamedButton};
 use super::row::render_scored_row;
 use crate::state::semantic::{HitTarget, SemanticHit};
-use crate::ui::components::KeyboardStop;
+use crate::ui::keymap::{Reach, ReachKey, SIMILAR_KEY_CONTEXT};
+use gpui_kit::prelude::FluentBuilder;
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::ElevationExt;
 use crate::ui::icons::LucideIcon;
@@ -30,6 +32,8 @@ pub struct SimilarView {
     /// Why these are word matches (none when found by meaning).
     pub note: Option<String>,
     pub hits: Vec<SemanticHit>,
+    /// The row the arrow keys have chosen (P15).
+    pub selected: Option<usize>,
 }
 
 /// A click on one hit.
@@ -41,6 +45,8 @@ pub struct SheetActions {
     pub on_open: HitAction,
     pub on_again: HitAction,
     pub on_close: Rc<dyn Fn(&mut Window, &mut App) + 'static>,
+    /// The sheet's keys (P15).
+    pub on_key: Rc<dyn Fn(ReachKey, &mut Window, &mut App) + 'static>,
 }
 
 /// The icon of a hit's kind.
@@ -52,14 +58,14 @@ pub fn hit_icon(target: &HitTarget) -> LucideIcon {
 }
 
 /// The overlay: scrim, card with a header, the note and the rows.
-pub fn render_similar_sheet(view: &SimilarView, actions: SheetActions, focus: &FocusHandle, theme: &ThemeTokens) -> Stateful<Div> {
-    let (close, escape, dismiss) = (actions.on_close.clone(), actions.on_close.clone(), actions.on_close.clone());
-    let rows: Vec<AnyElement> = view.hits.iter().enumerate().map(|(index, hit)| render_hit(index, hit, &actions, theme)).collect();
+pub fn render_similar_sheet(view: &SimilarView, actions: SheetActions, (focus, scroll): (&FocusHandle, &ScrollHandle), theme: &ThemeTokens) -> Stateful<Div> {
+    let (close, escape, dismiss, on_key) = (actions.on_close.clone(), actions.on_close.clone(), actions.on_close.clone(), actions.on_key.clone());
+    let rows: Vec<AnyElement> = view.hits.iter().enumerate().map(|(index, hit)| render_hit(index, hit, view.selected == Some(index), &actions, theme)).collect();
     let art = || crate::ui::illustration::Illustration::spot(crate::ui::illustration::SpotKey::Connections).width(theme.art_notice_width);
     let empty_state = || crate::ui::components::art_state(crate::ui::components::ArtState::hint(art(), t!("semantic.similar.empty").to_string()), theme);
     let empty = rows.is_empty().then(|| div().p(theme.panel_padding).flex().justify_center().child(empty_state()));
     let note = view.note.clone().map(|note| div().px(theme.card_padding).pt(theme.spacing_xs).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(note));
-    let list = div().id(LIST_ID).max_h(theme.similar_sheet_max_height).overflow_y_scroll().p(theme.spacing_xs).flex().flex_col().children(rows);
+    let list = div().id(LIST_ID).max_h(theme.similar_sheet_max_height).overflow_y_scroll().track_scroll(scroll).p(theme.spacing_xs).flex().flex_col().children(rows);
     let card = render_card(theme)
         .child(render_header(&view.source, move |window, cx| close(window, cx), theme))
         .children(note)
@@ -68,6 +74,8 @@ pub fn render_similar_sheet(view: &SimilarView, actions: SheetActions, focus: &F
     div()
         .id(BACKDROP_ID)
         .track_focus(focus)
+        .key_context(SIMILAR_KEY_CONTEXT)
+        .on_action(move |action: &Reach, window, cx| on_key(action.0, window, cx))
         .on_key_down(move |event, window, cx| {
             if event.keystroke.key == ESCAPE_KEY {
                 escape(window, cx);
@@ -124,7 +132,7 @@ fn render_header(source: &str, on_close: impl Fn(&mut Window, &mut App) + 'stati
         .child(close)
 }
 
-fn render_hit(index: usize, hit: &SemanticHit, actions: &SheetActions, theme: &ThemeTokens) -> AnyElement {
+fn render_hit(index: usize, hit: &SemanticHit, selected: bool, actions: &SheetActions, theme: &ThemeTokens) -> AnyElement {
     let (open, again) = (actions.on_open.clone(), actions.on_again.clone());
     let (open_target, again_target) = (hit.target.clone(), hit.target.clone());
     let row = render_scored_row(index, hit_icon(&hit.target), &hit.title, &hit.detail, &hit.excerpt, hit.score, false, theme)
@@ -137,5 +145,6 @@ fn render_hit(index: usize, hit: &SemanticHit, actions: &SheetActions, theme: &T
         .icon(Icon::new(LucideIcon::Compass))
         .named(t!("semantic.similar.again").to_string())
         .on_click(move |_, window, cx| again(again_target.clone(), window, cx));
-    div().flex().items_center().gap(theme.spacing_xs).child(row).child(more).into_any_element()
+    let chosen = (theme.hover_bg, theme.accent_brand_border);
+    div().flex().items_center().gap(theme.spacing_xs).rounded(theme.radius_md).border(theme.border_width_hairline).border_color(theme.bg_transparent).when(selected, |d| d.bg(chosen.0).border_color(chosen.1)).child(row).child(more).into_any_element()
 }

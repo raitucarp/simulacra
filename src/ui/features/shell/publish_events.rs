@@ -138,6 +138,7 @@ fn apply_chain(spec: &mut PublicationSpec, change: ChainEvent, block: Vec<PostId
         ChainEvent::DropPost { post, at } if !spec.contains(&post) => spec.insert(at, ChainEntry::post(post)),
         ChainEvent::DropPost { .. } => {}
         ChainEvent::Move { from, to } => drop(spec.move_entry(from, to)),
+        ChainEvent::MoveUp(i) => drop(spec.move_up(i)), ChainEvent::MoveDown(i) => drop(spec.move_down(i)), // P15
         ChainEvent::Indent(i) => drop(spec.indent(i)),
         ChainEvent::Outdent(i) => drop(spec.outdent(i)),
         ChainEvent::Role(i, role) => spec.set_role(i, role),

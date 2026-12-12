@@ -4,6 +4,8 @@ use rust_i18n::t;
 
 /// Separator between the keys of a gpui chord.
 const CHORD_SEPARATOR: char = '-';
+/// How a chord whose key is the minus key ends.
+const MINUS_CHORD_END: &str = "--";
 /// Glyphs of keys that read better as symbols than words.
 const UP_GLYPH: &str = "↑";
 const DOWN_GLYPH: &str = "↓";
@@ -27,6 +29,8 @@ pub enum KeyCap {
     Down,
     Left,
     Right,
+    /// The Menu (application) key of PC keyboards (P15).
+    Menu,
     /// A printable key, upper-cased (`P`, `/`, `1`).
     Char(String),
 }
@@ -38,7 +42,9 @@ pub const fn is_mac() -> bool {
 
 /// The key caps of `chord`, resolving `secondary` to Ctrl (or Cmd on macOS).
 pub fn key_caps(chord: &str, mac: bool) -> Vec<KeyCap> {
-    chord.split(CHORD_SEPARATOR).filter(|part| !part.is_empty()).map(|part| key_cap(part, mac)).collect()
+    // A chord ending in the minus key (`secondary--`, zoom out) ends in the separator itself.
+    let (held, minus) = chord.strip_suffix(MINUS_CHORD_END).map_or((chord, None), |held| (held, Some(KeyCap::Char(CHORD_SEPARATOR.to_string()))));
+    held.split(CHORD_SEPARATOR).filter(|part| !part.is_empty()).map(|part| key_cap(part, mac)).chain(minus).collect()
 }
 
 fn key_cap(part: &str, mac: bool) -> KeyCap {
@@ -56,6 +62,7 @@ fn key_cap(part: &str, mac: bool) -> KeyCap {
         "down" => KeyCap::Down,
         "left" => KeyCap::Left,
         "right" => KeyCap::Right,
+        "menu" => KeyCap::Menu,
         other => KeyCap::Char(other.to_uppercase()),
     }
 }
@@ -77,6 +84,7 @@ impl KeyCap {
             Self::Down => DOWN_GLYPH.to_string(),
             Self::Left => LEFT_GLYPH.to_string(),
             Self::Right => RIGHT_GLYPH.to_string(),
+            Self::Menu => t!("keymap.key.menu").to_string(),
             Self::Char(text) => text.clone(),
         }
     }

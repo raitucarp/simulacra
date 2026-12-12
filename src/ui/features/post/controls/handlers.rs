@@ -41,4 +41,6 @@ pub struct PostCardHandlers {
     pub reactions: Option<crate::ui::features::reactions::ReactionControls>,
     /// X4: a locked post's unlock state and actions; `None` on posts that are not locked.
     pub lock: Option<super::super::locked::LockControls>,
+    /// P14: the stream's roving focus while this card is the one the keyboard stands on.
+    pub focus: Option<gpui_kit::FocusHandle>,
 }

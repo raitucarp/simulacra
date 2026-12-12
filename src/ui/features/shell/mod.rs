@@ -61,6 +61,7 @@ mod recommend_host;
 mod semantic_state;
 mod spend_host; // sb P16
 mod stream_list;
+mod stream_splice;
 mod thinking_host;
 mod settings_draft;
 mod settings_ui;

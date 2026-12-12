@@ -2,61 +2,27 @@
 //!
 //! Only the rows in (and just around) the viewport are rendered. Each row reads the store
 //! through a [`FeedReader`] at layout time, so the list closure owns no borrowed state.
+//! P14: the column is the stream's keyboard home and the open post's card its roving stop.
 
 use super::callbacks::{CardMode, PostCallbacks};
 use super::load_more::render_load_more;
 use super::params::LoadMoreCallback;
+use super::stream_keys::{with_stream_keys, StreamFocus, StreamKeyCallback};
 use super::threadline::compute_stream_threadline_style;
 use crate::domain::{Post, PostId};
 use crate::state::AppState;
 use crate::theme::ThemeTokens;
-use crate::ui::components::{art_state, ArtState};
+use crate::ui::components::{art_state, ArtState, DevId};
 use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::scroll::ScrollableElement;
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, list, AnyElement, App, IntoElement, ListState, ParentElement, Styled, Window};
 use std::rc::Rc;
 
+pub use super::stream_rows::StreamRows;
+
 /// Read access to the store and theme while the list lays out its visible rows.
 pub type FeedReader = Rc<dyn for<'a> Fn(&'a App) -> (&'a AppState, &'a ThemeTokens)>;
-
-/// Windowed stream rows: store positions in display order and how many are shown.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct StreamRows {
-    /// Store positions of every matching post, in display order.
-    pub positions: Rc<[usize]>,
-    /// Number of posts shown before the load-more row.
-    pub shown: usize,
-    /// N4: the day's budget is spent, so the feed ends with the closing card.
-    pub ended: bool,
-}
-
-impl StreamRows {
-    /// Windows `positions` to at most `limit` posts.
-    pub fn new(positions: Rc<[usize]>, limit: usize) -> Self {
-        let shown = limit.min(positions.len());
-        Self { positions, shown, ended: false }
-    }
-
-    /// Whether a load-more row follows the shown posts.
-    pub fn has_more(&self) -> bool {
-        self.shown < self.positions.len()
-    }
-
-    /// Number of list rows (shown posts plus the load-more row or the closing card).
-    pub fn row_count(&self) -> usize {
-        self.shown + usize::from(self.has_more() || self.ended)
-    }
-
-    /// Whether the closing card ends the rows (N4): the budget is spent and nothing more loads.
-    pub fn ends_with_card(&self) -> bool {
-        self.ended && !self.has_more()
-    }
-
-    /// The post at display `row`, if it is a shown post.
-    pub fn post<'a>(&self, state: &'a AppState, row: usize) -> Option<&'a Post> {
-        (row < self.shown).then(|| self.positions.get(row)).flatten().and_then(|&idx| state.posts.get(idx))
-    }
-}
 
 /// The virtualized stream's state and row source, supplied by the shell.
 #[derive(Clone)]
@@ -72,6 +38,8 @@ pub struct StreamInputs {
     pub inspected: Option<PostId>,
     /// U-13: failed runs, under the post they answered (new posts above the stream).
     pub failed: super::FailedRows,
+    /// P14: the stream's focus handles and what its keys do (`None`: a stream without keys).
+    pub keys: Option<(StreamFocus, StreamKeyCallback)>,
 }
 
 /// Everything a stream row is rendered from, owned by the list's row closure.
@@ -83,6 +51,7 @@ struct RowSource {
     end: Option<super::end_card::EndCard>,
     inspected: Option<PostId>,
     failed: super::FailedRows,
+    focus: Option<StreamFocus>,
 }
 
 impl RowSource {
@@ -102,7 +71,8 @@ impl RowSource {
             .collect();
         let style = compute_stream_threadline_style(&neighbours, usize::from(row > 0));
         let inspected = self.inspected.as_ref().is_some_and(|id| *id == post.id || id == post.action_target_id());
-        let card = self.callbacks.render_post(post, state, theme, CardMode { is_focused: inspected, style, selectable: true });
+        let focus = self.focus.as_ref().filter(|_| inspected && self.inspected.as_ref().and_then(|id| rows.row_of(state, id)) == Some(row)).map(|focus| focus.card.clone()); // P14: the roving stop
+        let card = self.callbacks.render_post(post, state, theme, CardMode { is_focused: inspected, style, selectable: true, focus });
         let card = if inspected { mark_inspected(card, theme) } else { card };
         div().w_full().child(card).children(self.failed.render(self.failed.under(&post.id), theme)).into_any_element()
     }
@@ -126,9 +96,11 @@ pub(crate) fn render_stream_list(
     let scrollbar_handle = stream.list.clone();
     let empty = stream.empty;
     let roots = stream.failed.render(stream.failed.roots(), theme);
-    let source = RowSource { rows: stream.rows, reader: stream.reader, callbacks, on_load_more, end: stream.end, inspected: stream.inspected, failed: stream.failed };
+    let focus = stream.keys.as_ref().map(|(focus, _)| focus.clone());
+    let source = RowSource { rows: stream.rows, reader: stream.reader, callbacks, on_load_more, end: stream.end, inspected: stream.inspected, failed: stream.failed, focus };
     let body = list(stream.list, move |row, _: &mut Window, cx: &mut App| source.render(row, cx)).size_full();
-    let column = div().relative().flex_1().w_full().min_h_0().overflow_hidden().flex().flex_col().children(roots);
+    let column = div().dev_id(crate::ui::dev_ids::FEED_STREAM).relative().flex_1().w_full().min_h_0().overflow_hidden().flex().flex_col().children(roots);
+    let column = column.when_some(stream.keys, |column, (focus, on_key)| with_stream_keys(column, focus, on_key));
     if is_empty {
         let key = if empty.is_filtered() { EmptyKey::NoResults } else { EmptyKey::NoPosts };
         let art = Illustration::empty(key).width(theme.art_empty_width);

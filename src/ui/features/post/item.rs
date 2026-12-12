@@ -1,6 +1,7 @@
 //! Comprehensive Threads-style post item composition.
 
-use crate::ui::components::DevId;
+use crate::ui::components::keyboard_stop::spoken_excerpt;
+use crate::ui::components::{DevId, KeyboardStop};
 use super::actions::render_action_bar;
 use super::checklist::render_post_content;
 use super::consts::POST_ITEM_ID_PREFIX;
@@ -15,7 +16,7 @@ use crate::domain::Post;
 use crate::theme::ThemeTokens;
 use crate::ui::features::media::render_post_media;
 use gpui_kit::prelude::FluentBuilder;
-use gpui_kit::{div, AnyElement, Div, InteractiveElement, IntoElement, MouseButton, ParentElement, Styled};
+use gpui_kit::{div, AnyElement, Div, FocusHandle, InteractiveElement, IntoElement, MouseButton, ParentElement, Role, Styled};
 
 /// Comprehensive Threads-style Post Molecule with tokenized layout, context-aware threadline,
 /// attachment embeds (image & link), quote cards, repost header, click-to-focus inspection,
@@ -37,6 +38,7 @@ pub fn render_post_item<L: PostLookup>(
     let has_repost_header = post.repost_id.is_some();
     let on_select = handlers.on_select.clone();
     let menu_handlers = handlers.clone();
+    let author = lookup.author_of(effective_post).name.clone();
 
     let card = div()
         .dev_id(format!("{POST_ITEM_ID_PREFIX}{}", post.id))
@@ -54,8 +56,17 @@ pub fn render_post_item<L: PostLookup>(
         .gap(theme.spacing_md)
         .child(render_avatar_column(effective_post, lookup.author_of(effective_post), threadline_style, has_repost_header, theme))
         .child(render_content_column(post, effective_post, is_instant_repost, lookup, theme, handlers));
+    let card = with_roving_focus(card, menu_handlers.focus.as_ref(), effective_post, author, theme);
     // M1: the "…" menu's spec on right-click too (timeline, inspector root and replies).
     with_post_context_menu(card, effective_post, &menu_handlers).into_any_element()
+}
+
+/// P14: the card the stream's keyboard stands on holds its roving focus, shows the focus ring
+/// and is announced by its first words (a locked post by its author alone).
+fn with_roving_focus<E: KeyboardStop>(card: E, focus: Option<&FocusHandle>, post: &Post, author: String, theme: &ThemeTokens) -> E {
+    let Some(focus) = focus else { return card };
+    let name = if post.is_locked() { author } else { spoken_excerpt(&post.content) };
+    card.track_focus(focus).focus_ring(theme).role(Role::Article).aria_label(name)
 }
 
 /// Resolves the original thought an instant repost wraps (same rule as the action target).

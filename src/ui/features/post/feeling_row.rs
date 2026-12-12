@@ -8,6 +8,8 @@ use crate::domain::{Post, Profile};
 use crate::theme::ThemeTokens;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::{Icon, Sizable};
+use crate::ui::components::KeyboardStop;
+use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::{div, Div, InteractiveElement, IntoElement, ParentElement, StatefulInteractiveElement, Styled};
 
 /// The five intensity pips, `intensity` of them filled.
@@ -42,6 +44,7 @@ pub fn render_feeling_row(post: &Post, author: &Profile, theme: &ThemeTokens, is
             .border_b(theme.border_width_hairline)
             .border_color(theme.border_subtle)
             .on_click(move |_, window, cx| on_select(window, cx)) // U-29: on a click, not a press
+            .when_some(handlers.focus.clone(), |row, focus| row.track_focus(&focus).focus_ring(theme)) // P14: the stream's roving focus
             .flex()
             .items_center()
             .gap(theme.control_gap)

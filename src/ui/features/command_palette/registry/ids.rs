@@ -72,7 +72,7 @@ command_ids! {
     NewConnectionMap => "new_connection_map",
     /// sb C2: the actions sheet on the open thought, and the inspector's outline view.
     PostActions => "post_actions",
-    ToggleOutline => "toggle_outline",
+    ToggleOutline => "toggle_outline", FocusPosts => "focus_posts", // the second: P14, the keyboard to the stream's open post
     /// sb D2: the Insights page and each of its views.
     GoInsights => "go_insights",
     InsightsOverview => "insights_overview",

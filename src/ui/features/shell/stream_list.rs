@@ -4,15 +4,13 @@
 use super::consts::STREAM_LIST_OVERDRAW;
 use super::feed_budget::FeedBudget;
 use super::view::AppView;
+use super::stream_splice::{changed_range, RowKey};
 use crate::domain::PostId;
 use crate::state::{AppState, FeedRanking, FeedTab, StreamCache};
 use crate::theme::ThemeTokens;
-use crate::ui::features::feed::{FeedReader, StreamInputs, StreamRows};
-use gpui_kit::{px, App, Entity, ListAlignment, ListOffset, ListState, Pixels};
+use crate::ui::features::feed::{FeedReader, StreamFocus, StreamInputs, StreamKeyCallback, StreamRows};
+use gpui_kit::{px, App, Entity, FocusHandle, ListAlignment, ListOffset, ListState, Pixels, Window};
 use std::rc::Rc;
-
-/// Identity of one stream row: a post, or the trailing load-more row (`None`).
-type RowKey = Option<PostId>;
 
 /// Cached rows of the main stream and the list state that virtualizes them.
 pub struct StreamList {
@@ -22,26 +20,21 @@ pub struct StreamList {
     keys: Vec<RowKey>,
     /// The trimmed search the rows were last listed for (the chip above the stream names it).
     query: String,
+    /// P14: the column's and the open card's focus handles.
+    focus: StreamFocus,
 }
 
-impl Default for StreamList {
-    fn default() -> Self {
+impl StreamList {
+    pub fn new(cx: &mut App) -> Self {
         Self {
             cache: StreamCache::default(),
             list: ListState::new(0, ListAlignment::Top, px(STREAM_LIST_OVERDRAW)),
             rows: StreamRows::default(),
             keys: Vec::new(),
             query: String::new(),
+            focus: StreamFocus::new(cx),
         }
     }
-}
-
-/// `(start, old_end, new_len)` of the smallest range replacing `old` by `new`.
-fn changed_range(old: &[RowKey], new: &[RowKey]) -> (usize, usize, usize) {
-    let prefix = old.iter().zip(new).take_while(|(a, b)| a == b).count();
-    let max_suffix = old.len().min(new.len()) - prefix;
-    let suffix = old.iter().rev().zip(new.iter().rev()).take(max_suffix).take_while(|(a, b)| a == b).count();
-    (prefix, old.len() - suffix, new.len() - prefix - suffix)
 }
 
 impl StreamList {
@@ -83,6 +76,27 @@ impl StreamList {
         self.list.scroll_to(ListOffset { item_ix: row, offset_in_item: Pixels::ZERO });
     }
 
+    /// P14: scrolls just enough to show `row` whole.
+    pub fn reveal_row(&self, row: usize) {
+        self.list.scroll_to_reveal_item(row);
+    }
+
+    /// P14: the first row in view.
+    pub fn top_row(&self) -> usize {
+        self.list.logical_scroll_top().item_ix
+    }
+
+    /// P14: the stream's focus handles.
+    pub fn focus(&self) -> &StreamFocus {
+        &self.focus
+    }
+
+    /// P14: where the keyboard goes when the focused element vanished from inside the stream
+    /// (the open card scrolled out of the list): the column, while it is still drawn.
+    pub fn restore_target(&self, window: &Window, cx: &App) -> Option<FocusHandle> {
+        window.focus_lost_restore_target(cx).filter(|target| *target == self.focus.column)
+    }
+
     /// Forgets measured row heights (after a theme change resizes the cards).
     pub fn remeasure(&self) {
         self.list.remeasure();
@@ -95,7 +109,8 @@ impl StreamList {
 
     /// Inputs of the feed's virtualized stream, reading the store through `view`.
     pub fn inputs(&self, view: &Entity<AppView>) -> StreamInputs {
-        StreamInputs { list: self.list.clone(), rows: self.rows.clone(), reader: reader(view.clone()), end: None, empty: Default::default(), inspected: None, failed: Default::default() }
+        let keys = Some((self.focus.clone(), on_key(view.clone())));
+        StreamInputs { list: self.list.clone(), rows: self.rows.clone(), reader: reader(view.clone()), end: None, empty: Default::default(), inspected: None, failed: Default::default(), keys }
     }
 }
 
@@ -108,20 +123,8 @@ fn reader(view: Entity<AppView>) -> FeedReader {
     Rc::new(move |cx| read_view(&view, cx))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::{changed_range, RowKey};
-    use crate::domain::PostId;
-
-    fn keys(ids: &[&str]) -> Vec<RowKey> {
-        ids.iter().map(|id| (!id.is_empty()).then(|| PostId::new(*id))).collect()
-    }
-
-    #[test]
-    fn head_insert_and_load_more_splice_only_the_new_rows() {
-        assert_eq!(changed_range(&keys(&["a", "b", ""]), &keys(&["n", "a", "b", ""])), (0, 0, 1));
-        assert_eq!(changed_range(&keys(&["a", "b", ""]), &keys(&["a", "b", "c", "d", ""])), (2, 2, 2));
-        assert_eq!(changed_range(&keys(&["a", "b"]), &keys(&["a", "b"])), (2, 2, 0));
-        assert_eq!(changed_range(&keys(&["a", "x", "b"]), &keys(&["a", "b"])), (1, 2, 0));
-    }
+/// P14: the stream keys, run by the shell.
+fn on_key(view: Entity<AppView>) -> StreamKeyCallback {
+    Rc::new(move |key, window, cx| view.update(cx, |this, cx| this.on_stream_key(key, window, cx)))
 }
+

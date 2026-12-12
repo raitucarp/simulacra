@@ -97,7 +97,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::LearnPost, I::GraduationCap, Ready),
     action(C::NewConnectionMap, I::Share2, Ready),
     action(C::PostActions, I::WandSparkles, Ready),
-    action(C::ToggleOutline, I::ListTree, Ready),
+    action(C::ToggleOutline, I::ListTree, Ready), action(C::FocusPosts, I::Keyboard, Ready), // P14
     action(C::InsightsOverview, I::Gauge, Ready), action(C::InsightsNetwork, I::Network, Ready), action(C::InsightsSets, I::Layers, Ready),
     action(C::InsightsSymmetry, I::GitBranch, Ready), action(C::InsightsCategories, I::GitCompareArrows, Ready), action(C::InsightsEmbedding, I::Compass, Ready), action(C::InsightsActivity, I::Clock, Ready),
     action(C::ImageIdeas, I::ImagePlus, Ready),

@@ -94,7 +94,8 @@ fn insights() -> Submenu {
 /// The whole app menu (its actions go to the shell once the button sets the context);
 /// `journey`: with the Journey's commands.
 pub fn app_menu_spec(journey: bool) -> MenuSpec {
-    let post = submenu("app.post", "menus.app.post", LucideIcon::MessageSquare, MenuSpec::of(command_items(&[C::PostActions, C::FindSimilar, C::LearnPost, C::BookmarkPost, C::PinThread, C::DebateOpenThought, C::ExperimentOpenThought])));
+    let post = MenuSpec::new().section(section(None, &[C::FocusPosts])).section(section(None, &[C::PostActions, C::FindSimilar, C::LearnPost, C::BookmarkPost, C::PinThread, C::DebateOpenThought, C::ExperimentOpenThought])); // P14: first, the keyboard to the posts
+    let post = submenu("app.post", "menus.app.post", LucideIcon::MessageSquare, post);
     let view = MenuSpec::new().section(section(None, &[C::ToggleSidebar, C::ToggleRightSidebar])).section(section(None, &[C::ToggleOutline, C::ShowArgumentMap])).section(section(None, &[C::OpenAppearance]));
     let guides = section(Some("menus.app.guides"), &[C::ScreenGuide, C::ReplayWelcome, C::ShowGuides]);
     let help = MenuSpec::new().section(section(None, &[C::OpenDocs, C::SearchDocs])).section(guides).section(section(None, &[C::ShowShortcuts, C::OpenSettings])).section(section(None, &[C::SupportSimulacra]));

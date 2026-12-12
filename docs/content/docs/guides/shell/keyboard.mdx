@@ -24,12 +24,13 @@ Close it with <Kbd>Esc</Kbd>, the close button or a click on the dimmed area aro
 
 ## Read the sheet
 
-The header says <UiLabel>Keyboard shortcuts</UiLabel> and <UiLabel>Every shortcut in Simulacra. Press Esc to close.</UiLabel>. Below it are six sections:
+The header says <UiLabel>Keyboard shortcuts</UiLabel> and <UiLabel>Every shortcut in Simulacra. Press Esc to close.</UiLabel>. Below it are seven sections:
 
 | Section | What is in it |
 |---|---|
 | <UiLabel>General</UiLabel> | The palette, the sheet, settings and the image viewer. |
 | <UiLabel>Navigation</UiLabel> | The sidebars and the screens, <Shortcut keys="Ctrl+1" /> to <Shortcut keys="Ctrl+9" />, <Shortcut keys="Ctrl+0" /> for the Journey, and <Shortcut keys="Ctrl+Alt+1" /> to <Shortcut keys="Ctrl+Alt+8" /> for the [workspaces](/docs/guides/shell/workspaces). |
+| <UiLabel>Posts</UiLabel> | Moving through the Timeline's posts and acting on the one you are on. |
 | <UiLabel>Writing</UiLabel> | New thread, quick note, import, publishing and text formatting. |
 | <UiLabel>Command palette</UiLabel> | Moving through the palette's results. |
 | <UiLabel>Agent Forge</UiLabel> | Undo, redo and closing the forge. |
@@ -56,6 +57,7 @@ Every shortcut belongs to a **scope**, the part of the window where it is active
 | Shortcut sheet | While the sheet is open | <Kbd>Esc</Kbd> |
 | Image viewer | While an image is open full size | <Kbd>←</Kbd>, <Kbd>→</Kbd>, <Kbd>Esc</Kbd> |
 | Review | On a review card waiting to be revealed or graded | <Kbd>Space</Kbd>, <Kbd>1</Kbd> to <Kbd>4</Kbd> |
+| Posts | On the Timeline's posts, while no text field has the cursor | <Kbd>J</Kbd>, <Kbd>K</Kbd>, <Kbd>Enter</Kbd> |
 
 When two scopes use the same keys, **the inner one wins**. <Shortcut keys="Ctrl+B" /> shows it best:
 
@@ -69,6 +71,7 @@ The same rule lets the palette's arrows, <Kbd>Enter</Kbd>, <Kbd>Tab</Kbd> and <K
 
 - **The window keeps the keyboard.** When nothing has it (after a menu or overlay closes, say), the window takes it back, so main-window shortcuts always work.
 - **The sidebar works with Tab.** Press <Kbd>Tab</Kbd> to move through the places, section headers and items of the left sidebar. <Kbd>Enter</Kbd> or <Kbd>Space</Kbd> opens the one with the focus ring.
+- **The Timeline's posts are one Tab stop.** <Kbd>Tab</Kbd> lands on the open post, which shows the focus ring. <Kbd>J</Kbd> and <Kbd>K</Kbd> (or <Kbd>↓</Kbd> and <Kbd>↑</Kbd>) move to the next and previous post and open it in the inspector. <Kbd>Enter</Kbd> opens its thread with every reply, <Kbd>R</Kbd> replies, <Kbd>L</Kbd> likes and <Kbd>.</Kbd> opens its menu. <Kbd>Tab</Kbd> again moves on past the posts.
 - **Menus work with the arrow keys.** See [Menus and right-click](/docs/guides/shell/menus#walk-a-menu-with-the-keys).
 - **Shortcuts are shown where you need them.** Commands in the palette show their keys on the right, the <UiLabel>New</UiLabel> menu lists one per item, the rail's tooltips name the place and its shortcut, and the composer's format buttons say, for example, <UiLabel>Bold (Ctrl+B)</UiLabel>.
 - **Help is one key away.** <Kbd>F1</Kbd> reopens the guide of the screen you are on. See [Help inside the app](/docs/guides/shell/guides-and-tour).

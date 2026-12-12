@@ -27,6 +27,8 @@ mod load_more;
 mod params;
 mod render;
 mod stream;
+mod stream_keys; // P14: the stream's keyboard
+mod stream_rows;
 mod stream_header;
 mod threadline;
 mod timeline;
@@ -45,4 +47,5 @@ pub(crate) use inspector_views::thread_posts; // epic W: the views tests build t
 pub use end_card::EndCard; // N4
 pub use failed_run::{FailedRows, FailedRunAction, FailedRunEvent, FailedRunRow};
 pub use stream::{FeedReader, StreamInputs, StreamRows};
+pub use stream_keys::{stream_action, StreamFocus, StreamKey, StreamKeyCallback, STREAM_KEY_PREDICATE};
 pub use threadline::compute_stream_threadline_style;

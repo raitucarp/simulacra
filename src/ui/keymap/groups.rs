@@ -1,6 +1,7 @@
 //! Grouping of the keymap for the shortcut sheet: sections, row labels and merged chords.
 
 use super::shortcuts::{LightboxKey, PaletteKey, ReviewKey, ShortcutTarget, SHORTCUTS};
+use crate::ui::features::feed::StreamKey;
 use crate::ui::features::command_palette::{spec, CommandId};
 use crate::ui::features::composer::format_label_key;
 use rust_i18n::t;
@@ -14,11 +15,12 @@ pub enum ShortcutGroup {
     Palette,
     Forge,
     Review,
+    Posts, // P14: the stream's keys
 }
 
 impl ShortcutGroup {
     /// Every section, in sheet order.
-    pub const ALL: [ShortcutGroup; 6] = [Self::General, Self::Navigation, Self::Writing, Self::Palette, Self::Forge, Self::Review];
+    pub const ALL: [ShortcutGroup; 7] = [Self::General, Self::Navigation, Self::Posts, Self::Writing, Self::Palette, Self::Forge, Self::Review];
 
     /// Locale key of the section title.
     pub const fn title_key(self) -> &'static str {
@@ -29,6 +31,7 @@ impl ShortcutGroup {
             Self::Palette => "keymap.group.palette",
             Self::Forge => "keymap.group.forge",
             Self::Review => "keymap.group.review",
+            Self::Posts => "keymap.group.posts",
         }
     }
 }
@@ -42,6 +45,7 @@ pub fn group_of(target: ShortcutTarget) -> ShortcutGroup {
         ShortcutTarget::Palette(_) => ShortcutGroup::Palette,
         ShortcutTarget::CloseSheet | ShortcutTarget::Lightbox(_) => ShortcutGroup::General,
         ShortcutTarget::Review(_) => ShortcutGroup::Review,
+        ShortcutTarget::Stream(_) => ShortcutGroup::Posts,
     }
 }
 
@@ -81,7 +85,22 @@ pub const fn target_label_key(target: ShortcutTarget) -> Option<&'static str> {
         ShortcutTarget::Lightbox(LightboxKey::Next) => "keymap.target.lightbox_next",
         ShortcutTarget::Review(key) => review_label_key(key),
         ShortcutTarget::Format(mark) => format_label_key(mark),
+        ShortcutTarget::Stream(key) => stream_label_key(key),
     })
+}
+
+/// P14: what each stream key does, for the sheet.
+const fn stream_label_key(key: StreamKey) -> &'static str {
+    match key {
+        StreamKey::Next => "keymap.target.stream_next",
+        StreamKey::Previous => "keymap.target.stream_previous",
+        StreamKey::Open => "keymap.target.stream_open",
+        StreamKey::Reply => "keymap.target.stream_reply",
+        StreamKey::Like => "keymap.target.stream_like",
+        StreamKey::Menu => "keymap.target.stream_menu",
+        StreamKey::Leave => "keymap.target.stream_leave",
+        StreamKey::LeaveBack => "keymap.target.stream_leave_back",
+    }
 }
 
 const fn review_label_key(key: ReviewKey) -> &'static str {

@@ -1,6 +1,7 @@
 //! Key contexts the keymap binds into, one per [`KeyScope`].
 
 use super::shortcuts::KeyScope;
+use crate::ui::features::feed::STREAM_KEY_PREDICATE;
 use crate::ui::features::forge::view::FORGE_KEY_CONTEXT;
 use crate::ui::features::review::REVIEW_KEY_CONTEXT;
 use crate::ui::features::vault::VAULT_EDITOR_KEY_CONTEXT;
@@ -30,5 +31,6 @@ pub const fn context_of(scope: KeyScope) -> &'static str {
         KeyScope::Lightbox => LIGHTBOX_KEY_CONTEXT,
         KeyScope::Review => REVIEW_KEY_CONTEXT,
         KeyScope::VaultEditor => VAULT_EDITOR_KEY_CONTEXT,
+        KeyScope::Stream => STREAM_KEY_PREDICATE, // P14
     }
 }

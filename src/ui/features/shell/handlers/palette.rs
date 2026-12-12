@@ -62,7 +62,10 @@ impl AppView {
     /// When the focused element disappears (a closed menu or overlay), the shell root takes the
     /// keyboard so global shortcuts keep working.
     pub(in crate::ui::features::shell) fn refocus_on_focus_loss(window: &mut Window, cx: &mut Context<Self>) -> Subscription {
-        cx.on_focus_lost(window, |this, window, cx| window.focus(&this.palette.shell_focus, cx))
+        cx.on_focus_lost(window, |this, window, cx| {
+            let target = this.feed.stream.restore_target(window, cx).unwrap_or_else(|| this.palette.shell_focus.clone()); // P14: a post scrolled out of the list
+            window.focus(&target, cx)
+        })
     }
 
     /// Keeps global shortcuts reachable: focuses the shell root whenever nothing is focused.

@@ -113,6 +113,8 @@ setting_keys! {
     EmbeddingUsage => "embeddings.usage",
     /// sb C2: how the thread inspector shows a thread (`cards` or `outline`).
     InspectorMode => "ui.inspector_mode",
+    /// P19: whether the inspector's Properties part is open (`true` / `false`; unset: open when the post has some).
+    InspectorProperties => "ui.inspector_properties",
     /// W8: JSON of the view chosen per thread and per profile (`domain::views::memory`).
     ViewChoices => "ui.view_choices",
     /// Q5: JSON of the saved searches.

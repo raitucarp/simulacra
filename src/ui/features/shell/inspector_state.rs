@@ -1,7 +1,8 @@
 //! The view state of the thread inspector and the profile page: the last view chosen in the
 //! inspector and the view chosen per thread and per profile (W8, both in the settings table),
 //! the outline's folded branches and cursor per thread and the calendar month (this session
-//! only), and the outline's keyboard focus.
+//! only), the outline's keyboard focus, the pages of replies shown (this session) and whether
+//! the Properties part is open (P19, in the settings table).
 
 use crate::domain::views::calendar::YearMonth;
 use crate::domain::views::memory::{ViewMemory, ViewOwner};
@@ -21,6 +22,10 @@ pub struct InspectorState {
     pub focus: FocusHandle,
     /// W4: the calendar month chosen in one thread (this session).
     pub month: Option<(PostId, YearMonth)>,
+    /// P19: extra pages of replies shown in one thread (this session).
+    pub more_replies: Option<(PostId, usize)>,
+    /// P19: whether the Properties part is open (unset until the user opens or folds it).
+    pub properties_open: Option<bool>,
 }
 
 impl InspectorState {
@@ -29,7 +34,8 @@ impl InspectorState {
         let read = |key: SettingKey| vault.and_then(|vault| vault.get_setting(key).ok().flatten());
         let mode = read(SettingKey::InspectorMode).and_then(|key| PostView::from_key(&key)).unwrap_or_default();
         let memory = ViewMemory::from_json(read(SettingKey::ViewChoices).as_deref());
-        Self { mode, memory, outlines: OutlineMemory::default(), focus: cx.focus_handle(), month: None }
+        let properties_open = read(SettingKey::InspectorProperties).and_then(|value| value.parse().ok());
+        Self { mode, memory, outlines: OutlineMemory::default(), focus: cx.focus_handle(), month: None, more_replies: None, properties_open }
     }
 
     /// Queues `mode` for the settings table.
@@ -37,6 +43,14 @@ impl InspectorState {
         let Some(vault) = vault else { return };
         if let Err(err) = vault.set_setting(SettingKey::InspectorMode, mode.key()) {
             eprintln!("simulacra: inspector mode not saved: {err}");
+        }
+    }
+
+    /// P19: queues whether the Properties part is open for the settings table.
+    pub(super) fn save_properties(vault: Option<&Vault>, open: bool) {
+        let Some(vault) = vault else { return };
+        if let Err(err) = vault.set_setting(SettingKey::InspectorProperties, &open.to_string()) {
+            eprintln!("simulacra: properties part not saved: {err}");
         }
     }
 
@@ -51,6 +65,6 @@ impl InspectorState {
 
     /// The view the feed renders.
     pub fn view(&self) -> InspectorView {
-        InspectorView { mode: self.mode, outlines: self.outlines.clone(), focus: self.focus.clone(), argument: None, month: self.month.clone() }
+        InspectorView { mode: self.mode, outlines: self.outlines.clone(), focus: self.focus.clone(), argument: None, month: self.month.clone(), more_replies: self.more_replies.clone(), properties_open: self.properties_open }
     }
 }

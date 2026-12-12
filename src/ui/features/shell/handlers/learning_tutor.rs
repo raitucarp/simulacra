@@ -31,7 +31,7 @@ impl AppView {
     /// The thread from its first post: that post, then each reply and the replies to it.
     fn thread_lines(&self, root: &Post) -> Vec<(String, String)> {
         let conversation = build_conversation(&self.state, root, ReplyLimits::UNLIMITED);
-        let replies = conversation.branches.iter().flat_map(|branch| std::iter::once(branch.reply).chain(branch.nested.iter().copied()));
+        let replies = conversation.replies();
         std::iter::once(root).chain(replies).map(|post| self.post_line(post)).collect()
     }
 

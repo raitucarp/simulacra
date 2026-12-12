@@ -31,6 +31,7 @@ fn noop_handlers() -> PostCardHandlers {
         reactions: None,
         lock: None,
         focus: None,
+        measure: None,
     }
 }
 use simulacra::ui::organisms::compute_stream_threadline_style;

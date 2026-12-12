@@ -43,4 +43,6 @@ pub struct PostCardHandlers {
     pub lock: Option<super::super::locked::LockControls>,
     /// P14: the stream's roving focus while this card is the one the keyboard stands on.
     pub focus: Option<gpui_kit::FocusHandle>,
+    /// U-37: the widest the text column may grow (the reading measure); `None`: the card's width.
+    pub measure: Option<gpui_kit::Pixels>,
 }

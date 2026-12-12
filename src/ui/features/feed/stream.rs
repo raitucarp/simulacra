@@ -72,7 +72,7 @@ impl RowSource {
         let style = compute_stream_threadline_style(&neighbours, usize::from(row > 0));
         let inspected = self.inspected.as_ref().is_some_and(|id| *id == post.id || id == post.action_target_id());
         let focus = self.focus.as_ref().filter(|_| inspected && self.inspected.as_ref().and_then(|id| rows.row_of(state, id)) == Some(row)).map(|focus| focus.card.clone()); // P14: the roving stop
-        let card = self.callbacks.render_post(post, state, theme, CardMode { is_focused: inspected, style, selectable: true, focus });
+        let card = self.callbacks.render_post(post, state, theme, CardMode { is_focused: inspected, style, selectable: true, focus, measure: None });
         let card = if inspected { mark_inspected(card, theme) } else { card };
         div().w_full().child(card).children(self.failed.render(self.failed.under(&post.id), theme)).into_any_element()
     }

@@ -92,7 +92,7 @@ fn render_content_column<L: PostLookup>(
     let refs = collect_references(effective, lookup);
     div()
         .flex_1()
-        .min_w_0()
+        .min_w_0().when_some(handlers.measure, |column, measure| column.max_w(measure)) // U-37: the reading measure
         .py(theme.spacing_md)
         .flex().flex_col()
         .gap(theme.spacing_xs)

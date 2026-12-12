@@ -13,9 +13,6 @@ use crate::ui::features::post_actions::ConceptHits;
 
 /// Hits listed per section.
 const HIT_LIMIT: usize = 5;
-/// Reply depth of a direct reply and of a reply to it.
-const DIRECT_DEPTH: usize = 1;
-const NESTED_DEPTH: usize = 2;
 /// Score of the best full-text match (later ranks fall off linearly).
 const TOP_SCORE: f32 = 1.0;
 
@@ -28,9 +25,7 @@ impl AppView {
             let author = self.state.author_of(post);
             ThreadLine::new(&author.name, &author.handle, &post.agent_text(), depth) // L13, N11
         };
-        let replies = conversation.branches.iter().flat_map(|branch| {
-            std::iter::once(line(branch.reply, DIRECT_DEPTH)).chain(branch.nested.iter().map(|nested| line(nested, NESTED_DEPTH)))
-        });
+        let replies = conversation.rows.iter().map(|row| line(row.post, row.depth)); // U-48: every depth
         let author = self.state.author_of(post);
         Some(ActionContext {
             thought: line(post, 0),

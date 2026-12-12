@@ -154,3 +154,14 @@ fn the_publications_set_has_a_book_published_once_and_changed_since() {
     assert!(!spec.since_last(&spec.snapshot(&|id| state.shown_version(id))).is_empty(), "changed since");
     assert_eq!(state.post_version_events(&post.id).len(), 2, "two changes kept as versions");
 }
+
+#[test]
+fn the_threads_set_has_a_conversation_five_replies_deep() {
+    let profile = Profile::new();
+    let state = profile.load("threads", now());
+    let root = state.get_post(&crate::domain::PostId::new(super::threads::ROOT)).expect("the conversation");
+    let conversation = crate::state::build_conversation(&state, root, crate::state::ReplyLimits::UNLIMITED);
+    assert_eq!((conversation.total, conversation.rows.iter().map(|row| row.depth).max()), (20, Some(5)));
+    assert_eq!(state.backlinks(&root.id).len(), 2, "linked and quoted");
+    assert_eq!(state.property_backlinks(&root.id).len(), 1, "a source of another post");
+}

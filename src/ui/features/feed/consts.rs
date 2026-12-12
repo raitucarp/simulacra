@@ -8,6 +8,10 @@ pub const FEED_WINDOW_INCREMENT: usize = 12;
 pub const MAX_INSPECTOR_REPLIES: usize = 4;
 /// Replies shown under each direct reply (one nesting level) before "show more".
 pub const MAX_INSPECTOR_NESTED_REPLIES: usize = 1;
+/// P19: reply rows an expanded thread shows per page (a long thread pages, it never renders whole).
+pub const INSPECTOR_REPLY_PAGE: usize = 40;
+/// P19: the deepest indented reply level; deeper replies line up there with "Replying to".
+pub const MAX_THREAD_DEPTH: usize = 3;
 
 /// Element id of the stream / inspector resizable group.
 pub(crate) const TIMELINE_RESIZABLE_ID: &str = "timeline-stream-inspector-resizable";
@@ -17,13 +21,15 @@ pub(crate) const TIMELINE_STACKED_ID: &str = "timeline-stream-inspector-stacked"
 pub(crate) const TIMELINE_BOARD_ID: &str = "timeline-board-inspector-resizable";
 pub(crate) const TIMELINE_BOARD_STACKED_ID: &str = "timeline-board-inspector-stacked";
 /// Element id of the scrollable focus thread body.
-pub(crate) const INSPECTOR_SCROLL_ID: &str = "focus-thread-scroll-stream";
+pub(crate) const INSPECTOR_SCROLL_ID: &str = crate::ui::dev_ids::THREAD_SCROLL;
 /// Element id of the load-more container.
 pub(crate) const LOAD_MORE_CONTAINER_ID: &str = "feed-load-more-container";
 /// Element id of the load-more button.
 pub(crate) const LOAD_MORE_BUTTON_ID: &str = "btn-load-more-posts";
 /// Element id of the inspector "show more / fewer replies" button.
-pub(crate) const TOGGLE_REPLIES_BUTTON_ID: &str = "btn-toggle-inspector-replies";
+pub(crate) const TOGGLE_REPLIES_BUTTON_ID: &str = crate::ui::dev_ids::THREAD_REPLIES_TOGGLE;
+/// Element id of the expanded inspector's "show more replies" button.
+pub(crate) const MORE_REPLIES_BUTTON_ID: &str = crate::ui::dev_ids::THREAD_MORE_REPLIES;
 /// Element id prefix of the stream tabs (suffixed with the tab position).
 pub(crate) const STREAM_TAB_ID: &str = "stream-tab";
 /// Element id of the "For you" order switch.

@@ -91,9 +91,8 @@ fn conversation_shows_ancestors_focus_and_replies() {
     let conversation = build_conversation(&state, focused, ReplyLimits::UNLIMITED);
     assert_eq!(ids_of(&conversation.ancestors), vec![ids[0].clone()]);
     assert_eq!(conversation.focused.id, ids[1]);
-    assert_eq!(conversation.branches.len(), 1);
-    assert_eq!(conversation.branches[0].reply.id, ids[2]);
-    assert_eq!((conversation.direct_total, conversation.hidden), (1, 0));
+    assert_eq!(conversation.replies().map(|p| p.id.clone()).collect::<Vec<_>>(), vec![ids[2].clone()]);
+    assert_eq!((conversation.direct_total, conversation.total, conversation.hidden), (1, 1, 0));
 }
 
 fn ids_of(posts: &[&Post]) -> Vec<PostId> {
@@ -111,13 +110,13 @@ fn reply_limits_hide_and_count_the_rest() {
         state.submit_reply(&direct[0], &format!("nested {i}"), None, None).expect("nested");
     }
     let focused = state.get_post(&root).expect("root");
-    let limits = ReplyLimits { direct: 2, nested: 1 };
+    let limits = ReplyLimits { direct: 2, nested: 1, rows: usize::MAX };
     let conversation = build_conversation(&state, focused, limits);
     assert_eq!(conversation.direct_total, 3);
-    let shown: Vec<PostId> = conversation.branches.iter().map(|b| b.reply.id.clone()).collect();
-    assert_eq!(shown, direct[..2].to_vec(), "oldest replies first");
-    assert_eq!(conversation.branches[0].nested.len(), 1);
+    let direct_shown: Vec<PostId> = conversation.rows.iter().filter(|row| row.depth == 1).map(|row| row.post.id.clone()).collect();
+    assert_eq!(direct_shown, direct[..2].to_vec(), "oldest replies first");
+    assert_eq!(conversation.rows.iter().map(|row| row.depth).collect::<Vec<_>>(), vec![1, 2, 1]);
     assert_eq!(conversation.hidden, 1 + 2, "one direct + two nested hidden");
     let full = build_conversation(&state, focused, ReplyLimits::UNLIMITED);
-    assert_eq!((full.branches.len(), full.branches[0].nested.len(), full.hidden), (3, 3, 0));
+    assert_eq!((full.rows.len(), full.total, full.hidden), (6, 6, 0));
 }

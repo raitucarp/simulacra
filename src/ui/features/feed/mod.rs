@@ -10,7 +10,9 @@ mod end_card; // N4
 mod failed_run; // U-13: runs whose model call failed
 pub mod filter; // the chip naming a tag or search filter, and honest empty states
 mod inspector;
-mod inspector_backlinks; // N1
+mod inspector_links; // N1, P19: "Links here"
+mod inspector_tree; // P19: the reply tree
+mod inspector_gone; // #456, P19: a parent no longer here
 mod inspector_margin; // N2
 mod inspector_answers; // N9
 mod inspector_rules; // if-then posts

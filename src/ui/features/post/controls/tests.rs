@@ -69,7 +69,7 @@ fn references_list_embeds_then_every_thought_referring_back_without_leaking_lock
     assert!(refs.iter().all(|r| !r.excerpt.contains("Quetzal")), "a locked thought shows its placeholder only");
     let back = collect_references(state.get_post(&embeds).expect("embeds"), &state);
     assert_eq!(back.iter().map(|r| r.kind).collect::<Vec<_>>(), vec![ReferenceKind::Embed]);
-    for key in ["post.refs_embed", "post.refs_backlinks_one", "post.refs_by.embed", "post.refs_by.quote", "post.refs_by.link", "feed.backlinks.title_other"] {
+    for key in ["post.refs_embed", "post.refs_backlinks_one", "post.refs_by.embed", "post.refs_by.quote", "post.refs_by.link", "feed.links_here"] {
         assert_ne!(rust_i18n::t!(key, locale = "en"), key);
     }
 }

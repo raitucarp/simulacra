@@ -33,6 +33,7 @@ pub use version_picker::{bump_label_key, version_label, BumpCallback, VersionVie
 pub use free_compose::FreeComposeView;
 pub use format_keys::{format_action, FormatBold, FormatCode, FormatItalic, FormatSpoiler, FormatUnderline};
 pub use keys::{is_submit_chord, SubmitPostDraft, KEY_ENTER, KEY_ENTER_CR, KEY_ENTER_LF};
+pub use consts::COMPOSER_KEY_CONTEXT; // U-27
 pub use messages::{publish_error_message, thread_problem_message, visible_problem_message};
 pub use modal::{
     ComposerModalMode, ComposerModalView, DraftActionCallback, DraftEditor, ModalActionCallback,

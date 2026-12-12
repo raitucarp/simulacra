@@ -26,6 +26,10 @@ pub(super) const INLINE_TEXTAREA_WRAPPER_ID: &str = "composer-textarea-wrapper";
 // Composer modal element ids.
 pub(super) const MODAL_BACKDROP_ID: &str = crate::ui::dev_ids::COMPOSER_BACKDROP;
 pub(super) const MODAL_DIALOG_ID: &str = crate::ui::dev_ids::COMPOSER;
+/// The writing window's own key context (U-27): the main window's shortcuts stay out of it.
+pub const COMPOSER_KEY_CONTEXT: &str = "Composer";
+/// The element that keeps Tab inside the writing window (U-27).
+pub(super) const MODAL_TRAP_ID: &str = "composer-trap";
 pub(super) const MODAL_CANCEL_BTN_ID: &str = crate::ui::dev_ids::COMPOSER_CANCEL;
 pub(super) const MODAL_TEXTAREA_WRAPPER_ID: &str = "modal-composer-textarea-wrapper";
 pub(super) const MODAL_CLEAR_LINK_BTN_ID: &str = "modal-clear-link-btn";

@@ -2,7 +2,7 @@
 
 use crate::ui::components::DevId;
 use crate::ui::components::restore_bar;
-use super::super::consts::{MODAL_BACKDROP_ID, MODAL_DIALOG_ID};
+use super::super::consts::{COMPOSER_KEY_CONTEXT, MODAL_BACKDROP_ID, MODAL_DIALOG_ID, MODAL_TRAP_ID};
 use super::super::feeling_bar::feeling_row;
 use super::super::lock_picker::lock_row;
 use super::super::schedule_picker::schedule_row;
@@ -12,6 +12,7 @@ use super::super::version_picker::version_row;
 use super::reply_context::render_reply_context;
 use super::ComposerModalView;
 use crate::ui::atoms::ElevationExt;
+use gpui_kit::base::FocusTrapElement;
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 
@@ -28,11 +29,17 @@ impl RenderOnce for ComposerModalView {
             .items_center()
             .justify_center()
             .on_click(move |_, window, cx| (on_close_backdrop)(window, cx)) // U-29: a click, not a press; the composer ignores it while it holds work
-            .child(crate::ui::motion::MotionExt::slide_up(crate::ui::components::observed(self.dialog()), MODAL_DIALOG_ID, &self.theme))
+            .child(self.trapped())
     }
 }
 
 impl ComposerModalView {
+    /// The dialog in its own key context, with Tab kept inside it (U-27).
+    fn trapped(&self) -> impl IntoElement {
+        let dialog = crate::ui::motion::MotionExt::slide_up(crate::ui::components::observed(self.dialog()), MODAL_DIALOG_ID, &self.theme);
+        div().key_context(COMPOSER_KEY_CONTEXT).child(dialog).focus_trap(MODAL_TRAP_ID, &self.focus)
+    }
+
     fn dialog(&self) -> Stateful<Div> {
         let theme = &self.theme;
         let drop_border = theme.accent_brand;

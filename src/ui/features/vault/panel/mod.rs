@@ -39,7 +39,7 @@ pub struct VaultPanel {
     pub(super) text_matches: Option<HashSet<String>>,
     pub(super) expanded_subjects: HashSet<SubjectId>,
     pub(super) collapsed_facets: HashSet<Facet>,
-    pub(super) drawer_open: bool,
+    pub(super) drawer_open: bool, pub(super) drawer_return: crate::ui::components::FocusReturn, // U-27: the drawer gives the keyboard back
     pub(super) search_input: Entity<InputState>,
     pub(super) editor: EditorState,
     pub(super) reader_scroll: ScrollHandle,
@@ -79,7 +79,7 @@ impl VaultPanel {
             text_matches: None,
             expanded_subjects: HashSet::new(),
             collapsed_facets: HashSet::new(),
-            drawer_open: false,
+            drawer_open: false, drawer_return: Default::default(),
             search_input,
             editor,
             reader_scroll: ScrollHandle::new(),

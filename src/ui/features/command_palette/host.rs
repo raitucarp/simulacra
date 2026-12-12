@@ -15,6 +15,8 @@ pub struct PaletteHost {
     /// Focus of the window root: keeps global shortcuts reachable when nothing else is focused.
     pub shell_focus: FocusHandle,
     pub sheet_focus: FocusHandle,
+    /// What each open overlay gives the keyboard back to when it closes (U-27).
+    pub focus_return: crate::ui::components::FocusReturn,
     /// Keeps the open palette's event subscription alive.
     pub subscription: Option<Subscription>,
 }
@@ -28,6 +30,7 @@ impl PaletteHost {
             is_sheet_open: false,
             shell_focus: cx.focus_handle(),
             sheet_focus: cx.focus_handle(),
+            focus_return: Default::default(),
             subscription: None,
         }
     }

@@ -1,7 +1,7 @@
 //! Turns [`SHORTCUTS`] into gpui key bindings. Call [`install_keymap`] once at startup, after
 //! the kit's own `init` so these bindings take precedence at equal depth.
 
-use super::contexts::context_of;
+use super::contexts::predicate_of;
 use super::shortcuts::{LightboxKey, PaletteKey, ReviewKey, Shortcut, ShortcutTarget, SHORTCUTS};
 use crate::ui::features::command_palette::{
     CommandId, ConfirmSelection, DismissPalette, NextGroup, PreviousGroup, SelectNext, SelectPrevious,
@@ -26,7 +26,7 @@ pub fn install_keymap(cx: &mut App) {
 }
 
 fn key_binding(shortcut: &Shortcut, cx: &App) -> Option<KeyBinding> {
-    let context = KeyBindingContextPredicate::parse(context_of(shortcut.scope)).ok().map(Rc::new);
+    let context = KeyBindingContextPredicate::parse(predicate_of(shortcut)).ok().map(Rc::new);
     let binding = KeyBinding::load(shortcut.keys, action_of(shortcut.target), context, false, None, cx);
     binding.map_err(|err| eprintln!("simulacra: shortcut {} not bound: {err}", shortcut.keys)).ok()
 }

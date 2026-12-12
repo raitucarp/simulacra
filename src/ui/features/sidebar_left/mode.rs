@@ -6,7 +6,7 @@ use crate::ui::responsive::LayoutClass;
 use gpui_kit::Pixels;
 use serde::{Deserialize, Serialize};
 
-/// What the user chose with the collapse button or Ctrl+B (persisted).
+/// What the user chose with the collapse button or Ctrl+\ (persisted).
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SidebarPreference {

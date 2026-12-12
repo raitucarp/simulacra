@@ -1,4 +1,4 @@
-//! Left sidebar handlers: its width (Ctrl+B and the window breakpoint), folding sections,
+//! Left sidebar handlers: its width (Ctrl+\ and the window breakpoint), folding sections,
 //! "Show all", pins and opening pinned or recent items.
 
 use super::super::view::AppView;

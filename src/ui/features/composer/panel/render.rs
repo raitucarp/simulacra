@@ -130,7 +130,7 @@ impl Render for ComposerModalPanel {
             atomic_hint: self.atomic_hint_view(cx),
             readability: self.readability_view(cx),
             restore: self.restore_view(cx), // U-02
-            callbacks: callbacks(&cx.entity()),
+            callbacks: callbacks(&cx.entity()), focus: self.focus.clone(), // U-27
         }
     }
 }

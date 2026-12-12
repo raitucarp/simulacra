@@ -39,7 +39,7 @@ fn the_brief_shortcuts_are_present() {
     assert!(has("secondary-k", CommandId::OpenPalette), "Ctrl+K is an alias");
     assert!(has("secondary-shift-p", CommandId::OpenCommands));
     assert!(has("secondary-/", CommandId::ShowShortcuts));
-    assert!(has("secondary-b", CommandId::ToggleSidebar));
+    assert!(has("secondary-\\", CommandId::ToggleSidebar), "U-27: Ctrl+B is Bold");
 }
 
 #[test]
@@ -66,30 +66,14 @@ fn format_chords_are_bound_in_text_fields() {
     assert!(SHORTCUTS.iter().filter(|s| matches!(s.target, ShortcutTarget::Format(_))).all(|s| s.scope == KeyScope::Input));
 }
 
-/// Ctrl/Cmd+B is also the shell's "toggle sidebar". In a text field the format binding is
-/// deeper, so it is tried first; the shell's stays next in line (a field that does not
-/// handle formatting lets it through). With no field focused only the shell's matches.
-/// The toolkit registers its own bindings first, as here; none of them uses these chords.
+/// Ctrl/Cmd+B is Bold only (U-27): the sidebar moved to Ctrl+\, so a field without bold never
+/// folds the sidebar, and no other format chord is taken by the shell.
 #[test]
 fn format_chords_do_not_clash_with_the_shell_keymap() {
-    use crate::ui::features::composer::FormatBold;
-    use gpui_kit::{KeyBinding, KeyContext, Keymap};
-    let keys = chord_for(ShortcutTarget::Format(crate::domain::post::format::FormatMark::Bold)).expect("bold chord");
-    assert_eq!(Some(keys), shortcut_for(CommandId::ToggleSidebar), "the chords overlap on purpose");
-    assert_eq!(keys, "secondary-b");
-    let keys = if cfg!(target_os = "macos") { "cmd-b" } else { "ctrl-b" };
-    let shell = KeyBinding::new(keys, RunCommand(CommandId::ToggleSidebar), Some(SHELL_KEY_CONTEXT));
-    let field = KeyBinding::new(keys, FormatBold, Some(context_of(KeyScope::Input)));
-    let keymap = Keymap::new(vec![shell, field]);
-    let chord = [Keystroke::parse(keys).expect("chord")];
-    let context = |name: &str| KeyContext::parse(name).expect("context");
-    let (in_field, _) = keymap.bindings_for_input(&chord, &[context(SHELL_KEY_CONTEXT), context("Input")]);
-    assert!(in_field[0].action().partial_eq(&FormatBold), "a focused field formats first");
-    assert!(in_field.iter().any(|b| b.action().partial_eq(&RunCommand(CommandId::ToggleSidebar))), "the shell binding stays next");
-    let (no_field, _) = keymap.bindings_for_input(&chord, &[context(SHELL_KEY_CONTEXT)]);
-    assert_eq!(no_field.len(), 1);
-    assert!(no_field[0].action().partial_eq(&RunCommand(CommandId::ToggleSidebar)));
-    for mark_keys in ["secondary-i", "secondary-u", "secondary-e", "secondary-shift-s"] {
+    let bold = chord_for(ShortcutTarget::Format(crate::domain::post::format::FormatMark::Bold)).expect("bold chord");
+    assert_eq!(bold, "secondary-b");
+    assert_eq!(shortcut_for(CommandId::ToggleSidebar), Some("secondary-\\"));
+    for mark_keys in ["secondary-b", "secondary-i", "secondary-u", "secondary-e", "secondary-shift-s"] {
         assert!(!SHORTCUTS.iter().any(|s| s.keys == mark_keys && s.scope == KeyScope::Shell), "{mark_keys} is free in the shell");
     }
 }

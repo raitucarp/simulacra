@@ -9,6 +9,7 @@ mod image_ideas;
 mod conjure; // agent from a description
 mod import;
 mod knowledge; // sb F2: the Library / Saved switch
+mod layers; // U-27: the floating layers, and focus back to what opened one
 mod media;
 mod overlays;
 mod post_actions;
@@ -53,22 +54,7 @@ impl Render for AppView {
             .child(self.title_bar(&bind, cx))
             // Fully Resizable Multi-Column Layout Container
             .child(div().w_full().flex_1().min_h_0().overflow_hidden().child(columns))
-            .children(self.right_drawer(&bind, class))
-            .children(self.settings_modal(&bind, class, cx))
-            .children(self.workspace_popover(&bind)).children(self.workspace_rename(&bind))
-            .children(self.composer_modal_view(cx)).children(self.text_studio_panel(&bind, cx)) // the Text studio docks right, over the editor too
-            .children(self.welcome_overlay(&bind))
-            .children(self.indexing_indicator(&bind)).children(self.job_pills()) // U-12, U-10
-            .children(self.similar_sheet(&bind))
-            .children(self.post_actions_sheet(&bind)).children(self.atomic_sheet_overlay(&bind)).children(self.image_ideas_sheet(&bind)).children(self.conjure_sheet(&bind))
-            .children(self.palette.palette.clone())
-            .children(self.shortcut_sheet(&bind))
-            .children(self.import_sheet(&bind, cx))
-            .children(self.capture_box(&bind)).children(self.paste_chip(&bind)) // U-08: a paste waits for Save or Dismiss
-            .children(self.learn_sheet(cx))
-            .children(self.drop_hint(cx))
-            .children(self.lightbox(&bind)).children(self.data_overlay(&bind)).children(self.unlock_overlay(&bind)) // sb F2; X4
-            .children(self.celebration_layer(cx)); // WS4
+            .children(self.layers(&bind, class, window, cx)); // sheets, drawers, dialogs and pills over the columns (U-27: in layers)
         div().dev_id(crate::ui::dev_ids::SHELL).size_full().child(shell) // WS1
     }
 }

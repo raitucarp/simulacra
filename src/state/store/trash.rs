@@ -15,7 +15,7 @@ fn missing(id: &str) -> AppError {
 impl AppState {
     /// The active network's Trash, newest first.
     pub fn trash_items(&self) -> impl Iterator<Item = &TrashItem> {
-        self.trash.iter().filter(|item| item.network_id == self.active_network_id)
+        self.trash.iter().filter(|item| item.network_id == self.active_network_id || item.is_bundle())
     }
 
     /// Moves post `id` to the Trash at `now`, with its instant reposts and its reactions; the
@@ -58,6 +58,7 @@ impl AppState {
         match &item.payload {
             TrashPayload::Post { posts, reactions } => self.put_posts_back(posts, reactions)?,
             TrashPayload::Document { document } => self.put_document_back(document)?,
+            TrashPayload::Network { bundle } | TrashPayload::Examples { bundle } => return self.put_bundle_back(&item.id, bundle).map(|()| item.clone()),
         }
         if let Some(ref db) = self.db {
             db.delete_trash_item(id)?;
@@ -87,11 +88,10 @@ impl AppState {
             match &item.payload {
                 TrashPayload::Post { posts, .. } => db.purge_posts_traces(posts.iter().map(|post| post.id.clone()).collect())?,
                 TrashPayload::Document { document } => db.purge_document_traces(&document.id)?,
+                TrashPayload::Network { bundle } | TrashPayload::Examples { bundle } => db.purge_bundle(&item.id, bundle.clone())?,
             }
         }
-        if let TrashPayload::Document { document } = &item.payload {
-            self.forget_import_original(&document.record.provenance.original);
-        }
+        self.forget_what_was_kept(item);
         self.trash.retain(|kept| kept.id != item.id);
         Ok(())
     }
@@ -122,6 +122,7 @@ impl AppState {
         match &item.payload {
             TrashPayload::Post { posts, .. } => posts.first().is_some_and(|post| self.get_post(&post.id).is_some()),
             TrashPayload::Document { document } => self.documents.iter().any(|doc| doc.id == document.id),
+            TrashPayload::Network { bundle } | TrashPayload::Examples { bundle } => self.bundle_is_live(bundle),
         }
     }
 }

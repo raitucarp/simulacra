@@ -31,7 +31,7 @@ impl AppView {
     }
 
     /// Reads again what the views keep beside the store, and follows a theme that changed.
-    fn reload_vault_copies(&mut self, cx: &mut Context<Self>) {
+    pub(in crate::ui::features::shell) fn reload_vault_copies(&mut self, cx: &mut Context<Self>) {
         if self.theme != self.state.theme_tokens {
             self.theme = self.state.theme_tokens.clone();
             crate::theme::sync_kit_theme(&self.theme, cx);

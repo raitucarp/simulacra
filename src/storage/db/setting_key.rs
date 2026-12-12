@@ -121,4 +121,6 @@ setting_keys! {
     CodeRuntimes => "code.runtimes",
     /// JSON of the title bar's workspaces and what each remembers (`ui::features::workspaces`).
     Workspaces => "ui.workspaces",
+    /// JSON map of network id to when it was last opened (Manage networks).
+    NetworksLastUsed => "networks.last_used",
 }

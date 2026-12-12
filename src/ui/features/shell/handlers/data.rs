@@ -39,7 +39,7 @@ impl AppView {
             E::Series(event) => self.on_series_event(event, window, cx), E::Rule(post, rule) => self.rule_for_post(post, rule, window, cx), E::RulesOn(post, on) => self.rules_on_post(&post, on, window, cx), E::PlaceOnCanvas(post, canvas) => self.place_on_canvas(&post, canvas, window, cx), // N10; if-then posts; research canvases
             E::Frame(event) => self.on_frame_event(event, window, cx), E::Publication(event) => self.on_post_publish(event, window, cx), E::TextStudio(event) => self.on_studio_event(event, window, cx), E::Property(event) => self.on_property_event(event, window, cx), E::Versions(event) => self.on_versions_menu(event, window, cx), E::OpenInAlchemy(post) => self.new_alchemy(None, Some(post), window, cx), E::AskAgain(post) => self.ask_again(&post, window, cx), // frames; publications; the Text studio; post properties; immutable posts; alchemy; U-17
             E::Voice(event) => self.on_voice_event(event, window, cx), E::Ink(event) => self.on_ink_event(event, window, cx), E::Correction(event) => self.on_correction_event(event, window, cx), E::Check(event) => self.on_check_event(event, window, cx), E::Distill(event) => self.on_distill_event(event, cx), E::Thought(event) => self.on_thought_event(event, window, cx), // N11–N20
-            E::OpenScheduled | E::EditScheduled(_) | E::PublishScheduledNow(_) | E::CancelScheduled(_) | E::CloseScheduled => self.on_scheduled_event(event, window, cx), E::Trash(event) => self.on_trash_event(event, window, cx), // U-09
+            E::OpenScheduled | E::EditScheduled(_) | E::PublishScheduledNow(_) | E::CancelScheduled(_) | E::CloseScheduled => self.on_scheduled_event(event, window, cx), E::Trash(event) => self.on_trash_event(event, window, cx), E::Networks(event) => self.on_networks_event(event, window, cx), // U-09; U-59
             _ => self.on_saved_event(event, window, cx),
         }
         self.hand_keyboard_to_sheet(was_open, window, cx);
@@ -47,7 +47,7 @@ impl AppView {
     }
 
     fn data_sheet_open(&self) -> bool {
-        self.data.history.is_some() || self.data.export.is_some() || self.data.snapshot.is_some() || self.data.restore.is_some() || self.data.scheduled_open || self.data.trash_open || self.data.legend_open || self.data.review.is_some() || self.data.margin.is_some() || self.data.ideas.any_open() || self.frames.gallery.is_some()
+        self.data.history.is_some() || self.data.export.is_some() || self.data.snapshot.is_some() || self.data.restore.is_some() || self.data.scheduled_open || self.data.trash_open || self.data.networks.is_some() || self.data.legend_open || self.data.review.is_some() || self.data.margin.is_some() || self.data.ideas.any_open() || self.frames.gallery.is_some()
     }
 
     /// A sheet that just opened takes the keyboard (unless one of its fields already did), so

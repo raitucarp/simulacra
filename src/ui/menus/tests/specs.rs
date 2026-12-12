@@ -91,9 +91,9 @@ fn the_language_and_network_menus_tick_the_current_choice() {
     assert!(spec.scrollable, "the language list scrolls on a short window");
     let networks = vec![Network::new("n1", "Stoa", "stoa", ""), Network::new("n2", "Vienna Circle", "vienna", "")];
     let (pick, create): (crate::ui::features::popovers::workspace::SelectNetworkCallback, crate::ui::features::popovers::workspace::CreateNetworkCallback) = (Rc::new(|_, _, _| {}), Rc::new(|_, _| {}));
-    let spec = network_menu_spec(&networks, Some(&networks[1].id), px(260.0), &pick, &create);
+    let spec = network_menu_spec(&networks, Some(&networks[1].id), px(260.0), &pick, &create, &create);
     assert_tidy("Network", &spec);
     let ticked: Vec<_> = spec.items().into_iter().filter(|(_, item)| item.checked == Some(true)).map(|(path, _)| path.join(" › ")).collect();
     assert_eq!(ticked, vec!["Vienna Circle".to_string()]);
-    assert!(spec.reaches("network.create"));
+    assert!(spec.reaches("network.create") && spec.reaches("network.manage"));
 }

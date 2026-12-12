@@ -40,6 +40,7 @@ impl AppState {
             if let Some(ref db) = self.db {
                 let _ = db.set_setting(SettingKey::ActiveNetwork, network_id.as_str());
             }
+            self.note_network_use(network_id, crate::time::now());
             Ok(())
         } else {
             Err(AppError::NetworkNotFound(network_id.to_string()))

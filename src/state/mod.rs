@@ -14,7 +14,7 @@ pub mod unlocked; // X4: the session's unlocked posts
 
 pub use store::{
     AlchemyLibrary, AppState, NavigationTab, NetworkNameError, PostEdit, ThreadAnchor, ThreadDraft, WikilinkTarget,
-    MAX_NETWORK_NAME_CHARS,
+    MAX_NETWORK_NAME_CHARS, ExamplePlan, MoveChoice, MoveReport, NetworkOverview, NetworkRefusal, ThreadChoice, MAX_NETWORK_DESCRIPTION_CHARS,
 };
 pub use threads::{
     build_conversation, feed_entries, feed_position, group_conversations, ranked_feed_entries, ranked_feed_position,

@@ -14,7 +14,7 @@ mod consts;
 mod construct;
 mod compose_sources; // the composer suggestion popover
 mod credential_state;
-mod data_host; // sb F2
+mod data_host; mod networks_host; // sb F2; U-59: Manage networks
 mod docs_host; // WS6
 mod idea_host; mod thought_host; mod property_host; // N6–N10, N16–N20, post properties
 mod lock_host; // X4

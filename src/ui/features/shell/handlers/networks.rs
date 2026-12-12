@@ -14,7 +14,7 @@ use std::rc::Rc;
 struct CreateNetworkNotice;
 
 /// Localized explanation of a rejected network name.
-fn network_name_message(err: &NetworkNameError) -> String {
+pub(super) fn network_name_message(err: &NetworkNameError) -> String {
     match err {
         NetworkNameError::Empty => t!("workspace.error_empty"),
         NetworkNameError::TooLong => t!("workspace.error_too_long", max = MAX_NETWORK_NAME_CHARS),

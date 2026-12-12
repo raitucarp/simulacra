@@ -33,14 +33,16 @@ pub enum SettingsCommand {
     OpenDevApiExplorer,
     /// WS4: forgets all Journey progress (Settings › Journey).
     ResetJourney,
+    /// U-59: opens Manage networks (rename, move content, merge, delete).
+    ManageNetworks,
 }
 
 impl SettingsCommand {
     /// Every command.
-    pub const ALL: [SettingsCommand; 17] = [
+    pub const ALL: [SettingsCommand; 18] = [
         Self::ReplayWelcome, Self::ShowGuides, Self::ReindexEmbeddings, Self::CancelReindex, Self::OpenDatabaseFolder, Self::OpenMediaFolder,
         Self::Backup, Self::Export, Self::ClearCaches, Self::OpenKeymap, Self::ResetAll, Self::EncryptedSnapshot, Self::RestoreSnapshot,
-        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer, Self::ResetJourney,
+        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer, Self::ResetJourney, Self::ManageNetworks,
     ];
 
     /// Stable command id.
@@ -63,6 +65,7 @@ impl SettingsCommand {
             Self::RegenerateDevApiToken => "devapi.regenerate_token",
             Self::OpenDevApiExplorer => "devapi.open_explorer",
             Self::ResetJourney => "journey.reset",
+            Self::ManageNetworks => "networks.manage",
         }
     }
 

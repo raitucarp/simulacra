@@ -50,7 +50,7 @@ command_ids! {
     NewAgent => "new_agent", NewAgentFromDescription => "new_agent_from_description", // the second: a prompt becomes a previewed agent or panel
     CreateNetwork => "create_network",
     /// Identity and network.
-    SwitchNetwork => "switch_network",
+    SwitchNetwork => "switch_network", ManageNetworks => "manage_networks", // the second: rename, move content, merge, delete (U-59)
     SwitchPersona => "switch_persona",
     /// Pins or unpins the thread open in the inspector.
     PinThread => "pin_thread",

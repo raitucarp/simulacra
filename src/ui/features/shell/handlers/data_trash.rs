@@ -4,6 +4,7 @@
 
 use super::super::view::AppView;
 use crate::domain::preferences::ToastKind;
+use crate::domain::trash::TrashKind;
 use crate::ui::features::data::{render_trash_sheet, tr, DataAction, DataEvent, TrashEvent, TrashRow};
 use crate::ui::feedback::{failure, undo_toast, ToastLink, UndoToast};
 use gpui_kit::component::notification::Notification;
@@ -34,8 +35,12 @@ impl AppView {
                 if item.is_post() {
                     self.unretire_items_of(&item.id, cx);
                 }
-                self.after_trash_change(cx);
-                self.toast(ToastKind::Confirmation, Notification::success(t!("data.trash.restored", title = item.title).to_string()), window, cx);
+                match item.is_bundle() {
+                    true => self.after_network_change(window, cx),
+                    false => self.after_trash_change(cx),
+                }
+                let title = if item.kind() == TrashKind::Examples { tr("networks.examples_item") } else { item.title.clone() };
+                self.toast(ToastKind::Confirmation, Notification::success(t!("data.trash.restored", title = title).to_string()), window, cx);
             }
             Err(err) => failure(t!("data.trash.failed", reason = err.to_string()).to_string(), window, cx),
         }
@@ -68,11 +73,14 @@ impl AppView {
     /// The active network's Trash as the sheet lists it.
     fn trash_rows(&self) -> Vec<TrashRow> {
         let now = crate::time::now();
-        self.state.trash_items().map(|item| TrashRow { id: item.id.clone(), title: item.title.clone(), is_post: item.is_post(), deleted_at: item.deleted_at, days_left: item.days_left(now) }).collect()
+        self.state.trash_items().map(|item| TrashRow { id: item.id.clone(), title: item.title.clone(), kind: item.kind(), deleted_at: item.deleted_at, days_left: item.days_left(now) }).collect()
     }
 
     /// The Trash sheet when it is open, else the idea sheets (N6–N10).
     pub(in crate::ui::features::shell) fn trash_or_idea_overlay(&self, on_event: DataAction) -> Option<(Stateful<Div>, DataEvent)> {
+        if let Some(found) = self.networks_overlay(on_event.clone()) {
+            return Some(found); // U-59: Manage networks
+        }
         if !self.data.trash_open {
             return self.idea_overlay(on_event);
         }

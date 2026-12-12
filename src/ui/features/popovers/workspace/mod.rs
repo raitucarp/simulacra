@@ -1,5 +1,5 @@
 //! The network switcher's menu (M1): every network with its documents and agents, the
-//! active one ticked, then "Create network". It is a kit popup menu (arrow keys, Enter,
+//! active one ticked, then "Create network" and "Manage networks…" (rename, move, merge, delete). It is a kit popup menu (arrow keys, Enter,
 //! Escape, scrolling) the shell opens from the switcher or the "Switch network" command.
 
 mod consts;
@@ -22,7 +22,7 @@ fn docs_and_agents_caption(network: &Network) -> String {
 }
 
 /// The network menu, `active` ticked, at least `width` wide.
-pub fn network_menu_spec(networks: &[Network], active: Option<&NetworkId>, width: Pixels, on_select: &SelectNetworkCallback, on_create: &CreateNetworkCallback) -> MenuSpec {
+pub fn network_menu_spec(networks: &[Network], active: Option<&NetworkId>, width: Pixels, on_select: &SelectNetworkCallback, on_create: &CreateNetworkCallback, on_manage: &CreateNetworkCallback) -> MenuSpec {
     let items = networks.iter().map(|network| {
         let (on_select, id) = (on_select.clone(), network.id.clone());
         MenuItem::new("network.select", MenuText::plain(network.name.clone()))
@@ -32,5 +32,7 @@ pub fn network_menu_spec(networks: &[Network], active: Option<&NetworkId>, width
     });
     let on_create = on_create.clone();
     let create = MenuItem::new("network.create", MenuText::key("workspace.create_network")).icon(LucideIcon::Plus).on_click(move |window, cx| on_create(window, cx));
-    MenuSpec::new().section(MenuSection::labelled("workspace.switch_network").entries(items)).section(MenuSection::new().entry(create)).min_width(width).scrollable()
+    let on_manage = on_manage.clone();
+    let manage = MenuItem::new("network.manage", MenuText::key("workspace.manage_networks")).icon(LucideIcon::Network).on_click(move |window, cx| on_manage(window, cx));
+    MenuSpec::new().section(MenuSection::labelled("workspace.switch_network").entries(items)).section(MenuSection::new().entry(create).entry(manage)).min_width(width).scrollable()
 }

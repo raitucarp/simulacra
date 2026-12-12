@@ -20,6 +20,7 @@ mod rules; // if-then posts
 mod review;
 mod thinking;
 mod trash; // U-09
+mod networks; // Manage networks
 #[cfg(test)]
 mod tests;
 

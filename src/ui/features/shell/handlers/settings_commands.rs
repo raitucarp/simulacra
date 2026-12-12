@@ -7,12 +7,7 @@ use crate::ui::features::settings::SettingsCommand;
 use gpui_kit::component::notification::Notification;
 use gpui_kit::*;
 use rust_i18n::t;
-use std::path::{Path, PathBuf};
-
-/// Folder of the vault backups, next to the database.
-const BACKUP_DIR: &str = "backups";
-/// `simulacra-20261117-210455.db`
-const BACKUP_FILE_FORMAT: &str = "simulacra-%Y%m%d-%H%M%S.db";
+use std::path::PathBuf;
 
 impl AppView {
     /// Runs one settings command.
@@ -48,23 +43,6 @@ impl AppView {
         }
     }
 
-    /// Writes a consistent copy of the vault into `backups/` beside it.
-    fn backup_vault(&self, window: &mut Window, cx: &mut App) {
-        let (Some(db), Some(dir)) = (self.state.db.as_ref(), self.state.vault_dir()) else {
-            crate::ui::feedback::failure(t!("prefs.ui.no_vault").to_string(), window, cx);
-            return;
-        };
-        let path = dir.join(BACKUP_DIR).join(crate::time::local_now().strftime(BACKUP_FILE_FORMAT).to_string());
-        let target = path.clone();
-        let written = std::fs::create_dir_all(dir.join(BACKUP_DIR))
-            .map_err(|err| err.to_string())
-            .and_then(|()| db.read(move |db| db.backup_to(&target)).map_err(|err| err.to_string()));
-        match written {
-            Ok(()) => self.toast(ToastKind::Confirmation, Notification::success(saved_to(&path)), window, cx),
-            Err(reason) => crate::ui::feedback::failure(t!("prefs.ui.backup_failed", reason = reason).to_string(), window, cx),
-        }
-    }
-
     /// Forgets every cached illustration and avatar raster (they are redrawn on demand) and
     /// the link preview cache (sb C3).
     fn clear_caches(&mut self, window: &mut Window, cx: &mut App) {
@@ -88,9 +66,3 @@ impl AppView {
     }
 }
 
-/// "Backup saved in the backups folder: <file>": the file name alone, so the toast breaks at a
-/// space rather than inside a path (Privacy & Data shows where the vault lives).
-fn saved_to(path: &Path) -> String {
-    let file = path.file_name().map_or_else(|| path.display().to_string(), |name| name.to_string_lossy().into_owned());
-    t!("prefs.ui.backup_saved", path = file).to_string()
-}

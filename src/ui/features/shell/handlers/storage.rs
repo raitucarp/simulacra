@@ -12,7 +12,7 @@ struct VaultLoadNotice;
 
 impl AppView {
     /// Shows the startup load failure (if any) once the window is up, then toasts every
-    /// write the vault worker fails to apply.
+    /// write the vault worker fails to apply, taking the change back (U-11).
     pub(crate) fn watch_vault_failures(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.report_load_failure(window, cx);
         let Some(mut failures) = self.state.db.as_ref().and_then(|vault| vault.take_failures()) else {
@@ -20,7 +20,9 @@ impl AppView {
         };
         cx.spawn_in(window, async move |entity, cx| {
             while let Some(err) = failures.recv().await {
-                let shown = entity.update_in(cx, |this, window, cx| this.report_storage_failure(&err, window, cx));
+                // One burst (a batch whose writes all failed) is one rollback and one toast.
+                let burst: Vec<_> = std::iter::once(err).chain(std::iter::from_fn(|| failures.try_recv().ok())).collect();
+                let shown = entity.update_in(cx, |this, window, cx| this.roll_back_failed_writes(&burst, window, cx));
                 if shown.is_err() {
                     break;
                 }

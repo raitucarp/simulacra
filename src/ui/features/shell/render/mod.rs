@@ -58,7 +58,7 @@ impl Render for AppView {
             .children(self.workspace_popover(&bind)).children(self.workspace_rename(&bind))
             .children(self.composer_modal_view(cx)).children(self.text_studio_panel(&bind, cx)) // the Text studio docks right, over the editor too
             .children(self.welcome_overlay(&bind))
-            .children(self.indexing_indicator(&bind))
+            .children(self.indexing_indicator(&bind)).children(self.job_pills()) // U-12, U-10
             .children(self.similar_sheet(&bind))
             .children(self.post_actions_sheet(&bind)).children(self.atomic_sheet_overlay(&bind)).children(self.image_ideas_sheet(&bind)).children(self.conjure_sheet(&bind))
             .children(self.palette.palette.clone())

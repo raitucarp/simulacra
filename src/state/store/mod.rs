@@ -14,7 +14,7 @@ mod alchemy; mod bootstrap; // alchemy: a node editor for text
 mod bulk_posts;
 mod captures;
 mod day_filter;
-mod documents;
+mod documents; mod imports; // U-10: undo an import
 mod guards;
 mod indices;
 mod interactions;
@@ -35,7 +35,7 @@ mod identities;
 mod profile_create;
 mod profiles;
 mod reactions; mod rules; mod frames; mod publications; mod properties; mod canvas; // epic R; if-then posts; frames; publications; post properties; research canvases
-mod reposts;
+mod reposts; mod reload; // U-11: rolled back to the vault after a failed write
 mod revisions; // sb F2
 mod post_versions; mod post_heads; mod text_studio; mod immutable; mod version_marks; mod agent_revisions; mod version_stream; // V3, V4, V9; the Text studio; immutable posts, agents' revisions and the Versions place
 mod scheduled; mod locked; mod locked_edit; mod feelings; // X2: locked threads; X5: editing them; M1: feelings

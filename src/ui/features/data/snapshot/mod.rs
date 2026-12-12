@@ -1,6 +1,6 @@
 //! Encrypted snapshots: the sheet that seals the whole vault with a passphrase (typed twice,
 //! with a strength hint and the plain warning that a lost passphrase cannot be recovered),
-//! and the restore sheet (pick a file, verify it with its passphrase, then confirm).
+//! and the restore sheet (pick a snapshot or a backup, verify it, then confirm).
 
 mod create;
 mod meter;
@@ -47,10 +47,10 @@ impl SnapshotDialog {
 /// Where a restore stands.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum RestoreStep {
-    /// Pick a snapshot file and type its passphrase.
+    /// Pick a snapshot (and type its passphrase) or a backup.
     Choose,
     /// Decrypted and checked; waiting for the user to confirm the swap.
-    Verified { created_at: String, posts: usize, profiles: usize, documents: usize },
+    Verified { created_at: String, posts: usize, profiles: usize, documents: usize, files: usize },
 }
 
 /// The restore sheet's state.
@@ -71,5 +71,10 @@ impl RestoreDialog {
     /// A snapshot file was picked (U-04: closing then asks first).
     pub fn has_input(&self) -> bool {
         self.file.is_some()
+    }
+
+    /// The picked file is a backup from "Back up now" (U-12): it opens without a passphrase.
+    pub fn is_backup(&self) -> bool {
+        self.file.as_ref().and_then(|file| file.extension()).is_some_and(|ext| ext.eq_ignore_ascii_case(crate::storage::archive::BACKUP_EXTENSION))
     }
 }

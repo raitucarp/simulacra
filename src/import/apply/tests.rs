@@ -79,3 +79,54 @@ fn originals_over_the_cap_are_refused_and_paths_are_by_checksum() {
     assert!(original_path(&dir, "ab", Some("../x")).ends_with("ab"));
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// A state on a vault in its own folder, so kept originals are not shared with other tests.
+fn own_vault() -> (AppState, std::path::PathBuf) {
+    let dir = std::env::temp_dir().join(format!("simulacra_undo_import_{}", uuid::Uuid::new_v4().simple()));
+    std::fs::create_dir_all(&dir).expect("folder");
+    (AppState::with_db_path(dir.join("simulacra.db")), dir)
+}
+
+#[test]
+fn an_import_published_in_steps_is_taken_back_whole() {
+    let (mut state, dir) = own_vault();
+    for i in 0..10 {
+        state.submit_post(&format!("earlier thought {i}")).expect("posted");
+    }
+    let (posts_before, docs_before) = (state.posts.len(), state.documents.len());
+    let req = request(fixtures::epub(), "tiny.epub", Granularity::Sentence, AuthorChoice::Yourself, true);
+    let kept = state.keep_requested(&req);
+    let (outcome, posts) = state.stage_import(&req, kept).expect("staged");
+    assert_eq!((outcome.posts, posts.len()), (0, 4), "staging builds the posts without publishing them");
+    assert!(state.posts.len() > 8, "a step of one is indexed post by post");
+    for step in posts.chunks(1) {
+        state.publish_batch(step.to_vec()).expect("a step");
+    }
+    assert_eq!(state.posts[0].content, "Finally, the end.", "steps keep the reading order");
+    assert_eq!(state.index.len(), state.posts.len(), "small steps are indexed post by post");
+    assert!(state.posts.iter().enumerate().all(|(at, post)| state.index.position(post.id.as_str()) == Some(at)));
+    assert!(state.is_imported_document(&outcome.document_id));
+    assert_eq!(state.import_posts_of(&outcome.document_id).len(), 4);
+    assert_eq!(state.undo_import(&outcome.document_id).expect("undone"), 4);
+    assert_eq!((state.posts.len(), state.documents.len()), (posts_before, docs_before));
+    assert!(!outcome.original.expect("kept").is_file(), "the kept original goes too");
+    state.reload_from_vault().expect("reload");
+    assert_eq!((state.posts.len(), state.documents.len()), (posts_before, docs_before), "the vault agrees");
+    assert!(state.undo_import(&outcome.document_id).is_err(), "nothing left to take back");
+    drop(state);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn undoing_one_import_keeps_an_original_another_document_shares() {
+    let (mut state, dir) = own_vault();
+    let first = state.apply_import(request(fixtures::docx(), "same.docx", Granularity::Paragraph, AuthorChoice::Yourself, false)).expect("first");
+    let second = state.apply_import(request(fixtures::docx(), "same.docx", Granularity::Paragraph, AuthorChoice::Yourself, false)).expect("second");
+    let kept = second.original.clone().expect("kept");
+    state.undo_import(&second.document_id).expect("undone");
+    assert!(kept.is_file(), "the first import still keeps it");
+    state.undo_import(&first.document_id).expect("undone");
+    assert!(!kept.is_file(), "the last one to keep it removes it");
+    drop(state);
+    let _ = std::fs::remove_dir_all(dir);
+}

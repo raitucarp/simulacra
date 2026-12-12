@@ -62,7 +62,7 @@ fn snapshot_seals_a_database_copy_and_stages_it_verified() {
     let sealed = std::fs::read(&file).unwrap();
     assert!(!sealed.windows(b"kept in the snapshot".len()).any(|w| w == b"kept in the snapshot"));
     let staged = staged_restore_path(&dir.join("simulacra.db"));
-    let restore = open_snapshot(&file, &passphrase("a long passphrase"), &staged).expect("staged");
+    let restore = open_snapshot(&file, &passphrase("a long passphrase"), &staged, &Default::default()).expect("staged");
     assert_eq!((restore.summary.posts, restore.created_at), (1, 1_795_000_000));
     assert!(staged.exists());
     drop(db);
@@ -77,7 +77,7 @@ fn a_wrong_passphrase_stages_nothing() {
     let file = dir.join("vault.simsnap");
     create_snapshot(&dir.join("copy.db"), &file, &passphrase("right passphrase"), 0).unwrap();
     let staged = dir.join("staged.db");
-    assert_eq!(open_snapshot(&file, &passphrase("wrong passphrase"), &staged), Err(StageFailure::Snapshot(SnapshotError::WrongPassphrase)));
+    assert_eq!(open_snapshot(&file, &passphrase("wrong passphrase"), &staged, &Default::default()), Err(StageFailure::Snapshot(SnapshotError::WrongPassphrase)));
     assert!(!staged.exists());
     drop(db);
     let _ = std::fs::remove_dir_all(dir);
@@ -91,7 +91,7 @@ fn a_sealed_file_that_is_not_a_vault_is_refused_and_unstaged() {
     let file = dir.join("odd.simsnap");
     create_snapshot(&not_a_vault, &file, &passphrase("a long passphrase"), 0).unwrap();
     let staged = dir.join("staged.db");
-    assert!(matches!(open_snapshot(&file, &passphrase("a long passphrase"), &staged), Err(StageFailure::NotAVault(_))));
+    assert!(matches!(open_snapshot(&file, &passphrase("a long passphrase"), &staged, &Default::default()), Err(StageFailure::NotAVault(_))));
     assert!(!staged.exists());
     let _ = std::fs::remove_dir_all(dir);
 }

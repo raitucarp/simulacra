@@ -15,6 +15,7 @@ mod day_filter;
 mod entry_state;
 mod forge;
 mod drafts; // U-02
+mod failed_writes; // U-11
 mod heartbeat;
 mod index;
 mod onboarding;

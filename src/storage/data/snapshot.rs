@@ -1,10 +1,9 @@
-//! Snapshot files: sealing a consistent database copy, and opening a snapshot into a staged
-//! file beside the vault that is verified before anything is replaced.
+//! Snapshot files: sealing a vault archive (the database and its media, U-12) and where a
+//! restore stages and keeps things. Opening one is `stage`.
 
 use super::io_err;
-use crate::domain::data::snapshot::{open, seal, KdfParams, SnapshotError};
+use crate::domain::data::snapshot::{seal, KdfParams, SnapshotError};
 use crate::error::{AppError, Result};
-use crate::storage::db::{verify_database_file, DatabaseSummary};
 use std::path::{Path, PathBuf};
 use zeroize::Zeroizing;
 
@@ -16,7 +15,7 @@ const STAMP_FORMAT: &str = "%Y%m%d-%H%M%S";
 /// Suffix of a snapshot while it is being written.
 const PARTIAL_SUFFIX: &str = ".partial";
 
-fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
+pub(super) fn with_suffix(path: &Path, suffix: &str) -> PathBuf {
     let mut name = path.as_os_str().to_os_string();
     name.push(suffix);
     PathBuf::from(name)
@@ -41,7 +40,7 @@ fn snapshot_error(err: SnapshotError) -> AppError {
     AppError::DatabaseError(err.key().to_string())
 }
 
-/// Seals the database copy at `copy` into `out` with `passphrase`, then deletes the copy.
+/// Seals the vault archive at `copy` into `out` with `passphrase`, then deletes the copy.
 /// Returns the snapshot's size in bytes.
 pub fn create_snapshot(copy: &Path, out: &Path, passphrase: &Zeroizing<String>, created_at: i64) -> Result<u64> {
     let plain = std::fs::read(copy).map(Zeroizing::new);
@@ -55,36 +54,3 @@ pub fn create_snapshot(copy: &Path, out: &Path, passphrase: &Zeroizing<String>, 
     Ok(sealed.len() as u64)
 }
 
-/// A snapshot opened, decrypted and checked, waiting in `path` for the user's go-ahead.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct StagedRestore {
-    pub path: PathBuf,
-    /// When the snapshot was made (Unix seconds, from its authenticated header).
-    pub created_at: i64,
-    pub summary: DatabaseSummary,
-}
-
-/// Why a snapshot could not be staged.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum StageFailure {
-    Snapshot(SnapshotError),
-    File(String),
-    /// It decrypted, but is not a sound Simulacra database.
-    NotAVault(String),
-}
-
-/// Opens the snapshot `file` with `passphrase` into `staged` and verifies the database.
-/// Nothing beside `staged` is touched; a failed check removes it again.
-pub fn open_snapshot(file: &Path, passphrase: &Zeroizing<String>, staged: &Path) -> std::result::Result<StagedRestore, StageFailure> {
-    let bytes = std::fs::read(file).map_err(|err| StageFailure::File(err.to_string()))?;
-    let opened = open(&bytes, passphrase).map_err(StageFailure::Snapshot)?;
-    let _ = std::fs::remove_file(staged);
-    std::fs::write(staged, opened.plaintext.as_slice()).map_err(|err| StageFailure::File(err.to_string()))?;
-    match verify_database_file(staged) {
-        Ok(summary) => Ok(StagedRestore { path: staged.to_path_buf(), created_at: opened.header.created_at, summary }),
-        Err(err) => {
-            let _ = std::fs::remove_file(staged);
-            Err(StageFailure::NotAVault(err.to_string()))
-        }
-    }
-}

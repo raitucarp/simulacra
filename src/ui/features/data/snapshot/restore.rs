@@ -1,4 +1,5 @@
-//! The "Restore snapshot" sheet: choose a file and its passphrase, verify, then confirm.
+//! The "Restore snapshot" sheet: choose a snapshot and its passphrase, or a backup (U-12),
+//! verify every file, then confirm.
 //! Nothing is replaced before the confirmation, and the current vault is kept beside it.
 
 use super::super::events::{DataAction, DataEvent};
@@ -40,18 +41,20 @@ fn choose_body(dialog: &RestoreDialog, on_event: &DataAction, theme: &ThemeToken
         .gap(theme.stack_gap)
         .child(heading(tr("data.restore.file_title"), theme))
         .child(picker)
-        .child(passphrase_field(tr("data.restore.passphrase"), &dialog.passphrase, theme))
+        .children((!dialog.is_backup()).then(|| passphrase_field(tr("data.restore.passphrase"), &dialog.passphrase, theme))) // U-12: a backup has none
         .child(hint(tr("data.restore.verify_hint"), theme))
 }
 
-fn verified_body(created_at: &str, counts: (usize, usize, usize), theme: &ThemeTokens) -> Div {
-    let (posts, profiles, documents) = counts;
+fn verified_body(created_at: &str, counts: (usize, usize, usize, usize), theme: &ThemeTokens) -> Div {
+    let (posts, profiles, documents, files) = counts;
     let summary = t!("data.restore.summary", time = created_at, posts = posts, profiles = profiles, documents = documents).to_string();
+    let media = (files > 0).then(|| notice(LucideIcon::Image, t!("data.restore.summary_media", files = files).to_string(), theme.accent_success, theme));
     div()
         .flex()
         .flex_col()
         .gap(theme.stack_gap)
         .child(notice(LucideIcon::ShieldCheck, summary, theme.accent_success, theme))
+        .children(media)
         .child(notice(LucideIcon::CircleAlert, tr("data.restore.replace_warning"), theme.warning, theme))
 }
 
@@ -71,7 +74,7 @@ fn buttons(dialog: &RestoreDialog, on_event: &DataAction, theme: &ThemeTokens) -
 pub fn render_restore_sheet(dialog: &RestoreDialog, on_event: DataAction, theme: &ThemeTokens) -> Stateful<Div> {
     let step = match &dialog.step {
         RestoreStep::Choose => choose_body(dialog, &on_event, theme),
-        RestoreStep::Verified { created_at, posts, profiles, documents } => verified_body(created_at, (*posts, *profiles, *documents), theme),
+        RestoreStep::Verified { created_at, posts, profiles, documents, files } => verified_body(created_at, (*posts, *profiles, *documents, *files), theme),
     };
     let problem = dialog.problem.clone().map(|text| notice(LucideIcon::CircleAlert, text, theme.accent_danger, theme));
     let body = div().child(hint(tr("data.restore.explain"), theme)).child(step).children(problem);

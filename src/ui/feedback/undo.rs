@@ -75,7 +75,9 @@ fn build(key: usize, toast: UndoToast, hold: Rc<Hold>, focus: FocusHandle) -> No
     let content = move |_: &mut Notification, _: &mut Window, _: &mut Context<Notification>| {
         let pointed = pointed.clone();
         let view = link.clone().map(|link| Button::new(LINK_ID).small().ghost().label(link.label.clone()).on_click(move |_, window, cx| (link.on_click)(window, cx)));
-        div().id(MESSAGE_ID).flex().items_center().text_size(text_size).on_hover(move |hovered, _, _| pointed.pointed.set(*hovered)).child(message.clone()).children(view).into_any_element()
+        // A long message wraps instead of pushing the link out of the toast (U-10: book titles).
+        let text = div().flex_1().min_w_0().child(message.clone());
+        div().id(MESSAGE_ID).flex().items_center().text_size(text_size).on_hover(move |hovered, _, _| pointed.pointed.set(*hovered)).child(text).children(view.map(|view| view.flex_none())).into_any_element()
     };
     Notification::new()
         .with_type(NotificationType::Info)

@@ -58,7 +58,7 @@ mod conjure; // agent from a description
 mod conjure_land;
 mod conjure_run;
 mod conjure_create;
-mod import_flow;
+mod import_flow; mod import_apply; // U-10: imports in the background, with Undo
 mod import_sheet;
 mod insights;
 mod journal;
@@ -129,7 +129,7 @@ pub(super) use spend::{budget_day, SpendResume};
 mod spend_dialog;
 mod spend_agents; // P12: agents spend too
 mod spend_refused;
-mod storage;
+mod storage; mod storage_rollback; mod backup; // U-11: a failed write is taken back; U-12: backups with media
 mod stream;
 mod thinking;
 mod thinking_ai;

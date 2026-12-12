@@ -21,7 +21,7 @@ Press <Shortcut keys="Ctrl+," /> and click **Privacy & Data** in the rail.
 </Step>
 <Step>
 ### Back up now
-In **MAINTENANCE**, click <UiLabel>Back up now</UiLabel>. A message says <UiLabel>Backup saved in the backups folder: simulacra-….db</UiLabel> and names the new file in the `backups` folder beside your vault.
+In **MAINTENANCE**, click <UiLabel>Back up now</UiLabel>. A pill shows its progress while you keep working. Then a message says <UiLabel>Backup saved and checked: …</UiLabel> and names the new `.zip` file in the `backups` folder beside your vault.
 </Step>
 </Steps>
 
@@ -52,9 +52,9 @@ Click <UiLabel>Create snapshot…</UiLabel>, choose your USB stick or cloud fold
 </Step>
 </Steps>
 
-## 3. Take your media along
+## 3. Your media goes along
 
-The snapshot holds your notes: every post, document, agent, setting, key and journal entry. Images, voice notes and other files live in folders beside it.
+The snapshot holds your notes and your media: every post, document, agent, setting, key and journal entry, and the images, voice notes and other files in the folders beside them. There is nothing to copy by hand. You can still look at those folders:
 
 <Steps>
 <Step>
@@ -62,8 +62,8 @@ The snapshot holds your notes: every post, document, agent, setting, key and jou
 In **Settings › Privacy & Data**, click <UiLabel>Open folder</UiLabel> on the <UiLabel>Database</UiLabel> row.
 </Step>
 <Step>
-### Copy three folders
-Copy `media`, `avatars` and, if you downloaded icon sets, `symbols` next to your snapshot. These are not locked, so put them somewhere you trust.
+### See the three folders
+`media`, `avatars` and, if you downloaded icon sets, `symbols` are sealed into the snapshot with your notes.
 </Step>
 </Steps>
 
@@ -89,13 +89,13 @@ Type the passphrase into <UiLabel>Passphrase of the snapshot</UiLabel> and click
 Click <UiLabel>Restore and restart</UiLabel>. Simulacra keeps the vault it had as `simulacra.db.pre-restore`, swaps in the snapshot and starts again.
 </Step>
 <Step>
-### Put the media back
-Quit Simulacra, open the vault folder (see [Data and files](/docs/reference/data-and-files)) and copy your `media`, `avatars` and `symbols` folders into it. Start Simulacra.
+### Your media is back
+The `media`, `avatars` and `symbols` folders come back with the snapshot. The ones you had are kept beside them with `.pre-restore` at the end of their names.
 </Step>
 </Steps>
 
 <Callout type="info" title="On another computer">
-Posts refer to their attached images by full path. If the vault folder's path is different on the new computer (another user name, another system), some attached images may not be found even after you copy `media` back.
+Posts refer to their attached images by full path. If the vault folder's path is different on the new computer (another user name, another system), some attached images may not be found even though `media` came back.
 </Callout>
 
 ## 5. Check, or undo
@@ -106,7 +106,7 @@ Posts refer to their attached images by full path. If the vault folder's path is
 ## What you learned
 
 - <UiLabel>Back up now</UiLabel> makes a quick local copy. An encrypted snapshot makes a portable, sealed one.
-- A snapshot holds your notes only, so keep the media folders with it.
+- A snapshot holds your notes and your media folders together.
 - A restore is checked first, keeps your previous vault, and restarts the app.
 
 <NextSteps>

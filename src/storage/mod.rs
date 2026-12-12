@@ -1,5 +1,6 @@
 //! Storage and local database persistence module.
 
+pub mod archive; // U-12: backups and snapshots with the media
 pub mod avatars;
 pub mod data; // sb F2: export zip and snapshot files
 pub mod db;

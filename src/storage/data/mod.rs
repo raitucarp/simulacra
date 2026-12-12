@@ -3,9 +3,11 @@
 
 mod bundle;
 mod snapshot;
+mod stage; // U-12: snapshots and backups staged with their media
 
 pub use bundle::{write_bundle, BundleReport};
-pub use snapshot::{create_snapshot, open_snapshot, pre_restore_path, staged_restore_path, StageFailure, StagedRestore};
+pub use snapshot::{create_snapshot, pre_restore_path, staged_restore_path};
+pub use stage::{open_backup, open_snapshot, StageFailure, StagedRestore};
 
 use crate::error::AppError;
 

@@ -3,17 +3,13 @@
 
 use super::super::import_state::ImportUi;
 use super::super::view::AppView;
-use super::import_flow::{report_timing, CREATOR_SEPARATOR};
-use crate::domain::preferences::{PostIdentity, ToastKind};
+use super::import_flow::CREATOR_SEPARATOR;
+use crate::domain::preferences::PostIdentity;
 use crate::import::apply::{vault_entry, ImportRequest, OriginalFile};
 use crate::import::plan::AuthorChoice;
 use crate::import::{DocumentMetadata, Granularity, LoadedFile};
-use crate::state::{FeedTab, NavigationTab};
 use crate::ui::features::import::ImportSession;
-use gpui_kit::component::notification::Notification;
 use gpui_kit::*;
-use rust_i18n::t;
-use std::time::Instant;
 
 /// `Some(text)` unless blank.
 fn filled(text: String) -> Option<String> {
@@ -70,31 +66,13 @@ impl AppView {
         }
     }
 
-    /// Applies the sheet: the vault document, the kept original and (when asked) the posts.
+    /// Applies the sheet in the background (U-10): the vault document, the kept original and
+    /// (when asked) the posts. The sheet closes at once and the next queued file opens.
     pub(crate) fn apply_import_sheet(&mut self, create_posts: bool, window: &mut Window, cx: &mut Context<Self>) {
         let Some(session) = self.import.session.clone() else { return };
         let Some(file) = session.loaded.clone() else { return };
         let request = self.import_request(&session, &file, create_posts, cx);
-        let started = Instant::now();
-        let outcome = self.state.apply_import(request);
-        report_timing("apply", started);
-        match outcome {
-            Ok(done) => {
-                let message = match done.posts {
-                    0 => t!("import.done_vault", title = done.title),
-                    posts => t!("import.done_posts", title = done.title, posts = posts),
-                };
-                self.toast(ToastKind::Confirmation, Notification::success(message.to_string()), window, cx);
-                if let Some(reason) = done.original_error {
-                    crate::ui::feedback::alert(Notification::warning(t!("import.original_not_kept", reason = reason).to_string()), window, cx);
-                }
-                if done.posts > 0 {
-                    self.feed.feed_tab = FeedTab::ForYou;
-                    self.select_nav(NavigationTab::Timeline, window, cx);
-                }
-            }
-            Err(err) => crate::ui::feedback::failure(t!("import.apply_failed", reason = err.to_string()).to_string(), window, cx),
-        }
         self.close_import(window, cx);
+        self.run_import(request, window, cx);
     }
 }

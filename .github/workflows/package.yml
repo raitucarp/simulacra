@@ -68,6 +68,8 @@ jobs:
         uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2.90.12
         with:
           tool: cargo-packager@0.11.8
+          # The Windows runner has no unzip, which cargo-binstall needs, so build the tool from source there.
+          fallback: ${{ runner.os == 'Windows' && 'cargo-install' || 'cargo-binstall' }}
 
       - name: Build installers
         env:

@@ -72,7 +72,7 @@ impl Post {
             author_id: author.into(),
             content: trimmed.to_string(),
             created_at: crate::time::now(),
-            likes: 0, is_liked: false, replies_count: 0,
+            likes: 0, replies_count: 0,
             mentions,
             linked_posts,
             reply_to_id,
@@ -80,7 +80,7 @@ impl Post {
             repost_id,
             link_url: clean_link,
             image_path: clean_image,
-            reposts_count: 0, is_reposted: false,
+            reposts_count: 0,
             extras: Default::default(), kind: Default::default(), lifecycle: Default::default(),
         })
     }

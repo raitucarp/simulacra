@@ -75,16 +75,16 @@ impl Vault {
         self.write(move |db| db.save_trending(&topic))
     }
 
-    /// Queues the like counter and flag of `post_id`.
-    pub fn update_post_like(&self, post_id: &PostId, likes: usize, is_liked: bool) -> Result<()> {
+    /// Queues the like counter of `post_id`.
+    pub fn update_post_like(&self, post_id: &PostId, likes: usize) -> Result<()> {
         let id = post_id.clone();
-        self.write(move |db| db.update_post_like(&id, likes, is_liked))
+        self.write(move |db| db.update_post_like(&id, likes))
     }
 
-    /// Queues the repost counter and flag of `post_id`.
-    pub fn update_post_repost(&self, post_id: &PostId, count: usize, is_reposted: bool) -> Result<()> {
+    /// Queues the repost counter of `post_id`.
+    pub fn update_post_repost(&self, post_id: &PostId, count: usize) -> Result<()> {
         let id = post_id.clone();
-        self.write(move |db| db.update_post_repost(&id, count, is_reposted))
+        self.write(move |db| db.update_post_repost(&id, count))
     }
 
     /// Queues the reply counter of `post_id`.

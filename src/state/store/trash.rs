@@ -27,7 +27,7 @@ impl AppState {
         }
         let reposts = self.posts.iter().filter(|p| p.repost_id.as_ref() == Some(id) && p.content.is_empty()).cloned();
         let posts: Vec<Post> = std::iter::once(post).chain(reposts).collect();
-        let reactions = self.reactions.rows().filter(|row| &row.post_id == id).cloned().collect();
+        let reactions = self.reactions.all_rows().filter(|row| &row.post_id == id).cloned().collect(); // with its likes (U-60)
         let item = TrashItem::post(posts, reactions, now).ok_or_else(|| missing(id.as_str()))?;
         self.keep_in_trash(item)?; // first: the Trash holds it before it goes
         let deleted = self.delete_post(id);

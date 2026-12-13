@@ -16,8 +16,13 @@ pub struct TourStep {
 
 /// Key of the "Connect a model" step, which also shows the model, the test and the switch.
 pub const CONNECT_STEP: &str = "connect";
+/// Key of the "What should we call you?" step (U-59), with the name and handle fields.
+pub const NAME_STEP: &str = "name";
 
-/// The tour, in order.
+/// The name step, offered second while the user still has the example name.
+const NAME: TourStep = TourStep { key: NAME_STEP, art: GuideArt::Settings("general") };
+
+/// The tour, in order, without the name step.
 pub const TOUR: [TourStep; 7] = [
     TourStep { key: "welcome", art: GuideArt::Owl(GuidePose::Cheer) },
     TourStep { key: "write", art: GuideArt::Guide(GuideKey::Compose) },
@@ -43,7 +48,22 @@ impl TourStep {
     }
 }
 
-/// The step `offset` places from `step`, kept within the tour.
-pub fn step_after(step: usize, offset: isize) -> usize {
-    step.saturating_add_signed(offset).min(TOUR.len() - 1)
+/// The tour, with the name step second when `asks_name`.
+pub fn tour(asks_name: bool) -> Vec<TourStep> {
+    let (first, rest) = TOUR.split_at(1);
+    first.iter().chain(asks_name.then_some(&NAME)).chain(rest).copied().collect()
+}
+
+/// The step `offset` places from `step`, kept within a tour of `len` steps.
+pub fn step_after(step: usize, offset: isize, len: usize) -> usize {
+    step.saturating_add_signed(offset).min(len.saturating_sub(1))
+}
+
+/// What the tour shows: its steps (the name step only while it is asked, U-59), the one
+/// showing, and the panels of the steps that have one.
+pub struct TourView {
+    pub step: usize,
+    pub steps: Vec<TourStep>,
+    pub connect: super::ConnectView,
+    pub name: Option<super::NameView>,
 }

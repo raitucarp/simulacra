@@ -41,7 +41,7 @@ pub use consts::{
     MAX_INSPECTOR_REPLIES,
 };
 pub use params::{
-    CycleProfileCallback, DeletePostCallback, FeedDiscovery, FeedOrder, FeedParams, SelectFeedOrderCallback, LikePostCallback, LoadMoreCallback, PostActionCallback, QuotePostCallback, ReplyPostCallback, RepostPostCallback,
+    DeletePostCallback, FeedDiscovery, FeedOrder, FeedParams, SelectFeedOrderCallback, LikePostCallback, LoadMoreCallback, PostActionCallback, QuotePostCallback, ReplyPostCallback, RepostPostCallback,
     SelectFeedTabCallback, SelectPostCallback, ToggleRepliesCallback, LearnPostCallback, LearningPosts,
 };
 pub use render::render_main_feed;

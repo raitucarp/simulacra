@@ -79,6 +79,15 @@ pub fn validate_with(draft: &AgentDraft, existing: &[Profile], credentials: &Cre
     issues
 }
 
+/// U-59: what is wrong with `profile`'s name and handle, checked like a profile edit against
+/// the other profiles in `existing`.
+pub fn identity_issues(profile: &Profile, existing: &[Profile]) -> Vec<ValidationIssue> {
+    let mut issues = Vec::new();
+    name::check(&profile.name, &mut issues);
+    handle::check(profile, existing, &mut issues);
+    issues
+}
+
 /// Whether a draft with these issues may be saved (warnings are allowed).
 pub fn can_save(issues: &[ValidationIssue]) -> bool {
     !issues.iter().any(|issue| issue.severity == Severity::Error)

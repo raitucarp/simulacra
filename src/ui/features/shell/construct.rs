@@ -80,8 +80,12 @@ impl AppView {
         view
     }
 
-    /// Shows the startup screen chosen in Settings › General.
+    /// Shows the startup screen chosen in Settings › General (and gives a tour that opens by
+    /// itself its name step, U-59).
     fn open_startup_screen(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.chrome.is_onboarding_open {
+            self.ask_name_in_tour(window, cx);
+        }
         let screen = self.state.preferences().general.startup_screen;
         let tab = crate::state::NavigationTab::of_startup(screen);
         if tab != self.state.active_tab {

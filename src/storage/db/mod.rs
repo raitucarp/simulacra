@@ -33,7 +33,7 @@ mod posts;
 mod posts_fts; mod revisions_fts; // Q1, Q6
 mod preferences;
 mod profiles;
-mod reactions; mod rules_schema; // R1; if-then posts
+mod reactions; mod rules_schema; mod likes_migration; // R1; if-then posts; U-60: likes per profile
 mod review;
 mod review_migration;
 mod review_schema;

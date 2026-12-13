@@ -2,7 +2,7 @@
 
 use crate::ui::components::keyboard_stop::spoken_excerpt;
 use crate::ui::components::{DevId, KeyboardStop};
-use super::actions::render_action_bar;
+use super::actions::{render_action_bar, ActingMarks};
 use super::checklist::render_post_content;
 use super::consts::POST_ITEM_ID_PREFIX;
 use super::controls::{collect_references, with_post_context_menu, PostCardHandlers};
@@ -119,5 +119,10 @@ fn render_content_column<L: PostLookup>(
             this.child(render_quote_embed(quote_id.as_str(), lookup, handlers.on_open_post.clone(), &handlers.links, theme))
         })
         .children(handlers.reactions.as_ref().and_then(|controls| crate::ui::features::reactions::render_reaction_bar(&controls.post_id, &controls.chips, &controls.on_event, theme)))
-        .child(render_action_bar(effective, lookup.author_of(effective), refs, theme, &handlers))
+        .child(render_action_bar(effective, (lookup.author_of(effective), acting_marks(effective, &lookup)), refs, theme, &handlers))
+}
+
+/// What the acting persona did to `post` (U-60); nothing outside a store.
+fn acting_marks<L: PostLookup>(post: &Post, lookup: &L) -> ActingMarks {
+    lookup.store().map_or_else(ActingMarks::default, |state| ActingMarks { liked: state.is_liked(&post.id), reposted: state.is_reposted(&post.id) })
 }

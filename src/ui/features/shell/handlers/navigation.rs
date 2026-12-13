@@ -79,14 +79,4 @@ impl AppView {
         self.follow_place(NavigationTab::AgentLab, cx);
         self.select_lab_profile(agent_id, window, cx);
     }
-
-    /// Cycles the active persona, following it in the Persona Lab when open.
-    pub(crate) fn switch_persona(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        if let Some(new_id) = self.state.cycle_active_persona() {
-            if self.state.active_tab == NavigationTab::PersonaLab {
-                self.select_lab_profile(new_id, window, cx);
-            }
-            cx.notify();
-        }
-    }
 }

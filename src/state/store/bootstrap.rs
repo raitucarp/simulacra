@@ -76,7 +76,7 @@ impl StoreData {
             .chain(self.library.collections.iter().map(|c| database.save_collection(c)))
             .chain(self.documents.iter().map(|d| database.save_document(d)))
             .chain(self.trending.iter().map(|t| database.save_trending(t)))
-            .chain(self.reactions.rows().map(|r| database.save_reaction(r)));
+            .chain(self.reactions.all_rows().map(|r| database.save_reaction(r)));
         // Collecting first runs every save, even after a failure; the first error is returned.
         let outcomes: Vec<Result<()>> = results.collect();
         outcomes.into_iter().collect()

@@ -12,7 +12,6 @@ use crate::domain::preferences::{
 pub(super) const HELD_BACK: &[F] = &[
     F::General(Gen::NumberFormat), // only Settings' own number readouts used it
     F::Writing(Wrt::AutoSplitThreads),
-    F::Writing(Wrt::DefaultIdentity),
     F::Writing(Wrt::Spellcheck),
     F::Writing(Wrt::WikilinkClick),
     F::Writing(Wrt::HashtagClick),

@@ -126,3 +126,19 @@ fn a_click_claps_once_an_alt_click_takes_one_back_and_a_hold_bursts() {
     assert_eq!(owed(held, 7), 3, "each tick claps only what is still owed");
     assert_eq!(owed(held, 12), 0);
 }
+
+#[test]
+fn each_profile_likes_on_its_own_and_likes_stay_out_of_the_reactions() {
+    let mut book = ReactionBook::default();
+    let liked = book.toggle_like(&post(), &who("me"), at(1));
+    assert!(liked.is_like() && liked.count == 1 && book.liked_by(&post(), &who("me")));
+    assert!(!book.liked_by(&post(), &who("alt")), "another persona has not liked it");
+    book.toggle_like(&post(), &who("alt"), at(2));
+    assert_eq!((book.rows().count(), book.all_rows().count()), (0, 2), "likes are no reactions");
+    let taken = book.toggle_like(&post(), &who("me"), at(3));
+    assert_eq!((taken.count, taken.updated_at), (0, at(3)));
+    assert!(!book.liked_by(&post(), &who("me")) && book.liked_by(&post(), &who("alt")));
+    let reread = ReactionBook::from_rows(book.all_rows().cloned().collect::<Vec<_>>());
+    assert!(reread.liked_by(&post(), &who("alt")) && reread.rows().count() == 0);
+    assert!(book.forget(&post()) && book.all_rows().count() == 0);
+}

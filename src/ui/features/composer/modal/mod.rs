@@ -84,7 +84,7 @@ pub struct ModalCallbacks {
     /// Opens or closes the to-do syntax help card (D1), and folds or unfolds the tint and symbol rows.
     pub on_toggle_todo_help: ModalActionCallback, pub on_toggle_style: ModalActionCallback,
     /// Opens or closes "Lock with password" (X3).
-    pub on_toggle_lock: ModalActionCallback, pub on_text_studio: ModalActionCallback, // the Text studio, while editing
+    pub on_toggle_lock: ModalActionCallback, pub on_text_studio: ModalActionCallback, pub on_pick_persona: crate::ui::features::popovers::persona::PersonaCallback, // the Text studio, while editing; U-60: the identity chip
     /// Opens or closes the feeling bar, picks an emoji and an intensity (M2).
     pub on_toggle_feeling: ModalActionCallback,
     pub on_pick_feeling: super::feeling_bar::EmojiCallback,
@@ -95,7 +95,7 @@ pub struct ModalCallbacks {
 #[derive(IntoElement)]
 pub struct ComposerModalView {
     pub theme: ThemeTokens,
-    pub profile: Option<Profile>,
+    pub profile: Option<Profile>, pub personas: Vec<Profile>, // U-60: who it posts as, and the personas the identity chip offers
     pub mode: ComposerModalMode,
     pub drafts: Vec<DraftEditor>,
     pub link_input: Entity<InputState>,

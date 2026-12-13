@@ -95,6 +95,7 @@ impl AppView {
     /// Pushes the active profile and theme into the isolated composer entities.
     fn sync_composer_view(&self, cx: &mut Context<Self>) {
         let current_profile = self.state.current_profile();
+        let personas = self.state.current_network_personas().into_iter().cloned().collect();
         let current_theme = &self.theme;
         let shorthand = self.state.preferences().writing.symbol_shorthand;
         let limit = crate::import::plan::effective_post_limit(self.state.preferences().writing.post_length_limit);
@@ -106,6 +107,7 @@ impl AppView {
         });
         self.composer_modal.update(cx, |panel, cx| {
             panel.set_profile(current_profile, cx);
+            panel.set_personas(personas, cx); // U-60: the identity chip
             panel.set_theme(current_theme, cx);
             panel.set_shorthand(shorthand, cx); // T5
             panel.set_post_limit(limit, cx); // Settings › Writing › Post length

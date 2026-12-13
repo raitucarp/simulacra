@@ -69,8 +69,8 @@ pub struct Post {
     pub author_id: ProfileId,
     pub content: String,
     pub created_at: Timestamp,
+    /// Likes counted on the post; who liked it is kept per profile (U-60, [`crate::domain::reaction::LIKE`]).
     pub likes: usize,
-    pub is_liked: bool,
     pub replies_count: usize,
     pub mentions: Vec<String>,
     pub linked_posts: Vec<PostId>,
@@ -86,8 +86,6 @@ pub struct Post {
     pub image_path: Option<String>,
     #[serde(default)]
     pub reposts_count: usize,
-    #[serde(default)]
-    pub is_reposted: bool,
     /// Engine metadata (mood, image prompt, tools used, sources); empty for human posts.
     #[serde(default, skip_serializing_if = "PostExtras::is_empty")]
     pub extras: PostExtras,
@@ -100,26 +98,6 @@ pub struct Post {
 }
 
 impl Post {
-    /// Toggles the like state of the post and increments/decrements the counter.
-    pub fn toggle_like(&mut self) {
-        self.is_liked = !self.is_liked;
-        if self.is_liked {
-            self.likes += 1;
-        } else if self.likes > 0 {
-            self.likes -= 1;
-        }
-    }
-
-    /// Toggles the repost state of the post and increments/decrements the counter.
-    pub fn toggle_repost(&mut self) {
-        self.is_reposted = !self.is_reposted;
-        if self.is_reposted {
-            self.reposts_count += 1;
-        } else if self.reposts_count > 0 {
-            self.reposts_count -= 1;
-        }
-    }
-
     /// Whether this thought is an instant repost of another thought.
     #[inline]
     pub fn is_repost(&self) -> bool {

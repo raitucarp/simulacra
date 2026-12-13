@@ -27,9 +27,10 @@ fn liking_an_instant_repost_likes_the_original() {
     let (mut state, original, wrapper) = store_with_repost();
     state.toggle_like(&wrapper);
     let target = state.get_post(&original).expect("Original");
-    assert_eq!((target.likes, target.is_liked), (1, true));
+    assert_eq!((target.likes, state.is_liked(&original)), (1, true));
     let shell = state.get_post(&wrapper).expect("Wrapper");
-    assert_eq!((shell.likes, shell.is_liked), (0, false));
+    assert_eq!(shell.likes, 0);
+    assert!(state.is_liked(&wrapper), "the wrapper shows the original's like");
 }
 
 #[test]
@@ -53,6 +54,6 @@ fn reposting_an_instant_repost_toggles_the_original() {
     let (mut state, original, wrapper) = store_with_repost();
     state.repost(&wrapper).expect("Un-repost through the wrapper");
     let target = state.get_post(&original).expect("Original");
-    assert_eq!((target.reposts_count, target.is_reposted), (0, false));
+    assert_eq!((target.reposts_count, state.is_reposted(&original)), (0, false));
     assert!(state.get_post(&wrapper).is_none());
 }

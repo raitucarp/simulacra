@@ -25,7 +25,6 @@ struct PostSeed {
     author: AuthorSeed,
     content: String,
     likes: usize,
-    is_liked: bool,
     replies_count: usize,
     mentions: Vec<String>,
     linked_posts: Vec<PostId>,
@@ -35,7 +34,6 @@ struct PostSeed {
     link_url: Option<String>,
     image_path: Option<String>,
     reposts_count: usize,
-    is_reposted: bool,
 }
 
 impl PostSeed {
@@ -48,7 +46,6 @@ impl PostSeed {
             content: self.content,
             created_at,
             likes: self.likes,
-            is_liked: self.is_liked,
             replies_count: self.replies_count,
             mentions: self.mentions,
             linked_posts: self.linked_posts,
@@ -58,7 +55,6 @@ impl PostSeed {
             link_url: self.link_url,
             image_path: self.image_path,
             reposts_count: self.reposts_count,
-            is_reposted: self.is_reposted,
             extras: Default::default(),
             kind: Default::default(),
             lifecycle: Default::default(),

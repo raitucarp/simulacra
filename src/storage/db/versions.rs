@@ -12,6 +12,7 @@ use super::posts_fts::POSTS_FTS_VERSION;
 use super::reactions::REACTIONS_VERSION;
 use super::rules_schema::RULES_VERSION;
 use super::trash::TRASH_VERSION;
+use super::likes_migration::LIKES_VERSION;
 use super::revision_chain::REVISION_CHAIN_VERSION;
 use super::revision_heads::REVISION_HEADS_VERSION;
 use super::revisions_fts::REVISIONS_FTS_VERSION;
@@ -29,7 +30,7 @@ pub(super) const CATALOGUE_VERSION: i64 = 2;
 type MigrationStep = fn(&Database) -> Result<()>;
 
 /// Every versioned migration, in ascending version order.
-const MIGRATIONS: [(i64, MigrationStep); 13] = [
+const MIGRATIONS: [(i64, MigrationStep); 14] = [
     (AUTHOR_ID_VERSION, Database::migrate_author_ids),
     (CATALOGUE_VERSION, Database::migrate_catalogue_records),
     (EMBEDDING_MODEL_VERSION, Database::migrate_embedding_model),
@@ -43,6 +44,7 @@ const MIGRATIONS: [(i64, MigrationStep); 13] = [
     (RULES_VERSION, Database::migrate_rules_tables), // if-then posts
     (AI_USAGE_VERSION, Database::migrate_ai_usage), // P12: what was spent
     (TRASH_VERSION, Database::migrate_trash), // U-09: the Trash
+    (LIKES_VERSION, Database::migrate_likes_per_profile), // U-60: likes per profile
 ];
 
 /// The version a fully migrated vault is at.

@@ -49,6 +49,14 @@ impl Database {
         self.conn.execute(UPSERT_REACTION, values).map_err(db_err).map(|_| ())
     }
 
+    /// Saves a like row (U-60) and the post's new like count together, all or nothing.
+    pub fn save_like(&self, like: &Reaction, likes: usize) -> Result<()> {
+        let transaction = self.conn.unchecked_transaction().map_err(db_err)?;
+        self.save_reaction(like)?;
+        self.update_post_like(&like.post_id, likes)?;
+        transaction.commit().map_err(db_err)
+    }
+
     /// Deletes one profile's reaction with `emoji` to `post_id`.
     pub fn delete_reaction(&self, post_id: &PostId, profile_id: &ProfileId, emoji: &str) -> Result<()> {
         self.conn.execute(DELETE_REACTION, params![post_id.as_str(), profile_id.as_str(), emoji]).map_err(db_err).map(|_| ())

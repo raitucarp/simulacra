@@ -55,7 +55,7 @@ fn test_stress_repost_toggle_cycles_and_db_persistence() {
 
             if is_odd {
                 assert_eq!(target.reposts_count, 1, "Cycle {}: reposts_count should be 1", i);
-                assert!(target.is_reposted, "Cycle {}: is_reposted should be true", i);
+                assert!(state.is_reposted(&root_id), "Cycle {}: should be reposted", i);
                 assert_ne!(res, root_id, "Cycle {}: repost should return newly generated post ID", i);
 
                 // Repost thought must exist in state.posts
@@ -63,7 +63,7 @@ fn test_stress_repost_toggle_cycles_and_db_persistence() {
                 assert_eq!(repost_post.repost_id.as_ref(), Some(&root_id));
             } else {
                 assert_eq!(target.reposts_count, 0, "Cycle {}: reposts_count should be 0", i);
-                assert!(!target.is_reposted, "Cycle {}: is_reposted should be false", i);
+                assert!(!state.is_reposted(&root_id), "Cycle {}: should not be reposted", i);
                 assert_eq!(res, root_id, "Cycle {}: unrepost should return target post ID", i);
 
                 // No repost thought referencing root_id should exist
@@ -76,7 +76,7 @@ fn test_stress_repost_toggle_cycles_and_db_persistence() {
         state.repost(&root_id).expect("Final repost must succeed");
         let target = state.posts.iter().find(|p| p.id == root_id).unwrap();
         assert_eq!(target.reposts_count, 1);
-        assert!(target.is_reposted);
+        assert!(state.is_reposted(&root_id));
     }
 
     // Reload from SQLite vault in fresh AppState instance to verify persistence integrity
@@ -89,7 +89,7 @@ fn test_stress_repost_toggle_cycles_and_db_persistence() {
             .expect("Root post must persist in SQLite");
 
         assert_eq!(root_post.reposts_count, 1, "Persisted reposts_count must survive reload");
-        assert!(root_post.is_reposted, "Persisted is_reposted flag must survive reload");
+        assert!(state.is_reposted(&root_post.id), "the persisted repost still counts as this persona's");
 
         let repost_thought = state
             .posts
@@ -117,22 +117,17 @@ fn test_stress_repost_nonexistent_and_multi_post() {
     state.repost(&post_a).unwrap();
     state.repost(&post_b).unwrap();
 
-    let target_a = state.posts.iter().find(|p| p.id == post_a).unwrap();
-    let target_b = state.posts.iter().find(|p| p.id == post_b).unwrap();
-    let target_c = state.posts.iter().find(|p| p.id == post_c).unwrap();
-
-    assert!(target_a.is_reposted);
-    assert!(target_b.is_reposted);
-    assert!(!target_c.is_reposted);
+    assert!(state.is_reposted(&post_a));
+    assert!(state.is_reposted(&post_b));
+    assert!(!state.is_reposted(&post_c));
 
     // Unrepost A
     state.repost(&post_a).unwrap();
 
-    let target_a2 = state.posts.iter().find(|p| p.id == post_a).unwrap();
     let target_b2 = state.posts.iter().find(|p| p.id == post_b).unwrap();
 
-    assert!(!target_a2.is_reposted, "Post A should be unreposted");
-    assert!(target_b2.is_reposted, "Post B must remain reposted");
+    assert!(!state.is_reposted(&post_a), "Post A should be unreposted");
+    assert!(state.is_reposted(&post_b), "Post B must remain reposted");
     assert_eq!(target_b2.reposts_count, 1);
 }
 
@@ -346,7 +341,6 @@ fn test_stress_sqlite_schema_migrations_and_roundtrip() {
         assert_eq!(posts.len(), 3);
         for p in &posts {
             assert_eq!(p.reposts_count, 0);
-            assert!(!p.is_reposted);
             assert_eq!(p.reply_to_id, None);
             assert_eq!(p.quote_id, None);
             assert_eq!(p.repost_id, None);
@@ -371,7 +365,7 @@ fn test_stress_sqlite_schema_migrations_and_roundtrip() {
         db.save_post(&m2_post).expect("save_post must succeed on migrated DB");
 
         // Update repost on legacy post
-        db.update_post_repost(&PostId::new("legacy_1"), 3, true).expect("update repost on legacy post");
+        db.update_post_repost(&PostId::new("legacy_1"), 3).expect("update repost on legacy post");
     }
 
     // 3. Re-open again to verify persistence of both legacy and new M2 records
@@ -382,7 +376,6 @@ fn test_stress_sqlite_schema_migrations_and_roundtrip() {
 
         let legacy1 = posts.iter().find(|p| p.id.as_str() == "legacy_1").unwrap();
         assert_eq!(legacy1.reposts_count, 3);
-        assert!(legacy1.is_reposted);
 
         let m2 = posts.iter().find(|p| p.id.as_str() == "post_m2_migrated").unwrap();
         assert_eq!(m2.link_url.as_deref(), Some("https://spinoza.org"));
@@ -902,7 +895,7 @@ fn test_stress_multi_user_repost_isolation_in_memory_and_raw_sqlite() {
 
         let target_final = state.posts.iter().find(|p| p.id == root_id).unwrap();
         assert_eq!(target_final.reposts_count, 0, "Target reposts_count must reach 0");
-        assert!(!target_final.is_reposted);
+        assert!(!state.is_reposted(&root_id));
 
         // In raw SQLite: zero repost rows
         {

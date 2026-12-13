@@ -10,27 +10,27 @@ use rusqlite::Row;
 pub(super) const SELECT_POSTS: &str = r#"
                 SELECT
                     id, network_id, author_id, content, created_at,
-                    likes, is_liked, replies_count, mentions_json, linked_posts_json,
+                    likes, replies_count, mentions_json, linked_posts_json,
                     reply_to_id, quote_id, repost_id, link_url, image_path,
-                    reposts_count, is_reposted, extras_json,
+                    reposts_count, extras_json,
                     kind, status, publish_at, archive_at, delete_at, kind_json
                 FROM posts
                 ORDER BY created_at DESC
                 "#;
 
 /// Column of `kind`; the lifecycle columns follow it.
-const KIND_COLUMN: usize = 18;
+const KIND_COLUMN: usize = 16;
 /// Column of `kind_json` (after the four lifecycle columns).
 const KIND_JSON_COLUMN: usize = KIND_COLUMN + 5;
 
 /// Maps a `posts` row into a [`Post`], tolerating malformed JSON columns.
 pub(super) fn post_from_row(row: &Row<'_>) -> rusqlite::Result<Post> {
     let created_at_str: String = row.get(4)?;
-    let (likes, is_liked, replies_count): (i64, i64, i64) = (row.get(5)?, row.get(6)?, row.get(7)?);
-    let mentions_json: String = row.get(8)?;
-    let linked_posts_json: String = row.get(9)?;
-    let (reposts_count, is_reposted): (i64, i64) = (row.get(15)?, row.get(16)?);
-    let extras_json: Option<String> = row.get(17)?;
+    let (likes, replies_count): (i64, i64) = (row.get(5)?, row.get(6)?);
+    let mentions_json: String = row.get(7)?;
+    let linked_posts_json: String = row.get(8)?;
+    let reposts_count: i64 = row.get(14)?;
+    let extras_json: Option<String> = row.get(15)?;
     let id = |at: usize| row.get::<_, Option<String>>(at).map(|id| id.map(PostId::new));
 
     Ok(Post {
@@ -40,17 +40,15 @@ pub(super) fn post_from_row(row: &Row<'_>) -> rusqlite::Result<Post> {
         content: row.get(3)?,
         created_at: parse_timestamp(&created_at_str),
         likes: likes as usize,
-        is_liked: is_liked != 0,
         replies_count: replies_count as usize,
         mentions: serde_json::from_str(&mentions_json).unwrap_or_default(),
         linked_posts: serde_json::from_str(&linked_posts_json).unwrap_or_default(),
-        reply_to_id: id(10)?,
-        quote_id: id(11)?,
-        repost_id: id(12)?,
-        link_url: row.get(13)?,
-        image_path: row.get(14)?,
+        reply_to_id: id(9)?,
+        quote_id: id(10)?,
+        repost_id: id(11)?,
+        link_url: row.get(12)?,
+        image_path: row.get(13)?,
         reposts_count: reposts_count as usize,
-        is_reposted: is_reposted != 0,
         extras: extras_json.and_then(|json| serde_json::from_str(&json).ok()).unwrap_or_default(),
         kind: kind_from_row(row)?,
         lifecycle: lifecycle_from_row(row, KIND_COLUMN + 1)?,

@@ -44,10 +44,9 @@ impl AppState {
         let Some(position) = self.post_position(&target) else { return };
         let reposted = &mut self.posts[position];
         reposted.reposts_count += 1;
-        reposted.is_reposted = true;
         let count = reposted.reposts_count;
         if let Some(ref db) = self.db {
-            let _ = db.update_post_repost(&target, count, true);
+            let _ = db.update_post_repost(&target, count);
         }
     }
 

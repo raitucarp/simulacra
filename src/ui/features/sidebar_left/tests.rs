@@ -73,6 +73,7 @@ fn every_place_opens_from_its_menu_with_its_jump_list() {
         on_toggle_pin: Rc::new(|_, _, _| {}),
         on_toggle_section: Rc::new(|_, _, _| {}),
         on_toggle_show_all: Rc::new(|_, _, _| {}),
+        on_persona: Rc::new(|_, _, _| {}),
     };
     let places = [CommandId::GoTimeline, CommandId::GoKnowledge, CommandId::GoAgents, CommandId::GoMindGraph, CommandId::GoReview, CommandId::GoInsights, CommandId::GoJournal, CommandId::GoArena, CommandId::GoTasks, CommandId::GoSearch];
     for open in places {

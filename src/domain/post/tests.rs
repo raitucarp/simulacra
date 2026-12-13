@@ -20,7 +20,6 @@ fn test_valid_post_creation() {
     assert_eq!(post.quote_id, None);
     assert_eq!(post.repost_id, None);
     assert_eq!(post.reposts_count, 0);
-    assert!(!post.is_reposted);
 }
 
 #[test]
@@ -146,23 +145,6 @@ fn test_post_serde_backward_compatibility() {
     assert_eq!(post.link_url, None);
     assert_eq!(post.image_path, None);
     assert_eq!(post.reposts_count, 0);
-    assert!(!post.is_reposted);
-}
-
-#[test]
-fn test_post_toggle_repost() {
-    let author = Profile::new_primary("u1", "Architect", "@arch");
-    let mut post = Post::create("p1", "net1", author, "Test content").unwrap();
-    assert_eq!(post.reposts_count, 0);
-    assert!(!post.is_reposted);
-
-    post.toggle_repost();
-    assert_eq!(post.reposts_count, 1);
-    assert!(post.is_reposted);
-
-    post.toggle_repost();
-    assert_eq!(post.reposts_count, 0);
-    assert!(!post.is_reposted);
 }
 
 #[test]

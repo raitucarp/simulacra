@@ -44,7 +44,7 @@ fn deleting_an_instant_repost_clears_the_target_flag() {
 
     let target = state.get_post(&root_id).expect("target");
     assert_eq!(target.reposts_count, 0);
-    assert!(!target.is_reposted);
+    assert!(!state.is_reposted(&root_id));
 }
 
 #[test]

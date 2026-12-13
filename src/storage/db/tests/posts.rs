@@ -29,11 +29,10 @@ fn test_db_post_attachments_and_repost_persistence() {
     assert_eq!(retrieved.quote_id, Some(PostId::new("p_quoted")));
 
     // Test update_post_repost
-    db.update_post_repost(&retrieved.id, 5, true).expect("update repost");
+    db.update_post_repost(&retrieved.id, 5).expect("update repost");
     let reloaded = db.load_posts().expect("reload posts");
     let reloaded_post = reloaded.iter().find(|p| p.id.as_str() == "p_db_test").unwrap();
     assert_eq!(reloaded_post.reposts_count, 5);
-    assert!(reloaded_post.is_reposted);
 
     // Test update_post_replies_count
     db.update_post_replies_count(&retrieved.id, 9).expect("update replies count");

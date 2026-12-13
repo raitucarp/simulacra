@@ -7,13 +7,13 @@ fn customised() -> Preferences {
     prefs.general.date_format = DateFormat::DayMonthYear;
     prefs.general.default_persona = "user_main".into();
     prefs.appearance.reduced_motion = true;
-    prefs.writing.default_identity = PostIdentity::Pseudonym;
     prefs.ai.daily_token_cap = 100_000;
     prefs.embeddings.model = "gemini-embedding-001".into();
     prefs.images.size = ImageAspect::Landscape;
     prefs.agents.autonomous_posting = true;
     prefs.learning.desired_retention = 85;
     prefs.import.segmentation = ImportSegmentation::Chapter;
+    prefs.import.identity = PostIdentity::Pseudonym;
     prefs.notifications.ai_failures = false;
     prefs.advanced.log_level = LogLevel::Debug;
     prefs.validated()
@@ -33,7 +33,8 @@ fn choices_and_language_use_stable_wire_keys() {
     assert_eq!(json["general"]["language"], "zh-CN");
     assert_eq!(json["general"]["date_format"], "day_month_year");
     assert_eq!(json["general"]["time_format"], "24h");
-    assert_eq!(json["writing"]["default_identity"], "pseudonym");
+    assert_eq!(json["import"]["identity"], "pseudonym");
+    assert!(json["writing"].get("default_identity").is_none(), "U-60: the retired \"Post as\" is never written");
     assert_eq!(json["advanced"]["log_level"], "debug");
 }
 
@@ -75,4 +76,14 @@ fn every_choice_key_parses_back() {
     check::<JourneyClass>();
     check::<CadenceView>();
     check::<Language>();
+}
+
+#[test]
+fn the_retired_post_as_choice_moves_to_post_imports_as() {
+    let writing: WritingPrefs = serde_json::from_str(r#"{"default_identity":"anonymous"}"#).expect("an older row");
+    let prefs = Preferences { writing: writing.clone(), ..Preferences::default() }.validated();
+    assert_eq!(prefs.import.identity, PostIdentity::Anonymous, "U-60: the one place it means something");
+    let chosen = Preferences { writing, import: ImportPrefs { identity: PostIdentity::Pseudonym, ..ImportPrefs::default() }, ..Preferences::default() }.validated();
+    assert_eq!(chosen.import.identity, PostIdentity::Pseudonym, "an import choice of the user's own stays");
+    assert_eq!(prefs.clone().validated(), prefs, "idempotent");
 }

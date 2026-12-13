@@ -64,6 +64,8 @@ pub struct SidebarCallbacks {
     pub on_toggle_pin: SidebarHandler<NavRef>,
     pub on_toggle_section: SidebarHandler<SidebarSection>,
     pub on_toggle_show_all: SidebarHandler<SidebarSection>,
+    /// U-60: the persona menu's picks (the identity card and the rail's avatar).
+    pub on_persona: SidebarHandler<crate::ui::features::popovers::persona::PersonaPick>,
 }
 
 /// Inputs of [`render_left_sidebar`].

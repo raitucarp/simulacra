@@ -56,11 +56,17 @@ fn callbacks(entity: &Entity<ComposerModalPanel>) -> ModalCallbacks {
         on_toggle_symbol_search: act(entity, P::toggle_symbol_search),
         on_toggle_free: act(entity, P::toggle_free),
         on_toggle_todo_help: act(entity, P::toggle_todo_help), on_toggle_style: act(entity, P::toggle_style),
-        on_toggle_lock: act(entity, P::toggle_lock), on_text_studio: act(entity, P::open_text_studio), // X3; the Text studio
+        on_toggle_lock: act(entity, P::toggle_lock), on_text_studio: act(entity, P::open_text_studio), on_pick_persona: pick_persona(entity), // X3; the Text studio
         on_toggle_feeling: act(entity, P::toggle_feeling), // M2
         on_pick_feeling: pick_feeling(entity),
         on_feeling_step: feeling_step(entity),
     }
+}
+
+/// Routes the identity chip's pick to the panel (U-60).
+fn pick_persona(entity: &Entity<ComposerModalPanel>) -> crate::ui::features::popovers::persona::PersonaCallback {
+    let entity = entity.clone();
+    Rc::new(move |pick, _, cx| entity.update(cx, |this, cx| this.pick_persona(pick, cx)))
 }
 
 /// Routes a picked (or dropped) feeling emoji to the panel (M2).
@@ -109,7 +115,7 @@ impl Render for ComposerModalPanel {
             .collect();
         ComposerModalView {
             theme: self.theme.clone(),
-            profile: self.profile.clone(),
+            profile: self.profile.clone(), personas: self.personas.clone(),
             mode: self.mode.clone(),
             drafts,
             link_input: self.link_input.clone(),

@@ -55,6 +55,8 @@ pub enum ComposerModalEvent {
     ImageIdeas(String), TextStudio(crate::domain::PostId), // the Text studio beside the editor, on the edited post
     /// U-02: keep or forget the window's draft, or offer the one kept for where it opened.
     Draft(DraftNote),
+    /// U-60: the identity chip's pick.
+    Persona(crate::ui::features::popovers::persona::PersonaPick),
 }
 
 /// An attached image and the field holding its description (sb C3).
@@ -86,7 +88,7 @@ pub struct ComposerModalPanel {
     /// Last publish failure reported by the host, cleared on the next edit.
     error: Option<String>,
     theme: ThemeTokens,
-    profile: Option<Profile>,
+    profile: Option<Profile>, personas: Vec<Profile>, // U-60: who it posts as, and whom else the identity chip offers
     atomic: atomic::AtomicHintState, // sb E1: the atomic-note hint
     readability: readability::ReadabilityState, // sb F3: the readability meter
     /// Drafts shown through the post body renderer instead of their editors.
@@ -116,7 +118,7 @@ impl ComposerModalPanel {
         let mut panel = Self {
             is_open: false, mode: ComposerModalMode::NewThread, drafts: Vec::new(), active_draft: 0,
             link_input, image_input, images: Vec::new(), pending_images: 0, media_dir: crate::storage::media::media_dir_for(""),
-            is_link_input_open: false, is_image_input_open: false, error: None, theme, profile,
+            is_link_input_open: false, is_image_input_open: false, error: None, theme, profile, personas: Vec::new(),
             atomic: Default::default(), readability: Default::default(), preview: false, free: Default::default(), tint: None, style_open: false, schedule, symbols, version, todo: Default::default(), files: Default::default(), lock, feeling, pristine: Default::default(),
             session: 0, limit: MAX_POST_CHARS, autosave: Default::default(), offer: None, last_note: None, removed: Default::default(), focus: cx.focus_handle(), _subscriptions: Vec::new(),
         };

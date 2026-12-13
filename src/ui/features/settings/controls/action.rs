@@ -32,6 +32,7 @@ const fn icon(command: SettingsCommand) -> LucideIcon {
         SettingsCommand::RegenerateDevApiToken => LucideIcon::KeyRound,
         SettingsCommand::OpenDevApiExplorer => LucideIcon::ExternalLink,
         SettingsCommand::ManageNetworks => LucideIcon::Network, // U-59
+        SettingsCommand::YourName => LucideIcon::IdCard, // U-59
     }
 }
 

@@ -1,8 +1,9 @@
 //! [`TourOverlay`]: the dialog. The art changes with the step on a tinted backdrop, the text
 //! under it keeps its height, and Tab stays inside while it is open.
 
-use super::connect::{connect_panel, ConnectActions, ConnectView};
-use super::steps::{step_after, TourStep, CONNECT_STEP, TOUR};
+use super::connect::{connect_panel, ConnectActions};
+use super::name::name_panel;
+use super::steps::{step_after, TourStep, TourView, CONNECT_STEP, NAME_STEP};
 use crate::theme::{Gradient, ThemeTokens};
 use crate::ui::atoms::ElevationExt;
 use crate::ui::components::DevId;
@@ -17,7 +18,7 @@ const BACKDROP_ID: &str = "onboarding-backdrop";
 const TRAP_ID: &str = "onboarding-trap";
 const DIALOG_ID: &str = dev_ids::ONBOARDING;
 const ENTER_ID: &str = "onboarding-enter";
-/// The "Connect a model" step's art is this share of the others', leaving room for its panel.
+/// The art of a step with a panel (connect, name) is this share of the others', leaving room.
 const CONNECT_ART_SCALE: f32 = 0.6;
 
 /// What the tour asks its owner to do.
@@ -37,24 +38,24 @@ pub struct TourActions {
 #[derive(IntoElement)]
 pub struct TourOverlay {
     pub(super) theme: ThemeTokens,
-    pub(super) step: usize,
+    pub(super) view: TourView,
     focus: FocusHandle,
     pub(super) actions: TourActions,
-    connect: ConnectView,
 }
 
 impl TourOverlay {
-    pub fn new(theme: &ThemeTokens, (step, connect): (usize, ConnectView), focus: FocusHandle, actions: TourActions) -> Self {
-        Self { theme: theme.clone(), step: step.min(TOUR.len() - 1), focus, actions, connect }
+    pub fn new(theme: &ThemeTokens, view: TourView, focus: FocusHandle, actions: TourActions) -> Self {
+        let step = view.step.min(view.steps.len().saturating_sub(1));
+        Self { theme: theme.clone(), view: TourView { step, ..view }, focus, actions }
     }
 
     pub(super) fn is_last(&self) -> bool {
-        self.step + 1 == TOUR.len()
+        self.view.step + 1 == self.view.steps.len()
     }
 
     fn art(&self, step: TourStep) -> Div {
         let theme = &self.theme;
-        let scale = if step.key == CONNECT_STEP { CONNECT_ART_SCALE } else { 1.0 }; // room for the panel under it
+        let scale = if matches!(step.key, CONNECT_STEP | NAME_STEP) { CONNECT_ART_SCALE } else { 1.0 }; // room for the panel under it
         let art = step.art.illustration(theme.guide_tour_art_height * scale);
         div().w_full().flex().justify_center().py(theme.section_gap).rounded_t(theme.radius_xl).bg(theme.gradient(Gradient::Backdrop)).child(scale_in(step.key, art, Speed::Slow))
     }
@@ -72,21 +73,24 @@ impl TourOverlay {
             .text_center()
             .child(div().font_family(theme.font_family_display.clone()).text_size(theme.font_size_xl).font_weight(FontWeight::BOLD).text_color(theme.text_primary).child(step.title()))
             .child(div().max_w(theme.reader_measure_narrow_width).text_size(theme.font_size_base).line_height(relative(theme.line_height_body)).text_color(theme.text_secondary).child(step.body()))
-            .children((step.key == CONNECT_STEP).then(|| connect_panel(&self.connect, &self.actions.connect, theme)))
+            .children((step.key == CONNECT_STEP).then(|| connect_panel(&self.view.connect, &self.actions.connect, theme)))
+            .children(self.view.name.as_ref().filter(|_| step.key == NAME_STEP).map(|name| name_panel(name, theme)))
             .slide_up(step.key, theme)
             .into_any_element()
     }
 
-    /// Arrows move between steps, Enter goes on (a focused button keeps its own Enter), Escape
-    /// ends the tour.
+    /// Arrows move between steps (not while the name fields take typing), Enter goes on (a
+    /// focused button keeps its own Enter), Escape ends the tour.
     fn on_key(&self) -> impl Fn(&KeyDownEvent, &mut Window, &mut App) + 'static {
-        let (step, last, actions) = (self.step, self.is_last(), self.actions.clone());
+        let (step, last, actions, len) = (self.view.step, self.is_last(), self.actions.clone(), self.view.steps.len());
+        let typing = self.view.steps[step].key == NAME_STEP;
         move |event, window, cx| {
             match event.keystroke.key.as_str() {
                 "escape" => (actions.on_end)(window, cx),
-                "left" => (actions.on_step)(step_after(step, -1), window, cx),
+                "left" | "right" if typing => return,
+                "left" => (actions.on_step)(step_after(step, -1, len), window, cx),
                 "enter" if last => (actions.on_start)(window, cx),
-                "right" | "enter" => (actions.on_step)(step_after(step, 1), window, cx),
+                "right" | "enter" => (actions.on_step)(step_after(step, 1, len), window, cx),
                 _ => return,
             }
             cx.stop_propagation();
@@ -94,8 +98,8 @@ impl TourOverlay {
     }
 
     fn dialog(&self) -> AnyElement {
-        let (theme, step) = (&self.theme, TOUR[self.step]);
-        let position = t!("onboarding.position", step = self.step + 1, total = TOUR.len()).to_string();
+        let (theme, step) = (&self.theme, self.view.steps[self.view.step]);
+        let position = t!("onboarding.position", step = self.view.step + 1, total = self.view.steps.len()).to_string();
         div()
             .dev_id(DIALOG_ID)
             .role(Role::Dialog)

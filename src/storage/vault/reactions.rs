@@ -15,4 +15,10 @@ impl Vault {
         let reaction = reaction.clone();
         self.write(move |db| db.save_reaction(&reaction))
     }
+
+    /// Queues saving a like row and the post's like count together (U-60).
+    pub fn save_like(&self, like: &Reaction, likes: usize) -> Result<()> {
+        let like = like.clone();
+        self.write(move |db| db.save_like(&like, likes))
+    }
 }

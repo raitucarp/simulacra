@@ -44,17 +44,16 @@ impl AppState {
         }
     }
 
-    /// Decrements the repost counter (and clears the flag) of a deleted instant repost's target.
+    /// Decrements the repost counter of a deleted instant repost's target.
     fn release_repost_counter(&mut self, post: &Post) {
         let Some(target_id) = post.repost_id.as_ref().filter(|_| post.content.is_empty()) else {
             return;
         };
         let Some(target) = self.post_mut(target_id) else { return };
         target.reposts_count = target.reposts_count.saturating_sub(1);
-        target.is_reposted = false;
         let count = target.reposts_count;
         if let Some(ref db) = self.db {
-            let _ = db.update_post_repost(target_id, count, false);
+            let _ = db.update_post_repost(target_id, count);
         }
     }
 

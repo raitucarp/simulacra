@@ -21,7 +21,6 @@ pub type LearnPostCallback = Box<dyn Fn(PostId, LearnRequestKind, &mut Window, &
 pub type LearningPosts = std::rc::Rc<std::collections::HashMap<String, LearnStatus>>;
 /// sb C2: runs a thinking action on a post ("…" menu › Actions).
 pub type PostActionCallback = Box<dyn Fn(PostId, crate::domain::post_actions::ActionKind, &mut Window, &mut App) + 'static>;
-pub type CycleProfileCallback = Box<dyn Fn(&mut Window, &mut App) + 'static>;
 pub type LoadMoreCallback = Box<dyn Fn(&mut Window, &mut App) + 'static>;
 pub type SelectFeedTabCallback = Box<dyn Fn(FeedTab, &mut Window, &mut App) + 'static>;
 pub type ToggleRepliesCallback = Box<dyn Fn(&mut Window, &mut App) + 'static>;
@@ -99,7 +98,6 @@ pub struct FeedParams<'a, C> {
     pub on_open_media: crate::ui::features::media::OpenMediaAction,
     /// "Relink…" on a missing attached file (L11).
     pub on_relink_file: crate::ui::features::media::RelinkAction,
-    pub on_cycle_profile: CycleProfileCallback,
     pub on_run_command: RunCommandCallback,
     /// sb C2: "…" menu › Actions, and the inspector's view (cards or outline) with its commands.
     pub on_post_action: PostActionCallback,

@@ -56,17 +56,18 @@ pub struct Preferences {
 impl Preferences {
     /// Every category clamped into range (idempotent).
     pub fn validated(self) -> Self {
+        let (writing, import) = self.writing.retire_identity(self.import); // U-60
         Self {
             general: self.general.validated(),
             appearance: self.appearance.validated(),
-            writing: self.writing.validated(),
+            writing: writing.validated(),
             ai: self.ai.validated(),
             embeddings: self.embeddings.validated(),
             images: self.images.validated(),
             agents: self.agents.validated(),
             learning: self.learning.validated(),
             journey: self.journey.validated(),
-            import: self.import.validated(),
+            import: import.validated(),
             privacy: self.privacy.validated(),
             notifications: self.notifications.validated(),
             code: self.code.validated(),

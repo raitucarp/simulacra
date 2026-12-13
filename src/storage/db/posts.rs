@@ -1,7 +1,7 @@
 //! Post persistence: full upsert and timeline loading.
 
 use super::post_row::{post_from_row, stored_moment, SELECT_POSTS};
-use super::{collect_rows, db_err, sql_bool, Database};
+use super::{collect_rows, db_err, Database};
 use super::EMPTY_AUTHOR_SNAPSHOT;
 use crate::domain::Post;
 use crate::error::Result;
@@ -10,20 +10,19 @@ use rusqlite::params;
 const UPSERT_POST: &str = r#"
                 INSERT INTO posts (
                     id, network_id, author_id, author_json, content, created_at,
-                    likes, is_liked, replies_count, mentions_json, linked_posts_json,
+                    likes, replies_count, mentions_json, linked_posts_json,
                     reply_to_id, quote_id, repost_id, link_url, image_path,
-                    reposts_count, is_reposted, extras_json,
+                    reposts_count, extras_json,
                     kind, status, publish_at, archive_at, delete_at, kind_json
                 )
-                VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19,
-                        ?20, ?21, ?22, ?23, ?24, ?25)
+                VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17,
+                        ?18, ?19, ?20, ?21, ?22, ?23)
                 ON CONFLICT(id) DO UPDATE SET
                     network_id = excluded.network_id,
                     author_id = excluded.author_id,
                     content = excluded.content,
                     created_at = excluded.created_at,
                     likes = excluded.likes,
-                    is_liked = excluded.is_liked,
                     replies_count = excluded.replies_count,
                     mentions_json = excluded.mentions_json,
                     linked_posts_json = excluded.linked_posts_json,
@@ -33,7 +32,6 @@ const UPSERT_POST: &str = r#"
                     link_url = excluded.link_url,
                     image_path = excluded.image_path,
                     reposts_count = excluded.reposts_count,
-                    is_reposted = excluded.is_reposted,
                     extras_json = excluded.extras_json,
                     kind = excluded.kind,
                     status = excluded.status,
@@ -63,7 +61,6 @@ impl Database {
                     post.content,
                     created_at_str,
                     post.likes as i64,
-                    sql_bool(post.is_liked),
                     post.replies_count as i64,
                     mentions_json,
                     linked_posts_json,
@@ -73,7 +70,6 @@ impl Database {
                     post.link_url.as_deref(),
                     post.image_path.as_deref(),
                     post.reposts_count as i64,
-                    sql_bool(post.is_reposted),
                     extras_json,
                     post.kind.key(),
                     life.status.key(),

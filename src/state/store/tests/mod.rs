@@ -67,3 +67,4 @@ mod immutable_versions; // immutable posts, agents' revisions, the Versions plac
 mod properties; // post properties
 mod held_versions; // the Versions link: publications, rules and frame boards
 mod trash; // U-09
+mod networks; mod network_trash; // Manage networks

@@ -64,6 +64,10 @@ pub enum AppError {
     /// A document's title or catalogue record failed validation.
     #[error("invalid document: {0}")]
     InvalidDocument(String),
+
+    /// A network that is open, or the only one, was to be deleted or merged away.
+    #[error("network '{0}' is open or the only one, so it stays")]
+    NetworkKept(String),
 }
 
 /// Convenience result type for Simulacra operations.

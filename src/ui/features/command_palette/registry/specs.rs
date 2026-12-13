@@ -81,7 +81,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::NewAgent, I::UserPlus, Ready),
     action(C::NewAgentFromDescription, I::WandSparkles, Ready),
     action(C::CreateNetwork, I::Boxes, Ready),
-    action(C::SwitchNetwork, I::ChevronsUpDown, Ready),
+    action(C::SwitchNetwork, I::ChevronsUpDown, Ready), action(C::ManageNetworks, I::Network, Ready), // U-59
     action(C::SwitchPersona, I::Repeat, Ready),
     action(C::PinThread, I::Pin, Ready),
     action(C::OpenSettings, I::Settings, Ready),

@@ -19,7 +19,7 @@ mod guards;
 mod indices;
 mod interactions;
 mod load;
-mod network_create;
+mod network_create; mod network_edit; mod network_moves; mod network_delete; mod network_examples; mod network_overview; mod network_trash; // Manage networks
 mod onboarding;
 mod networks;
 mod post_index;
@@ -61,7 +61,7 @@ pub use posts_by::Page;
 pub use scheduled_queue::ScheduledEdit;
 pub use post_meta::PostMeta; pub use margin::MarginNote; pub use questions::agent_knowledge; pub use series::{SeriesListing, SeriesNav}; pub use branches::{branch_label, BranchLine};
 pub use post_versions::PostEdit; pub use version_stream::read_only_history; pub use text_studio::{Baked, StudioPostRow}; pub use properties::{PropertyBacklinks, PropertySave};
-pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS};
+pub use network_create::{network_slug, validate_network_name, NetworkNameError, MAX_NETWORK_NAME_CHARS}; pub use network_edit::MAX_NETWORK_DESCRIPTION_CHARS; pub use network_moves::{MoveChoice, MoveReport}; pub use network_delete::NetworkRefusal; pub use network_examples::ExamplePlan; pub use network_overview::{NetworkOverview, ThreadChoice};
 pub use threads::{ThreadAnchor, ThreadDraft}; pub use locked::seal_thread;
 pub use todos::toggled; pub use reminders::DueReminder; pub use delegations::DelegationJob;
 pub use wikilinks::WikilinkTarget; pub use rules::{DueRule, RuleAsk, RuleBook, RuleOutcome, ShellStep}; pub use publications::PublicationShelf; pub use frames::FrameListing;

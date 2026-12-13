@@ -11,6 +11,9 @@
 
 #[cfg(test)]
 mod tests;
+mod bundle; mod kind; // a deleted network, or the removed example content; what an item was
+
+pub use bundle::TrashBundle; pub use kind::TrashKind;
 
 use crate::domain::reaction::Reaction;
 use crate::domain::{GroundingDocument, NetworkId, Post};
@@ -24,7 +27,7 @@ const TITLE_CHARS: usize = 120;
 const SECONDS_PER_DAY: i64 = 86_400;
 
 /// `text` as a title: whole when short, else cut after the last whole word that fits, with "…".
-fn short_title(text: &str) -> String {
+pub(super) fn short_title(text: &str) -> String {
     if text.chars().count() <= TITLE_CHARS {
         return text.to_string();
     }
@@ -42,6 +45,10 @@ pub enum TrashPayload {
     Post { posts: Vec<Post>, reactions: Vec<Reaction> },
     /// A vault document with its catalogue record.
     Document { document: GroundingDocument },
+    /// A deleted network with everything it held.
+    Network { bundle: TrashBundle },
+    /// The example content that came with the app, taken out at once.
+    Examples { bundle: TrashBundle },
 }
 
 /// One item in the Trash.
@@ -70,15 +77,6 @@ impl TrashItem {
         Self { id: document.id.clone(), network_id: document.network_id.clone(), title: short_title(&document.title), deleted_at: at, payload: TrashPayload::Document { document } }
     }
 
-    /// Whether it was a post (else a document).
-    pub fn is_post(&self) -> bool {
-        matches!(self.payload, TrashPayload::Post { .. })
-    }
-
-    /// The stable key of its kind, as stored.
-    pub fn kind_key(&self) -> &'static str {
-        if self.is_post() { "post" } else { "document" }
-    }
 
     /// When it is deleted for good.
     pub fn purge_at(&self) -> Timestamp {

@@ -35,6 +35,7 @@ const fn group(key: &'static str, rows: &'static [SettingRow]) -> SettingsGroup 
 const GENERAL: &[SettingsGroup] = &[
     group("language", &[Field(F::General(Gen::Language)), Field(F::General(Gen::DateFormat)), Field(F::General(Gen::TimeFormat)), Field(F::General(Gen::FirstWeekday))]),
     group("startup", &[Field(F::General(Gen::DefaultPersona)), Field(F::General(Gen::StartupScreen)), Action(Cmd::ReplayWelcome)]),
+    group("networks", &[Action(Cmd::ManageNetworks)]), // U-59
 ];
 const APPEARANCE: &[SettingsGroup] = &[
     group("reading", &[Theme(ThemeScale::Density), Theme(ThemeScale::FontSize), Field(F::Appearance(App::ReadingWidth)), Field(F::Appearance(App::ReducedMotion))]),

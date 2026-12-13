@@ -30,6 +30,7 @@ impl AppView {
             SettingsCommand::EncryptedSnapshot => self.on_data_event(DataEvent::OpenSnapshot, window, cx),
             SettingsCommand::RestoreSnapshot => self.on_data_event(DataEvent::OpenRestore, window, cx),
             SettingsCommand::ResetJourney => self.reset_journey_asking(window, cx), // WS4
+            SettingsCommand::ManageNetworks => self.on_data_event(DataEvent::Networks(crate::ui::features::networks::NetworksEvent::Open), window, cx), // U-59
             SettingsCommand::CopyDevApiToken | SettingsCommand::RegenerateDevApiToken | SettingsCommand::OpenDevApiExplorer => self.run_dev_api_command(command, window, cx), // WS1
         }
         cx.notify();

@@ -74,15 +74,18 @@ impl AppView {
     /// The network menu's spec, its picks sent back to this view.
     fn network_menu(&self, cx: &mut Context<Self>) -> crate::ui::menus::MenuSpec {
         let view = cx.entity().downgrade();
-        let (select_view, create_view) = (view.clone(), view);
+        let (select_view, create_view, manage_view) = (view.clone(), view.clone(), view);
         let on_select: crate::ui::features::popovers::workspace::SelectNetworkCallback = std::rc::Rc::new(move |id, window, cx| {
             let _ = select_view.update(cx, |this, cx| this.select_network(id, window, cx));
         });
         let on_create: crate::ui::features::popovers::workspace::CreateNetworkCallback = std::rc::Rc::new(move |window, cx| {
             let _ = create_view.update(cx, |this, cx| this.open_create_network(window, cx));
         });
+        let on_manage: crate::ui::features::popovers::workspace::CreateNetworkCallback = std::rc::Rc::new(move |window, cx| {
+            let _ = manage_view.update(cx, |this, cx| this.on_data_event(crate::ui::features::data::DataEvent::Networks(crate::ui::features::networks::NetworksEvent::Open), window, cx));
+        });
         let active = self.state.current_network().map(|network| network.id.clone());
-        crate::ui::features::popovers::network_menu_spec(&self.state.networks, active.as_ref(), self.theme.workspace_popover_width, &on_select, &on_create)
+        crate::ui::features::popovers::network_menu_spec(&self.state.networks, active.as_ref(), self.theme.workspace_popover_width, &on_select, &on_create, &on_manage)
     }
 
     /// Applies the language picked in the language menu.

@@ -43,7 +43,7 @@ mod settings;
 mod theme_settings;
 mod thinking;
 mod thinking_schema;
-mod trending; mod trash; // U-09: the Trash
+mod trending; mod trash; mod network_moves; mod network_bundle; mod network_purge; // U-09: the Trash; Manage networks
 pub(super) mod versions;
 
 #[cfg(test)]
@@ -55,7 +55,7 @@ pub use journal::StoredRecord; pub use journey::JourneyRows;
 pub use posts_fts::{post_match_expression, query_match_expression, search_terms, word_terms};
 pub use restore::{verify_database_file, DatabaseSummary};
 pub use preferences::{preference_rows, PREFERENCE_KEYS};
-pub use setting_key::SettingKey;
+pub use setting_key::SettingKey; pub use network_moves::MoveSpec; pub use network_bundle::BundleSpec;
 
 use crate::error::{AppError, Result};
 use jiff::Timestamp;

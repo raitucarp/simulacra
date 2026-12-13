@@ -5,7 +5,7 @@
 use super::events::{DataAction, DataEvent};
 use super::sheet::{footer, sheet_frame, SheetParts};
 use super::text::{format_time, tr};
-use crate::domain::trash::KEEP_DAYS;
+use crate::domain::trash::{TrashKind, KEEP_DAYS};
 use crate::theme::ThemeTokens;
 use crate::ui::components::art_note;
 use crate::ui::dev_ids;
@@ -38,7 +38,7 @@ pub enum TrashEvent {
 pub struct TrashRow {
     pub id: String,
     pub title: String,
-    pub is_post: bool,
+    pub kind: TrashKind,
     pub deleted_at: Timestamp,
     /// Whole days before it is deleted for good.
     pub days_left: i64,
@@ -67,14 +67,25 @@ fn confirm_empty(count: usize, on_event: DataAction, window: &mut Window, cx: &m
     });
 }
 
+/// The icon and the kind label of an item.
+const fn kind_look(kind: TrashKind) -> (LucideIcon, &'static str) {
+    match kind {
+        TrashKind::Post => (LucideIcon::MessageSquare, "data.trash.post"),
+        TrashKind::Document => (LucideIcon::FileText, "data.trash.document"),
+        TrashKind::Network => (LucideIcon::Network, "data.trash.network"),
+        TrashKind::Examples => (LucideIcon::Eraser, "data.trash.examples"),
+    }
+}
+
 fn row(item: &TrashRow, on_event: &DataAction, theme: &ThemeTokens) -> Div {
-    let icon = if item.is_post { LucideIcon::MessageSquare } else { LucideIcon::FileText };
-    let kind = tr(if item.is_post { "data.trash.post" } else { "data.trash.document" });
+    let (icon, kind) = kind_look(item.kind);
+    let kind = tr(kind);
+    let title = if item.kind == TrashKind::Examples { tr("networks.examples_item") } else { item.title.clone() };
     let when = t!("data.trash.deleted", when = format_time(item.deleted_at)).to_string();
     let meta = format!("{kind} · {when} · {}", crate::i18n::t_count("data.trash.days_left", item.days_left.max(0) as usize));
     let restore = Button::new(SharedString::from(format!("{}-{}", dev_ids::TRASH_RESTORE, item.id))).ghost().xsmall().icon(Icon::new(LucideIcon::ArchiveRestore)).label(tr("data.trash.restore"));
     let text = div().flex_1().min_w_0().flex().flex_col().gap(theme.spacing_3xs)
-        .child(div().text_size(theme.font_size_xs).line_clamp(TITLE_LINES).text_ellipsis().text_color(theme.text_primary).child(item.title.clone()))
+        .child(div().text_size(theme.font_size_xs).line_clamp(TITLE_LINES).text_ellipsis().text_color(theme.text_primary).child(title))
         .child(div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(meta));
     div()
         .flex()

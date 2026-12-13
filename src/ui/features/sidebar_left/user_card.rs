@@ -1,16 +1,17 @@
-//! The compact identity card: avatar, name and handle (opens the Persona Lab) and an icon
-//! button that cycles the active persona. Both are tab stops pressed by click, Enter or Space;
-//! the avatar shows the profile's hover card, and a name too long for the sidebar shows whole on
-//! hover.
+//! The compact identity card: avatar, name and handle (opens the Persona Lab) and a button
+//! that opens the persona menu (U-60: every persona with the current one ticked). Both are tab
+//! stops pressed by click, Enter or Space; the avatar shows the profile's hover card, and a
+//! name too long for the sidebar shows whole on hover.
 
-use crate::ui::components::{focus_tip, profile_avatar, truncated, DevId, KeyboardStop};
+use crate::ui::components::{profile_avatar, truncated, DevId, KeyboardStop, NamedButton};
+use crate::ui::features::popovers::persona::{with_persona_menu, PersonaChoices};
 use crate::ui::dev_ids;
 use crate::domain::{Profile, ProfileRole};
 use crate::theme::ThemeTokens;
 use crate::ui::atoms::render_avatar;
 use crate::ui::icons::LucideIcon;
-use gpui_kit::component::tooltip::Tooltip;
-use gpui_kit::component::Icon;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::Sizable;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -19,15 +20,15 @@ use std::rc::Rc;
 const UNKNOWN_INITIAL: &str = "?";
 const CARD_ID: &str = dev_ids::SIDEBAR_USER_CARD;
 const OPEN_PERSONA_LAB_ID: &str = "sidebar-user-card-open-persona-lab";
-const SWITCH_BUTTON_ID: &str = "sidebar-user-card-switch-btn";
+const SWITCH_BUTTON_ID: &str = dev_ids::PERSONA_SWITCH;
 const NAME_ID: &str = "sidebar-user-card-name";
 
-/// The card; clicking the identity opens the Persona Lab, the switch button cycles personas.
+/// The card; clicking the identity opens the Persona Lab, the switch button the persona menu.
 pub fn render_interactive_user_card(
     profile: Option<&Profile>,
     theme: &ThemeTokens,
     on_open_persona_lab: impl Fn(&mut Window, &mut App) + 'static,
-    on_switch_persona: impl Fn(&mut Window, &mut App) + 'static,
+    personas: &PersonaChoices,
 ) -> impl IntoElement {
     div()
         .dev_id(CARD_ID)
@@ -36,7 +37,7 @@ pub fn render_interactive_user_card(
         .items_center()
         .gap(theme.spacing_2xs)
         .child(render_identity(profile, theme, on_open_persona_lab))
-        .child(render_switch_button(theme, on_switch_persona))
+        .child(render_switch_button(personas))
 }
 
 fn render_identity(profile: Option<&Profile>, theme: &ThemeTokens, on_open_persona_lab: impl Fn(&mut Window, &mut App) + 'static) -> Stateful<Div> {
@@ -71,24 +72,8 @@ fn render_identity(profile: Option<&Profile>, theme: &ThemeTokens, on_open_perso
         .child(text)
 }
 
-/// Icon button that cycles the active controllable persona; its name shows on hover and focus.
-fn render_switch_button(theme: &ThemeTokens, on_switch_persona: impl Fn(&mut Window, &mut App) + 'static) -> impl IntoElement {
-    let (hover_bg, hover_text) = (theme.hover_bg, theme.text_primary);
-    let label = t!("user.switch").to_string();
-    let tip = label.clone();
-    let button = div()
-        .id(SWITCH_BUTTON_ID)
-        .size(theme.nav_rail_button_size)
-        .flex()
-        .flex_none()
-        .items_center()
-        .justify_center()
-        .rounded(theme.radius_md)
-        .cursor_pointer()
-        .text_color(theme.text_muted)
-        .hover(move |style| style.bg(hover_bg).text_color(hover_text))
-        .tooltip(move |window, cx| Tooltip::new(tip.clone()).build(window, cx))
-        .pressable(theme, label.clone(), Rc::new(on_switch_persona))
-        .child(Icon::new(LucideIcon::Repeat).size(theme.icon_size_sm));
-    focus_tip(SWITCH_BUTTON_ID, label, move |handle| button.track_focus(handle).into_any_element())
+/// The button opening the persona menu above it; its name shows on hover.
+fn render_switch_button(personas: &PersonaChoices) -> impl IntoElement {
+    let button = Button::new(SWITCH_BUTTON_ID).ghost().small().icon(gpui_kit::component::Icon::new(LucideIcon::ChevronsUpDown)).named(t!("user.switch").to_string());
+    with_persona_menu(button, Anchor::BottomRight, personas)
 }

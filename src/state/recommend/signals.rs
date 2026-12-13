@@ -39,10 +39,8 @@ pub fn network_posts<'a>(state: &'a AppState, network: &'a NetworkId) -> impl It
 }
 
 /// Every engagement of `profile` in `network`: posts it wrote, answered, quoted or reposted,
-/// reacted to or clapped for, and (for the profile the user is acting as) the posts the user
-/// liked or reposted.
+/// liked (each persona its own, U-60), reacted to or clapped for.
 pub fn signals_of(state: &AppState, profile: &ProfileId, network: &NetworkId) -> Vec<Signal> {
-    let acting = &state.active_profile_id == profile;
     let mut signals = Vec::new();
     for post in network_posts(state, network) {
         let mut push = |id: &PostId, weight: f32| signals.push(Signal { post: id.clone(), weight, at: post.created_at });
@@ -54,11 +52,8 @@ pub fn signals_of(state: &AppState, profile: &ProfileId, network: &NetworkId) ->
             post.quote_id.iter().for_each(|quoted| push(quoted, QUOTED));
             post.repost_id.iter().for_each(|original| push(original, REPOSTED));
         }
-        if acting && post.is_liked {
+        if state.reactions.liked_by(&post.id, profile) {
             push(&post.id, LIKED);
-        }
-        if acting && post.is_reposted {
-            push(&post.id, REPOSTED);
         }
     }
     signals.extend(reaction_signals(state, profile, network));

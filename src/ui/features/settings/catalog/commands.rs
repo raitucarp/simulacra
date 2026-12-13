@@ -35,14 +35,16 @@ pub enum SettingsCommand {
     ResetJourney,
     /// U-59: opens Manage networks (rename, move content, merge, delete).
     ManageNetworks,
+    /// U-59: "What should we call you?": the name and handle of the user's own profile.
+    YourName,
 }
 
 impl SettingsCommand {
     /// Every command.
-    pub const ALL: [SettingsCommand; 18] = [
+    pub const ALL: [SettingsCommand; 19] = [
         Self::ReplayWelcome, Self::ShowGuides, Self::ReindexEmbeddings, Self::CancelReindex, Self::OpenDatabaseFolder, Self::OpenMediaFolder,
         Self::Backup, Self::Export, Self::ClearCaches, Self::OpenKeymap, Self::ResetAll, Self::EncryptedSnapshot, Self::RestoreSnapshot,
-        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer, Self::ResetJourney, Self::ManageNetworks,
+        Self::CopyDevApiToken, Self::RegenerateDevApiToken, Self::OpenDevApiExplorer, Self::ResetJourney, Self::ManageNetworks, Self::YourName,
     ];
 
     /// Stable command id.
@@ -66,6 +68,7 @@ impl SettingsCommand {
             Self::OpenDevApiExplorer => "devapi.open_explorer",
             Self::ResetJourney => "journey.reset",
             Self::ManageNetworks => "networks.manage",
+            Self::YourName => "identity.name",
         }
     }
 

@@ -320,13 +320,13 @@ fn test_adversarial_repost_and_counter_integrity() {
         .find(|p| p.id == root_id)
         .expect("Post must exist in store");
     assert_eq!(initial_post.reposts_count, 0);
-    assert!(!initial_post.is_reposted);
+    assert!(!state.is_reposted(&root_id));
 
     // 1. First repost: creates repost thought in feed and increments reposts_count to 1
     let repost_id = state.repost(&root_id).expect("Repost must succeed");
     let updated_post = state.posts.iter().find(|p| p.id == root_id).unwrap();
     assert_eq!(updated_post.reposts_count, 1);
-    assert!(updated_post.is_reposted);
+    assert!(state.is_reposted(&root_id));
 
     let repost_thought = state.posts.iter().find(|p| p.id == repost_id).unwrap();
     assert_eq!(repost_thought.repost_id.as_deref(), Some(root_id.as_str()));
@@ -336,7 +336,7 @@ fn test_adversarial_repost_and_counter_integrity() {
     assert_eq!(second_repost, root_id);
     let untoggled_post = state.posts.iter().find(|p| p.id == root_id).unwrap();
     assert_eq!(untoggled_post.reposts_count, 0);
-    assert!(!untoggled_post.is_reposted);
+    assert!(!state.is_reposted(&root_id));
 }
 
 #[test]
@@ -641,13 +641,13 @@ fn test_adversarial_consecutive_submissions_and_store_reentrancy() {
         if iter % 2 == 0 {
             // First of pair: reposted
             assert_eq!(post.reposts_count, 1, "Iter {} should have reposts_count=1", iter);
-            assert!(post.is_reposted, "Iter {} should be is_reposted=true", iter);
+            assert!(state.is_reposted(&root_id), "Iter {} should be reposted", iter);
             assert_eq!(state.posts.iter().filter(|p| p.repost_id.as_ref() == Some(&root_id)).count(), 1);
         } else {
             // Second of pair: untoggled
             assert_eq!(res, root_id);
             assert_eq!(post.reposts_count, 0, "Iter {} should have reposts_count=0", iter);
-            assert!(!post.is_reposted, "Iter {} should be is_reposted=false", iter);
+            assert!(!state.is_reposted(&root_id), "Iter {} should not be reposted", iter);
             assert_eq!(state.posts.iter().filter(|p| p.repost_id.as_ref() == Some(&root_id)).count(), 0);
         }
     }
@@ -714,7 +714,7 @@ fn test_adversarial_sqlite_attachments_and_null_coalescing() {
         ).unwrap();
 
         db.save_post(&full_post).expect("save_post with attachments failed");
-        db.update_post_repost(&full_post.id, 5, true).expect("update_post_repost failed");
+        db.update_post_repost(&full_post.id, 5).expect("update_post_repost failed");
 
         let loaded = db.load_posts().expect("load_posts failed");
         let loaded_full = loaded.iter().find(|p| p.id.as_str() == "post_full_m2").expect("Must find full post");
@@ -724,7 +724,6 @@ fn test_adversarial_sqlite_attachments_and_null_coalescing() {
         assert_eq!(loaded_full.reply_to_id.as_deref(), Some("parent_post_1"));
         assert_eq!(loaded_full.quote_id.as_deref(), Some("quote_post_2"));
         assert_eq!(loaded_full.reposts_count, 5);
-        assert!(loaded_full.is_reposted);
 
         // 2. Legacy / unpopulated post where all attachment columns are NULL
         let empty_attachments = Post::create(
@@ -744,7 +743,6 @@ fn test_adversarial_sqlite_attachments_and_null_coalescing() {
         assert_eq!(loaded_empty.quote_id, None);
         assert_eq!(loaded_empty.repost_id, None);
         assert_eq!(loaded_empty.reposts_count, 0);
-        assert!(!loaded_empty.is_reposted);
     }
 
     let _ = std::fs::remove_file(&temp_db_path);

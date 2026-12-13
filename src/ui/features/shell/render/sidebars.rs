@@ -24,6 +24,7 @@ impl AppView {
                 on_toggle_pin: Rc::new(bind.with(Self::toggle_pin)),
                 on_toggle_section: Rc::new(bind.with(Self::toggle_sidebar_section)),
                 on_toggle_show_all: Rc::new(bind.with(Self::toggle_sidebar_show_all)),
+                on_persona: Rc::new(bind.with(Self::pick_persona)), // U-60
             },
         })
     }

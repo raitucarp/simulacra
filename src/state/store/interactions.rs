@@ -54,22 +54,35 @@ impl AppState {
         )
     }
 
-    /// Toggles like on a post by id (the original of an instant repost) and persists it.
+    /// The acting persona likes a post (the original of an instant repost), or takes its like
+    /// back (U-60: each persona likes on its own), and persists it.
     pub fn toggle_like(&mut self, post_id: &PostId) {
         let post_id = &self.action_target(post_id);
-        let post = self.post_position(post_id).and_then(|idx| self.posts.get_mut(idx));
-
-        let mut liked = false;
-        if let Some(post) = post {
-            post.toggle_like();
-            liked = post.is_liked;
-            self.engagement += 1;
-            if let Some(ref db) = self.db {
-                let _ = db.update_post_like(post_id, post.likes, post.is_liked);
-            }
+        let Some(index) = self.post_position(post_id) else { return };
+        let row = self.reactions.toggle_like(post_id, &self.active_profile_id, crate::time::now());
+        let liked = row.count > 0;
+        let post = &mut self.posts[index];
+        post.likes = if liked { post.likes + 1 } else { post.likes.saturating_sub(1) };
+        let likes = post.likes;
+        self.engagement += 1;
+        if let Some(ref db) = self.db {
+            let _ = db.save_like(&row, likes);
         }
         if liked {
             self.note_change(crate::domain::rules::Happening::Liked, post_id); // if-then posts
         }
+    }
+
+    /// Whether the acting persona likes the post (the original of an instant repost).
+    pub fn is_liked(&self, post_id: &PostId) -> bool {
+        self.reactions.liked_by(&self.action_target(post_id), &self.active_profile_id)
+    }
+
+    /// Whether the acting persona has reposted the post (the original of an instant repost). What
+    /// pressing Repost undoes, so it matches [`Self::repost`]'s own check.
+    pub fn is_reposted(&self, post_id: &PostId) -> bool {
+        let target = self.action_target(post_id);
+        let profile = &self.active_profile_id;
+        self.posts.iter().any(|post| &post.author_id == profile && post.repost_id.as_ref() == Some(&target))
     }
 }

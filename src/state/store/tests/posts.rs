@@ -40,14 +40,14 @@ fn test_store_repost_flow() {
 
     let target_post = state.posts.iter().find(|p| p.id == root_id).unwrap();
     assert_eq!(target_post.reposts_count, 1);
-    assert!(target_post.is_reposted);
+    assert!(state.is_reposted(&root_id));
 
     // Toggle un-repost
     let un_repost_id = state.repost(&root_id).expect("Un-repost action");
     assert_eq!(un_repost_id, root_id);
     let target_post_after = state.posts.iter().find(|p| p.id == root_id).unwrap();
     assert_eq!(target_post_after.reposts_count, 0);
-    assert!(!target_post_after.is_reposted);
+    assert!(!state.is_reposted(&root_id));
     assert!(!state.posts.iter().any(|p| p.repost_id.as_ref() == Some(&root_id)));
 }
 

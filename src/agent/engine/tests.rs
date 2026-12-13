@@ -11,7 +11,6 @@ fn parent_post(id: &str, author_name: &str, content: &str, mentions: Vec<String>
         content: content.to_string(),
         created_at: Timestamp::now(),
         likes: 0,
-        is_liked: false,
         replies_count: 0,
         mentions,
         linked_posts: vec![],
@@ -21,7 +20,6 @@ fn parent_post(id: &str, author_name: &str, content: &str, mentions: Vec<String>
         link_url: None,
         image_path: None,
         reposts_count: 0,
-        is_reposted: false,
         extras: Default::default(),
         kind: Default::default(),
         lifecycle: Default::default(),
@@ -120,7 +118,7 @@ fn test_reply_post_shape_is_threaded_under_parent() {
     assert_eq!(reply.mentions, vec!["@architect".to_string()]);
     assert_eq!(reply.reply_to_id, Some(PostId::new("post_shape")));
     assert_eq!((reply.likes, reply.replies_count, reply.reposts_count), (0, 0, 0));
-    assert!(!reply.is_liked && !reply.is_reposted);
+    assert_eq!((reply.likes, reply.reposts_count), (0, 0));
     assert!(reply.quote_id.is_none() && reply.repost_id.is_none());
     assert!(reply.link_url.is_none() && reply.image_path.is_none());
 }

@@ -19,6 +19,19 @@ impl ComposerModalPanel {
         }
     }
 
+    /// U-60: the personas the identity chip offers.
+    pub fn set_personas(&mut self, personas: Vec<Profile>, cx: &mut Context<Self>) {
+        if self.personas != personas {
+            self.personas = personas;
+            cx.notify();
+        }
+    }
+
+    /// U-60: hands the identity chip's pick to the host.
+    pub(super) fn pick_persona(&mut self, pick: crate::ui::features::popovers::persona::PersonaPick, cx: &mut Context<Self>) {
+        cx.emit(super::ComposerModalEvent::Persona(pick));
+    }
+
     pub fn set_theme(&mut self, theme: &ThemeTokens, cx: &mut Context<Self>) {
         if &self.theme != theme {
             self.theme = theme.clone();

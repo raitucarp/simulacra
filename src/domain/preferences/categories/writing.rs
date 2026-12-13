@@ -1,5 +1,5 @@
-//! Reading & Writing: post length, thread splitting, autosave, spellcheck, the default
-//! identity and what wikilinks and hashtags do.
+//! Reading & Writing: post length, thread splitting, autosave, spellcheck and what wikilinks
+//! and hashtags do.
 
 use super::super::bounds::Bounds;
 use super::super::choices::{ArchiveAfter, HashtagClick, PostIdentity, WikilinkClick};
@@ -28,8 +28,10 @@ pub struct WritingPrefs {
     pub autosave_seconds: u32,
     /// Underline misspellings where the platform offers a spellchecker. Consumed by a later wave.
     pub spellcheck: bool,
-    /// Who new posts go out as. Consumed by a later wave.
-    pub default_identity: PostIdentity,
+    /// The retired "Post as" row (U-60): read from older vaults only, it moves to Settings ›
+    /// General › Post imports as (see [`super::super::Preferences::validated`]) and is never written.
+    #[serde(rename = "default_identity", skip_serializing)]
+    pub(crate) retired_identity: Option<PostIdentity>,
     /// Consumed by a later wave.
     pub wikilink_click: WikilinkClick,
     /// Consumed by a later wave.
@@ -59,7 +61,7 @@ impl Default for WritingPrefs {
             auto_split_threads: true,
             autosave_seconds: DEFAULT_AUTOSAVE_SECONDS,
             spellcheck: true,
-            default_identity: PostIdentity::default(),
+            retired_identity: None,
             wikilink_click: WikilinkClick::default(),
             hashtag_click: HashtagClick::default(),
             atomic_hints: true,
@@ -75,6 +77,16 @@ impl Default for WritingPrefs {
 }
 
 impl WritingPrefs {
+    /// U-60: the retired "Post as" choice, when it said anything but "Yourself", becomes the
+    /// import identity unless the user already chose one there; nothing of it is kept.
+    pub fn retire_identity(self, import: super::ImportPrefs) -> (Self, super::ImportPrefs) {
+        let import = match self.retired_identity {
+            Some(identity) if identity != PostIdentity::Yourself && import.identity == PostIdentity::Yourself => super::ImportPrefs { identity, ..import },
+            _ => import,
+        };
+        (Self { retired_identity: None, ..self }, import)
+    }
+
     /// Clamps the numeric fields into range.
     pub fn validated(self) -> Self {
         Self {

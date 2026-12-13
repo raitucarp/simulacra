@@ -63,21 +63,23 @@ fn render_action_btn(id: impl Into<ElementId>, look: ActionLook, theme: &ThemeTo
     focus_tip(id, tip, move |handle| btn.track_focus(handle).into_any_element())
 }
 
+/// Whether the persona the user is acting as likes and has reposted the post (U-60: each
+/// persona on its own).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub(crate) struct ActingMarks {
+    pub liked: bool,
+    pub reposted: bool,
+}
+
 /// Full action bar for `post` wired to `handlers`; `refs` feeds the references menu.
-pub(crate) fn render_action_bar(
-    post: &Post,
-    author: &Profile,
-    refs: Vec<PostReference>,
-    theme: &ThemeTokens,
-    handlers: &PostCardHandlers,
-) -> Div {
+pub(crate) fn render_action_bar(post: &Post, (author, marks): (&Profile, ActingMarks), refs: Vec<PostReference>, theme: &ThemeTokens, handlers: &PostCardHandlers) -> Div {
     let id = &post.id;
-    let like_color = if post.is_liked { theme.accent_brand } else { theme.text_secondary };
-    let repost_color = if post.is_reposted { theme.accent_success } else { theme.text_secondary };
-    let (like_key, repost_key) = (if post.is_liked { "a11y.unlike" } else { "a11y.like" }, if post.is_reposted { "a11y.undo_repost" } else { "a11y.repost" });
-    let like = ActionLook { icon: LucideIcon::Heart, count: post.likes, is_active: post.is_liked, active_color: like_color, label: t!(like_key).to_string() };
+    let like_color = if marks.liked { theme.accent_brand } else { theme.text_secondary };
+    let repost_color = if marks.reposted { theme.accent_success } else { theme.text_secondary };
+    let (like_key, repost_key) = (if marks.liked { "a11y.unlike" } else { "a11y.like" }, if marks.reposted { "a11y.undo_repost" } else { "a11y.repost" });
+    let like = ActionLook { icon: LucideIcon::Heart, count: post.likes, is_active: marks.liked, active_color: like_color, label: t!(like_key).to_string() };
     let reply = ActionLook { icon: LucideIcon::MessageSquare, count: post.replies_count, is_active: false, active_color: theme.accent_brand, label: t!("a11y.reply").to_string() };
-    let repost = ActionLook { icon: LucideIcon::Repeat, count: post.reposts_count, is_active: post.is_reposted, active_color: repost_color, label: t!(repost_key).to_string() };
+    let repost = ActionLook { icon: LucideIcon::Repeat, count: post.reposts_count, is_active: marks.reposted, active_color: repost_color, label: t!(repost_key).to_string() };
     let quote = ActionLook { icon: LucideIcon::Edit, count: 0, is_active: false, active_color: theme.accent_dialectic, label: t!("a11y.quote").to_string() };
     div()
         .w_full()

@@ -143,3 +143,4 @@ mod thinking_tensions_scan;
 mod unlock; // X4: unlocking locked posts
 mod unlock_backoff; // X7
 mod workspaces; mod workspaces_edit; // the title bar's workspaces
+mod personas; mod your_name; // U-60: who the user writes as; U-59: "What should we call you?"

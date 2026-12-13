@@ -1,11 +1,12 @@
 //! Emoji reactions and claps on posts (epic R).
 //!
-//! Likes stay as they are (decision #20); reactions are kept beside them. One row per post,
+//! Likes are kept beside reactions (decision #20), one per profile (U-60, see [`likes`]). One row per post,
 //! profile and emoji (`post_reactions`): an emoji reaction counts once, while claps (the
 //! [`CLAP`] emoji) count every time a profile claps.
 
 mod book;
 mod emoji_text;
+mod likes; // U-60: likes per profile
 pub mod gesture; // R7: the clap button's click, Alt-click and hold
 mod post_reactions;
 mod totals;
@@ -14,6 +15,7 @@ mod tests;
 
 pub use book::ReactionBook;
 pub use emoji_text::{normalize_emoji, MAX_EMOJI_CHARS};
+pub use likes::LIKE;
 pub use post_reactions::PostReactions;
 pub use totals::ReactionChip;
 

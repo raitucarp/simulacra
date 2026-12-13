@@ -5,21 +5,27 @@ use crate::domain::{PostId, ProfileId};
 use jiff::Timestamp;
 use std::collections::HashMap;
 
-/// Every post's reactions (posts without any have no entry).
+/// Every post's reactions (posts without any have no entry), and its likes apart (U-60).
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct ReactionBook {
     posts: HashMap<PostId, PostReactions>,
+    /// Like rows per post (see [`super::likes`]): never among [`Self::rows`].
+    pub(super) likes: HashMap<PostId, Vec<Reaction>>,
 }
 
 impl ReactionBook {
     /// Groups stored rows by post, keeping their order within each post.
     pub fn from_rows(rows: impl IntoIterator<Item = Reaction>) -> Self {
-        let mut grouped: HashMap<PostId, Vec<Reaction>> = HashMap::new();
+        let (mut grouped, mut likes): (HashMap<PostId, Vec<Reaction>>, Self) = (HashMap::new(), Self::default());
         for row in rows {
+            if row.is_like() {
+                likes.put_like(row);
+                continue;
+            }
             grouped.entry(row.post_id.clone()).or_default().push(row);
         }
         let posts = grouped.into_iter().map(|(post, rows)| (post, PostReactions::from_rows(rows))).filter(|(_, set)| !set.is_empty()).collect();
-        Self { posts }
+        Self { posts, likes: likes.likes }
     }
 
     /// The reactions to `post` (`None` when it has none).
@@ -27,7 +33,8 @@ impl ReactionBook {
         self.posts.get(post)
     }
 
-    /// Every row of every post (posts in no particular order).
+    /// Every reaction and clap row of every post (posts in no particular order; likes are
+    /// left out, see [`Self::all_rows`]).
     pub fn rows(&self) -> impl Iterator<Item = &Reaction> {
         self.posts.values().flat_map(|set| set.rows().iter())
     }
@@ -37,9 +44,10 @@ impl ReactionBook {
         self.rows().filter(move |row| row.profile_id == *profile)
     }
 
-    /// Forgets every reaction to `post` (it was deleted).
+    /// Forgets every reaction to `post`, and its likes (it was deleted).
     pub fn forget(&mut self, post: &PostId) -> bool {
-        self.posts.remove(post).is_some()
+        let liked = self.likes.remove(post).is_some();
+        self.posts.remove(post).is_some() || liked
     }
 
     /// Applies `change` to `post`'s reactions, dropping the post's entry once it is empty.
@@ -79,6 +87,9 @@ impl ReactionBook {
 
     /// Replaces (or, with a zero count, removes) one stored row, as an import does.
     pub fn put(&mut self, row: Reaction) {
+        if row.is_like() {
+            return self.put_like(row);
+        }
         let post = row.post_id.clone();
         self.change(&post, |set| set.put(row));
     }

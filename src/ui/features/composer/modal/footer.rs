@@ -3,6 +3,7 @@
 
 use crate::ui::components::NamedButton;
 use crate::ui::dev_ids;
+use crate::ui::features::popovers::persona::{identity_button, with_persona_menu, PersonaChoices};
 use super::super::consts::MODAL_SUBMIT_POST_BTN_ID;
 use super::super::format::format_buttons;
 use super::super::free_compose::free_button;
@@ -50,7 +51,7 @@ impl ComposerModalView {
             // The tools give way; the post button never leaves the dialog
             .child(self.footer_tools())
             .child(
-                div().flex_none().child(
+                div().flex_none().flex().items_center().gap(theme.control_gap).children((!self.is_editing()).then(|| self.identity_chip())).child(
                     Button::new(MODAL_SUBMIT_POST_BTN_ID)
                         .primary()
                         .small()
@@ -61,6 +62,12 @@ impl ComposerModalView {
                         }),
                 ),
             )
+    }
+
+    /// U-60: who the post goes out as, beside the post button; it opens the persona menu.
+    fn identity_chip(&self) -> impl IntoElement {
+        let choices = PersonaChoices { personas: self.personas.clone(), active: self.profile.as_ref().map(|p| p.id.clone()), on_pick: self.callbacks.on_pick_persona.clone() };
+        with_persona_menu(identity_button(dev_ids::COMPOSER_IDENTITY, self.profile.as_ref(), false, &self.theme), Anchor::BottomRight, &choices)
     }
 
     /// The primary button's label: save, post (all) or, with a moment picked (Y3), schedule (all).

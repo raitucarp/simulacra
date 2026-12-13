@@ -87,10 +87,4 @@ impl AppView {
         self.feed.feed_visible_count += FEED_WINDOW_INCREMENT;
         cx.notify();
     }
-
-    /// Cycles the active user persona from the feed.
-    pub(crate) fn cycle_profile(&mut self, _: &mut Window, cx: &mut Context<Self>) {
-        let _ = self.state.cycle_active_persona();
-        cx.notify();
-    }
 }

@@ -34,7 +34,8 @@ const fn group(key: &'static str, rows: &'static [SettingRow]) -> SettingsGroup 
 
 const GENERAL: &[SettingsGroup] = &[
     group("language", &[Field(F::General(Gen::Language)), Field(F::General(Gen::DateFormat)), Field(F::General(Gen::TimeFormat)), Field(F::General(Gen::FirstWeekday))]),
-    group("startup", &[Field(F::General(Gen::DefaultPersona)), Field(F::General(Gen::StartupScreen)), Action(Cmd::ReplayWelcome)]),
+    group("identity", &[Action(Cmd::YourName), Field(F::General(Gen::DefaultPersona)), Field(F::Import(Imp::Identity))]), // U-59, U-60: who you are and write as
+    group("startup", &[Field(F::General(Gen::StartupScreen)), Action(Cmd::ReplayWelcome)]),
     group("networks", &[Action(Cmd::ManageNetworks)]), // U-59
 ];
 const APPEARANCE: &[SettingsGroup] = &[
@@ -89,7 +90,7 @@ const JOURNEY: &[SettingsGroup] = &[ // WS4
     group("danger", &[Action(Cmd::ResetJourney)]),
 ];
 const IMPORT: &[SettingsGroup] = &[
-    group("splitting", &[Field(F::Import(Imp::Segmentation)), Field(F::Import(Imp::Identity))]),
+    group("splitting", &[Field(F::Import(Imp::Segmentation))]), // who imports post as: General › Identity (U-60)
     group("files", &[Field(F::Import(Imp::MaxFileMb)), Field(F::Import(Imp::KeepOriginal))]),
 ];
 const PRIVACY: &[SettingsGroup] = &[

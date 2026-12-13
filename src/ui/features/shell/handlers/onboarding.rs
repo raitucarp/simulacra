@@ -6,7 +6,7 @@ use super::super::binder::Binder;
 use super::super::view::AppView;
 use crate::state::NavigationTab;
 use crate::agent::runtime::model_label;
-use crate::ui::features::onboarding::{ConnectActions, ConnectView, TourActions, TourOverlay};
+use crate::ui::features::onboarding::{tour, ConnectActions, ConnectView, TourActions, TourOverlay, TourView, NAME_STEP};
 use gpui_kit::*;
 use std::rc::Rc;
 
@@ -27,7 +27,8 @@ impl AppView {
                 on_end: Rc::new(bind.act(Self::skip_welcome)),
                 connect,
             };
-            TourOverlay::new(&self.theme, (self.guides.tour_step, self.connect_view()), self.guides.tour_focus.clone(), actions)
+            let view = TourView { step: self.guides.tour_step, steps: tour(self.guides.name.is_some()), connect: self.connect_view(), name: self.guides.name.clone() };
+            TourOverlay::new(&self.theme, view, self.guides.tour_focus.clone(), actions)
         })
     }
 
@@ -46,10 +47,18 @@ impl AppView {
         }
     }
 
-    /// Shows the tour's step at `index`; the dialog keeps the keyboard, so its keys go on.
+    /// Shows the tour's step at `index` (going on from the name step saves the name, or stays to
+    /// say why not); the dialog keeps the keyboard, so its keys go on, and the name step gives it
+    /// to the name field.
     fn show_tour_step(&mut self, index: usize, window: &mut Window, cx: &mut Context<Self>) {
-        self.guides.tour_step = index;
-        window.focus(&self.guides.tour_focus, cx);
+        if self.leave_name_step((self.guides.tour_step, index), cx) {
+            self.guides.tour_step = index;
+        }
+        let on_name = self.guides.name.as_ref().filter(|_| tour(true).get(self.guides.tour_step).is_some_and(|step| step.key == NAME_STEP));
+        match on_name.map(|name| name.name.clone()) {
+            Some(field) => field.update(cx, |field, cx| field.focus(window, cx)),
+            None => window.focus(&self.guides.tour_focus, cx),
+        }
         cx.notify();
     }
 
@@ -72,12 +81,14 @@ impl AppView {
             return self.close_settings_then(Some(then), window, cx); // U-03: unsaved AI changes are asked about first
         }
         self.chrome.is_onboarding_open = true;
+        self.guides.tour_step = 0;
+        self.ask_name_in_tour(window, cx); // U-59
         self.show_tour_step(0, window, cx);
     }
 
     fn finish_welcome(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.chrome.is_onboarding_open = false;
-        self.guides.tour_step = 0;
+        (self.guides.tour_step, self.guides.name) = (0, None);
         self.state.set_onboarding_done(true);
         window.focus(&self.palette.shell_focus, cx);
         cx.notify();

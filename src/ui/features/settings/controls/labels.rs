@@ -29,7 +29,7 @@ fn option_group(field: SettingField) -> Option<&'static str> {
         F::Journey(JourneyField::Class) => "journey_class", // WS4
         F::Journey(JourneyField::CadenceView) => "cadence_view",
         F::Appearance(AppearanceField::ReadingWidth) => "reading_width",
-        F::Writing(WritingField::DefaultIdentity) | F::Import(ImportField::Identity) => "identity",
+        F::Import(ImportField::Identity) => "identity",
         F::Writing(WritingField::WikilinkClick) => "wikilink_click",
         F::Writing(WritingField::HashtagClick) => "hashtag_click",
         F::Writing(WritingField::AutoArchive) => "auto_archive",

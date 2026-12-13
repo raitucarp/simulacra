@@ -18,18 +18,13 @@ impl AppState {
         let target_post_id = &self.action_target(target_post_id);
         let author = self.current_profile_or_err()?;
 
-        // Check if author has already reposted this target post
-        let already_reposted = self
-            .posts
-            .iter()
-            .any(|p| p.repost_id.as_ref() == Some(target_post_id) && p.author_id == author.id);
-        let is_now_reposted = !already_reposted;
+        let is_now_reposted = !self.is_reposted(target_post_id); // U-60: this persona's repost only
 
         let (target_network_id, new_repost_count) =
             self.apply_repost_toggle(target_post_id, is_now_reposted)?;
 
         if let Some(ref db) = self.db {
-            db.update_post_repost(target_post_id, new_repost_count, is_now_reposted)?;
+            db.update_post_repost(target_post_id, new_repost_count)?;
         }
 
         if !is_now_reposted {
@@ -39,7 +34,7 @@ impl AppState {
         self.publish_repost(target_post_id, target_network_id, author)
     }
 
-    /// Updates the target's repost flag and counter; returns its network and new count.
+    /// Updates the target's repost counter; returns its network and new count.
     fn apply_repost_toggle(
         &mut self,
         target_post_id: &PostId,
@@ -52,7 +47,6 @@ impl AppState {
             .get_mut(target_idx)
             .ok_or_else(|| target_not_found(target_post_id))?;
 
-        target.is_reposted = is_now_reposted;
         if is_now_reposted {
             target.reposts_count += 1;
         } else if target.reposts_count > 0 {

@@ -1,33 +1,33 @@
 //! Targeted post counter updates and repost removal.
 
-use super::{db_err, sql_bool, Database};
+use super::{db_err, Database};
 use crate::domain::{PostId, ProfileId};
 use crate::error::Result;
 use rusqlite::params;
 
-const UPDATE_LIKE: &str = "UPDATE posts SET likes = ?1, is_liked = ?2 WHERE id = ?3";
-const UPDATE_REPOST: &str = "UPDATE posts SET reposts_count = ?1, is_reposted = ?2 WHERE id = ?3";
+const UPDATE_LIKE: &str = "UPDATE posts SET likes = ?1 WHERE id = ?2";
+const UPDATE_REPOST: &str = "UPDATE posts SET reposts_count = ?1 WHERE id = ?2";
 const DELETE_REPOST: &str = "DELETE FROM posts WHERE repost_id = ?1 AND author_id = ?2";
 const UPDATE_REPLIES_COUNT: &str = "UPDATE posts SET replies_count = ?1 WHERE id = ?2";
 
 impl Database {
-    /// Updates like count and flag for a post.
-    pub fn update_post_like(&self, post_id: &PostId, likes: usize, is_liked: bool) -> Result<()> {
+    /// Updates the like count of a post (who liked it is kept in `post_reactions`, U-60).
+    pub fn update_post_like(&self, post_id: &PostId, likes: usize) -> Result<()> {
         self.conn
             .execute(
                 UPDATE_LIKE,
-                params![likes as i64, sql_bool(is_liked), post_id.as_str()],
+                params![likes as i64, post_id.as_str()],
             )
             .map_err(db_err)?;
         Ok(())
     }
 
-    /// Updates repost count and flag for a post.
-    pub fn update_post_repost(&self, post_id: &PostId, reposts_count: usize, is_reposted: bool) -> Result<()> {
+    /// Updates the repost count of a post (who reposted it is in the reposts themselves).
+    pub fn update_post_repost(&self, post_id: &PostId, reposts_count: usize) -> Result<()> {
         self.conn
             .execute(
                 UPDATE_REPOST,
-                params![reposts_count as i64, sql_bool(is_reposted), post_id.as_str()],
+                params![reposts_count as i64, post_id.as_str()],
             )
             .map_err(db_err)?;
         Ok(())

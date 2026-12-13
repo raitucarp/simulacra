@@ -20,7 +20,7 @@ mod indices;
 mod interactions;
 mod load;
 mod network_create; mod network_edit; mod network_moves; mod network_delete; mod network_examples; mod network_overview; mod network_trash; // Manage networks
-mod onboarding;
+mod onboarding; mod your_name; // U-59: "What should we call you?"
 mod networks;
 mod post_index;
 mod post_meta;

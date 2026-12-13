@@ -34,7 +34,7 @@ fn an_older_vault_gains_an_empty_trash() {
     db.conn.execute_batch("DROP TABLE trash; PRAGMA user_version = 13;").expect("a vault of version 13");
     db.init_schema().expect("migrates");
     assert_eq!(db.schema_version().expect("version"), LATEST_VERSION);
-    assert_eq!(LATEST_VERSION, 14);
+    assert!(LATEST_VERSION >= 14, "the Trash came with v14");
     assert!(db.load_trash().expect("load").is_empty());
     db.save_trash_item(&item()).expect("the table takes items");
     assert_eq!(db.load_trash().expect("load").len(), 1);

@@ -9,12 +9,11 @@ use super::user_card::render_interactive_user_card;
 use super::SidebarCallbacks;
 use crate::state::{AppState, NavigationTab};
 use crate::theme::ThemeTokens;
-use crate::ui::atoms::render_profile_avatar;
+use crate::ui::features::popovers::persona::{identity_button, with_persona_menu, PersonaChoices};
 use crate::ui::features::command_palette::{spec, CommandId};
 use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
 use gpui_kit::component::Icon;
-use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
 use std::rc::Rc;
@@ -42,13 +41,13 @@ pub(super) fn render_footer(state: &AppState, is_rail: bool, callbacks: &Sidebar
             .child(render_rail_avatar(state, callbacks, theme))
             .child(render_collapse_toggle(true, callbacks, theme));
     }
-    let (nav, switch) = (callbacks.on_select_nav.clone(), callbacks.on_command.clone());
+    let nav = callbacks.on_select_nav.clone();
     let preferences = div().flex().items_center().gap(theme.spacing_2xs).child(render_settings_row(callbacks, theme)).child(appearance).child(shortcuts).child(docs);
     footer.child(preferences).child(render_interactive_user_card(
         state.current_profile(),
         theme,
         move |window, cx| nav(NavigationTab::PersonaLab, window, cx),
-        move |window, cx| switch(CommandId::SwitchPersona, window, cx),
+        &persona_choices(state, callbacks),
     ))
 }
 
@@ -75,14 +74,12 @@ fn render_settings_row(callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Sta
         .child(div().flex_1().min_w_0().truncate().text_size(theme.font_size_label).child(t!("sidebar.settings").to_string()))
 }
 
-/// The active persona's avatar; opens the Persona Lab.
-fn render_rail_avatar(state: &AppState, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Stateful<Div> {
-    let nav = callbacks.on_select_nav.clone();
-    div()
-        .id(RAIL_AVATAR_ID)
-        .p(theme.spacing_xs)
-        .cursor_pointer()
-        .rounded(theme.radius_md)
-        .pressable(theme, t!("a11y.open_persona_lab", name = state.current_profile().map(|p| p.name.as_str()).unwrap_or_default()).to_string(), Rc::new(move |window, cx| nav(NavigationTab::PersonaLab, window, cx)))
-        .when_some(state.current_profile(), |button, profile| button.child(render_profile_avatar(profile, theme.avatar_size_sm, theme)))
+/// The persona menu of `state`, its picks sent through `callbacks` (U-60).
+fn persona_choices(state: &AppState, callbacks: &SidebarCallbacks) -> PersonaChoices {
+    PersonaChoices::of(state, callbacks.on_persona.clone())
+}
+
+/// The active persona's avatar; opens the persona menu (U-60: the rail can switch too).
+fn render_rail_avatar(state: &AppState, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> impl IntoElement {
+    with_persona_menu(identity_button(RAIL_AVATAR_ID, state.current_profile(), true, theme), Anchor::BottomLeft, &persona_choices(state, callbacks))
 }

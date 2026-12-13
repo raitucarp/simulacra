@@ -29,13 +29,13 @@ fn settle(state: &mut AppState, failures: &mut tokio::sync::mpsc::UnboundedRecei
 #[test]
 fn a_like_that_was_not_stored_is_taken_back() {
     let (mut state, mut failures) = failing("posts");
-    let post = state.posts.iter().find(|post| !post.is_liked).expect("an unliked post").id.clone();
+    let post = state.posts.iter().find(|post| !state.is_liked(&post.id)).expect("an unliked post").id.clone();
     let likes = state.get_post(&post).unwrap().likes;
     state.toggle_like(&post);
-    assert!(state.get_post(&post).unwrap().is_liked, "the like shows at once");
+    assert!(state.is_liked(&post), "the like shows at once");
     assert!(settle(&mut state, &mut failures), "the failed write is reported");
     let reloaded = state.get_post(&post).unwrap();
-    assert!(!reloaded.is_liked && reloaded.likes == likes, "the like was never stored, so it is gone");
+    assert!(!state.is_liked(&post) && reloaded.likes == likes, "the like was never stored, so it is gone");
 }
 
 #[test]
@@ -55,13 +55,13 @@ fn a_post_that_was_not_stored_disappears_and_a_deleted_one_comes_back() {
 #[test]
 fn stored_changes_survive_the_rollback_of_another() {
     let (mut state, mut failures) = failing("documents");
-    let liked = state.posts.iter().find(|post| !post.is_liked).unwrap().id.clone();
+    let liked = state.posts.iter().find(|post| !state.is_liked(&post.id)).unwrap().id.clone();
     state.toggle_like(&liked);
     let doc = state.documents[0].id.clone();
     state.delete_document(&doc).expect("in memory");
     assert!(settle(&mut state, &mut failures));
     assert!(state.documents.iter().any(|d| d.id == doc), "the failed delete is taken back");
-    assert!(state.get_post(&liked).unwrap().is_liked, "the stored like stays");
+    assert!(state.is_liked(&liked), "the stored like stays");
 }
 
 #[test]

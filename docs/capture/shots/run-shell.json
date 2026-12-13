@@ -438,9 +438,8 @@
     "target": "sidebar-user-card-container"
    },
    {
-    "do": "click",
-    "x": 214,
-    "y": 869
+    "do": "command",
+    "key": "switch_persona"
    },
    {
     "do": "wait"

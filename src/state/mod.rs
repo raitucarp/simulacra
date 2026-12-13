@@ -18,5 +18,5 @@ pub use store::{
 };
 pub use threads::{
     build_conversation, feed_entries, feed_position, group_conversations, ranked_feed_entries, ranked_feed_position,
-    Conversation, FeedRanking, FeedTab, ReplyBranch, ReplyLimits, StreamCache,
+    Conversation, FeedRanking, FeedTab, ReplyLimits, ReplyRow, StreamCache,
 };

@@ -18,7 +18,7 @@ pub const SETTINGS_ALLOW_LIST: &[SettingKey] = &[
     SettingKey::ThemeDarkPalette, SettingKey::ThemeLightPalette, SettingKey::PrefsGeneral, SettingKey::PrefsAppearance,
     SettingKey::PrefsWriting, SettingKey::PrefsAi, SettingKey::PrefsEmbeddings, SettingKey::PrefsImages, SettingKey::PrefsAgents,
     SettingKey::PrefsLearning, SettingKey::PrefsImport, SettingKey::PrefsPrivacy, SettingKey::PrefsNotifications,
-    SettingKey::PrefsAdvanced, SettingKey::InspectorMode,
+    SettingKey::PrefsAdvanced, SettingKey::InspectorMode, SettingKey::InspectorProperties,
 ];
 
 /// What a redacted value reads.

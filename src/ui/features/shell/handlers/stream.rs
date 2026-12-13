@@ -17,6 +17,7 @@ impl AppView {
     /// Shows or collapses the replies the inspector hides behind "show more".
     pub(crate) fn toggle_inspector_replies(&mut self, _: &mut Window, cx: &mut Context<Self>) {
         self.feed.inspector_expanded = !self.feed.inspector_expanded;
+        self.inspector.more_replies = None; // P19: folding drops the extra pages too
         cx.notify();
     }
 

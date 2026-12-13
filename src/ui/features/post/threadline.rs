@@ -60,6 +60,7 @@ pub(crate) fn render_avatar_column(
         .flex_shrink_0()
         .w(theme.post_avatar_col_width)
         .h_full()
+        .self_stretch() // P19: the column spans the whole card, so the line reaches the card below
         .flex()
         .flex_col()
         .items_center()

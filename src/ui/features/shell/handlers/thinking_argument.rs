@@ -28,7 +28,7 @@ impl AppView {
         let Some(post) = self.state.get_post(root) else { return Vec::new() };
         let conversation = build_conversation(&self.state, post, ReplyLimits::UNLIMITED);
         let line = |post: &Post| ThreadPost { id: post.id.clone(), author: self.state.author_of(post).name.clone(), text: post.content.clone() };
-        let replies = conversation.branches.iter().flat_map(|branch| std::iter::once(branch.reply).chain(branch.nested.iter().copied()));
+        let replies = conversation.replies();
         std::iter::once(post).chain(replies).map(line).collect()
     }
 

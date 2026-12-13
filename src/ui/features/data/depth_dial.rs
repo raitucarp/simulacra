@@ -73,7 +73,9 @@ pub fn render_depth_dial(post: &Post, rendering: Option<&Revision>, view: &Depth
     }
     let chosen = view.chosen.get(&post.id).copied();
     let buttons = [Some(Depth::Simpler), None, Some(Depth::Expert)].map(|depth| dial_button(&post.id, depth, chosen, on_event));
-    let dial = div().flex().items_center().gap(theme.spacing_3xs).child(Icon::new(LucideIcon::Gauge).xsmall().text_color(theme.text_muted)).children(buttons);
+    let label = div().pr(theme.spacing_2xs).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(t!("posts.depth.label").to_string()); // U-37: named
+    let dial = div().flex().flex_wrap().items_center().gap(theme.spacing_3xs).child(Icon::new(LucideIcon::Gauge).xsmall().text_color(theme.text_muted)).child(label).children(buttons);
     let panel = chosen.map(|depth| panel(&post.id, depth, rendering, view, on_event, theme));
-    Some(div().w_full().px(theme.panel_padding).pb(theme.spacing_sm).flex().flex_col().gap(theme.spacing_xs).child(dial).children(panel))
+    let text_column = theme.panel_padding + theme.post_avatar_col_width + theme.spacing_md; // U-37: lined up with the post's text
+    Some(div().w_full().pl(text_column).pr(theme.panel_padding).pb(theme.spacing_sm).flex().flex_col().gap(theme.spacing_xs).child(dial).children(panel))
 }

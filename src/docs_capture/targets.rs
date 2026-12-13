@@ -13,6 +13,7 @@ const KIT_IDS: &[&str] = &["popup-menu", "items", "submenu", "input", "input-sta
 const ENGLISH: &str = include_str!("../../locales/en.yml");
 const DATA: &[&str] = &[
     include_str!("../../assets/fixtures/demo_posts.json"),
+    include_str!("../../assets/fixtures/demo_threads.json"),
     include_str!("../../assets/fixtures/demo_practice.json"),
     include_str!("../../assets/fixtures/demo_journal.json"),
     include_str!("../../assets/seed/posts.json"),

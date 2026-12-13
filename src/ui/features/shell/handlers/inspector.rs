@@ -21,6 +21,16 @@ impl AppView {
                 cx.notify();
             }
             InspectorCommand::EnableAutonomy => self.enable_autonomous_posting(window, cx),
+            InspectorCommand::MoreReplies(id) => {
+                let pages = self.inspector.more_replies.as_ref().filter(|(at, _)| at == &id).map_or(0, |(_, pages)| *pages);
+                self.inspector.more_replies = Some((id, pages + 1));
+                cx.notify();
+            }
+            InspectorCommand::ShowProperties(open) => {
+                self.inspector.properties_open = Some(open);
+                InspectorState::save_properties(self.state.db.as_ref(), open);
+                cx.notify();
+            }
         }
     }
 

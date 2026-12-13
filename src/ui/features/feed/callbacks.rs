@@ -49,6 +49,7 @@ pub(crate) struct CardMode {
     /// Whether clicking the card selects it (the inspected root card is not selectable).
     pub selectable: bool,
     pub focus: Option<gpui_kit::FocusHandle>, // P14: the stream's roving focus, on the card the keyboard stands on
+    pub measure: Option<gpui_kit::Pixels>, // U-37: the reading measure of the text column (the inspector's cards)
 }
 
 /// Binds a `(PostId, Window, App)` callback to one post.
@@ -88,7 +89,7 @@ impl PostCallbacks {
             credence: self.credence.as_ref().filter(|_| target.human).map(|source| source.controls(&target_id)),
             data: self.data.as_ref().map(|source| DataControls { lifecycle: target.lifecycle, auto_archive: target.auto_archive, symbols: target.symbols.clone(), version: target.version, replied_to: target.replied_to, locked: target.locked, facts: target.facts.clone(), by_agent: target.agent, ..source.controls(&target_id, target.human) }),
             reactions: self.reactions.as_ref().map(|source| source.controls(&target_id, state)),
-            focus: None,
+            focus: None, measure: None,
         }
     }
 
@@ -101,7 +102,7 @@ impl PostCallbacks {
     /// Renders `post` as a card whose actions dispatch to these callbacks.
     pub(crate) fn render_post(&self, post: &Post, state: &AppState, theme: &ThemeTokens, mode: CardMode) -> AnyElement {
         let target = CardTarget::resolve(post, state);
-        let handlers = PostCardHandlers { focus: mode.focus, ..self.handlers_for(post, state, target, mode.selectable) };
+        let handlers = PostCardHandlers { focus: mode.focus, measure: mode.measure, ..self.handlers_for(post, state, target, mode.selectable) };
         render_post_item(post, state, theme, mode.is_focused, mode.style, handlers).into_any_element()
     }
 }

@@ -18,6 +18,7 @@ mod records;
 mod review;
 mod rules;
 mod sets; // the sets made for one guide each
+mod threads; // P19: the threads guide
 mod touches;
 
 #[cfg(test)]
@@ -33,7 +34,7 @@ use std::path::{Path, PathBuf};
 
 /// The sets: the demo (a season of philosophy notes), the same with far more of everything,
 /// a vault with nothing written in it yet, and the demo with more for one guide each.
-pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "canvas", "alchemy", "frames", "publications"];
+pub const NAMES: &[&str] = &["demo", "busy", "empty", "rules", "canvas", "alchemy", "frames", "publications", "threads"];
 
 /// The preferences every set starts with: no guide, notice or motion in the way.
 const PREFERENCES: &str = r#"{"appearance": {"reduced_motion": true, "guides": false}, "journey": {"xp_toasts": false, "celebrations": false},

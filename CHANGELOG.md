@@ -23,6 +23,21 @@ second number and fixes alone raise the third.
   attached image, a Text studio modifier, a row of a publication's chain, a saved search, and
   resetting or deleting a workspace each offer **Undo**. A ticked task stays on the Tasks page,
   struck through, for a moment.
+- **Threads read as trees.** The Thread Inspector shows every reply at every depth, each answer
+  indented under the post it answers with a thread line running down from it. Past three levels
+  replies line up, and one that doesn't answer the post right above it says **Replying to
+  @name**. A very long conversation opens 40 replies at a time.
+- **One "Links here" part.** The posts that link to, quote, embed or use the focused post as a
+  property are listed together under its replies.
+
+### Changed
+
+- **A calmer Thread Inspector.** Replies come right under the focused post. **Properties** stays
+  folded to one line on a post without any, and the inspector remembers whether you opened it.
+  Post text keeps to the reading width set in Settings › Appearance, and the depth dial is
+  labelled **Reading level (AI)**.
+- **A reply to a deleted post** starts its thread with "A post no longer here" instead of
+  silently dropping the missing part.
 
 ## [0.6.0] - 2026-12-12
 

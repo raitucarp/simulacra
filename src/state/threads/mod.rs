@@ -7,7 +7,7 @@ mod grouping;
 mod ranking;
 mod stream_cache;
 
-pub use conversation::{build_conversation, Conversation, ReplyBranch, ReplyLimits};
+pub use conversation::{build_conversation, Conversation, ReplyLimits, ReplyRow};
 pub use grouping::{feed_entries, feed_position, group_conversations};
 pub use ranking::{ranked_feed_entries, ranked_feed_position, FeedRanking};
 pub use stream_cache::{stream_posts, StreamCache};
@@ -45,3 +45,5 @@ impl FeedTab {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tree_tests;

@@ -74,7 +74,6 @@ src/ui/features/post/body/inline.rs 1
 src/ui/features/post/checklist/row.rs 1
 src/ui/features/post_actions/choices.rs 1
 src/ui/features/post_actions/rail.rs 1
-src/ui/features/properties/backlinks.rs 2
 src/ui/features/properties/block.rs 1
 src/ui/features/properties/chip.rs 1
 src/ui/features/properties/manage.rs 1

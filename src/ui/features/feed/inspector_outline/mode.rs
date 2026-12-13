@@ -19,6 +19,17 @@ pub struct InspectorView {
     pub argument: Option<gpui_kit::Entity<crate::ui::features::thinking::argument::ArgumentPanel>>,
     /// W4: the calendar month chosen in the thread rooted at this post (this session).
     pub month: Option<(PostId, YearMonth)>,
+    /// P19: the extra pages of replies shown in the thread of this post ("Show N more replies").
+    pub more_replies: Option<(PostId, usize)>,
+    /// P19: whether the Properties part is open, as the user last left it (unset: open when the post has some).
+    pub properties_open: Option<bool>,
+}
+
+impl InspectorView {
+    /// The extra pages of replies shown under `focused`.
+    pub fn more_pages(&self, focused: &PostId) -> usize {
+        self.more_replies.as_ref().filter(|(id, _)| id == focused).map_or(0, |(_, pages)| *pages)
+    }
 }
 
 /// Something done in the inspector's chrome or outline.
@@ -31,6 +42,10 @@ pub enum InspectorCommand {
     Month { root: PostId, month: YearMonth },
     /// "Turn it on" in the grounding callout's "Autonomous posting is off" notice.
     EnableAutonomy,
+    /// P19: one more page of replies in the thread of this post.
+    MoreReplies(PostId),
+    /// P19: opens or folds the Properties part (remembered).
+    ShowProperties(bool),
 }
 
 /// Sends an inspector command to the shell.

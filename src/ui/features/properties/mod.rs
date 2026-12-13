@@ -6,10 +6,12 @@
 //! - [`menu`]: "…" ▸ Organize ▸ Properties ▸ Add property…, the recent keys, Manage….
 //! - [`picker`]: the two-step picker (a key with suggestions, then a post found by its words);
 //!   [`manage`]: every property of a post, reordered or removed, with the guide card.
-//! - [`backlinks`]: the inspector's Properties section and "Used as 'source' by 3 posts".
+//! - [`inspector`]: the inspector's Properties part (folded when empty, P19); [`links`]: its
+//!   "Used as 'source' by 3 posts" groups, shown under the inspector's "Links here".
 //! - [`table`]: a set of posts as a table whose columns are property keys.
 
-pub mod backlinks;
+pub mod inspector;
+pub mod links;
 pub mod block;
 pub mod chip;
 pub mod keys;

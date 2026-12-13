@@ -25,6 +25,9 @@ pub struct InspectorView {
     pub properties_open: Option<bool>,
     /// P17: the conversation's scroll, put where each thread was left by the shell.
     pub scroll: gpui_kit::ScrollHandle,
+    /// P18: whether agents can speak and why not (the title bar chip's status), for the "No
+    /// replies yet" card and the first steps of an empty network (`None`: not known).
+    pub agents: Option<crate::agent::schedule::AgentsStatus>,
 }
 
 impl InspectorView {
@@ -42,12 +45,18 @@ pub enum InspectorCommand {
     Outline { root: PostId, command: OutlineCommand },
     /// W4: show `month` in the calendar of the thread rooted at `root`.
     Month { root: PostId, month: YearMonth },
-    /// "Turn it on" in the grounding callout's "Autonomous posting is off" notice.
+    /// "Turn on autonomous posting" on the "No replies yet" card.
     EnableAutonomy,
     /// P19: one more page of replies in the thread of this post.
     MoreReplies(PostId),
     /// P19: opens or folds the Properties part (remembered).
     ShowProperties(bool),
+    /// P18: "Ask an agent to reply" to the post nobody has answered.
+    AskReply(PostId),
+    /// P18: "Connect a model" (Settings › AI & Models).
+    OpenAiSettings,
+    /// P18: "Change quiet hours" (Settings › Agents).
+    OpenAgentSettings,
 }
 
 /// Sends an inspector command to the shell.

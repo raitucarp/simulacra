@@ -31,6 +31,12 @@ impl AppView {
                 InspectorState::save_properties(self.state.db.as_ref(), open);
                 cx.notify();
             }
+            InspectorCommand::AskReply(post) => self.ask_agent_to_reply(&post, window, cx), // P18
+            InspectorCommand::OpenAiSettings => {
+                self.open_ai_settings(window, cx);
+                cx.notify();
+            }
+            InspectorCommand::OpenAgentSettings => self.open_agent_settings(window, cx),
         }
     }
 

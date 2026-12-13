@@ -18,6 +18,7 @@ mod inspector_answers; // N9
 mod inspector_rules; // if-then posts
 mod inspector_depth; // N5
 mod inspector_grounding;
+mod inspector_start; // P18: the first steps of an empty network
 mod inspector_header;
 mod inspector_mode_toggle;
 mod inspector_views; // epic W

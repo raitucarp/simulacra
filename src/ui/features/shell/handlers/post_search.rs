@@ -79,6 +79,7 @@ impl AppView {
         let rewrite = match event {
             SearchEvent::RemoveFilter(filter, negated) => Some(host.query.without_filter(&filter, negated)),
             SearchEvent::ToggleFilter(filter) => Some(host.query.toggled_filter(filter)),
+            SearchEvent::Clear(all) => Some(if all { PostQuery::default() } else { PostQuery { filters: Vec::new(), excluded_filters: Vec::new(), ..host.query.clone() } }), // P18
             SearchEvent::Step(forward) => {
                 host.selected = stepped(host.selected, host.rows.len(), forward);
                 host.selected.into_iter().for_each(|at| host.scroll.scroll_to_item(crate::ui::features::search::result_scroll_index(at)));

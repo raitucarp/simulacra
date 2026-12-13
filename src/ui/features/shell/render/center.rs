@@ -91,7 +91,7 @@ impl AppView {
             theme: &self.theme,
             feed_tab: self.feed.feed_tab,
             inspector_expanded: self.feed.inspector_expanded, layout,
-            stream: crate::ui::features::feed::StreamInputs { end: Some(self.end_card(&bind)), empty: EmptyCause::of(self.feed.stream.query(), self.state.feed_day_filter, self.feed.feed_tab), failed: self.failed_rows(&bind), ..self.feed.stream.inputs(bind.entity()) }, // N4; U-13
+            stream: crate::ui::features::feed::StreamInputs { end: Some(self.end_card(&bind)), empty: EmptyCause::of(self.feed.stream.query(), self.state.feed_day_filter, self.feed.feed_tab, self.state.current_network_posts().next().is_some()), on_empty: Some(Rc::new(bind.with(Self::on_empty_stream))), failed: self.failed_rows(&bind), ..self.feed.stream.inputs(bind.entity()) }, // N4; U-13; P18
             on_load_more: Some(bind.boxed_act(Self::load_more_posts)),
             on_select_feed_tab: bind.boxed(Self::select_feed_tab),
             on_toggle_replies: bind.boxed_act(Self::toggle_inspector_replies),
@@ -112,7 +112,7 @@ impl AppView {
             on_cycle_profile: bind.boxed_act(Self::cycle_profile),
             on_run_command: Rc::new(bind.with(Self::run_command)),
             on_post_action: Self::post_action_callback(bind), credence: Some(self.credence_source(bind)), data: Some(self.data_source(bind)), reactions: Some(self.reaction_source(bind)), locks: Some(self.lock_source(bind)), code: self.code_actions(bind), // X4, P5
-            inspector: InspectorView { argument: Some(self.thinking.argument.clone()), mode: self.inspector_view_mode(), ..self.inspector.view() }, // W8
+            inspector: InspectorView { argument: Some(self.thinking.argument.clone()), mode: self.inspector_view_mode(), agents: Some(self.agents_status()), ..self.inspector.view() }, // W8; P18
             on_inspector: Rc::new(bind.with(Self::run_inspector_command)), discovery: self.feed_discovery(bind), board: self.frame_board(bind), // frames
         })
     }

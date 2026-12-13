@@ -2,7 +2,8 @@
 
 use super::super::view::AppView;
 use crate::i18n::Language;
-use crate::state::NavigationTab;
+use crate::state::{FeedTab, NavigationTab};
+use crate::ui::features::feed::filter::EmptyAction;
 use crate::ui::features::feed::DEFAULT_FEED_WINDOW_SIZE;
 use crate::ui::features::sidebar_right::RightSidebarTab;
 use crate::ui::responsive::LayoutClass;
@@ -129,5 +130,16 @@ impl AppView {
     /// Clears the tag or search narrowing the feed (the × of its chip above the stream).
     pub(crate) fn clear_stream_filter(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.search_topic("", window, cx);
+    }
+
+    /// P18: the empty stream's "Clear filters" (the search and the day) or "Show all" (For you).
+    pub(crate) fn on_empty_stream(&mut self, action: EmptyAction, window: &mut Window, cx: &mut Context<Self>) {
+        match action {
+            EmptyAction::ClearFilters => {
+                self.clear_stream_filter(window, cx);
+                self.clear_day_filter(window, cx);
+            }
+            EmptyAction::ShowAll => self.select_feed_tab(FeedTab::ForYou, window, cx),
+        }
     }
 }

@@ -5,6 +5,7 @@
 //! wraps the native image file dialog used by several features; `document_picker` does the same
 //! for plain-text vault documents.
 
+pub mod art_action; // P18: the next step of an empty state
 pub mod art_state;
 pub mod autonomy_notice; // U-21: autonomous posting is off, with a switch in place
 pub mod badge;
@@ -31,6 +32,7 @@ pub mod status_dot;
 pub mod stepper;
 pub mod truncated; // U-43: one-line user content with its full text on hover
 
+pub use art_action::ArtAction;
 pub use art_state::{art_note, art_state, ArtState};
 pub use autonomy_notice::autonomy_off_notice;
 pub use badge::{meta_badge, mono_tag, BadgeColors};

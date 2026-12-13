@@ -119,7 +119,7 @@ impl StreamList {
     /// Inputs of the feed's virtualized stream, reading the store through `view`.
     pub fn inputs(&self, view: &Entity<AppView>) -> StreamInputs {
         let keys = Some((self.focus.clone(), on_key(view.clone())));
-        StreamInputs { list: self.list.clone(), rows: self.rows.clone(), reader: reader(view.clone()), end: None, empty: Default::default(), inspected: None, failed: Default::default(), keys }
+        StreamInputs { list: self.list.clone(), rows: self.rows.clone(), reader: reader(view.clone()), end: None, empty: Default::default(), on_empty: None, inspected: None, failed: Default::default(), keys }
     }
 }
 

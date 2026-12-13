@@ -32,7 +32,7 @@ macro_rules! command_ids {
 
 command_ids! {
     /// Screens of the primary navigation.
-    GoTimeline => "go_timeline",
+    GoTimeline => "go_timeline", GoBack => "go_back", GoForward => "go_forward", // the second and third: P17, through the places visited
     GoKnowledge => "go_knowledge",
     GoAgents => "go_agents",
     GoPersonas => "go_personas",

@@ -1,4 +1,5 @@
-//! The footer: preferences (Settings, Appearance, Keyboard shortcuts) beside the identity card.
+//! The footer: preferences (Settings, Appearance, Keyboard shortcuts) and the documentation
+//! (P17) beside the identity card.
 //! The rail stacks the same buttons and the avatar, then the expand button.
 
 use crate::ui::dev_ids;
@@ -21,6 +22,7 @@ use std::rc::Rc;
 const SETTINGS_ROW_ID: &str = dev_ids::SIDEBAR_SETTINGS;
 const APPEARANCE_ID: &str = dev_ids::SIDEBAR_APPEARANCE;
 const SHORTCUTS_ID: &str = dev_ids::SIDEBAR_SHORTCUTS;
+const DOCS_ID: &str = dev_ids::SIDEBAR_DOCS; // P17: the docs as a place of the footer
 const SETTINGS_ID: &str = "sidebar-footer-settings-icon";
 const RAIL_AVATAR_ID: &str = dev_ids::SIDEBAR_RAIL_AVATAR;
 
@@ -28,6 +30,7 @@ pub(super) fn render_footer(state: &AppState, is_rail: bool, callbacks: &Sidebar
     let footer = div().flex().flex_col().gap(theme.spacing_2xs).pt(theme.spacing_xs).border_t(theme.border_width_hairline).border_color(theme.border_subtle);
     let appearance = render_icon_button(APPEARANCE_ID, LucideIcon::Palette, spec(CommandId::OpenAppearance).title(), CommandId::OpenAppearance, callbacks, theme);
     let shortcuts = render_icon_button(SHORTCUTS_ID, LucideIcon::Keyboard, spec(CommandId::ShowShortcuts).title(), CommandId::ShowShortcuts, callbacks, theme);
+    let docs = render_icon_button(DOCS_ID, LucideIcon::BookOpenText, spec(CommandId::OpenDocs).title(), CommandId::OpenDocs, callbacks, theme);
     if is_rail {
         let settings = render_icon_button(SETTINGS_ID, LucideIcon::Settings, spec(CommandId::OpenSettings).title(), CommandId::OpenSettings, callbacks, theme);
         return footer
@@ -35,11 +38,12 @@ pub(super) fn render_footer(state: &AppState, is_rail: bool, callbacks: &Sidebar
             .child(settings)
             .child(appearance)
             .child(shortcuts)
+            .child(docs)
             .child(render_rail_avatar(state, callbacks, theme))
             .child(render_collapse_toggle(true, callbacks, theme));
     }
     let (nav, switch) = (callbacks.on_select_nav.clone(), callbacks.on_command.clone());
-    let preferences = div().flex().items_center().gap(theme.spacing_2xs).child(render_settings_row(callbacks, theme)).child(appearance).child(shortcuts);
+    let preferences = div().flex().items_center().gap(theme.spacing_2xs).child(render_settings_row(callbacks, theme)).child(appearance).child(shortcuts).child(docs);
     footer.child(preferences).child(render_interactive_user_card(
         state.current_profile(),
         theme,

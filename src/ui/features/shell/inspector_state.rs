@@ -26,6 +26,8 @@ pub struct InspectorState {
     pub more_replies: Option<(PostId, usize)>,
     /// P19: whether the Properties part is open (unset until the user opens or folds it).
     pub properties_open: Option<bool>,
+    /// P17: the conversation's scroll (where each thread was left is the history's).
+    pub scroll: gpui_kit::ScrollHandle,
 }
 
 impl InspectorState {
@@ -35,7 +37,7 @@ impl InspectorState {
         let mode = read(SettingKey::InspectorMode).and_then(|key| PostView::from_key(&key)).unwrap_or_default();
         let memory = ViewMemory::from_json(read(SettingKey::ViewChoices).as_deref());
         let properties_open = read(SettingKey::InspectorProperties).and_then(|value| value.parse().ok());
-        Self { mode, memory, outlines: OutlineMemory::default(), focus: cx.focus_handle(), month: None, more_replies: None, properties_open }
+        Self { mode, memory, outlines: OutlineMemory::default(), focus: cx.focus_handle(), month: None, more_replies: None, properties_open, scroll: Default::default() }
     }
 
     /// Queues `mode` for the settings table.
@@ -65,6 +67,6 @@ impl InspectorState {
 
     /// The view the feed renders.
     pub fn view(&self) -> InspectorView {
-        InspectorView { mode: self.mode, outlines: self.outlines.clone(), focus: self.focus.clone(), argument: None, month: self.month.clone(), more_replies: self.more_replies.clone(), properties_open: self.properties_open }
+        InspectorView { mode: self.mode, outlines: self.outlines.clone(), focus: self.focus.clone(), argument: None, month: self.month.clone(), more_replies: self.more_replies.clone(), properties_open: self.properties_open, scroll: self.scroll.clone() }
     }
 }

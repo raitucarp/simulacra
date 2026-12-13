@@ -33,7 +33,7 @@ impl AppView {
             CommandId::NewAgent => self.open_forge_new(window, cx), CommandId::NewAgentFromDescription => self.open_conjure_command(window, cx),
             CommandId::CreateNetwork => self.open_create_network(window, cx),
             CommandId::SwitchNetwork => self.toggle_workspace(window, cx), CommandId::ManageNetworks => self.on_data_event(crate::ui::features::data::DataEvent::Networks(crate::ui::features::networks::NetworksEvent::Open), window, cx), // U-59
-            CommandId::SwitchPersona => self.switch_persona(window, cx),
+            CommandId::SwitchPersona => self.switch_persona(window, cx), CommandId::GoBack => self.go_back(window, cx), CommandId::GoForward => self.go_forward(window, cx), // P17
             CommandId::PinThread => self.pin_open_thread(window, cx),
             CommandId::OpenSettings => self.open_settings_tab(SettingsTab::General, window, cx), CommandId::OpenAppearance => self.open_settings_tab(SettingsTab::Appearance, window, cx), CommandId::SupportSimulacra => self.open_settings_tab(SettingsTab::About, window, cx),
             CommandId::ToggleSidebar => self.toggle_left_sidebar(window, cx), CommandId::ToggleRightSidebar => self.toggle_right_sidebar(window, cx),

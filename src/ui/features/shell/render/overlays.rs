@@ -7,7 +7,7 @@ use crate::ui::features::composer::ComposerModalPanel;
 use crate::ui::features::journey::celebration::CelebrationLayer;
 use crate::ui::features::journey::PomodoroClock;
 use crate::ui::features::popovers::workspace::MENU_ANCHOR_ID;
-use crate::ui::features::title_bar::{AgentsChipActions, AgentsChips, AppTitleBar};
+use crate::ui::features::title_bar::{AgentsChipActions, AgentsChips, AppTitleBar, HistoryButtons};
 use std::rc::Rc;
 use gpui_kit::*;
 
@@ -29,6 +29,15 @@ impl AppView {
         .mini_timer(self.mini_timer(cx)) // WS4
         .workspaces(self.workspaces.prefs.clone(), self.workspace_handler(bind)) // the mode tabs
         .agents_chips(self.agents_chips(bind)) // P13
+        .history(self.history_buttons(bind)) // P17
+    }
+
+    /// The title bar's Back and Forward, each greyed out with nowhere to go (P17).
+    fn history_buttons(&self, bind: &Binder) -> HistoryButtons {
+        let places = &self.history.places;
+        let back = places.can_go_back().then(|| bind.boxed_act(Self::go_back));
+        let forward = places.can_go_forward().then(|| bind.boxed_act(Self::go_forward));
+        HistoryButtons { back, forward }
     }
 
     /// Whether agents can speak, who is writing, and what the chips' menus can do (P13).

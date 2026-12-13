@@ -44,6 +44,12 @@ impl DocsPanel {
         cx.notify();
     }
 
+    /// Opens page `slug` where it was read to (P17: the docs as a place Back returns to).
+    pub fn resume(&mut self, slug: &str, cx: &mut Context<Self>) {
+        self.show(slug, Start::Resume, cx);
+        self.history.visit(slug);
+    }
+
     /// Keeps where the open page is read to.
     pub fn remember_place(&mut self) {
         if let Some(page) = &self.page {
@@ -60,10 +66,7 @@ impl DocsPanel {
             }
             DocsAction::FollowHref(href) => self.follow(Some(href), window, cx),
             DocsAction::Open { slug, anchor } => self.open_from_click(&slug, anchor.as_deref(), window, cx),
-            DocsAction::Resume(slug) => {
-                self.show(&slug, Start::Resume, cx);
-                self.history.visit(&slug);
-            }
+            DocsAction::Resume(slug) => self.resume(&slug, cx),
             DocsAction::Section(anchor) => self.scroll_to_section(&anchor),
             DocsAction::Tab(id, at) => self.choose(|choices| _ = choices.tabs.insert(id, at)),
             DocsAction::Accordion(id) => self.choose(|choices| if !choices.open.remove(&id) { choices.open.insert(id); }),
@@ -106,6 +109,17 @@ impl DocsPanel {
     pub(super) fn open_from_click(&mut self, slug: &str, anchor: Option<&str>, window: &mut Window, cx: &mut Context<Self>) {
         self.open(slug, anchor, cx);
         self.focus_reader(window, cx);
+    }
+
+    /// Alt+← / Alt+→ and the mouse's side buttons: a step through the pages visited; whether
+    /// there was one that way (without, the window's own Back and Forward take the key, P17).
+    pub(in crate::ui::features::docs) fn step_pages(&mut self, forward: bool, cx: &mut Context<Self>) -> bool {
+        let can = if forward { self.history.can_go_forward() } else { self.history.can_go_back() };
+        if can {
+            self.step_history(forward, cx);
+            cx.notify();
+        }
+        can
     }
 
     fn step_history(&mut self, forward: bool, cx: &mut Context<Self>) {

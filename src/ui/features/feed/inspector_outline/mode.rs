@@ -23,6 +23,8 @@ pub struct InspectorView {
     pub more_replies: Option<(PostId, usize)>,
     /// P19: whether the Properties part is open, as the user last left it (unset: open when the post has some).
     pub properties_open: Option<bool>,
+    /// P17: the conversation's scroll, put where each thread was left by the shell.
+    pub scroll: gpui_kit::ScrollHandle,
 }
 
 impl InspectorView {

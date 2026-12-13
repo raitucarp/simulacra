@@ -50,6 +50,7 @@ fn go(journey: bool) -> Submenu {
     let making = [C::GoTasks, C::GoRules, C::GoPublications, C::GoTextStudio];
     let practice = shown(&[C::GoReview, C::GoJournal, C::GoJourney], journey);
     let spec = MenuSpec::new()
+        .section(section(Some("menus.app.history"), &[C::GoBack, C::GoForward])) // P17
         .section(named("menus.app.places", &places))
         .section(named("palette.category.create", &making))
         .section(named("palette.category.practice", &practice))

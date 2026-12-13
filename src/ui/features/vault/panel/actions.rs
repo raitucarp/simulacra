@@ -59,8 +59,8 @@ impl VaultPanel {
         cx.notify();
     }
 
-    /// Documents the current screen shows.
-    pub(in crate::ui::features::vault) fn open_documents(&self) -> Vec<String> {
+    /// Documents the current screen shows (its entry, reader or editor; P17: Back and Forward).
+    pub fn open_documents(&self) -> Vec<String> {
         match &self.nav.current {
             Screen::Entry(id) | Screen::Reader(id) | Screen::Editor(Some(id)) => vec![id.clone()],
             Screen::Browse | Screen::SubjectIndex | Screen::Editor(None) => Vec::new(),

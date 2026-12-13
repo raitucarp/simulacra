@@ -66,10 +66,8 @@ impl Render for DocsPanel {
         let zoom = self.render_zoom(&send, width, window);
         let toolbar = self.render_toolbar(layout, &send, cx);
         let panes = self.render_panes(layout, &send, cx);
-        let back = |forward: bool| {
-            let send = send.clone();
-            move |_: &MouseDownEvent, window: &mut Window, cx: &mut App| send(if forward { DocsAction::Forward } else { DocsAction::Back }, window, cx)
-        };
+        // P17: with no page that way, the key and the side buttons go on to the window's Back.
+        let back = |forward: bool| cx.listener(move |this, _: &MouseDownEvent, _, cx| if this.step_pages(forward, cx) { cx.stop_propagation() });
         div()
             .dev_id(dev_ids::DOCS)
             .role(Role::Main)
@@ -79,8 +77,8 @@ impl Render for DocsPanel {
             .flex()
             .flex_col()
             .bg(self.theme.bg_app)
-            .on_action(cx.listener(|this, _: &GoBack, window, cx| this.act(DocsAction::Back, window, cx)))
-            .on_action(cx.listener(|this, _: &GoForward, window, cx| this.act(DocsAction::Forward, window, cx)))
+            .on_action(cx.listener(|this, _: &GoBack, _, cx| if !this.step_pages(false, cx) { cx.propagate() }))
+            .on_action(cx.listener(|this, _: &GoForward, _, cx| if !this.step_pages(true, cx) { cx.propagate() }))
             .on_action(cx.listener(|this, _: &FindInDocs, window, cx| this.focus_search(window, cx)))
             .on_mouse_down(MouseButton::Navigate(NavigationDirection::Back), back(false))
             .on_mouse_down(MouseButton::Navigate(NavigationDirection::Forward), back(true))

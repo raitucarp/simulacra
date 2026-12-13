@@ -54,10 +54,12 @@ fn ghost_icon_button(id: &'static str, icon: LucideIcon, tooltip: String, action
         })
 }
 
-/// The ☰ app menu (M1), the sidebar toggle, then the `app title › network` breadcrumb.
+/// The ☰ app menu (M1), the sidebar toggle, Back and Forward (P17), then the
+/// `app title › network` breadcrumb.
 pub(super) fn render_brand_section(
     on_toggle_left: TitleBarAction,
     app_menu: Option<(gpui_kit::FocusHandle, bool)>,
+    history: Option<super::HistoryButtons>,
     active_net_name: String,
     theme: &ThemeTokens,
 ) -> Div {
@@ -68,6 +70,7 @@ pub(super) fn render_brand_section(
         .gap(theme.spacing_sm)
         .children(app_menu.map(|(focus, journey)| super::app_menu::render_app_menu(focus, journey)))
         .child(ghost_icon_button(TOGGLE_LEFT_SIDEBAR_ID, LucideIcon::PanelLeft, command_tooltip(CommandId::ToggleSidebar, "palette.cmd.toggle_sidebar"), on_toggle_left))
+        .children(history.map(|buttons| super::history_buttons::render_history_buttons(buttons, theme)))
         .child(render_breadcrumb(active_net_name, theme))
 }
 

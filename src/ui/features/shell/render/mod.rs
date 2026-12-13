@@ -48,6 +48,7 @@ impl Render for AppView {
             .track_focus(&self.palette.shell_focus)
             .on_action(cx.listener(Self::on_run_command)).on_action(cx.listener(Self::on_open_docs_page)).on_action(cx.listener(Self::on_open_profile_action)) // WS6; avatars
             .on_key_down(cx.listener(Self::on_shell_key))
+            .on_mouse_down(MouseButton::Navigate(NavigationDirection::Back), cx.listener(Self::on_mouse_navigate)).on_mouse_down(MouseButton::Navigate(NavigationDirection::Forward), cx.listener(Self::on_mouse_navigate)) // P17
             .flex()
             .flex_col();
         let shell = self.with_import_listeners(self.with_activity_listeners(root, cx), cx) // X4: activity keeps unlocked posts open
@@ -81,6 +82,7 @@ impl AppView {
         self.sync_journey(window, cx); // WS4: after everything it reads
         self.sync_lenses(cx); // sb F3
         self.sync_docs(cx); // WS6
+        self.sync_history(cx); // P17: after everything that moves the place
         self.sync_forge_theme(cx);
         self.feed.relabel(self.chrome.current_language, window, cx);
     }

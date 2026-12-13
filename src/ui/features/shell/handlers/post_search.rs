@@ -8,7 +8,7 @@ use crate::agent::embedding::{embed_blocking, EmbedInput, EmbeddingClient, TaskT
 use crate::domain::embedding::{top_k, ScoredOwner};
 use crate::domain::search_query::PostQuery;
 use crate::state::search::{SearchHit, SearchRequest};
-use crate::state::{AppState, NavigationTab};
+use crate::state::AppState;
 use crate::ui::features::search::{snippet, stepped, SearchEvent, SearchRow};
 use gpui_kit::*;
 use jiff::tz::TimeZone;
@@ -126,15 +126,11 @@ impl AppView {
         cx.notify();
     }
 
+    /// P17 (U-45): a result opens in place, in the stream and the inspector (a rule or a
+    /// publication on its own screen); "← Results" or Back returns to this page as it was.
     pub(super) fn open_search_hit(&mut self, id: crate::domain::PostId, window: &mut Window, cx: &mut Context<Self>) {
-        if self.state.rules.get(&id).is_some() {
-            return self.show_rule(id, window, cx); // if-then posts
-        }
-        if self.state.publications.get(&id).is_some() {
-            return self.open_publication(id, window, cx); // publications
-        }
-        self.select_nav(NavigationTab::Timeline, window, cx);
-        self.select_post(id, window, cx);
+        self.history.arrival = Some(crate::ui::features::history::Arrival::FromSearch);
+        self.reveal_post(self.state.action_target(&id), window, cx);
     }
 }
 

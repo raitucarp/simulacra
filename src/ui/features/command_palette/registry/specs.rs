@@ -86,7 +86,7 @@ pub const COMMANDS: &[CommandSpec] = &[
     action(C::PinThread, I::Pin, Ready),
     action(C::OpenSettings, I::Settings, Ready),
     action(C::OpenAppearance, I::Palette, Ready), action(C::SupportSimulacra, I::Heart, Ready),
-    action(C::ToggleSidebar, I::PanelLeft, Ready),
+    action(C::ToggleSidebar, I::PanelLeft, Ready), action(C::GoBack, I::ArrowLeft, Ready), action(C::GoForward, I::ArrowRight, Ready), // P17
     action(C::ToggleRightSidebar, I::PanelRight, Ready),
     action(C::ShowShortcuts, I::Keyboard, Ready),
     action(C::OpenPalette, I::Search, ShortcutOnly),

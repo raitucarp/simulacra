@@ -115,7 +115,7 @@ pub const SHORTCUTS: &[Shortcut] = &[
     shell("secondary-shift-k", C::SemanticSearch),
     shell("secondary-/", C::ShowShortcuts), shell("f1", C::ScreenGuide),
     shell("secondary-\\", C::ToggleSidebar), // U-27: Ctrl+B is Bold while typing
-    shell("secondary-alt-b", C::ToggleRightSidebar),
+    shell("secondary-alt-b", C::ToggleRightSidebar), shell("alt-left", C::GoBack), shell("alt-right", C::GoForward), // P17
     shell("secondary-,", C::OpenSettings),
     shell("secondary-n", C::NewThread),
     shell("secondary-shift-space", C::NewNote),

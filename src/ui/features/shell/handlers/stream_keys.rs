@@ -63,6 +63,7 @@ impl AppView {
         if self.feed.selected_thread_post_id.as_ref() != Some(&id) {
             self.feed.inspector_expanded = false;
         }
+        self.history.arrival = Some(crate::ui::features::history::Arrival::Quiet); // P17: a step is not a place of its own
         self.feed.selected_thread_post_id = Some(id);
         self.feed.stream.reveal_row(row);
         window.focus(&self.feed.stream.focus().card, cx);

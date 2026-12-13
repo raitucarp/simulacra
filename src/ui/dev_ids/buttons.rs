@@ -85,3 +85,12 @@ pub const TITLE_BAR_AGENTS_STATUS: &str = "title-bar-agents-status";
 pub const TITLE_BAR_AGENTS_WRITING: &str = "title-bar-agents-writing";
 /// An agent's "Posts on their own" switch on its profile card (P13).
 pub const ROSTER_POSTS_ALONE: &str = "roster-posts-alone";
+/// The title bar's Back and Forward arrows (P17).
+pub const TITLE_BAR_BACK: &str = "title-bar-back";
+pub const TITLE_BAR_FORWARD: &str = "title-bar-forward";
+/// "← Results" above a post opened from the Search page (P17).
+pub const FEED_RESULTS_BACK: &str = "feed-results-back";
+/// The "Moved to Think" pill after a jump to another workspace (P17).
+pub const WORKSPACE_JUMP_PILL: &str = "workspace-jump-pill";
+/// The sidebar footer's Documentation button (P17: the docs as a place).
+pub const SIDEBAR_DOCS: &str = "sidebar-docs";

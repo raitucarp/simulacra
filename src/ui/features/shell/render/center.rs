@@ -7,6 +7,7 @@ use crate::ui::features::day_filter::{filter_chip_row, render_day_filter_chip};
 use crate::ui::features::feed::filter::{render_stream_filter_chip, EmptyCause, StreamFilter};
 use crate::ui::features::feed::inspector_outline::InspectorView;
 use crate::ui::features::feed::{render_main_feed, FeedParams};
+use crate::ui::features::history::render_results_chip;
 use crate::ui::responsive::LayoutClass;
 use gpui_kit::*;
 use std::rc::Rc;
@@ -65,7 +66,8 @@ impl AppView {
         let day = self.state.feed_day_filter.filter(|_| self.state.active_tab == NavigationTab::Timeline);
         let day_chip = day.map(|day| render_day_filter_chip(day, bind.boxed_act(Self::clear_day_filter), &self.theme).into_any_element());
         let search = StreamFilter::of(self.feed.stream.query()).map(|filter| render_stream_filter_chip(&filter, bind.boxed_act(Self::clear_stream_filter), &self.theme));
-        let chip = filter_chip_row(day_chip.into_iter().chain(search).collect(), &self.theme);
+        let results = self.history.places.came_from_search().then(|| render_results_chip(bind.boxed_act(Self::go_back))); // P17: "← Results"
+        let chip = filter_chip_row(results.into_iter().chain(day_chip).chain(search).collect(), &self.theme);
         div()
             .size_full()
             .flex()

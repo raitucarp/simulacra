@@ -25,6 +25,7 @@ mod feed_budget; // N4
 mod feed_state;
 mod graph_state;
 mod guides_host; // visual guides
+mod history_host; // P17
 mod handlers;
 mod image_ideas_state;
 mod conjure_state; // agent from a description

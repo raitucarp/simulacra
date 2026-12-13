@@ -37,6 +37,7 @@ impl AppView {
             (TAKES_FOCUS, any(self.welcome_overlay(bind))),
             (SHOWS, any(self.indexing_indicator(bind))),
             (SHOWS, any(self.job_pills())), // U-12, U-10
+            (SHOWS, self.history.jump.as_ref().map(|jump| crate::ui::features::history::render_jump_pill(jump, &self.theme))), // P17: "Moved to Think"
             (TAKES_FOCUS, any(self.similar_sheet(bind))),
             (TAKES_FOCUS, any(self.post_actions_sheet(bind))),
             (TAKES_FOCUS, any(self.atomic_sheet_overlay(bind))),

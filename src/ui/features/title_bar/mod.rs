@@ -5,6 +5,7 @@ mod agents_chips; // P13: can agents speak, who is writing
 mod app_menu; // M1
 mod appearance_toggle;
 mod dev_badge; // WS1
+mod history_buttons; // P17
 mod render;
 mod sections;
 mod window_controls;
@@ -18,6 +19,7 @@ use gpui_kit::{App, IntoElement, Window};
 pub use appearance_toggle::{mode_label, mode_label_key};
 pub use agents_chips::{AgentsChipActions, AgentsChips};
 pub use app_menu::app_menu_spec;
+pub use history_buttons::HistoryButtons;
 
 pub type TitleBarAction = Box<dyn Fn(&mut Window, &mut App) + 'static>;
 
@@ -45,6 +47,8 @@ pub struct AppTitleBar {
     workspaces: Option<(WorkspacePrefs, WorkspaceHandler)>,
     /// Whether agents can speak, and who is writing (P13).
     agents: Option<AgentsChips>,
+    /// The Back and Forward arrows (P17).
+    history: Option<HistoryButtons>,
 }
 
 impl AppTitleBar {
@@ -73,6 +77,7 @@ impl AppTitleBar {
             mini_timer: None,
             workspaces: None,
             agents: None,
+            history: None,
         }
     }
 
@@ -109,6 +114,14 @@ impl AppTitleBar {
     /// Shows the developer API badge with `text` (nothing for `None`).
     pub fn dev_api_badge(mut self, text: Option<String>) -> Self {
         self.dev_badge = text;
+        self
+    }
+}
+
+impl AppTitleBar {
+    /// Shows the Back and Forward arrows beside the sidebar toggle (P17).
+    pub fn history(mut self, buttons: HistoryButtons) -> Self {
+        self.history = Some(buttons);
         self
     }
 }

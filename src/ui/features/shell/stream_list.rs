@@ -86,6 +86,15 @@ impl StreamList {
         self.list.logical_scroll_top().item_ix
     }
 
+    /// P17: where the stream is scrolled to, and scrolling back there.
+    pub fn scroll_top(&self) -> ListOffset {
+        self.list.logical_scroll_top()
+    }
+
+    pub fn scroll_to(&self, offset: ListOffset) {
+        self.list.scroll_to(offset);
+    }
+
     /// P14: the stream's focus handles.
     pub fn focus(&self) -> &StreamFocus {
         &self.focus

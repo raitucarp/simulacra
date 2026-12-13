@@ -60,7 +60,7 @@ mod conjure_run;
 mod conjure_create;
 mod import_flow; mod import_apply; // U-10: imports in the background, with Undo
 mod import_sheet;
-mod insights;
+mod insights; mod history; mod history_restore; // P17: Back and Forward
 mod journal;
 mod journal_events;
 mod journey; mod journey_actions; mod pomodoro; // WS4

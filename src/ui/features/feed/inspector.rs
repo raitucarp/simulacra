@@ -16,7 +16,7 @@ use crate::ui::components::{art_state, ArtState};
 use crate::ui::illustration::{EmptyKey, Illustration};
 use gpui_kit::component::scroll::ScrollableElement;
 use gpui_kit::prelude::FluentBuilder;
-use gpui_kit::{div, Div, InteractiveElement, IntoElement, ParentElement, Pixels, Styled};
+use gpui_kit::{div, Div, InteractiveElement, IntoElement, ParentElement, Pixels, StatefulInteractiveElement, Styled};
 use rust_i18n::t;
 use std::rc::Rc;
 
@@ -80,14 +80,16 @@ pub(crate) fn render_inspector_pane(ctx: &InspectorContext<'_>, focused: Option<
         })
 }
 
-/// Scrollable conversation (ancestors, focused post, replies) or the empty state.
+/// Scrollable conversation (ancestors, focused post, replies) or the empty state. P17: the
+/// scroll is the shell's handle, so each thread opens where it was left (a new one at its top).
 fn render_thread_scroll(ctx: &InspectorContext<'_>, conversation: Option<&Conversation<'_>>) -> impl IntoElement {
     let theme = ctx.theme;
     let is_empty = conversation.is_none();
-    div()
+    let list = div()
         .id(INSPECTOR_SCROLL_ID)
-        .flex_1()
-        .overflow_y_scrollbar()
+        .size_full()
+        .overflow_y_scroll()
+        .track_scroll(&ctx.view.scroll)
         .flex()
         .flex_col()
         .when_some(conversation, |this, c| this.children(conversation_children(ctx, c)).children(render_related(ctx.related, ctx.callbacks, theme)))
@@ -95,5 +97,6 @@ fn render_thread_scroll(ctx: &InspectorContext<'_>, conversation: Option<&Conver
             let art = Illustration::empty(EmptyKey::InspectorIdle).width(theme.art_empty_width);
             let state = ArtState::titled(art, t!("feed.select_to_inspect").to_string(), t!("art.inspector_idle_hint").to_string());
             this.p(theme.panel_padding).items_center().justify_center().child(art_state(state, theme))
-        })
+        });
+    div().relative().flex_1().min_h_0().child(list).vertical_scrollbar(&ctx.view.scroll)
 }

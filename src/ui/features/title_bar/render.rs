@@ -40,7 +40,7 @@ impl RenderOnce for AppTitleBar {
             .justify_between()
             .px(theme.spacing_md)
             // 1. Left Section: Sidebar Toggle + Brand & Breadcrumbs
-            .child(render_brand_section(self.on_toggle_left_sidebar, self.app_menu.map(|focus| (focus, self.journey)), active_net_name, &theme))
+            .child(render_brand_section(self.on_toggle_left_sidebar, self.app_menu.map(|focus| (focus, self.journey)), self.history, active_net_name, &theme))
             // 2. Center: the workspace tabs between two drag zones, so the window moves from either side
             .children(middle)
             .children(self.agents.map(|chips| super::agents_chips::render_agents_chips(chips, &theme))) // P13

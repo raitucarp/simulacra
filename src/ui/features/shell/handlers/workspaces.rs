@@ -68,8 +68,11 @@ impl AppView {
         let prefs = &self.workspaces.prefs;
         let home = if prefs.current().has_place(place.key) { None } else { prefs.visible().find(|ws| ws.has_place(place.key)) };
         let id = home.map_or_else(|| prefs.active.clone(), |ws| ws.id.clone());
-        let next = prefs.with_active(&id).with(&id, |ws| ws.default_place = Some(place.key.to_string()));
+        let (next, moved) = (prefs.with_active(&id).with(&id, |ws| ws.default_place = Some(place.key.to_string())), home.is_some());
         self.set_workspaces(next, cx);
+        if moved {
+            self.flag_workspace_jump(cx); // P17: say where the window went
+        }
     }
 
     /// A tile of the welcome: the place opens (and the welcome counts as seen).

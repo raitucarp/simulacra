@@ -29,7 +29,7 @@ impl AppView {
     }
 
     /// The agents to ask `post`, best fit first.
-    fn route_question(&self, post: &Post) -> Vec<Asked> {
+    pub(super) fn route_question(&self, post: &Post) -> Vec<Asked> {
         let room = self.state.room_for(post);
         let model = self.embedding_config().model;
         let recommender = Recommender { state: &self.state, index: &self.semantic.index, model: &model, now: jiff::Timestamp::now() };

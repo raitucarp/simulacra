@@ -11,7 +11,8 @@ use super::saved_row::saved_row;
 use super::{SearchAction, SearchEvent, SearchView};
 use crate::theme::ThemeTokens;
 use crate::ui::components::chip::{choice_chip, chip_row};
-use crate::ui::components::{art_state, hero_band, ArtState};
+use crate::ui::components::{art_state, hero_band, ArtAction, ArtState};
+use crate::ui::icons::LucideIcon;
 use crate::ui::illustration::{EmptyKey, GuideKey, Illustration};
 use gpui_kit::component::input::Input;
 use gpui_kit::*;
@@ -72,6 +73,23 @@ fn field(view: &SearchView<'_>, theme: &ThemeTokens) -> Div {
     div().w_full().rounded(theme.radius_md).border(theme.border_width_hairline).border_color(theme.border).bg(theme.bg_card).p(theme.spacing_xs).child(Input::new(view.input).cleanable(true))
 }
 
+/// P18: a search that found nothing offers "Remove filters" (while any is set) and "Clear search".
+fn no_match_actions(state: ArtState, view: &SearchView<'_>) -> ArtState {
+    if view.query.is_empty() || !view.rows.is_empty() {
+        return state;
+    }
+    let send = |id, icon, key: &str, all: bool| {
+        let on_event = view.on_event.clone();
+        ArtAction::new(id, icon, t!(key), move |window, cx| on_event(SearchEvent::Clear(all), window, cx))
+    };
+    let filtered = !view.query.filters.is_empty() || !view.query.excluded_filters.is_empty();
+    let clear = send(dev_ids::SEARCH_EMPTY_CLEAR, LucideIcon::X, "empty.search.clear", true);
+    match filtered {
+        true => state.action(send(dev_ids::SEARCH_EMPTY_FILTERS, LucideIcon::Filter, "empty.search.remove_filters", false)).secondary(clear),
+        false => state.action(clear),
+    }
+}
+
 /// The results below the top block: each row, or one block (the table, the prompt, why
 /// nothing was found).
 fn results(view: &SearchView<'_>, theme: &ThemeTokens) -> Vec<AnyElement> {
@@ -82,7 +100,8 @@ fn results(view: &SearchView<'_>, theme: &ThemeTokens) -> Vec<AnyElement> {
         (false, false) => return view.rows.iter().enumerate().map(|(n, row)| result_row(n, row, view.selected == Some(n), &view.on_event, theme).into_any_element()).collect(),
     };
     let art = if view.query.is_empty() { Illustration::scene(GuideKey::Search).width(theme.art_compact_width) } else { Illustration::empty(EmptyKey::NoResults).width(theme.art_empty_width) };
-    vec![div().py(theme.section_gap).flex().justify_center().child(art_state(ArtState::titled(art, tr(title), tr(hint)), theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Search, theme))).into_any_element()]
+    let state = no_match_actions(ArtState::titled(art, tr(title), tr(hint)), view);
+    vec![div().py(theme.section_gap).flex().justify_center().child(art_state(state, theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Search, theme))).into_any_element()]
 }
 
 /// The page.

@@ -67,6 +67,6 @@ impl InspectorState {
 
     /// The view the feed renders.
     pub fn view(&self) -> InspectorView {
-        InspectorView { mode: self.mode, outlines: self.outlines.clone(), focus: self.focus.clone(), argument: None, month: self.month.clone(), more_replies: self.more_replies.clone(), properties_open: self.properties_open, scroll: self.scroll.clone() }
+        InspectorView { mode: self.mode, outlines: self.outlines.clone(), focus: self.focus.clone(), argument: None, month: self.month.clone(), more_replies: self.more_replies.clone(), properties_open: self.properties_open, scroll: self.scroll.clone(), agents: None }
     }
 }

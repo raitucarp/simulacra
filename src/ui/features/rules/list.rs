@@ -74,7 +74,8 @@ pub(super) fn paused_note(theme: &ThemeTokens) -> Div {
 /// The user's rules, or a picture saying there are none yet.
 pub(super) fn render_list(view: &RulesView<'_>, theme: &ThemeTokens) -> Div {
     if view.rules.is_empty() {
-        let empty = ArtState::titled(Illustration::empty(EmptyKey::NoRules), t!("rules.empty.title").to_string(), t!("rules.empty.hint").to_string());
+        let new = crate::ui::components::ArtAction::command(crate::ui::dev_ids::RULES_EMPTY_NEW, crate::ui::icons::LucideIcon::Plus, t!("palette.cmd.new_rule"), crate::ui::features::command_palette::CommandId::NewRule); // P18
+        let empty = ArtState::titled(Illustration::empty(EmptyKey::NoRules), t!("rules.empty.title").to_string(), t!("rules.empty.hint").to_string()).action(new);
         return art_state(empty, theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Rules, theme)).py(theme.section_gap);
     }
     div().flex().flex_col().gap(theme.stack_gap).children(view.rules.iter().map(|row| rule_card(row, &view.collections, &view.on_event, theme)))

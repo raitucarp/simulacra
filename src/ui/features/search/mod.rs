@@ -44,6 +44,8 @@ pub enum SearchEvent {
     ForgetSaved(String),
     /// Q6: includes earlier versions of posts, or stops including them.
     ToggleVersions,
+    /// P18: "Remove filters" (`true`: also the words, "Clear search") when nothing matched.
+    Clear(bool),
     /// Post properties: the table view of the results.
     Table(crate::ui::features::properties::table::TableEvent),
 }

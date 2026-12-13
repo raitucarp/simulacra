@@ -50,17 +50,22 @@ pub enum EmptyCause {
     Day(Date),
     /// The tab (Dialectic, Inbox, Feelings) holds nothing yet.
     Tab(FeedTab),
+    /// The network has posts, but none belongs in the stream (archived, in the garden, a
+    /// frame's piece or an alchemy graph).
+    Hidden,
     /// The network has no posts at all.
     #[default]
     Network,
 }
 
 impl EmptyCause {
-    /// The cause given the search `query`, the day filter and the stream tab, narrowest first.
-    pub fn of(query: &str, day: Option<Date>, tab: FeedTab) -> Self {
+    /// The cause given the search `query`, the day filter, the stream tab and whether the
+    /// network holds any post (`has_posts`), narrowest first.
+    pub fn of(query: &str, day: Option<Date>, tab: FeedTab, has_posts: bool) -> Self {
         match (StreamFilter::of(query), day, tab) {
             (Some(filter), _, _) => Self::Filter(filter),
             (None, Some(day), _) => Self::Day(day),
+            (None, None, FeedTab::ForYou) if has_posts => Self::Hidden,
             (None, None, FeedTab::ForYou) => Self::Network,
             (None, None, tab) => Self::Tab(tab),
         }
@@ -80,6 +85,7 @@ impl EmptyCause {
             Self::Tab(FeedTab::Dialectic) => (t!("feed.empty_dialectic"), t!("feed.empty_tab_hint")),
             Self::Tab(FeedTab::Inbox) => (t!("feed.empty_inbox"), t!("feed.empty_tab_hint")),
             Self::Tab(FeedTab::Feelings) => (t!("feed.empty_feelings"), t!("feed.empty_tab_hint")),
+            Self::Hidden => (t!("empty.feed.hidden"), t!("empty.feed.hidden_hint")),
             Self::Tab(FeedTab::ForYou) | Self::Network => (t!("feed.no_posts"), t!("art.feed_empty_hint")),
         };
         (title.to_string(), hint.to_string())
@@ -95,6 +101,9 @@ pub fn render_stream_filter_chip(filter: &StreamFilter, on_clear: ClearDayFilter
     let clear = chip_clear(theme).dev_id(dev_ids::FEED_FILTER_CLEAR).pressable(theme, t!("a11y.clear_filter").to_string(), std::rc::Rc::new(move |window, cx| on_clear(window, cx)));
     filter_chip(CHIP_ID, icon, filter.label(), clear, theme).into_any_element()
 }
+
+mod actions; // P18: what an empty stream offers to do
+pub use actions::{EmptyAction, EmptyCallback};
 
 #[cfg(test)]
 mod tests;

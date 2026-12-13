@@ -73,7 +73,7 @@ pub(crate) fn render_inspector_pane(ctx: &InspectorContext<'_>, focused: Option<
         .flex()
         .flex_col()
         .bg(theme.bg_app)
-        .child(render_inspector_header(theme, replies_count, ctx.view.mode, &ctx.on_inspector))
+        .when(focused.is_some(), |this| this.child(render_inspector_header(theme, replies_count, ctx.view.mode, &ctx.on_inspector))) // P18: no View without a thread
         .child(body)
         .when_some(focused, |this, root| {
             this.child(render_quick_reply_bar(root, ctx.state.author_of(root), theme, ctx.callbacks.on_reply.clone()))
@@ -84,7 +84,7 @@ pub(crate) fn render_inspector_pane(ctx: &InspectorContext<'_>, focused: Option<
 /// scroll is the shell's handle, so each thread opens where it was left (a new one at its top).
 fn render_thread_scroll(ctx: &InspectorContext<'_>, conversation: Option<&Conversation<'_>>) -> impl IntoElement {
     let theme = ctx.theme;
-    let is_empty = conversation.is_none();
+    let (is_empty, has_posts) = (conversation.is_none(), ctx.state.current_network_posts().next().is_some());
     let list = div()
         .id(INSPECTOR_SCROLL_ID)
         .size_full()
@@ -93,7 +93,8 @@ fn render_thread_scroll(ctx: &InspectorContext<'_>, conversation: Option<&Conver
         .flex()
         .flex_col()
         .when_some(conversation, |this, c| this.children(conversation_children(ctx, c)).children(render_related(ctx.related, ctx.callbacks, theme)))
-        .when(is_empty, |this| {
+        .when(is_empty && !has_posts, |this| this.p(theme.panel_padding).child(super::inspector_start::render_start(ctx))) // P18: what to do first
+        .when(is_empty && has_posts, |this| {
             let art = Illustration::empty(EmptyKey::InspectorIdle).width(theme.art_empty_width);
             let state = ArtState::titled(art, t!("feed.select_to_inspect").to_string(), t!("art.inspector_idle_hint").to_string());
             this.p(theme.panel_padding).items_center().justify_center().child(art_state(state, theme))

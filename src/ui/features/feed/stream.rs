@@ -34,6 +34,8 @@ pub struct StreamInputs {
     pub end: Option<super::end_card::EndCard>,
     /// Why the stream would be empty (a tag, a search, a day, a tab or an empty network).
     pub empty: super::filter::EmptyCause,
+    /// P18: runs the empty state's "Clear filters" and "Show all" (`None`: no such buttons).
+    pub on_empty: Option<super::filter::EmptyCallback>,
     /// The post open in the Thread Inspector, marked in the stream so you keep your place.
     pub inspected: Option<PostId>,
     /// U-13: failed runs, under the post they answered (new posts above the stream).
@@ -94,7 +96,7 @@ pub(crate) fn render_stream_list(
 ) -> impl IntoElement {
     let is_empty = stream.rows.row_count() == 0;
     let scrollbar_handle = stream.list.clone();
-    let empty = stream.empty;
+    let (empty, on_empty) = (stream.empty, stream.on_empty);
     let roots = stream.failed.render(stream.failed.roots(), theme);
     let focus = stream.keys.as_ref().map(|(focus, _)| focus.clone());
     let source = RowSource { rows: stream.rows, reader: stream.reader, callbacks, on_load_more, end: stream.end, inspected: stream.inspected, failed: stream.failed, focus };
@@ -105,7 +107,7 @@ pub(crate) fn render_stream_list(
         let key = if empty.is_filtered() { EmptyKey::NoResults } else { EmptyKey::NoPosts };
         let art = Illustration::empty(key).width(theme.art_empty_width);
         let (title, hint) = empty.text();
-        let state = ArtState::titled(art, title, hint);
+        let state = ArtState::titled(art, title, hint).action(empty.action(on_empty.as_ref())); // P18: the next step
         column.p(theme.panel_padding).items_center().justify_center().child(art_state(state, theme).child(crate::ui::features::docs::learn_more(crate::docs::LearnTopic::Timeline, theme)))
     } else {
         column.child(div().relative().flex_1().min_h_0().child(body).vertical_scrollbar(&scrollbar_handle))

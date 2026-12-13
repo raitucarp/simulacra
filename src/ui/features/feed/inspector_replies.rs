@@ -44,7 +44,7 @@ pub(crate) fn conversation_children(ctx: &InspectorContext<'_>, conversation: &C
     children.push(focused_card(ctx, conversation));
     match super::inspector_tree::render_reply_tree(ctx, &conversation.rows) {
         Some(tree) => children.push(tree), // P19
-        None => children.push(render_grounding_callout(ctx).into_any_element()),
+        None => children.push(render_grounding_callout(ctx, conversation.focused).into_any_element()),
     }
     children.extend(replies_toggle(ctx, conversation));
     let post = conversation.focused;

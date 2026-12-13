@@ -76,7 +76,9 @@ fn frame_row(row: &FrameRow<'_>, on_event: &DataAction, theme: &ThemeTokens) -> 
 
 fn body(view: &FramesScreenView<'_>, theme: &ThemeTokens) -> Div {
     if view.rows.is_empty() {
-        return art_state(empty_state(), theme).py(theme.section_gap);
+        let start = press(&view.on_event, FrameEvent::OpenGallery(None));
+        let new = crate::ui::components::ArtAction::new(dev_ids::FRAMES_EMPTY_NEW, LucideIcon::Plus, tr("frames.screen.new"), move |window, cx| start(window, cx)); // P18
+        return art_state(empty_state().action(new), theme).py(theme.section_gap);
     }
     let rows = view.rows.iter().map(|row| frame_row(row, &view.on_event, theme));
     div().child(div().dev_id(dev_ids::FRAMES_LIST).flex().flex_col().gap(theme.stack_gap).children(rows))

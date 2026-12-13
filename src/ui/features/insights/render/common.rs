@@ -132,8 +132,11 @@ impl InsightsPanel {
             .child(div().max_w(theme.review_card_max_width).text_center().text_size(theme.font_size_xs).text_color(theme.text_muted).child(hint))
     }
 
-    pub(super) fn render_empty(&self) -> Div {
-        self.empty_state(EmptyKey::NoResults, tr("insights.empty.title"), tr("insights.empty.hint"))
+    pub(super) fn render_empty(&self) -> Div { // P18: "Write a thought" and "Import a file"
+        use crate::ui::{components::ArtAction, dev_ids as ids, features::command_palette::CommandId, icons::LucideIcon};
+        let (write, import) = (ArtAction::command(ids::INSIGHTS_EMPTY_WRITE, LucideIcon::Pencil, tr("empty.feed.write"), CommandId::NewThread), ArtAction::command(ids::INSIGHTS_EMPTY_IMPORT, LucideIcon::FileUp, tr("empty.import"), CommandId::ImportFile));
+        let state = crate::ui::components::ArtState::titled(Illustration::empty(EmptyKey::NoResults).width(self.theme.review_empty_art_width), tr("insights.empty.title"), tr("insights.empty.hint")).action(write).secondary(import);
+        crate::ui::components::art_state(state, &self.theme).w_full().py(self.theme.section_gap)
     }
 
     pub(super) fn render_loading(&self) -> Div {

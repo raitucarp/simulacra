@@ -1,32 +1,48 @@
 //! An illustrated state (sb D3): themed art on a tinted backdrop over an optional title and a hint, centred. Used
 //! by empty states, notices (no key, offline, a failure) and work in progress, so every
-//! screen says "nothing here yet" or "something went wrong" the same way.
+//! screen says "nothing here yet" or "something went wrong" the same way. P18: an optional
+//! action slot under the hint offers the next step ([`ArtAction`]).
 
+use super::art_action::{action_row, ArtAction};
 use super::hero::art_backdrop;
 use crate::theme::ThemeTokens;
 use crate::ui::illustration::Illustration;
 use gpui_kit::*;
 
-/// What the state says.
+/// What the state says, and what it offers to do.
 pub struct ArtState {
     pub art: Illustration,
     pub title: Option<String>,
     pub hint: String,
+    /// The next step, as a filled button.
+    pub primary: Option<ArtAction>,
+    /// Another way forward, as an outlined button.
+    pub secondary: Option<ArtAction>,
 }
 
 impl ArtState {
     /// Art and a hint, without a title.
     pub fn hint(art: Illustration, hint: impl Into<String>) -> Self {
-        Self { art, title: None, hint: hint.into() }
+        Self { art, title: None, hint: hint.into(), primary: None, secondary: None }
     }
 
     /// Art, a title and a hint.
     pub fn titled(art: Illustration, title: impl Into<String>, hint: impl Into<String>) -> Self {
-        Self { art, title: Some(title.into()), hint: hint.into() }
+        Self { title: Some(title.into()), ..Self::hint(art, hint) }
+    }
+
+    /// The state with `action` as its next step.
+    pub fn action(self, action: impl Into<Option<ArtAction>>) -> Self {
+        Self { primary: action.into(), ..self }
+    }
+
+    /// The state with `action` as its other way forward.
+    pub fn secondary(self, action: impl Into<Option<ArtAction>>) -> Self {
+        Self { secondary: action.into(), ..self }
     }
 }
 
-/// The state as a centred column; callers may chain buttons as more children.
+/// The state as a centred column; callers may chain more children (a "Learn more" link).
 pub fn art_state(state: ArtState, theme: &ThemeTokens) -> Div {
     let title = state.title.map(|title| {
         div()
@@ -44,7 +60,8 @@ pub fn art_state(state: ArtState, theme: &ThemeTokens) -> Div {
         .text_center()
         .line_height(relative(theme.line_height_body))
         .child(state.hint);
-    div().flex().flex_col().items_center().gap(theme.stack_gap).child(art_backdrop(state.art, theme)).children(title).child(hint)
+    let actions = action_row(state.primary, state.secondary, theme);
+    div().flex().flex_col().items_center().gap(theme.stack_gap).child(art_backdrop(state.art, theme)).children(title).child(hint).children(actions)
 }
 
 /// A small illustrated note inside a card or a sheet whose list is empty.

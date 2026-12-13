@@ -55,7 +55,8 @@ fn card(card: &PubCard, view: &PublishView<'_>, theme: &ThemeTokens) -> impl Int
 /// The list, under its header; the empty picture when there is none.
 pub(super) fn render_list(view: &PublishView<'_>, theme: &ThemeTokens) -> AnyElement {
     let body = if view.list.is_empty() {
-        let empty = ArtState::titled(Illustration::empty(EmptyKey::NoPublications), t!("publish.empty.title").to_string(), t!("publish.empty.hint").to_string());
+        let new = crate::ui::components::ArtAction::command(dev_ids::PUBLISH_EMPTY_NEW, crate::ui::icons::LucideIcon::Plus, t!("palette.cmd.new_publication"), crate::ui::features::command_palette::CommandId::NewPublication); // P18
+        let empty = ArtState::titled(Illustration::empty(EmptyKey::NoPublications), t!("publish.empty.title").to_string(), t!("publish.empty.hint").to_string()).action(new);
         art_state(empty, theme).py(theme.section_gap)
     } else {
         let cards = view.list.iter().enumerate().map(|(n, item)| div().w_full().child(card(item, view, theme)).stagger_in(SharedString::from(format!("publication-enter-{}", item.id)), n, theme));

@@ -6,7 +6,10 @@ use super::SidebarCallbacks;
 use crate::theme::ThemeTokens;
 use crate::ui::components::KeyboardStop;
 use crate::ui::icons::LucideIcon;
-use gpui_kit::component::Icon;
+use crate::ui::dev_ids;
+use crate::ui::features::command_palette::CommandId;
+use gpui_kit::component::button::{Button, ButtonVariants};
+use gpui_kit::component::{Icon, Sizable};
 use gpui_kit::prelude::FluentBuilder;
 use gpui_kit::*;
 use rust_i18n::t;
@@ -37,7 +40,7 @@ pub(super) fn render_section(view: SectionView, callbacks: &SidebarCallbacks, th
     let body = (!view.is_collapsed).then(|| {
         let shown = visible_count(total, view.is_showing_all);
         let link = (total > SECTION_PREVIEW_LIMIT).then(|| render_show_all(view.section, view.is_showing_all, total, callbacks, theme));
-        let empty = (total == 0).then(|| div().px(theme.spacing_sm).py(theme.spacing_2xs).text_size(theme.font_size_2xs).text_color(theme.text_muted).child(t!(view.section.empty_key()).to_string()));
+        let empty = (total == 0).then(|| render_empty(view.section, callbacks, theme));
         div().flex().flex_col().children(view.rows.into_iter().take(shown)).children(link).children(empty)
     });
     div().flex().flex_col().gap(theme.spacing_3xs).child(header).children(body)
@@ -81,4 +84,23 @@ fn render_show_all(section: SidebarSection, is_showing_all: bool, total: usize, 
         .hover(move |style| style.text_color(accent))
         .pressable(theme, label.clone(), Rc::new(move |window, cx| on_click(section, window, cx)))
         .child(label)
+}
+
+/// P18 (U-47): the button under an empty section's hint (`None`: the hint is enough).
+fn empty_action(section: SidebarSection) -> Option<(&'static str, LucideIcon, &'static str, CommandId)> {
+    match section {
+        SidebarSection::Sources => Some((dev_ids::SIDEBAR_EMPTY_SOURCES, LucideIcon::FileUp, "empty.add_source", CommandId::ImportFile)),
+        SidebarSection::Members => Some((dev_ids::SIDEBAR_EMPTY_MEMBERS, LucideIcon::UserPlus, "empty.create_agent", CommandId::NewAgent)),
+        SidebarSection::Pinned | SidebarSection::Recent => None,
+    }
+}
+
+/// An empty section's hint, and its next step as a quiet button.
+fn render_empty(section: SidebarSection, callbacks: &SidebarCallbacks, theme: &ThemeTokens) -> Div {
+    let hint = div().text_size(theme.font_size_2xs).text_color(theme.text_muted).child(t!(section.empty_key()).to_string());
+    let button = empty_action(section).map(|(id, icon, key, command)| {
+        let on_command = callbacks.on_command.clone();
+        Button::new(id).ghost().xsmall().icon(Icon::new(icon)).label(t!(key).to_string()).on_click(move |_, window, cx| on_command(command, window, cx))
+    });
+    div().px(theme.spacing_sm).py(theme.spacing_2xs).flex().flex_col().items_start().gap(theme.spacing_2xs).child(hint).children(button)
 }
